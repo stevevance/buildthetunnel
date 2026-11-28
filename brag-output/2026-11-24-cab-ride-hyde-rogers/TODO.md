@@ -16,6 +16,9 @@ and the alders' cut.
 ## Done here (2026-11-24)
 
 - **#1:** where the fixed wheelchair rider waits on the far platform (`sw < 0`), a second waits on the train's platform and boards.
+  Tightened 2026-11-28 to Steven's rule, "if they are on the platform before the train arrives, they should not be
+  visible after the doors close": wheelchair riders now wait only on the train's own platform, and board. Before this,
+  the one across the tracks stayed, and on an island platform they were left standing beside the departing train.
 - **#2:** `meetTrain` (a new lit train; `oncoming` stays as the dark shot's stand-in) brakes into Union Station's far platform
   0.8 s after ours stops, its tail at the platform's north end (`MEET_D`) so the cab sees it, and stays until ours has gone.
   The far platform's riders board it at the dissolve (`farBoarders`).
@@ -85,11 +88,17 @@ and the alders' cut.
 |---|---|---|
 | 1 | Remove the "Low Line" label from the minimap (drawn at the north portal's junction, `label("Low Line", ...)` in `assets/cab-ride.js`). | Moot: the next version has no minimap (item 7). |
 | 2 | Left-hand running on the Metra Electric, to match the UP North and UP Northwest. | Decided (2026-11-27): yes, and in the tunnel too (Steven: "Scott didn't say what to do in the tunnel so I presume we must run on the left in the tunnel, too"). Done (2026-11-27): the X1 keeps left the whole way. On the Metra Electric it uses the inner west track (the western pair's island at 59th, 55th-56th-57th and 51st/53rd; the middle island, on its right, from 47th to 18th); the crossover past Chicago/Halsted is gone; door sides flipped at the Metra Electric and tunnel stops, and the 12 "next stop" announcements from 55th-56th-57th to Chicago/Halsted were re-voiced (same voice, checked bit for bit against unchanged clips). |
-| 3 | McCormick Place: add platforms so it's a transfer station. | To do (question: can we?) |
+| 3 | McCormick Place: add platforms so it's a transfer station (Steven, 2026-11-26: "Can you add additional platforms at McCormick Place to make it a transfer station?"). | Announcement done (2026-11-27): Scott's plan does add platforms there, as 18th St hasn't room to be the transfer, so the approach now says "Transfer to Metra Electric District and South Shore Line trains" (build.py; next6 re-voiced, 7.1 s, ending just as the train stops). Platforms modeled (2026-11-27): today's island stays for the X trains; the outer tracks, the Metra Electric's and South Shore's (assumed), each get a side platform with a stair up through the ceiling in the island's style, a lift, signs and waiting riders (too close to the inner tracks for islands; see NOTES, "McCormick Place is a transfer station"). |
 | 4 | The tunnel would carry four lines, not six: fix the "SIX ROUTES" card ("Six CrossTowner routes, X1 to X6, would share this new tunnel") and anything else that says six. | Done (2026-11-26): X1 to X4 run in the tunnel, X5 and X6 through Union Station (Steven); the card now says so. Union Station's announcement already named X5 and X6. Nothing else said six. |
 | 5 | Platform heights: high platforms on the Metra Electric and in the tunnel, low ones on the UP North and UP Northwest (today every platform is `PLAT_UP` = 1.10 m). Real, from Metra's Design Manual rev. 3 (September 2025), section 8.2, table 8-6: high-level (Metra Electric) 4 ft 3.5 in (1.31 m) above top of rail, edge 5 ft 7 in (1.70 m) from the track's centre on straight track; low-level (diesel lines) 8 in (0.20 m; the host railroad may ask for about 9 in), edge 5 ft 6 in (1.68 m), 5 ft 1 in on the inside of curves; side platforms at least 10 ft clear. UP/BNSF's platform guideline also caps platforms beside freight tracks at 8 in. Then the trains need doors for both heights, as the KISS had before its low doors were removed, and the CrossTowner FLIRT's sill must be checked. | To do |
 | 6 | Shorter stops: 30 s (real time) at the stations north of Clybourn (Steven, 2026-11-27; this replaces "Metra Electric dwells to 30 s, except McCormick Place") (today every stop is `DWELL_REAL` = 60 s on the clock, in `cab-ride.js`; it needs a per-stop value, and the clock, the "60-second stop" tag and the ride-time cards, such as 18th to Clybourn, will change with it). | Done (2026-11-27): `realDwellOf` gives the four stops north of Clybourn 30 s on the clock; where a stop is shorter than its time on screen (Rogers Park, shown in full at 8x) the clock slows rather than skipping, and the yellow pill shows each stop's own time ("30-second stop"), only where the dissolve skips. |
 | 7 | The next version has no story cards and no minimap (Steven, 2026-11-27): the page shows the cards beside the video and a map that follows the train. | Ready (2026-11-27): render with `tools/direct-render.mjs --no-cards --no-minimap` (the announcements' captions stay; `--no-captions` drops them too). The opening map and its two cards stay, the map fades instead of shrinking, and a new "A PROPOSAL" card says the line isn't built (Steven agreed with a side agent's note that a film with no cards wouldn't say so). |
+## For v10
+
+| # | Note | Status |
+|---|---|---|
+| 1 | Howard/Clark: the film ends there (Steven, 2026-11-28: "the train should brake into the station and the film should end there"; "add howard clark to the todo for the next version"; "make sure howard/clark gets a chapter in the mp4"). | In the scene (2026-11-28), not yet rendered: `assets/howard-clark.js` is modeled and hooked in; the train brakes in from Rogers Park and stops at 327.8 s; the doors open; "Next stop" and "This is Howard and Clark" are voiced (next19, this19). A sixth ending card, Howard/Clark to the Garfield Park Conservatory (64 vs 49), plays as the train pulls in; the stand there is now 11 s, so the film is 348 s. See NOTES, "The ending at Howard/Clark". At the render: (a) **chapters**: run `node tools/chapters.mjs <v10>.mp4` and mux the `.chapters.txt` in (the command is in the script's header). A dry run on 2026-11-28 gives "Rogers Park" 5:01, "Howard/Clark" 5:23 (323.76 s, 4 s before the stop), "Credits" 5:31. (b) Check the view after Rogers Park isn't dimmed with `--no-cards`, so the arrival shows clearly. (c) Re-export the page's data (`tools/export-web.mjs`, `tools/chapters.mjs --page ../../cabride/data`), whose stop list now ends at Howard/Clark. (d) Raise `MAP_PAST_END` (1000) to about 1300 and re-run `tools/export-route.mjs`, so the page's line reaches the station. (e) Upload the video under a new version name. Trip cards checked against the planner's 8 AM matrix (2026-11-28): Rogers Park to McCormick Place, 63 vs 39, matches; 59th St to Rogers Park was 78 vs 47 and is now 79 vs 49 (the matrix is unchanged since 2026-08-27, so the card was simply off); Foundry Park to Soldier Field, "51 today, 2 transfers", isn't a station-to-station figure (18th to Clybourn is 31 today), so re-check it as a place-to-place trip in the planner. Open: whether the last card should name Howard/Clark (70 vs 49) instead of Rogers Park, and whether to add "Transfer to Red, Purple and Yellow Line trains" to the announcement. |
+| 2 | Start at 63rd (Steven, 2026-11-28: "the next version of the cab ride video should start at 63rd so we can see the woodlawn central model"). Today the opening camera starts almost straight over 63rd St looking north, so neither `assets/station-63rd.js` nor `assets/woodlawn-central.js` is in frame. | To do: the train stands at 63rd as the film opens and calls at 59th; the opening flight shows Woodlawn Central; the cards, captions, voice, rumble, chapters and page data follow. |
 
 ## Later
 
@@ -120,7 +129,9 @@ and the alders' cut.
   mechanical bands are black, not white as this item first said (every photo shows black louvers).
 - Target, Division St and Larrabee St: modeled 2026-11-27 (`assets/target-division.js`, references in
   `refs/target-division/`); in the film since 2026-11-27 (replaces city-wide.js building 33096, OSM way 243831261);
-  awaiting Steven's review.
+  reworked the same day without Google Maps or YoChicago (Steven: "google maps is not an allowed source"): now from
+  PD 1183, the 2019 NAIP aerial (the green roof's beds), the LiDAR, OSM and NBC's 2013 photo; details with no allowed
+  source are plain and marked assumed. Awaiting Steven's review.
 - Solstice on the Park, 1616 E 56th St: modeled 2026-11-27 (`assets/solstice-on-the-park.js`, references in
   `refs/solstice-on-the-park/`); in the film since 2026-11-27; awaiting Steven's review.
 - 875 N Michigan Ave (the old John Hancock Center): modeled and in the film 2026-11-27 (`assets/875-north-michigan.js`,
@@ -129,7 +140,34 @@ and the alders' cut.
   from Wikipedia's "reduced to 285 ft" and a scaled photo).
 - 410 N Elizabeth (PD 1528's first tower): modeled and in the film 2026-11-27 (`assets/elizabeth-410.js`), shown at
   level 7 with a crane, as Steven asked; awaiting his review. The crane's jib is at 60 m in the film (assumed).
+- The Salt Shed, 1357 N Elston Ave: modeled and in the film 2026-11-27 (`assets/salt-shed.js`); awaiting Steven's
+  review. If the building he pointed at was the low tan one with a curved west side between Elston and the tracks,
+  that's United Container, 1350 N Elston (city-wide.js i 27467), not the shed.
 - 1840 N Marcey (Sterling Bay, PD 1605, approved 2025): modeled and in the film 2026-11-27 (`assets/marcey-1840.js`);
   awaiting Steven's review. It's beyond Foundry Park from the line, so it shows from the air more than from the train.
 - Halsted Landing (Onni, 700 W Chicago Ave, PD 1399): its 44-story tower at Chicago and Halsted is approved (Plan
-  Commission, June 2024); not modeled.
+  Commission, June 2024); not modeled. Don't model it yet (Steven, 2026-11-28): it's unclear it will be built, since a
+  Universal horror attraction might go there instead.
+- The Salt Shed, more (Steven, 2026-11-28): the brick building north of the shed with the "SALT SHED" name on it, and
+  the outdoor stage. Model them from openly licensed photos (Wikimedia Commons, Flickr under generous licenses).
+- The 1901 Project (United Center, 1901 W Madison St, PD 522): the United Center, the Music Hall and the West Garage
+  modeled and in the film 2026-11-28 (`assets/project-1901.js`, references in `refs/project-1901/`); awaiting Steven's
+  review. Steven's to-do of 2026-11-28, done the same day: the sidewalks and walkways between the buildings (in the
+  same module), Malcolm X College (`assets/malcolm-x-college.js`) and the Damen Green Line station
+  (`assets/damen-green-line.js`), all three as shareable modules that export to glTF (`tools/export-models.html`).
+  They show only in the hero 360 view, to the south-west, so `tools/web-panos.sh` must be re-run for the page to
+  have them. Not drawn: the South Garage and hotel, phases B to F, trees. Not settled: the gap between the garage and
+  the arena (the landscape plan shows about 21 m, the model 9 to 13 m); the Damen station's heights above the rail
+  (from photographs, no drawing read).
+
+## Open questions (2026-11-27)
+
+- The embankment north of Clybourn: between Armitage and Webster the track bed stands only 2.3-3.7 m above the ground
+  24-60 m out (2017 LiDAR, which keeps the fill the 2022 classifier dropped), but the film raises "Clybourn to Rogers
+  Park" 5.0 m. The streets dip under it (about 5.1 m clear at Elston, 4.6 m at Webster). Lower that stretch? Not changed.
+- Lower the rail bed from the North Branch to Rogers Park (Steven, 2026-11-27: to do). The fill there is +3.3 to +4.1 m
+  above the ground beside it, but the film raises the whole stretch 5.0 m (that's the streets' depth under the rail,
+  as the LiDAR shows the streets dipping). Do it as from Clybourn to Webster: a gentle sag in `EMB` (under 1%) to the
+  measured fill, and dip each street that passes under (`DIPS`, `streetDip`) to its measured depth. The 2022 bare earth
+  drops the fill from the river to Fullerton too; use the 2017 LiDAR (`IL_Cook_DEM_2018`).
+

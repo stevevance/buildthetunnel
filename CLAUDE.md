@@ -116,6 +116,10 @@ the aerial shot, the cab through Union Station, and the Foundry Park → Soldier
 | Render | `node tools/direct-render.mjs --size 4k --output cab-ride-full-route-v<N>.mp4` (`--size` 720 (default), 1080, 2k, 4k; `--start`/`--end` for a clip). `tools/droplet-render.sh` renders 4K on a GPU droplet (`FRAME=1080` to change) |
 | HyperFrames check | `npm run check` |
 
+**Modeling a place for a film** (a building, station, bridge, yard): follow
+`brag-output/2026-11-24-cab-ride-hyde-rogers/MODELING.md`, which covers the tiers and budgets (time, tokens,
+triangles, materials), sources, deliverables, stills, the GLB export, the report and a brief template for subagents.
+
 Scene notes:
 - Underground stations are boxes (`PLAT_*`, `CEIL`), except **Union Station and
   Randolph/Clinton** (`HALLS`), which are tall vaulted halls modeled on Wuhan

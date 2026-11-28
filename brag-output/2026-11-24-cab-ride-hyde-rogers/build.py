@@ -52,16 +52,20 @@ HYPERFRAMES = ["npx", "--yes", "hyperframes@0.9.52"]   # same pinned version as 
 # The macOS system voice. List the installed ones with:  say -v '?'
 VOICE = "Zoe (Enhanced)"
 
-# The stops after 59th, in order: how the announcer says each, what you can change to there, and the side the doors
-# open on (as in assets/cab-ride.js, S.doors: the train keeps to the left-hand track the whole way, so the left, but
-# for the islands from 47th to 18th, which are on its right).
+# The stops after 63rd, where the film opens (since 2026-11-28; before, it opened at 59th), in order: how the announcer
+# says each, what you can change to there, and the side the doors open on (as in assets/cab-ride.js, S.doors: the train
+# keeps to the left-hand track the whole way, so the left, but for the islands from 47th to 18th, which are on its right).
+# (59th's next1/this1 were added with the start at 63rd; the other stops' files moved up one, their audio unchanged.)
 STOPS = [
+    ("59th Street, University of Chicago", "", "left"),
     ("55th, 56th, and 57th Streets", "Transfer to South Shore Line trains.", "left"),
     ("51st and 53rd Streets", "", "left"),
     ("47th Street, Kenwood", "", "right"),
     ("Oakwood Boulevard", "", "right"),
     ("27th Street", "", "right"),
-    ("McCormick Place", "Transfer to South Shore Line trains.", "right"),
+    # (the transfer to the Metra Electric's and the South Shore's own trains is here: Scott's plan adds platforms at
+    # McCormick Place, as 18th St hasn't room for them)
+    ("McCormick Place", "Transfer to Metra Electric District and South Shore Line trains.", "right"),
     ("18th Street", "", "right"),
     ("Roosevelt", "Transfer to Red, Green, and Orange Line trains, and buses to the Museum Campus.", "left"),
     ("Taylor and Clinton", "", "left"),
@@ -69,14 +73,16 @@ STOPS = [
     ("Randolph and Clinton", "Transfer to Green and Pink Line trains, and the A, C, and E lines.", "left"),
     ("Chicago and Halsted", "", "left"),
     ("Division and Elston", "", "left"),
-    ("Clybourn", "Transfer to Union Pacific Northwest trains.", "left"),
+    ("Clybourn", "Transfer to the A and C lines.", "left"),
     ("Addison and Lincoln", "Transfer to Brown Line trains.", "left"),
     ("Ravenswood", "", "left"),
     ("Peterson and Ridge", "", "left"),
     ("Rogers Park", "", "left"),
+    ("Howard and Clark", "", "left"),     # the film's last stop (assets/cab-ride.js, HC)
 ]
 # File name (in assets/audio, without .m4a) -> what is said.
-# next1..next18 play on the approach to each stop, this1..this18 once the doors open (only at the stops shown in full:
+# next1..next20 play on the approach to each stop, this1..this20 once the doors open (only at the stops shown in full,
+# and at the last, Howard/Clark:
 # tools/place-audio.mjs decides).
 ANNOUNCEMENTS = {"welcome": "This is an X1 train to Highland Park."}
 for i, (name, transfer, doors) in enumerate(STOPS, 1):

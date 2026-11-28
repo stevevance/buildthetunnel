@@ -1,0 +1,96 @@
+# Michigan Avenue station (RLE), sources
+
+Model: `assets/rle-michigan.js` (`buildRleMichigan`, `RLE_MICHIGAN_CENTRE`, `rleMichiganSite`).
+
+The CTA's renderings and boards aren't openly licensed, and neither are the Nearmap screenshots, so they are kept in
+`private/` (gitignored). Downloaded November 28, 2026.
+
+## CTA renderings and documents (newest first)
+
+| File in `private/` | What it is | Date | From |
+|---|---|---|---|
+| `cta-20260618_MICHIGAN_STATION_VIS01.jpg` | Aerial view: plaza, station house, red elevator and stair, platforms, bus bays | June 18, 2026 (file name); posted on the renderings page in fall 2026 | https://www.transitchicago.com/assets/1/6/20260618_MICHIGAN_STATION_VIS01.jpg (linked from https://www.transitchicago.com/rle/renderings/) |
+| `cta-20260618_MICHIGAN_STATION_VIS02.jpg` | The plaza from the street, under the guideway (market tents) | June 18, 2026 | same page, `..._VIS02.jpg` |
+| `cta-20260618_MICHIGAN_STATION_VIS03.jpg` | The station house entrance, "Roseland" sign, elevator | June 18, 2026 | same page, `..._VIS03.jpg` |
+| `20260310_RLE-Exhibit-Boards.pdf`, `cta-2026-03-michigan-rendering.jpg` (its p. 5 image) | Construction meeting boards; station house and elevator rendering | March 10, 2026 | https://lapi.transitchicago.com/assets/1/6/20260310_RLE-Exhibit-Boards.pdf |
+| `REF_20260116_RLE-Fall-Station-Meeting-Boards_Rev01.pdf`, `cta-2026-01-michigan-plan-enhancement.jpg`, `cta-2026-01-michigan-aerial-enhancement.jpg` (its p. 6 images) | Station plaza meeting boards: the plaza plan ("S Michigan Avenue enhancement areas", drawn with south at the top) and an aerial view | January 16, 2026 | https://lapi.transitchicago.com/assets/1/6/REF_20260116_RLE-Fall-Station-Meeting-Boards_Rev01.pdf |
+| `cta-PH_20250408_Michigan-Avenue-Station-Aerial-View_Rev0.jpg` | First aerial rendering (used to scale the platform against Michigan Avenue) | April 8, 2025 | https://www.transitchicago.com/assets/1/6/PH_20250408_Michigan-Avenue-Station-Aerial-View_Rev0.jpg |
+| `cta-PH_20250408_Michigan-Avenue-Station-Main-Stationhouse_Rev0.jpg` | First station house rendering | April 8, 2025 | https://www.transitchicago.com/assets/1/6/PH_20250408_Michigan-Avenue-Station-Main-Stationhouse_Rev0.jpg |
+| `REF_20250820_RLE-Fall_Newsletter_Rev13.pdf` | Newsletter; its renderings are the 2025 ones | August 20, 2025 | https://www.transitchicago.com/assets/1/6/REF_20250820_RLE-Fall_Newsletter_Rev13.pdf |
+
+All of these are from the CTA's own site; no news-site or chicago-l.org copies were needed. The renderings page has no
+Michigan Avenue images newer than the June 18, 2026 set. The 2026 renderings agree with the 2025 ones on the station
+(elevated, two side platforms under one canopy, station house under the guideway west of Michigan Avenue, red
+elevator towers and red stair enclosures); the 2026 ones add the plaza design (pavers, planters, seating, "Roseland"
+sign) and the bus shelters.
+
+## Site
+
+| File | What | Date |
+|---|---|---|
+| `private/nearmap-vertical-z19.png` | Nearmap vertical, Cook County's public viewer (maps.cookcountyil.gov/nearmapOpenlayers), centred on stations_cta gid 150. The viewer draws in plain lon/lat, so the picture is stretched 1.34 times east-west | the default (newest) survey, 2026-03-09 or later; the date was not read off the screen |
+
+- OpenStreetMap, November 28, 2026, through the Chicago Cityscape CLI (`cli/overpass.php`): the RLE as
+  `railway=construction` way 1524103124 (the guideway's centre line here; ways 1125364745 and 1524103130-34 are parallel
+  lines southeast of Michigan Avenue), the UP Villa Grove Subdivision (ways 58060389, 58064707 and the bridges over
+  Michigan Avenue), South Michigan Avenue (way 33834704, 1323985093-95), East Kensington Avenue (way 24094436). No
+  OpenStreetMap building lies inside `rleMichiganSite()`.
+- Chicago Cityscape `stations_cta` gid 150, "Michigan Avenue (RLE, proposed)", -87.620691, 41.683118 (on the UP, 45 m
+  south-southwest of the model's centre); the repo's RLE GTFS stop "Michigan (116th)", -87.620805, 41.683017.
+- Ground: 2022 Cook County LiDAR, ISGS IL_Cook_DTM_2022 (bare earth): 184.0 m NAVD88 at the centre, 183.3 m on Michigan
+  Avenue under the guideway, 184.5 m at the bus bays, 182.5 m east of Michigan Avenue by the UP.
+
+## Version 2 (November 28, 2026): rebuilt from the RLE parts kit and CTA's drawings
+
+The model is now built from `assets/rle-kit.js` (guideway, piers, track, platforms, double canopy, towers, stairs,
+stationhouse, furniture, trees, people, buses, a 7000-series train) with the dimensions below. The site (streets, the
+new street, the plaza and its paving, the "Roseland" sign, the utility building, the fascia roundel) is still the module's
+own.
+
+### Dimensions
+
+| What | Value used | Source |
+|---|---|---|
+| Top of rail above the ground | 8.45 m, flat (the model stands on flat ground) | FEIS (Aug. 2022) App. F, CT-1017/CT-1018 profile: 8.02-8.96 m across the station, 8.44 m over Michigan Ave (`../rle/dimensions.json`) |
+| Girder depth, clearance | 2.29 m from top of rail to soffit, so 6.16 m clear | 2015 DEIS typical section (+-7'-6"), FEIS App. F part 2 p49 |
+| Span over Michigan Ave | 85 ft (25.9 m), centred on the street at the track centre line; every station and approach pier at the same spacing | 2015 DEIS p49 |
+| Track centres | 3.96 m (13 ft) through the station | FEIS between-station spacing; used because the renderings show side platforms (the drawings' 10.71 m spread is for an island) |
+| Station deck | 15.9 m wide (two 4.2 m platforms 1.55 m from track centre); approaches 9.2 m | fits the FEIS's ~16 m deck at stations and 30'-0" (9.2 m) between |
+| Stationhouse | 41.5 x 15 x 5 m | length: FEIS CT-1017, 136 ft (160 ft in the 2021 SEA); depth and height assumed |
+| Platform height | 1.1 m above top of rail | assumed; no drawing gives it |
+| Platforms | 120 m (holds 8 cars), from 67.5 m NW to 52.5 m SE of the centre | assumed length; ends placed from the 2025 aerial (the auxiliary stair lands at the SE end) |
+| Canopy | 102 m long, 4.2 m clear over the platforms, one roof over both platforms and tracks | from the renderings (VIS02 for the height) |
+
+The FEIS puts the stationhouse at 163+89 to 165+25 and Michigan Avenue at about 165+35, i.e. ending at the street, and the
+auxiliary entrance 38-73 m southeast of it. The renderings put the stationhouse's southeast end about 25 m short of
+Michigan Avenue, with the red tower near its northwest end, and the auxiliary stair just east of the street; the model
+follows the renderings.
+
+### Platform layout: side platforms under one canopy
+
+- April 2025 aerial: people stand on the near platform right behind the railing at the deck's edge, with a train
+  behind them; one blue-grey roof, a single plane with one fascia line, covers both platforms and the train; the far
+  tower's top shows above it.
+- VIS01 (June 2026): the near railing sits on the deck's edge, with the canopy columns just inside it; "Michigan Ave"
+  signs and the far tower's top on the far side; one roof.
+- VIS02: from the plaza the roof's underside runs back unbroken from the near fascia over both tracks (no sky between
+  two roofs).
+- March 2026 board: the near platform's railing and canopy columns on the deck's edge, over the stationhouse.
+- So, unlike 103rd (two canopies at different heights), Michigan has side platforms under one double canopy.
+
+### Camera matches (scratchpad `rle/michigan-v2/views.json`, station frame [X, Z, y])
+
+| Rendering | Camera | Target | Vertical FOV |
+|---|---|---|---|
+| April 2025 aerial | [-2, -140, 36] | [2, 0, 4] | 34 |
+| VIS01 | [-6, -60, 18] | [-25, -5, 3] | 40 |
+| VIS02 | [-25, -36, 1.7] | [-25, 0, 7.5] | 52 |
+| VIS03 | [2, -18, 1.6] | [-24, -8, 4] | 50 |
+| March 2026 board | [-2, -24, 1.8] | [-20, -6, 7.5] | 58 |
+
+What moved because of them: the tower and main stair 16 m northwest (the stair's foot is beside the tower and it rises
+to the northwest, the reverse of version 1), the stationhouse to the tower's southeast, the canopy 6 m northwest.
+
+Not resolved: VIS02 shows open space under the deck southeast of the tower (version 2 has the stationhouse there, as
+VIS01, VIS03 and the board show); the renderings' stairs have intermediate landings (the kit's stair has one flight);
+the plaza is deeper in the model than in VIS01; the canopy's red accent lines (VIS02) aren't drawn.

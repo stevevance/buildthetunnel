@@ -174,7 +174,7 @@ for (const b of boxes) {
     if (!e.geometry || seenRail.has(e.id) || e.tags.tunnel === "yes") continue;
     seenRail.add(e.id);
     const p = e.geometry.map((q) => proj([q.lon, q.lat]));
-    if (p.some(inArea)) rails.push({ p: p.flatMap((q) => q.map(r1)), ...(e.tags.service ? { s: 1 } : {}) });
+    if (p.some(inArea)) rails.push({ p: p.flatMap((q) => q.map(r1)), ...(e.tags.service ? { s: 1 } : {}), ...(e.tags.electrified && e.tags.electrified !== "no" ? { e: 1 } : {}) });   // (e: under the wires)
   }
 }
 

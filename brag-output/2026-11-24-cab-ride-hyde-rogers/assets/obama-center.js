@@ -7,9 +7,9 @@
 //     the Forum 1434240395; the Library 1531754627 and its roof garden 1528631087; the Nancy Pelosi Garden Pavilion
 //     1510607941; Home Court 1463249421 and its Main Court 1531768697; the Woman's Garden 1530944181; the Great Lawn
 //     1510670285; the plaza is the gap OSM leaves between the Museum, the Forum, the Library and the street).
-//   - Heights: Planned Development 1409 as revised February 10, 2021 (sheets PD-07.1 to 07.8 in the 2023 minor-change file,
-//     gisapps.chicago.gov/gisimages/zoning_pds/PD1409.pdf): the Museum 219 ft to its roof (the 2018 approval allowed 235 ft;
-//     the Foundation and the architects say 225 ft, which must be to the top of the letter screen), the Forum 22 ft, the
+//   - Heights: Planned Development 1409 as revised February 10, 2021 (sheets PD-07.1 to 07.8 in the April 29, 2021
+//     minor-change section of gisapps.chicago.gov/gisimages/zoning_pds/PD1409.pdf): the Museum 219 ft to its roof (the 2018
+//     approval allowed 235 ft; ASCE gives a "225-foot main tower", which must be to the top of the letter screen), the Forum 22 ft, the
 //     Library 36 ft, the Program, Athletic and Activity Center ("Home Court") 50 ft at most.
 //   - The Museum's shape: the PD's four elevations at 1" = 50', which show every face widest about 83 ft up (the
 //     "representative tower level plan" is 120 ft square) and leaning in to about 97 ft at the roof and 105-109 ft at the
@@ -19,12 +19,13 @@
 //     458 letters 4 ft 4 in tall (Pentagram; the Foundation says 5 ft), cast in concrete, wrapping the upper south-west corner,
 //     two elevations each about 84 ft tall and 67 ft wide (ASCE Civil Engineering Source, June 8, 2026). The words are the
 //     Foundation's (obama.org/visit/museum/exterior), split into the 19 lines the photographs show.
-//   - The stone: heavily figured grey granite in courses about 9 ft 4 in tall (ASCE). The ribbed bas-relief at the south-east
+//   - The stone: heavily figured grey granite, most pieces 9 ft 4 in tall (ASCE), drawn as courses of that height. The ribbed bas-relief at the south-east
 //     corner, the frosted light-box slot over the plaza entrance and the punched windows are placed from the photographs.
 //   - Cook County's 2022 LiDAR predates the buildings (that spring the site was an excavation), so nothing here is measured.
 //   Assumed: the Forum's and the Library's glass walls, roof slabs and planted roofs; the terrace over the parking structure
 //   (2.5 m) that carries the vegetable garden and the garden pavilion; Home Court as a 15 m gymnasium box in metal panels
 //   beside an 8 m masonry wing; the trees (a grove along Stony Island, a ring round the Woman's Garden, the lawn's edges).
+//   Reference images: refs/obama-center/SOURCES.md
 //
 //   import * as THREE from "three";
 //   import { buildObamaCenter } from "./obama-center.js";

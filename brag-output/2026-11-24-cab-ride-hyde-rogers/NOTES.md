@@ -16,7 +16,7 @@ v19) on 2026-11-24. It has its **own diverged copy** of `assets/cab-ride.js`, so
 | South junction | The rendering the main film already has |
 | Other trains | CrossTowner double-deckers (a four-car KISS) on the Metra Electric, the UP North and in the tunnel; a FLIRT like ours on the South Shore's track at 27th |
 | Audio | v19's train sound and announcements, plus a house music bed (laerlooper) |
-| Ending | 78 min today vs 47 with CrossTowner; one seat instead of Metra Electric + walk + Red Line; UChicago to Loyola; jobs reached (LODES) |
+| Ending | 79 min today vs 49 with CrossTowner (Trip Planner, updated 2026-11-28 from 78 vs 47); one seat instead of Metra Electric + walk + Red Line; UChicago to Loyola; jobs reached (LODES) |
 
 Trip times are the planner matrix's, 8 AM, station to station (`planner/data/matrix/{today,scenario}/0800/`).
 Today: ME to Museum Campus, 10-min walk, Red Line Roosevelt to Morse. CrossTowner: X1 from 59th, no transfer.
@@ -105,9 +105,9 @@ Today: ME to Museum Campus, 10-min walk, Red Line Roosevelt to Morse. CrossTowne
      speaks them. `tools/place-audio.mjs` places them by each stop's own dwell: the full sequence at the four full
      stops; at the rest the door chimes and "Next stop…", without its pre-chime where the run is too short.
    - Cards: the Obama Center (59th), the Metra Electric (51st/53rd), "Into the tunnel" (18th), "On the left"
-     (Ravenswood), and the ending, under a dimmed view as the train pulls out of Rogers Park (`REVEAL_TAIL` 18 s):
-     78 vs 47 min, one seat, campus to campus, 155,000 more jobs, then "Plan your own trip". The track and city run
-     on 2.6 km past Rogers Park for it.
+     (Ravenswood), and the ending, under a dimmed view from Rogers Park to the stop at Howard/Clark (see "The ending at
+     Howard/Clark" below; it was once `REVEAL_TAIL`, the train running on past Rogers Park):
+     79 vs 49 min (was 78 vs 47 until 2026-11-28), one seat, campus to campus, 155,000 more jobs, then "Plan your own trip".
    - Jobs: `analysis/r5r_jobs_59th.R` (LODES 2023, 8 AM, from 59th St): within 60 min 1,122,206 today, 1,277,235
      with CrossTowner (+155,029, +13.8%); within 45 min +122,605. In `analysis/results/jobs_access_59th.csv`.
    - Minimap: rebuilt for the whole ride (`tools/minimap/README.md`); `tools/minimap/via-cityscape.py` sends the
@@ -146,11 +146,30 @@ profile; `GAPS` puts a plate-girder bridge wherever a street (not a service road
 | UP North, Chicago/Halsted | at grade, under the Chicago Ave and Halsted St viaducts (the LiDAR's ~6 m there is the viaducts, not the track) | 0 |
 | Division/Elston, North Ave | Division 4.4 m, North 4.2 m | rises to 4.4 m |
 | Clybourn to Rogers Park | Ashland 5.5 m; Sunnyside-Winnemac 4.4-5.7 m; fill +3.3 to +4.1 m | 5.0 m |
+| Armitage to Webster (within the above) | 2017 LiDAR: fill +3.9 m just past Armitage, +3.2 to +3.5 m to Elston, +2.4 to +3.0 m from Elston to 100 m short of Webster, +3.1 to +3.2 m near Webster; rail to street: Armitage 4.65 m, Elston 5.2 m, Webster 4.5 m | sags to 3.0 m midway (`EMB_SAG`); Armitage and Webster 4.7 m; Elston dips 2.0 m (`DIPS`) |
 
-North of Clybourn (Armitage to Webster, about 500 m) the LiDAR's bare-earth model reads 3-6 m below the track, as if
-the ground were open, but Street View shows solid embankment there: the classifier evidently dropped the fill. It is
-drawn as embankment, with bridges at Armitage, Elston and Webster. Check views: `tools/stills.mjs <dir> p9@<stop>` / `p10@` (from the street under the
-nearest bridge, east / west), `p11@` / `p12@` (from above, east / west); `p13@0` / `p14@0` (Clybourn to the river: from the street, from above).
+North of Clybourn (Armitage to Webster, about 500 m) the 2022 LiDAR's bare-earth model reads 2-4 m below the track, as
+if the ground were open, but the 2017 LiDAR's bare earth (ISGS `IL_Cook_DEM_2018`) keeps the bed at 183.0-183.8 m (lowest,
+183.0, from just south of Elston to 100 m north of it), level with the 2022 surface model, and dips only at the bridges; its
+cross-sections between the streets show a solid bank (near-vertical on the west, likely a retaining wall; steep on the east,
+about 1:1). So the 2022 classifier dropped the fill (it does the same from the river to Fullerton). The fill there is lower
+than the film's 5.0 m: 2.4-3.9 m above the ground 24-60 m to either side (cross-sections at 130, 165, 200, 290, 330, 370, 410,
+450 and 480 m past the Clybourn stop). So `EMB` sags by `EMB_SAG` (2 m) to 3.0 m midway (about 305 m past the stop), easing
+down from the end of Clybourn's platforms (30 m past) and back up to 5.0 m 580 m past, before the Deering Bridge (591 m), at
+no more than 1% (`graded`). That 1% limit, between the platforms and the Deering Bridge, keeps the bed 0.5-1.3 m above the
+measured fill near Armitage and from Elston to Webster, and puts its low point about 80 m south of the real one; at Armitage
+and Webster it leaves the bed 4.7 m over the street, close to the rail-to-street depths measured there (4.65 m and 4.5 m),
+so those streets stay flat. Elston, 5.2 m under the rail, dips 2.0 m (`DIPS`, `streetDip`): level for 33 m from the middle of
+its bridge, easing back to street level over 45 m, with a 2.5 m sidewalk and a low wall each side; the ground and the
+railway's floor are cut away over the dip by the stencil (ref 2; the river uses 1), and the bridge's abutments reach down to
+it. The dip is round the bridge, so nearby streets that run into it (Ashland, near the Elston intersection) dip with it. Under
+the girders (deck 1.3 m) Elston clears about 3.9 m, Armitage 3.4 m, Webster 3.4 m; OpenStreetMap's posted clearances are
+13'6" (4.1 m), 13'10" (4.2 m) and 12'2" (3.7 m). From the river to Rogers Park the fill is +3.3 to +4.1 m, also less than
+the film's 5.0 m (the 5.0 m matches the streets' depth under the rail, not the fill), but that stretch is left as it is.
+Check views: `tools/stills.mjs <dir> p9@<stop>` / `p10@` (from the street under the nearest bridge, east / west), `p11@` /
+`p12@` (from above, east / west); `p13@7` / `p14@7` (Clybourn to the river: from the street, from above). For Elston:
+`v17841.5,30,1.2,17896.4,0,1.5` / `v17951.4,-30,1.2,17896.4,0,1.5` (down the dip from the east / west) and
+`v17836.4,70,45,17936.4,0,3.2` / `v17836.4,-70,45,17936.4,0,3.2` (from above).
 
 ## Shareable modules
 
@@ -192,6 +211,35 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
   the street under Chicago Ave; 734 N Halsted and 825 W Chicago Ave (7 storeys) come within the cleared corridor but
   are 11.5 and 13.4 m from the line, clear of the platforms, so they are kept (`KEPT`); the UP North join tightens from
   305 m to 287 m; the timing moves by 0.03 s.
+- **The Ohio St feeder** (`assets/ohio-feeder.js`, `buildOhioFeeder`, `ohioFeederSite`, `OHIO_FEEDER_CENTRE`; modeled by
+  a subagent): the ramp between the Kennedy and Ohio/Ontario Sts, over the old C&NW yard, the CrossTowner's north portal
+  (which opens under its west end), the North Branch and Kingsbury St. OSM's city data has no motorway links, so
+  before this there was nothing here but the flat emergency road between the two roadways (now skipped in the street
+  loop). One structure carries both directions: two three-lane roadways with a barrier between, 26 m over the
+  parapets; east of the bridge they part, eastbound down to Ohio St, westbound up from Ontario St at Orleans (both
+  modeled).
+  - Heights: the 2022 LiDAR, profiles along both roadways and three cross-sections (`refs/ohio-feeder/`). Street grade
+    179.5 m west of the river, 180.9 m east. The deck rises from grade just east of the UP North's bridge (which carries
+    the railroad over the feeder) up a walled fill at 4.4% to the west abutment (6.4 m), 7.8 m over the portal,
+    10.9 m at the crest over the river (15.4 m over the water), 5 m at the east abutment, then down to grade at Orleans.
+    Abutments where the DTM steps: -87.64477 and -87.63928. The river span re-checked across mid-river (-87.6420): deck
+    190.9-191.0 m over its whole width, water 175.6 m; the bascule's leaves were down (no high readings).
+  - Clearances: the girders' underside is 5.5 m above the ground over the portal; the trench's walls, wires and frames
+    are all below ground there, and no bent stands within 18 m of the line (the first span, 68 m, clears the line and
+    the yard tracks). Checked from the trench looking back at the portal.
+  - The cut, west of the UP North (Steven, 2026-11-28): from the UP North's bridge (not in the film: its tracks end at the
+    junction, so nothing floats) under Halsted St and Milwaukee Ave to -87.6503, where it's brought up to the film's
+    ground by the Kennedy (the real one runs on down into the Kennedy's trench; not drawn). The road at its LiDAR depth
+    below the street beside it: 6.1 m under Halsted's deck (road 175.9 m, deck 182.15), 6.4 m under Milwaukee's (175.6,
+    182.0-182.2), 6.7 m at the lowest between them (174.3, ground ~181); vertical walls 15 m south and 18 m north of the
+    middle (the south wall is vertical in the LiDAR; the north side is really a slope), a parapet and rail on each.
+    The cut's outline is written into the stencil (ref 2, as the streets' dips under the UP North are), so the ground
+    and parks aren't drawn over it; the streets still are, so the film's Halsted and Milwaukee stay at street level and
+    the module adds their bridges under them (1.3 m slab with girders, sidewalks, parapets and rails, 22 m wide).
+    Cross-sections at -87.6474, -87.6482, -87.6490, -87.6500 and along both streets: `refs/ohio-feeder/lidar-*.csv`.
+  - Assumed: where the bents stand (about 30 m apart, kept off the tracks, the trench, Kingsbury St and the river; the
+    real piers are hidden under the deck in the aerials and the LiDAR), the columns, cap beams, girders (2 m) and their
+    colour, the parapet and rail, and the lane paint. OSM tags the river span movable (a bascule); it's drawn fixed.
 - **Museum Park** (`assets/museum-park.js`, `buildMuseumPark`): the towers south of Grant Park, west of the south portal:
   NEMA, One Museum Park, The Grant, Museum Tower, Museum Pointe, Museum Park Towers 1 and 2 and Sky55, from OSM's
   footprints and parts. `museumParkSite` gives one outline per footprint, and OSM's buildings inside them are cleared.
@@ -248,6 +296,24 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
   trimmed 37827/37898); the Fairgrounds' lawn and fence, the stage (canopy on four truss towers, "SALTSHED" fascia,
   line arrays) and two lighting towers. The stage's place and design and the sign's letters are assumed: no openly
   licensed photo of either, and no post-2022 aerial (Cook County 2025 timed out). Stills 10-18 on the Desktop.
+- **The Blue Line's island entrance at Chicago/Milwaukee/Ogden** (`assets/chicago-blue-entrance.js`,
+  `buildChicagoBlueEntrance`, `chicagoBlueEntranceSite`): the "Your New Blue" entry kiosk (installed February 2020,
+  Chicago-L.org) over the stairway from the traffic island down to the Chicago station's mezzanine, in place of
+  city-wide.js i 9491, a 6 m white box with windows (Steven, 2026-11-27: "actually the blue line subway staircase").
+  7.9 x 2.5 m and 3.5 m to its flat roof (the 2022 LiDAR), its long side along Milwaukee Ave: steel posts, brushed-steel
+  panels to 1 m, glass to the roof, a dark fascia with "Chicago" / "Blue Line" signs, the stair opening and its granite
+  treads, open at the north-west end (assumed), a blue roundel. Colors, signs and the open end are from CTA's rendering
+  of the same kiosk type at Grand, not a photograph of this one (none allowed was found): want checking. It shows in
+  the hero 360 view (south face, about 820 m off, 25 degrees down).
+  The same module draws the other four kiosks of the same type (`buildBlueLineKiosks`, `blueLineKiosksSite`, the list in
+  `BLUE_LINE_KIOSKS`; Steven, 2026-11-28): Chicago's north stairway (north side of Chicago Ave, in place of i 9492) and
+  west one (south-west corner, i 9493), and Grand's three (Halsted St north of Grand, i 9490; north side of Grand, i 9488;
+  south side, i 9489). All 3.4-3.5 m tall and 8.0-8.4 x 2.5 m in the 2022 LiDAR, square to the street grid; placed from
+  the LiDAR, the OSM subway_entrance nodes and Nearmap's vertical of 2026-03-09 (refs/chicago-blue-entrance/private/).
+  Open ends assumed at the end by each OSM node, away from the intersection. Two things to check: Nearmap shows the
+  roofs blue (the model's are gray, the island's kept as first built), and by the same node rule the island kiosk would
+  open to the south-east, not the north-west. Grand doesn't show in the hero frame (217.03 s).
+  References in refs/chicago-blue-entrance/ (Nearmap's in private/).
 - **1840 N Marcey** (`assets/marcey-1840.js`, `buildMarcey1840`): Sterling Bay's two towers by Solomon Cordwell Buenz
   (PD 1605; Plan Commission June 20, 2024; passed by the City Council, scaled back, July 16, 2025; not started), on the
   strip between Marcey, Kingsbury, Clifton and Wisconsin, about 690 m east of the UP North beyond Foundry Park: A, 19
@@ -289,16 +355,183 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
   past the stop): the plain curve had cut the corner by up to 14.7 m and put the track through Prairie's silos. The
   line is 5 m shorter; every later stop arrives 0.02 s earlier. The assumed extra track 10.5 m east of ours ends 100 m
   past the stop, short of the silos.
+- **The 1901 Project** (`assets/project-1901.js`, `buildProject1901`, `project1901Site`, `PROJECT_1901_CENTRE`; 2026-11-28):
+  the United Center as it stands and the first two buildings of the development planned on its parking lots (United
+  Center Joint Venture, the Reinsdorf and Wirtz families; RIOS; Planned Development 522 as amended: Plan Commission
+  January 16, 2025, City Council February 19, 2025; 9,463 homes, 1,309 hotel rooms, 660 ft at the tallest, six subareas
+  estimated to open from 2028 (A) to 2040 (F); Phase 1 broke ground June 3, 2026). Steven, 2026-11-28: only the arena,
+  the Music Hall and the West Garage are drawn for now; and, later that day, "the sidewalks and walkways between
+  buildings". The South Garage and its hotel and phases B to F are not; the module's header lists them, and
+  `refs/project-1901/private/` keeps the Plan Commission deck's massing slides for when they are wanted.
+  - The Music Hall (Damen Ave, Monroe St to Adams St; 6,000 seats) and the West Garage (Damen Ave, Madison St to Monroe
+    St) follow the City's file for PD 522 (`PD522.pdf`), which has two minor changes since the ordinance: May 28, 2026
+    (RIOS's sheets revised April 21: the garage lost its rooftop park, the hall moved 50 ft east, both redesigned) and
+    September 24, 2026 (a new site plan and landscape roof plan). The January 2025 deck's designs are superseded.
+    - Music Hall: 135 x 118 m (OSM's construction outline, which matches the City's plans to 1-2 m); a 19 ft
+      brick-framed base with storefronts, a planted terrace on it along the north and west with the stair up from
+      Monroe St, a 39 ft tier, the hall to 78 ft 6 in (23.9 m) and a 66 ft east block, in dark bronze metal panels.
+    - West Garage: 88 x 103 m, two levels and parking on the roof (29 ft; fascia about 32 ft), dark brick with
+      storefronts facing the arena and the park, a dark green stair core to 47 ft. OSM's outline stops 21 m short of
+      Madison St; both City plans carry the building to a 10 ft setback there, so the plans are followed.
+  - The United Center: OSM's footprint, atrium and office building; heights from the 2022 LiDAR (roof crown 42.3 m,
+    eaves 31-33 m, corner blocks 23.9 m, atrium 21.5 m, office building 25.9 m); the look from two Commons photographs.
+    It replaces a flat 28.8 m box with windows on every side (city-wide.js i 1262), and the atrium and office building
+    as 6 m boxes (i 34447, 38346). Also cleared: OSM's two construction outlines (i 38149, 38425) and site offices
+    (i 37745, 37844), all drawn as 6 m boxes, and three small boxes by the arena (i 34444-34446).
+  - The ground (section 4 of the module, at y = 0.06, over the film's streets and lawns at 0.02): concrete sidewalks on
+    Damen Ave, Madison St, Adams St and Wood St, each from the film's curb to the buildings' line (so wider than the
+    real ones: the film's streets are narrower); pavers for the walk between the garage and the arena, the park and
+    plaza between the garage and the Music Hall, the Monroe St corridor along the arena's south side to Honore St, the
+    walk east of the Music Hall and the atrium's forecourts; the West Park beside Damen Ave as four lawns; planters;
+    planting strips along the curbs. What is paved, planted or lawn is from the September 2026 landscape roof plan; the
+    planters' and lawns' shapes are plain rectangles (the plan's are free-form). East and south of the office building
+    the walks keep clear of the lawns the film already draws from OSM. Not settled: the plan shows about 21 m between
+    the garage and the arena; the model has 9 to 13 m (garage from the plan, arena from OSM).
+  - Where it shows: in none of the film's aerial frames that were compared (the cab's own views and the opening shot
+    were not compared: the site is 2.7 km or more to one side of the line). The site is 3.08 km from the hero shot's camera at bearing 215 degrees
+    (south-west), and that shot looks south-east (153 degrees); frames compared with and without the module every 2 s
+    through the Chicago/Halsted aerial (195.5-219.1 s) and in the south portal and Webster Ave shots are identical.
+    It shows in the web page's hero 360 view, to the south-west, 6.7 degrees below the horizon, so
+    `tools/web-panos.sh` must be re-run for the page to have it. There is no outside shot near Union Station or
+    Randolph/Clinton (the train is in the tunnel). The free camera (`view`) cuts off at 2 km (`previewCam`'s far
+    plane), so it can't see the site from over the line; the check views stand 1.1 km west of it.
+  - Assumed: the hall's north-south extents where the elevations don't dimension them, its 7 m chamfers, which roofs
+    are planted, the stair as ten steps; the garage's 8.8 m bays, its cores' sizes, the roof's stall lines; the arena's
+    window bays (20 m apart), doors and sign sizes. No trees, people or cars. 2,136 triangles, 27 draw calls.
+  - Previews: `previews/project-1901/` (`before/` and `after/`: the hero frame, the hero 360 view, four views of the
+    site, two aerials from 1.1 km west of Union Station and Randolph/Clinton and one of the whole neighborhood from the
+    south-east; `model/`: the module alone; `pano-hero-southwest-before-after.png`: the hero 360 view toward the
+    three models, cut by `pano-crop.py` from 4096 px cube maps; `stills-before.mjs` and `cubemap-before.mjs`: copies of
+    `tools/stills.mjs` and `tools/cubemap.mjs` serving empty stand-ins for the modules named in `STUB`, for the before
+    views). The `after/` views were redrawn with the ground and the two neighbors below. References:
+    `refs/project-1901/SOURCES.md`.
+- **Malcolm X College** (`assets/malcolm-x-college.js`, `buildMalcolmXCollege`, `malcolmXCollegeSite`,
+  `MALCOLM_X_COLLEGE_CENTRE`; 2026-11-28, Steven: "also model malcolm x college and the damen green line station, which
+  are nearby"; modeled by a subagent, 15 minutes): the City Colleges' campus at 1900 W Jackson Blvd, across Adams St
+  from the Music Hall (CannonDesign, design architect; Moody Nolan, architect of record; opened January 2016), as a
+  massing model with its roofs and main facades. Every height is from the 2022 LiDAR: the tower 68.5 x 25.5 m and
+  40.0 m, the Jackson Blvd bar 100 x 25 m and 20.0 m (turned 12 degrees off the grid), the wings 5 to 20 m, the garage
+  136 x 39.5 m and 17.3 m. OSM has the college as one outline (way 388287815; garage 398847067); the split into parts
+  is from the LiDAR, the roofs from the NAIP aerial, the facades from two Commons photographs. Its sidewalks and
+  plazas are at their real places, so bare ground shows between them and the film's narrower streets. Replaces
+  city-wide.js i 33453 and i 33459 (6 m boxes); the church on Adams St (i 4771) stays. Assumed: the facades no
+  photograph shows (the north sides, the garage), floor heights, the walks' widths; the credits are from search
+  results. 262 triangles, 20 materials. The module's header has the rest. Previews: `previews/malcolm-x-college/`.
+  References: `refs/malcolm-x-college/SOURCES.md` (all open).
+- **Damen station, Green Line** (`assets/damen-green-line.js`, `buildDamenGreenLine`, `damenGreenLineSite`,
+  `DAMEN_GREEN_LINE_CENTRE`; 2026-11-28; modeled by a subagent, 13 minutes): the CTA's infill station at Lake St and
+  Damen Ave (a CDOT project designed by Perkins&Will, built by F.H. Paschen; opened August 5, 2024), with 332 m of
+  the Lake St elevated structure, since the film draws no Lake St "L": under the station and 100 m beyond each end of
+  the platforms, cut clean. Drawn: the structure (top of rail 6.5 m, a bent every 15 m), two side platforms 132 m
+  long under glass canopies, the glass station house (12 x 37 m, 10.2 m) with its lift tower, the green truss bridge,
+  the north tower (20.6 m), the plaza and walks. The plan is OSM's (relation 17911266 and the station's own ways); the
+  structure's height is the 2022 LiDAR's. The station was built after the LiDAR flight, so every height above the
+  rail is from CTA's platform height and the proportions in seven Commons photographs; no drawing was read. No CTA
+  emblem is drawn; signs say "Damen". Replaces five 6 m boxes that are the station's own OSM objects (city-wide.js
+  i 37085-37088, 38385). Assumed: the bents' spacing, the canopies', bridge's and towers' heights, the north tower's
+  plan. 1,876 triangles, 21 materials. The module's header has the rest. Previews: `previews/damen-green-line/`.
+  References: `refs/damen-green-line/SOURCES.md` (all open).
+- Where the three show (United Center and the 1901 Project, Malcolm X College, Damen): in no film frame that was
+  compared with and without them (2, 6, 10, 109, 110.5, 196 to 216 every 4 s, 217.03 and 244.5 s: all identical), and
+  in the hero 360 view to the south-west: Malcolm X College at bearing 213 degrees (3.33 km), the United Center 215
+  (3.08 km), Damen 225 (2.87 km), all 6 to 7 degrees below the horizon. `tools/web-panos.sh` has not been re-run.
+  All three are registered in `tools/export-models.html` and export to `exports/<name>.glb`; each GLB, with a JSON
+  sidecar (origin, ground elevation, axes, counts), is also in `~/Desktop/model-previews-2026-11-26/<slug>/`.
+  MODELING.md hooks a model only if it is in view in a frame: these three are in view only in the 360 view, and
+  are hooked so the page's 360 view has them (Steven's brief for the 1901 Project asked for the hook).
+- **Fifth Third Arena, now the Blackhawks Ice Center** (`assets/fifth-third-arena.js`, `buildFifthThirdArena`,
+  `fifthThirdArenaSite`, `FIFTH_THIRD_ARENA_CENTRE`; 2026-11-28, Steven: "model the 5/3rd arena, too"; subagent, ~20
+  min): 1801 W Jackson Blvd, south of Malcolm X College; the 2017 arena plus its 2026 expansion to the west (Generator
+  Studio; two rinks, USG Arena and Rink 3; open March 2026), OSM's outline (way 556094621, which has the expansion).
+  - Original arena from the 2022 LiDAR: roof 12.8 m, north and east bands 10.7/10.9 m, green-roofed east wing 4.9 m,
+    core 10.8 m, entrance canopy 3.95 m. The expansion postdates the LiDAR: 52 ft (15.85 m) over USG Arena and 44 ft
+    (13.4 m) by the old arena, from press reports of the 2023 application; the step's place, the 5.5 m brick base, the
+    entrance pavilion's heights and the steel trellis are assumed from Daniel Schell's 2025 photos and the rendering.
+  - Signs read "BLACKHAWKS ICE CENTER / PRESENTED BY FIFTH THIRD BANK" (the January 2026 name), on the north and west
+    walls (placement assumed; no emblem). Lots: OSM's east lot, the drives, an assumed west lot; stall lines assumed.
+  - Replaces city-wide.js i 33860 (a 6 m box). Not in any film frame (by the 1901 Project's checks: bearing about 210
+    degrees, 3.4 km from the hero camera); in the hero 360 view, so `tools/web-panos.sh` must be re-run. Not checked
+    in the film or exported to GLB yet. 16 materials, 17 draw calls, about 4,500 triangles (estimated, not counted). Stills: `~/Desktop/model-previews-2026-11-26/fifth-third-arena/`.
+    References: `refs/fifth-third-arena/SOURCES.md` (no open photos exist; the rest is in `private/`).
 - `node tools/model-views.mjs <out-dir> <module> <builder> [--centre NAME] <views>` draws any of these modules alone.
+- RLE parts kit v3 (`assets/rle-kit.js`, 2026-11-28): lighter and closer to CTA's renderings, for all four RLE stations.
+  Each station drops from about 560,000 to 145,000-215,000 triangles and from about 200 to 55-64 materials. How: people.js
+  gets a THREE with fewer round segments (about 1,600 triangles a person; `rleKit({ peopleDetail: "full" })` undoes
+  it); `crowd()`, `trees()` and `bake()` merge people (vertex colours, one matcap) and crowns (one mesh per leaf colour);
+  the small signs share one 2,048 px atlas (`K.labels.*`; `K.signs.*` still make materials); look-alike materials share
+  one. New: hammerhead piers (a bell, a deep cap; a station pier (capWidth > 12) reaches `D.carryWidth` 15.4 m with
+  pedestals), edge beams under a wide (> 12 m) guideway's wing tips (`edgeBeam`, `D.edgeBeam` 1.15), mid-landings on
+  stairs (`landings`, `landingLength`), opaque perforated red cladding, grey platform signs (`grid` for the address
+  line), a transparent blue roundel, and `monolith()`. No station module changed. Backups of v2:
+  the session scratchpad's `rle/backups/v2/`.
+- RLE kit v4: piers from photos (`assets/rle-kit.js` `pier()`, 2026-11-28; Steven: "the pylon supports don't look great";
+  Alex Cannon's Bluesky photos of Nov 20, 2026, in `refs/rle/private/bsky-acannon-2026-11-20/`, see `refs/rle/SOURCES.md`).
+  `pier()` now builds the piers as built: a round 2.4 m column (32 sides, `D.columnRadius` 1.2) with a 0.7 m neck under a
+  deep faceted cap, a 0.85 m vertical band over eight planar trapezoids tapering to an octagon round the neck (an
+  inverted, truncated pyramid with chamfered corners), 6.4 x 3.4 m and 3.4 m deep by default (`D.capWidth/capLength/
+  capDepth/capBand/capChamfer`). Station piers (capWidth > 12) are the same cap out to the deck's edge, 3.8 m along the
+  line, deeper (3.4 + 0.13 per m of width over 6.4, at most 0.55 x height). Pedestals now sit fully under the edge beams
+  (outer face flush with the deck's edge, `deckWidth` default carryWidth + 0.5). `style: "hammerhead"` keeps v3's bell and plate.
+  Station edits: line piers' capWidth 8.0/7.6/7.2 to 6.4 (103rd, 111th, Michigan), and the old plate `capDepth`/`capLength`
+  dropped (Michigan keeps 0.9 for its pier inside the stationhouse). 130th has no kit piers. Backups: `rle/backups/v4-pre/`.
+- RLE kit v5: station piers sized to the renderings (`assets/rle-kit.js` `pier({ style: "station" })`, 2026-11-28; Steven,
+  on 111th VIS03: "your piers are too big compared to the rendering's piers"). A station pier is now a plain round column
+  with a smooth trumpet cap (a lathe, r = t^1.5) under the spine girder only, `D.stationCap` 4.4 m across x 3.6 m along x
+  2.0 m deep (about 1.8 column widths; read against the 2.44 m column through VIS03's hand-tuned camera, assumed within
+  ~20%), with a 0.25 m lip. The wings cantilever past it on a 0.6 m transverse rib each side, from inside the spine's web
+  out to the edge beam (options `cantilever`, `ribWidth`, `spine`, `depth`); no pedestals. Line piers and `style:
+  "faceted"` (v4) unchanged. 111th, 103rd and Michigan use it (Michigan's pier inside the stationhouse keeps v4's low
+  cap). Counts: 111th 185,981 tris / 64 materials, 103rd 180,440 / 63, Michigan 182,830 / 62. Open: the stations' spine
+  soffits (9.0 / 8.4 / 11 m) are wider than the new caps. Backups: `rle/backups/v5-pre/`.
+- RLE kit v6: station piers as crossbeam hammerheads, from Steven's interview (`assets/rle-kit.js` `pier({ style:
+  "crossbeam" })`, `crossbeamPier()`, 2026-11-28). Steven: v4's "triangle is too fat and starts too low", v5 "looks like a
+  mushroom" with no triangle under the outer parts of the track; he asked for a "hammerhead crossbeam", deck unchanged. A
+  plain round column (r 1.22, all three stations now) carries a crossbeam across the line out to `carryWidth` (deck - 0.5 m,
+  tips under the edge beams), 2.7 m along the line, corners chamfered 0.25 m in plan. Flat top just under the edge beams'
+  bearings (so the spine girder beds into it; no ribs, no pedestals); slim triangular underside, 2.4 m deep at the column to
+  0.9 m at the tips, set by eye against VIS03's second pier (not measured), meeting the column with a plain shoulder about
+  1.6 m below the spine's soffit. About 130 triangles a pier. `"faceted"`, `"station"` (v5) and `"hammerhead"` (v3) still
+  build; line piers and Michigan's pier inside the stationhouse unchanged. Counts: 111th 180,185 tris / 64 materials, 103rd
+  175,472 / 63, Michigan 178,690 / 62. Stills `rle-kit/v6-1-*`. Backups: `rle/backups/v6-pre/`.
+- RLE 111th v3 (`assets/rle-111th.js`, 2026-11-28; standalone, not in the film): on kit v3 (`K.bake`: 806 draw calls
+  down to 65; station piers with `pedestal`/`carryWidth`; signs with `grid` "11100 S | 350 W"; a `monolith()` at the plaza's
+  south end) and its plaza rebuilt from CTA's June 2026 renderings through solved cameras (`scratchpad/rle/111th-v3/solve.mjs`:
+  VIS02 from 14 m over the Agape Center's roof, VIS03 at eye level under the deck's east edge, VIS04A/B from the north end
+  looking south-west). New, module-built: the red zigzag screen 12.5 m west of the line, a hexagonal play court and two
+  seating courts, a beige walk under the deck's east edge, an asphalt path with bollards and a lawn on the east, low beds
+  with boulders, double-headed light poles, a market court with stands and a banner near 110th Street, the 110th Place
+  cul-de-sac. 184,129 triangles, 64 materials. Open: VIS02 shows no east stair where VIS01 (and the model) has one; the
+  stair was pulled against the deck's edge. Backup of v2: `scratchpad/rle/backups/v3-pre/`.
+- RLE Michigan v3 (`assets/rle-michigan.js`, 2026-11-28; standalone): on kit v3 (station piers with `pedestal` 0.79 m and
+  `carryWidth` 15.4; signs' `grid` "100 E | 11600 S"; straight stairs, `landings: 0`, in closed 4.2 m enclosures without
+  legs, as VIS01 and VIS02 draw them) and re-checked against VIS01 and VIS02 with solved cameras (`scratchpad/rle/polish2/`,
+  `solve.py` on the 103rd agent's `cam.py`, field of view held). Following the renderings over the FEIS: the stationhouse is
+  21 m long (X -26 to -5), not 41.5 m, so the pier at X 1.1 stands free in the plaza, as both renderings show; the fascia
+  roundel moved beside it. No monolith (no rendering shows one). 181,606 triangles, 62 materials. Backup: `rle/backups/v3-pre/`.
+- RLE 130th v3 (`assets/rle-130th.js`, 2026-11-28; standalone): on kit v3 (signs' `grid` "1300 E | 13000 S", E estimated;
+  no kit piers or stairs to change), 52 people down to 37 and baked into one mesh (the glTF had 4 extra people materials),
+  the walk's trees at detail 1, the plaza's and walk's trees 15 m tall with high crowns (VIS02), re-checked against VIS01
+  and VIS02 with solved cameras. 191,893 triangles (from 215,565), 64 materials in the glTF (68 before the people were
+  baked). No monolith.
+- RLE 103rd v3 (`assets/rle-103rd.js`, 2026-11-28): on kit v3 (station piers with `pedestal` 0.79 m and `carryWidth`
+  15.4, the signs' `grid` "400 W | 10300 S", straight stairs (`landings: 0`, to fit their red skirts), a `monolith()` in
+  the south plaza), and matched to CTA's renderings by solved cameras (least squares on the piers' bases and caps, the
+  stationhouse's corners, the deck's vanishing point; scratchpad `rle/103rd-v3/cam.py`, `cams2.json`). Moved to fit
+  them: the piers by 103rd 35 m apart (22 m north, 13 m south); the stationhouse's front 23.5 m north of 103rd, 12.4 m
+  wide (neither v2's 6.6 m nor the drawings' 14.3 m fits), 14.5 m deep, 4.4 m tall, its west half out past the deck
+  under the stair; the north stairs 24 m long; the bus, pylon and Divvy dock. 178,000 triangles, 63 materials. VIS04's
+  camera is still set by hand, and the exit enclosures read too near there. Backup of v2: scratchpad `rle/backups/v3-pre/`.
 
 ## The web page (tunnel.stevevance.net/cabride/)
 
 The page around the film lives in `cabride/` at the repo root (plan: `docs/plans/2026-11-26-cabride-page-plan.md`).
 The film side:
 - `index.html?web` / `tools/direct-render.mjs --web` renders the cut for the page: no story cards, captions or minimap
-  (the page shows them, with a MapLibre map); the badge stays. The first cut is film 157 to 218.5 s (Union Station to
-  the top of the hero pull-up at Chicago/Halsted).
-- `tools/export-web.mjs <cabride/data> --from 157 --to 218.5` writes the page's data from the film: the story cards,
+  (the page shows them, with a MapLibre map); the badge stays. The cut is film 157 to 217.3 s: Union Station to the top
+  of the hero pull-up at Chicago/Halsted (217.28 s), the 360 view's own frame, where the page opens the 360 view as the
+  video ends. Its sound fades out over the last second, before "Next stop, Division and Elston" (217.16 s) begins
+  (v2, 2026-11-27; v1 ran to 218.5 s and stopped mid-sentence, the cab dissolving back in).
+- `tools/export-web.mjs <cabride/data> --from 157 --to 217.3` writes the page's data from the film: the story cards,
   stops, the train's track (lon/lat every 0.25 s), the route and the captions. Re-run it whenever the film's timing or
   line changes.
 - `tools/cubemap.mjs` renders a 360 view from the scene (`createCabRide`'s `cube()`), as six faces or as tiles at a
@@ -312,10 +545,27 @@ The film side:
   opening: the map of the terminals and the tunnel still draws with its two cards (TODAY, WITH THE TUNNEL), then fades
   away where it used to shrink into the minimap, and an "A PROPOSAL" card follows, so the film shared on its own still
   says the line isn't built. Cards marked `keep: true` are the ones that stay (`drawStory(t, true)`); `?web` drops them too.
+- From v9 the minimap is back (Steven, 2026-11-27), on the cab's right-hand screen (once a static "Signals" diagram,
+  now "Route"; 1.4 times its old size), drawn on its canvas every frame (`drawSignals`), so it shows only from the cab,
+  not in the shots from outside. The opening map shrinks onto it (its corners slide straight to the screen's, as the
+  camera sees it: `sigToFrame`) and fades into it. With `--no-minimap` or `--web` the screen is the old diagram. The
+  hood over the two middle screens is shallower (3 cm past their faces), and the T-handle 7 cm further left, clear of it.
 - Stops north of Clybourn take 30 s on the clock (`realDwellOf`), the others 60 s.
 - Since left-hand running (2026-11-27) the train stands on the west track at Chicago/Halsted: the platform 360 view
   moves to 7.3 m left of the line (`--at 14435,-7.3,2.7` in `tools/web-panos.sh`), and the page's data (`export-web.mjs`)
   and video must be re-made with the 360 views, or the paused frame and the 360 view won't match.
+- From the page's v4 (1.4, 2026-11-27) the page plays the whole ride: `direct-render.mjs --web --start 0 --end 333.1`
+  (to the fade to black after Rogers Park, before the credits) and `export-web.mjs --from 0 --to 333.1`. The page pauses
+  at 217.03 s, a quarter second before the top of the pull-up (`PAUSE_AT` = `film.hero.pullTo - 0.25`), so "Next stop,
+  Division and Elston" (217.14 s) plays whole when the ride goes on; the hero 360 view is rendered at that same moment
+  (`tools/web-panos.sh`). The v4 master was rendered in two halves joined (the first whole try ran the Mac out of memory
+  at frame 7,650).
+- `tools/web-wards.py` (run by `tools/web-panos.sh`) writes `cabride/data/wards.json` for the page's "Ward boundaries"
+  switch: the City's 2023 wards (`analysis/data/wards2023.geojson`) laid on the ground and given as directions from
+  each 360 view's camera, cut at 6 km (3 km bright) above Chicago/Halsted and 700 m on the platform, and for each ward
+  candidate points for its name, spread evenly in yaw and pitch. The page draws the lines as markers over the scene
+  (so they show through buildings) and, as the view moves, names each ward in sight at the candidate nearest the
+  middle of its visible part (Steven, 2026-11-27: the 27th Ward, under the camera, had been named miles out of view).
 
 ## City data fixes
 
@@ -385,8 +635,14 @@ the Museum of Science and Industry: `assets/msi.js` (`buildMSI`).
 - Porticos and columns: assumed.
 
 South of where the film's own alignment begins (about 240 m south of 59th), the Metra Electric runs on from OSM's main
-tracks (`city.rails`). It sits on the same 5.3 m embankment between concrete walls, with a plate-girder bridge wherever a
-street crosses under.
+tracks (`city.rails`): its four, under the wires, and east of them one CN track (OSM has two; Steven, 2026-11-27: there
+are 4 + 1, so the inner one, within 6 m of the Metra Electric's, is left out). All five are on one 5.3 m embankment, as
+the film's own is: cross-sections every 4 m, each the tracks it cuts merged into stretches; steep grassed sides (2.5 m
+out), hardly seen, ringed with trees (planted with the opening's own); a plate-girder bridge between concrete abutments
+over each street that passes under (not service roads); the film's colours; portals every 46 m and wires over the four
+Metra Electric tracks only (OSM's `electrified=contact_line`, kept as `e: 1` in `assets/city-intro.js` by
+`tools/build-intro-area.mjs`). North of d = 0, as far as the opening's area goes (just north of 55th), the film's own
+embankment is widened east to take CN's track (`introEmb.beside`), with trees along its foot.
 
 ## Review batch, 2026-11-26
 
@@ -395,6 +651,7 @@ street crosses under.
 - **South of 59th** OSM has six tracks (four Metra Electric, two CN "Chicago Subdivision"), and Cook County's 2025
   orthophoto shows them too: the extension south of the plan (`city.rails`) is right to draw six. North of the plan's
   start the film's own corridor shows five. Decided (2026-11-26): keep five; don't add the fifth and sixth tracks.
+  (Changed 2026-11-27: there are 4 + 1 on one embankment, south of 59th too; see "The opening shot".)
 - **Curves eased** (end of `buildPlan`): the arcs met their straights with a step in curvature, a ~0.3 m kink over 34 m
   that made the train lurch at 4x (by the south portal; at the UP North join). Two passes of the 50 m moving average over
   the whole plan turn each step into a ~100 m ramp; the line moves at most 1.4 m; arrivals from Roosevelt on are ~2 s
@@ -410,3 +667,158 @@ street crosses under.
 - **Captions**: of the two alternatives mocked up (`previews/notes-batch/4a`, `4b`), A (cards like today's) over B (an LED
   sign in the cab). No new landmark labels (such as Museum Park). No pinning either: most cards are ideas with nothing on screen to
   point at, and at 4x a leader line would chase its subject out of frame. So the story cards stay as they are.
+
+## Review batch, 2026-11-27 (for v9)
+
+- **Clybourn's announcement** transfers to "the A and C lines" (Steven), not Union Pacific Northwest trains: `build.py`'s
+  STOPS; only `next14.m4a` re-voiced (same `say` voice and loudness), then `./build.py --no-audio --no-render`.
+- **No double-deckers in the tunnel** (Steven): the train that meets ours at Union Station (`meetTrain`) is a FLIRT.
+  The KISS double-deckers stay where they are, all in the open: 59th, McCormick Place, Addison/Lincoln, Rogers Park, and
+  the one pulling in to Chicago/Halsted in the closing shot.
+- **Stairs that match the ground** (Steven: Oakwood and 27th are at grade). Every stop checked against its bed (`EMB`):
+  the Hyde Park stops and the UP North's are on embankments (stairs down, right); 18th, Oakwood Blvd, 27th and McCormick
+  Place are at grade. Now (`ISLAND_UP`, `islandStation`):
+  - Oakwood Blvd: up to the road bridge's south edge (`overEdge`), through an opening in its parapet (`OVERS` `gaps`); the
+    bridge crosses the middle of the platform, so the canopy runs north of it, over the front of the train.
+  - 27th: up along the island to the end of its footbridge, OSM way 822860196 (from the west side over the two western
+    tracks, then south over the island), added to `OVERS` (`endsOver`), with a column down to the island 4 m short of its
+    end; on the west a ramp down (assumed: OSM has steps).
+  - McCormick Place: up into the building (see below).
+  - The island stairs are 1.8 m wide (they were 2.6 m), to leave the platform its width.
+- **McCormick Place's undercroft** is low (Steven's photo, `refs/mccormick-place-station/`): `COVER_UP` 6.1 m (it was
+  13), just above a Highliner and its wire; raised to 7.1 m on 2026-11-27 (Steven) for the lit ceiling (below). No portals under it, and the other tracks' messenger eases down to just under
+  it. The island has no canopy roof there; its posts run up to the ceiling, and the undercroft's own columns are off it.
+  Its stair is drawn after Steven's photo, simply: one steep flight (10.5 m and 36 steps; 11.7 m and 40 since the raise) with teal treads, a wall to the ceiling toward
+  our track and a handrail on the other side, ochre posts at its foot carrying a white "McCORMICK PLACE" band, a blue
+  mosaic column beside it, and a lit stairwell through an opening in the ceiling to a concourse floor a metre above it
+  (assumed). Its stop is 60 s on the clock, as all are south of Clybourn (3 s on screen, the "60-second stop" dissolve).
+- **McCormick Place is a transfer station** (TODO, notes on preview v7, item 3; 2026-11-27): Scott's plan adds platforms
+  here so riders can change between the X trains and the Metra Electric's and South Shore's (18th hasn't the room). Four
+  tracks run through, west to east (film metres from the line, `meSide`/`railAt`): the outer west track (-11.1) for
+  Metra Electric and South Shore trains to Millennium Station; the inner west (-6.3), the X1's, northbound; the inner
+  east (+2.15), the X trains southbound; the outer east (+7.0), Metra Electric and South Shore trains leaving downtown
+  (each keeping left, as ours do; the outer tracks' use is assumed). Today's island stays, for the X trains. The outer
+  tracks are only 4.8 m from the inner ones (OSM's `ME_SIDES`), too close for islands between, and the X1's doors open
+  on the right (the island, as the announcement says), so each outer track gets a **side platform** on its outer face
+  (`MP.sidePlats`, `mccSide` in the `ISLAND_UP` block; assumed), 6 m wide, 1.7 m from the track as every platform is:
+  the west one's back wall stands on the undercroft's column line, the east one's 4 m short of it, with columns set in
+  it. Each is drawn by `islandStation` with `stair.back` (no edge strip or face at the back; the wall to the ceiling,
+  the name on it facing the track, and a blue "Metra Electric · South Shore Line" board with the direction), a stair in
+  the island's `mcc` style in line with it (its wall toward the track, the mosaic column toward the wall), through its
+  own opening in the ceiling (`MP.upStairs`, used by `undercroft`), and a glass lift against the wall behind the stair
+  (assumed). About ten riders wait on each (their trains don't come while we're there, so they stay), the wheelchair users
+  by the lift. Scott's site (buildthetunnelchicago.org) shows McCormick Place only as a rail transfer station on its
+  schematic diagrams, with lines U, Y and Z (Metra Electric to University Park, South Shore to Dyer and to Michigan
+  City/South Bend), not its layout, so nothing was saved to `refs/`. OSM (2026-11-27, within 40 m of the stop) has the four
+  electrified Metra tracks and one platform, plus CN's two unelectrified Chicago Subdivision tracks (freight and Amtrak,
+  no stop here), which the film doesn't draw and which get no platform.
+- **McCormick Place's lit ceiling** (Steven, 2026-11-27: "cool overhead lighting"; all assumed): a coffered ceiling.
+  Concrete beams `MCC_BEAM` (0.6 m) deep span the undercroft every `MCC_BAY` (4.5 m), and every bay is a lit coffer: a
+  cool white trough down the middle of each of the four tracks, and over each platform two warm panels; each light has a
+  soft additive glow on the ceiling round it, the platforms' a pool of brighter paving under them, the tracks' a faint
+  wash on the bed. Unlit materials (as the tunnel's lamps), six `InstancedMesh`es plus the beams cut round the stairs'
+  openings (where the platforms' panels also stop). Only where the line is under one of the buildings (`COVER_IN`, the
+  4 m samples `undercroft` already takes), so nothing hangs in the gap between them. The fixtures are set at a height
+  above the ground, as the slab is, not the rail: on the banked curve north of the stop, `at()`'s heights lean with the
+  track and the left-hand tracks' troughs had gone up into the slab. The ceiling went up 1 m for it (`COVER_UP` 7.1):
+  everything built from it moved with it (the walls and slab, the columns, the island's posts, the back walls, the
+  lifts, the stairs' tops, openings and stairwells); the stairs are longer (`MCC_RUN` 11.7 m, 40 steps) to keep their
+  pitch; the messenger wire under the undercroft now eases down to `COVER_UP - MCC_BEAM - 0.45` (6.05 m), under the
+  beams (the contact wire stays at 5.7). The hanging name signs stay at 3.55 m, the wall ones at 2.75.
+- **Street names** (Steven): the major streets the line crosses between stops get a green street-sign label under the
+  speed badge as the train passes (`STREET_X`, `drawStreet`; the announcement caption moves down under it). The names
+  are OSM's named trunk, primary and secondary roads near the route, `assets/streets-named.js`, from
+  `node tools/build-streets.mjs`; the film finds the crossings and leaves out those in the tunnel and within 120 m of a
+  platform: 13 in all (55th, 31st, Elston twice, North, Fullerton, Clybourn, Diversey, Belmont, Irving Park, Montrose,
+  Foster, Devon).
+- **Chapters** (Steven): `node tools/chapters.mjs <film.mp4>` writes `<film>.chapters.txt` (ffmpeg FFMETADATA; added
+  with `ffmpeg -i film.mp4 -i film.chapters.txt -map_metadata 1 -map_chapters 1 -codec copy out.mp4`) and a `.vtt`:
+  every stop (4 s before it arrives), every modelled place (`POIS`, when it's in view; those seen only from above, at
+  the top of the aerial shot over Chicago/Halsted), the tunnel and the credits. `--page ../../cabride/data` writes the
+  web page's `chapters.json`, the list the page's side panel shows among its cards.
+- **The North Ave yard** (`assets/north-ave-yard.js`, modelled by a subagent from OSM, NAIP and the 2022 LiDAR;
+  `refs/north-ave-yard/`): UP's yard east of our line from Division/Elston to the North Ave bridge, level with our bed,
+  18 OSM tracks, freight and maintenance cars (assumed), and a signal bridge (assumed: none found in the allowed
+  sources; at d = 16648, between two of our portals).
+- **NewCity** (`assets/new-city.js`, modelled by a subagent from OSM, the 2022 LiDAR, NAIP and OKW Architects' photos;
+  `refs/new-city/`): the shopping center and tower at Halsted and Clybourn, replacing OSM's plain blocks (the whole
+  landuse way 325764479 is cleared). The Residences at NewCity, 19 storeys: blue glass with white slab edges, rounded
+  all-glass prows at the north-west and south-east (a curve assumed over OSM's chamfer), balcony stacks on the long faces,
+  roof 66 m and penthouse 72 m (LiDAR); its silver podium 16.6 m (pool deck 15.6 m); the north building 12.4 m under a
+  green roof; the main block (Mariano's, the cinema) 24 m, grey panels, a curtain wall on the plaza; the garage, deck at
+  21.6 m with OSM's two courts on it. A chapter in `POIS` ("NewCity", place key `new-city`, which the web page's
+  `places.json` doesn't have yet). It is 1.15 km east of the line, so it is seen from above, from the top of the aerial
+  shot over Chicago/Halsted and in the 360 view there, not from the cab.
+- **The Low Line** (`assets/low-line.js`, `buildLowLine`, `lowLineSite`; modelled by a subagent from OSM and the 2022
+  LiDAR, 2026-11-27; `refs/low-line/`): the old C&NW industrial track (Union Pacific's, disused, never electrified) that
+  the CrossTowner takes over north of its portal, drawn from the portal junction south to Kinzie St by the former Blommer
+  factory, where it ends at a bumping post 23 m north of Kinzie's center line. One track at grade the whole way (bare
+  earth 179.1-179.9 m over 470 m: no embankment and no bridges of its own), on a low ballast bed; a level crossing over
+  Grand Ave (asphalt panels); north of Grand Ave it lies on our own line (OSM's track and `RR_STRIP` agree to 1 m), over
+  the bore, and 40 m north of Grand Ave it splits, the two legs easing out onto the existing tracks 10.5 m either side
+  of the trench exactly where `surfaceTracks` starts them (`PORTAL2 - 40`). The film's line there is copied into the
+  module (`FILM_LINE`, d = 13860-14040): **if the line moves near the north portal, re-sample it** or the join will
+  step. Not drawn: Metra's Ogilvie embankment, whose Geneva and Harvard Subdivision bridges pass 7.9 m over the track
+  north of Kinzie (the film has no embankment there, so the track runs in the open); the disused branch south-east to the
+  Kinzie St bridge; crossbucks. The Ohio St feeder ramp over the junction is `assets/ohio-feeder.js`.
+- **Howard/Clark** (`assets/howard-clark.js`, `buildHowardClark`, `howardClarkSite`, `HOWARD_CLARK_CENTRE`; modelled by
+  a subagent from OSM and the 2022 LiDAR, 2026-11-28; `refs/howard-clark/`): the X1's next stop after Rogers Park, at
+  Howard St. The film now ends there, the train stopped at its platforms (see "The ending at Howard/Clark", next), so
+  it is hooked in with `film: true` (only the station, on our own rail height there,
+  `at(pdLL(...HOWARD_CLARK_CENTRE), 0, 0).p.y`; the film draws its own fill, bridge and ground) and its site is in
+  `MODEL_SITES` (no city-layer building is inside it). Measured: the bed 5.0-5.1 m over Howard St (183.85 m NAVD88 under
+  the bridge), the fill 5.6-6.2 m over the ground on the west, 4.2-4.5 m on the east; the bridge 18 m long, skewed 9.7
+  degrees (square to Howard), its deck 11.9 m wide in the DSM. Assumed: the whole station (no plans exist): side
+  platforms 106 m long abutting Howard on its south side, an elevator tower and an open two-flight stair per platform
+  down to Howard's south sidewalk, canopies, glass windbreaks, film-style name boards, a CTA wayfinding pylon at each
+  entrance; and the bridge's 4.0 m clearance (LiDAR can't see its underside). Standalone (`film` false) it also draws the
+  setting: a 4 m DTM ground grid, the fill, the tracks, the bridge with the name on both faces, OSM's streets.
+  About 25,500 triangles (14,500 merged plus 916 instanced ties), 25 materials, 25 meshes.
+- **The ending at Howard/Clark** (Steven, 2026-11-28: "the train should brake into the station and the film should end
+  there"). The film's last stop is now Howard/Clark, not a run-on past Rogers Park. In `assets/cab-ride.js`: `HC`
+  (`stopAt`, the CrossTowner GTFS's position) is the last of `CALLS`, so it gets the HUD (next stop, "NOW AT", "Exit on
+  the left"), its dot on the progress bar (`END` is now `HC.stop`) and its pin on the minimap. It is **not** in
+  `NORTH_STOPS` or `ALL`, so it gets no generic platforms, crowd or `UNDERPASS`/`openStation` stairs: the model draws its
+  own. It stops with its nose 3 m short of the platforms' north end (`HC.platTo`, 9.1 m south of `HOWARD_CLARK_CENTRE`,
+  the south abutment), braking at `TRAIN.brake` (1.0 m/s^2, as everywhere) from 68 mph; the run is an ordinary
+  `fastest` run. Its stop phase is `final`: `FINAL_DWELL` (5 s) standing, no dissolve, no time skipped, and the doors
+  stay open through the fade to the credits. `REVEAL_TAIL` and the `away` run are gone; past the ride the train stands.
+  `END_K` (3.25, was 2) is the speed-up for the run in, and it is what holds the film at **342 s**. LAST is still Rogers
+  Park (its full stop, the double-decker drawing in at its east platform during the stop, the dimming from its doors
+  closing). Timeline: Rogers Park 305.57-311.57, braking from about 318.3, stopped 327.76, doors open 328.06, "This is
+  Howard and Clark" 328.66, fade 331.1-333.1 (the ride ends 332.76), credits to 342. The cards keep their times: "Hyde
+  Park to Rogers Park" over the Rogers Park stop (305.97-311.37), "One seat" (311.57-316.17) and "Campus to campus"
+  (316.37-320.97) over the run, "More jobs in reach" (321.17-326.17) over the braking, "Plan your own trip" (326.37-332.0)
+  as it stops and stands. Announcements: `build.py` STOPS has "Howard and Clark" (no transfer: CTA's Howard is 350 m
+  east), next19/this19 spoken with Zoe; `tools/place-audio.mjs` plays "Next stop" before it and, at the `final` stop,
+  the door chime and "This is…" with no "Doors closing". Trip Planner (8 AM) 59th St to Howard/Clark: 70 min today
+  (Metra Electric, walk, Purple Line), 49 with CrossTowner; the card says 59th St to Rogers Park, 79 vs 49 (updated 2026-11-28 from 78 vs 47 to
+  match the matrix).
+  Then (Steven, 2026-11-28, "add a new card for howard/clark", with a Trip Planner share link): a sixth ending card,
+  "NORTH SIDE TO WEST SIDE", Howard/Clark to the Garfield Park Conservatory, 64 min today vs 49 with CrossTowner (8 AM),
+  from 326.4 s as the train pulls in until 332.4 s; "Plan your own trip" follows to 338 s. To fit it, `FINAL_DWELL` went
+  from 5 to 11 s, so the film is now 348 s (credits from about 339 s). `tools/place-audio.mjs` was re-run. The train's
+  sound (`rumble.m4a`) hadn't been remade since 2026-11-26: an inline comment had cut `meet` and `tunnel` out of
+  `info`, so `build.make_rumble()` failed on a missing key. With that fixed, the rumble was remade for the current
+  ride (348 s).
+
+## Metra's 63rd St station (assets/station-63rd.js, 2026-11-28)
+
+Metra's existing 63rd St (Woodlawn) as it is today (no reconstruction design found): two timber island platforms on the
+western and eastern pairs of Metra Electric tracks (OSM, 4.7 m wide, 125 m long), a glazed shelter with a blue band on
+each, a stair house at each north end over the stairs down through the 63rd St bridge's south abutment, two lit doorways
+there and the sidewalk under the bridge, column rows under the deck (assumed), teal "63rd" signs. In the film it stands on
+the opening's own embankment (`film: true, railY: EMB_ME + 0.03`; those tracks are OSM's), hooked beside Howard/Clark, with
+a MODEL_SITES entry. But the opening's camera starts almost straight over it (d = -650, 63rd is d = -612) looking north,
+so it isn't in frame at t = 0-5. Refs: refs/station-63rd/. Heights from the 2022 LiDAR (platform 1.25 m over the rail;
+the film uses its own 1.1).
+
+**Woodlawn Central** (`assets/woodlawn-central.js`, 2026-11-28): the Apostolic Church of God's PD round its church at 63rd
+and Dorchester, its ten sub areas (A-J) from the PD's sub-area plan scaled to OSM's streets. Phase 1 (sub area C, the wedge
+between Dorchester and the Metra Electric, 63rd to 64th) in detail from Gensler's PD elevations and plans: a 36 ft podium
+(storefront, copper fins over two parking levels, the amenity deck) and two 160 ft towers (the hotel across the north end,
+the residential slab on the track side). The later phases as pale massing from the master-plan massing (A's two towers
+240 ft, the theater, the urban farm, housing), and the church (kept) from OSM and the 2022 LiDAR. Groups carry
+`userData.phase` (0 church, 1, 2 later). Hooked, with MODEL_SITES and the building filter clearing the sub areas, but, like
+the station, it's under and behind the opening's camera, so not in frame (a 400 m test tower didn't show at t = 0.5).
+Refs: refs/woodlawn-central/ (news reproductions only, in private/).

@@ -67,7 +67,7 @@ add("prechime0", "prechime.m4a", first.t + 0.2, 2, 0.8);
 add("welcome", "welcome.m4a", first.t + 1.5, 1, 1);
 add("closing0", "closing.m4a", first.t + first.dwell - 2.1, 1, 1);
 add("closechime0", "closechime.m4a", first.t + first.dwell - 1.1, 2, 0.7);
-info.arrivals.slice(1).forEach(({ t, name, dwell }, k) => {
+info.arrivals.slice(1).forEach(({ t, name, dwell, final }, k) => {
   // "Next stop…" ends just before the train stops, after the doors have closed at the stop before. Where the run is too
   // short for the chime before it as well, it goes without.
   // (free: once the stop before's doors-closing chime has finished: at a short stop it runs to just after the doors close)
@@ -79,7 +79,8 @@ info.arrivals.slice(1).forEach(({ t, name, dwell }, k) => {
   if (chimed) add(`prechime${i}`, "prechime.m4a", next - 1.7, 2, 0.8);
   add(`next${i}`, `next${i}.m4a`, next, 1, 1);
   add(`chime${i}`, "chime.m4a", t + 0.1, 2, 0.7);                 // doors open
-  if (dwell >= 6) {                                               // a stop shown in full: "This is…", then "Doors closing"
+  if (final) add(`this${i}`, `this${i}.m4a`, t + 0.9, 1, 1);     // the film's last stop (Howard/Clark): "This is…", and the doors stay open
+  else if (dwell >= 6) {                                          // a stop shown in full: "This is…", then "Doors closing"
     add(`this${i}`, `this${i}.m4a`, t + 0.9, 1, 1);
     add(`closing${i}`, "closing.m4a", t + dwell - 3.1, 1, 1);
     add(`closechime${i}`, "closechime.m4a", t + dwell - 2.1, 2, 0.7);

@@ -2,29 +2,29 @@
 // 1200 N Larrabee St (600 W Division St), on part of the former Cabrini-Green site. Built by Target Corporation, which got the
 // 3.6-acre site in a 2012 land swap with the Chicago Housing Authority (Business Planned Development 1183, passed by the City
 // Council on July 28, 2011); general contractor Novak Construction; opened in October 2013. About 190,000 sq ft of store
-// over a parking garage at street level. The architect could not be found. For the cab-ride film
+// over a parking garage at street level. The PD's drawings are by Applied Engineering Services, Ltd. (McHenry, Illinois); the
+// architect of record could not be found. For the cab-ride film
 // (brag-output/2026-11-24-cab-ride-hyde-rogers), as a shareable module like museum-park.js and willis-tower.js. It replaces
 // OpenStreetMap's single box there (city-wide.js, building i = 36023: 141 x 104 m, 10.8 m from its "3 levels").
 //
 // What it draws:
-//   - The box: 138 x 101 m. The garage at street level, behind gray louvers on a brick plinth; the store above it in
-//     horizontal-ribbed gray metal panels on Division and Larrabee, and white (south-west) and cream (north) flat panels.
-//     The main roof is 13.3 to 14.0 m (it falls 0.7 m to the north) inside a parapet at 15.0 m. Along the north side there
-//     is a taller block, 123 x 25 m, roof 20.0 m and parapet 21.4 m. It is flush with the west face and with the north face's
-//     western 40 m, and set back 3.5 to 4 m from the rest of the north face, behind a ledge at the lower roof.
+//   - The box: 138 x 101 m. The garage at street level, behind metal screening; the store above it in horizontal-ribbed
+//     gray metal panels on Division and Larrabee, and EIFS (in two shades, over a precast concrete base) on the north and
+//     west faces. The main roof is 13.3 to 14.0 m (it falls 0.7 m to the north) inside a parapet at 15.0 m. Along the north
+//     side there is a taller block, 123 x 25 m, roof 20.0 m and parapet 21.4 m. It is flush with the west face and with the
+//     north face's western 40 m, and set back 3.5 to 4 m from the rest of the north face, behind a ledge at the lower roof.
 //   - The corner at Division and Larrabee: a red box (red metal panels above a curtain wall). On Division the glass is two
 //     stories tall, on a brick sill; at the corner a red canopy over the entrance, with a glass box above it that wraps onto
 //     Larrabee. The sign pylon is at the box's west end: a white blade 21 m tall, with Target's red bullseye and "TARGET"
 //     on both broad faces (east and west).
-//   - The brick bays: three, 10.7 m tall, standing proud of the walls (two on Division, one on Larrabee). Upper part tan
-//     brick, lower part red-brown brick, with tall narrow windows; the lower panes carry Target's red and white window
-//     graphics. A brick block at the north-east corner, with a red door panel on Larrabee and a large bullseye above it on
-//     the north face. Flush brick piers between louver bays along the north side.
-//   - Division's canopy (4.2 m, gray with a red stripe) between the bays. The garage entrances on Division (at Howe St) and
-//     on Larrabee (near Scott St), each with a "TARGET PARKING" fascia and a bullseye parking sign. The red vertical strips
-//     on the north block, on Larrabee and at the south-west corner. The "CVS pharmacy" sign above the eastern bay.
-//   - The green roof: four sedum beds on the main roof (one short, three long ones running north-south) and two on the
-//     north block, on a tan membrane, with the rooftop units on the walkways between them.
+//   - The brick bays: three, 10.7 m tall, standing proud of the walls (two on Division, one on Larrabee), in two bricks (the
+//     lower one darker), each with three tall narrow windows. A brick block at the north-east corner, with a bullseye above
+//     it on the north face.
+//   - Division's canopy (4.2 m, with a red fascia) between the bays. The garage entrances on Division (at Howe St) and on
+//     Larrabee (near Scott St), as plain openings.
+//   - The green roof: four sedum beds on the main roof (one short, three long ones running north-south, the eastern one
+//     L-shaped) and two on the north block, on a light gray membrane; a gray patch around the rooftop units
+//     east of the north block; the rooftop units on the walkways between the beds.
 //
 // Where the numbers come from:
 //   - Outline, heights and the rooftop units: Cook County's 2022 LiDAR (ISGS, IL_Cook_DSM_2022 less IL_Cook_DTM_2022, US
@@ -38,24 +38,42 @@
 //   - Footprint cross-check: OpenStreetMap way 243831261 (Target, "building:levels" 3; November 2026, through the Chicago
 //     Cityscape CLI). Its jogs on Division match the bays and the recesses between them. The driveways (ways 830804366 on
 //     Division at Howe St and 830804367 on Larrabee) place the two garage entrances.
-//   - The sedum beds: traced from Google's satellite view (November 2026) and fitted to the LiDAR's roof corners (+-0.5 m);
-//     every rooftop unit in the LiDAR falls on a walkway between them, which confirms the fit.
-//   - The design, materials, colors and signs: Google Street View (August 2026: Division from the west, the south-west
-//     corner, Division at Howe St, the corner glass and pylon, the corner from across Division and Larrabee, the Larrabee
-//     bay, the north-east corner, and the north face from Scott St); NBC Chicago's photograph at the opening (October 2013);
-//     YoChicago's construction photographs (July 2013). Reference images: refs/target-division/SOURCES.md.
+//   - The green roof: Business Planned Development 1183 (City Council, July 28, 2011; statement 11 requires a green roof on
+//     50% of the net roof area, about 49,296 sq ft, and its roof plan draws three beds on the sales roof and two on the
+//     stock roof). The beds as built, the light gray membrane, the olive of the sedum and the gray patch: USDA NAIP,
+//     August 2, 2019 (0.6 m, through USGS's USGSNAIPPlus image service), traced by color at the half-maximum edges and
+//     registered to the LiDAR by 15 rooftop units (shift 3.1 m east and 0.2 m south, residual 0.4 m; the north block's
+//     beds shifted 4.5 m, the same lean scaled to the block's 20 m roof). The beds total about 5,000 m2 (53,800 sq ft).
+//   - Materials: PD 1183's elevations (Applied Engineering Services, April 27, 2011, revised July 21, 2011): metal
+//     screening at the garage level; metal panel above the bays on Division; Brick-1 and Brick-2 in the bays and the
+//     north-east corner; EIFS above a precast concrete base on the north and west, with a paint transition at 35'-8"
+//     (10.9 m); storefront glazing and a metal canopy at the corner; the "EIFS blade" (the pylon); the north face's
+//     bullseye about 5 m from the north-east corner. Heights there agree with the LiDAR (parapet 49'-6", 15.1 m; face
+//     brick 33'-4" to 35'-8"). The 2012 minor change (May 21, 2012) lowered the corner canopy and thinned the blade.
+//   - Colors and signs: NBC Chicago's photograph at the opening (October 2013): the red box and its extent on both
+//     streets, the glass box over the entrance, the red canopy, the gray ribbed panels on Larrabee and the dark garage
+//     opening under the red box there, the white pylon with the bullseye over "TARGET", the tan brick bays with tall
+//     windows (three in bay B) and the red fascia of Division's canopy. Reference images: refs/target-division/SOURCES.md.
 //   - History: Target's press release (October 18, 2012: about 190,000 sq ft, opening October 2013), DNAinfo (October 8,
 //     2013: "three-story"), NBC News (October 9, 2013), YoChicago (October 19, 2012: parking at ground level, Novak
-//     Construction), the City Council's journal for PD 1183 (July 28, 2011; applicant Target Corporation; 1200-1232 N
-//     Larrabee St and 600-646 W Division St).
+//     Construction), PD 1183 (July 28, 2011; applicant Target Corporation; 1200-1232 N Larrabee St and 600-646 W Division
+//     St; 157,339 sq ft site; at least 312 parking spaces, 361 after the 2012 minor change).
+//   The first version also used Google Street View, Google satellite and Google 3D captures and a YoChicago construction
+//   photograph; they were removed on 2026-11-27, per Steven's rule that Google Maps is not an allowed source (and that
+//   YoChicago's photographs are not), and everything read from them was re-sourced above or is assumed below.
 //   Assumed: the main roof's fall as one plane (deck() below: 13.3 m at z = -23 to 14.0 m at z = 48) and the parapets at
-//   one height (15.0 m; 14.0 m along the ledge and the north-east corner); the storefront's mullion spacing (2.75 m) and transoms; the
-//   windows' positions in the bays (+-1 m, read from Street View) and their graphics; the garage louvers' and piers' rhythm on
-//   the north and west faces (read from one Street View frame each); the red strips' spacing (13 m); the panels' sizes
-//   and colors; the canopy's 0.7 m fascia; the pylon's panel joints and the size of its logo; the rooftop units as plain
-//   boxes (their sizes +-0.6 m); the sedum beds' 0.15 m edge; the CVS sign's lettering. Left out: the planters and trees along
-//   the sidewalks (the film draws its own street trees), the bike racks, the EV chargers in the garage, and what shows
-//   through the glass.
+//   one height (15.0 m; 14.0 m along the ledge and the north-east corner); the colors of the EIFS (two light warm grays,
+//   the darker below the paint transition), the precast base, the bricks (Brick-1 a tan matched to NBC's photograph,
+//   Brick-2 a darker brown) and the screening; the metal screening as one continuous band, and on the north and west a
+//   regular rhythm of screened openings between precast piers (every 9 m); the windows in the bays (three, evenly
+//   spaced, plain glass); the storefront's mullion spacing (2.75 m) and transoms; the corner's door positions; the panels'
+//   sizes and joints; the canopy's 0.7 m fascia, all red; the garage entrances as plain openings with a plain header
+//   (their widths, 7.4 and 7.5 m); the brick at the north-east corner on Larrabee as well as the north face; the north
+//   bullseye's height and size (12.3 m, 1.4 m radius, to fit the wall); the pylon's panel joints and the size of its
+//   logo; the rooftop units as plain boxes (their sizes +-0.6 m); the sedum beds' 0.15 m edge and their edges +-0.6 m
+//   (NAIP's pixel). Left out (no allowed source): signs other than the pylon's, window graphics, red accent strips, doors
+//   other than the corner entrance, the planters and trees along the sidewalks (the film draws its own street trees),
+//   the bike racks, the EV chargers in the garage, and what shows through the glass.
 //
 //   import * as THREE from "three";
 //   import { buildTargetDivision, targetDivisionSite } from "./target-division.js";
@@ -87,9 +105,12 @@ const BLOCK = [NW, [-29.5, zN(-29.5)], [-29.5, -46.25], [53.5, -47.63], [53.6, -
 // the brick bays: [x0, x1 (or z0, z1 on Larrabee), the wall's line, the front]
 const BAY_A = [-48.2, -21.4, 49.4, 52.2], BAY_B = [-4.4, 22.6, 48.1, 50.9], BAY_C = [19, -8, null, 72.6];
 const PYLON = [33.6, 35.4, 46.2, 51.6];                                  // x0, x1, z0, z1
-// the sedum beds [x0, x1, z0, z1]: on the main roof, then on the north block
-const BEDS = [[-60.9, -36.0, -17.1, -2.2], [-28.3, -2.5, -17.5, 37.5], [3.8, 31.4, -18.4, 36.9], [36.4, 61.3, -19.3, 33.7]];
-const BLOCK_BEDS = [[-63.9, -23.5, -43.0, -27.5], [-7.6, 46.9, -44.5, -29.0]];
+// the sedum beds [x0, x1, z0, z1] (NAIP 2019, registered to the LiDAR): on the main roof (the last one the strip beside the
+// eastern bed), then on the north block; the gray patch around the north-east rooftop units
+const BEDS = [[-62.1, -39.4, -14.7, -2.1], [-29.1, -6.2, -14.9, 39.6], [2.8, 28.1, -15.7, 38.7], [36.3, 57.7, -16.6, 27.7],
+  [36.3, 41.3, 27.7, 35.6]];
+const BLOCK_BEDS = [[-64.6, -26.5, -42.3, -29.6], [-8.1, 43.3, -43.3, -31.3]];
+const GRAY_PATCH = [53.6, 61.2, -47.6, -26.7];
 // the rooftop units: the LiDAR's [x0, x1, z0, z1] (its 1 m cells), height above the deck
 const UNITS = [[9.9, 10.9, -23.1, -21.1, 1.6], [-11.1, -8.1, -22.1, -21.1, 1.6], [-54.1, -52.1, -21.1, -20.1, 1.4], [31.9, 33.9, -19.1, -15.1, 1.6],
   [-1.1, -0.1, -18.1, -14.1, 1.6], [-34.1, -32.1, -17.1, -13.1, 1.6], [-44.1, -42.1, -0.1, 6.9, 2.0], [-48.1, -45.1, 7.9, 10.9, 1.3],
@@ -129,7 +150,7 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
   const AW = 4096, AH = 1024, SH = 256, HM = 22, PXM = 28, PXV = SH / HM, PX = 1 / PXM, PY = 1 / PXV, ES = 0.25;
   const S = [(p) => p[0] + 70, (p) => 51 - p[1], (p) => 70 - p[0], (p) => p[1] + 50];
   const SWATCH = (i) => 2940 + i * 124, PYLON_X = 2830;                  // canvas x of each swatch (4.2 m wide), of the pylon's face
-  const SW_BRICK = 0, SW_GRAY = 1, SW_RED = 2, SW_CREAM = 3, SW_WHITE = 4, SW_CANOPY = 5;
+  const SW_BRICK = 0, SW_GRAY = 1, SW_RED = 2, SW_EIFS = 3, SW_WHITE = 4, SW_CANOPY = 5;
   const vOf = (k, y) => 1 - ((k + 1) * SH - y * PXV) / AH;
   const fy = (y) => 15.2 + (y - 13.3) * (6.8 / 8.1);                    // the north block's faces, squeezed into a strip's top
   const atlas = document.createElement("canvas"); atlas.width = AW; atlas.height = AH;
@@ -180,8 +201,11 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
     for (const t of tr) R(s0, s1, t - 0.06, t + 0.06, mull);
     R(s0, s1, y0, y0 + 0.12, mull); R(s0, s1, y1 - 0.12, y1, mull);
   };
-  const BRICK_TAN = [198, 142, 100], BRICK_RED = [152, 88, 60], BRICK_N = [166, 108, 76], WHITE = [233, 233, 228], CREAM = [222, 215, 199];
-  const RED = [198, 20, 30], CAP = "#d8ccb6", COPING = "#cfd1d0", DARK = "#24272a";
+  // colors: the red, the tan of Brick-1 and the pylon's white from NBC's photograph (2013); the rest assumed (PD 1183 names
+  // the materials, not their colors)
+  const BRICK_1 = [196, 160, 118], BRICK_2 = [140, 100, 74], EIFS_1 = [214, 210, 201], EIFS_2 = [194, 189, 179];
+  const PRECAST = [176, 172, 164], RED = [198, 20, 30], CAP = "#cfcac0", COPING = "#cfd1d0", DARK = "#24272a";
+  const PAINT = 10.9, BASE = 5.6;                                        // PD 1183: the EIFS's paint transition, the precast base's top
   // Target's bullseye: a red disc, a white ring, a red dot (r in meters; the strip's scale makes it round on the wall)
   const bullseye = (s, y, r) => {
     for (const [f, c] of [[1, "#cc0000"], [0.66, "#ffffff"], [0.33, "#cc0000"]]) {
@@ -194,87 +218,72 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
     A.font = `${weight} 52px Helvetica, Arial, sans-serif`; A.textAlign = "center"; A.textBaseline = "alphabetic"; A.fillStyle = color;
     A.fillText(text, 0, 0); A.restore();
   };
-  // a tall narrow window in a brick bay: aluminum frame, glass, a transom at 4.5 m, the lower panes with red graphics
+  // a tall narrow window in a brick bay: aluminum frame, plain glass
   const tallWindow = (s, w = 1.5, y0 = 1.0, y1 = 9.8) => {
     R(s - w / 2, s + w / 2, y0, y1, "#c3c7ca");
-    glass(s - w / 2 + 0.1, s + w / 2 - 0.1, 4.6, y1 - 0.1, 9, [], "#c3c7ca");
-    R(s - w / 2 + 0.1, s + w / 2 - 0.1, y0 + 0.1, 4.4, "#f2f0ec");
-    A.save(); A.beginPath(); A.rect(s - w / 2 + 0.1, -4.4, w - 0.2, 4.4 - y0 - 0.1); A.clip();
-    const cy = y0 + 1.2 + rnd() * 1.5, cs = s + (rnd() - 0.5) * w;
-    for (const [r, c] of [[2.6, "#cc0000"], [1.8, "#f2f0ec"], [1.0, "#cc0000"]]) { A.beginPath(); A.ellipse(cs, -cy, r, r, 0, 0, Math.PI * 2); A.fillStyle = c; A.fill(); }
-    A.restore();
+    glass(s - w / 2 + 0.1, s + w / 2 - 0.1, y0 + 0.1, y1 - 0.1, 9, [], "#c3c7ca");
   };
-  // a brick bay's front: red-brown below 4.5 m, tan above, a stone cap; windows at the given s
-  const bayFront = (s0, s1, wins, c = BRICK_TAN) => {
-    brick(s0, s1, 0, 4.5, BRICK_RED); brick(s0, s1, 4.5, BAY - 0.3, c); R(s0, s1, BAY - 0.3, BAY, CAP); R(s0, s1, 0, 0.3, "#6e4a3a");
-    for (const s of wins) tallWindow(s);
+  // a brick bay's front: Brick-2 below 4.5 m, Brick-1 above, a cap; n tall windows, evenly spaced
+  const bayFront = (s0, s1, n = 3) => {
+    brick(s0, s1, 0, 4.5, BRICK_2); brick(s0, s1, 4.5, BAY - 0.3, BRICK_1); R(s0, s1, BAY - 0.3, BAY, CAP);
+    for (let i = 0; i < n; i++) tallWindow(s0 + (s1 - s0) * (i + 0.5) / n);
   };
-  const plinth = (s0, s1, h = 0.6) => brick(s0, s1, 0, h, [125, 90, 70]);
-  const garageLevel = (s0, s1, top = 4.0) => { plinth(s0, s1); louvers(s0, s1, 0.6, top); };
-  // a garage entrance: the opening, the "TARGET PARKING" fascia (sampled by its canopy's front) and a bullseye parking sign
-  const garage = (s0, s1, signAt) => {
+  const plinth = (s0, s1, h = 0.6) => R(s0, s1, 0, h, rgb(PRECAST, 0.92));
+  const garageLevel = (s0, s1, top = 4.0) => { plinth(s0, s1); louvers(s0, s1, 0.6, top); };   // PD 1183's metal screening
+  // a garage entrance (where OSM's driveways are): the opening, the lights inside, a plain header
+  const garage = (s0, s1) => {
     R(s0, s1, 0, 3.6, DARK);
-    for (let s = s0 + 1; s < s1 - 0.5; s += 2.2) R(s, s + 0.6, 3.25, 3.35, "#e8e6d8");      // the lights inside
-    R(s0, s1, CANOPY[0], CANOPY[1], "#e4e4e0"); R(s0, s1, CANOPY[0], CANOPY[0] + 0.08, "#9a9c9c");
-    words("TARGET PARKING", (s0 + s1) / 2, CANOPY[0] + 0.2, 0.42);
-    bullseye(signAt, 5.0, 0.42);
+    for (let s = s0 + 1; s < s1 - 0.5; s += 2.2) R(s, s + 0.6, 3.25, 3.35, "#e8e6d8");
+    R(s0, s1, 3.6, 4.3, "#b9bcbe");
   };
-  // the under-canopy band: gray fascia over a red stripe (the canopy's front shows it), in the canopy's shade below
-  const fascia = (s0, s1) => { R(s0, s1, CANOPY[0] + 0.32, CANOPY[1], "#d4d6d7"); R(s0, s1, CANOPY[0], CANOPY[0] + 0.32, "#c8161e"); };
+  // the canopy's fascia, red (as NBC's photograph shows it), and the canopy's shade below
+  const fascia = (s0, s1) => R(s0, s1, CANOPY[0], CANOPY[1], "#c8161e");
   const shade = (s0, s1, y1 = CANOPY[0]) => R(s0, s1, 0, y1, "rgba(20,24,28,0.28)");
-  // the north block's cream panels and red strips, drawn with a height map (the squeezed tops of strips 0 and 1, or not)
-  const blockFace = (s0, s1, y0, strips, yMap = (y) => y) => {
-    panels(s0, s1, y0, BLOCK_TOP - 0.4, CREAM, 3.0, 1.5, 0.035, "rgba(70,70,66,0.35)", yMap);
-    R(s0, s1, yMap(BLOCK_TOP - 0.4), yMap(BLOCK_TOP), COPING);
-    for (const s of strips) if (s > s0 && s < s1) R(s - 0.45, s + 0.45, yMap(17.6), yMap(20.8), rgb(RED));
+  // EIFS in two shades, the darker below the paint transition
+  const eifs = (s0, s1, y0, y1, yMap = (y) => y) => {
+    if (y0 < PAINT) panels(s0, s1, y0, Math.min(PAINT, y1), EIFS_2, 3.0, 1.5, 0.02, "rgba(70,70,66,0.3)", yMap);
+    if (y1 > PAINT) panels(s0, s1, Math.max(PAINT, y0), y1, EIFS_1, 3.0, 1.5, 0.02, "rgba(70,70,66,0.3)", yMap);
   };
-  // the north side's base: brick piers 10.7 m tall, between them louvers under cream panels
-  const northBase = (s0, s1, piers, doors = []) => {
-    panels(s0, s1, 0.6, BAY, CREAM, 3.0, 1.5); garageLevel(s0, s1, 3.6);
-    for (const [a, b] of piers) { const p0 = Math.max(s0, Math.min(a, b)), p1 = Math.min(s1, Math.max(a, b)); if (p1 > p0) brick(p0, p1, 0, BAY, BRICK_N); }
-    for (const s of doors) { R(s - 0.75, s + 0.75, 0, 2.4, "#3a3330"); R(s - 0.02, s + 0.02, 0, 2.4, "#1a1715"); }
+  // the north block's faces, EIFS to the coping (drawn with a height map: the squeezed tops of strips 0 and 1, or not)
+  const blockFace = (s0, s1, y0, yMap = (y) => y) => {
+    eifs(s0, s1, y0, BLOCK_TOP - 0.4, yMap);
+    R(s0, s1, yMap(BLOCK_TOP - 0.4), yMap(BLOCK_TOP), COPING);
+  };
+  // the north and west base: precast concrete to BASE, with screened openings between precast piers every 9 m
+  const precastBase = (s0, s1) => {
+    R(s0, s1, 0, BASE, rgb(PRECAST));
+    for (let s = s0 + 1.5; s + 6 <= s1 - 1.5; s += 9) louvers(s, s + 6, 0.6, BASE - 1.4);
+    R(s0, s1, BASE - 0.05, BASE, "rgba(60,60,56,0.35)");
   };
 
   // ---- strip 0: Division St (s = x + 70) ----
   on(0, 0, () => {
     const sx = (x) => x + 70;
     R(0, AW / PXM, 0, HM, "#a6abae");
-    // the white south-west block: panels above, at street level the corner pier, louvers, a red panel, the garage entrance
-    panels(sx(-67.6), sx(-48.2), 4.5, PARAPET - 0.2, WHITE, 3.0, 1.5);
-    plinth(sx(-67.6), sx(-48.2));
-    brick(sx(-67.6), sx(-66.2), 0, 4.5, BRICK_N);
-    louvers(sx(-66.2), sx(-63.0), 0.6, 4.0); panels(sx(-66.2), sx(-61.4), 4.0, 4.5, WHITE, 3, 1.5);
-    panels(sx(-63.0), sx(-61.4), 0.6, 4.5, WHITE, 1.6, 1.5);
-    panels(sx(-61.4), sx(-60.0), 0, 4.5, RED, 1.4, 1.5);
-    louvers(sx(-60.0), sx(-57.4), 0.6, 4.0); panels(sx(-60.0), sx(-57.4), 4.0, 4.5, WHITE, 3, 1.5);
-    garage(sx(-57.4), sx(-50.0), sx(-58.6));
-    brick(sx(-50.0), sx(-48.2), 0, 4.5, BRICK_N);
-    // bay A (its front samples here), the ribbed wall above it
+    // the west end: EIFS over the garage level, the garage entrance at Howe St
+    eifs(sx(-67.6), sx(-48.2), 4.5, PARAPET - 0.2);
+    garageLevel(sx(-67.6), sx(-48.2), 4.5);
+    garage(sx(-57.4), sx(-50.0));
+    // bay A, the metal panel above it
     ribbed(sx(-48.2), sx(-21.4), BAY, PARAPET);
-    bayFront(sx(-48.2), sx(-21.4), [sx(-38.5), sx(-36.3), sx(-23.3)]);
-    // recess 1: ribbed, a ribbon window, the canopy, louvers and white columns in its shade, two doors
+    bayFront(sx(-48.2), sx(-21.4));
+    // recess 1: the metal panel above the canopy, the screening in its shade
     ribbed(sx(-21.4), sx(-4.4), CANOPY[1], PARAPET);
-    glass(sx(-19.4), sx(-6.6), 6.0, 8.7, 3.2);
     garageLevel(sx(-21.4), sx(-4.4), 3.4);
-    for (const x of [-19.2, -13.7, -8.2]) R(sx(x) - 0.22, sx(x) + 0.22, 0, CANOPY[0], "#e2e2de");
-    R(sx(-20.9), sx(-19.8), 0, 2.4, "#5d4337"); R(sx(-6.1), sx(-4.6), 0, 2.7, DARK);
     shade(sx(-21.4), sx(-4.4));
-    // bay B, the CVS sign above it
+    // bay B
     ribbed(sx(-4.4), sx(22.6), BAY, PARAPET);
-    bayFront(sx(-4.4), sx(22.6), [sx(5.1), sx(7.1), sx(19.8)]);
-    words("CVS", sx(13.4), 12.1, 1.0); words("pharmacy", sx(16.9), 12.1, 0.62, "#cc0000", "normal");
-    // recess 2: ribbed, the canopy, louvers, a glass door by the pylon
+    bayFront(sx(-4.4), sx(22.6));
+    // recess 2
     ribbed(sx(22.6), sx(33.6), CANOPY[1], PARAPET);
     garageLevel(sx(22.6), sx(33.6), 3.4);
-    R(sx(27.8) - 0.22, sx(27.8) + 0.22, 0, CANOPY[0], "#e2e2de");
-    glass(sx(31.4), sx(33.4), 0.05, 3.0, 1.0);
     shade(sx(22.6), sx(33.6));
     // the canopy's fascia along recess 1, bay B and recess 2 (and over bay A's east end)
     fascia(sx(-27), sx(33.6));
     // the red box: red panels over the two-story glass on a brick sill; at the corner the entrance, the red canopy, the glass
     // box above (and past the corner, for the red canopy's front, which runs on to x = 72.6)
     panels(sx(33.6), sx(73), 10.5, PARAPET - 0.2, RED, 2.4, 1.125, 0.04, "rgba(90,8,12,0.5)");
-    brick(sx(33.6), sx(57.4), 0, 1.0, [150, 78, 56]);
+    brick(sx(33.6), sx(57.4), 0, 1.0, BRICK_2);
     glass(sx(35.4), sx(57.4), 1.0, 10.5, 2.75, [4.4, 4.9, 7.7]);
     R(sx(35.4), sx(57.4), 4.45, 4.85, "rgba(200,212,218,0.75)");                       // the frit at the floor line
     glass(sx(57.4), sx(71.0), 0.0, RED_CANOPY[0], 1.7, [2.6]);
@@ -284,7 +293,7 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
     R(sx(71.0) - 0.15, sx(71.0), 0, PARAPET, "#b9bdbf");                                // the corner's mullion
     R(sx(-67.6), sx(73), PARAPET - 0.2, PARAPET, COPING);
     // the north block's south face (x -69.22 to 53.6), squeezed into 15.2-22 m
-    blockFace(sx(-70), sx(54), 13.3, [], fy);
+    blockFace(sx(-70), sx(54), 13.3, fy);
   });
 
   // ---- strip 1: Larrabee St (s = 51 - z), then the swatches ----
@@ -300,60 +309,51 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
     panels(sz(36.9), sz(28.9), 4.0, 10.5, RED, 2.4, 1.125, 0.04, "rgba(90,8,12,0.5)");
     R(sz(36.9), sz(28.9), 0, 4.0, DARK); R(sz(33.2) - 0.3, sz(33.2) + 0.3, 0, 4.0, "#b8b8b2"); R(sz(36.9), sz(36.3), 0, 4.0, "#b8b8b2");
     R(sz(48.9), sz(48.9) + 0.15, 0, PARAPET, "#b9bdbf");
-    // the ribbed wall with the garage behind louvers, from the red box to the north-east corner
+    // the ribbed wall with the garage behind its screening, from the red box to the north-east corner
     ribbed(sz(28.9), sz(-52.6), 4.0, PARAPET);
     garageLevel(sz(28.9), sz(-38));
     // bay C
-    bayFront(sz(19), sz(-8), [sz(12.0), sz(6.5), sz(-3.0)]);
-    // the red strip, the garage entrance, the red door panel, the brick block at the corner
-    R(sz(-35.0), sz(-36.2), 4.5, 13.6, rgb(RED));
-    garage(sz(-38), sz(-45.5), sz(-37.4));
-    panels(sz(-45.5), sz(-50.5), 0, 4.5, RED, 2.5, 1.5);
-    for (const z of [-47.2, -48.3]) { R(sz(z) - 0.55, sz(z) + 0.55, 0, 2.4, "#a4111a"); R(sz(z) - 0.5, sz(z) + 0.5, 0.05, 2.35, "#c2141d"); }
-    brick(sz(-45.5), sz(-52.6), 4.5, BAY - 0.3, BRICK_TAN); brick(sz(-50.5), sz(-52.6), 0, 4.5, BRICK_RED);
+    bayFront(sz(19), sz(-8));
+    // the garage entrance, the brick block at the corner (Brick-2 below, Brick-1 above)
+    garage(sz(-38), sz(-45.5));
+    brick(sz(-45.5), sz(-52.6), 0, 4.5, BRICK_2); brick(sz(-45.5), sz(-52.6), 4.5, BAY - 0.3, BRICK_1);
     R(sz(-45.5), sz(-52.6), BAY - 0.3, BAY, CAP);
     R(sz(51), sz(SPLIT), PARAPET - 0.2, PARAPET, COPING); R(sz(SPLIT), sz(-52.6), LEDGE - 0.2, LEDGE, COPING);
     // the north block's east end (z -25.45 to -47.63), squeezed into 15.2-22 m
-    blockFace(sz(-25.45), sz(-47.63), 13.3, [], fy);
+    blockFace(sz(-25.45), sz(-47.63), 13.3, fy);
   });
   // the swatches, for the returns: each 4.2 m wide, full height
-  on(1, SWATCH(SW_BRICK), () => { bayFront(0, 4.2, []); ribbed(0, 4.2, BAY, HM); });
+  on(1, SWATCH(SW_BRICK), () => { bayFront(0, 4.2, 0); ribbed(0, 4.2, BAY, HM); });
   on(1, SWATCH(SW_GRAY), () => { ribbed(0, 4.2, 4.0, HM); garageLevel(0, 4.2); });
   on(1, SWATCH(SW_RED), () => panels(0, 4.2, 0, HM, RED, 2.1, 1.125, 0.04, "rgba(90,8,12,0.5)"));
-  on(1, SWATCH(SW_CREAM), () => panels(0, 4.2, 0, HM, CREAM, 2.1, 1.5));
-  on(1, SWATCH(SW_WHITE), () => panels(0, 4.2, 0, HM, WHITE, 2.1, 1.5));
-  on(1, SWATCH(SW_CANOPY), () => { R(0, 4.2, 0, HM, "#d4d6d7"); R(0, 4.2, CANOPY[0], CANOPY[0] + 0.32, "#c8161e"); });
+  on(1, SWATCH(SW_EIFS), () => eifs(0, 4.2, 0, HM));
+  on(1, SWATCH(SW_WHITE), () => panels(0, 4.2, 0, HM, [241, 241, 237], 2.1, 1.5, 0.02));
+  on(1, SWATCH(SW_CANOPY), () => R(0, 4.2, 0, HM, "#c8161e"));
 
   // ---- strip 2: the north face (s = 70 - x) ----
   on(2, 0, () => {
     const sx = (x) => 70 - x;
     R(0, AW / PXM, 0, HM, "#a6abae");
-    // the north-east corner: the brick block, the ribbed wall above, the bullseye
-    brick(sx(68.9), sx(50), 0, BAY - 0.3, BRICK_N); R(sx(68.9), sx(50), BAY - 0.3, BAY, CAP); R(sx(68.9), sx(50), 0, 0.5, "#6e4a3a");
+    // the north-east corner: the brick block, the metal panel above, the bullseye
+    brick(sx(68.9), sx(50), 0, 4.5, BRICK_2); brick(sx(68.9), sx(50), 4.5, BAY - 0.3, BRICK_1); R(sx(68.9), sx(50), BAY - 0.3, BAY, CAP);
     ribbed(sx(68.9), sx(50), BAY, LEDGE);
     bullseye(sx(63.5), 12.3, 1.4);
-    ribbed(sx(50), sx(42), 3.6, LEDGE); garageLevel(sx(50), sx(42), 3.6);      // the ribbed wall runs on past the brick a little
-    // the base along the rest, the cream panels, the block's face above the ledge and the flush part, the red strips
-    const piers = [[40, 31], [27, 17], [10, 2], [-5, -11.5], [-23, -42], [-52, -60], [-66, -70]].map(([a, b]) => [sx(a), sx(b)]);
-    northBase(sx(42), sx(-70), piers, [sx(-35.2)]);
-    panels(sx(42), sx(-29.5), BAY, LEDGE - 0.2, CREAM, 3.0, 1.5); R(sx(68.9), sx(-29.5), LEDGE - 0.2, LEDGE, COPING);
-    const strips = [51, 38, 25, 12, -1, -14, -27, -40, -53, -66].map(sx);
-    blockFace(sx(53.6), sx(-29.5), 13.3, strips);
-    blockFace(sx(-29.5), sx(-70), BAY, strips);
+    ribbed(sx(50), sx(42), 3.6, LEDGE); garageLevel(sx(50), sx(42), 3.6);      // the metal panel runs on past the brick a little
+    // the rest: the precast base with its screened openings, EIFS above, the block's face above the ledge and the flush part
+    precastBase(sx(42), sx(-70));
+    eifs(sx(42), sx(-29.5), BASE, LEDGE - 0.2); R(sx(68.9), sx(-29.5), LEDGE - 0.2, LEDGE, COPING);
+    blockFace(sx(53.6), sx(-29.5), 13.3);
+    blockFace(sx(-29.5), sx(-70), BASE);
   });
 
   // ---- strip 3: the west face (s = z + 50), then the pylon's face ----
   on(3, 0, () => {
     const sz = (z) => z + 50;
     R(0, AW / PXM, 0, HM, "#a6abae");
-    // the north block's flush part, then the white wall over a brick base with louver openings, the red strip by the corner
-    northBase(sz(-48.8), sz(-22.85), [[sz(-48.8), sz(-44)], [sz(-36), sz(-30)]]);
-    blockFace(sz(-48.8), sz(-22.85), BAY, [sz(-40), sz(-27)]);
-    panels(sz(-22.85), sz(49.5), 4.5, PARAPET - 0.2, WHITE, 3.0, 1.5);
-    R(sz(-22.85), sz(49.5), 4.5, 9.0, "rgba(120,124,126,0.10)");                     // the lower rows a shade grayer
-    brick(sz(-22.85), sz(49.5), 0, 4.5, BRICK_N);
-    for (let z = -19; z < 40; z += 12) louvers(sz(z), sz(z + 6), 0.6, 3.8);
-    R(sz(46.9), sz(48.3), 5.5, 13.0, rgb(RED));
+    // the precast base with its screened openings; EIFS above (on the north block's flush part, to its coping)
+    precastBase(sz(-48.8), sz(49.5));
+    blockFace(sz(-48.8), sz(-22.85), BASE);
+    eifs(sz(-22.85), sz(49.5), BASE, PARAPET - 0.2);
     R(sz(-22.85), sz(49.5), PARAPET - 0.2, PARAPET, COPING);
   });
   // the pylon's broad face (5.4 m wide): white panels, the bullseye, the wordmark
@@ -370,16 +370,16 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
     return t;
   };
   const small = (n, draw) => { const cv = document.createElement("canvas"); cv.width = cv.height = n; draw(cv.getContext("2d"), n); return tex(cv, true); };
-  // the roof membrane (16 m a tile): tan, its sheets' seams every 2 m
+  // the roof membrane (16 m a tile): light gray (NAIP's median over the roof, 227/223/220), its sheets' seams every 2 m
   const membrane = small(256, (c, n) => {
-    c.fillStyle = "#d8c8a8"; c.fillRect(0, 0, n, n);
-    for (let i = 0; i < 900; i++) { c.fillStyle = rgb([216, 200, 168], 0.9 + rnd() * 0.18); c.fillRect(rnd() * n, rnd() * n, 2, 2); }
-    c.fillStyle = "rgba(120,104,80,0.25)"; for (let y = 0; y < n; y += 32) c.fillRect(0, y, n, 1);
+    c.fillStyle = "#dedbd6"; c.fillRect(0, 0, n, n);
+    for (let i = 0; i < 900; i++) { c.fillStyle = rgb([222, 219, 214], 0.92 + rnd() * 0.14); c.fillRect(rnd() * n, rnd() * n, 2, 2); }
+    c.fillStyle = "rgba(110,108,104,0.22)"; for (let y = 0; y < n; y += 32) c.fillRect(0, y, n, 1);
   });
-  // sedum (8 m a tile): olive, with yellow-green, dark green and russet clumps
+  // sedum (8 m a tile): olive (NAIP's median over the beds, 153/143/116), with lighter, greener and browner clumps (assumed)
   const sedum = small(256, (c, n) => {
-    c.fillStyle = "#77722f"; c.fillRect(0, 0, n, n);
-    const tones = [[140, 136, 60], [96, 104, 44], [124, 98, 52], [108, 118, 50], [150, 142, 72]];
+    c.fillStyle = "#8a8058"; c.fillRect(0, 0, n, n);
+    const tones = [[156, 146, 100], [118, 120, 74], [138, 118, 82], [112, 118, 72], [166, 154, 108]];
     for (let i = 0; i < 2600; i++) { const t = tones[Math.floor(rnd() * tones.length)], r = 1 + rnd() * 3; c.fillStyle = rgb(t, 0.9 + rnd() * 0.2); c.beginPath(); c.arc(rnd() * n, rnd() * n, r, 0, Math.PI * 2); c.fill(); }
   });
   const atlasTex = tex(atlas, false), emisTex = tex(emis, false);
@@ -387,6 +387,7 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
     walls: new THREE.MeshStandardMaterial({ map: atlasTex, emissive: 0xffffff, emissiveMap: emisTex, emissiveIntensity: 0.32, roughness: 0.78, metalness: 0.05 }),
     roof: new THREE.MeshStandardMaterial({ map: membrane, roughness: 0.95, side: THREE.DoubleSide }),
     green: new THREE.MeshStandardMaterial({ map: sedum, roughness: 1, side: THREE.DoubleSide }),
+    patch: new THREE.MeshStandardMaterial({ color: 0x8b8e9a, roughness: 1, side: THREE.DoubleSide }),   // NAIP: 139/142/157
     metal: new THREE.MeshStandardMaterial({ color: 0xc4c7c9, roughness: 0.6, metalness: 0.1, side: THREE.DoubleSide }),
   };
 
@@ -444,7 +445,7 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
   const wSplit = BLOCK[5];
   wall("walls", NW, wSplit, 0, BLOCK_TOP, elev(3)); wall("walls", wSplit, SW, 0, PARAPET, elev(3));
   // ---- the north block's faces above the roofs ----
-  wall("walls", BLOCK[2], BLOCK[1], 13.3, BLOCK_TOP, swatch(SW_CREAM));          // the return at the setback, facing east
+  wall("walls", BLOCK[2], BLOCK[1], 13.3, BLOCK_TOP, swatch(SW_EIFS));          // the return at the setback, facing east
   wall("walls", BLOCK[3], BLOCK[2], 13.3, BLOCK_TOP, elev(2));                   // the setback face, behind the ledge
   wall("walls", BLOCK[4], BLOCK[3], 13.3, BLOCK_TOP, elev(1, fy));               // the east end
   wall("walls", BLOCK[5], BLOCK[4], 13.3, BLOCK_TOP, elev(0, fy));               // the south face, over the main roof
@@ -516,11 +517,6 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
   // ---- the canopies, the pylon ----
   const canopyEnd = W(swatch(SW_CANOPY));
   box(-27, PYLON[0], 47.6, 52.6, CANOPY[0], CANOPY[1], { top: "metal", bottom: "metal", south: W(elev(0)), west: canopyEnd, east: canopyEnd });
-  box(-57.4, -50.0, zS(-54), zS(-54) + 1.1, CANOPY[0], CANOPY[1], { top: "metal", bottom: "metal", south: W(elev(0)), west: canopyEnd, east: canopyEnd });
-  {
-    const x0 = xE(-41.75), x1 = x0 + 1.1;                                // Larrabee's garage entrance
-    box(x0, x1, -45.5, -38, CANOPY[0], CANOPY[1], { top: "metal", bottom: "metal", east: W(elev(1)), north: canopyEnd, south: canopyEnd });
-  }
   const redEnd = W(swatch(SW_RED));
   box(56.5, 72.6, zS(56.5), 50.5, RED_CANOPY[0], RED_CANOPY[1], { top: "metal", bottom: "metal", south: W(elev(0)), west: redEnd });
   box(xE(42), 72.6, 35.5, 50.5, RED_CANOPY[0], RED_CANOPY[1], { top: "metal", bottom: "metal", east: W(elev(1)), north: redEnd });
@@ -544,6 +540,10 @@ export function buildTargetDivision({ THREE, origin = FILM_ORIGIN }) {
   };
   for (const b of BEDS) bed(b, deck);
   for (const b of BLOCK_BEDS) bed(b, () => BLOCK_ROOF);
+  {
+    const [x0, x1, z0, z1] = GRAY_PATCH;
+    flat("patch", [[x0, z0], [x1, z0], [x1, z1], [x0, z1]], (x, z) => deck(z) + 0.08);
+  }
   for (const [x0, x1, z0, z1, h] of UNITS) {
     const y0 = deck((z0 + z1) / 2) - 0.05, m = M();
     box(x0 - 0.6, x1 + 0.6, z0 - 0.6, z1 + 0.6, y0, y0 + 0.05 + h, { top: "metal", south: m, north: m, east: m, west: m });

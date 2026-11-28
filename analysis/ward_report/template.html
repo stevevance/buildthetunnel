@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{doc_title}}</title>
+<style>
+{{css}}
+</style>
+</head>
+<body>
+<header>
+  <p class="kicker">{{kicker}}</p>
+  <h1>{{title}}</h1>
+  <p class="subtitle">{{subtitle}}</p>
+</header>
+
+<p class="summary">{{summary}}</p>
+
+<div class="tiles">
+{{tiles}}
+</div>
+
+<figure class="map">
+  <div class="map-frame">
+    <img class="main" src="{{map_img}}" alt="{{map_alt}}">
+    <img class="locator" src="{{locator_img}}" alt="Locator map: the ward within Chicago">
+  </div>
+  <div class="legend">
+{{legend}}
+  </div>
+  <figcaption>{{map_caption}}</figcaption>
+</figure>
+
+<div class="page-break"></div>
+
+{{stations_section}}
+
+{{tunnel_section}}
+
+{{dest_section}}
+
+{{jobs_section}}
+
+<div class="method">
+{{method}}
+</div>
+<p class="credit">{{credit}}</p>
+</body>
+</html>

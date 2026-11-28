@@ -1,0 +1,243 @@
+# Modeling spec
+
+How every new model of a place for the cab-ride films is scoped, built, checked and reported, so each one follows the
+same process and stays inside a known budget. A place can be a building, a station, a bridge, a yard or a ramp; each
+also gets a shareable GLB.
+
+This spec applies to the session that coordinates the work and to every modeling subagent. A brief points here
+instead of repeating these rules, and adds only what's specific to its model (see "Brief template").
+
+## Tiers and budgets
+
+The coordinator picks a tier before launching. Budgets are caps, not targets.
+
+| Tier | For | Time | Tokens | Tool calls | Triangles | Materials |
+|---|---|---|---|---|---|---|
+| S | One object or a fix: a subway entrance, a sign, a bridge correction, a polish pass on one model | 10 min | 120,000 | 35 | 15,000 | 15 |
+| M | One building or a station without renderings to match; the default | 20 min | 200,000 | 55 | 60,000 | 40 |
+| L | A station matched view by view to renderings, a complex (stadium, shopping center), a shared parts kit | 30 min | 300,000 | 80 | 150,000 | 60 |
+
+- **Aim for 80% of every cap.** Recent runs landed 15–30% over the cap they were given (see "Budget log"), so plan to
+  finish early.
+- **Tokens means the size the agent's context grows to.** That's what the run's `subagent_tokens` figure reports.
+  Every file read, page fetched and image viewed stays in the context until the run ends.
+- **The cap isn't the cost.** Every step re-reads the whole context, mostly at the discounted cache rate. A tier-M run
+  processes 5–12 million tokens, about 96% of them cache reads, and costs about $4–6 at Opus 5.5's API rates (five runs
+  measured on 2026-11-28). Most of that cost is the context size times the number of steps, so a lean context and fewer
+  steps both cut it. `python3 tools/agent-cost.py each <transcript>` prices any run from its transcript. The
+  coordinator's own conversation usually costs more than all its subagents together: keep it lean, and start a fresh
+  session when it gets long.
+- **An agent can't see its token count, so it tracks time and tool calls instead.** Past runs cost 3,000–6,000 tokens
+  per tool call, more when the calls read images, PDFs or big files.
+  - Note the start time with `date +%s` before the first step.
+  - Keep a rough count of tool calls.
+- **Above L needs Steven's OK.** A limit Steven gives for a particular model overrides the tier.
+
+## Phases and checkpoints
+
+| Phase | Share of the budget | Done when |
+|---|---|---|
+| 1. Research and measure | 25% | References saved, and the dimensions written down, each marked measured or assumed |
+| 2. Build | 40% | The module builds without errors, within the tier's triangles and materials |
+| 3. Check | 25% | The standard stills, in at most 3 render rounds |
+| 4. Hook, notes, export, report | 10% | Everything under "Deliverables" |
+
+- At the end of each phase, compare the time and tool calls used against that phase's running share. If a phase has
+  used half again its share, cut scope rather than push on, and list what was dropped in the report.
+- At 90% of the time or tool-call cap, stop. Leave a working state (the module builds, the film loads) and report what's
+  left.
+
+## Using fewer tokens
+
+- **Never read `assets/cab-ride.js` whole** (about 4,700 lines). Grep for the hook points and read about 40 lines around
+  each.
+- **One example module at most** for conventions: `assets/chicago-blue-entrance.js` (small) or `assets/salt-shed.js`.
+  For any other module, read only its header comment.
+- **Look at stills as one contact sheet**, a 2×2 grid at most 1400 px wide, not one image at a time. Don't look again at
+  a still that hasn't changed.
+- **Keep reference images out of the context.** Save them to `refs/` without viewing each one, and view a downscaled copy
+  of only the ones that matter.
+- **PDFs: extract only the pages needed** (e.g. `pdftoppm -f N -l N -r 100`). Don't read a whole drawing set.
+- **Trim command output:** `jq` and `head`, and the LiDAR script's summary rather than its CSV. For Overpass, use a tight
+  bounding box and only the tags needed.
+- **Fetch a web page only when it likely holds facts.** Don't crawl.
+- **Two tries, then move on.** Don't rerun something that failed twice the same way (e.g. Nearmap's obliques never
+  rendered). Note it and use another source.
+- **Use the shared tools** rather than writing new ones: `tools/stills.mjs` for film frames, the preview harness for
+  standalone models (see "Open items"), and the GLB exporter.
+- **Brief a fresh subagent; don't fork the coordinator.** A fork starts with the coordinator's whole context. Malcolm X
+  College and Damen Green Line, both forks, ended at about 320,000 tokens each, against about 200,000 for briefed
+  agents doing similar work.
+
+## Sources
+
+Use only the allowed sources. Anything in the middle row needs Steven's OK first. A subagent can't ask him, so it leaves
+that source out and names it in its report.
+
+| | Sources |
+|---|---|
+| Allowed | OpenStreetMap; the 2022 Cook County LiDAR (`cook-county-lidar` skill); Cook County orthophotos (e.g. `CookOrtho2025`); USDA NAIP; openly licensed Wikimedia Commons photos; Flickr photos under generous licenses (CC0, Public Domain Mark, CC BY, CC BY-SA; prefer these over news photos); Daniel Schell's photos; public documents from the City, Cook County, CTA, Metra and Plan Commission (decks, PD ordinances, landmark reports, drawings); news photos and renderings (kept in `private/`) |
+| Ask Steven first | Nearmap, Mapillary, anything else not listed. An approval covers that one task only |
+| Never | Google Maps in any form (Street View, satellite, 3D), YoChicago |
+
+- Run Overpass only through `php ~/Sites/"Chicago Cityscape"/cli/overpass.php --json`, with the query on stdin and stderr
+  kept out of the JSON.
+- Save references in `refs/<slug>/`:
+  - open images at about 1600 px on the long side, plus the agent's own LiDAR and OSM plots;
+  - everything else in `refs/<slug>/private/` (gitignored; the repo is public).
+- `refs/<slug>/SOURCES.md` lists every image: file, URL, author or publisher, license, date, what it shows, and what the
+  model took from it.
+
+## Deliverables
+
+Every model, with `<slug>` in kebab case (e.g. `howard-clark`):
+
+1. **The module, `assets/<slug>.js`**
+   - Exports:
+     - `build<Name>({ THREE, origin, ...options })`, which returns a `THREE.Group`;
+     - `<NAME>_CENTRE` [lon, lat];
+     - `<slug>Site(origin)`, the footprint that clears the city layer's buildings and trees.
+   - Coordinates are local metres, y up: x = (lon − lon0)·111320·cos(lat0), z = (lat0 − lat)·111070.
+   - The header comment says:
+     - what the place is;
+     - where each dimension comes from, marked measured or assumed;
+     - the sources (pointing to `refs/<slug>/SOURCES.md`);
+     - the triangle and material counts.
+2. **Weight rules**
+   - One material per look, shared across the model.
+   - Merge static geometry into one mesh per material.
+   - Use `InstancedMesh` for repeated parts (posts, ties, windows, people, trees).
+   - Canvas textures at most 1024 px.
+   - No `Math.random`; derive variation from a seed.
+3. **The film hook, if the place is in view in any frame**
+   - The import, plus `scene.add(build<Name>({ THREE, origin: city.origin }))` beside the other model hooks.
+   - A `MODEL_SITES` entry.
+   - A model that isn't in view stays standalone.
+4. **References:** `refs/<slug>/` and its `SOURCES.md`.
+5. **Notes:** a `NOTES.md` entry, at most about 10 lines.
+6. **Stills**, about 1400 px wide, numbered in viewing order:
+
+   | # | View |
+   |---|---|
+   | 1 | Aerial three-quarter view |
+   | 2–3 | Street level |
+   | 4 | A detail or platform-level view |
+   | 5 | The film frame where the place shows (if in view) |
+   | 6+ | Side by side against each rendering, when there are renderings |
+
+   - Save them in the session scratchpad under `<slug>/`.
+   - Copy them to `~/Desktop/model-previews-2026-11-26/<slug>/`. Never overwrite a file there.
+7. **The GLB**
+   - Export `<slug>.glb`, with its `<slug>.json` sidecar (origin, NAVD88 ground elevation, axes, counts), into the same
+     Desktop folder.
+   - Load it back to check that the counts match.
+8. **The report, under these headings:**
+   - Measured
+   - Sources: each one used, and a statement that nothing outside the allowed list was used
+   - Built, and every assumption
+   - Counts (triangles, materials, build time)
+   - Film hook (file:line)
+   - Stills
+   - GLB
+   - Not verified
+   - Budget used (minutes, tool calls, and context tokens if known)
+
+## Don't
+
+- Render a video, commit or push.
+- Edit `tools/droplet-render.sh`, `tools/linode-render.sh`, the audio or `build.py`, unless the brief says to.
+- Use Write on shared files (`assets/cab-ride.js`, `NOTES.md`, `TODO.md`, `build.py`). Other agents and sessions edit
+  them at the same time. Use Edit, and re-read the lines just before each edit.
+- Run a browser test while a render is going (16 GB Mac). At most 3 modeling agents at once.
+
+## For the coordinator
+
+**Before launching** (about 5 tool calls):
+1. Find the place: lon/lat, and what the scene draws there now (a generic city box, nothing, an older model).
+2. Check whether it's in view, and when: one or two `tools/stills.mjs` frames, or the film's timeline.
+3. Check which sources exist (renderings, drawings, Plan Commission decks).
+4. Pick the tier and fill in the brief template.
+
+**Brief template**
+
+```
+Model <the place> for the <film> film. Follow brag-output/2026-11-24-cab-ride-hyde-rogers/MODELING.md.
+Tier <S|M|L>: <min> minutes, <tokens> tokens, <calls> tool calls; at most <triangles> triangles and <materials> materials.
+
+What Steven said: "<his words>"
+Where: <lon, lat>. In view: <t = ... | not in view>.
+What the scene has there now: <generic city box | nothing | an older model>.
+What to build: <bullets>
+Sources known so far: <renderings, drawings, refs/ folders>
+Slug: <slug>
+Running at the same time: <other agents or sessions, and the files they edit>
+Beyond the spec: <anything this model needs that the spec doesn't cover, or "nothing">
+```
+
+**After the agent reports:**
+- Look at the stills on one contact sheet, and send Steven the best two or three.
+- Check that the Desktop copies and the GLB are there.
+- Add a row to the budget log, and tell Steven about any overrun.
+
+## Budget log
+
+Context tokens and wall time per run, as the runs reported them. "Rule" is the cap the brief gave.
+
+| Date | Model | Rule | Minutes | Tool calls | Tokens | Over |
+|---|---|---|---|---|---|---|
+| 2026-11-27 | UP North Ave yard | 20 min / 200k | 24.5 | 90 | 267k | +34% |
+| 2026-11-27 | NewCity | 20 / 200k | 15.4 | 63 | 209k | +4% |
+| 2026-11-27 | McCormick Place station | 20 / 200k | 15.9 | 81 | 229k | +15% |
+| 2026-11-28 | Low Line | 20 / 200k | 13.0 | 63 | 204k | +2% |
+| 2026-11-28 | Ohio St feeder ramp | 20 / 200k | 13.4 | 58 | 210k | +5% |
+| 2026-11-28 | Chicago Blue Line entrance | 12 / 120k | 14.9 | 64 | 169k | +41% |
+| 2026-11-28 | RLE 103rd (v1) | 20 / 200k | 13.8 | 55 | 201k | 0% |
+| 2026-11-28 | RLE parts kit | 20 / 200k | 12.7 | 28 | 197k | 0% |
+| 2026-11-28 | RLE 103rd (v2, on the kit) | 20 / 200k | 18.7 | 55 | 257k | +29% |
+| 2026-11-28 | Howard/Clark station | 20 / 200k | 19.2 | 70 | 259k | +30% |
+| 2026-11-28 | RLE parts kit v3 (polish) | 30 / 300k | 18.9 | 67 | 249k | under |
+| 2026-11-28 | The film's ending at Howard/Clark (not a model) | 20 / 200k | 13.2 | 71 | 195k | under |
+| 2026-11-28 | RLE 103rd v3 (kit v3, camera match) | 20 / 200k | 17.6 | 37 | 232k | +16% |
+| 2026-11-28 | Fifth Third Arena (Blackhawks Ice Center) | 20 / 200k | 18.1 | 46 | 216k | +8% |
+| 2026-11-28 | RLE 111th v3 (kit v3, plaza rebuilt) | 20 / 200k | 17.2 | 24 | 219k | +10% |
+| 2026-11-28 | RLE Michigan and 130th v3 (together) | 20 / 200k | 14.9 | 46 | 202k | +1% |
+| 2026-11-28 | Salt Shed v2 (the named building, the stage) | 20 / 200k | 23.3 | 54 | 223k | +17% (+17% time) |
+| 2026-11-28 | RLE kit v4 (piers from photos) | 20 / 200k | 11.7 | 45 | 183k | under |
+| 2026-11-28 | RLE kit v5 (station piers to the renderings) | 10 / 120k (S) | 7.1 | 30 | 145k | +21% |
+| 2026-11-28 | RLE kit v6 (crossbeam hammerheads, after interviewing Steven) | 10 / 120k (S) | 7.1 | 28 | 147k | +23% |
+| 2026-11-28 | 63rd St station (Metra Electric, as it is today) | 20 / 200k | 14.3 | 50 | 203k | +2% |
+| 2026-11-28 | Woodlawn Central (Phase 1 detailed, later phases as massing) | 30 / 300k (L) | 20.5 | 62 | 223k | under |
+
+What these runs really cost, from their transcripts (`tools/agent-cost.py`, at Opus 5.5 API rates):
+
+| Run | Tokens processed | Cost |
+|---|---|---|
+| Howard/Clark station | 10.0M | $5.93 |
+| RLE parts kit v3 | 11.8M | $5.76 |
+| The film's ending | 8.6M | $4.01 |
+| RLE 103rd v3 | 5.2M | $4.54 |
+| Fifth Third Arena | 5.9M | $4.39 |
+| RLE 111th v3 | 3.3M | $4.11 |
+| RLE Michigan and 130th v3 | 6.4M | $3.99 |
+| Salt Shed v2 | 8.0M | $4.62 |
+| RLE kit v4 (piers) | 5.5M | $3.51 |
+| RLE kit v5 (station piers) | 3.2M | $2.32 |
+| RLE kit v6 (crossbeam piers) | 2.0M | $2.12 |
+| 63rd St station | 6.4M | $4.31 |
+| Woodlawn Central | 8.9M | $5.49 |
+| 2026-11-28 | The 1901 Project (United Center, Music Hall, West Garage), built in the coordinating session | 30 min | 37 | not counted | not known | +23% (time) |
+| 2026-11-28 | Malcolm X College (a fork of the coordinating session) | 20 / 200k | 15.7 | 38 | 318k | +59% |
+| 2026-11-28 | Damen Green Line station (a fork of the coordinating session) | 20 / 200k | 13.6 | 30 | 322k | +61% |
+
+The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
+calls. Launch a fresh agent with a brief instead: it starts small.
+
+Before the caps (2026-11-26 and 27), whole models ran 30–60 minutes and 470,000–835,000 tokens each (e.g. Foundry
+Park, Halsted Pointe, Soldier Field, the salt shed).
+
+## Open items
+
+- **A shared preview harness, `tools/model-views.mjs`.** It would render any model module standalone from a cameras
+  file, with the city layer's buildings around it. Today each agent writes its own `views.mjs` (the RLE stations and
+  Howard/Clark each did), which costs roughly 15,000–30,000 tokens per model.
+- **Fold the GLB exporter into `tools/export-models.mjs`.** The generic version is still in the session scratchpad.

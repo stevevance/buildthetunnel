@@ -7,267 +7,292 @@ export default [
  },
  {
   "start": 14.95,
-  "end": 16.7,
+  "end": 16.95,
   "text": "Doors closing."
  },
  {
-  "start": 16.75,
-  "end": 19.83,
+  "start": 18.45,
+  "end": 21.7,
+  "text": "Next stop, 59th Street, University of Chicago."
+ },
+ {
+  "start": 21.75,
+  "end": 24.1,
+  "text": "Doors open on the left."
+ },
+ {
+  "start": 27.73,
+  "end": 30.81,
   "text": "Next stop, 55th, 56th, and 57th Streets."
  },
  {
-  "start": 19.88,
-  "end": 22.65,
+  "start": 30.86,
+  "end": 33.63,
   "text": "Transfer to South Shore Line trains."
  },
  {
-  "start": 22.7,
-  "end": 25.2,
+  "start": 33.68,
+  "end": 36.18,
   "text": "Doors open on the left."
  },
  {
-  "start": 27.81,
-  "end": 30.21,
+  "start": 38.34,
+  "end": 40.74,
   "text": "Next stop, 51st and 53rd Streets."
  },
  {
-  "start": 30.26,
-  "end": 32.66,
+  "start": 40.79,
+  "end": 43.19,
   "text": "Doors open on the left."
  },
  {
-  "start": 38.52,
-  "end": 40.78,
+  "start": 49.05,
+  "end": 51.31,
   "text": "Next stop, 47th Street, Kenwood."
  },
  {
-  "start": 40.83,
-  "end": 43.27,
+  "start": 51.36,
+  "end": 53.8,
   "text": "Doors open on the right."
  },
  {
-  "start": 53.38,
-  "end": 55.16,
+  "start": 63.91,
+  "end": 65.69,
   "text": "Next stop, Oakwood Boulevard."
  },
  {
-  "start": 55.21,
-  "end": 57.43,
+  "start": 65.74,
+  "end": 67.96,
   "text": "Doors open on the right."
  },
  {
-  "start": 69.14,
-  "end": 70.73,
+  "start": 79.68,
+  "end": 81.26,
   "text": "Next stop, 27th Street."
  },
  {
-  "start": 70.78,
-  "end": 73.19,
+  "start": 81.31,
+  "end": 83.73,
   "text": "Doors open on the right."
  },
  {
-  "start": 78.21,
-  "end": 79.86,
+  "start": 87.63,
+  "end": 89.18,
   "text": "Next stop, McCormick Place."
  },
  {
-  "start": 79.91,
-  "end": 82.11,
-  "text": "Transfer to South Shore Line trains."
+  "start": 89.23,
+  "end": 93,
+  "text": "Transfer to Metra Electric District and South Shore Line trains."
  },
  {
-  "start": 82.16,
-  "end": 84.36,
+  "start": 93.05,
+  "end": 95.18,
   "text": "Doors open on the right."
  },
  {
-  "start": 92.16,
-  "end": 93.65,
+  "start": 102.69,
+  "end": 104.18,
   "text": "Next stop, 18th Street."
  },
  {
-  "start": 93.7,
-  "end": 96.01,
+  "start": 104.23,
+  "end": 106.54,
   "text": "Doors open on the right."
  },
  {
-  "start": 104.9,
-  "end": 111.15,
+  "start": 115.43,
+  "end": 121.68,
   "text": "Eating, smoking, gambling, and drinking out of glass containers is prohibited on CrossTowner trains."
  },
  {
-  "start": 113.09,
-  "end": 114.45,
+  "start": 123.62,
+  "end": 124.98,
   "text": "Next stop, Roosevelt."
  },
  {
-  "start": 114.5,
-  "end": 119.75,
+  "start": 125.03,
+  "end": 130.28,
   "text": "Transfer to Red, Green, and Orange Line trains, and buses to the Museum Campus."
  },
  {
-  "start": 119.8,
-  "end": 122.04,
+  "start": 130.33,
+  "end": 132.57,
   "text": "Doors open on the left."
  },
  {
-  "start": 140.59,
-  "end": 142.33,
+  "start": 151.13,
+  "end": 152.86,
   "text": "Next stop, Taylor and Clinton."
  },
  {
-  "start": 142.38,
-  "end": 144.44,
+  "start": 152.91,
+  "end": 154.98,
   "text": "Doors open on the left."
  },
  {
-  "start": 149.99,
-  "end": 152.03,
+  "start": 160.52,
+  "end": 162.55,
   "text": "Next stop, Union Station."
  },
  {
-  "start": 152.08,
-  "end": 160.37,
+  "start": 162.6,
+  "end": 170.9,
   "text": "Transfer to Blue Line, X5, and X6 trains, the G, J, K, M, and P lines, Amtrak, and the O'Hare Flyer."
  },
  {
-  "start": 160.42,
-  "end": 163.04,
+  "start": 170.95,
+  "end": 173.57,
   "text": "Doors open on the left."
  },
  {
-  "start": 163.69,
-  "end": 165.64,
+  "start": 174.22,
+  "end": 176.17,
   "text": "This is Union Station."
  },
  {
-  "start": 165.69,
-  "end": 167.69,
+  "start": 176.22,
+  "end": 178.22,
   "text": "Doors closing."
  },
  {
-  "start": 172.68,
-  "end": 174.73,
+  "start": 183.21,
+  "end": 185.26,
   "text": "Next stop, Randolph and Clinton."
  },
  {
-  "start": 174.78,
-  "end": 179.07,
+  "start": 185.31,
+  "end": 189.6,
   "text": "Transfer to Green and Pink Line trains, and the A, C, and E lines."
  },
  {
-  "start": 179.12,
-  "end": 181.33,
+  "start": 189.65,
+  "end": 191.86,
   "text": "Doors open on the left."
  },
  {
-  "start": 198.83,
-  "end": 200.82,
+  "start": 209.37,
+  "end": 211.36,
   "text": "Next stop, Chicago and Halsted."
  },
  {
-  "start": 200.87,
-  "end": 203.08,
+  "start": 211.41,
+  "end": 213.62,
   "text": "Doors open on the left."
  },
  {
-  "start": 204.73,
-  "end": 206.68,
+  "start": 215.27,
+  "end": 217.22,
   "text": "This is Chicago and Halsted."
  },
  {
-  "start": 206.73,
-  "end": 208.73,
+  "start": 217.27,
+  "end": 219.27,
   "text": "Doors closing."
  },
  {
-  "start": 217.14,
-  "end": 219.01,
+  "start": 227.67,
+  "end": 229.54,
   "text": "Next stop, Division and Elston."
  },
  {
-  "start": 219.06,
-  "end": 221.19,
+  "start": 229.59,
+  "end": 231.72,
   "text": "Doors open on the left."
  },
  {
-  "start": 228.21,
-  "end": 229.47,
+  "start": 239.64,
+  "end": 240.89,
   "text": "Next stop, Clybourn."
  },
  {
-  "start": 229.52,
-  "end": 232.3,
-  "text": "Transfer to Union Pacific Northwest trains."
+  "start": 240.94,
+  "end": 242.85,
+  "text": "Transfer to the A and C lines."
  },
  {
-  "start": 232.35,
-  "end": 234.56,
+  "start": 242.9,
+  "end": 245.09,
   "text": "Doors open on the left."
  },
  {
-  "start": 243.03,
-  "end": 244.42,
-  "text": "This is a walkthrough train."
- },
- {
-  "start": 244.47,
-  "end": 247.18,
-  "text": "Please make use of all available space."
- },
- {
-  "start": 252.3,
-  "end": 254.15,
+  "start": 262.84,
+  "end": 264.69,
   "text": "Next stop, Addison and Lincoln."
  },
  {
-  "start": 254.2,
-  "end": 255.99,
+  "start": 264.74,
+  "end": 266.53,
   "text": "Transfer to Brown Line trains."
  },
  {
-  "start": 256.04,
-  "end": 258.15,
+  "start": 266.58,
+  "end": 268.69,
   "text": "Doors open on the left."
  },
  {
-  "start": 270.54,
-  "end": 271.93,
+  "start": 274.36,
+  "end": 275.75,
+  "text": "This is a walkthrough train."
+ },
+ {
+  "start": 275.8,
+  "end": 278.51,
+  "text": "Please make use of all available space."
+ },
+ {
+  "start": 281.07,
+  "end": 282.46,
   "text": "Next stop, Ravenswood."
  },
  {
-  "start": 271.98,
-  "end": 274.19,
+  "start": 282.51,
+  "end": 284.72,
   "text": "Doors open on the left."
  },
  {
-  "start": 286.5,
-  "end": 288.34,
+  "start": 297.03,
+  "end": 298.88,
   "text": "Next stop, Peterson and Ridge."
  },
  {
-  "start": 288.39,
-  "end": 290.55,
+  "start": 298.93,
+  "end": 301.08,
   "text": "Doors open on the left."
  },
  {
-  "start": 301.02,
-  "end": 302.55,
+  "start": 311.56,
+  "end": 313.08,
   "text": "Next stop, Rogers Park."
  },
  {
-  "start": 302.6,
-  "end": 304.87,
+  "start": 313.13,
+  "end": 315.41,
   "text": "Doors open on the left."
  },
  {
-  "start": 306.52,
-  "end": 308.47,
+  "start": 317.06,
+  "end": 319.01,
   "text": "This is Rogers Park."
  },
  {
-  "start": 308.52,
-  "end": 310.52,
+  "start": 319.06,
+  "end": 321.06,
   "text": "Doors closing."
+ },
+ {
+  "start": 333.64,
+  "end": 335.38,
+  "text": "Next stop, Howard and Clark."
+ },
+ {
+  "start": 335.43,
+  "end": 337.59,
+  "text": "Doors open on the left."
+ },
+ {
+  "start": 339.24,
+  "end": 341.24,
+  "text": "This is Howard and Clark."
  }
 ];

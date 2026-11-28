@@ -14,6 +14,9 @@ import { buildBallysResort } from "../assets/ballys-resort/index.js";
 import { buildKiss } from "../assets/kiss-train/index.js";
 import { buildObamaCenter, OBAMA_CENTRE } from "../assets/obama-center.js";
 import { buildMuseumPark, MUSEUM_PARK_CENTRE } from "../assets/museum-park.js";
+import { buildProject1901, PROJECT_1901_CENTRE } from "../assets/project-1901.js";
+import { buildMalcolmXCollege, MALCOLM_X_COLLEGE_CENTRE } from "../assets/malcolm-x-college.js";
+import { buildDamenGreenLine, DAMEN_GREEN_LINE_CENTRE } from "../assets/damen-green-line.js";
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
@@ -27,6 +30,9 @@ const MODELS = {
   "museum-park": { make: () => buildMuseumPark({ THREE, origin: MUSEUM_PARK_CENTRE }), cam: [430, 220, 400], look: [0, 95, -10] },   // from over the Metra Electric, south-east
   "museum-park-north": { make: () => buildMuseumPark({ THREE, origin: MUSEUM_PARK_CENTRE }), cam: [-120, 160, -560], look: [10, 100, 30] },   // from over Grant Park, north (preview only; the same model)
   "museum-park-nema": { make: () => buildMuseumPark({ THREE, origin: MUSEUM_PARK_CENTRE }), cam: [-95, 300, -75], look: [70, 185, -105] },   // from NEMA's top, east to One Museum Park, as in the Commons photographs (preview only)
+  "project-1901": { make: () => buildProject1901({ THREE, origin: PROJECT_1901_CENTRE }), cam: [-330, 190, 330], look: [-45, 8, 55] },   // the United Center, the Music Hall and the West Garage, from the south-west
+  "malcolm-x-college": { make: () => buildMalcolmXCollege({ THREE, origin: MALCOLM_X_COLLEGE_CENTRE }), cam: [150, 150, 300], look: [0, 12, -5] },   // from over Jackson Blvd, south-east
+  "damen-green-line": { make: () => buildDamenGreenLine({ THREE, origin: DAMEN_GREEN_LINE_CENTRE }), cam: [110, 60, 140], look: [5, 9, 12] },   // the station house and the bridge, from the south-east
 };
 window.exportModel = async (name) => {
   const m = MODELS[name], obj = m.make();

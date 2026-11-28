@@ -5,6 +5,7 @@
 #   ./build.py --no-render                  # first, on the Mac: the announcements (macOS `say`), timing and check
 #   tools/linode-render.sh cab-ride-hyde-rogers-preview-v5-720.mp4 [type] [region]
 #   FRAME=1080 tools/linode-render.sh ...   # frame size for tools/direct-render.mjs --size (default 720)
+#   RENDER_ARGS="--no-cards" tools/linode-render.sh ...   # more of direct-render.mjs's options (--no-minimap, --web, ...)
 #
 # Defaults: an RTX 4000 Ada, 8 vCPU (g2-gpu-rtx4000a1-m, $0.67/hr) in Chicago (us-ord). Which regions have one changes:
 #   curl -s -H "Authorization: Bearer $(cat .linode-token)" https://api.linode.com/v4/regions/us-ord/availability
@@ -75,13 +76,13 @@ echo "Installing Node 22, ffmpeg and Chrome..."
   apt-get install -y -q nodejs ffmpeg rsync /tmp/chrome.deb >>/tmp/apt.log 2>&1'
 
 echo "Copying the project..."
-rsync -az -e "${SSH[*]}" --exclude node_modules --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude .git \
+rsync -az -e "${SSH[*]}" --exclude node_modules --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git \
   --exclude .linode-token "$HERE"/ root@"$IP":/root/cab/
 "${SSH[@]}" root@"$IP" 'cd /root/cab && npm install --no-audit --no-fund >/dev/null 2>&1'
 
 echo "Rendering ($(elapsed) in)..."
 "${SSH[@]}" root@"$IP" "set -o pipefail; cd /root/cab && export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json \
-  CHROME=/usr/bin/google-chrome CHROME_ARGS='--no-sandbox --use-angle=gl-egl' && node tools/direct-render.mjs --size ${FRAME:-720} --output '$OUT' 2>&1 | tee render.log"
+  CHROME=/usr/bin/google-chrome CHROME_ARGS='--no-sandbox --use-angle=gl-egl' && node tools/direct-render.mjs --size ${FRAME:-720} ${RENDER_ARGS:-} --output '$OUT' 2>&1 | tee render.log"
 
 echo "Copying $OUT back..."
 rsync -az -e "${SSH[*]}" root@"$IP":/root/cab/"$OUT" "$HERE"/"$OUT"

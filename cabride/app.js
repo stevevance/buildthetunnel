@@ -343,6 +343,9 @@ function selectPlace(id, { look = false, reveal = false } = {}) {
   $("place-kind").innerHTML = `<span class="kind-chip">${esc(k.label)}</span>`;
   $("place-name").textContent = p.name;
   $("place-text").textContent = p.text || "";
+  // a further read, e.g. a news story about the place; opens in a new tab so the ride keeps its place
+  $("place-link").innerHTML = p.link ? `<a href="${esc(p.link.href)}" target="_blank" rel="noopener">${esc(p.link.text)}<span class="visually-hidden"> (opens in a new tab)</span></a>` : "";
+  $("place-link").hidden = !p.link;
   const facts = [];
   if (p.walk != null) facts.push(["Walk", typeof p.walk === "number" ? `${p.walk} min from the platform` : p.walk]);
   if (p.every != null) facts.push(["Buses", typeof p.every === "number" ? `every ${p.every} min` : p.every]);

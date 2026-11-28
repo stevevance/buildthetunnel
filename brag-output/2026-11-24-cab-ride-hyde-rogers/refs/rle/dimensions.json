@@ -1,0 +1,1131 @@
+{
+ "about": {
+  "made": "2026-11-28",
+  "units": "metres (m) with the source feet (ft) kept",
+  "stationing": "FEIS/SEA stationing in feet; it INCREASES SOUTHWARD (103rd ~64+00, 111th ~115+00, Michigan ~165+00, 130th ~290+00)",
+  "plan_scale": "CT-10xx sheets: 1 in = 100 ft on the 17x11 sheets (72 pt per 100 ft, checked against the 4'-8.5\" rail gauge); CT-1028..1030 in the FEIS are 34x22 at 1 in = 50 ft. North arrow points to the right (north) on CT-1007..1018; rotated on CT-1029/1030.",
+  "profile_scale": "horizontal 1 in = 100 ft (50' bar), vertical 10 ft grid; ground (EX. TK2) and proposed top of rail (PR. TK2 T.O.R.) printed every 20 ft along Track 2",
+  "datum": "Elevations are unlabeled; values (ground ~5-28 ft, TOR ~12-62 ft) fit Chicago City Datum, not NAVD88. Only relative heights (TOR minus ground) are used here.",
+  "measured_method": "Track spacing measured from the vector rail lines and station-tick label positions in the PDF (PyMuPDF), at 0.72 pt/ft; accuracy about +/-0.3 ft.",
+  "files": {
+   "FEIS_1of2": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf",
+   "FEIS_2of2": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_2of2.pdf",
+   "SEA": "RP_20220128_SupplementalEA-AttachmentA.pdf"
+  }
+ },
+ "common": {
+  "track_centers_between_stations": {
+   "ft": 13.0,
+   "m": 3.96,
+   "how": "measured",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1006 p7, CT-1008 p9, CT-1016 p17",
+   "note": "matches 13'-0\" labeled on the 2015 DEIS typical sections (FEIS 2of2 p49-p51)"
+  },
+  "track_centers_at_island_stations": {
+   "ft": 35.14,
+   "m": 10.71,
+   "how": "measured",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1007 p8, CT-1012 p13, CT-1017 p18, CT-1030 p31; same in RP_20220128_SupplementalEA-AttachmentA.pdf",
+   "note": "rail-line centers 25.3 pt apart; ~35'-2\". Tracks spread apart around an island platform at all four stations. 2015 DEIS typical station section labeled 37'-2\" C-C (FEIS 2of2 p52)"
+  },
+  "deck_edge_outside_track_cl": {
+   "ft": 8.65,
+   "m": 2.64,
+   "how": "measured",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1007 p8, CT-1012 p13",
+   "note": "'EDGE OF DECK' lines drawn per track, 8.6-8.7 ft outside each track CL and 7.6-7.7 ft on the inner side"
+  },
+  "deck_width_at_station": {
+   "ft": 52.4,
+   "m": 15.97,
+   "how": "measured",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1007 p8 / CT-1012 p13 (35.14 + 2 x 8.65)",
+   "note": "2015 DEIS typical station section labeled 52'-0\" (FEIS 2of2 p52)"
+  },
+  "deck_width_between_stations": {
+   "ft": 30.3,
+   "m": 9.24,
+   "how": "measured",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf (13.0 + 2 x 8.65)",
+   "note": "2015 DEIS: 30'-0\" for 75'/85' girder spans, 30'-4\" for 120' through-plate-girder spans (FEIS 2of2 p49, p50)"
+  },
+  "island_platform_width_2015": {
+   "ft": 26.0,
+   "m": 7.92,
+   "how": "labeled",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_2of2.pdf p52 (2015 DEIS 'Typical Station Section', sheet 51 of 51)",
+   "note": "edge of platform 5'-7\" from track CL"
+  },
+  "island_platform_width_2022_inferred": {
+   "ft": 24.0,
+   "m": 7.32,
+   "how": "inferred",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf track centers 35.14 ft minus 2 x 5'-7\" (2015 edge offset)",
+   "note": "platform edges are not drawn on the 2022 sheets"
+  },
+  "platform_height_above_tor": {
+   "how": "not shown",
+   "source": null,
+   "note": "Not dimensioned on any of the three sets."
+  },
+  "typical_span_over_streets_2015": {
+   "85ft": "W. 103rd St, S. Wentworth, S. Perry (W), S. Michigan Ave, S. Indiana Ave",
+   "75ft": "W. 101st, W. 107th, W. 109th, W. 111th ('W. 11TH' on sheet), S. Prairie (E)",
+   "120ft_through_plate_girder": "W. 115th, W. 116th",
+   "how": "labeled",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_2of2.pdf p49, p50 (2015 DEIS, UPRR alternatives)"
+  },
+  "girder_depth_tor_to_soffit_2015": {
+   "ft": 7.5,
+   "m": 2.29,
+   "how": "labeled",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_2of2.pdf p49",
+   "note": "'+/-7'-6\"' for 75'/85' spans; pier cap 25'-0\" wide x +/-6'-0\" deep on an 8'-0\" column. 120' TPG: girder +/-10'-6\" tall, TOR to underside of floorbeam +/-6'-7\", cap 37'-0\" x +/-11'-0\", 12'-0\" column (p50)"
+  },
+  "station_pier_2015": {
+   "cap_width_ft": 50.0,
+   "cap_width_m": 15.24,
+   "columns": "two 6'-0\" columns",
+   "how": "labeled",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_2of2.pdf p52"
+  },
+  "min_vertical_clearance_over_streets_2015": {
+   "ft": 14.75,
+   "m": 4.5,
+   "how": "labeled",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_2of2.pdf p49, p50",
+   "note": "14'-9\" minimum, to bottom of pier cap where it overhangs the roadway"
+  },
+  "uprr_clearance_2015": {
+   "note": "Required UPRR clearance zone 50'-0\" wide from the proposed UPRR track to the CTA structure, 23'-4\" tall; crashwall where the CTA structure is <50' from the nearest UPRR track; 14'-0\" CTA emergency maintenance access path outside the CTA deck. Existing UPRR tracks 14'-0\" and 20'-0\" apart.",
+   "how": "labeled",
+   "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_2of2.pdf p48, p52"
+  },
+  "horizontal_curves": {
+   "how": "not shown",
+   "note": "No curve data (radius, PC/PT, TS/SC) is printed on any sheet. All three aerial stations sit on tangent; the spread for the island is made by one track curving away (103rd: Track 1 from ~56+00 to ~61+00 and Track 1 again ~69+00-74+50; 111th: ~98+00-107+00 and ~118+00-128+00; Michigan: Track 1 ~155+00-161+00)."
+  }
+ },
+ "stations": {
+  "103rd": {
+   "lonlat": [
+    -87.633214,
+    41.707078
+   ],
+   "sheets": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1006 p7, CT-1007 p8, CT-1008 p9; RP_20220128_SupplementalEA-AttachmentA.pdf CT-1007 p8",
+   "structure": {
+    "type": "aerial (edge-of-deck lines; TOR ~27-36 ft above ground for the whole 47+00-77+00 range)",
+    "how": "inferred from plan + profile",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1006..1008"
+   },
+   "cross_street_103rd_st_sta": "64+63 (W. 103rd St label); 102nd St 57+91 and 61+23 (two labels: 102nd St/102nd Pl)",
+   "tor_above_ground_station_zone": {
+    "ft_range": [
+     29.78,
+     31.67
+    ],
+    "m_range": [
+     9.08,
+     9.65
+    ],
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1007 p8",
+    "note": "62+20 to 66+00; TOR 52.84-53.75, ground 21.17-23.97"
+   },
+   "tor_above_103rd_st": {
+    "ft": 29.78,
+    "m": 9.08,
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1007 p8",
+    "note": "at 64+60: TOR 53.75, ground 23.97"
+   },
+   "clearance_under_girders_103rd_st": {
+    "ft": 22.3,
+    "m": 6.8,
+    "how": "inferred",
+    "source": "TOR above street (29.78) minus 2015 typical +/-7'-6\" superstructure"
+   },
+   "track_centers": {
+    "ft": 35.14,
+    "m": 10.71,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1007 p8"
+   },
+   "island_zone_full_spread": {
+    "from": "61+20",
+    "to": "68+80",
+    "length_ft": 760,
+    "length_m": 231.6,
+    "how": "measured (tick-label offsets every 100 ft)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1007 p8, CT-1008 p9"
+   },
+   "platform": {
+    "type": "island (inferred from 35'-2\" track spread; platform not drawn)",
+    "ends": "not drawn; the main and auxiliary entrances bracket 62+28 to 66+05 (377 ft / 115 m)",
+    "length_estimate": "not shown"
+   },
+   "ground_main_stationhouse": {
+    "ft": 134,
+    "m": 40.84,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf/RP_20220128_SupplementalEA-AttachmentA.pdf CT-1007 p8 (green STATION fill)",
+    "note": "62+28 to 63+64, 134 x 47 ft (40.8 x 14.3 m), north of 103rd St, under the structure and extending ~16 ft east of Track 2"
+   },
+   "ground_aux_entrance": {
+    "ft": 77,
+    "m": 23.47,
+    "how": "measured",
+    "source": "RP_20220128_SupplementalEA-AttachmentA.pdf CT-1007 p8 (same outline on FEIS)",
+    "note": "65+28 to 66+05, 77 x 53 ft (23.5 x 16.2 m), south of 103rd St"
+   },
+   "parking": "small lot at the south end (66+50 to 67+00+, purple), per CT-1007",
+   "uprr": "RLE runs WEST of the UPRR here (between S. Eggleston Ave and the UPRR tracks); it crosses over the UPRR on a high flyover around 95+00-101+00 (TOR up to 52 ft above ground), so at 111th and Michigan it is EAST of the UPRR. Offset to the UPRR not dimensioned on the 2022 sheets.",
+   "profile_every_100ft": [
+    {
+     "sta_ft": 5600,
+     "ground_ft": 18.51,
+     "tor_ft": 50.05,
+     "tor_above_ground_ft": 31.54,
+     "tor_above_ground_m": 9.61,
+     "sheet": "CT-1006"
+    },
+    {
+     "sta_ft": 5700,
+     "ground_ft": 18.39,
+     "tor_ft": 50.5,
+     "tor_above_ground_ft": 32.11,
+     "tor_above_ground_m": 9.79,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 5800,
+     "ground_ft": 19.12,
+     "tor_ft": 50.95,
+     "tor_above_ground_ft": 31.83,
+     "tor_above_ground_m": 9.7,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 5900,
+     "ground_ft": 19.36,
+     "tor_ft": 51.4,
+     "tor_above_ground_ft": 32.04,
+     "tor_above_ground_m": 9.77,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6000,
+     "ground_ft": 19.66,
+     "tor_ft": 51.85,
+     "tor_above_ground_ft": 32.19,
+     "tor_above_ground_m": 9.81,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6100,
+     "ground_ft": 20.59,
+     "tor_ft": 52.3,
+     "tor_above_ground_ft": 31.71,
+     "tor_above_ground_m": 9.67,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6200,
+     "ground_ft": 20.6,
+     "tor_ft": 52.75,
+     "tor_above_ground_ft": 32.15,
+     "tor_above_ground_m": 9.8,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6300,
+     "ground_ft": 21.99,
+     "tor_ft": 53.2,
+     "tor_above_ground_ft": 31.21,
+     "tor_above_ground_m": 9.51,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6400,
+     "ground_ft": 23.09,
+     "tor_ft": 53.64,
+     "tor_above_ground_ft": 30.55,
+     "tor_above_ground_m": 9.31,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6500,
+     "ground_ft": 23.29,
+     "tor_ft": 53.73,
+     "tor_above_ground_ft": 30.44,
+     "tor_above_ground_m": 9.28,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6600,
+     "ground_ft": 23.47,
+     "tor_ft": 53.37,
+     "tor_above_ground_ft": 29.9,
+     "tor_above_ground_m": 9.11,
+     "sheet": "CT-1007"
+    },
+    {
+     "sta_ft": 6700,
+     "ground_ft": 22.69,
+     "tor_ft": 52.87,
+     "tor_above_ground_ft": 30.18,
+     "tor_above_ground_m": 9.2,
+     "sheet": "CT-1008"
+    },
+    {
+     "sta_ft": 6800,
+     "ground_ft": 21.99,
+     "tor_ft": 52.37,
+     "tor_above_ground_ft": 30.38,
+     "tor_above_ground_m": 9.26,
+     "sheet": "CT-1008"
+    },
+    {
+     "sta_ft": 6900,
+     "ground_ft": 22.43,
+     "tor_ft": 51.87,
+     "tor_above_ground_ft": 29.44,
+     "tor_above_ground_m": 8.97,
+     "sheet": "CT-1008"
+    },
+    {
+     "sta_ft": 7000,
+     "ground_ft": 23.57,
+     "tor_ft": 51.37,
+     "tor_above_ground_ft": 27.8,
+     "tor_above_ground_m": 8.47,
+     "sheet": "CT-1008"
+    },
+    {
+     "sta_ft": 7100,
+     "ground_ft": 22.49,
+     "tor_ft": 50.87,
+     "tor_above_ground_ft": 28.38,
+     "tor_above_ground_m": 8.65,
+     "sheet": "CT-1008"
+    },
+    {
+     "sta_ft": 7200,
+     "ground_ft": 23.47,
+     "tor_ft": 50.37,
+     "tor_above_ground_ft": 26.9,
+     "tor_above_ground_m": 8.2,
+     "sheet": "CT-1008"
+    },
+    {
+     "sta_ft": 7300,
+     "ground_ft": 23.71,
+     "tor_ft": 49.87,
+     "tor_above_ground_ft": 26.16,
+     "tor_above_ground_m": 7.97,
+     "sheet": "CT-1008"
+    },
+    {
+     "sta_ft": 7400,
+     "ground_ft": 23.42,
+     "tor_ft": 49.43,
+     "tor_above_ground_ft": 26.01,
+     "tor_above_ground_m": 7.93,
+     "sheet": "CT-1008"
+    }
+   ]
+  },
+  "111th": {
+   "lonlat": [
+    -87.632524,
+    41.69247
+   ],
+   "sheets": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1011 p12, CT-1012 p13, CT-1013 p14; RP_20220128_SupplementalEA-AttachmentA.pdf same",
+   "structure": {
+    "type": "aerial",
+    "how": "inferred from plan + profile",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1011..1013"
+   },
+   "track_centers": {
+    "ft": 35.14,
+    "m": 10.71,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1012 p13"
+   },
+   "island_zone_full_spread": {
+    "from": "107+00",
+    "to": "118+50",
+    "length_ft": 1150,
+    "length_m": 350.5,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1011..1013",
+    "note": "includes a double (scissors) crossover between the spread tracks at ~108+30 to ~110+75"
+   },
+   "crossover": {
+    "from": "108+31",
+    "to": "110+75",
+    "length_ft": 244,
+    "length_m": 74.4,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1012 p13",
+    "note": "deck infill between the two track decks drawn only here"
+   },
+   "platform": {
+    "type": "island (inferred; not drawn)",
+    "ends": "not drawn; aux entrance 111+89-112+49 and main entrance 116+12-117+23 bracket ~111+89 to ~117+23 (534 ft / 163 m)"
+   },
+   "tor_above_ground_station_zone": {
+    "ft_range": [
+     27.51,
+     28.99
+    ],
+    "m_range": [
+     8.39,
+     8.84
+    ],
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1012 p13, CT-1013 p14",
+    "note": "111+80 to 117+20; TOR 53.85-55.47"
+   },
+   "tor_above_111th_st": {
+    "ft_range": [
+     28.43,
+     28.89
+    ],
+    "m_range": [
+     8.67,
+     8.81
+    ],
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1013 p14",
+    "note": "111th St crossing ~118+00-118+40 (street skewed; label positions 117+62/118+30)"
+   },
+   "clearance_under_girders_111th_st": {
+    "ft": 21.0,
+    "m": 6.4,
+    "how": "inferred",
+    "source": "TOR above street minus +/-7'-6\""
+   },
+   "ground_main_stationhouse": {
+    "ft": 111,
+    "m": 33.83,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1012 p13 + CT-1013 p14",
+    "note": "116+12 to 117+23, ~111 x 52 ft (33.8 x 15.8 m), at 111th St"
+   },
+   "ground_aux_entrance": {
+    "ft": 60,
+    "m": 18.29,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1012 p13",
+    "note": "111+89-112+49, 60 x 27 ft, drawn between the tracks (stair/escalator from the island)"
+   },
+   "parking": "lot 484 x 230 ft (147 x 70 m) on CT-1013, ~119+00 to ~123+80, under and east of the structure",
+   "other": "110th Street traction power substation 97 x 58 ft, east side, ~108+60 to ~109+57; W. 110th St and W. 109th Pl end in cul-de-sacs east of the line. UPRR is west of the RLE here.",
+   "profile_every_100ft": [
+    {
+     "sta_ft": 10400,
+     "ground_ft": 24.79,
+     "tor_ft": 56.69,
+     "tor_above_ground_ft": 31.9,
+     "tor_above_ground_m": 9.72,
+     "sheet": "CT-1011"
+    },
+    {
+     "sta_ft": 10500,
+     "ground_ft": 24.29,
+     "tor_ft": 54.38,
+     "tor_above_ground_ft": 30.09,
+     "tor_above_ground_m": 9.17,
+     "sheet": "CT-1011"
+    },
+    {
+     "sta_ft": 10600,
+     "ground_ft": 25.43,
+     "tor_ft": 52.98,
+     "tor_above_ground_ft": 27.55,
+     "tor_above_ground_m": 8.4,
+     "sheet": "CT-1011"
+    },
+    {
+     "sta_ft": 10700,
+     "ground_ft": 25.35,
+     "tor_ft": 52.48,
+     "tor_above_ground_ft": 27.13,
+     "tor_above_ground_m": 8.27,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 10800,
+     "ground_ft": 25.26,
+     "tor_ft": 52.71,
+     "tor_above_ground_ft": 27.45,
+     "tor_above_ground_m": 8.37,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 10900,
+     "ground_ft": 26.26,
+     "tor_ft": 53.01,
+     "tor_above_ground_ft": 26.75,
+     "tor_above_ground_m": 8.15,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11000,
+     "ground_ft": 27.11,
+     "tor_ft": 53.31,
+     "tor_above_ground_ft": 26.2,
+     "tor_above_ground_m": 7.99,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11100,
+     "ground_ft": 25.33,
+     "tor_ft": 53.61,
+     "tor_above_ground_ft": 28.28,
+     "tor_above_ground_m": 8.62,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11200,
+     "ground_ft": 26.05,
+     "tor_ft": 53.91,
+     "tor_above_ground_ft": 27.86,
+     "tor_above_ground_m": 8.49,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11300,
+     "ground_ft": 26.54,
+     "tor_ft": 54.21,
+     "tor_above_ground_ft": 27.67,
+     "tor_above_ground_m": 8.43,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11400,
+     "ground_ft": 25.52,
+     "tor_ft": 54.51,
+     "tor_above_ground_ft": 28.99,
+     "tor_above_ground_m": 8.84,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11500,
+     "ground_ft": 26.41,
+     "tor_ft": 54.81,
+     "tor_above_ground_ft": 28.4,
+     "tor_above_ground_m": 8.66,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11600,
+     "ground_ft": 26.54,
+     "tor_ft": 55.11,
+     "tor_above_ground_ft": 28.57,
+     "tor_above_ground_m": 8.71,
+     "sheet": "CT-1012"
+    },
+    {
+     "sta_ft": 11700,
+     "ground_ft": 26.92,
+     "tor_ft": 55.41,
+     "tor_above_ground_ft": 28.49,
+     "tor_above_ground_m": 8.68,
+     "sheet": "CT-1013"
+    },
+    {
+     "sta_ft": 11800,
+     "ground_ft": 27.15,
+     "tor_ft": 55.63,
+     "tor_above_ground_ft": 28.48,
+     "tor_above_ground_m": 8.68,
+     "sheet": "CT-1013"
+    },
+    {
+     "sta_ft": 11900,
+     "ground_ft": 26.74,
+     "tor_ft": 55.41,
+     "tor_above_ground_ft": 28.67,
+     "tor_above_ground_m": 8.74,
+     "sheet": "CT-1013"
+    },
+    {
+     "sta_ft": 12000,
+     "ground_ft": 26.28,
+     "tor_ft": 55.11,
+     "tor_above_ground_ft": 28.83,
+     "tor_above_ground_m": 8.79,
+     "sheet": "CT-1013"
+    },
+    {
+     "sta_ft": 12100,
+     "ground_ft": 25.76,
+     "tor_ft": 54.81,
+     "tor_above_ground_ft": 29.05,
+     "tor_above_ground_m": 8.85,
+     "sheet": "CT-1013"
+    },
+    {
+     "sta_ft": 12200,
+     "ground_ft": 25.8,
+     "tor_ft": 54.51,
+     "tor_above_ground_ft": 28.71,
+     "tor_above_ground_m": 8.75,
+     "sheet": "CT-1013"
+    },
+    {
+     "sta_ft": 12300,
+     "ground_ft": 25.96,
+     "tor_ft": 54.21,
+     "tor_above_ground_ft": 28.25,
+     "tor_above_ground_m": 8.61,
+     "sheet": "CT-1013"
+    },
+    {
+     "sta_ft": 12400,
+     "ground_ft": 25.98,
+     "tor_ft": 53.91,
+     "tor_above_ground_ft": 27.93,
+     "tor_above_ground_m": 8.51,
+     "sheet": "CT-1013"
+    }
+   ]
+  },
+  "michigan": {
+   "lonlat": [
+    -87.620691,
+    41.683118
+   ],
+   "sheets": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1016 p17, CT-1017 p18, CT-1018 p19, CT-1031 p32; RP_20220128_SupplementalEA-AttachmentA.pdf same",
+   "structure": {
+    "type": "aerial; ground drops to ~11 ft south of 170+00 (TOR 39-41 ft above ground at 171-177)",
+    "how": "inferred from plan + profile",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1016..1018"
+   },
+   "track_centers": {
+    "ft": 35.14,
+    "m": 10.71,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1017 p18, CT-1018 p19"
+   },
+   "island_zone_full_spread": {
+    "from": "161+00",
+    "to": "beyond 176+00 (CT-1019 not read)",
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1017, CT-1018"
+   },
+   "platform": {
+    "type": "island (inferred; not drawn)",
+    "ends": "not drawn; main stationhouse 163+89-165+25 and aux entrance 166+59-167+74 bracket ~163+89 to ~167+74 (385 ft / 117 m)"
+   },
+   "michigan_ave_sta": "~164+90 to ~165+80 at the tracks (street is skewed ~30-40 deg)",
+   "tor_above_ground_station_zone": {
+    "ft_range": [
+     26.31,
+     29.4
+    ],
+    "m_range": [
+     8.02,
+     8.96
+    ],
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1017 p18, CT-1018 p19",
+    "note": "163+80 to 167+80; TOR 50.02-51.32"
+   },
+   "tor_above_michigan_ave": {
+    "ft": 27.69,
+    "m": 8.44,
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1017 p18",
+    "note": "at 165+40: TOR 50.52, ground 22.83"
+   },
+   "clearance_under_girders_michigan_ave": {
+    "ft": 20.2,
+    "m": 6.16,
+    "how": "inferred",
+    "source": "TOR above street minus +/-7'-6\""
+   },
+   "ground_main_stationhouse": {
+    "ft": 136,
+    "m": 41.45,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1017 p18",
+    "note": "163+89 to 165+25, 136 x 96 ft (41.5 x 29.3 m), north of Michigan Ave, east side. SEA (Jan 2022): 160 x 95 ft"
+   },
+   "ground_aux_entrance": {
+    "ft": 74,
+    "m": 22.56,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1017 p18 + CT-1018 p19",
+    "note": "166+59 to 167+74, ~74-115 x 41 ft, south of Michigan Ave"
+   },
+   "parking": "FEIS: 'Michigan Station Parking Lot' 555 x 125 ft (169 x 38 m) east side, 158+00-163+60 (CT-1017/CT-1031). SEA: labeled a parking GARAGE.",
+   "profile_every_100ft": [
+    {
+     "sta_ft": 15400,
+     "ground_ft": 27.92,
+     "tor_ft": 60.96,
+     "tor_above_ground_ft": 33.04,
+     "tor_above_ground_m": 10.07,
+     "sheet": "CT-1016"
+    },
+    {
+     "sta_ft": 15500,
+     "ground_ft": 27.12,
+     "tor_ft": 61.87,
+     "tor_above_ground_ft": 34.75,
+     "tor_above_ground_m": 10.59,
+     "sheet": "CT-1016"
+    },
+    {
+     "sta_ft": 15600,
+     "ground_ft": 28.09,
+     "tor_ft": 61.95,
+     "tor_above_ground_ft": 33.86,
+     "tor_above_ground_m": 10.32,
+     "sheet": "CT-1016"
+    },
+    {
+     "sta_ft": 15700,
+     "ground_ft": 28.67,
+     "tor_ft": 61.15,
+     "tor_above_ground_ft": 32.48,
+     "tor_above_ground_m": 9.9,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 15800,
+     "ground_ft": 28.44,
+     "tor_ft": 59.47,
+     "tor_above_ground_ft": 31.03,
+     "tor_above_ground_m": 9.46,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 15900,
+     "ground_ft": 28.86,
+     "tor_ft": 57.22,
+     "tor_above_ground_ft": 28.36,
+     "tor_above_ground_m": 8.64,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16000,
+     "ground_ft": 27.42,
+     "tor_ft": 54.97,
+     "tor_above_ground_ft": 27.55,
+     "tor_above_ground_m": 8.4,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16100,
+     "ground_ft": 26.47,
+     "tor_ft": 53.16,
+     "tor_above_ground_ft": 26.69,
+     "tor_above_ground_m": 8.14,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16200,
+     "ground_ft": 25.5,
+     "tor_ft": 52.22,
+     "tor_above_ground_ft": 26.72,
+     "tor_above_ground_m": 8.14,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16300,
+     "ground_ft": 25.23,
+     "tor_ft": 51.72,
+     "tor_above_ground_ft": 26.49,
+     "tor_above_ground_m": 8.07,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16400,
+     "ground_ft": 23.54,
+     "tor_ft": 51.22,
+     "tor_above_ground_ft": 27.68,
+     "tor_above_ground_m": 8.44,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16500,
+     "ground_ft": 24.37,
+     "tor_ft": 50.72,
+     "tor_above_ground_ft": 26.35,
+     "tor_above_ground_m": 8.03,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16600,
+     "ground_ft": 21.57,
+     "tor_ft": 50.22,
+     "tor_above_ground_ft": 28.65,
+     "tor_above_ground_m": 8.73,
+     "sheet": "CT-1017"
+    },
+    {
+     "sta_ft": 16700,
+     "ground_ft": 21.11,
+     "tor_ft": 50.05,
+     "tor_above_ground_ft": 28.94,
+     "tor_above_ground_m": 8.82,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 16800,
+     "ground_ft": 21.27,
+     "tor_ft": 50.34,
+     "tor_above_ground_ft": 29.07,
+     "tor_above_ground_m": 8.86,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 16900,
+     "ground_ft": 21.04,
+     "tor_ft": 50.64,
+     "tor_above_ground_ft": 29.6,
+     "tor_above_ground_m": 9.02,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 17000,
+     "ground_ft": 18.83,
+     "tor_ft": 50.94,
+     "tor_above_ground_ft": 32.11,
+     "tor_above_ground_m": 9.79,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 17100,
+     "ground_ft": 14.51,
+     "tor_ft": 51.24,
+     "tor_above_ground_ft": 36.73,
+     "tor_above_ground_m": 11.2,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 17200,
+     "ground_ft": 11.85,
+     "tor_ft": 51.54,
+     "tor_above_ground_ft": 39.69,
+     "tor_above_ground_m": 12.1,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 17300,
+     "ground_ft": 11.24,
+     "tor_ft": 51.84,
+     "tor_above_ground_ft": 40.6,
+     "tor_above_ground_m": 12.37,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 17400,
+     "ground_ft": 11.37,
+     "tor_ft": 51.84,
+     "tor_above_ground_ft": 40.47,
+     "tor_above_ground_m": 12.34,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 17500,
+     "ground_ft": 11.19,
+     "tor_ft": 51.54,
+     "tor_above_ground_ft": 40.35,
+     "tor_above_ground_m": 12.3,
+     "sheet": "CT-1018"
+    },
+    {
+     "sta_ft": 17600,
+     "ground_ft": 11.33,
+     "tor_ft": 51.24,
+     "tor_above_ground_ft": 39.91,
+     "tor_above_ground_m": 12.16,
+     "sheet": "CT-1018"
+    }
+   ]
+  },
+  "130th": {
+   "lonlat": [
+    -87.592941,
+    41.657425
+   ],
+   "sheets": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1028 p29, CT-1029 p30, CT-1030 p31, CT-1037..1038 p38-39 (parking); RP_20220128_SupplementalEA-AttachmentA.pdf same",
+   "structure": {
+    "type": "at grade on low fill; passes UNDER the E. 130th St overpass at ~277+80-278+40",
+    "how": "inferred from profile",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1029 p30, CT-1030 p31"
+   },
+   "tor_above_ground_station": {
+    "ft_range": [
+     4.78,
+     7.07
+    ],
+    "m_range": [
+     1.46,
+     2.15
+    ],
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1030 p31, CT-1029 p30",
+    "note": "287+00 to 293+40; TOR 12.26-13.11, ground 5.31-8.28"
+   },
+   "e130th_st_road_above_tor": {
+    "ft": 19.2,
+    "m": 5.85,
+    "how": "labeled (profile values)",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1029 p30",
+    "note": "existing ground profile rises to ~31.4 ft on the 130th St overpass vs TOR 12.17"
+   },
+   "tracks": "three: Yard Lead (west), Track 1 (SB), Track 2 (NB). 13'-0\" apart (yard lead-T1-T2) from ~268+00 to ~281+00; Track 2 swings east to 35'-2\" from Track 1 (48'-2\" from the yard lead) by ~286+00 and stays there to the end",
+   "track_centers_platform": {
+    "ft": 35.14,
+    "m": 10.71,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1030 p31"
+   },
+   "yard_lead_to_track1": {
+    "ft": 13.0,
+    "m": 3.96,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1029 p30, CT-1030 p31",
+    "note": "the yard lead continues south past the station toward the yard (matchline M-M, CT-1038); it is not a stub"
+   },
+   "crossovers": "a set of crossovers between Track 1, Track 2 and the yard lead at ~278+80 to ~284+40 (CT-1029), right under/south of the 130th St overpass",
+   "track_end": "Track 2 profile ends at ~293+40; Tracks 1 and 2 end near the E. 132nd St curve (bumpers not labeled)",
+   "platform": {
+    "type": "island between Track 1 and Track 2 (inferred; not drawn)",
+    "ends": "not drawn; full spread ~286+00 to ~293+40 (740 ft / 226 m)"
+   },
+   "station_footprint": {
+    "ft": 657,
+    "m": 200.25,
+    "how": "measured",
+    "source": "CTA_RLE_FEIS_20220805_AppF_PlansAndProfiles_1of2.pdf CT-1030 p31 (green STATION area)",
+    "note": "287+00 to 293+57, ~657 x 101 ft (200 x 31 m), covering all three tracks. SEA CT-1030: 287+27-293+57, 630 x 107 ft"
+   },
+   "parking": "FEIS: '130th Station Surface Parking Lot' north of the station (CT-1029 / CT-1037). SEA: an Altgeld Gardens parking garage.",
+   "profile_every_100ft": [
+    {
+     "sta_ft": 26700,
+     "ground_ft": 9.95,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 2.22,
+     "tor_above_ground_m": 0.68,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 26800,
+     "ground_ft": 9.64,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 2.53,
+     "tor_above_ground_m": 0.77,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 26900,
+     "ground_ft": 9.93,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 2.24,
+     "tor_above_ground_m": 0.68,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27000,
+     "ground_ft": 12.18,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": -0.01,
+     "tor_above_ground_m": -0.0,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27100,
+     "ground_ft": 13.35,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": -1.18,
+     "tor_above_ground_m": -0.36,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27200,
+     "ground_ft": 13.03,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": -0.86,
+     "tor_above_ground_m": -0.26,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27300,
+     "ground_ft": 12.23,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": -0.06,
+     "tor_above_ground_m": -0.02,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27400,
+     "ground_ft": 11.74,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 0.43,
+     "tor_above_ground_m": 0.13,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27500,
+     "ground_ft": 5.97,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 6.2,
+     "tor_above_ground_m": 1.89,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27600,
+     "ground_ft": 5.54,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 6.63,
+     "tor_above_ground_m": 2.02,
+     "sheet": "CT-1028"
+    },
+    {
+     "sta_ft": 27700,
+     "ground_ft": 9.45,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 2.72,
+     "tor_above_ground_m": 0.83,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 27800,
+     "ground_ft": 31.35,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": -19.18,
+     "tor_above_ground_m": -5.85,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 27900,
+     "ground_ft": 8.32,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 3.85,
+     "tor_above_ground_m": 1.17,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28000,
+     "ground_ft": 5.33,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 6.84,
+     "tor_above_ground_m": 2.08,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28100,
+     "ground_ft": 6.49,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 5.68,
+     "tor_above_ground_m": 1.73,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28200,
+     "ground_ft": 5.5,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 6.67,
+     "tor_above_ground_m": 2.03,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28300,
+     "ground_ft": 6.26,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 5.91,
+     "tor_above_ground_m": 1.8,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28400,
+     "ground_ft": 5.32,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 6.85,
+     "tor_above_ground_m": 2.09,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28500,
+     "ground_ft": 5.63,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 6.54,
+     "tor_above_ground_m": 1.99,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28600,
+     "ground_ft": 5.93,
+     "tor_ft": 12.17,
+     "tor_above_ground_ft": 6.24,
+     "tor_above_ground_m": 1.9,
+     "sheet": "CT-1029"
+    },
+    {
+     "sta_ft": 28700,
+     "ground_ft": 5.39,
+     "tor_ft": 12.32,
+     "tor_above_ground_ft": 6.93,
+     "tor_above_ground_m": 2.11,
+     "sheet": "CT-1030"
+    },
+    {
+     "sta_ft": 28800,
+     "ground_ft": 5.95,
+     "tor_ft": 12.62,
+     "tor_above_ground_ft": 6.67,
+     "tor_above_ground_m": 2.03,
+     "sheet": "CT-1030"
+    },
+    {
+     "sta_ft": 28900,
+     "ground_ft": 7.44,
+     "tor_ft": 12.92,
+     "tor_above_ground_ft": 5.48,
+     "tor_above_ground_m": 1.67,
+     "sheet": "CT-1030"
+    },
+    {
+     "sta_ft": 29000,
+     "ground_ft": 8.28,
+     "tor_ft": 13.11,
+     "tor_above_ground_ft": 4.83,
+     "tor_above_ground_m": 1.47,
+     "sheet": "CT-1030"
+    },
+    {
+     "sta_ft": 29100,
+     "ground_ft": 7.47,
+     "tor_ft": 12.86,
+     "tor_above_ground_ft": 5.39,
+     "tor_above_ground_m": 1.64,
+     "sheet": "CT-1030"
+    },
+    {
+     "sta_ft": 29200,
+     "ground_ft": 6.93,
+     "tor_ft": 12.56,
+     "tor_above_ground_ft": 5.63,
+     "tor_above_ground_m": 1.72,
+     "sheet": "CT-1030"
+    },
+    {
+     "sta_ft": 29300,
+     "ground_ft": 7.21,
+     "tor_ft": 12.26,
+     "tor_above_ground_ft": 5.05,
+     "tor_above_ground_m": 1.54,
+     "sheet": "CT-1030"
+    }
+   ]
+  }
+ }
+}

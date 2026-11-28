@@ -1,0 +1,357 @@
+// CTA Red Line Extension, 103rd Street station (proposed; "103rd Street (near Eggleston Avenue)"), on the elevated guideway
+// the RLE builds beside the Union Pacific's Villa Grove Subdivision, between S Eggleston Ave and the UP tracks, over W 103rd
+// St in Washington Heights. Design-build by Walsh VINCI Transit Community Partners; CTA expects it to open in 2030. Not part
+// of the CrossTowner network and not in any film: a standalone model, for fun and for sharing as glTF (tools/export-models.mjs
+// or the scratchpad exporter builds it by name). Version 3 (November 28, 2026): on the polished parts kit (rle-kit.js v3),
+// laid out from CTA's 2022 plan-and-profile sheets (refs/rle/DIMENSIONS.md, dimensions.json) and then matched camera by camera
+// to CTA's renderings, which win where the two disagree (see "Version 3" below).
+//
+// What it draws (all of the station from kit parts; the site is the module's own):
+//   - The guideway (kit guideway, pier, trackPair): two tracks 3.96 m apart on a box girder, 2.29 m from top of rail to
+//     soffit, on single round-column hammerhead piers. Through the station the deck widens to 15.9 m for two side platforms;
+//     beyond it the plain 9.24 m girder with parapets runs on to about 180 m north and south and stops on a pier. The span
+//     over W 103rd St is 35 m (piers 22 m north and 13 m south of its centre line, as the renderings show); the station's
+//     other spans are 24-25 m, and 34 m beyond it. Station piers carry the deck's edge beams on pedestals (kit v3).
+//   - Two side platforms (kit platform), 4.4 m wide and 128 m long, from 68 m north of the 103rd St centre line to 60 m south
+//     of it, 1.07 m above the rail; each under its own canopy (kit canopy, columns on the deck's outer edge; 64 m north to
+//     38 m south), "103rd" signs, glass windscreens.
+//   - A stopped southbound 8-car 7000-series train at the west platform (kit train), as in VIS01.
+//   - The main stationhouse north of 103rd (kit stationhouse, dark brick, glass front facing the north plaza; 12.4 m wide,
+//     14.5 m deep, 4.4 m tall, its east end against the north pier and its west half out past the deck's edge, under the
+//     stair), a freestanding monolith sign in the south plaza (kit v3, VIS03), and on each
+//     side of the deck, outboard: a red elevator tower at the platform's north end, and a red stair enclosure rising south
+//     from a red lobby at its foot to the platform (kit elevatorTower, stairEnclosure; the stairs' solid red skirts under
+//     the flights are the module's own, as the kit has none).
+//   - The exit-only auxiliary entrance south of 103rd: on each side of the deck a red exit enclosure (kit exitEnclosure)
+//     24-33 m south of the street's centre line, and a red stair enclosure rising south from it to the platform; a red
+//     elevator tower at the east platform's south end (VIS03, the 2025 aerial).
+//   - The plazas (kit pavers, planters, bollards, seat block, bike racks, Divvy dock, pylon, light poles, bus shelters,
+//     trees, people), the red sawtooth screen toward the railroad, a CTA bus (#7900, VIS01) on 103rd; W 103rd St with red
+//     bus lanes, S Eggleston Ave (two-way); the Union Pacific's two tracks and their crossing of 103rd, with gates.
+//
+// Where the numbers come from:
+//   - Measured (CTA, Red Line Extension Final EIS, August 2022, Appendix F plan and profile, sheet CT-1007, and the 2015
+//     Draft EIS typical sections in its part 2; read into refs/rle/DIMENSIONS.md): aerial, west of the UP; the top-of-rail
+//     profile every 100 ft (TOR 29.78 ft = 9.08 m above W 103rd St at 64+60, a crest; the model's ground is flat at the
+//     street's level, so the rail falls to 8.8 m at the platform's north end and 8.95 m at its south end, as the profile
+//     does); 2.29 m (7'-6") top of rail to soffit, so 6.8 m under the girders at 103rd; 3.96 m
+//     (13'-0") track centres between stations; the 9.24 m (30'-4") deck between stations. (The 2022 entrances, 62+28 to
+//     66+05, were for an island platform; the platform's ends here come from the 2025 aerial.)
+//   - Read from the renderings (CTA, transitchicago.com/rle): the April 8, 2025 aerial and stationhouse views, the June 18,
+//     2026 views VIS01-VIS04, and the January 16, 2026 meeting-board plan: side platforms (two canopies, the near one on the
+//     deck's edge, a train beside the near platform, a stair and a tower on each side), the towers' and stairs' places, the
+//     stationhouse's place and front, the two exit enclosures beside 103rd with their stairs rising south (VIS04, the
+//     newest), the plaza furniture, the screen, the bus and the train. The renderings were matched by camera (the side-by-
+//     sides are in refs/rle-103rd/SOURCES.md's list), so these positions are fitted to the pictures, not measured.
+//   - The site: OpenStreetMap (November 2026): the guideway's centre line is the middle of the RLE's two railway=construction
+//     ways 1125364745 and 1524103124 at 103rd St (no offset); the UP's ways 58060389 and 58064707 (20.6 and 24.6 m east of
+//     it); W 103rd St and S Eggleston Ave (its centre line 14.4 m west). The bearing (0.92 degrees east of south) follows the
+//     UP.
+//
+// Assumed (in no drawing): the platform height (1.07 m, the 7000-series floor), width (4.4 m, so that the deck comes to the
+// drawings' 16 m) and length (128 m, fitted to the 2025 aerial); the platform edge 1.55 m from the track centre (the 2015
+// island section's 5'-7" would leave a 28 cm gap to a 7000-series car); the canopies'
+// extent and height; the positions of the piers that no rendering shows (all but the three nearest 103rd); the piers' sizes (after the 2015 sections); the towers',
+// stairs' and stationhouse's sizes; the plaza layout and furniture; the streets' widths. The park-and-ride lot is not drawn.
+//
+// Version 3, matched to the renderings: each rendering's camera (position, target, vertical field of view) was solved by least
+// squares from features it shares with the model (the piers' bases and caps, the stationhouse's corners, the deck's vanishing
+// point), the model rendered from it beside the rendering, and the model moved to fit. What moved, against the drawings:
+//   - the piers by 103rd: 35 m apart, not 85 ft (the April 2025 aerial: 22 m north and 13 m south of the centre line; VIS01);
+//   - the stationhouse: its front 23.5 m north of 103rd, 14.5 m deep (the aerial), 12.4 m wide and 4.4 m tall (the 2025
+//     stationhouse view and VIS02, scaled by the 6.8 m soffit; the drawings have 14.3 m; v2's 6.6 m does not fit either view);
+//   - the north stairs: 24 m long, rising south from 54 m to 30 m north of 103rd, so that they pass over the stationhouse's west
+//     half and land just short of its front (the aerial puts the top at 31 m, VIS02 nearer); straight flights (landings: 0);
+//   - the bus (crossing Eggleston eastbound), the roundel pylon, the Divvy dock and the monolith, back-projected from the
+//     solved cameras; Eggleston's street trees south of 103rd dropped (none in VIS01).
+// The cameras: the session scratchpad's rle/103rd-v3/cams2.json. Counts: about 178,000 triangles, 63 materials.
+//
+// Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]). Pass { origin: RLE_103RD_CENTRE } to put
+// the guideway's centre line over the middle of 103rd St at (0, 0, 0). It needs a browser (or another DOM with <canvas>):
+// the textures are painted on canvas. Nothing is random.
+import { rleKit } from "./rle-kit.js";
+
+export const RLE_103RD_CENTRE = [-87.633411, 41.707051];         // the middle of OSM's two RLE ways, over the 103rd St centre line
+const FILM_ORIGIN = [-87.620063, 41.863968];
+
+// ---- the station's own frame: u across (east), v along (south), metres from the centre; turned PHI about y ----
+const PHI = 0.016;                                               // the bearing: 0.92 degrees east of south (the UP's)
+const FT = 0.3048;
+// top of rail (CT-1007 profile, ft, station -> elevation), measured from W 103rd St's ground (23.97 ft at 64+60)
+const PROFILE = [[5600, 50.05], [5800, 50.95], [6000, 51.85], [6100, 52.3], [6200, 52.75], [6300, 53.2], [6400, 53.64],
+  [6460, 53.75], [6500, 53.73], [6600, 53.37], [6700, 52.87], [6800, 52.37], [6900, 51.87], [7000, 51.37]];
+const STA0 = 6463, GROUND_FT = 23.97;                            // 103rd St's centre line; its ground
+export function rle103rdTor(v) {                                // top of rail above the street, m, at v (m south of 103rd)
+  const s = STA0 + v / FT;
+  let i = 0; while (i < PROFILE.length - 2 && PROFILE[i + 1][0] < s) i++;
+  const [s0, e0] = PROFILE[i], [s1, e1] = PROFILE[i + 1], t = (s - s0) / (s1 - s0);
+  return (e0 + (e1 - e0) * t - GROUND_FT) * FT;
+}
+const TOR_D = 0.35;                                              // kit: top of rail above the deck's top
+const DEPTH = 7.5 * FT;                                          // top of rail to soffit (2015: +-7'-6")
+const TC = 13.0 * FT / 2;                                        // track centres at +-1.98 (13'-0")
+const EDGE = TC + 1.55;                                          // platform edges at |u| = 3.53
+const PW = 4.4, DECKW = 2 * (EDGE + PW) + 0.04;                  // side platforms; the deck 15.9 m (drawings: about 16 m)
+const PLAT_H = 1.07;
+const EDGE_BEAM = 1.15;                                          // the wide deck's edge beams, below its top (kit default)
+const GRID = "400 W | 10300 S";                                  // the platform signs' address line
+const P_N = -68, P_S = 60;                                       // the platforms' ends (v)
+// the piers: the 85 ft span over 103rd centred on the street; the station's spans; then 85 ft spans to the ends
+const PIERS_ST = [-72, -47, -22, 13, 37, 62];
+const PIERS = [-174, -140, -106, ...PIERS_ST, 96, 130, 164, 198];
+const D_N = -72, D_S = 62;                                       // the wide station deck's ends (on piers)
+const ST = { u0: -13.9, u1: -1.5, v0: -38, v1: -23.5, h: 4.4 }; // the stationhouse
+const UP_TRACKS = [20.6, 24.6];                                  // the Union Pacific's track centres (u)
+const EGG = [-19.8, -11.6];                                      // S Eggleston Ave's curbs (u)
+
+function local(origin) {
+  const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
+  return (lon, lat) => [(lon - origin[0]) * KX, (origin[1] - lat) * KY];
+}
+const frame = (cx, cz) => (u, v) => [cx + u * Math.cos(PHI) + v * Math.sin(PHI), cz - u * Math.sin(PHI) + v * Math.cos(PHI)];
+
+// The ground the model stands on, as closed rings of local metres [x0, z0, x1, z1, ..., x0, z0], for clearing OpenStreetMap's
+// buildings that were demolished for the line: the guideway's right-of-way (12 m wide) over the whole model, widened through
+// the station to take in the towers, stairs, plazas and the screen.
+export function rle103rdSite(origin = FILM_ORIGIN) {
+  const P = frame(...local(origin)(...RLE_103RD_CENTRE));
+  const V_N = PIERS[0] - 2, V_S = PIERS[PIERS.length - 1] + 2;
+  const ring = [[-6, V_N], [6, V_N], [6, D_N - 2], [15, D_N - 2], [15, D_S + 2], [6, D_S + 2], [6, V_S], [-6, V_S],
+    [-6, D_S + 2], [EGG[1], D_S + 2], [EGG[1], D_N - 2], [-6, D_N - 2]];
+  const r = ring.flatMap(([u, v]) => P(u, v));
+  return [[...r, r[0], r[1]]];
+}
+
+export function buildRle103rd({ THREE, origin = FILM_ORIGIN }) {
+  const [cx, cz] = local(origin)(...RLE_103RD_CENTRE);
+  const K = rleKit({ THREE });
+  const g = new THREE.Group();
+  g.name = "rle-103rd";
+  g.position.set(cx, 0, cz);
+  const S = new THREE.Group();                                    // everything, in the station's frame (x = u, z = v)
+  S.rotation.y = PHI;
+  g.add(S);
+  const KIT = new THREE.Group(); KIT.name = "kit-parts"; S.add(KIT);
+  // place a kit part: at (u, y, v), turned ry about y. A linear kit part (along its x) runs south with ry = -PI/2 (its +z then
+  // points west) and north with ry = +PI/2 (its +z points east).
+  const put = (o, u, y, v, ry = 0) => { o.position.set(u, y, v); o.rotation.y = ry; KIT.add(o); return o; };
+  const ALONG_W = -Math.PI / 2, ALONG_E = Math.PI / 2;
+  const SIDES = [-1, 1];
+  const side = (s) => (s < 0 ? ALONG_W : ALONG_E);               // a part whose +z faces outward on side s
+
+  // ======== canvas textures and materials for the site ========
+  const canvas = (w, h, draw) => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h); return c; };
+  const tex = (c, repeat = true) => {
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+    if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    return t;
+  };
+  const sawtooth = canvas(256, 128, (x, w, h) => {               // 8 m of the red screen, 3.6 m tall: sawtooth top, mesh
+    x.clearRect(0, 0, w, h);
+    x.fillStyle = "rgba(201,42,48,0.62)";
+    for (let i = 0; i < 2; i++) { x.beginPath(); x.moveTo(i * 128, h); x.lineTo(i * 128, 40); x.lineTo(i * 128 + 128, 6); x.lineTo(i * 128 + 128, h); x.fill(); }
+    x.fillStyle = "rgba(160,24,30,0.85)";
+    for (let i = 0; i < 2; i++) { x.beginPath(); x.moveTo(i * 128 + 64, h); x.lineTo(i * 128 + 128, 6); x.lineTo(i * 128 + 128, h); x.fill(); }
+  });
+  const signText = (txt, opts = {}) => canvas(opts.w || 512, opts.h || 128, (x, w, h) => {
+    x.fillStyle = opts.bg || "#ffffff"; x.fillRect(0, 0, w, h);
+    x.fillStyle = opts.fg || "#1d1d1b"; x.textAlign = "center"; x.textBaseline = "middle";
+    x.font = `bold ${opts.size || 78}px Helvetica, Arial, sans-serif`;
+    x.fillText(txt, w / 2, h / 2 + 2);
+  });
+  const M = {};
+  const mat = (k, o) => (M[k] = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.DoubleSide, ...o }));
+  mat("screen", { map: tex(sawtooth), transparent: true, alphaTest: 0.2 });
+  mat("rail", { color: 0x6a6460, roughness: 0.4, metalness: 0.6 });
+  mat("tie", { color: 0x8d8780 });
+  mat("ballast", { color: 0x7d766e });
+  mat("asphalt", { color: 0x55565a });
+  mat("sidewalk", { color: 0xbdbab3 });
+  mat("lawn", { color: 0x7d8c5a });
+  mat("white", { color: 0xf3f3f1 });
+  mat("yellow", { color: 0xe9b92a });
+  mat("busRed", { color: 0xa8382f });
+  M.concreteDark = K.M.concreteDark; M.darkSteel = K.M.darkSteel; // the kit's own (the same colours)
+  M.red = K.M.red;                                               // the kit's red cladding, for the stairs' skirts
+  M.busOnly = new THREE.MeshStandardMaterial({ map: tex(signText("BUS ONLY", { bg: "#a8382f", fg: "#f4f4f2", size: 80 }), false), roughness: 0.8 });
+
+  // ======== site geometry, collected a material at a time (station frame: [u, y, v]) ========
+  const B = {};
+  const bin = (k) => B[k] || (B[k] = { p: [], uv: [] });
+  const quad = (k, a, b, c, d, ua = [0, 0], ub = [1, 0], uc = [1, 1], ud = [0, 1]) => {
+    const q = bin(k);
+    q.p.push(...a, ...b, ...c, ...a, ...c, ...d);
+    q.uv.push(...ua, ...ub, ...uc, ...ua, ...uc, ...ud);
+  };
+  const box = (k, u0, u1, y0, y1, v0, v1) => {
+    quad(k, [u0, y0, v1], [u1, y0, v1], [u1, y1, v1], [u0, y1, v1]);
+    quad(k, [u1, y0, v0], [u0, y0, v0], [u0, y1, v0], [u1, y1, v0]);
+    quad(k, [u1, y0, v1], [u1, y0, v0], [u1, y1, v0], [u1, y1, v1]);
+    quad(k, [u0, y0, v0], [u0, y0, v1], [u0, y1, v1], [u0, y1, v0]);
+    quad(k, [u0, y1, v1], [u1, y1, v1], [u1, y1, v0], [u0, y1, v0]);
+  };
+  const prismV = (k, v0, v1, poly) => {                           // a convex (u, y) polygon extruded along v
+    const n = poly.length;
+    for (let i = 1; i < n - 1; i++) for (const v of [v0, v1]) {
+      const q = bin(k), [a, b, c] = [poly[0], poly[i], poly[i + 1]];
+      q.p.push(a[0], a[1], v, b[0], b[1], v, c[0], c[1], v); q.uv.push(0, 0, 1, 0, 1, 1);
+    }
+    for (let i = 0; i < n; i++) { const [a, b] = [poly[i], poly[(i + 1) % n]]; quad(k, [a[0], a[1], v0], [a[0], a[1], v1], [b[0], b[1], v1], [b[0], b[1], v0]); }
+  };
+  const flat = (k, u0, u1, v0, v1, y) => quad(k, [u0, y, v1], [u1, y, v1], [u1, y, v0], [u0, y, v0],
+    [u0 / 8, -v1 / 8], [u1 / 8, -v1 / 8], [u1 / 8, -v0 / 8], [u0 / 8, -v0 / 8]);
+
+  // ======== the guideway: one kit girder per span, each at the profile's height at its middle ========
+  const deckY = (v) => rle103rdTor(v) - TOR_D;
+  for (let i = 0; i < PIERS.length - 1; i++) {
+    const v0 = PIERS[i], v1 = PIERS[i + 1], vm = (v0 + v1) / 2, wide = v0 >= D_N && v1 <= D_S;
+    put(K.guideway(wide ? { length: v1 - v0, width: DECKW, depth: DEPTH - TOR_D, soffitWidth: 8.4, parapets: [false, false] }
+      : { length: v1 - v0, width: 9.24, depth: DEPTH - TOR_D, soffitWidth: 5.2, parapets: [true, true] }), 0, deckY(vm), vm, ALONG_W);
+    put(K.trackPair({ length: v1 - v0, centres: 2 * TC }), 0, deckY(vm), vm, ALONG_W);
+  }
+  for (const v of PIERS) {
+    const station = v >= D_N && v <= D_S;
+    // kit v6: station piers are hammerheads, a crossbeam across the deck out under the edge beams (Steven, November 28)
+    put(K.pier({ height: deckY(v) + TOR_D - DEPTH, radius: station ? 1.22 : 1.2,
+      ...(station ? { style: "crossbeam", carryWidth: DECKW - 0.5, depth: DEPTH - TOR_D, spine: 8.4 } : { capWidth: 6.4 }) }), 0, 0, v, ALONG_W);
+  }
+  // the wide deck's end walls, where it steps down to the plain girder
+  for (const v of [D_N, D_S]) box("concreteDark", -DECKW / 2, DECKW / 2, deckY(v) - (DEPTH - TOR_D), deckY(v) + 1.1, v - 0.3, v + 0.3);
+
+  // ======== the side platforms, canopies, signs, the stopped train ========
+  const pm = (P_N + P_S) / 2, PL = P_S - P_N, surf = (v) => rle103rdTor(v) + PLAT_H;
+  const C_N = -63.5, C_S = 38;                                     // the canopies' ends (v)
+  for (const s of SIDES) {
+    put(K.platform({ kind: "side", length: PL, width: PW, tor: TOR_D, height: PLAT_H, name: "103rd",
+      screens: [[-30, -18], [8, 20]], grid: GRID }), s * EDGE, deckY(pm), pm, side(s));
+    put(K.canopy({ length: C_S - C_N, kind: "single", width: PW + 0.3, clear: 3.9, pitch: 0.35 }), s * EDGE, surf((C_N + C_S) / 2), (C_N + C_S) / 2, side(s));
+  }
+  // a southbound train stopped at the west platform (CTA runs on the right: southbound on the west track)
+  put(K.train({ cars: 8, number: 7121, dest: "130th" }), -TC, rle103rdTor(-4), -4, ALONG_W);
+
+  // the stairs' red skirts (not in the kit): the renderings clad each flight's underside and sides in solid red panels, 1.4 m
+  // deep below the treads, and the landing at the top down to the deck, with no posts; the kit's stairEnclosure (legs: false)
+  // draws the treads, the mesh enclosure and the landing
+  const skirt = (uc, foot, run, rise) => {
+    const w = STAIR_W / 2 + 0.03, d = 1.4, y = (t) => rise * t - 0.36;
+    for (const sg of [-1, 1]) quad("red", [uc + sg * w, Math.max(0, y(0) - d), foot], [uc + sg * w, y(1) - d, foot + run], [uc + sg * w, y(1), foot + run], [uc + sg * w, Math.max(0.05, y(0)), foot],
+      [0, 0], [run / 2, 0], [run / 2, 0.7], [0, 0.7]);
+    quad("red", [uc - w, y(1) - d, foot + run], [uc + w, y(1) - d, foot + run], [uc + w, Math.max(0, y(0) - d), foot], [uc - w, Math.max(0, y(0) - d), foot], [0, 0], [2, 0], [2, run / 2], [0, run / 2]);
+    for (const sg of [-1, 1]) quad("red", [uc + sg * w, rise - 0.36 - d, foot + run], [uc + sg * w, rise - 0.36 - d, foot + run + 3.5], [uc + sg * w, rise - 0.3, foot + run + 3.5], [uc + sg * w, rise - 0.3, foot + run],
+      [0, 0], [1.75, 0], [1.75, 0.7], [0, 0.7]);
+    quad("red", [uc - w, rise - 0.36 - d, foot + run], [uc + w, rise - 0.36 - d, foot + run], [uc + w, rise - 0.36 - d, foot + run + 3.5], [uc - w, rise - 0.36 - d, foot + run + 3.5]);
+  };
+
+  // ======== the main stationhouse (north of 103rd) and its towers and stairs ========
+  put(K.stationhouse({ width: ST.u1 - ST.u0, depth: ST.v1 - ST.v0, height: ST.h, brick: "dark", name: "103rd Street",
+    front: { x0: -2.6, x1: 2.85 } }), (ST.u0 + ST.u1) / 2, 0, (ST.v0 + ST.v1) / 2, 0);
+  const STAIR_W = 4.0, SU = DECKW / 2 + STAIR_W / 2 - 0.55;        // stair centre lines, tucked 0.55 m under the deck's edge
+  for (const s of SIDES) {
+    // the elevator tower at the platform's north end, its car door at platform level on the inboard face
+    const tv = P_N + 4, top = surf(tv);
+    put(K.elevatorTower({ width: 4.0, depth: 3.6, height: top + 4.6, doors: [{ face: "+x", y: 0 }, { face: "-z", y: top }] }), s * (DECKW / 2 + 1.5), 0, tv, side(s));
+    // the stair: a red lobby at its foot, the flight rising south to a landing on the platform's outer edge
+    const foot = -54, run = 24, rise = surf(foot + run) - 0.02;
+    put(K.elevatorTower({ width: 6.0, depth: 5.0, height: 6.0, glass: false, doors: [{ face: "+z", y: 0 }] }), s * (SU + 0.4), 0, foot - 3, side(s));
+    put(K.stairEnclosure({ rise, run, width: STAIR_W, height: 4.2, landingBottom: 0.1, landingTop: 3.5, legs: false, landings: 0 }), s * SU, 0, foot, ALONG_W);
+    skirt(s * SU, foot, run, rise);
+  }
+
+  // ======== the exit-only auxiliary entrance (south of 103rd) ========
+  for (const s of SIDES) {
+    const ev = 28.5;                                             // the exit enclosure's centre (2025 aerial, VIS04)
+    put(K.exitEnclosure({ width: 4.8, depth: 9.0, height: 4.4, turnstiles: 3, sign: "Stop! No entry" }), s * SU, 0, ev, Math.PI);
+    const foot = ev + 4.5, run = 18, rise = surf(foot + run) - 0.02;
+    put(K.stairEnclosure({ rise, run, width: STAIR_W, height: 4.2, landingBottom: 0.1, landingTop: 3.5, legs: false, landings: 0 }), s * SU, 0, foot, ALONG_W);
+    skirt(s * SU, foot, run, rise);
+  }
+  // an elevator tower at the east platform's south end, its blue-doored base on the plaza (VIS03; the red top behind the far
+  // canopy's south end in the 2025 aerial); none on the west side there (the aerial shows the near stair's landing alone)
+  { const tv = P_S - 2, top = surf(tv);
+    put(K.elevatorTower({ width: 4.0, depth: 3.6, height: top + 4.6, doors: [{ face: "-x", y: 0 }, { face: "-z", y: top }] }), DECKW / 2 + 1.5, 0, tv, ALONG_E); }
+
+  // ======== the plazas ========
+  const plazaU0 = EGG[1] + 0.1, plazaU1 = 14.2;
+  const pav = (v0, v1) => put(K.pavers({ width: plazaU1 - plazaU0, depth: v1 - v0, bandEvery: 7, bandWidth: 1.2, bands: "z" }), (plazaU0 + plazaU1) / 2, 0.0, (v0 + v1) / 2);
+  pav(-78, -10.2); pav(10.2, 60);
+  // planters: the prairie beds at the plaza corners on 103rd (VIS01, VIS04) and along the stationhouse
+  for (const [u, v, w, d, sd] of [[-6.5, -13.8, 8, 3.4, 1], [9.5, -15, 6, 3.6, 2], [-6.8, 13.6, 7.5, 3.4, 3], [10.2, 14.5, 6.5, 3.6, 4],
+    [10.5, 44, 5, 2.6, 5]]) put(K.planter({ width: w, depth: d, seed: sd }), u, 0, v);
+  // bollards along the plazas' street edges and round the bus area
+  for (let u = plazaU0 + 0.6; u <= 13.6; u += 1.7) { if (Math.abs(u - 0) < 2) continue; put(K.bollard(), u, 0, -10.9); put(K.bollard(), u, 0, 10.9); }
+  for (let v = -20; v <= -13; v += 1.6) put(K.bollard(), 5.4, 0, v);
+  // the "WASHINGTON HEIGHTS" seat block in front of the pier (VIS02), benches, bins
+  put(K.seatBlock({ text: "WASHINGTON HEIGHTS", length: 4.6 }), 0.6, 0, -19.4);
+  put(K.seatBlock({ text: "WASHINGTON HEIGHTS", length: 3.4 }), -4.5, 0, 26, Math.PI / 2);
+  put(K.bench(), 4.4, 0, -25, Math.PI); put(K.trashCan(), 3.2, 0, -27);
+  // bike racks and a Divvy dock (VIS01, VIS03), the pylon with the blue roundel, light poles
+  put(K.bikeRack({ n: 8 }), 11.8, 0, -24, ALONG_W);
+  put(K.divvyDock({ n: 10 }), 6.0, 0, 51.5, ALONG_W);                 // under the deck's east edge (VIS03)
+  put(K.bikeRack({ n: 6 }), -9.6, 0, 34, ALONG_W);
+  put(K.pylon({ name: "103rd" }), 2.6, 0, -25);                     // the roundel pylon beside the north pier (VIS01, VIS02)
+  put(K.monolith({ name: "103rd", line2: "Station" }), 6.2, 0, 41);  // the tall standing sign in the south plaza (VIS03)
+  for (const [u, v] of [[-10.6, -16], [9.8, -31], [-10.6, -40], [-9.6, 17], [9.6, 23], [-9.6, 40], [9.6, 42]]) put(K.lightPole(), u, 0, v, u < 0 ? 0 : Math.PI);
+  // bus shelters on 103rd, west of Eggleston and east of the plaza
+  put(K.busShelter(), -27, 0, -9.0); put(K.busShelter(), -27, 0, 9.0, Math.PI);
+  // the red sawtooth screen along the east side, toward the railroad (VIS02)
+  for (const [v0, v1] of [[-78, -11], [11, 60]])
+    quad("screen", [14.6, 0, v0], [14.6, 0, v1], [14.6, 3.6, v1], [14.6, 3.6, v0], [0, 0], [(v1 - v0) / 8, 0], [(v1 - v0) / 8, 1], [0, 1]);
+
+  // ======== trees, people, the bus ========
+  const T = [];
+  for (let v = -78, i = 0; v <= 56; v += 11, i++) if (v < -12 || v > 50) T.push({ u: EGG[0] - 1.6, v, height: 8.5 + (i % 3), crown: 2.8 + (i % 2) * 0.6, seed: 10 + i });
+  for (const [u, v, i] of [[-24, -30, 2], [-10.6, 52, 3], [12.6, -40, 4], [12.6, 36, 5], [-30, -14, 6], [-31, 14, 7],
+    [30, -16, 8], [-24, 60, 9], [-36, -40, 11]]) T.push({ u, v, height: 8 + (i % 3) * 1.2, crown: 2.6 + (i % 2) * 0.7, seed: 40 + i });
+  put(K.trees(T.map(({ u, v, ...t }) => ({ x: u, z: v, ...t }))), 0, 0, 0);
+  // people: on the platforms, in the plazas, at the stops
+  for (const s of SIDES) put(K.crowd({ n: 14, width: 80, depth: 2.6, seed: s > 0 ? 11 : 12, walkers: 0.3 }), s * (EDGE + 2.0), surf(-10), -14, side(s));
+  put(K.crowd({ n: 14, width: 16, depth: 9, seed: 21, walkers: 0.6 }), 0, 0, -16);
+  put(K.crowd({ n: 10, width: 18, depth: 20, seed: 22, walkers: 0.6 }), 2, 0, 30);
+  put(K.crowd({ n: 4, width: 4, depth: 1.4, seed: 23, walkers: 0 }), -27, 0, -10.4);
+  // CTA bus 7900 on 103rd, eastbound, crossing Eggleston (VIS01, back-projected from its solved camera)
+  put(K.bus({ route: "103", dest: "103rd ST", number: "7900" }), -16, 0, 2.6, 0);
+
+  // ======== the streets, the railroad beside the station ========
+  flat("lawn", -45, 32, -84, 64, -0.03);
+  flat("asphalt", -60, 40, -7, 7, 0.0);                                                     // W 103rd St
+  flat("sidewalk", -60, plazaU0, -10.2, -7, 0.02); flat("sidewalk", -60, plazaU0, 7, 10.2, 0.02);
+  flat("sidewalk", plazaU0, 14.6, -10.2, -7, 0.02); flat("sidewalk", plazaU0, 14.6, 7, 10.2, 0.02);
+  for (const dv of [-0.12, 0.12]) flat("yellow", -60, 40, dv - 0.05, dv + 0.05, 0.01);
+  flat("busRed", -60, EGG[0], -7, -3.6, 0.008); flat("busRed", EGG[1], 14, 3.6, 7, 0.008);   // bus-only lanes
+  for (let u = EGG[1] + 0.6; u <= EGG[1] + 3.6; u += 0.6) flat("white", u, u + 0.4, -6.8, 6.8, 0.012);  // zebra across 103rd
+  flat("asphalt", EGG[0], EGG[1], -84, -7, 0.0); flat("asphalt", EGG[0], EGG[1], 7, 64, 0.0);    // S Eggleston Ave, two-way
+  flat("sidewalk", EGG[0] - 3.2, EGG[0], -84, -7, 0.02); flat("sidewalk", EGG[0] - 3.2, EGG[0], 7, 64, 0.02);
+  for (const dv of [-0.08, 0.08]) { flat("yellow", (EGG[0] + EGG[1]) / 2 + dv - 0.05, (EGG[0] + EGG[1]) / 2 + dv + 0.05, -84, -7, 0.01); flat("yellow", (EGG[0] + EGG[1]) / 2 + dv - 0.05, (EGG[0] + EGG[1]) / 2 + dv + 0.05, 7, 64, 0.01); }
+  for (let v = -9.8; v <= -7.2; v += 0.6) flat("white", EGG[0], EGG[1], v, v + 0.35, 0.012);   // zebras across Eggleston
+  for (let v = 7.2; v <= 9.8; v += 0.6) flat("white", EGG[0], EGG[1], v, v + 0.35, 0.012);
+  quad("busOnly", [-36, 0.02, -6.6], [-31, 0.02, -6.6], [-31, 0.02, -4.0], [-36, 0.02, -4.0]);
+  quad("busOnly", [8, 0.02, 6.6], [3, 0.02, 6.6], [3, 0.02, 4.0], [8, 0.02, 4.0]);
+  // the Union Pacific: ballast, ties, rails; its crossing of 103rd; the gates
+  for (const t of UP_TRACKS) {
+    prismV("ballast", -84, 64, [[t - 2.4, 0], [t + 2.4, 0], [t + 1.6, 0.35], [t - 1.6, 0.35]]);
+    for (let v = -83.6; v < 64; v += 0.6) box("tie", t - 1.3, t + 1.3, 0.35, 0.5, v - 0.11, v + 0.11);
+    for (const r of [-0.7175, 0.7175]) box("rail", t + r - 0.035, t + r + 0.035, 0.5, 0.67, -84, 64);
+  }
+  flat("concreteDark", 18.0, 27.2, -7, 7, 0.55);
+  for (const [u, v, dir] of [[17.6, -8.6, 1], [27.6, 8.6, -1]]) {
+    box("darkSteel", u - 0.12, u + 0.12, 0, 4.2, v - 0.12, v + 0.12);
+    for (let i = 0; i < 7; i++) { const a = u - dir * (0.3 + i), b = u - dir * (1.3 + i); box(i % 2 ? "busRed" : "white", Math.min(a, b), Math.max(a, b), 1.15, 1.27, v - 0.06, v + 0.06); }
+  }
+
+  // ======== the meshes ========
+  for (const [k, q] of Object.entries(B)) {
+    if (!q.p.length) continue;
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(q.p, 3));
+    geo.setAttribute("uv", new THREE.Float32BufferAttribute(q.uv, 2));
+    geo.computeVertexNormals();
+    const m = new THREE.Mesh(geo, M[k]);
+    m.name = k;
+    S.add(m);
+  }
+  // merge the kit parts by material (the people and the trees' vertex-coloured crowns are kept as they are)
+  S.remove(KIT);
+  const baked = K.bake(KIT, "station");
+  S.add(baked);
+  return g;
+}
