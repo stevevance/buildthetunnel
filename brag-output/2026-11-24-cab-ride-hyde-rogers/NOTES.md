@@ -233,6 +233,21 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
   towers, the curved riverside towers by the 606 extension, and two towers across the river by Elston). Placed on OSM's
   streets (six intersections, within 3 m); where the deck's drawing doesn't fit OSM (Dickens, Elston), the buildings keep
   to OSM's streets. Previews: `previews/foundry-park-cpc/` (the first version's: `previews/foundry-park/`).
+- **The Salt Shed** (`assets/salt-shed.js`, `buildSaltShed`): the West Shed of the Morton Salt Company Warehouse
+  Complex, 1357 N Elston Ave (Graham, Anderson, Probst & White, 1929-30; a Chicago Landmark since 2021; renovated by HBRA
+  Architects for Blue Star Properties and 16" On Center, opened as a venue in 2023), in place of city-wide.js i 37826, a
+  21.6 m box. 68.4 x 31.1 m, eaves 5.45 m, roof pitch 41 degrees, a monitor to the 19.65 m ridge (the 2022 LiDAR fits
+  the west slope to 0.03 m); white corrugated roof with "MORTON SALT" in navy on its west slope, as every photo of the
+  rebuilt roof shows; concrete and red-brown brick walls, the 2022 gallery on the east and the East Shed's two kept
+  rusted trusses. OSM's outline (way 1316824002) is 10-30 m off at the ends, so the plan is from the LiDAR and the 2019
+  NAIP aerial, and two of the Packaging Buildings' parts that ran into it are trimmed in city-additions.js. 1,058
+  triangles. References in refs/salt-shed/ (non-open ones in private/).
+  v2 (2026-11-28, Steven: the building with the name, the outdoor stage): the Packaging Buildings' four-story brick
+  block (27.8 x 14.7 m, parapet 16.0 m, 2022 LiDAR) with "SALT SHED" on its north parapet and "WINTRUST" under it, and
+  its wings (8.8, 8.7, 5.5 m), in place of OSM parts i 37894-37899 (saltShedSite's new ring clears them and the
+  trimmed 37827/37898); the Fairgrounds' lawn and fence, the stage (canopy on four truss towers, "SALTSHED" fascia,
+  line arrays) and two lighting towers. The stage's place and design and the sign's letters are assumed: no openly
+  licensed photo of either, and no post-2022 aerial (Cook County 2025 timed out). Stills 10-18 on the Desktop.
 - **1840 N Marcey** (`assets/marcey-1840.js`, `buildMarcey1840`): Sterling Bay's two towers by Solomon Cordwell Buenz
   (PD 1605; Plan Commission June 20, 2024; passed by the City Council, scaled back, July 16, 2025; not started), on the
   strip between Marcey, Kingsbury, Clifton and Wisconsin, about 690 m east of the UP North beyond Foundry Park: A, 19
