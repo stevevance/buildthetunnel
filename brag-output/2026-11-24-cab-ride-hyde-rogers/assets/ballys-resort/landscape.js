@@ -122,11 +122,13 @@ export function buildLandscape(THREE, site) {
     return inside;
   }
 
+  // (y is a height, or a function of x and z for a sloping surface)
   function slab(layer, points, y, material, side = 0, sideMaterial = material) {
+    const height = typeof y === 'function' ? y : () => y;
     const face = points.map(([x, z]) => new THREE.Vector2(x, -z));
     const indices = THREE.ShapeUtils.triangulateShape(face, []);
     const meshGeometry = new THREE.BufferGeometry();
-    meshGeometry.setAttribute('position', new THREE.Float32BufferAttribute(points.flatMap(([x, z]) => [x, y, z]), 3));
+    meshGeometry.setAttribute('position', new THREE.Float32BufferAttribute(points.flatMap(([x, z]) => [x, height(x, z), z]), 3));
     meshGeometry.setAttribute('uv', new THREE.Float32BufferAttribute(points.flatMap(([x, z]) => [x / 11, z / 11]), 2));
     const index = indices.flatMap(([a, b, c]) => {
       const area = (points[b][1] - points[a][1]) * (points[c][0] - points[a][0]) -
@@ -142,7 +144,8 @@ export function buildLandscape(THREE, site) {
     if (side > 0) {
       points.forEach(([x, z], i) => {
         const [otherX, otherZ] = points[(i + 1) % points.length];
-        edge(layer, sideMaterial, [x, z], [otherX, otherZ], y - side / 2, 0.13, side);
+        const top = (height(x, z) + height(otherX, otherZ)) / 2;
+        edge(layer, sideMaterial, [x, z], [otherX, otherZ], top - side / 2, 0.13, side);
       });
     }
   }
@@ -345,12 +348,12 @@ export function buildLandscape(THREE, site) {
     instance(layer, shape.name, 'canopy', x, y, z, r, h, r, rotation, pick(foliage));
   }
 
-  function tuft(x, y, z, density = 1, blossoms = false) {
+  function tuft(x, y, z, density = 1, blossoms = false, palette = flowerHues) {
     const size = density * between(0.3, 0.78);
     instance('Perennial grasses and wildflowers', 'grass', 'blades', x, y, z, size * between(1.04, 1.51), size, size * 1.23,
       between(0, Math.PI * 2), pick(meadowHues));
     if (blossoms && random() > 0.37) {
-      const hue = pick(flowerHues);
+      const hue = pick(palette);
       for (let i = 0; i < 2; i++) {
         const flower = size * between(0.13, 0.22);
         instance('Perennial grasses and wildflowers', 'flower', 'flowers', x + between(-0.24, 0.24), y + size * between(0.57, 0.92),
@@ -359,7 +362,8 @@ export function buildLandscape(THREE, site) {
     }
   }
 
-  function groundcover(layer, polygon, y, intensity, excluded = []) {
+  function groundcover(layer, polygon, y, intensity, excluded = [], palette = flowerHues) {
+    const height = typeof y === 'function' ? y : () => y;
     const xs = polygon.map((p) => p[0]), zs = polygon.map((p) => p[1]);
     const xMin = Math.min(...xs), zMin = Math.min(...zs), xMax = Math.max(...xs), zMax = Math.max(...zs);
     const target = Math.ceil((xMax - xMin) * (zMax - zMin) * intensity);
@@ -368,8 +372,8 @@ export function buildLandscape(THREE, site) {
       if (!boundary(polygon, x, z) || excluded.some((other) => boundary(other, x, z))) continue;
       if (random() < 0.12) {
         const rad = between(0.38, 0.99);
-        instance(layer, 'shrub', 'shrub', x, y + rad * 0.3, z, rad * 1.18, rad * 0.49, rad, between(0, 6), pick(greens));
-      } else tuft(x, y, z, 1, true);
+        instance(layer, 'shrub', 'shrub', x, height(x, z) + rad * 0.3, z, rad * 1.18, rad * 0.49, rad, between(0, 6), pick(greens));
+      } else tuft(x, height(x, z), z, 1, true, palette);
     }
   }
 
@@ -435,7 +439,7 @@ export function buildLandscape(THREE, site) {
   const walk = 'Continuous lower Riverwalk';
   const waterEdge = 'River retaining structure';
   const north = 'Chicago Avenue entry plaza';
-  const park = 'Terraced riverfront park';
+  const park = 'Sloping riverfront lawn';
   const roads = 'Jefferson Street and porte-cochères';
   const plazaElevation = 0.015;
   const walkElevation = -1.71;
@@ -469,55 +473,21 @@ export function buildLandscape(THREE, site) {
     [337, 416], [308, 381], [305, 318],
   ]);
   slab('Resort entrance and upper aprons', civicPad, -0.095, 'pavingCool');
-  ribbon(walk, bankPoints, 0.17, 7.03, walkElevation, 'paving', 0.16, 'sideStone');
-  for (const [start, end] of [[74, 356], [361, 394], [399, parkEnd]]) {
-    const retainingAlignment = subAlignment(bank, start, end);
-    ribbon('Upper riverwalk retaining edge', retainingAlignment, 6.64, 7.03, walkElevation + 0.76,
-      'sideStone', 1.5, 'sideStone');
-    ribbon('Upper planting terrace stemwall', retainingAlignment, 6.93, 7.32, -0.207, 'lightStone', 0.82, 'sideStone');
-  }
-  ribbon('Riverwalk to Grand Avenue', subAlignment(bank, parkEnd, fullLength), 1.07, 5.8,
-    walkElevation + 0.021, 'pavingCool');
-  const grandRampStart = fullLength - 30.2;
-  const grandRampEnd = fullLength - 5.8;
-  const grandRamp = subAlignment(bank, grandRampStart, grandRampEnd, 4.92);
-  const rampPath = alignment(grandRamp);
-  const rampDeck = new THREE.BufferGeometry();
-  const rampCoordinates = [];
-  const rampUvs = [];
-  const rampIndices = [];
-  for (const [index, distance] of rampPath.depths.entries()) {
-    const y = walkElevation + 1.735 * (distance / rampPath.length) + 0.025;
-    for (const side of [-1.36, 1.36]) {
-      const [x, z] = rampPath.at(distance, side);
-      rampCoordinates.push(x, y, z);
-      rampUvs.push(x / 11, z / 11);
-    }
-    if (index > 0) rampIndices.push(index * 2 - 2, index * 2 - 1, index * 2, index * 2 - 1, index * 2 + 1, index * 2);
-  }
-  rampDeck.setAttribute('position', new THREE.Float32BufferAttribute(rampCoordinates, 3));
-  rampDeck.setAttribute('uv', new THREE.Float32BufferAttribute(rampUvs, 2));
-  rampDeck.setIndex(rampIndices);
-  rampDeck.computeVertexNormals();
-  const grandConnector = new THREE.Mesh(rampDeck, materials.pavingCool);
-  grandConnector.name = 'Riverwalk ramp to Grand Avenue';
-  grandConnector.receiveShadow = true;
-  group.add(grandConnector);
-  for (const side of [-1.36, 1.36]) {
-    for (let i = 0; i < rampPath.length; i += 2.4) {
-      const [ax, az] = rampPath.at(i, side);
-      const [bx, bz] = rampPath.at(i + 2.4, side);
-      const aBase = walkElevation + 0.025 + i * 1.735 / rampPath.length;
-      const bBase = walkElevation + 0.025 + Math.min(i + 2.4, rampPath.length) * 1.735 / rampPath.length;
-      instance(grandConnector.name, 'post', 'metal', ax, aBase + 0.51, az, 0.056, 1.02, 0.056);
-      link(grandConnector.name, 'post', 'steel', [ax, aBase + 1.02, az], [bx, bBase + 1.02, bz], 0.06);
-    }
-  }
-  const grandRampTip = grandRamp[grandRamp.length - 1];
-  ribbon('Connection to Grand Avenue sidewalk', [grandRampTip, [grandRampTip[0] - 1.7, 404.7]], -1.38, 1.38, 0.056, 'pavingCool', 0.22, 'sideStone');
-  ribbon(waterEdge, bankPoints, -0.09, 0.26, walkElevation - 0.17, 'corten', 2.84, 'corten');
-  ribbon(waterEdge, bankPoints, -0.23, 0.92, walkElevation + 0.027, 'sideStone', 0.18, 'sideStone');
-  for (let s = 0.55; s < fullLength; s += 0.74) {
+  // The riverwalk ends at the park's south end: HKS's Phase 1 plan (sheet 14) shows nothing on to Grand Avenue.
+  const riverwalk = subAlignment(bank, 0, parkEnd);
+  ribbon(walk, riverwalk, 0.17, 7.03, walkElevation, 'paving', 0.16, 'sideStone');
+  const retainingAlignment = subAlignment(bank, 74, 356);
+  ribbon('Upper riverwalk retaining edge', retainingAlignment, 6.64, 7.03, walkElevation + 0.76,
+    'sideStone', 1.5, 'sideStone');
+  ribbon('Upper planting terrace stemwall', retainingAlignment, 6.93, 7.32, -0.207, 'lightStone', 0.82, 'sideStone');
+  // South of the park's stair, the park's lawn meets the riverwalk at one curved stone retaining edge.
+  const curvedEdge = new THREE.SplineCurve(subAlignment(bank, 361, parkEnd).map(([x, z]) => new THREE.Vector2(x, z)))
+    .getSpacedPoints(30).map(({ x, y }) => [x, y]);
+  ribbon('Park curved stone retaining edge', curvedEdge, 6.64, 7.32, -0.05, 'lightStone', 1.66, 'sideStone');
+  edge('Park curved stone retaining edge', 'sideStone', bank.at(parkEnd, -0.23), bank.at(parkEnd, 7.32), -0.88, 0.45, 1.66);
+  ribbon(waterEdge, riverwalk, -0.09, 0.26, walkElevation - 0.17, 'corten', 2.84, 'corten');
+  ribbon(waterEdge, riverwalk, -0.23, 0.92, walkElevation + 0.027, 'sideStone', 0.18, 'sideStone');
+  for (let s = 0.55; s < parkEnd; s += 0.74) {
     const [x, z, angle] = bank.at(s, -0.17);
     instance(waterEdge, 'box', 'pileRib', x, walkElevation - 1.48, z, 0.26, 2.66, 0.18, -angle);
   }
@@ -525,7 +495,7 @@ export function buildLandscape(THREE, site) {
   rail(bank, 0.6, dockGap[0], 0.52, walkElevation);
   rail(bank, dockGap[0], 76.85, 0.52, walkElevation);
   rail(bank, 79.5, dockGap[1], 0.52, walkElevation);
-  rail(bank, dockGap[1], fullLength - 1.4, 0.52, walkElevation);
+  rail(bank, dockGap[1], parkEnd - 0.6, 0.52, walkElevation);
   const paverColors = [0xbcb39f, 0xc6beac, 0xd0c5af, 0xc4b9a2, 0xb5ae9e];
   for (let s = 1.5; s < parkEnd - 1; s += 2.75) {
     const a = bank.at(s, 1.05), b = bank.at(s, 6.96);
@@ -633,8 +603,8 @@ export function buildLandscape(THREE, site) {
   instance(landing, 'box', 'darkMetal', waterTaxiSign[0], walkElevation + 0.99, waterTaxiSign[1], 0.095, 1.99, 0.099);
   instance(landing, 'box', 'glazing', waterTaxiSign[0], walkElevation + 1.95, waterTaxiSign[1], 0.12, 0.38, 0.64);
 
-  // Floating native plantings at the surviving bend and river abutment.
-  for (const [s, offset, length, width] of [[275, -2.1, 10.5, 2.3], [293, -2.8, 13.8, 3.2], [322, -3.35, 12.1, 2.9], [339, -3.9, 12.4, 3.2]]) {
+  // Floating native plantings either side of the surviving bridge abutment: two, as on HKS's sheet 14.
+  for (const [s, offset, length, width] of [[293, -2.8, 13.8, 3.2], [339, -3.9, 12.4, 3.2]]) {
     const [x, z, angle] = bank.at(s, offset);
     instance('Floating wetlands', 'box', 'corten', x, -3.94, z, length, 0.25, width, -angle);
     instance('Floating wetlands', 'box', 'rainGarden', x, -3.79, z, length - 0.22, 0.11, width - 0.23, -angle);
@@ -649,37 +619,29 @@ export function buildLandscape(THREE, site) {
   instance('Existing bridge abutment', 'box', 'sideStone', abutment[0], -2.39, abutment[1], 6.15, 2.9, 3.15, -abutment[2]);
   instance('Existing bridge abutment', 'box', 'darkStone', abutment[0], -0.925, abutment[1], 6.24, 0.15, 3.21, -abutment[2]);
 
-  // A broad park descends in planted terraces, with separate upper and waterside paths.
-  const parkOutline = trace([[526, 609], [553, 609], [576, 626], [588, 648], [610, 664], [632, 682], [651, 703],
-    [649, 720], [628, 728], [604, 720], [585, 711], [564, 694], [544, 674], [528, 655], [516, 631]]);
-  slab(park, parkOutline, -0.07, 'grass', 1.52, 'sideStone');
-  const lowerPark = trace([[550, 613], [571, 626], [590, 648], [605, 662], [624, 678], [643, 693], [650, 706],
-    [645, 716], [630, 716], [610, 702], [590, 683], [578, 667], [565, 651], [553, 636], [546, 623]]);
-  slab('Park lower terrace', lowerPark, 0.078, 'meadow', 0.24, 'sideStone');
-  const middlePark = trace([[533, 619], [553, 625], [568, 643], [588, 672], [603, 693], [622, 710],
-    [626, 721], [614, 721], [595, 712], [579, 696], [563, 677], [547, 661], [535, 638]]);
-  slab('Park middle terrace', middlePark, 0.49, 'warmGrass', 0.45, 'sideStone');
-  const upperPark = trace([[521, 626], [533, 629], [549, 648], [563, 667], [578, 693], [591, 710],
-    [597, 722], [585, 714], [569, 703], [554, 688], [541, 672], [530, 651]]);
-  slab('Park upper terrace', upperPark, 0.92, 'roughGrass', 0.48, 'darkStone');
-  const lawn = trace([[577, 638], [587, 646], [609, 666], [625, 678], [642, 696], [649, 704],
-    [645, 713], [635, 716], [623, 709], [608, 696], [595, 682], [584, 662], [575, 648]]);
-  slab('Open lawn', lawn, 0.092, 'grass');
-  const middlePath = trace([[531, 624], [544, 634], [556, 648], [568, 665], [580, 680], [590, 690],
-    [602, 700], [614, 710], [624, 714], [634, 715]]);
-  ribbon('Park garden walk', middlePath, -1.06, 1.12, 0.538, 'path', 0.08, 'sideStone');
-  const upperPath = trace([[516, 621], [526, 637], [538, 654], [549, 669], [562, 685], [580, 707], [592, 718]]);
-  ribbon('Park upper walk', upperPath, -1.05, 1.07, 0.955, 'path', 0.14, 'sideStone');
-  const lowerPath = trace([[567, 610], [575, 624], [591, 644], [613, 664], [633, 677], [647, 695], [654, 711]]);
-  ribbon('Park sweeping lower path', lowerPath, -0.96, 0.99, 0.125, 'path', 0.12, 'sideStone');
-  const parkLowerSpurs = [
-    [[551, 622], [563, 626], [576, 641], [585, 651]],
-    [[602, 699], [612, 692], [626, 682]],
+  // The riverfront park, after HKS's Phase 1 landscape plan (sheet 14) and its rendering (sheet 24): one open lawn
+  // sloping gently down to the curved stone edge above the riverwalk, perennial and grass beds only in a strip along the
+  // top of the slope, a walk beside them, a path along the river and a cluster of shade trees toward the south end.
+  const slopeFoot = point([553, 609]);
+  const fall = [0.6922, -0.7217];                                         // (downhill, toward the river)
+  const lawnY = (x, z) => -0.012 * ((x - slopeFoot[0]) * fall[0] + (z - slopeFoot[1]) * fall[1]);
+  const parkOutline = [
+    ...subAlignment(bank, 322, 399.5, 7.1),
+    ...trace([[649, 720], [628, 728], [604, 722], [570, 716.5], [536.7, 678.3], [503, 641.5], [491.5, 627],
+      [505, 617], [530, 612], [553, 609]]),                           // (south-west: Jefferson's east sidewalk)
   ];
-  parkLowerSpurs.forEach((spur) => ribbon('Path across open lawn', trace(spur), -0.86, 0.86, 0.126, 'path'));
-  groundcover('Park low prairie beds', lowerPark, 0.087, 0.9, [middlePark, lawn]);
-  groundcover('Park middle prairie beds', middlePark, 0.5, 1.45, [upperPark]);
-  groundcover('Park upper prairie beds', upperPark, 0.929, 1.2);
+  slab(park, parkOutline, lawnY, 'grass', 0.5, 'sideStone');
+  const walkPoints = trace([[500, 624], [515, 637], [533, 657], [551, 676], [569, 694], [588, 709], [607, 719]]);
+  ribbon('Park walk', walkPoints, -1.1, 1.1, (x, z) => lawnY(x, z) + 0.03, 'path', 0.12, 'sideStone');
+  const parkWalk = alignment(walkPoints);
+  const bedStrip = [...subAlignment(parkWalk, 2, parkWalk.length - 3, -1.25),
+    ...subAlignment(parkWalk, 2, parkWalk.length - 3, -5.4).reverse()];
+  slab('Park perennial beds', bedStrip, (x, z) => lawnY(x, z) + 0.06, 'rainGarden', 0.11, 'sideStone');
+  // (red-orange perennials among them, as in the sheet 24 rendering)
+  const bedHues = [...flowerHues, 0xd4643a, 0xc95330, 0xdf7d45, 0xd4643a];
+  groundcover('Park perennial beds', bedStrip, (x, z) => lawnY(x, z) + 0.063, 1.5, [], bedHues);
+  const riversidePath = subAlignment(bank, 330, 397, 8.6);
+  ribbon('Park riverside path', riversidePath, -0.95, 0.95, (x, z) => lawnY(x, z) + 0.03, 'path', 0.12, 'sideStone');
 
   function stair(layer, start, end, base, top, size, count) {
     const line = alignment([start, end]);
@@ -699,54 +661,30 @@ export function buildLandscape(THREE, site) {
       }
     }
   }
-  stair('Riverfront park steps', point([611, 653]), point([604, 661]), walkElevation, 0.128, 3.45, 12);
-  stair('Riverfront park steps', point([657, 693]), point([647, 697]), walkElevation, 0.127, 3.87, 12);
-  stair('Riverfront park steps', point([577, 664]), point([570, 666]), 0.127, 0.545, 2.6, 3);
-  stair('Riverfront park steps', point([567, 667]), point([561, 673]), 0.544, 0.964, 2.2, 3);
+  const stairTop = point([604, 661]);
+  stair('Riverfront park steps', point([611, 653]), stairTop, walkElevation, lawnY(...stairTop) + 0.03, 3.45, 12);
   stair('Chicago Avenue access steps', point([516, 130]), point([507, 112]), walkElevation, plazaElevation, 3.32, 10);
 
-  const parkTrees = [
-    [546, 614, -0.029, 5.3], [558, 620, -0.03, 5.4], [551, 636, 0.495, 6.6], [553, 649, 0.928, 7.3],
-    [573, 660, 0.1, 5.4], [538, 656, 0.0, 6.8], [546, 672, 0.03, 7.6], [559, 682, 0.0, 6.9],
-    [567, 697, 0.0, 6.5], [576, 707, 0.0, 7.9], [590, 714, 0.504, 6.1], [602, 719, 0.499, 7.0],
-    [627, 722, 0.12, 6.7], [641, 718, 0.092, 6.2], [649, 710, 0.07, 6.2], [635, 697, 0.124, 5.9],
-    [588, 681, 0.51, 6.2], [621, 677, 0.13, 5.8], [604, 669, 0.17, 5.7], [570, 640, 0.17, 4.85],
-  ];
-  for (const [x, z, elevation, h] of parkTrees) {
+  // About ten shade trees in a cluster toward the park's south end, as sheet 14 draws them.
+  for (const [x, z, h] of [[599, 694, 7.4], [614, 690, 6.6], [602, 708, 7.9], [616, 705, 6.9], [630, 697, 6.2],
+    [618, 718, 7.2], [631, 709, 6.8], [629, 721, 6.4], [646, 709, 5.9], [640, 720, 6.1]]) {
     const p = point([x, z]);
-    tree(p[0], elevation, p[1], h, 0.38);
+    tree(p[0], lawnY(...p), p[1], h, 0.4);
   }
-  for (const [x, z, y, a] of [[554, 646, 0.538, -0.68], [577, 673, 0.538, -0.87], [609, 704, 0.538, -0.77],
-    [596, 653, 0.13, -0.66], [636, 682, 0.125, -0.56]]) {
-    const p = point([x, z]);
-    bench(p[0], y, p[1], a, 2.35);
-    if (x > 575) yardLight(p[0] + 0.9, y, p[1] + 0.63, Math.PI / 2, 3.4);
-  }
-  const parkGardenWalk = alignment(middlePath);
-  for (let i = 0; i < 82; i++) {
-    const [x, z] = parkGardenWalk.at(between(2.1, parkGardenWalk.length - 1.7), between(1.31, 2.67));
-    const size = between(0.23, 0.59);
-    instance('Limestone blocks and boulder seats', 'boulder', 'aggregate', x, 0.37, z, size * between(0.9, 1.9), size * 0.39,
-      size * 0.73, between(0, 6), pick([0xa59b83, 0xb4aa94, 0x948b77, 0xa99d85]));
-  }
-  // Entry frames follow the red park accents shown in the HKS public renderings.
-  for (const [x, z, h, w] of [[547, 643, 3.6, 1.88], [555, 653, 4.2, 1.73], [563, 667, 2.88, 1.59]]) {
-    const p = point([x, z]);
-    const [dx, dz] = [w * 0.38, -w * 0.31];
-    const bottom = 0.91;
-    for (const sign of [-1, 1]) {
-      instance('Park accent frames', 'box', 'sailRed', p[0] + dx * sign, bottom + h / 2, p[1] + dz * sign,
-        0.19, h, 0.32, 0.69);
-    }
-    edge('Park accent frames', 'sailRed', [p[0] - dx - 0.035, p[1] - dz], [p[0] + dx + 0.035, p[1] + dz],
-      bottom + h, 0.32, 0.21);
+  for (const s of [340, 370, 389]) {
+    const [x, z, angle] = bank.at(s, 10.5);
+    bench(x, lawnY(x, z) + 0.03, z, -angle, 2.35);
+    const [lx, lz] = bank.at(s + 2.4, 10.3);
+    yardLight(lx, lawnY(lx, lz) + 0.03, lz, angle - Math.PI / 2, 3.4);
   }
 
   const jeffersonPoints = trace([[290, 111], [290, 221], [290, 310], [290, 347], [292, 376], [304, 403],
     [325, 431], [352, 465], [380, 500], [405, 534], [434, 573], [463, 612], [493, 650], [527, 687], [560, 725]]);
   const street = ribbon(roads, jeffersonPoints, -5.45, 5.52, -0.047, 'asphalt');
   const garageDrive = [69.28, 81.22];
-  const throat = street.length - 8.75;
+  // Jefferson Street ends plainly at the edge of the Phase 1 site (HKS's site plan carries it on toward the Ohio Street
+  // feeder, which may be a later phase).
+  const throat = street.length;
   const easternWalk = [subAlignment(street, 0, garageDrive[0]), subAlignment(street, garageDrive[1], throat)];
   for (const points of easternWalk) {
     ribbon('Jefferson Street sidewalks', points, -8.45, -5.45, 0.105, 'pavingCool', 0.22, 'curb');
@@ -757,22 +695,7 @@ export function buildLandscape(THREE, site) {
   ribbon('Jefferson Street curbs', westernWalk, 5.42, 5.68, 0.116, 'curb', 0.23);
   const driveway = subAlignment(street, garageDrive[0], garageDrive[1]);
   ribbon('Garage driveway with dropped curb', driveway, -12.71, -5.38, -0.022, 'pavingCool');
-  const [turnX, turnZ, turnBearing] = street.at(street.length);
-  const arc = (radius, start, sweep, segments = 30) => Array.from({length: segments + 1}, (_, i) => {
-    const angle = start + sweep * i / segments;
-    return [turnX + Math.cos(angle) * radius, turnZ + Math.sin(angle) * radius];
-  });
-  const turnaround = 'Jefferson Street turnaround';
-  const turnStart = turnBearing - Math.PI + 0.53;
-  const turnSweep = Math.PI * 2 - 1.06;
-  const pavementArc = arc(10.35, turnStart, turnSweep);
-  slab(turnaround, pavementArc, -0.041, 'asphalt');
-  slab(turnaround, [...arc(12.3, turnStart, turnSweep), ...pavementArc.reverse()], 0.104,
-    'pavingCool', 0.22, 'curb');
-  slab('Turnaround center island', arc(2.55, 0.001, Math.PI * 2 - 0.002, 21), 0.105, 'meadow', 0.28, 'curb');
-  groundcover('Turnaround center island', arc(2.36, 0.001, Math.PI * 2 - 0.002, 21), 0.108, 1.12);
-  ribbon('Park connection from Jefferson', [[turnX + 9.5, turnZ + 2.2], ...trace([[584, 735], [603, 733], [623, 725], [637, 721], [650, 714], [654, 711]])],
-    -1.26, 1.18, 0.112, 'quietPath', 0.16, 'sideStone');
+  edge('Jefferson Street curbs', 'curb', street.at(street.length, -5.61), street.at(street.length, 5.68), 0.041, 0.26, 0.17);
   const segments = [34, 87, 154, 196, 224, 303, 358, 398, 430];
   const central = 0.24;
   const crosswalkLocations = [60, 153.5, 271, 352, 406];
@@ -797,19 +720,14 @@ export function buildLandscape(THREE, site) {
       instance('Curb ramps and tactile paving', 'box', 'paleWood', x, 0.139, z, 2.31, 0.026, 0.8, -heading);
     }
   }
-  const valetPoints = trace([[292, 310], [303, 331], [325, 360], [322, 384], [327, 412], [325, 433]]);
-  const hotelPoints = trace([[466, 614], [488, 624], [508, 634], [531, 653], [536, 669], [522, 680], [514, 674]]);
+  // The casino drop-off ends about a third of the way down to Grand Avenue (HKS sheet 14); the hotel's runs under its
+  // porte cochère, along the hotel's south-west face, rather than out into the park.
+  const valetPoints = trace([[292, 310], [303, 331], [325, 360], [322, 384], [324, 394]]);
+  const hotelPoints = trace([[447, 584], [461, 586], [473, 595], [488, 606], [493, 613], [488, 620], [477, 624]]);
   ribbon('Casino arrival forecourt', valetPoints, -5.18, 5.35, -0.032, 'asphalt');
   ribbon('Casino arrival apron', valetPoints, -7.62, -5.18, 0.101, 'paving', 0.16, 'curb');
-  ribbon('Hotel arrival forecourt', hotelPoints, -4.29, 3.79, -0.031, 'asphalt');
-  ribbon('Hotel arrival apron', hotelPoints, -7.05, -4.29, 0.092, 'paving', 0.2, 'curb');
-  const hotelIsland = trace([[506, 641], [512, 642], [524, 652], [530, 661], [526, 672], [517, 671], [501, 655], [499, 648]]);
-  slab('Hotel porte-cochère planting island', hotelIsland, 0.08, 'meadow', 0.25, 'curb');
-  groundcover('Hotel porte-cochère planting island', hotelIsland, 0.087, 1.65);
-  for (const [x, z] of [[507, 648], [523, 660]]) {
-    const p = point([x, z]);
-    tree(p[0], 0.088, p[1], between(4.4, 5.9), 0.38);
-  }
+  ribbon('Hotel arrival forecourt', hotelPoints, -3.2, 3.2, -0.031, 'asphalt');
+  ribbon('Hotel arrival apron', trace([[461, 586], [473, 595], [488, 606]]), -5.8, -3.2, 0.092, 'paving', 0.2, 'curb');
   const treeDistance = [7, 15, 23, 31, 39, 47, 55, 63, 71, 79, 87, 102, 112, 123, 194, 202, 210, 218, 226,
     234, 242, 250, 260, 278, 288, 298, 308, 318, 328, 339, 365, 375, 389, 400, 424, 433];
   for (const s of treeDistance) {
@@ -847,11 +765,6 @@ export function buildLandscape(THREE, site) {
       const p = bank.at(s, offset + 1.03);
       tree(p[0], -0.22, p[1], between(4.15, 5.8), 0.32, true);
     }
-  }
-  for (let s = parkEnd + 11; s < fullLength - 6; s += 16.2) {
-    const [x, z] = bank.at(s, 8.8);
-    if (s > bank.depths[15] && s < bank.depths[17]) continue;
-    tuft(x, -0.19, z, 1.28, false);
   }
 
   const result = finish();

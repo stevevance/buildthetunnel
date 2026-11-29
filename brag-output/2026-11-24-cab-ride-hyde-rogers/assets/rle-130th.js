@@ -10,17 +10,28 @@
 // them; re-checked against VIS01 and VIS02 with cameras solved by least squares (scratchpad rle/polish2/solve.py). It uses
 // no kit pier or stair (the overpass is its own), and no rendering shows a standing monolith sign. 191,893 triangles,
 // 64 materials (as exported to glTF).
+// Version 4 (November 28, 2026): side platforms and a stub end (Steven, 2026-11-28: "it looks like 130th has side platforms
+// and a stub end track whereas our flyover shows the track continuing beyond where it should"). Two side platforms, 520 ft
+// (158.5 m) long and 4.4 m wide, outside Tracks 1 and 2, which stay 13'-0" apart (no swing); both tracks end in bumpers
+// under the closed section at the entrance block's north face (about 289+99 at the bumper heads), and a concourse at
+// platform level crosses the track ends to join the platforms; the yard lead ends in a bumper 6 m north of the west
+// platform. Nothing runs on beside the stationhouse any more. The stationhouse, plaza, bus canopy and lot don't move.
+// Version 5 (November 28, 2026): the buses lie along the sawtooth bays' long curbs, westbound with their doors at the curb
+// (Steven: "buses pull in and are parallel to the long side of the sawtooth"), the teeth turned to suit. Nothing else moved:
+// CTA's January 2026 site plan, georeferenced to OpenStreetMap's streets, puts the track ends about 130 m north of v4 and
+// the 2022 sheets put them about 100 m south, so the station's position is unresolved (NOTES.md, "RLE 130th v5").
 //
 // What it draws, north to south:
 //   - The E 130th St overpass (about 277+80 to 278+40), with the road 5.85 m over the top of rail, on fill either side.
 //   - Three tracks on ballast on a low fill: the yard lead (west), Track 1 (southbound) and Track 2 (northbound), 3.96 m
 //     apart under the overpass; a double crossover between Tracks 1 and 2 and a crossover from Track 1 to the yard lead,
-//     between 278+80 and 284+40, just south of the overpass; then Track 2 swings east (a reverse curve, 281+00 to 286+00)
-//     to 10.71 m from Track 1 for the island platform. Third rail outside, with cover boards.
-//   - The island platform, 286+00 to 290+20 (128 m, 7.3 m wide, 1.07 m over the rails), its north part under an open canopy
-//     and its south part, with Track 1 and the yard lead, under a closed white roof behind the station's red glass screen.
-//   - South of the platform, Tracks 1 and 2 run on as tail tracks beside the stationhouse to bumpers at 293+40, where the
-//     drawings end them; the yard lead stops beside them at about 293+05.
+//     between 278+80 and 284+40, just south of the overpass. The yard lead ends in a bumper north of the platforms (v4).
+//     Third rail outside, with cover boards.
+//   - Two side platforms (v4), 158.5 m, 4.4 m wide, 1.07 m over the rails, the west one against the station's west wall,
+//     the east one with a glass railing on its back; their middle under open white canopies, their south part under a
+//     closed white roof behind the station's red glass screen; the north 30 m open.
+//   - The stub end: Tracks 1 and 2 end in bumpers under the closed section, and a concourse joins the two platforms across
+//     the track ends and leads into the entrance block.
 //   - The station's west wall along the tracks (dark brick, the red screen above it, the white "ALTGELD GARDENS" panel);
 //     the entrance block (red brick, taller, its glass front under a dark canopy, the roundel and "130th Station"); and the
 //     long dark-brick stationhouse to its south, beside the tail tracks.
@@ -48,14 +59,17 @@
 //     January 16, 2026 meeting board (site plan, aerial), and the April 8, 2025 stationhouse and aerial views. The site
 //     plan gives the order (platform, closed section, entrance block, stationhouse along the tracks), the platform's length
 //     (about 128 m, with the closed part), the bus canopy across the apron with the sawtooth bays on its south side. The
-//     renderings give the massing, the materials and the plaza; they show an island (one canopy over the middle of the
-//     tracks, one track either side), as the drawings do. June 2026 replaces January's kiss-and-ride loop with the parking
+//     renderings give the massing, the materials and the plaza. Version 3 read an island from them and the 2022 drawings;
+//     version 4 follows Steven's reading of the 2026 renderings (side platforms, a stub end): VIS01 and the January 2026
+//     aerial show lawn and trees east of the closed section and no track beside the stationhouse, and the site plan's
+//     track strip ends at the building's north end. June 2026 replaces January's kiss-and-ride loop with the parking
 //     lot, and the April 2025 solar-panelled canopies with flat white roofs; this follows June 2026.
-//   Assumed (in no published drawing): the platform's height (1.07 m over TOR, the 7000-series floor) and width (7.3 m: the
-//   2015 section's 5'-7" from track centre to edge, on the 2022 spacing); its ends; the tail tracks along the stationhouse
-//   (the drawings run Tracks 1 and 2 to 293+40, and the site plan puts the stationhouse beside them, south of the
-//   platform), and how riders get from the island to the stationhouse (not drawn; probably under the tracks, which stand on
-//   fill; nothing of it is modelled); the yard lead's south end; the crossovers' exact form (one double, one single); the
+//   Assumed (in no published drawing): the platforms' height (1.07 m over TOR, the 7000-series floor), width (4.4 m, as in
+//   the other three stations) and edges (1.55 m from the track centres); the stub end's exact position (the 2022 sheets
+//   end all three tracks at about 293+20 to 293+50, beside where the stationhouse now stands; v4 ends them at the entrance
+//   block, as the 2026 renderings show); the concourse across the track ends, and how riders get down from it to the
+//   plaza (inside the entrance block, not modelled); the yard lead's end north of the platforms (no rendering shows a
+//   third track beside the station); the crossovers' exact form (one double, one single); the
 //   stationhouse's plan and heights (entrance block 8.2 m, the rest 6 m), read from the renderings and the site plan;
 //   the west wall's 4 m offset from the yard lead (the site plan draws no yard lead, so the buildings move 4 m west for
 //   it); the bus area, the lot, the plaza's layout, trees, lights, people and buses; the overpass's structure.
@@ -67,12 +81,12 @@
 //   scene.add(buildRle130th({ THREE, origin: RLE_130TH_CENTRE }));
 //
 // Coordinates are local meters, x east, z south, y up, from `origin` ([lon, lat]; by default the film's, Roosevelt Rd at the
-// lakefront). Pass { origin: RLE_130TH_CENTRE } to put the island's centre line at the platform tracks' ends (293+40) at
-// (0, 0, 0), on the ground. (Version 1 put that point at OpenStreetMap's bumpers, 24 m further south-south-east.) It needs a
+// lakefront). Pass { origin: RLE_130TH_CENTRE } to put the frame's origin (version 3's island centre line at 293+40; since
+// version 4 the running tracks' centre line is at s = -3.375 and the stub end at t = -103.8) at (0, 0, 0), on the ground. (Version 1 put that point at OpenStreetMap's bumpers, 24 m further south-south-east.) It needs a
 // browser (or another DOM with <canvas>): the textures are painted on canvas, here and in the kit. Nothing random.
 import { rleKit } from "./rle-kit.js";
 
-export const RLE_130TH_CENTRE = [-87.593221, 41.656015];         // the island's centre line at the track ends, 293+40
+export const RLE_130TH_CENTRE = [-87.593221, 41.656015];         // the frame's origin: v3's island centre line at 293+40
 const FILM_ORIGIN = [-87.620063, 41.863968];
 
 // ---- the station's own frame: t along the tracks (+ to the south-south-east, 0 at 293+40), s across (+ east-north-east)
@@ -81,15 +95,12 @@ const AX = [Math.sin(ANG), Math.cos(ANG)];                       // along, as [x
 const EX = [Math.cos(ANG), -Math.sin(ANG)];                      // across, to the east-north-east
 const FT = 0.3048;
 const T_OF = (sta) => (sta - 29340) * FT;                        // stationing (feet, e.g. 28600 for 286+00) to t
-// track centres (s): Track 1 and the yard lead are straight; Track 2 swings east from 13 ft to 35'-2" from Track 1
-const S_T1 = -10.71 / 2, S_YL = S_T1 - 3.96, S_T2 = 10.71 / 2, S_T2N = S_T1 + 3.96;
-const SWING = [T_OF(28100), T_OF(28600)];                        // Track 2's reverse curve
-const sT2 = (t) => {
-  if (t <= SWING[0]) return S_T2N;
-  if (t >= SWING[1]) return S_T2;
-  const u = (t - SWING[0]) / (SWING[1] - SWING[0]);
-  return S_T2N + (S_T2 - S_T2N) * (1 - Math.cos(Math.PI * u)) / 2;
-};
+// track centres (s): all three straight, 13'-0" (3.96 m) apart. Version 4: side platforms outside the two running tracks,
+// so Track 2 no longer swings east to 35'-2" for an island (s = 0 stays where version 3's island centre line was, so the
+// frame and RLE_130TH_CENTRE don't move; the running tracks' centre line is now at s = -3.375)
+const S_T1 = -10.71 / 2, S_YL = S_T1 - 3.96, S_T2N = S_T1 + 3.96;
+const S_MID = (S_T1 + S_T2N) / 2;
+const sT2 = () => S_T2N;
 // top of rail over the model's ground, from the FEIS profile (TOR on Track 2, every 100 ft; the ground taken as 6.95 ft)
 const G0 = 6.95;
 const PROFILE = [[26700, 12.17], [28600, 12.17], [28700, 12.32], [28800, 12.62], [28900, 12.92], [29000, 13.11], [29100, 12.86],
@@ -104,7 +115,16 @@ const torY = (t) => {
   return (PROFILE[PROFILE.length - 1][1] - G0) * FT;
 };
 const OVERPASS = { t: (T_OF(27780) + T_OF(27840)) / 2, w: 18.3, road: (31.35 - G0) * FT };
-const PLAT = { t0: T_OF(28600), t1: T_OF(29020), w: 7.3, h: 1.07 };   // the island: north and south ends, width, height over TOR
+// The stub end (version 4, Steven 2026-11-28, from CTA's 2026 renderings and site plan): Tracks 1 and 2 end in bumpers under
+// the closed section, at the entrance block's north face, not at 293+40 beside the stationhouse as the 2022 sheets have them
+const EN_T0 = T_OF(29020) + 2;                                   // the entrance block's north face (where version 3 put it): -95.5
+const T_RAIL = EN_T0 - 5.7;                                      // the running tracks' rail ends (the bumpers' heads 2.6 m north)
+const T_BUMP = T_RAIL - 2.6;                                     // the bumper heads: a train stops just north of here
+// two side platforms, 520 ft (158.5 m) long, 4.4 m wide, edges 1.55 m from the track centres (as in 103rd, 111th, Michigan),
+// running from the stub-end concourse north; joined across the track ends by the concourse (T_RAIL + 0.2 to EN_T0)
+const PLAT = { t0: T_RAIL + 0.2 - 158.5, t1: T_RAIL + 0.2, w: 4.4, h: 1.07, eW: S_T1 - 1.55, eE: S_T2N + 1.55 };
+const P3_T0 = T_OF(28600);                                       // version 3's platform north end: the lot and the plaza keep it
+const YL_END = PLAT.t0 - 6;                                      // the yard lead's rail end, north of the west platform
 const SHED_T = -140;                                             // where the closed section (white roof, red screen) begins
 const WALL_S = S_YL - 2.8;                                       // the west wall along the tracks
 const NORTH = -505;                                              // the model's north edge
@@ -322,10 +342,10 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
 
   // ======== the track fill: a low embankment, its top 0.5 m under the rails, 2:1 grassed slopes ========
   {
-    const tEnd = 3, n = 60;
+    const tEnd = EN_T0 + 1, n = 60;                               // to the entrance block (v4: no tail tracks beyond)
     for (let i = 0; i < n; i++) {
       const ta = NORTH + (tEnd - NORTH) * i / n, tb = NORTH + (tEnd - NORTH) * (i + 1) / n;
-      const sec = (t) => { const w0 = S_YL - 3.0, w1 = Math.max(sT2(t), S_T1) + 3.0, h = torY(t) - 0.5; return [[w0 - 2 * h, 0], [w0, h], [w1, h], [w1 + 2 * h, 0]]; };
+      const sec = (t) => { const w0 = S_YL - 3.0, w1 = PLAT.eE + PLAT.w + 1.0, h = torY(t) - 0.5; return [[w0 - 2 * h, 0], [w0, h], [w1, h], [w1 + 2 * h, 0]]; };
       const A = sec(ta), Bq = sec(tb);
       for (let j = 0; j < 3; j++) {
         const k = j === 1 ? "subgrade" : "fill";
@@ -352,57 +372,67 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
       }
     }
   };
-  const along = (fs, t0, t1, n) => Array.from({ length: n + 1 }, (_, i) => { const t = t0 + (t1 - t0) * i / n; return [fs(t), t]; });
-  const YL_END = T_OF(29305);
-  trackPath([[S_YL, NORTH], [S_YL, YL_END]], "inside", 40);                       // the yard lead (third rail to the west)
-  trackPath([[S_T1, NORTH], [S_T1, 0]], "inside", 40);                            // Track 1
-  trackPath([[S_T2N, NORTH], [S_T2N, SWING[0]]], "outside", 40);                  // Track 2: under the overpass,
-  trackPath(along(sT2, SWING[0], SWING[1], 24), "outside", 7);                    // the swing east,
-  trackPath([[S_T2, SWING[1]], [S_T2, 0]], "outside", 40);                        // and on to the end
+  trackPath([[S_YL, NORTH], [S_YL, YL_END]], "inside", 40);                       // the yard lead (third rail to the west), a stub
+  trackPath([[S_T1, NORTH], [S_T1, T_RAIL]], "inside", 40);                       // Track 1, to the stub end
+  trackPath([[S_T2N, NORTH], [S_T2N, T_RAIL]], "outside", 40);                    // Track 2, the same
   // crossovers: a double crossover between Tracks 1 and 2 (279+00 to 280+80), and Track 1 to the yard lead (282+60 to 284+00)
   const XA = [T_OF(27900), T_OF(28080)], XB = [T_OF(28260), T_OF(28400)];
   trackPath([[S_T1, XA[0]], [S_T2N, XA[1]]], "none", 60);
   trackPath([[S_T2N, XA[0]], [S_T1, XA[1]]], "none", 60);
   trackPath([[S_T1, XB[0]], [S_YL, XB[1]]], "none", 60);
   // bumpers at the ends: their heads face north, their frames run back to the end of the rails
-  for (const [s, t] of [[S_T1, 0], [S_T2, 0], [S_YL, YL_END]]) put(K.bumper({ tor: 0.5 }), s, torY(t) - 0.5, t - 2.6, [0, 1]);
+  for (const [s, t] of [[S_T1, T_RAIL], [S_T2N, T_RAIL], [S_YL, YL_END]]) put(K.bumper({ tor: 0.5 }), s, torY(t) - 0.5, t - 2.6, [0, 1]);
 
-  // ======== the island platform (kit), its canopy (kit) and the closed section ========
+  // ======== the side platforms (kit), their canopies (kit), the stub-end concourse and the closed section ========
+  // v4: two side platforms outside Tracks 1 and 2, the west one backing onto the station's west wall, the east one onto the
+  // lawn; the tracks end in bumpers at T_RAIL and a concourse at platform level crosses the track ends to join the two
+  // platforms and lead into the entrance block (how it gets down to the plaza, inside the block, is not modelled)
   const pmid = (PLAT.t0 + PLAT.t1) / 2, plen = PLAT.t1 - PLAT.t0;
   const yN = torY(PLAT.t0), yS = torY(PLAT.t1), ymid = (yN + yS) / 2, grade = Math.atan2(yS - yN, plen);
   const platTop = (t) => yN + (yS - yN) * (t - PLAT.t0) / plen + PLAT.h;  // the walking surface at t
-  {
-    const p = K.platform({ kind: "island", length: plen, width: PLAT.w, tor: 0.5, height: PLAT.h, base: -(ymid - 0.5), name: "130th",
-      screens: [[-plen / 2 + 20, -plen / 2 + 32], [-plen / 2 + 50, -plen / 2 + 62]], signHeight: 2.4,
+  const whiteRoof = new THREE.MeshStandardMaterial({ color: 0xe8e8e5, roughness: 0.7 });   // the renderings' roofs are white
+  const tc0 = P3_T0 + 4, tc1 = SHED_T;                            // the open canopies: over version 3's stretch; the north 30 m open
+  for (const [se, dir, rz] of [[PLAT.eW, [0, 1], grade], [PLAT.eE, [0, -1], -grade]]) {   // west (facing -s), east (+s)
+    const p = K.platform({ kind: "side", length: plen, width: PLAT.w, tor: 0.5, height: PLAT.h, base: -(ymid - 0.5), name: "130th",
+      railing: false, screens: [[-plen / 2 + 50, -plen / 2 + 62], [-plen / 2 + 80, -plen / 2 + 92]], signHeight: 2.4,
       grid: "1300 E | 13000 S" });
-    put(p, 0, ymid - 0.5, pmid); p.rotation.z = -grade;
-    // the open canopy over the north part, from the west wall to the island's east edge, columns on the wall and the island
-    const z0 = WALL_S - 0.2, z1 = PLAT.w / 2 + 0.6, cl = 3.0, tc0 = PLAT.t0 + 4, tc1 = SHED_T;
-    const c = K.canopy({ length: tc1 - tc0, kind: "double", z0, z1, columns: [WALL_S + 0.3, 0], clear: cl, bay: 9, pitch: 0.25 });
-    put(c, 0, platTop((tc0 + tc1) / 2), (tc0 + tc1) / 2); c.rotation.z = -grade;
-    // the renderings draw the 130th roofs white, not the kit's blue-grey metal
-    const whiteRoof = new THREE.MeshStandardMaterial({ color: 0xe8e8e5, roughness: 0.7 });
+    put(p, se, ymid - 0.5, pmid, dir); p.rotation.z = rz;
+    const c = K.canopy({ length: tc1 - tc0, kind: "single", width: PLAT.w + 0.3, clear: 3.0, bay: 9, pitch: 0.25 });
+    put(c, se, platTop((tc0 + tc1) / 2), (tc0 + tc1) / 2, dir); c.rotation.z = rz;
     c.traverse((o) => { if (o.isMesh && o.material === K.M.roof) o.material = whiteRoof; });
   }
-  const shedY = platTop(SHED_T) + 3.0;                            // the closed section's roof (underside), level with the canopy
-  span("roof", WALL_S - 0.3, PLAT.w / 2 + 0.6, shedY, shedY + 0.45, SHED_T, PLAT.t1 + 2);
-  span("white", WALL_S - 0.4, PLAT.w / 2 + 0.7, shedY + 0.2, shedY + 0.7, SHED_T, SHED_T + 0.3);
-  span("white", PLAT.w / 2 + 0.5, PLAT.w / 2 + 0.7, shedY - 0.2, shedY + 0.7, SHED_T, PLAT.t1 + 2);
-  span("brickRed", WALL_S - 0.45, WALL_S + 0.1, shedY + 0.2, shedY + 0.75, SHED_T, PLAT.t1 + 2);   // the red parapet over the screen
-  for (let t = SHED_T + 4; t < PLAT.t1; t += 9) box("white", 0, platTop(t), t, 0.35, shedY - platTop(t), 0.35);   // columns on the island
-  span("glass", PLAT.w / 2 + 0.55, PLAT.w / 2 + 0.6, platTop(SHED_T) + 2.4, shedY, SHED_T, PLAT.t1 + 2);           // clerestory glass east
+  const BACK_E = PLAT.eE + PLAT.w, BACK_W = PLAT.eW - PLAT.w;     // the platforms' back edges (s)
+  // railings: the east platform's back edge under the open sky and canopy (glass in steel), both platforms' north ends
+  span("glass", BACK_E - 0.06, BACK_E, platTop(PLAT.t0), platTop(SHED_T) + 1.1, PLAT.t0, SHED_T);
+  span("steel", BACK_E - 0.08, BACK_E + 0.02, platTop(SHED_T) + 1.1, platTop(SHED_T) + 1.16, PLAT.t0, SHED_T);
+  for (const [a, b] of [[BACK_W, PLAT.eW], [PLAT.eE, BACK_E]]) span("steel", a, b, platTop(PLAT.t0) + 1.05, platTop(PLAT.t0) + 1.11, PLAT.t0, PLAT.t0 + 0.06);
+  // the strip between the west platform's back and the wall, just under the platform's surface
+  span("concrete", WALL_S, BACK_W, 0, Math.min(platTop(PLAT.t0), platTop(PLAT.t1)) - 0.03, PLAT.t0, PLAT.t1);
+  // the concourse across the track ends, at platform level, its north face over the rail ends (a glass guard along it)
+  const yC = platTop(PLAT.t1);
+  span("concrete", BACK_W, BACK_E, 0, yC, PLAT.t1, EN_T0);
+  span("glass", PLAT.eW, PLAT.eE, yC, yC + 1.1, PLAT.t1, PLAT.t1 + 0.06);
+  span("steel", PLAT.eW, PLAT.eE, yC + 1.1, yC + 1.16, PLAT.t1 - 0.01, PLAT.t1 + 0.07);
+  const shedY = platTop(SHED_T) + 3.0;                            // the closed section's roof (underside), level with the canopies
+  span("roof", WALL_S - 0.3, BACK_E + 0.4, shedY, shedY + 0.45, SHED_T, EN_T0);
+  span("white", WALL_S - 0.4, BACK_E + 0.5, shedY + 0.2, shedY + 0.7, SHED_T, SHED_T + 0.3);
+  span("white", BACK_E + 0.3, BACK_E + 0.5, shedY - 0.2, shedY + 0.7, SHED_T, EN_T0);
+  span("brickRed", WALL_S - 0.45, WALL_S + 0.1, shedY + 0.2, shedY + 0.75, SHED_T, EN_T0);   // the red parapet over the screen
+  for (let t = SHED_T + 4; t < PLAT.t1; t += 9) box("white", BACK_E - 0.3, platTop(t), t, 0.35, shedY - platTop(t), 0.35);   // columns on the east platform
+  span("brickDark", BACK_E, BACK_E + 0.3, 0, platTop(SHED_T) + 1.1, SHED_T, EN_T0);          // the closed section's east wall
+  span("glass", BACK_E + 0.25, BACK_E + 0.3, platTop(SHED_T) + 1.1, shedY, SHED_T, EN_T0);    // and its glass above
 
   // ======== the west wall: dark brick to above the platform, the red screen over it to the roofs ========
   const WALL_H = 3.4;
-  span("brickDark", WALL_S - 0.45, WALL_S, 0, WALL_H, PLAT.t0 + 4, PLAT.t1 + 2);
-  span("coping", WALL_S - 0.5, WALL_S + 0.05, WALL_H, WALL_H + 0.12, PLAT.t0 + 4, SHED_T);
-  span("redScreen", WALL_S - 0.3, WALL_S - 0.15, WALL_H, shedY + 0.2, SHED_T, PLAT.t1 + 2);
-  for (let t = SHED_T; t <= PLAT.t1 + 2; t += 4.5) box("steel", WALL_S - 0.22, WALL_H, t, 0.12, shedY - WALL_H, 0.12);
-  span("glass", WALL_S - 0.3, WALL_S - 0.2, WALL_H, platTop(PLAT.t0) + 2.6, PLAT.t0 + 4, SHED_T);     // a glass screen under the open canopy
-  panel("mural", "w", WALL_S - 0.45, 2.0, PLAT.t1 - 12, 17, 2.6);
+  span("brickDark", WALL_S - 0.45, WALL_S, 0, WALL_H, PLAT.t0, EN_T0);
+  span("coping", WALL_S - 0.5, WALL_S + 0.05, WALL_H, WALL_H + 0.12, PLAT.t0, SHED_T);
+  span("redScreen", WALL_S - 0.3, WALL_S - 0.15, WALL_H, shedY + 0.2, SHED_T, EN_T0);
+  for (let t = SHED_T; t <= EN_T0; t += 4.5) box("steel", WALL_S - 0.22, WALL_H, t, 0.12, shedY - WALL_H, 0.12);
+  span("glass", WALL_S - 0.3, WALL_S - 0.2, WALL_H, platTop(PLAT.t0) + 2.6, PLAT.t0, SHED_T);     // a glass screen above the wall
+  panel("mural", "w", WALL_S - 0.45, 2.0, EN_T0 - 14, 17, 2.6);
 
   // ======== the entrance block and the stationhouse ========
-  const EN = { s0: -26, s1: WALL_S + 0.2, t0: PLAT.t1 + 2, t1: PLAT.t1 + 20, h: 8.2 };
+  const EN = { s0: -26, s1: WALL_S + 0.2, t0: EN_T0, t1: EN_T0 + 18, h: 8.2 };
   span("brickRed", EN.s0, EN.s1, 0, EN.h, EN.t0, EN.t1);
   span("coping", EN.s0 - 0.1, EN.s1 + 0.1, EN.h, EN.h + 0.25, EN.t0 - 0.1, EN.t1 + 0.1);
   span("roof", EN.s0 + 0.3, EN.s1 - 0.3, EN.h + 0.05, EN.h + 0.27, EN.t0 + 0.3, EN.t1 - 0.3, { faces: "t" });
@@ -445,27 +475,52 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   // ======== the park road, the bus apron and its canopy, the parking ========
   flat("asphalt", -105, -96, NORTH + 60, 30, 0.03);              // the park road
   flat("concrete", -110, -105, NORTH + 60, 30, 0.04);            // its sidewalk
-  for (const t0 of [-126, -60]) for (let t = t0; t < t0 + 20; t += 1.4) flat("white", -105, -96, t, t + 0.7, 0.035);   // crosswalks
+  // the crosswalk over the road (S Greenwood Ave) to the walk. Version 6: the second one, at t -60 to -40, ended in the bus
+  // apron's open asphalt (no sidewalk on the road's east side there) and is gone
+  for (let t = -126; t < -106; t += 1.4) flat("white", -105, -96, t, t + 0.7, 0.035);
   // the bus apron, from the road to the stationhouse
   flat("asphalt", -96, -22, EN.t1 - 6, -6, 0.03);
   flat("asphalt", -96, PZ.s0, EN.t0 - 4, EN.t1 - 6, 0.03);
   // the bus canopy: a flat white roof on two rows of columns, across the apron; the island under it, sawtooth bays to the south
   const BC = { s0: -84, s1: -34, t0: -66, t1: -53, y: 5.0 };
   span("concrete", BC.s0, BC.s1, 0, 0.18, BC.t0, BC.t1);
-  for (let i = 0; i < 5; i++) {                                  // a tooth: the curb steps out 3 m over each 10 m bay
-    const s0 = BC.s0 + 1 + i * 9.6;
-    prism("concrete", [[s0, BC.t1], [s0 + 9.6, BC.t1], [s0 + 9.6, BC.t1 + 0.4], [s0 + 0.8, BC.t1 + 3.2], [s0, BC.t1 + 3.2]], 0, 0.18);
+  // A tooth: the curb runs out 2.8 m over each 9.6 m bay, deepest at its east (+s) end. Version 5 (Steven, 2026-11-28:
+  // "buses pull in and are parallel to the long side of the sawtooth"): the teeth face the other way from v4, so that a bus
+  // pulls in westbound (-s) along a tooth's long side with its doors (on its right) at the curb and its nose at the step of
+  // the tooth to its west; a block at the island's west end gives the first bay its step.
+  const BAY = { pitch: 9.6, deep: 3.2, shallow: 0.4 };
+  const BAY_U = [8.8 / Math.hypot(8.8, 2.8), 2.8 / Math.hypot(8.8, 2.8)];   // along a tooth's long side, to the east (+s, +t)
+  const BAY_N = [-BAY_U[1], BAY_U[0]];                                       // out from that curb, into the apron
+  const bayCurb = (i) => [BC.s0 + 1 + i * BAY.pitch, BC.t1 + BAY.shallow];  // the west end of bay i's long curb
+  span("concrete", BC.s0, BC.s0 + 1, 0, 0.18, BC.t1, BC.t1 + BAY.deep);
+  for (let i = 0; i < 5; i++) {
+    const s0 = BC.s0 + 1 + i * BAY.pitch;
+    prism("concrete", [[s0, BC.t1], [s0 + 9.6, BC.t1], [s0 + 9.6, BC.t1 + BAY.deep], [s0 + 8.8, BC.t1 + BAY.deep], [s0, BC.t1 + BAY.shallow]], 0, 0.18);
   }
   for (let s = BC.s0 + 2; s <= BC.s1 - 1; s += 8) for (const t of [BC.t0 + 2.5, BC.t1 - 2.5]) box("white", s, 0.18, t, 0.35, BC.y - 0.18, 0.35);
   span("white", BC.s0 - 2, BC.s1 + 1.5, BC.y, BC.y + 0.5, BC.t0 - 1.5, BC.t1 + 1.5);
   span("roof", BC.s0 - 1.9, BC.s1 + 1.4, BC.y + 0.5, BC.y + 0.55, BC.t0 - 1.4, BC.t1 + 1.4, { faces: "t" });
   for (let s = BC.s0 + 4; s < BC.s1; s += 9.6) for (const t of [BC.t0 + 4.5, BC.t1 - 4.5]) put(K.bench({ length: 2.2 }), s, 0.18, t, [1, 0]);
   // bus bay markings
-  for (let i = 0; i <= 5; i++) { const s = BC.s0 + 1 + i * 9.6; box("white", s + 4, 0.03, BC.t1 + 9, 0.15, 0.01, 12, { yaw: -0.55 }); }
+  // bus bay markings (v5): each bay's outer edge, a line parallel to its curb 3.3 m out, the length of a bus
+  for (let i = 0; i < 5; i++) {
+    const [ps, pt] = bayCurb(i), a = 0.5 + 6.25, o = 3.3;
+    box("white", ps + a * BAY_U[0] + o * BAY_N[0], 0.03, pt + a * BAY_U[1] + o * BAY_N[1], 0.15, 0.01, 12.5, { yaw: Math.atan2(BAY_U[0], BAY_U[1]) });
+  }
+  // Version 6 (Steven, 2026-11-28: "we cant have trees growing out of asphalt or a crosswalk to nowhere"): curbed planted
+  // strips under the trees that stood on the apron's asphalt: one along the plaza's south edge, broken for a crosswalk to the
+  // bus island (paved where it breaks; the plaza is flush, so no ramp there, and a curb ramp up onto the island's north
+  // curb), and one along the apron's west edge by the road, south of the buses' way in
+  const plantedStrip = (s0, s1, t0, t1) => { span("concrete", s0, s1, 0, 0.15, t0, t1); span("grass", s0 + 0.15, s1 - 0.15, 0, 0.17, t0 + 0.15, t1 - 0.15); };
+  plantedStrip(-66, -49, EN.t1, EN.t1 + 3); plantedStrip(-44, -36, EN.t1, EN.t1 + 3);
+  plantedStrip(-96, -89, -46, -6);
+  flat("pavers", -49, -44, EN.t1, EN.t1 + 3, 0.04);
+  for (let s = -49; s < -44; s += 1.4) flat("white", s, s + 0.7, EN.t1 + 3.2, BC.t0 - 1.6, 0.035);
+  face("concrete", [-49, 0.03, BC.t0 - 1.4], [-44, 0.03, BC.t0 - 1.4], [-44, 0.18, BC.t0], [-49, 0.18, BC.t0], [0, 0.994, -0.107], [[0, 0], [1, 0], [1, 1], [0, 1]]);
   // the park-and-ride, north of the plaza: rows of 2.7 m stalls, a planted strip along the wall
-  const LOT = { t0: PLAT.t0 - 10, t1: PZ.t0 - 3 };
+  const LOT = { t0: P3_T0 - 10, t1: PZ.t0 - 3 };
   flat("asphalt", -96, WALL_S - 6, LOT.t0, LOT.t1, 0.03);
-  span("grass", WALL_S - 6, WALL_S - 0.45, 0, 0.15, PLAT.t0 + 2, PZ.t0);
+  span("grass", WALL_S - 6, WALL_S - 0.45, 0, 0.15, P3_T0 + 2, PZ.t0);
   const STALL = [[-24.5, -19], [-37, -31.5], [-42.5, -37], [-55, -49.5], [-60.5, -55], [-73, -67.5], [-78.5, -73]];
   for (const [s0, s1] of STALL) flat("stalls", s0, s1, LOT.t0 + 4, LOT.t1 - 4, 0.035);
   for (const s of [-39.75, -57.75, -75.75]) span("grass", s - 0.6, s + 0.6, 0, 0.2, LOT.t0 + 6, LOT.t1 - 6);
@@ -497,7 +552,18 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   }
 
   // ======== kit furniture: lights, bollards, bikes, the pylon, buses ========
-  for (let t = LOT.t0 + 4; t <= -10; t += 19) put(K.lightPole({ height: 8 }), -94.5, 0, t, [1, 0]);
+  // Version 7 (Steven, 2026-11-28: "there's a light pole in the middle of the asphalt"): the park road's poles stood 1.5 m
+  // inside the lot's and the apron's asphalt, which runs on from the road's with no curb. They stay at s -94.5 only on the
+  // walk's pavers, the bare ground south of the lot and the apron's planted strip; of the three on the apron, the north one
+  // moves onto the walk's pavers and the other two across the road to its west sidewalk; the five in the lot's west aisle
+  // give way to four on the lot's west grass median, midway between its trees
+  for (let t = LOT.t0 + 4; t <= -10; t += 19) {
+    if (t < LOT.t1) continue;
+    let s = -94.5, tt = t;
+    if (t > -104 && t < -46) { if (t < -95) tt = -105; else s = -107.5; }
+    put(K.lightPole({ height: 8 }), s, 0, tt, [1, 0]);
+  }
+  for (let t = LOT.t0 + 12; t <= LOT.t1 - 6; t += 24) put(K.lightPole({ height: 8 }), -75.75, 0.2, t, [1, 0]);
   for (const [s, t] of [[-56, -132], [-46, -120], [-36, -126], [-56, -110], [-46, -98], [-30, -100], [-66, -122], [-80, -122], [-66, -108], [-80, -108]]) put(K.lightPole({ height: 7 }), s, 0, t, [1, 0]);
   for (let s = -93; s <= -63; s += 3) for (const t of [-127.5, -102.5]) put(K.bollard(), s, 0.04, t);
   for (let t = PZ.t0 + 1; t <= -100; t += 2.6) put(K.bollard(), PZ.s0 - 0.5, 0.04, t);
@@ -507,10 +573,12 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   put(K.divvyDock({ n: 9 }), -78, 0.04, -101, [1, 0]);
   put(K.pylon({ height: 4.6, name: "130th" }), -93, 0.04, -114, [0, 1]);
   for (const [s, t] of [[-48, -12], [-26, -12]]) put(K.trashCan(), s, 0.04, t);
-  // CTA buses: three nosed into the sawtooth bays (angled, fronts to the curb), one on the apron, one on the road
+  // CTA buses: three in the sawtooth bays, one on the apron, one on the road. Version 5: each bus lies along its bay's long
+  // curb (heading west, -s, and 17.7 degrees toward the island), its right side 0.3 m off the curb with the front door at it,
+  // its nose 1 m short of the next tooth's step (v4 had them square to the canopy, noses to the curb)
   for (const [i, route, num] of [[0, "34", "8858"], [2, "N5", "7820"], [3, "111A", "8211"]]) {
-    const s = BC.s0 + 1 + i * 9.6 + 5.2, ang = 0.62;
-    put(K.bus({ route, dest: "130th / ALTGELD", number: num }), s + 5.0 * Math.sin(ang), 0.03, BC.t1 + 3.4 + 5.6 * Math.cos(ang), [-Math.sin(ang), -Math.cos(ang)]);
+    const [ps, pt] = bayCurb(i), a = 1.0 + 6.1, o = 0.3 + 2.59 / 2;
+    put(K.bus({ route, dest: "130th / ALTGELD", number: num }), ps + a * BAY_U[0] + o * BAY_N[0], 0.03, pt + a * BAY_U[1] + o * BAY_N[1], [-BAY_U[0], -BAY_U[1]]);
   }
   put(K.bus({ route: "34", dest: "SOUTH MICHIGAN", number: "7964" }), -78, 0.03, -30, [0, -1]);
   put(K.bus({ route: "N5", dest: "130th / ALTGELD", number: "1102" }), -98.5, 0.03, -150, [0, 1]);
@@ -522,9 +590,9 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   for (let s = -58; s <= -34; s += 8) for (let t = PZ.t0 + 9; t <= -96; t += 8) tr(s + (hash(t) - 0.5), t, 15, 3.6, 2);   // the plaza's tree grid
   for (let s = -92; s <= -64; s += 7) for (const t of [-129, -100]) tr(s, t, 15, 3.4);                            // the walk to the road (detail 1, v3)
   for (let t = LOT.t0 + 6; t <= LOT.t1 - 6; t += 12) for (const s of [-39.75, -57.75, -75.75]) tr(s, t, 8, 2.8);    // the lot's islands
-  for (let t = PLAT.t0 + 6; t <= PZ.t0; t += 11) tr(WALL_S - 3.2, t, 8, 2.4);                                    // along the wall
-  for (let t = -44; t <= 0; t += 12) tr(-92, t, 9, 3);                                                           // the apron's road edge
-  for (let s = -86; s <= -40; s += 11) tr(s, -76, 8, 2.6);                                                        // between the plaza and the bus apron
+  for (let t = P3_T0 + 6; t <= PZ.t0; t += 11) tr(WALL_S - 3.2, t, 8, 2.4);                                    // along the wall
+  for (let t = -44; t <= 0; t += 12) tr(-92, t, 9, 3);                                                           // the apron's road edge, on its strip (v6)
+  for (let s = -86; s <= -40; s += 11) if (s < -66) ti++; else tr(s, -76, 8, 2.6);   // between the plaza and the bus apron, on its strip (v6: the two west of the plaza, on the apron's lane, dropped)
   for (let i = 0; i < 18; i++) tr(-114 - 8 * hash(i * 1.3), NORTH + 70 + i * 24 + 6 * hash(i * 2.9), 11, 3.6);       // across the road
   for (let i = 0; i < 20; i++) tr(16 + 18 * hash(i * 4.1), NORTH + 20 + i * 26 + 5 * hash(i * 1.9), 12, 4);         // east of the tracks (woods)
   loose.add(K.trees(spots));
@@ -536,7 +604,8 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   people(4, -22, PZ.t0 + 14, 6, 18, 5, 0.5);                    // on the terraces
   people(5, -79, -115, 26, 18, 7, 0.04, 0.8);                   // the walk
   people(6, -60, -59, 40, 3, 9, 0.18, 0.2);                     // waiting for buses
-  people(8, 0, PLAT.t1 - 34, 4, 70, 11, platTop(PLAT.t1 - 34) + 0.012, 0.3);   // on the platform
+  people(5, PLAT.eE + 2.4, PLAT.t1 - 40, 2.4, 60, 11, platTop(PLAT.t1 - 40) + 0.012, 0.3);   // on the platforms
+  people(4, PLAT.eW - 2.4, PLAT.t1 - 50, 2.4, 50, 13, platTop(PLAT.t1 - 50) + 0.012, 0.3);
   loose.remove(crowds); loose.add(K.bake(crowds, "people"));   // one mesh and one material for all the people (v3)
 
   // ======== one mesh per material for our own geometry; the kit parts baked by material ========

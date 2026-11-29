@@ -190,7 +190,12 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
   FLIRT (cars along +z, `userData { len, from }`), so `placeTrain` stands it on the track. The KISS has two sets of
   doors for Caltrain's two platform heights (low ones mid-car, sill 0.55 m; high ones over the bogies, 1.44 m); the
   CrossTowner keeps only the end doors, their sill at the film's platform height (1.10 m), and the low doors' places get
-  lower-deck windows.
+  lower-deck windows. (Nov 28 fix: the GLB had all four cars stacked at the origin, because `buildKiss` leaves placing
+  them to the film, so the gallery showed B's wordmark over F's end window, two fleet numbers side by side, a "wide door"
+  that was another car's body showing through, and z-fighting specks. `buildKiss({ layout: true })` now strings the cars
+  out along -z, as the FLIRT's does, and `tools/export-models.html` and `tools/train-views.html` use it; car A's wordmark
+  moved from -11.00 to -11.93 m, 2.26 m clear of its door as on B, since at -11.00 it covered the door window.
+  `train-views.mjs ... q1 q2 q3 q4 --kiss` gives one side view per car.)
 - **Bally's Chicago** (`assets/ballys-resort/`) is the "Bally's Chicago exterior model" (`assets/Ballys-Chicago-Project.zip`,
   after HKS's Phase 1 site approval): the casino podium with its parking decks and green roof, the hotel tower, and
   the riverwalk and park. Its four modules are the model's as delivered, but for two changes: the landscape's ground slab
@@ -199,6 +204,14 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
   to OpenStreetMap's (turned 2.5 degrees, then moved; each within 11 m; its railway lands within about 3 m of OSM's);
   its outline clears OSM's buildings. The earlier model, `assets/ballys-chicago.js`, still supplies `ballysPlan`, for
   the employee car park west of the tracks (its east side now follows the line, 19 m off).
+  (Nov 28: `landscape.js`'s riverfront redrawn to HKS's Phase 1 landscape plan, sheet 14, and its park rendering,
+  sheet 24, after Steven asked where the "park mixed with roads" came from. The park is now one open lawn sloping
+  gently to a single curved stone edge above the riverwalk, beds only along the top of the slope (some red-orange, the
+  sheet 24 perennials once misread as three red "entry frames", now gone), one walk, the riverside path, one stair and
+  ten shade trees clustered at the south end. Gone: the stepped terraces, extra walks, spurs, 82 boulder seats, Jefferson's
+  cul-de-sac and the riverwalk on to Grand Ave (none in Phase 1). Jefferson ends plainly where the park does; the hotel
+  drop-off runs under its porte cochère on the south-west face; the casino drop-off is 25 m shorter; two floating
+  wetlands, not four.)
 - **The line by Bally's** (`RR_STRIP` in `cab-ride.js`): the straight from the 1000 m curve to Chicago/Halsted ran 4-11 m
   east of the railroad's land, so its north ramp, trench and platforms sat on the Bally's site and its new Jefferson
   St. Checked against Cook County's 2025 parcels (Cityscape database, `parcel_2025`, class RR), the county's 2025
@@ -822,3 +835,231 @@ the residential slab on the track side). The later phases as pale massing from t
 `userData.phase` (0 church, 1, 2 later). Hooked, with MODEL_SITES and the building filter clearing the sub areas, but, like
 the station, it's under and behind the opening's camera, so not in frame (a 400 m test tower didn't show at t = 0.5).
 Refs: refs/woodlawn-central/ (news reproductions only, in private/).
+
+## The start at 63rd (2026-11-28)
+
+Steven: "the next version of the cab ride video should start at 63rd so we can see the woodlawn central model." In
+`assets/cab-ride.js`: the plan now starts ~950 m farther south (`ME_SOUTH`, prepended to `ME_LINE` in `buildPlan`),
+measured from the opening's OSM rails so the train runs on the inner west track (1.8 m west of the line, as `meSide`
+holds it) with 63rd's western island on its left. `S0` is where `ME_LINE` starts (the old d = 0): the film's own tracks
+(`SOUTH`), the opening's embankment cut (`at(S0)`) and `meSide` start there; south of it the train is on the OSM rails
+that `station-63rd.js` stands on. `S63` (GTFS position) is the first of `CALLS`, like `HC` not in `SOUTH_STOPS` or `ALL`
+(the module draws its platforms), so `SOUTH_STOPS[0]` is still 59th and `ISLANDS` etc. are unchanged; it stops with its
+nose 3 m short of the island's north end. `FULL_STOPS` has 63rd in place of 59th (59th is now a 3 s stop, as
+55th-56th-57th). `START` is `S63.stop`. The clock is set back from 59th's departure (`DEPART_59`, 7:42, `CLOCK0`), so it
+reads 7:39 at 63rd (GTFS: 7:40 there) and is unchanged from 59th on. The opening flight starts 140 m up over 64th St,
+east of the tracks, with the Woodlawn Central towers low in frame and the Obama Center tower on the skyline, and comes
+down into 63rd; the opening's southbound double-decker moved to 63rd. Cards: a new "Woodlawn Central" (5.2-10.3 s);
+the Obama Center's moved to 59th, as Steven asked ("this card should not show at 63rd - it should show at 59th and be
+reworded"): "This is 59th St, the Metra stop closest to the Obama Presidential Center in Jackson Park." (22.0-27.5 s),
+with "A proposal" after it (27.7-33.7 s; it had followed the opening map, which now ends as the train comes into 59th). Audio: 59th's `next1`/`this1` (say, Zoe (Enhanced)) added, the other stops'
+files moved up one (next2..next20, audio unchanged); `this1` doesn't play, as 59th is a short stop. Everything from
+59th's departure is 10.53 s later: 63rd 11.00, 59th 24.53, Chicago/Halsted 214.32, the 360 stop (`pullTo`) 227.82,
+Howard/Clark 338.29, the ride's end 349.29; the film is 359 s (was 348).
+
+## The opening chase, 63rd to 59th (2026-11-28)
+
+Steven: "1. camera starts at 63rd to see the woodlawn central. 2. train drives and camera follows. 3. obama card shows up
+4. camera zooms into train 5. pov switches to cab/driver, like v9 does now." The ride now starts at 0 s (`tAcc = 0`;
+`clampT` clamps at 0, not INTRO): the train stands at 63rd for `OPEN_STAND` (2.5 s), runs to 59th at `OPEN_K` (6.5x,
+in `speedupAt`, easing back to 8x over 150 m out of 59th; 9.3 s), and stands at 59th `FIRST_DWELL` (10 s; 59th is in
+`FULL_STOPS` again, 63rd not). `INTRO` = arrival at 59th + `HANDOFF` (2 s) = 13.77 s. The aerial (`SHOTS[4]`) is
+`CHASE`/`chaseAt`, keys [t, angle, R, H, look a/s/h] relative to the cab each frame (a C1 cubic, at rest at the last):
+SE of 63rd with the towers right of centre, over the tracks behind as it pulls out, to its west looking NE at the Obama
+Center (its tower in frame about 5-10 s), then in behind it as it brakes, ending at the cab's pose. Cards: Woodlawn
+Central 0.5-4.9 s, the Obama Center 5.9-11.97 s (new wording), "A proposal" back to `OPENING.done + 0.3`. Audio
+(`tools/place-audio.mjs`): nothing at 63rd; `next1` on the way; at 59th `this1`, then the welcome, then doors closing.
+Rumble remade. Times: 59th 11.77, Chicago/Halsted 208.86, `pullTo` 222.36, Howard/Clark 332.83, ride's end 343.83;
+353 s.
+
+## v10 fixes (2026-11-28)
+
+From the v10 code review and stills sweep. The ending now keys off Howard/Clark (`HC`), not `LAST` (Rogers Park): the
+dimming starts after the end card at HC, the stand there gets a "30-second stop" badge, and the Rogers Park cards end
+as the train reaches HC. The train stops a car length short of HC's north end, so the canopies and signs frame the last
+shot (Steven: "Yes"). `POIS` gains Woodlawn Central (chapter "63rd · Woodlawn Central" at 0:00). `MAP_PAST_END` 1300,
+and the minimap plate remade to reach HC. `tools/web-panos.sh` reads the hero and platform views' times from the
+film's info instead of v9's hard-coded ones; `tools/stills.mjs info:` now throws on a missing key. Rumble and audio
+redone. Times: Rogers Park 310.65, Howard/Clark 337.84, credits 350.1; 361 s. Checked in stills (320-346 s).
+
+**700 W Chicago Ave (2026-11-28).** `assets/chicago-700w.js` models the Chicago Tribune's Freedom Center North (2002, OSM
+way 210307936), replacing city-wide.js box i = 21651 (6 m) through `chicago700wSite` and `MODEL_SITES`. The OSM
+footprint; heights from the 2022 LiDAR over the truck court's grade (179.3 m): low block 9.1 m, the tall block along
+Chicago Ave 21.8 m, the block west of it 15.5 m, a dock canopy at 5.7 m. Brick, pale coping, small windows, the glazed
+bay and the "Chicago Tribune" sign on the tall block's east face, from Sea Cow's April 2022 Commons photos; box trucks
+at the north docks where the LiDAR caught them. Window spacing, doors, rooftop units and the sign's font are assumed.
+Refs in `refs/chicago-700w/`. 1,070 triangles, 13 materials.
+
+## Halsted St (v11 items 1 and 2, 2026-11-28)
+
+Steven: "this building collides with halsted st. halsted street should be shown with wider sidewalks, and one travel
+lane in each direction." The building is 681-695 N Green (OSM way 210307922, 6 m), beside the viaduct's south ramp.
+OSM has it right: its east wall is 9.4 m from Halsted's real centreline (-87.64773). The film's viaduct (VIA_HX -2300)
+is about 6 m west of that south of Chicago Ave (and the at-grade Halsted south of the ramp, from city.roads, is at x
+-2291, so the two jog), while north of the river the real street is about 6 m west of it. Rather than move the deck
+(the station's stairs, the corner signals and Chicago Ave hang off VIA_HX), `clearHalsted` (near `KEPT`) cuts every
+city building that reaches within 8.5 m of x -2300 between z -3385 and -3990 back to that line: 681-695 N Green (5 m
+off), the 10.8 m block north of it and 734 N Halsted (3-4 m each). Halsted Pointe's own model (931 N Halsted) may still
+touch the north ramp by about 1.5 m; not checked.
+
+The viaduct's Halsted now has one 3.3 m lane each way (`street(..., 3.3)`, was 4.9: one lane south, two north), the
+double yellow in the middle, the raised bike lanes kept (1.4 m) and 2.9 m sidewalks (were 1.3 m); the bus stands in
+the middle of the northbound lane. OSM today tags the viaduct ways `highway=construction` (CDOT's rebuild) with
+`lanes` 2 to 4 per carriageway (it maps the two directions as separate ways round the station), and the bridge and
+north of the river `sidewalk:both=separate`, `cycleway:both=lane`, no lane count. So the real street has more lanes
+than the film now shows; the film follows Steven.
+
+**Moved onto the real line (later the same day).** Steven: "keep the bike lanes, move the viaduct to where it really
+belongs". The deck now follows Halsted's real centreline from OSM (`HAL_LINE`, `VIA_X(z)` in cab-ride.js, by
+`clearHalsted`'s old spot): x -2291 at the south ramp's foot, -2295 at Chicago Ave (VIA_HX is now that), -2301 at the
+south bank, -2310 at the north ramp's foot, so it was 9 m east of the old straight deck at the south end and 10 m west
+at the north. `street()` takes a bend, `off(s)`, and `frame` turns with it; the stair gaps and `openStation`'s reach
+measure to VIA_X at each point. It meets city.roads' Halsted at both ends with no jog. `clearHalsted` is gone: the
+nearest city building, 681-695 N Green, is 9.9 m from the line (1.9 m off the deck's edge), 734 N Halsted keeps its whole
+footprint, Halsted Pointe's paving is 10.2 m off (was about 1.5 m into the deck) and 700 W Chicago 31 m. Then Steven: "I
+don't think the roads go under like this" (spans over Huron, Superior and a parking lot). The 2022 LiDAR's DTM and DSM
+agree along Halsted up to z -3535 (fill, 180.7 to 185.9 m), and the ground drops under the deck only from z -3550, where
+OSM's bridge begins; so `H.bridge0` keeps the spans north of there and the south ramp is fill between retaining walls.
+Huron and Superior still run at grade into the wall (really they climb to meet the ramp; not modeled).
+
+## The Metra Electric's other two tracks, put back (2026-11-28)
+
+Steven, on v10: "geometry issues ... track alignment here and here" (0:35 and 0:44, between 55th-56th-57th and 47th).
+The outer west and east tracks were drawn 951.5 m out of place: `surfaceTracks` calls its `lats` with s, metres along
+the corridor, and `SOUTH` started at d = 0 in v9 (so s was d) but starts at `S0` since the start at 63rd, while
+`meSide` takes d. Each track took its offset from 951.5 m south of where it was drawn, so they crowded into ours and
+the trains' the other way. Fixed by passing `SOUTH.d0 + s`. Nothing else in the scene feeds a corridor's s to a
+function of d (the islands, crossings, wires and `has` all use d; the other corridors' functions take s).
+
+## RLE 111th: the east stair, turned around and without posts (2026-11-28)
+
+Steven, on the RLE flyover: "the staircase terminates into the elevator shaft, and the stairs should not be supported
+by poles." The stair rose north from a foot against the east tower's north face (its bottom landing touching the
+tower, over the tower's ground door) and stood on the kit's red legs. VIS01 shows it the other way: the enclosure
+climbs south toward the tower, right behind it. Now, in both `assets/rle-111th.js` and
+`assets/rle-drop-in/site-111th.js`, the foot is on the walkway to the north and the top landing ends 0.1 m short of the
+tower's north face, with the bridge from that landing to the platform; same footprint as before (z -40.3 to -19.3).
+No posts: the kit's `stairEnclosure` has a new `stringers` option (default false, so the other stations are unchanged)
+that draws 0.9 m red plate stringers under both edges of the flights and the top landing; 111th uses `legs: false,
+stringers: true`. Stills pending (a v11 render was running); the GLB and gallery not yet re-exported.
+
+## RLE stations: 520 ft side platforms (2026-11-28)
+
+Steven: "use 520 ft island platforms like the FEIS, but can you measure it against some of the engineering drawings to
+be sure?", then: "none of the stations have islands, though. they are all side platform stations." So the platforms stay
+side platforms (inner edges |z| 3.53, outer 7.93 in the flyover's frame) and only their length changes, to the FEIS
+Appendix E's 520 ft (158.5 m, "built to accommodate ten-car trains"). The 2022 plan sheets were measured again from
+their vector track centrelines (refs/rle/DIMENSIONS.md, "Platform length check"): every station's spread zone is longer
+than 520 ft, so 520 ft fits; the drawings show no platform ends.
+
+| Station | Was | Now (flyover x / stationing) |
+|---|---|---|
+| 103rd | -68 to 60 (128 m) | -83.25 to 75.25, 61+90 to 67+10 (stretched 15.25 m each end); the wide deck's station piers re-spaced, D_N -86, D_S 78 |
+| 111th | -88.9 to 67.2 (156 m) | -91.3 to 67.2, 111+92 to 117+12 (2.4 m more at the north end) |
+| Michigan | -67.5 to 52.5 (120 m) | -84 to 74.5, 161+28 to 166+48; station deck two spans longer (piers -102.46 to 78.86); the auxiliary stair follows the south end |
+| 130th | 286+00 to 290+20 (128 m island) | unchanged: see below |
+
+Canopies are as before (they follow the renderings, which don't cover the whole platform). The towers at the platform
+ends move with the ends. 130th is left alone: our model is an island between Track 1 and Track 2 with the yard lead 3.96 m
+west of Track 1, as on CT-1030, so there's no room for a west side platform without moving the yard lead, and a 520 ft
+platform would run into the entrance block. Waiting for Steven's call.
+
+## RLE 130th: side platforms and a stub end (assets/rle-130th.js v4, 2026-11-28)
+
+Steven: "it looks like 130th has side platforms and a stub end track whereas our flyover shows the track continuing
+beyond where it should." Read from CTA's 2026 images: VIS01 shows lawn and trees right against the closed section's east
+side and nothing but a fence and parking east of the stationhouse, so no track runs on beside it; the January 2026 aerial
+shows the same; the January 2026 site plan's track strip ends at the station building's north end. The coordinator checked
+CT-1030 and CT-1038: all three 2022 lines end at the station's south end (293+20 to 293+50), and CT-1038 shows no track, so
+the yard lead does not run on to a yard (DIMENSIONS.md corrected).
+
+What changed (the frame is unchanged: s = 0 is v3's island centre line, t = 0 is 293+40):
+- Tracks 1 and 2 stay 13'-0" apart (no swing); their centre line is at s = -3.375.
+- Two side platforms (kit), 158.5 m x 4.4 m, edges 1.55 m from the track centres, t -259.5 to -101.0 (284+89 to 290+09);
+  the west one backs onto the west wall, the east one has a glass railing. Open single canopies on each (v3's stretch,
+  t -221.6 to -140), the closed section from -140 to the entrance block, now wide enough for both platforms.
+- Tracks 1 and 2 end in bumpers: rail ends t -101.2 (290+08), bumper heads t -103.8 (289+99). A concourse at platform
+  level crosses the track ends (t -101.0 to -95.5) and joins both platforms to the entrance block (FEIS App. E: the main
+  entrance "at the terminus of the extension"). How it steps down 2.9 m to the plaza is inside the block, not modelled.
+  The main pedestrian route (Steven, from CT-1038: a mid-block crosswalk over S Greenwood Ave, a straight walk, a second
+  crosswalk, then the station) is the axis v3 already models: the park road's crosswalk at t -126 to -106, the walk east
+  and the plaza up to the entrance block, as on the January 2026 site plan's pink area and VIS02. Not changed. The 2022
+  Figure 3-4 entrance by 132nd St is not modelled separately (no 2026 rendering shows one).
+- The yard lead ends in a bumper 6 m north of the west platform (t -265.5): assumed; no rendering shows a third track by
+  the station. No park-and-ride bridge: no 2026 rendering shows one.
+- No tail tracks beside the stationhouse; the track fill ends at the entrance block. Stationhouse, plaza, bus canopy and
+  lot unchanged. 183,979 triangles, 63 materials (glTF), 17.4 MB.
+
+For the RLE flyover (site-130th.js: x = t + 117.85, z = -s): the bumper heads at x = 14.05, the rail ends at x = 16.65,
+the concourse x 16.85 to 22.35; the platforms x -141.65 to 16.85; both running tracks end, nothing continues south.
+
+## RLE 130th v5: where the tracks end (unresolved) and the bus bays (assets/rle-130th.js v5, 2026-11-28)
+
+**Where the tracks end: three sources, three answers; the model stays at v4.** The January 2026 site plan was
+georeferenced to OpenStreetMap through the board's inset (control points: Greenwood Ave at E 130th Pl and at E 132nd St,
+the E 132nd St curve, Greenwood's nearest point to the tracks, the track line; similarity fit, residuals 3.4 m or less;
+details in refs/rle-130th/SOURCES.md). In the model's frame (t = 0 at 293+40, + to the south):
+
+| Source | Track ends | Station building / main walk |
+|---|---|---|
+| FEIS CT-1030 (April 2022) | 293+20 to 293+50: t -6 to +3 by the overpass-based stationing (t +24 to +32 measured from its own E 132nd St curve) | station area 287+00 to 293+57; walk at about t -115 (CT-1038's Greenwood crosswalk) |
+| Model v4 / v5 | bumper heads t -103.8 (289+99), rail ends t -101.2 | entrance block t -95.5 to -77.5, stationhouse to t -12; walk t -126 to -106 |
+| CTA site plan (January 2026) | track hatching ends t -237 (285+61); platforms end t -200 | building t -200 to -118 (286+83 to 289+52); walk across Greenwood t -203, at the middle of the lawn |
+
+The 2026 plan disagrees with both (about 100-135 m north of v4, 235 m north of CT-1030), so nothing moved. Taken at face
+value it puts the station in the middle of the lawn's east side, with a new road parallel to the tracks at s -91 (the
+lawn's north leg turned south), and 520 ft platforms from about t -358 to -200, which would overlap the 2022 crossovers
+(t -445 to -274). Steven to decide; the September 2026 Nearmap shows the site untouched.
+
+**The bus bays** (Steven: "buses pull in and are parallel to the long side of the sawtooth"; v4 had the buses square to
+the canopy, noses to the curb). The teeth now face the other way (deepest at their east end, +s), so a bus pulls in
+westbound with its doors (right side) at the curb: each of the three buses (bays 0, 2, 3) lies along its tooth's long
+side, 17.7 degrees off the canopy's line, its right side 0.3 m off the curb, its nose 1 m short of the step; a 1 m block
+at the island's west end gives bay 0 its step, and each bay's marking is now a line along its outer edge, 3.3 m out.
+The kit, 103rd, 111th, Michigan and the drop-ins have no sawtooth bays (their buses are curbside on streets): unchanged.
+183,979 triangles, 63 materials (unchanged). GLB `rle-130th-v5.glb`.
+
+For the flyover's site-130th.js (x = t + 117.85, z = -s; heading as [dx, dz]): positions unchanged from v4 (bumper heads
+x 14.05, rail ends x 16.65, platforms x -141.65 to 16.85, concourse x 16.85 to 22.35). Bus bays: island x 51.85 to 64.85,
+z 34 to 84; tooth i (0-4) is the polygon (x, z) = (64.85, 83 - 9.6i), (64.85, 73.4 - 9.6i), (68.05, 73.4 - 9.6i),
+(68.05, 74.2 - 9.6i), (65.25, 83 - 9.6i), plus a block x 64.85 to 68.05, z 83 to 84. Buses (centre x, z; heading
+[-0.303, 0.953]): bay 0 (x 68.92, z 76.72), bay 2 (x 68.92, z 57.52), bay 3 (x 68.92, z 47.92).
+
+## RLE ground fix: no trees on asphalt, no crosswalks to nowhere (130th v6, 103rd, 111th, Michigan, drop-ins; 2026-11-28)
+
+Steven: "we cant have trees growing out of asphalt or a crosswalk to nowhere." Every tree now stands on lawn, in a curbed
+planted strip or island, or in a tree grate; every crosswalk runs sidewalk/plaza to sidewalk/plaza. Station, tracks and
+platforms not moved.
+
+| Module | Was wrong | Fix |
+|---|---|---|
+| rle-130th.js (v6) | 5 trees at t -76 (s -86 to -42) and 4 at s -92 (t -44 to -8) stood on the bus apron's asphalt; the Greenwood crosswalk at t -60 to -40 ended in the apron (no east sidewalk there) | curbed planted strips (0.15 m curb, grass): along the plaza's south edge s -66 to -49 and -44 to -36, t -77.5 to -74.5, and along the apron's west edge s -96 to -89, t -46 to -6; the two t -76 trees west of the plaza (s -86, -75, on the apron lane) dropped (tree seeds kept); the t -60 crosswalk removed; a new crosswalk from the plaza (paved gap s -49 to -44, flush) across the north bus lane to the bus island, t -74.3 to -67.6, with a curb ramp up to the island's curb (t -67.4 to -66). The main route (Greenwood crosswalk t -126 to -106, the walk, the plaza) unchanged |
+| rle-103rd.js, drop-in site-103rd.js | Eggleston's street trees in the bare sidewalk; three trees on the plaza pavers | 1.5 m tree grates (one new material) |
+| rle-111th.js | the lot's island trees (u 19, 37) stood in the stalls' asphalt; a plaza tree (z -81) 3 m outside its bed | curbed kit planters (2.4 x 5.4 m) under the lot trees; the tree moved to z -86, inside the bed (also in drop-in site-111th.js) |
+| rle-michigan.js, drop-in site-michigan.js | the new street's crosswalk (X -2 to 2) ended on the north side in nothing; one street tree on the east plaza's paving | a 2 m north sidewalk along the new street (Z -45 to -43); a tree grate |
+
+Not changed, flagged: 111th's row of trees west of the line at z -14/-17 (x -40 to -13) stands on unmodelled ground beside
+the UP tracks, two of them close to the ballast. 103rd's and Michigan's crosswalks are flush with their sidewalks (no
+curbs modelled), so no ramps.
+
+For the flyover's site-130th.js (x = t + 117.85, z = -s): trees removed at (x 41.85, z 86) and (41.85, 75); trees kept
+on strips at (41.85, z 64 / 53 / 42) and (x 73.85 / 85.85 / 97.85 / 109.85, z 92). Planted strips: x 40.35 to 43.35,
+z 49 to 66 and 36 to 44 (paved gap z 44 to 49); x 71.85 to 111.85, z 89 to 96. Crosswalk removed: x 57.85 to 77.85,
+z 96 to 105. New crosswalk: z 44 to 49, from the plaza edge x 43.35 (pavers from x 40.35) to x 50.25, curb ramp x 50.45
+to 51.85 (the bus island's north curb).
+
+Counts (glTF): 130th 182,897 triangles, 63 materials (`rle-130th-v6.glb`); 103rd 176,956 / 64 (`rle-103rd-ground.glb`);
+111th 182,650 / 65 (`rle-111th-ground.glb`); Michigan 179,008 / 63 (`rle-michigan-ground.glb`). Stills:
+scratchpad rle-ground-fix/r1, r2. The new 130th crosswalk, the grates and Michigan's north sidewalk were not seen
+clearly in the stills.
+
+130th v7 (Steven: "there's a light pole in the middle of the asphalt"): the park road's 8 m poles at s -94.5 stood on the apron's and the lot's open asphalt, which runs on from the road's with no curb; on the apron, (s -94.5, t -98.55) moved to the walk's pavers (-94.5, -105) and t -79.55 / -60.55 to the road's west sidewalk (s -107.5); the five in the lot's west aisle (t -231.55 to -155.55) became four on its west grass median (s -75.75, t -223.55 / -199.55 / -175.55 / -151.55, between the trees). Flyover frame (x = t + 117.85, z = -s): (19.3, 94.5) to (12.85, 94.5); (38.3 / 57.3, 94.5) to (38.3 / 57.3, 107.5); (x -113.7 to -37.7 step 19, z 94.5) removed, four added at (x -105.7 / -81.7 / -57.7 / -33.7, z 75.75). `rle-130th-v7.glb`: 182,781 triangles, 63 materials.
+
+RLE 130th accepted (2026-11-28): Steven accepted the flyover's 130th as it stands ("I accept this version of 130th"), so
+the station keeps v7's position: bumper heads at 289+99, side platforms 284+89 to 290+09, between CT-1030 (track ends
+about 293+30) and the 2026 site plan's reading (about 286+83). The track-end question is closed at that position.
+
+RLE 111th, the UP tracks (2026-11-28): the two trees west of the station that stood on and beside the Union Pacific
+tracks are gone (the row is now two, at x -40 and -31). The UP crossing at 111th Street is at grade: the rails come down
+from their 1.0 m bed on 14 m ramps to sit flush with the sidewalks (0.43) and the asphalt (0.31) between z -11 and 11
+(Steven: "the railroad crossing needs to be same level as the asphalt"). GLB re-exported (181,882 triangles).

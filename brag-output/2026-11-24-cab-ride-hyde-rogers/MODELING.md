@@ -207,6 +207,14 @@ Context tokens and wall time per run, as the runs reported them. "Rule" is the c
 | 2026-11-28 | RLE kit v6 (crossbeam hammerheads, after interviewing Steven) | 10 / 120k (S) | 7.1 | 28 | 147k | +23% |
 | 2026-11-28 | 63rd St station (Metra Electric, as it is today) | 20 / 200k | 14.3 | 50 | 203k | +2% |
 | 2026-11-28 | Woodlawn Central (Phase 1 detailed, later phases as massing) | 30 / 300k (L) | 20.5 | 62 | 223k | under |
+| 2026-11-28 | The film's start at 63rd (not a model) | 30 / 300k (L) | 20.7 | 81 | 225k | +1% (calls) |
+| 2026-11-28 | The opening chase, 63rd to 59th (not a model) | 30 / 300k (L) | 28.6 | 89 | 219k | +11% (calls) |
+| 2026-11-28 | Models gallery (site page, not a model) | 25 / 250k | 11.6 | 34 | 238k | under |
+| 2026-11-28 | v10 code review (read-only) | 20 / 200k | 14.2 | 60 | 197k | +9% (calls) |
+| 2026-11-28 | v10 visual sweep (read-only stills) | 20 / 200k | 15.4 | 53 | 160k | under |
+| 2026-11-28 | Bally's landscape check against HKS (read-only) | 10 / 120k (S) | 8.7 | 25 | 127k | +6% |
+| 2026-11-28 | Double-decker GLB fix (cars stacked in the export) | 15 / 150k | 7.9 | 41 | 134k | under |
+| 2026-11-28 | Bally's landscape to HKS Phase 1 | 20 / 200k | 20.0 | 48 | 232k | +16% |
 
 What these runs really cost, from their transcripts (`tools/agent-cost.py`, at Opus 5.5 API rates):
 
@@ -225,6 +233,14 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | RLE kit v6 (crossbeam piers) | 2.0M | $2.12 |
 | 63rd St station | 6.4M | $4.31 |
 | Woodlawn Central | 8.9M | $5.49 |
+| The start at 63rd | 10.4M | $5.09 |
+| The opening chase | 12.0M | $5.67 |
+| Models gallery | 5.1M | $4.13 |
+| v10 code review | 8.0M | $3.79 |
+| v10 visual sweep | 4.4M | $2.86 |
+| Bally's landscape check | 2.4M | $1.93 |
+| Double-decker GLB fix | 4.0M | $2.20 |
+| Bally's landscape update | 6.4M | $4.95 |
 | 2026-11-28 | The 1901 Project (United Center, Music Hall, West Garage), built in the coordinating session | 30 min | 37 | not counted | not known | +23% (time) |
 | 2026-11-28 | Malcolm X College (a fork of the coordinating session) | 20 / 200k | 15.7 | 38 | 318k | +59% |
 | 2026-11-28 | Damen Green Line station (a fork of the coordinating session) | 20 / 200k | 13.6 | 30 | 322k | +61% |

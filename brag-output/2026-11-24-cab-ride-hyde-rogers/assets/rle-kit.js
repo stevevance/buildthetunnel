@@ -70,7 +70,9 @@
 //   elevatorTower({ width [D.towerWidth] (x), depth [D.towerDepth] (z), height [D.towerHeight], doors [[{ face: "+z",
 //       y: 0 }]] (faces "+x" "-x" "+z" "-z", y of the door's sill), glass [true] (a vertical glass strip on +z) })
 //   stairEnclosure({ kind ["stair" | "escalator"], rise [D.platformDeck] , run [rise * 1.7] (horizontal, along +x),
-//       width [D.stairWidth], height [3.2] (clear over the treads), landingBottom [2], landingTop [3], legs [true] })
+//       width [D.stairWidth], height [3.2] (clear over the treads), landingBottom [2], landingTop [3], legs [true] (red posts
+//       to the ground under the top landing and the upper flight), stringers [false] (red steel plate stringers, 0.9 m
+//       deep, under both edges of the flights and the top landing: a self-supporting stair, for use with legs: false) })
 //       rises along +x from the ground at x = 0 (the foot of the flight; the bottom landing is at -landingBottom..0)
 //   exitEnclosure({ width [5] (x), depth [3.4] (z), height [3.2], turnstiles [3] (high-wheel exit turnstiles, on the +z
 //       face), sign ["Exit only"] })
@@ -862,7 +864,7 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
   }
   // landings: mid-landings on a stair (not an escalator), [auto] one per 3.7 m of rise past the first (no flight rises more
   // than 12 ft), each landingLength [1.8] m long, set within the same run (so the flights steepen a little; 0 for none)
-  function stairEnclosure({ kind = "stair", rise = D.platformDeck, run, width = D.stairWidth, height = 3.2, landingBottom = 2, landingTop = 3, legs = true,
+  function stairEnclosure({ kind = "stair", rise = D.platformDeck, run, width = D.stairWidth, height = 3.2, landingBottom = 2, landingTop = 3, legs = true, stringers = false,
     landings, landingLength = 1.8 } = {}) {
     run = run ?? rise * 1.7;
     const b = builder(kind === "escalator" ? "escalatorEnclosure" : "stairEnclosure"), w = width / 2;
@@ -917,6 +919,18 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     b.quad("redMesh", [xb, rise, -w], [xb, rise, w], [xb, ys(xb), w], [xb, ys(xb), -w], 2);   // the closed top end (open at the bottom)
     if (legs) for (let x = run; x <= xb + 0.01; x += Math.max(1, landingTop)) for (const sg of [-1, 1]) b.box("redSolid", x - 0.15, x + 0.15, 0, rise - 0.35, sg * (w - 0.2) - 0.15, sg * (w - 0.2) + 0.15);
     if (legs && rise > 4) for (const f of [0.55, 0.8]) { const x = run * f; for (const sg of [-1, 1]) b.box("redSolid", x - 0.15, x + 0.15, 0, yAt(x) - 0.35, sg * (w - 0.2) - 0.15, sg * (w - 0.2) + 0.15); }
+    if (stringers) {                                                           // plate stringers under both edges, foot to top landing
+      const sp = [...knots, [xb, rise]], D0 = 0.35, D1 = 1.25;
+      for (let i = 1; i < sp.length; i++) {
+        const [x0, y0] = sp[i - 1], [x1, y1] = sp[i];
+        for (const sg of [-1, 1]) {
+          const z = sg * (w + 0.06);
+          b.quad("redSolid", [x0, y0 - D0, z], [x1, y1 - D0, z], [x1, y1 - D1, z], [x0, y0 - D1, z]);
+          b.quad("redSolid", [x0, y0 - D1, z - 0.12], [x1, y1 - D1, z - 0.12], [x1, y1 - D1, z + 0.12], [x0, y0 - D1, z + 0.12]);   // the bottom flange
+        }
+      }
+      b.box("redSolid", xb - 0.3, xb, rise - D1, rise - D0, -w - 0.06, w + 0.06);   // the end beam under the top landing's edge
+    }
     return b.done();
   }
   function exitEnclosure({ width = 5, depth = 3.4, height = 3.2, turnstiles = 3, sign = "Exit only" } = {}) {

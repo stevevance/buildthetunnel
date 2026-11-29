@@ -1,0 +1,208 @@
+// The models gallery: cards grouped by kind from data/models.json; a card opens a dialog with the model's stills and,
+// when it has a GLB, a 3D viewer (<model-viewer>, loaded on demand) and a download link. #<slug> opens a model directly.
+import { glbUrl, MODEL_VIEWER, AUTOLOAD_BYTES } from "./config.js";
+
+const GROUPS = [
+  ["stations", "Stations"],
+  ["proposed", "Proposed developments"],
+  ["existing", "Existing buildings and landmarks"],
+  ["rail", "Rail infrastructure"],
+  ["trains", "Trains"],
+];
+const FILM = { hp: "", standalone: "Standalone model, not in a film", earlier: "Earlier model, no longer in the film" };
+const STATUS_CLASS = { "Exists": "st-exists", "Proposed": "st-proposed", "Under construction": "st-building" };
+
+const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const mb = (b) => (b / 1e6).toFixed(b < 1e6 ? 2 : 1) + " MB";
+const num = (n) => n.toLocaleString("en-US");
+
+let models = [];
+const bySlug = new Map();
+const dlg = document.getElementById("model-dialog");
+const body = document.getElementById("model-body");
+let lastFocus = null;
+
+function counts(m) {
+  if (!m.triangles) return "";
+  return `${num(m.triangles)} triangles · ${num(m.materials)} materials`;
+}
+
+function card(m) {
+  const s = m.stills[0];
+  const film = FILM[m.film] ? `<p class="mc-film">${esc(FILM[m.film])}</p>` : "";
+  return `<li>
+    <a class="mc" href="#${esc(m.slug)}" data-slug="${esc(m.slug)}">
+      <img class="mc-img" src="${esc(s.thumb)}" width="480" height="${Math.round(480 * s.h / s.w)}" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip ${STATUS_CLASS[m.status] || ""}">${esc(m.status)}</span>
+          ${m.glb ? '<span class="chip chip-3d">3D</span>' : ""}
+        </span>
+        <span class="mc-name">${esc(m.name)}</span>
+        <span class="mc-line">${esc(m.line)}</span>
+        <span class="mc-where">${esc(m.where)}</span>
+        ${m.triangles ? `<span class="mc-counts">${counts(m)}</span>` : ""}
+        ${film}
+      </span>
+    </a>
+  </li>`;
+}
+
+function render() {
+  const main = document.getElementById("groups");
+  const nav = document.getElementById("group-nav");
+  const withGlb = models.filter((m) => m.glb).length;
+  document.getElementById("summary").textContent =
+    `${models.length} models, ${withGlb} with a 3D viewer. Open a card for its stills${withGlb ? ", the 3D model and its download" : ""}.`;
+  main.innerHTML = GROUPS.map(([kind, title]) => {
+    // the Hyde Park–Rogers Park film's models first, then the others, each in data order
+    const list = models.filter((m) => m.kind === kind).sort((a, b) => (a.film !== "hp") - (b.film !== "hp"));
+    if (!list.length) return "";
+    return `<section class="group" id="${kind}" aria-labelledby="${kind}-h">
+      <h2 id="${kind}-h">${esc(title)} <span class="group-n">${list.length}</span></h2>
+      <ul class="cards-grid">${list.map(card).join("")}</ul>
+    </section>`;
+  }).join("");
+  nav.innerHTML = GROUPS.filter(([k]) => models.some((m) => m.kind === k))
+    .map(([k, t]) => `<a href="#${k}" class="group-link">${esc(t)}</a>`).join("");
+}
+
+let mvLoading = null;
+function loadModelViewer() {
+  if (!mvLoading) {
+    mvLoading = new Promise((resolve, reject) => {
+      const s = document.createElement("script");
+      s.type = "module";
+      s.src = MODEL_VIEWER;
+      s.onload = resolve;
+      s.onerror = () => reject(new Error("model-viewer failed to load"));
+      document.head.appendChild(s);
+    });
+  }
+  return mvLoading;
+}
+
+async function showViewer(m, box) {
+  box.innerHTML = '<p class="viewer-msg">Loading the 3D model…</p>';
+  try {
+    await loadModelViewer();
+  } catch {
+    box.innerHTML = '<p class="viewer-msg">The 3D viewer could not load. The GLB can still be downloaded below.</p>';
+    return;
+  }
+  const mv = document.createElement("model-viewer");
+  mv.setAttribute("src", glbUrl(m.glb));
+  mv.setAttribute("alt", `3D model: ${m.name}`);
+  mv.setAttribute("camera-controls", "");
+  mv.setAttribute("touch-action", "pan-y");
+  mv.setAttribute("shadow-intensity", "0.6");
+  mv.setAttribute("exposure", "1");
+  mv.setAttribute("interaction-prompt", "none");
+  mv.className = "mv";
+  const bar = document.createElement("div");
+  bar.className = "mv-progress";
+  bar.innerHTML = "<span></span>";
+  mv.appendChild(bar);
+  mv.addEventListener("progress", (e) => {
+    const p = e.detail.totalProgress;
+    bar.firstElementChild.style.width = `${Math.round(p * 100)}%`;
+    bar.hidden = p >= 1;
+  });
+  mv.addEventListener("error", () => {
+    box.innerHTML = '<p class="viewer-msg">The GLB could not be loaded here. Try the download link below.</p>';
+  });
+  box.replaceChildren(mv);
+}
+
+function viewerBlock(m) {
+  if (!m.glb) return '<p class="no-glb small text-secondary">No 3D file has been exported for this model yet; the stills show it.</p>';
+  const poster = m.stills[0];
+  return `<div class="viewer" id="viewer">
+      <img src="${esc(poster.src)}" alt="" class="viewer-poster">
+      <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span class="opacity-75">(${mb(m.glbBytes)})</span></button>
+    </div>
+    <p class="small text-secondary mb-0 mt-1">Drag to turn it, scroll or pinch to zoom, right-drag or two fingers to pan.</p>`;
+}
+
+function dialogHtml(m) {
+  const film = FILM[m.film] ? ` · ${esc(FILM[m.film])}` : " · In the Hyde Park–Rogers Park cab ride";
+  const stills = m.stills.map((s) => `<figure class="still">
+      <a href="${esc(s.src)}" target="_blank" rel="noopener">
+        <img srcset="${esc(s.thumb)} 480w, ${esc(s.src)} ${s.w}w" sizes="(max-width: 700px) 92vw, 460px"
+             src="${esc(s.thumb)}" width="${s.w}" height="${s.h}" alt="${esc(m.name)}: ${esc(s.caption)}" loading="lazy" decoding="async">
+      </a>
+      <figcaption>${esc(s.caption)}</figcaption>
+    </figure>`).join("");
+  // (a model made with someone else isn't marked CC0: its `license` text, if any, shows instead; its `credit` names them)
+  const lic = "license" in m ? (m.license ? `<span class="lic">${esc(m.license)}</span>` : "")
+    : `<a class="lic" href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0</a>`;
+  const dl = m.glb ? `<p class="dl">
+      ${m.download === false ? "" : `<a class="btn btn-outline-crcl btn-sm" href="${esc(glbUrl(m.glb))}" download="${esc(m.glb)}">Download GLB (${mb(m.glbBytes)})</a>`}
+      ${lic}
+      ${m.triangles ? `<span class="mc-counts">${counts(m)}</span>` : ""}
+    </p>` : "";
+  return `<header class="md-head">
+      <div class="md-title">
+        <span class="chip ${STATUS_CLASS[m.status] || ""}">${esc(m.status)}</span>
+        <h2 id="model-title">${esc(m.name)}</h2>
+        <p class="md-where">${esc(m.where)}<span class="text-secondary">${film}</span></p>
+      </div>
+      <button type="button" class="btn-close" aria-label="Close" id="model-close"></button>
+    </header>
+    <p class="md-line">${esc(m.line)}</p>
+    ${m.credit ? `<p class="md-sources">${esc(m.credit)}</p>` : ""}
+    ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}
+    ${viewerBlock(m)}
+    ${dl}
+    <h3 class="md-h">Stills <span class="group-n">${m.stills.length}</span></h3>
+    <div class="stills">${stills}</div>`;
+}
+
+function openModel(slug) {
+  const m = bySlug.get(slug);
+  if (!m) return;
+  body.innerHTML = dialogHtml(m);
+  document.title = `${m.name} | Cab ride models | Build the Tunnel`;
+  document.getElementById("model-close").addEventListener("click", () => closeModel());
+  const load = document.getElementById("viewer-load");
+  if (load) {
+    const box = document.getElementById("viewer");
+    load.addEventListener("click", () => showViewer(m, box));
+    if (m.glbBytes <= AUTOLOAD_BYTES) showViewer(m, box);
+  }
+  if (!dlg.open) { lastFocus = document.activeElement; dlg.showModal(); }
+  body.scrollTop = 0;
+  dlg.scrollTop = 0;
+}
+
+const BASE_TITLE = document.title;
+function closeModel(fromHash) {
+  if (dlg.open) dlg.close();
+  body.innerHTML = "";   // drops the viewer and its WebGL context
+  document.title = BASE_TITLE;
+  if (!fromHash && bySlug.has(location.hash.slice(1))) history.pushState(null, "", location.pathname + location.search);
+  if (lastFocus) lastFocus.focus();
+}
+
+dlg.addEventListener("close", () => { if (body.innerHTML) closeModel(); });
+dlg.addEventListener("click", (e) => { if (e.target === dlg) closeModel(); });   // a click on the backdrop
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (bySlug.has(h)) openModel(h);
+  else if (dlg.open) closeModel(true);
+}
+window.addEventListener("hashchange", route);
+window.addEventListener("popstate", route);
+
+fetch("data/models.json")
+  .then((r) => r.json())
+  .then((d) => {
+    models = d.models;
+    models.forEach((m) => bySlug.set(m.slug, m));
+    render();
+    route();
+  })
+  .catch(() => {
+    document.getElementById("groups").innerHTML = '<p class="text-danger">The list of models could not be loaded. Reload the page to try again.</p>';
+  });

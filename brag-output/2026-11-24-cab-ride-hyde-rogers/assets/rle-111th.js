@@ -20,10 +20,10 @@
 //     straight platforms are single pieces. A CTA roundel on each side of the girder over 111th Street.
 //   - Two tracks 3.96 m apart, direct-fixed, with the third rail between them; a scissors crossover (module: its diagonal rails)
 //     at stations 108+31 to 110+75, just north of the platforms.
-//   - Two side platforms, 156 m long and 4.4 m wide, 1.07 m above the rails, from just north of 111th to station 112+00; the
+//   - Two side platforms, 158.5 m (520 ft) long and 4.4 m wide, 1.07 m above the rails, from just north of 111th to station 111+92; the
 //     kit's single canopies over the south 105 m, with glass windscreens; the kit's "111th" signs (white with red arrow tabs; VIS02 shows them grey).
 //   - The red vertical circulation: an elevator tower at the south end of each platform (the east one at the stationhouse's
-//     north-east corner), an enclosed stair from the walkway beside the Agape Center up to the east platform, rising north,
+//     north-east corner), an enclosed stair from the walkway beside the Agape Center up to the east platform, rising south to a landing beside the tower (no posts; plate stringers),
 //     and the exit-only auxiliary stairs down from each platform's north end.
 //   - The stationhouse on the north side of 111th Street (dark brown-grey brick, "111th Station" twice, glass entrance), its
 //     front on the sidewalk, partly under the guideway.
@@ -90,7 +90,7 @@ const torAtSta = (sta) => {
   for (let i = 1; i < P.length; i++) if (sta <= P[i][0]) { const f = (sta - P[i - 1][0]) / (P[i][0] - P[i - 1][0]); return (P[i - 1][1] + f * (P[i][1] - P[i - 1][1]) - GROUND_FT) * FT; }
   return (P[P.length - 1][1] - GROUND_FT) * FT;
 };
-const PLAT_N_STA = 11200, PLAT_S_STA = 11712;                    // the platforms' ends (assumed; inside the 111+89 to 117+23 entrances)
+const PLAT_N_STA = 11192, PLAT_S_STA = 11712;                    // the platforms' ends: 520 ft, the FEIS length (assumed ends; south of the scissors, 110+75)
 const XO_N_STA = 10831, XO_S_STA = 11075;                        // the scissors crossover
 const CANOPY_LEN = 105;                                          // the canopies cover the south 105 m
 // the section (metres)
@@ -271,12 +271,14 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true }
   const sTow = path.sAtZ(-17), surfT = surfY(sTow), towerH = surfT + 4.6;
   stand(K.elevatorTower({ width: 4.4, depth: 4.0, height: towerH, doors: [{ face: "+x", y: 0 }, { face: "-z", y: surfT }] }), sTow, 10.1, 0, true);
   stand(K.elevatorTower({ width: 4.4, depth: 4.0, height: towerH, doors: [{ face: "+x", y: 0 }, { face: "-z", y: surfT }] }), sTow, -10.1, 0, false);
-  // the east stair: from the walkway beside the Agape Center, its foot just north of the tower, rising north to the platform
-  { const sFoot = path.sAtZ(-21.2), rise = surfY(sFoot - 16), run = rise * 1.6;
-    stand(K.stairEnclosure({ rise, run, width: 3.2 }), sFoot, 11.2, 0, true);   // against the deck edge (VIS01: right behind the tower; VIS02 shows nothing standing out east of the deck)
+  // the east stair, rising south (VIS01): its foot on the walkway beside the Agape Center, its top landing just north of the
+  // tower (0.1 m clear of its north face), a bridge from that landing across to the platform. No posts: it hangs on red
+  // plate stringers from the bridge at the deck edge (VIS01, VIS02 show nothing standing under it)
+  { const LT = 3, sTop = sTow - 2.2 - 0.1 - LT, rise = surfY(sTop), run = rise * 1.6, sFoot = sTop - run;
+    stand(K.stairEnclosure({ rise, run, width: 3.2, landingTop: LT, legs: false, stringers: true }), sFoot, 11.2, 0, false);   // against the deck edge
     // the bridge at platform level from the stair's top landing across to the platform
-    const sTop = sFoot - run - 1.5, [x, z] = at(sTop, 9.4);
-    const br = new THREE.Group(); br.add(boxMeshG(M.red, -1.5, 1.5, -0.3, 3.0, -2.6, 2.6)); br.position.set(x, rise, z); br.rotation.y = yawAt(sTop); br.name = "east stair bridge"; g.add(br); }
+    const sBr = sTop + LT / 2, [x, z] = at(sBr, 9.4);
+    const br = new THREE.Group(); br.add(boxMeshG(M.red, -1.5, 1.5, -0.3, 3.0, -2.6, 2.6)); br.position.set(x, rise, z); br.rotation.y = yawAt(sBr); br.name = "east stair bridge"; g.add(br); }
   // the exit-only auxiliary stairs at the north end: down from each platform, their feet to the north
   { const sTop = sPN + 12, rise = surfY(sTop), run = rise * 1.6;
     for (const side of [1, -1]) stand(K.stairEnclosure({ rise, run, width: 3.0, landingTop: 3 }), sTop - run, side * 9.8, 0, false);
@@ -318,15 +320,16 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true }
     // trees along its east edge and in islands
     const spots = [];
     for (let s = a + 6, i = 0; s < b; s += 14, i++) { const [x, z] = at(s, u1 + 3); spots.push({ x, z, height: 8 + (i % 3), crown: 3 + (i % 2) * 0.6, seed: 200 + i, detail: 1 }); }
-    for (let s = a + 20, i = 0; s < b - 10; s += 36, i++) for (const u of [19, 37]) { const [x, z] = at(s, u); spots.push({ x, z, height: 7.5, crown: 2.8, seed: 260 + i * 2 + u, detail: 1 }); }
+    for (let s = a + 20, i = 0; s < b - 10; s += 36, i++) for (const u of [19, 37]) { const [x, z] = at(s, u); spots.push({ x, z, height: 7.5, crown: 2.8, seed: 260 + i * 2 + u, detail: 1 });
+      const [x2, z2] = at(s + 1, u); put(K.planter({ width: 2.4, depth: 5.4, curb: 0.15, seed: 300 + i * 2 + u, density: 0.4 }), x, 0.03, z, Math.atan2(x2 - x, z2 - z)); }   // a curbed island under each (2026-11-28)
     g.add(K.trees(spots)); }
 
   // ======== trees, people, a bus, a train ========
   { const spots = [], xz = (z, u) => at(path.sAtZ(z), u);
     // the lawn east of the plaza's path (VIS02), skipping the 110th Place cul-de-sac; a few in the beds east of the walk (VIS03)
     for (let z = -47, i = 0; z > -200; z -= 13, i++) if (z < -110 || z > -92) { const [x, zz] = xz(z, 22.5 + (i % 3) * 1.7); spots.push({ x, z: zz, height: 8.5 + (i % 3), crown: 3.1 + (i % 2) * 0.5, seed: 1 + i }); }
-    for (const [z, u, i] of [[-81, 12.2, 0], [-91, 11.8, 1], [-129, 12.2, 2], [-151, 11.9, 3]]) { const [x, zz] = xz(z, u); spots.push({ x, z: zz, height: 7, crown: 2.5, seed: 40 + i }); }
-    for (let x = -40, i = 0; x < -12; x += 9, i++) spots.push({ x, z: -14 - (i % 2) * 3, height: 9, crown: 3.2, seed: 70 + i });
+    for (const [z, u, i] of [[-86, 12.2, 0], [-91, 11.8, 1], [-129, 12.2, 2], [-151, 11.9, 3]]) { const [x, zz] = xz(z, u); spots.push({ x, z: zz, height: 7, crown: 2.5, seed: 40 + i }); }
+    for (let x = -40, i = 0; x < -30; x += 9, i++) spots.push({ x, z: -14 - (i % 2) * 3, height: 9, crown: 3.2, seed: 70 + i });
     g.add(K.trees(spots)); }
   // people on the platforms (under the canopies), on the plaza and the sidewalk: few, since each of the kit's figures is ~7,000 triangles
   for (const side of [1, -1]) { const s = sPS - 40, [x, z] = at(s, side * (P_EDGE + 2.0)); const c = K.crowd({ n: 2, width: 40, depth: 2.4, seed: side > 0 ? 3 : 5 }); c.position.set(x, surfY(s), z); c.rotation.y = yawAt(s); g.add(c); }
@@ -344,10 +347,18 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true }
 
   // ======== the UP tracks beside the station (module: Villa Grove Subdivision, OSM 58060389 and 58064707) ========
   // two tracks 4.8 m apart, 26 m west of the guideway, raised 0.8 m on ballast (the LiDAR)
-  { const upX = (z) => -18.3 + 0.0455 * z, za = -150, zb = 40;
-    const xa = upX(za) + 2.4, xb = upX(zb) + 2.4, len = Math.hypot(xb - xa, zb - za);
-    const t = K.ballastedTrack({ length: len, tracks: [-2.4, 2.4], railTop: 1.0, thirdRail: "none" });
-    t.position.set((xa + xb) / 2, 0, (za + zb) / 2); t.rotation.y = Math.atan2(-(zb - za), xb - xa); t.name = "UP tracks"; g.add(t); }
+  // At 111th Street (z = 0) the crossing is at grade: the rails come down flush with the asphalt (top 0.3, the ballast
+  // buried under it) between z -7.5 and 7.5 and with the sidewalks (top 0.42) out to z ±11, on 14 m ramps either side
+  // (Steven, 2026-11-28: "the railroad crossing needs to be same level as the asphalt")
+  { const upX = (z) => -18.3 + 0.0455 * z, RAISED = 1.0, ROAD = 0.31, WALK = 0.43;
+    const piece = (za, zb, ya, yb) => {                            // ya, yb: the rails' top at each end
+      const xa = upX(za) + 2.4, xb = upX(zb) + 2.4, run = Math.hypot(xb - xa, zb - za);
+      const t = K.ballastedTrack({ length: Math.hypot(run, yb - ya), tracks: [-2.4, 2.4], railTop: RAISED, thirdRail: "none" });
+      t.position.set((xa + xb) / 2, (ya + yb) / 2 - RAISED, (za + zb) / 2);
+      t.rotation.y = Math.atan2(-(zb - za), xb - xa); t.rotation.z = Math.atan2(yb - ya, run); t.name = "UP tracks"; g.add(t);
+    };
+    piece(-150, -25, RAISED, RAISED); piece(-25, -11, RAISED, WALK); piece(-11, -7.5, WALK, WALK); piece(-7.5, 7.5, ROAD, ROAD);
+    piece(7.5, 11, WALK, WALK); piece(11, 25, WALK, RAISED); piece(25, 40, RAISED, RAISED); }
 
   // ======== merge: one mesh per material (kit v3's bake), keeping the instanced crossover rails as they are ========
   g.updateMatrixWorld(true);

@@ -1,0 +1,1594 @@
+{
+  "generated": "2026-11-28",
+  "models": [
+    {
+      "slug": "howard-clark",
+      "name": "Howard/Clark",
+      "kind": "stations",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "Howard St at the UP North tracks, on the Chicago–Evanston line",
+      "line": "The CrossTowner's proposed X1 stop after Rogers Park. No plans exist, so everything but the setting is assumed.",
+      "stills": [
+        {
+          "src": "img/howard-clark/01-aerial.jpg",
+          "thumb": "img/howard-clark/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/howard-clark/02-street-west.jpg",
+          "thumb": "img/howard-clark/02-street-west-t.jpg",
+          "caption": "Street west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/howard-clark/03-street-east.jpg",
+          "thumb": "img/howard-clark/03-street-east-t.jpg",
+          "caption": "Street east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/howard-clark/04-platform.jpg",
+          "thumb": "img/howard-clark/04-platform-t.jpg",
+          "caption": "Platform",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/howard-clark/05-under-bridge.jpg",
+          "thumb": "img/howard-clark/05-under-bridge-t.jpg",
+          "caption": "Under bridge",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/howard-clark/06-film-326s.jpg",
+          "thumb": "img/howard-clark/06-film-326s-t.jpg",
+          "caption": "In the film: 326s",
+          "w": 1400,
+          "h": 787
+        }
+      ],
+      "glb": "howard-clark.glb",
+      "glbBytes": 997340,
+      "triangles": 25474,
+      "materials": 25,
+      "sources": "OSM; Cook County LiDAR (2022); CrossTowner GTFS"
+    },
+    {
+      "slug": "station-63rd",
+      "name": "63rd St station",
+      "kind": "stations",
+      "film": "hp",
+      "status": "Exists",
+      "where": "63rd St between Dorchester and Blackstone Aves, Woodlawn",
+      "line": "Metra's Metra Electric station (built as Woodlawn in 1903), the X1 stop south of 59th, drawn as it stands today.",
+      "stills": [
+        {
+          "src": "img/station-63rd/01-aerial.jpg",
+          "thumb": "img/station-63rd/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/station-63rd/02-street-entrance.jpg",
+          "thumb": "img/station-63rd/02-street-entrance-t.jpg",
+          "caption": "Street entrance",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/station-63rd/03-street-west.jpg",
+          "thumb": "img/station-63rd/03-street-west-t.jpg",
+          "caption": "Street west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/station-63rd/04-platform.jpg",
+          "thumb": "img/station-63rd/04-platform-t.jpg",
+          "caption": "Platform",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/station-63rd/05-film-t0-5.jpg",
+          "thumb": "img/station-63rd/05-film-t0-5-t.jpg",
+          "caption": "In the film: t0.5",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "station-63rd.glb",
+      "glbBytes": 445896,
+      "triangles": 7900,
+      "materials": 24,
+      "sources": "OSM; Cook County LiDAR (2022); CrossTowner GTFS; Wikimedia Commons photos (CC BY-SA)"
+    },
+    {
+      "slug": "mccormick-place-station",
+      "name": "McCormick Place station",
+      "kind": "stations",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Metra Electric under McCormick Place, Near South Side",
+      "line": "The Metra Electric station at McCormick Place, the film's stop before the tunnel's south portal.",
+      "stills": [
+        {
+          "src": "img/mccormick-place-station/01-lit-1-whole-station.jpg",
+          "thumb": "img/mccormick-place-station/01-lit-1-whole-station-t.jpg",
+          "caption": "Lit 1 whole station",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place-station/02-lit-3-approach-82-5s.jpg",
+          "thumb": "img/mccormick-place-station/02-lit-3-approach-82-5s-t.jpg",
+          "caption": "Lit 3 approach 82.5s",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place-station/03-lit-4-stop-87s.jpg",
+          "thumb": "img/mccormick-place-station/03-lit-4-stop-87s-t.jpg",
+          "caption": "Lit 4 stop 87s",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place-station/04-lit-6-east-platform.jpg",
+          "thumb": "img/mccormick-place-station/04-lit-6-east-platform-t.jpg",
+          "caption": "Lit 6 east platform",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place-station/05-lit-7-both-new-stairs.jpg",
+          "thumb": "img/mccormick-place-station/05-lit-7-both-new-stairs-t.jpg",
+          "caption": "Lit 7 both new stairs",
+          "w": 1400,
+          "h": 394
+        }
+      ],
+      "sources": "OSM; Steven Vance's photos (2026)"
+    },
+    {
+      "slug": "chicago-blue-entrance",
+      "name": "Chicago Blue Line island entrance",
+      "kind": "stations",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Chicago Ave, Milwaukee Ave and Ogden Ave (800 N Milwaukee Ave), River West",
+      "line": "The steel entry kiosk over the stairs from the traffic island down to the Blue Line's Chicago station, built in 2020.",
+      "stills": [
+        {
+          "src": "img/chicago-blue-entrance/01-chicago-aerial-after.jpg",
+          "thumb": "img/chicago-blue-entrance/01-chicago-aerial-after-t.jpg",
+          "caption": "Chicago aerial after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-blue-entrance/02-street-level.jpg",
+          "thumb": "img/chicago-blue-entrance/02-street-level-t.jpg",
+          "caption": "Street level",
+          "w": 1000,
+          "h": 562
+        },
+        {
+          "src": "img/chicago-blue-entrance/03-hero-360-after.jpg",
+          "thumb": "img/chicago-blue-entrance/03-hero-360-after-t.jpg",
+          "caption": "The 360 view after",
+          "w": 1000,
+          "h": 562
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022); CTA Your New Blue page and rendering (2019–20); Nearmap aerials (2026)"
+    },
+    {
+      "slug": "damen-green-line",
+      "name": "Damen (Green Line)",
+      "kind": "stations",
+      "film": "hp",
+      "status": "Exists",
+      "where": "154 N Damen Ave, Near West Side",
+      "line": "CTA's Green Line station nearest the United Center (Perkins&Will, opened 2024), with 332 m of the Lake St elevated.",
+      "stills": [
+        {
+          "src": "img/damen-green-line/01-aerial-from-southwest-after.jpg",
+          "thumb": "img/damen-green-line/01-aerial-from-southwest-after-t.jpg",
+          "caption": "Aerial from southwest after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/damen-green-line/02-model-whole-from-southeast.jpg",
+          "thumb": "img/damen-green-line/02-model-whole-from-southeast-t.jpg",
+          "caption": "Whole from southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/damen-green-line/03-model-plaza-from-southeast.jpg",
+          "thumb": "img/damen-green-line/03-model-plaza-from-southeast-t.jpg",
+          "caption": "Plaza from southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/damen-green-line/04-model-damen-ave-from-northeast.jpg",
+          "thumb": "img/damen-green-line/04-model-damen-ave-from-northeast-t.jpg",
+          "caption": "Damen ave from northeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/damen-green-line/05-model-platforms-looking-west.jpg",
+          "thumb": "img/damen-green-line/05-model-platforms-looking-west-t.jpg",
+          "caption": "Platforms looking west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/damen-green-line/06-in-film-from-hero-360-southwest-before-after.jpg",
+          "thumb": "img/damen-green-line/06-in-film-from-hero-360-southwest-before-after-t.jpg",
+          "caption": "In the film: from the 360 view southwest before and after",
+          "w": 1400,
+          "h": 1196
+        }
+      ],
+      "glb": "damen-green-line.glb",
+      "glbBytes": 307876,
+      "triangles": 1876,
+      "materials": 21,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, 2024–26)"
+    },
+    {
+      "slug": "rle-103rd",
+      "name": "103rd St (Red Line Extension)",
+      "kind": "stations",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "103rd St near Eggleston Ave, Washington Heights",
+      "line": "A proposed elevated station on CTA's Red Line Extension (opening planned for 2030), from CTA's plan-and-profile sheets.",
+      "stills": [
+        {
+          "src": "img/rle-103rd/01-v3-07-view-overview-se.jpg",
+          "thumb": "img/rle-103rd/01-v3-07-view-overview-se-t.jpg",
+          "caption": "Overview southeast",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/rle-103rd/02-v3-08-view-overview-nw.jpg",
+          "thumb": "img/rle-103rd/02-v3-08-view-overview-nw-t.jpg",
+          "caption": "Overview northwest",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/rle-103rd/03-v3-10-view-canopy-under.jpg",
+          "thumb": "img/rle-103rd/03-v3-10-view-canopy-under-t.jpg",
+          "caption": "Canopy under",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/rle-103rd/04-v3-09-view-platform.jpg",
+          "thumb": "img/rle-103rd/04-v3-09-view-platform-t.jpg",
+          "caption": "Platform",
+          "w": 1400,
+          "h": 800
+        }
+      ],
+      "glb": "rle-103rd.glb",
+      "glbBytes": 14341476,
+      "triangles": 176956,
+      "materials": 64,
+      "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2025–26)"
+    },
+    {
+      "slug": "rle-111th",
+      "name": "111th St (Red Line Extension)",
+      "kind": "stations",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "111th St beside the Union Pacific tracks, Roseland",
+      "line": "A proposed elevated station on CTA's Red Line Extension, built from the shared RLE parts kit.",
+      "stills": [
+        {
+          "src": "img/rle-111th/01-v3-07-view-overview.jpg",
+          "thumb": "img/rle-111th/01-v3-07-view-overview-t.jpg",
+          "caption": "Overview",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rle-111th/02-rle-111th.jpg",
+          "thumb": "img/rle-111th/02-rle-111th-t.jpg",
+          "caption": "Rle 111th",
+          "w": 1200,
+          "h": 800
+        },
+        {
+          "src": "img/rle-111th/03-v3-08-view-platform.jpg",
+          "thumb": "img/rle-111th/03-v3-08-view-platform-t.jpg",
+          "caption": "Platform",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "rle-111th.glb",
+      "glbBytes": 16960552,
+      "triangles": 181882,
+      "materials": 64,
+      "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
+    },
+    {
+      "slug": "rle-michigan",
+      "name": "Michigan Ave (Red Line Extension)",
+      "kind": "stations",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "Michigan Ave at 116th St, Roseland",
+      "line": "A proposed elevated station on CTA's Red Line Extension, matched to CTA's June 2026 renderings.",
+      "stills": [
+        {
+          "src": "img/rle-michigan/01-v3-04-overview.jpg",
+          "thumb": "img/rle-michigan/01-v3-04-overview-t.jpg",
+          "caption": "Overview",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/rle-michigan/02-v3-05-street-michigan-ave.jpg",
+          "thumb": "img/rle-michigan/02-v3-05-street-michigan-ave-t.jpg",
+          "caption": "Street michigan ave",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/rle-michigan/03-v3-06-pier-detail.jpg",
+          "thumb": "img/rle-michigan/03-v3-06-pier-detail-t.jpg",
+          "caption": "Pier detail",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/rle-michigan/04-v3-07-platform.jpg",
+          "thumb": "img/rle-michigan/04-v3-07-platform-t.jpg",
+          "caption": "Platform",
+          "w": 1400,
+          "h": 800
+        }
+      ],
+      "glb": "rle-michigan.glb",
+      "glbBytes": 14403624,
+      "triangles": 179008,
+      "materials": 63,
+      "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
+    },
+    {
+      "slug": "rle-130th",
+      "name": "130th St (Red Line Extension)",
+      "kind": "stations",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "South of the 130th St overpass, by Altgeld Gardens, Riverdale",
+      "line": "The Red Line's proposed new southern terminal, between Altgeld Gardens and the Kensington branch.",
+      "stills": [
+        {
+          "src": "img/rle-130th/01-v3-04-overview.jpg",
+          "thumb": "img/rle-130th/01-v3-04-overview-t.jpg",
+          "caption": "Overview",
+          "w": 1400,
+          "h": 900
+        },
+        {
+          "src": "img/rle-130th/02-v3-07-overpass.jpg",
+          "thumb": "img/rle-130th/02-v3-07-overpass-t.jpg",
+          "caption": "Overpass",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rle-130th/03-v3-06-tracks.jpg",
+          "thumb": "img/rle-130th/03-v3-06-tracks-t.jpg",
+          "caption": "Tracks",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rle-130th/04-v3-05-platform.jpg",
+          "thumb": "img/rle-130th/04-v3-05-platform-t.jpg",
+          "caption": "Platform",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "rle-130th.glb",
+      "glbBytes": 17237488,
+      "triangles": 182781,
+      "materials": 63,
+      "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
+    },
+    {
+      "slug": "rle-kit",
+      "name": "Red Line Extension parts kit",
+      "kind": "stations",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "Shared by the four Red Line Extension stations",
+      "line": "The shared guideway, platforms, canopies, towers, stairs and stationhouse shells that give the four RLE stations one look.",
+      "stills": [
+        {
+          "src": "img/rle-kit/01-v3-1-overview.jpg",
+          "thumb": "img/rle-kit/01-v3-1-overview-t.jpg",
+          "caption": "Overview",
+          "w": 1400,
+          "h": 900
+        },
+        {
+          "src": "img/rle-kit/02-v3-2-new-parts-monolith-pier-stair.jpg",
+          "thumb": "img/rle-kit/02-v3-2-new-parts-monolith-pier-stair-t.jpg",
+          "caption": "New parts monolith pier stair",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/rle-kit/03-v3-3-pier-cap-edge-beam.jpg",
+          "thumb": "img/rle-kit/03-v3-3-pier-cap-edge-beam-t.jpg",
+          "caption": "Pier cap edge beam",
+          "w": 1400,
+          "h": 800
+        }
+      ],
+      "sources": "CTA renderings (2025–26)"
+    },
+    {
+      "slug": "woodlawn-central",
+      "name": "Woodlawn Central",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "63rd St and Dorchester Ave (6320 S Dorchester), Woodlawn",
+      "line": "The Apostolic Church of God's planned development round its church, about 8 acres on both sides of 63rd St (Gensler).",
+      "stills": [
+        {
+          "src": "img/woodlawn-central/01-aerial-three-quarter.jpg",
+          "thumb": "img/woodlawn-central/01-aerial-three-quarter-t.jpg",
+          "caption": "Aerial three quarter",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/woodlawn-central/02-street-dorchester.jpg",
+          "thumb": "img/woodlawn-central/02-street-dorchester-t.jpg",
+          "caption": "Street dorchester",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/woodlawn-central/03-street-63rd-kenwood.jpg",
+          "thumb": "img/woodlawn-central/03-street-63rd-kenwood-t.jpg",
+          "caption": "Street 63rd kenwood",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/woodlawn-central/04-detail-podium-corner.jpg",
+          "thumb": "img/woodlawn-central/04-detail-podium-corner-t.jpg",
+          "caption": "Detail podium corner",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "woodlawn-central.glb",
+      "glbBytes": 154436,
+      "triangles": 6136,
+      "materials": 20,
+      "sources": "OSM; PD site plans and elevations (Gensler, Sherwood Design Engineers) via Chicago YIMBY (2026)"
+    },
+    {
+      "slug": "project-1901",
+      "name": "United Center and the 1901 Project",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "1901 W Madison St, Near West Side",
+      "line": "The United Center as it stands, with the 1901 Project's first two buildings on its lots: the Music Hall and the West Garage.",
+      "stills": [
+        {
+          "src": "img/project-1901/01-model-from-above.jpg",
+          "thumb": "img/project-1901/01-model-from-above-t.jpg",
+          "caption": "From above",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/project-1901/02-aerial-from-southwest-after.jpg",
+          "thumb": "img/project-1901/02-aerial-from-southwest-after-t.jpg",
+          "caption": "Aerial from southwest after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/project-1901/03-model-from-southeast.jpg",
+          "thumb": "img/project-1901/03-model-from-southeast-t.jpg",
+          "caption": "From southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/project-1901/04-model-park-and-plaza.jpg",
+          "thumb": "img/project-1901/04-model-park-and-plaza-t.jpg",
+          "caption": "Park and plaza",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/project-1901/05-music-hall-southwest-corner-after.jpg",
+          "thumb": "img/project-1901/05-music-hall-southwest-corner-after-t.jpg",
+          "caption": "Music hall southwest corner after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/project-1901/06-in-film-from-hero-360-southwest-after.jpg",
+          "thumb": "img/project-1901/06-in-film-from-hero-360-southwest-after-t.jpg",
+          "caption": "In the film: from the 360 view southwest after",
+          "w": 1400,
+          "h": 598
+        }
+      ],
+      "glb": "project-1901.glb",
+      "glbBytes": 387516,
+      "triangles": 2136,
+      "materials": 27,
+      "sources": "OSM; Cook County LiDAR (2022); City PD 522 file, RIOS sheets (2026); Plan Commission deck (Jan 2025); Wikimedia Commons photos (CC BY-SA)"
+    },
+    {
+      "slug": "halsted-pointe",
+      "name": "Halsted Pointe",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "901 N Halsted St, Goose Island",
+      "line": "Onni Group's five residential towers and a hotel on the old Greyhound garage site, with a riverwalk, a lawn and a beach.",
+      "stills": [
+        {
+          "src": "img/halsted-pointe/01-stop-aerial.jpg",
+          "thumb": "img/halsted-pointe/01-stop-aerial-t.jpg",
+          "caption": "Stop aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/halsted-pointe/02-river-southeast.jpg",
+          "thumb": "img/halsted-pointe/02-river-southeast-t.jpg",
+          "caption": "River southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/halsted-pointe/03-crown-phase1.jpg",
+          "thumb": "img/halsted-pointe/03-crown-phase1-t.jpg",
+          "caption": "Crown phase1",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/halsted-pointe/04-stop-ground.jpg",
+          "thumb": "img/halsted-pointe/04-stop-ground-t.jpg",
+          "caption": "Stop ground",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/halsted-pointe/05-film-3-25-aerial-at-chicago-halsted.jpg",
+          "thumb": "img/halsted-pointe/05-film-3-25-aerial-at-chicago-halsted-t.jpg",
+          "caption": "Film frame at 3:25: aerial at chicago halsted",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/halsted-pointe/06-film-over-the-chicago-halsted-stop.jpg",
+          "thumb": "img/halsted-pointe/06-film-over-the-chicago-halsted-stop-t.jpg",
+          "caption": "In the film: over the chicago halsted stop",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Plan Commission deck (Nov 2026)"
+    },
+    {
+      "slug": "foundry-park",
+      "name": "Foundry Park",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Under construction",
+      "where": "Cortland St at the North Branch, Lincoln Park",
+      "line": "JDL and Kayne Anderson's neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026.",
+      "stills": [
+        {
+          "src": "img/foundry-park/01-west-aerial.jpg",
+          "thumb": "img/foundry-park/01-west-aerial-t.jpg",
+          "caption": "West aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/foundry-park/02-across-river.jpg",
+          "thumb": "img/foundry-park/02-across-river-t.jpg",
+          "caption": "Across river",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/foundry-park/03-phase1.jpg",
+          "thumb": "img/foundry-park/03-phase1-t.jpg",
+          "caption": "Phase1",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/foundry-park/04-phase1-kingsbury.jpg",
+          "thumb": "img/foundry-park/04-phase1-kingsbury-t.jpg",
+          "caption": "Phase1 kingsbury",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/foundry-park/05-film-aerial-from-the-line.jpg",
+          "thumb": "img/foundry-park/05-film-aerial-from-the-line-t.jpg",
+          "caption": "In the film: aerial from the line",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/foundry-park/06-film-3-51-cab-approaching-clybourn.jpg",
+          "thumb": "img/foundry-park/06-film-3-51-cab-approaching-clybourn-t.jpg",
+          "caption": "Film frame at 3:51: cab approaching clybourn",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Plan Commission deck (Jan 2026); Chicago YIMBY (2026)"
+    },
+    {
+      "slug": "marcey-1840",
+      "name": "1840 N Marcey",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "1840 N Marcey St, Lincoln Park",
+      "line": "Sterling Bay's two apartment towers between Marcey and Kingsbury Sts, drawn finished (approved, not started).",
+      "stills": [
+        {
+          "src": "img/marcey-1840/01-aerial.jpg",
+          "thumb": "img/marcey-1840/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/marcey-1840/02-east.jpg",
+          "thumb": "img/marcey-1840/02-east-t.jpg",
+          "caption": "East",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/marcey-1840/03-train.jpg",
+          "thumb": "img/marcey-1840/03-train-t.jpg",
+          "caption": "Train",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/marcey-1840/04-in-film-from-hero-360-north.jpg",
+          "thumb": "img/marcey-1840/04-in-film-from-hero-360-north-t.jpg",
+          "caption": "In the film: from the 360 view north",
+          "w": 1260,
+          "h": 856
+        }
+      ],
+      "sources": "OSM; City Council Journal, PD 1605 (2025); SCB's Plan Commission exhibits (2024)"
+    },
+    {
+      "slug": "elizabeth-410",
+      "name": "410 N Elizabeth",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Under construction",
+      "where": "410 N Elizabeth St, Fulton Market",
+      "line": "The first of two apartment towers at Kinzie and Elizabeth Sts (33 stories, 383 apartments), drawn mid-construction with its crane.",
+      "stills": [
+        {
+          "src": "img/elizabeth-410/01-aerial-se.jpg",
+          "thumb": "img/elizabeth-410/01-aerial-se-t.jpg",
+          "caption": "Aerial southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/elizabeth-410/02-aerial-se-close.jpg",
+          "thumb": "img/elizabeth-410/02-aerial-se-close-t.jpg",
+          "caption": "Aerial southeast close",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/elizabeth-410/03-kinzie-face.jpg",
+          "thumb": "img/elizabeth-410/03-kinzie-face-t.jpg",
+          "caption": "Kinzie face",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/elizabeth-410/04-elizabeth-face.jpg",
+          "thumb": "img/elizabeth-410/04-elizabeth-face-t.jpg",
+          "caption": "Elizabeth face",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/elizabeth-410/05-in-film-from-hero-360-south.jpg",
+          "thumb": "img/elizabeth-410/05-in-film-from-hero-360-south-t.jpg",
+          "caption": "In the film: from the 360 view south",
+          "w": 1260,
+          "h": 900
+        }
+      ],
+      "sources": "OSM; City PD 1528 file (2024); Urbanize Chicago and Chicago YIMBY (2024–26); CTBUH (2026)"
+    },
+    {
+      "slug": "ballys-resort",
+      "name": "Bally's Chicago",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Under construction",
+      "where": "Chicago Ave at the North Branch (the old Tribune printing plant), River West",
+      "line": "The casino, its podium and parking decks, the hotel tower and the riverfront park as designed, adapted from a separate exterior model.",
+      "stills": [
+        {
+          "src": "img/ballys-resort/01-ballys-resort.jpg",
+          "thumb": "img/ballys-resort/01-ballys-resort-t.jpg",
+          "caption": "Ballys resort",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "ballys-resort.glb",
+      "glbBytes": 6760564,
+      "triangles": 816437,
+      "materials": 176,
+      "sources": "HKS site-approval drawings (Jan 2025); Bally's announcement (2024); public renderings; OSM",
+      "credit": "Made with Michael McLean.",
+      "license": ""
+    },
+    {
+      "slug": "ballys-chicago",
+      "name": "Bally's Chicago (earlier model)",
+      "kind": "proposed",
+      "film": "earlier",
+      "status": "Under construction",
+      "where": "Chicago Ave at the North Branch, River West",
+      "line": "The film's first Bally's: the casino hall, the drum and the hotel, from the 2022 Plan Commission site plan. No longer in the film.",
+      "stills": [
+        {
+          "src": "img/ballys-chicago/01-ballys-chicago.jpg",
+          "thumb": "img/ballys-chicago/01-ballys-chicago-t.jpg",
+          "caption": "Ballys chicago",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "ballys-chicago.glb",
+      "glbBytes": 68044,
+      "triangles": 332,
+      "materials": 6,
+      "sources": "Plan Commission site plan, PD 1426 amendment (Dec 2022); renderings"
+    },
+    {
+      "slug": "obama-center",
+      "name": "Obama Presidential Center",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Jackson Park at Stony Island Ave and the Midway Plaisance, Woodlawn",
+      "line": "The Museum tower with its letter screen, the Forum, the Library and its roof garden, Home Court and the plaza (opened 2026).",
+      "stills": [
+        {
+          "src": "img/obama-center/01-overhead-campus.jpg",
+          "thumb": "img/obama-center/01-overhead-campus-t.jpg",
+          "caption": "Overhead campus",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/obama-center/02-from-midway-ne.jpg",
+          "thumb": "img/obama-center/02-from-midway-ne-t.jpg",
+          "caption": "From midway northeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/obama-center/03-plaza-from-sw.jpg",
+          "thumb": "img/obama-center/03-plaza-from-sw-t.jpg",
+          "caption": "Plaza from southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/obama-center/04-from-59th-st-station.jpg",
+          "thumb": "img/obama-center/04-from-59th-st-station-t.jpg",
+          "caption": "From 59th st station",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/obama-center/05-in-film-aerial-over-midway.jpg",
+          "thumb": "img/obama-center/05-in-film-aerial-over-midway-t.jpg",
+          "caption": "In the film: aerial over midway",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/obama-center/06-in-film-cab-height-turned-right.jpg",
+          "thumb": "img/obama-center/06-in-film-cab-height-turned-right-t.jpg",
+          "caption": "In the film: cab height turned right",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "obama-center.glb",
+      "glbBytes": 1532380,
+      "triangles": 7536,
+      "materials": 17,
+      "sources": "OSM; PD 1409 sheets (2021); Wikimedia Commons photos"
+    },
+    {
+      "slug": "solstice-on-the-park",
+      "name": "Solstice on the Park",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "1616 E 56th St, Hyde Park",
+      "line": "Studio Gang's 26-story apartment tower (2018), its south face a grid of window bays tilted to the solstice sun.",
+      "stills": [
+        {
+          "src": "img/solstice-on-the-park/01-southwest.jpg",
+          "thumb": "img/solstice-on-the-park/01-southwest-t.jpg",
+          "caption": "Southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/solstice-on-the-park/02-south.jpg",
+          "thumb": "img/solstice-on-the-park/02-south-t.jpg",
+          "caption": "South",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/solstice-on-the-park/03-west.jpg",
+          "thumb": "img/solstice-on-the-park/03-west-t.jpg",
+          "caption": "West",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022); Studio Gang; CTBUH; Wikimedia Commons photos (CC BY-SA)"
+    },
+    {
+      "slug": "museum-park",
+      "name": "Museum Park",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Roosevelt Rd to 14th St, Indiana Ave to the Metra Electric, South Loop",
+      "line": "The cluster of towers south of Grant Park: NEMA, One Museum Park, The Grant, Museum Tower, Sky55 and their neighbors.",
+      "stills": [
+        {
+          "src": "img/museum-park/01-north.jpg",
+          "thumb": "img/museum-park/01-north-t.jpg",
+          "caption": "North",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/museum-park/02-south-east.jpg",
+          "thumb": "img/museum-park/02-south-east-t.jpg",
+          "caption": "South east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/museum-park/03-nema.jpg",
+          "thumb": "img/museum-park/03-nema-t.jpg",
+          "caption": "Nema",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/museum-park/04-film-from-south-east.jpg",
+          "thumb": "img/museum-park/04-film-from-south-east-t.jpg",
+          "caption": "In the film: from south east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/museum-park/05-film-cab-height.jpg",
+          "thumb": "img/museum-park/05-film-cab-height-t.jpg",
+          "caption": "In the film: cab height",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "museum-park.glb",
+      "glbBytes": 346400,
+      "triangles": 1711,
+      "materials": 15,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos; architects' pages"
+    },
+    {
+      "slug": "soldier-field",
+      "name": "Soldier Field",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "The lakefront at 18th St, Near South Side",
+      "line": "Holabird & Roche's 1924 colonnades with the 2003 seating bowl set inside the old walls.",
+      "stills": [
+        {
+          "src": "img/soldier-field/01-aerial-southeast.jpg",
+          "thumb": "img/soldier-field/01-aerial-southeast-t.jpg",
+          "caption": "Aerial southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/soldier-field/02-southwest-approach.jpg",
+          "thumb": "img/soldier-field/02-southwest-approach-t.jpg",
+          "caption": "Southwest approach",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/soldier-field/03-west-from-track.jpg",
+          "thumb": "img/soldier-field/03-west-from-track-t.jpg",
+          "caption": "West from track",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/soldier-field/04-colonnade-close.jpg",
+          "thumb": "img/soldier-field/04-colonnade-close-t.jpg",
+          "caption": "Colonnade close",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/soldier-field/05-film-aerial-over-18th-st.jpg",
+          "thumb": "img/soldier-field/05-film-aerial-over-18th-st-t.jpg",
+          "caption": "In the film: aerial over 18th st",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/soldier-field/06-film-1-36-cab-at-18th.jpg",
+          "thumb": "img/soldier-field/06-film-1-36-cab-at-18th-t.jpg",
+          "caption": "Film frame at 1:36: cab at 18th",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY-SA)"
+    },
+    {
+      "slug": "willis-tower",
+      "name": "Willis Tower",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "233 S Wacker Dr, the Loop",
+      "line": "SOM's bundled tube (1973), the tallest building in the film and the centerpiece of the view from Chicago/Halsted.",
+      "stills": [
+        {
+          "src": "img/willis-tower/01-se-sun.jpg",
+          "thumb": "img/willis-tower/01-se-sun-t.jpg",
+          "caption": "Southeast sun",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/willis-tower/02-nnw.jpg",
+          "thumb": "img/willis-tower/02-nnw-t.jpg",
+          "caption": "North-northwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/willis-tower/03-wacker-wide.jpg",
+          "thumb": "img/willis-tower/03-wacker-wide-t.jpg",
+          "caption": "Wacker wide",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/willis-tower/04-south-low.jpg",
+          "thumb": "img/willis-tower/04-south-low-t.jpg",
+          "caption": "South low",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/willis-tower/05-film-hero-top.jpg",
+          "thumb": "img/willis-tower/05-film-hero-top-t.jpg",
+          "caption": "In the film: hero top",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022); CTBUH; Wikipedia; Skydeck guide (2022); Wikimedia Commons photos (CC BY)"
+    },
+    {
+      "slug": "875-north-michigan",
+      "name": "875 N Michigan",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "875 N Michigan Ave, Streeterville",
+      "line": "The former John Hancock Center: SOM's tapered, X-braced black tower with its two white antennas (1969).",
+      "stills": [
+        {
+          "src": "img/875-north-michigan/01-sw.jpg",
+          "thumb": "img/875-north-michigan/01-sw-t.jpg",
+          "caption": "Southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/875-north-michigan/02-top.jpg",
+          "thumb": "img/875-north-michigan/02-top-t.jpg",
+          "caption": "Top",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/875-north-michigan/03-base.jpg",
+          "thumb": "img/875-north-michigan/03-base-t.jpg",
+          "caption": "Base",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/875-north-michigan/04-in-film-from-hero-360-east.jpg",
+          "thumb": "img/875-north-michigan/04-in-film-from-hero-360-east-t.jpg",
+          "caption": "In the film: from the 360 view east",
+          "w": 1080,
+          "h": 780
+        }
+      ],
+      "sources": "OSM; CTBUH; Wikipedia; Wikimedia Commons photos"
+    },
+    {
+      "slug": "salt-shed",
+      "name": "The Salt Shed",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "1357 N Elston Ave, beside the UP North tracks and the North Branch",
+      "line": "Morton Salt's 1929-30 shed with MORTON SALT painted on its roof, a Chicago Landmark and now a music venue.",
+      "stills": [
+        {
+          "src": "img/salt-shed/01-aerial-ssw.jpg",
+          "thumb": "img/salt-shed/01-aerial-ssw-t.jpg",
+          "caption": "Aerial south-southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/salt-shed/02-aerial-wsw.jpg",
+          "thumb": "img/salt-shed/02-aerial-wsw-t.jpg",
+          "caption": "Aerial west-southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/salt-shed/03-after-elston-nw.jpg",
+          "thumb": "img/salt-shed/03-after-elston-nw-t.jpg",
+          "caption": "After elston northwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/salt-shed/04-gallery-from-north.jpg",
+          "thumb": "img/salt-shed/04-gallery-from-north-t.jpg",
+          "caption": "Gallery from north",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/salt-shed/05-train-west.jpg",
+          "thumb": "img/salt-shed/05-train-west-t.jpg",
+          "caption": "Train west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/salt-shed/06-in-film-from-hero-360-west.jpg",
+          "thumb": "img/salt-shed/06-in-film-from-hero-360-west-t.jpg",
+          "caption": "In the film: from the 360 view west",
+          "w": 1260,
+          "h": 846
+        }
+      ],
+      "glb": "salt-shed.glb",
+      "glbBytes": 1063092,
+      "triangles": 5462,
+      "materials": 20,
+      "sources": "OSM; Cook County LiDAR (2022); Sanborn map (1938); NAIP aerial (2019); Chicago YIMBY photos (2022)"
+    },
+    {
+      "slug": "target-division",
+      "name": "Target at Division and Larrabee",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "1200 N Larrabee St, Near North Side",
+      "line": "The 2013 store over a street-level parking garage, on part of the former Cabrini-Green site.",
+      "stills": [
+        {
+          "src": "img/target-division/01-v2-aerial-sw.jpg",
+          "thumb": "img/target-division/01-v2-aerial-sw-t.jpg",
+          "caption": "Aerial southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/target-division/02-v2-top.jpg",
+          "thumb": "img/target-division/02-v2-top-t.jpg",
+          "caption": "Top",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/target-division/03-v2-corner-se-eye.jpg",
+          "thumb": "img/target-division/03-v2-corner-se-eye-t.jpg",
+          "caption": "Corner southeast eye",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/target-division/04-v2-north-west-eye.jpg",
+          "thumb": "img/target-division/04-v2-north-west-eye-t.jpg",
+          "caption": "North west eye",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022); PD 1183 (2011); NAIP aerial (2019)"
+    },
+    {
+      "slug": "malcolm-x-college",
+      "name": "Malcolm X College",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "1900 W Jackson Blvd, Near West Side",
+      "line": "City Colleges' 2016 campus (CannonDesign with Moody Nolan): the tower, the Jackson Blvd bar, the wings and the garage.",
+      "stills": [
+        {
+          "src": "img/malcolm-x-college/01-model-from-above.jpg",
+          "thumb": "img/malcolm-x-college/01-model-from-above-t.jpg",
+          "caption": "From above",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/malcolm-x-college/02-aerial-from-southeast-after.jpg",
+          "thumb": "img/malcolm-x-college/02-aerial-from-southeast-after-t.jpg",
+          "caption": "Aerial from southeast after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/malcolm-x-college/03-model-from-southeast.jpg",
+          "thumb": "img/malcolm-x-college/03-model-from-southeast-t.jpg",
+          "caption": "From southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/malcolm-x-college/04-from-jackson-blvd-after.jpg",
+          "thumb": "img/malcolm-x-college/04-from-jackson-blvd-after-t.jpg",
+          "caption": "From jackson blvd after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/malcolm-x-college/05-in-film-from-hero-360-southwest-before-after.jpg",
+          "thumb": "img/malcolm-x-college/05-in-film-from-hero-360-southwest-before-after-t.jpg",
+          "caption": "In the film: from the 360 view southwest before and after",
+          "w": 1400,
+          "h": 1196
+        }
+      ],
+      "glb": "malcolm-x-college.glb",
+      "glbBytes": 426468,
+      "triangles": 262,
+      "materials": 20,
+      "sources": "OSM; Cook County LiDAR (2022); NAIP aerial; Wikimedia Commons photos (CC BY)"
+    },
+    {
+      "slug": "fifth-third-arena",
+      "name": "Fifth Third Arena",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "1801 W Jackson Blvd, Near West Side",
+      "line": "The Blackhawks' practice and community ice arena (renamed the Blackhawks Ice Center in 2026), as it stands at the end of 2026.",
+      "stills": [
+        {
+          "src": "img/fifth-third-arena/01-aerial-northwest.jpg",
+          "thumb": "img/fifth-third-arena/01-aerial-northwest-t.jpg",
+          "caption": "Aerial northwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fifth-third-arena/02-street-jackson-looking-east.jpg",
+          "thumb": "img/fifth-third-arena/02-street-jackson-looking-east-t.jpg",
+          "caption": "Street jackson looking east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fifth-third-arena/03-street-wood-looking-southwest.jpg",
+          "thumb": "img/fifth-third-arena/03-street-wood-looking-southwest-t.jpg",
+          "caption": "Street wood looking southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fifth-third-arena/04-detail-entrance-pavilion.jpg",
+          "thumb": "img/fifth-third-arena/04-detail-entrance-pavilion-t.jpg",
+          "caption": "Detail entrance pavilion",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fifth-third-arena/05-from-jackson-blvd-north.jpg",
+          "thumb": "img/fifth-third-arena/05-from-jackson-blvd-north-t.jpg",
+          "caption": "From jackson blvd north",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "fifth-third-arena.glb",
+      "glbBytes": 181748,
+      "triangles": 4383,
+      "materials": 16,
+      "sources": "OSM; Cook County LiDAR (2022); NAIP aerial; Chicago YIMBY photos (2025); Generator Studio rendering (2023)"
+    },
+    {
+      "slug": "prairie-material",
+      "name": "Prairie Materials Yard 32",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "835 N Peoria St, River West",
+      "line": "The ready-mix concrete plant between the river, the rail spur and the Halsted St viaduct, a short walk from Chicago/Halsted.",
+      "stills": [
+        {
+          "src": "img/prairie-material/01-aerial-nw.jpg",
+          "thumb": "img/prairie-material/01-aerial-nw-t.jpg",
+          "caption": "Aerial northwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/prairie-material/02-aerial-se.jpg",
+          "thumb": "img/prairie-material/02-aerial-se-t.jpg",
+          "caption": "Aerial southeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/prairie-material/03-river.jpg",
+          "thumb": "img/prairie-material/03-river-t.jpg",
+          "caption": "River",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/prairie-material/04-gate.jpg",
+          "thumb": "img/prairie-material/04-gate-t.jpg",
+          "caption": "Gate",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/prairie-material/05-conveyor-a.jpg",
+          "thumb": "img/prairie-material/05-conveyor-a-t.jpg",
+          "caption": "Conveyor a",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/prairie-material/06-film-along-the-line.jpg",
+          "thumb": "img/prairie-material/06-film-along-the-line-t.jpg",
+          "caption": "In the film: along the line",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022); NAIP aerial (2019); Wikimedia Commons photo (CC BY, 2022)"
+    },
+    {
+      "slug": "ohio-feeder",
+      "name": "Ohio Street feeder",
+      "kind": "rail",
+      "film": "hp",
+      "status": "Exists",
+      "where": "The Kennedy at Milwaukee Ave to Orleans St, River West",
+      "line": "The expressway ramp over the old rail yard, the river and Kingsbury St; the CrossTowner's north portal opens under its west end.",
+      "stills": [
+        {
+          "src": "img/ohio-feeder/02-cut-aerial-after.jpg",
+          "thumb": "img/ohio-feeder/02-cut-aerial-after-t.jpg",
+          "caption": "Cut aerial after",
+          "w": 1000,
+          "h": 530
+        },
+        {
+          "src": "img/ohio-feeder/03-bents-from-southwest.jpg",
+          "thumb": "img/ohio-feeder/03-bents-from-southwest-t.jpg",
+          "caption": "Bents from southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/ohio-feeder/04-halsted-bridge-street-level.jpg",
+          "thumb": "img/ohio-feeder/04-halsted-bridge-street-level-t.jpg",
+          "caption": "Halsted bridge street level",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/ohio-feeder/05-in-the-cut-under-halsted.jpg",
+          "thumb": "img/ohio-feeder/05-in-the-cut-under-halsted-t.jpg",
+          "caption": "In the cut under halsted",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/ohio-feeder/06-hero-217s-after.jpg",
+          "thumb": "img/ohio-feeder/06-hero-217s-after-t.jpg",
+          "caption": "Hero 217s after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/ohio-feeder/01-from-north.jpg",
+          "thumb": "img/ohio-feeder/01-from-north-t.jpg",
+          "caption": "From the north, past Bally's planned riverfront park",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022)"
+    },
+    {
+      "slug": "low-line",
+      "name": "The Low Line",
+      "kind": "rail",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Kinzie St to Chicago Ave beside the North Branch, River West",
+      "line": "The disused street-level industrial track the CrossTowner rides from its north portal to Chicago/Halsted.",
+      "stills": [
+        {
+          "src": "img/low-line/01-aerial-south-over-portal-and-feeder.jpg",
+          "thumb": "img/low-line/01-aerial-south-over-portal-and-feeder-t.jpg",
+          "caption": "Aerial south over portal and feeder",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/low-line/02-aerial-south-after.jpg",
+          "thumb": "img/low-line/02-aerial-south-after-t.jpg",
+          "caption": "Aerial south after",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/low-line/03-junction.jpg",
+          "thumb": "img/low-line/03-junction-t.jpg",
+          "caption": "Junction",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/low-line/04-grand-ave-crossing.jpg",
+          "thumb": "img/low-line/04-grand-ave-crossing-t.jpg",
+          "caption": "Grand ave crossing",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "sources": "OSM; Cook County LiDAR (2022)"
+    },
+    {
+      "slug": "crosstowner-train",
+      "name": "CrossTowner train",
+      "kind": "trains",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "Metra's Stadler FLIRT battery train, in CrossTowner livery",
+      "line": "The four-car single-deck train the film's cab rides in, from Stadler's data sheet for Metra's FLIRT, without its PowerPack.",
+      "stills": [
+        {
+          "src": "img/crosstowner-train/01-aerial.jpg",
+          "thumb": "img/crosstowner-train/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/crosstowner-train/02-front34.jpg",
+          "thumb": "img/crosstowner-train/02-front34-t.jpg",
+          "caption": "Front34",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/crosstowner-train/03-cab-side.jpg",
+          "thumb": "img/crosstowner-train/03-cab-side-t.jpg",
+          "caption": "Cab side",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/crosstowner-train/04-front.jpg",
+          "thumb": "img/crosstowner-train/04-front-t.jpg",
+          "caption": "Front",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/crosstowner-train/05-rear34.jpg",
+          "thumb": "img/crosstowner-train/05-rear34-t.jpg",
+          "caption": "Rear34",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/crosstowner-train/06-front34-night.jpg",
+          "thumb": "img/crosstowner-train/06-front34-night-t.jpg",
+          "caption": "Front34 night",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "crosstowner-train.glb",
+      "glbBytes": 1437116,
+      "triangles": 24388,
+      "materials": 21,
+      "sources": "Stadler data sheet for Metra's FLIRT BEMU; photos at APTA EXPO (2026)"
+    },
+    {
+      "slug": "kiss-train",
+      "name": "CrossTowner double-decker",
+      "kind": "trains",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "A four-car Stadler KISS, in CrossTowner livery",
+      "line": "The double-deck train on the film's other tracks, adapted from a Caltrain KISS model with a reworked nose and new paint.",
+      "stills": [
+        {
+          "src": "img/kiss-train/01-kiss-train.jpg",
+          "thumb": "img/kiss-train/01-kiss-train-t.jpg",
+          "caption": "Kiss train",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "kiss-train.glb",
+      "glbBytes": 16871508,
+      "triangles": 557036,
+      "materials": 95,
+      "sources": "A Caltrain Stadler KISS model (adapted)",
+      "credit": "Made with Michael McLean.",
+      "license": ""
+    },
+    {
+      "slug": "flirt-powerpack",
+      "name": "FLIRT PowerPack",
+      "kind": "trains",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "The battery module of Metra's Stadler FLIRT battery train",
+      "line": "The short battery car between the FLIRT's intermediate cars, on its two bogies. Not in the film's train.",
+      "stills": [
+        {
+          "src": "img/flirt-powerpack/01-powerpack-alone.jpg",
+          "thumb": "img/flirt-powerpack/01-powerpack-alone-t.jpg",
+          "caption": "Powerpack alone",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/flirt-powerpack/02-flirt-powerpack.jpg",
+          "thumb": "img/flirt-powerpack/02-flirt-powerpack-t.jpg",
+          "caption": "Flirt powerpack",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "flirt-powerpack.glb",
+      "glbBytes": 133032,
+      "triangles": 1410,
+      "materials": 6,
+      "sources": "Stadler data sheet for Metra's FLIRT BEMU"
+    },
+    {
+      "slug": "chicago-700w",
+      "name": "Freedom Center North (700 W Chicago Ave)",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Existing",
+      "where": "700-756 W Chicago Ave, between the North Branch and Halsted St",
+      "line": "The Chicago Tribune's 2002 north wing of its Freedom Center printing plant: a brick box with a tall block along Chicago Ave and an empty truck court on the north; disused. Heights from the 2022 LiDAR; window spacing, doors and rooftop units assumed.",
+      "stills": [
+        {
+          "src": "img/chicago-700w/01-aerial.jpg",
+          "thumb": "img/chicago-700w/01-aerial-t.jpg",
+          "caption": "Aerial from the northeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-700w/02-street-east.jpg",
+          "thumb": "img/chicago-700w/02-street-east-t.jpg",
+          "caption": "Street, from the east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-700w/03-truck-court.jpg",
+          "thumb": "img/chicago-700w/03-truck-court-t.jpg",
+          "caption": "The truck court",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-700w/04-tall-block.jpg",
+          "thumb": "img/chicago-700w/04-tall-block-t.jpg",
+          "caption": "The tall block's east face",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-700w/05-film-219s.jpg",
+          "thumb": "img/chicago-700w/05-film-219s-t.jpg",
+          "caption": "In the film: 219s",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "chicago-700w.glb",
+      "glbBytes": 166108,
+      "triangles": 878,
+      "materials": 12,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons (Sea Cow, CC BY-SA 4.0)"
+    }
+  ]
+}

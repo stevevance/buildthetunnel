@@ -47,7 +47,7 @@ function wordmark(THREE, width) {
   return g;
 }
 
-export function buildKiss({ THREE, sign = "X1 South Chicago", wire = 5.7, lit = false, formation = KISS_FORMATION }) {
+export function buildKiss({ THREE, sign = "X1 South Chicago", wire = 5.7, lit = false, layout = false, formation = KISS_FORMATION }) {
   const total = formation.reduce((s, c) => s + c.pitch, 0);
   const [service, ...rest] = sign.split(" ");
   const train = new THREE.Group();
@@ -93,6 +93,9 @@ export function buildKiss({ THREE, sign = "X1 South Chicago", wire = 5.7, lit = 
     if (!copies.has(o.material)) { const m = o.material.clone(); m.emissive = new THREE.Color(0xffe7bf); m.emissiveIntensity = 0.35; copies.set(o.material, m); }
     o.material = copies.get(o.material);
   });
+  // `layout: true` strings the cars out along -z, nose at z = 0, for a train on its own (the GLB, the views); otherwise
+  // every car stands at the origin and the caller places it from userData (the film: see placeTrain in cab-ride.js)
+  if (layout) train.children.forEach((car) => { car.position.z = -(car.userData.from + car.userData.len / 2); });
   train.userData = { len: total, kind: "kiss" };
   return train;
 }

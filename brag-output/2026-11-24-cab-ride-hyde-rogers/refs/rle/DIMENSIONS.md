@@ -26,6 +26,7 @@ Read 2026-11-28 from the three PDFs in `SOURCES.md`. Machine-readable copy: `dim
 | Deck width at stations | about 52.4 ft (16.0 m) | FEIS1 (35.14 + 2 x 8.65); FEIS2 p52 labels 52'-0" | measured, and labeled in 2015 |
 | Deck width between stations | about 30.3 ft (9.2 m) | FEIS1; FEIS2 p49 labels 30'-0" (85 ft and 75 ft girder spans) and p50 labels 30'-4" (120 ft through-plate girder) | measured, and labeled in 2015 |
 | Platform height above TOR | **not shown** in any set | | |
+| **Platform length and width** | **520 ft (158.5 m) long, 26 ft (7.92 m) wide, island platforms at all four stations** (130th has an additional platform). **But the stations are side-platform stations** (Steven, 2026-11-28: "none of the stations have islands, though. they are all side platform stations"), so only the 520 ft length is used; "built to accommodate ten-car trains" | FEIS Appendix E, Description of Alternatives, 1 of 2, section 3.3 "Stations and Parking" (`CTA_RLE_FEIS_20220805_AppE_DescriptOfAlts_1of2.pdf`, in private/) | labeled (text). Fetched 2026-11-28 at Steven's pointer |
 | Station pier (2015) | cap 50'-0" (15.2 m) wide on two 6'-0" columns; stairs and elevator rise up the middle | FEIS2 p52 | labeled |
 | Typical pier (2015) | 85 ft or 75 ft spans: cap 25'-0" x ±6'-0" on an 8'-0" column, superstructure ±7'-6" from TOR to soffit. 120 ft spans: cap 37'-0" x ±11'-0" on a 12'-0" column | FEIS2 p49, p50 | labeled |
 | Spans over streets (2015) | **85 ft:** W. 103rd, Wentworth, Perry, **Michigan Ave**, Indiana. **75 ft:** 101st, 107th, 109th, **111th**, Prairie. **120 ft through-plate girder:** 115th, 116th | FEIS2 p49, p50 | labeled |
@@ -103,12 +104,36 @@ Sheets: FEIS1 CT-1028 p29, **CT-1029 p30**, **CT-1030 p31** (34x22 sheets at 1 i
 | TOR above existing ground, station (287+00 to 293+40) | 4.8-7.1 ft (**1.46-2.15 m**); TOR 12.26-13.11 | FEIS1 CT-1030 p31 | labeled (profile) |
 | 130th St road surface above TOR | about 19.2 ft (5.9 m): the ground profile reaches 31.4 on the overpass, against TOR 12.17 | FEIS1 CT-1029 p30 | labeled (profile) |
 | Tracks | **Three:** Yard Lead (west), Track 1 (SB) and Track 2 (NB), 13'-0" apart from about 268+00 to 281+00. Track 2 swings east to 35'-2" from Track 1 (48'-2" from the yard lead) by 286+00 and holds that to the end | FEIS1 CT-1028 to CT-1030 | measured |
-| Platform | island between Track 1 and Track 2 (35.14 ft, 10.71 m); ends not drawn. The full-spread zone is about 286+00 to 293+40 (740 ft, 226 m) | FEIS1 CT-1030 p31 | inferred |
-| Yard lead | 13.0 ft (3.96 m) west of Track 1. It runs on past the station to the yard (matchline M-M, CT-1038), so it is not a stub | FEIS1 CT-1030 p31 | measured |
+| Platform | 2022 sheets: island between Track 1 and Track 2 (35.14 ft, 10.71 m); ends not drawn; full-spread zone about 286+00 to 293+40 (740 ft, 226 m). **Modelled (v4): two side platforms, 520 ft (158.5 m) x 4.4 m, outside Tracks 1 and 2 kept 13'-0" apart, edges 1.55 m from the track centres; from about 284+89 to 290+09 (model t -259.5 to -101.0), ending at a stub-end concourse across the track ends** (Steven, 2026-11-28: "130th has side platforms and a stub end track"; CTA's 2026 renderings) | FEIS1 CT-1030 p31; Steven 2026-11-28; CTA VIS01, Jan 2026 site plan and aerial | inferred |
+| Yard lead | 13.0 ft (3.96 m) west of Track 1. It ends at the station's south end with the other two tracks (about 293+20 to 293+50); it does **not** run on to a yard: CT-1038 (FEIS1 p39) shows no track at all, only Altgeld Gardens, S Greenwood Ave, E 132nd St, a bus loop and the May 2021 "130th Station Parking Garage", and matchline M-M is the station's street side (corrected 2026-11-28; an earlier reading said it ran on to the yard). The 2026 renderings show no third track beside the station, so v4 ends it in a bumper 6 m north of the west platform (assumed) | FEIS1 CT-1030 p31, CT-1038 p39 | measured; end assumed |
 | Crossovers | a set between the yard lead, Track 1 and Track 2 at about 278+80 to 284+40, just south of the 130th St overpass | FEIS1 CT-1029 p30 | read from plan |
-| Track ends | the Track 2 profile ends at about 293+40, near the E. 132nd St curve. No bumpers or tail tracks are labeled | FEIS1 CT-1030 p31 | read |
+| Track ends | 2022: all three lines end at about 293+20 to 293+50, near the E. 132nd St curve; no bumpers or tail tracks labeled. **2026 design (modelled, v4): stub ends with bumpers at the entrance block's north face, under the closed section, about 290+08 (rail ends; model t -101.2) with the bumper heads at about 289+99 (t -103.8); nothing beside the stationhouse.** VIS01 and the January 2026 aerial show lawn and trees east of the closed section and no track beside the stationhouse; the site plan's track strip ends at the building's north end (Steven, 2026-11-28). **Unresolved (2026-11-28, v5): the January 2026 site plan, georeferenced to OpenStreetMap's streets through its board inset (Greenwood Ave's junctions with E 130th Pl and E 132nd St, the E 132nd St curve, Greenwood's nearest point to the tracks; residuals 3.4 m or less, 0.313 m per inset pixel, 0.106 m per site-plan pixel), puts the track hatching's end at about 285+61 (t -237), the platforms' end and the station building's north face at about 286+83 (t -200), the building's south end at about 289+52 (t -118), and the main walk across Greenwood at about 286+73 (t -203), at the middle of the park's lawn. That is about 100-135 m north of v4 and about 235 m north of CT-1030 (whose own E 132nd St curve puts its ends at t +24 to +32, against t -6 to +3 by the overpass); the model stays at v4 until it is settled (NOTES.md, RLE 130th v5)** | FEIS1 CT-1030 p31; CTA 2026 renderings; CTA Jan 2026 board (site plan and inset), OSM | read; position estimated from the renderings; 2026 site plan measured, not adopted |
 | Station area (green, ground) | 287+00 to 293+57, about 657 x 101 ft (200 x 31 m), covering all three tracks. SEA: 287+27 to 293+57, 630 x 107 ft | FEIS1 CT-1030 p31; SEA CT-1030 p31 | measured |
 | Parking | FEIS: "130th Station Surface Parking Lot", north of the station (CT-1029, CT-1037). SEA: an Altgeld Gardens parking garage | FEIS1, SEA CT-1037/CT-1038 | read from plan |
+
+## Platform length check (2026-11-28)
+
+Steven asked for 520 ft platforms, measured against the drawings, then said all four stations are **side platforms**
+(Steven, 2026-11-28). The FEIS Appendix E text ("All stations would have island platforms, 26 feet wide and 520 feet
+long") is out of date on the platform type; its 520 ft length is kept. Note the conflict: the 2022 plan sheets still
+spread the track centres to 35.14 ft at every station, which is the island geometry (side platforms would normally
+keep the 13 ft centres). Either the current design narrowed the tracks again, or the side platforms sit outside spread
+tracks; no current drawing settles it.
+
+Measured from FEIS1's vector track centrelines (each track CL found as the middle of its 3.4 pt rail pair; 72 pt = 100 ft;
+separation within 0.1 ft of 35.14 ft counts as full spread). ±10 ft on the ends.
+
+| Station | Full-spread zone | Length | Footprints (2022 sheets) | Limits on a platform | 520 ft platform (as modelled) |
+|---|---|---|---|---|---|
+| 103rd (CT-1007 p8, CT-1008 p9) | 60+75 to 68+40 (taper begins at about 60+30 and 68+90, 34.4 ft) | 765 ft | stationhouse 62+28 to 63+64; auxiliary 65+28 to 66+05; together 377 ft | none inside the spread zone | 61+90 to 67+10, straddling W 103rd St (64+63); x -83.25 to 75.25 |
+| 111th (CT-1012 p13, CT-1013 p14) | 107+00 (and north, CT-1011) to about 117+50; the line curves on p14, so the south end is ±50 ft | about 1,050 ft | auxiliary 111+89 to 112+49 (between the tracks); stationhouse 116+12 to 117+23; together 534 ft | scissors crossover 108+31 to 110+75; 111th St about 118+00 to 118+40 | 111+92 to 117+12, north of 111th St, 2.2 to 8.3 ft beyond the 534 ft entrance span at the north end; x -91.3 to 67.2 |
+| Michigan (CT-1017 p18, CT-1018 p19) | 160+70 to 181+60 for the two outer tracks | 2,090 ft | stationhouse 163+89 to 165+25; auxiliary 166+59 to 167+74; together 385 ft | **a centre pocket track** between the spread tracks from a stub at about 167+65 south to about 181+60, joined to Track 1 by a turnout at 167+70 to 168+80 (new: not in the earlier table); the tracks converge 181+60 to 187+00 (CT-1019 p20) | 161+28 to 166+48 (690 ft available north of the pocket track), straddling Michigan Ave (164+90 to 165+80); x -84 to 74.5 |
+| 130th (CT-1030 p31) | 286+00 to 293+40 (from the earlier reading; not re-measured, the 1 in = 50 ft sheet's linework didn't parse the same way) | 740 ft | station area 287+00 to 293+57 (657 ft) | yard lead 13 ft west of Track 1 throughout; track ends 293+40 (2022) | 284+89 to 290+09, side platforms on 13 ft centres, stub end with bumpers at 290+08 (v4, Steven 2026-11-28; see NOTES.md) |
+
+All three aerial stations' spread zones are longer than 520 ft, so the drawings don't contradict the length. Width:
+35.14 ft centres minus 2 x 5'-7" is 23.9 ft, not the FEIS text's 26 ft, so 26 ft islands would not fit the 2022 spread
+either (another sign the text and the sheets are from different design stages). Not relevant now that the platforms are
+side platforms (4.4 m, 14.4 ft, as before).
 
 ## How the 2022 drawings may differ from the 2026 renderings
 
@@ -121,8 +146,10 @@ I looked at one 2026 aerial or street view per station (`private/crops/rendering
 
 ## Not found (would need other documents)
 
-- Platform ends and length, and platform height above TOR.
+- Platform ends (where each 520 ft platform starts) and platform height above TOR. (Ends as modelled: see "Platform length check".) (Length: see the table, from FEIS App. E.)
 - Pier and bent stationing for the 2022 design. FEIS2 p36-p44 has 2015 "all alternatives pier locations" as scanned sheets, which I didn't read.
 - Curve radii.
 - Where Michigan's island zone ends to the south (CT-1019).
 - The offset to the UPRR tracks: no 2022 dimension, only the 2015 50 ft clearance rule.
+
+- 130th position accepted (Steven, 2026-11-28): bumper heads 289+99, side platforms 284+89 to 290+09 (model v7), not moved to CT-1030 or the 2026 site plan.

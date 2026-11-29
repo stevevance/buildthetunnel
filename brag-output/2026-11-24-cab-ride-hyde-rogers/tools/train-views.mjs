@@ -1,8 +1,8 @@
 // Pictures of the CrossTowner train (assets/crosstowner-train.js) on its own, from set viewpoints (see VIEWS in
 // tools/train-views.html), as PNGs:
-//   node tools/train-views.mjs <out-dir> [front34 front side aerial rear34 pack cab top34] [--lit] [--bemu] [--kiss]
+//   node tools/train-views.mjs <out-dir> [front34 front side aerial rear34 pack cab top34 q1 q2 q3 q4] [--lit] [--bemu] [--kiss]
 // (--bemu: with the PowerPack, assets/flirt-powerpack.js, put back between the intermediate cars; --kiss: the
-// CrossTowner double-decker, assets/kiss-train/, instead)
+// CrossTowner double-decker, assets/kiss-train/, instead; q1-q4: the train in quarters, side on: one car each of the double-decker)
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

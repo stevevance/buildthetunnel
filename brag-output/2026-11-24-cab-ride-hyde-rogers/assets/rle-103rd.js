@@ -49,7 +49,8 @@
 //     UP.
 //
 // Assumed (in no drawing): the platform height (1.07 m, the 7000-series floor), width (4.4 m, so that the deck comes to the
-// drawings' 16 m) and length (128 m, fitted to the 2025 aerial); the platform edge 1.55 m from the track centre (the 2015
+// drawings' 16 m) and length (520 ft, 158.5 m, the FEIS length: the 2025 aerial's 128 m stretched 15.25 m at each end, 61+90 to
+// 67+10, inside the 2022 sheets' spread track centres, 60+75 to 68+40); the platform edge 1.55 m from the track centre (the 2015
 // island section's 5'-7" would leave a 28 cm gap to a 7000-series car); the canopies'
 // extent and height; the positions of the piers that no rendering shows (all but the three nearest 103rd); the piers' sizes (after the 2015 sections); the towers',
 // stairs' and stationhouse's sizes; the plaza layout and furniture; the streets' widths. The park-and-ride lot is not drawn.
@@ -95,11 +96,11 @@ const PW = 4.4, DECKW = 2 * (EDGE + PW) + 0.04;                  // side platfor
 const PLAT_H = 1.07;
 const EDGE_BEAM = 1.15;                                          // the wide deck's edge beams, below its top (kit default)
 const GRID = "400 W | 10300 S";                                  // the platform signs' address line
-const P_N = -68, P_S = 60;                                       // the platforms' ends (v)
+const P_N = -83.25, P_S = 75.25;                                 // the platforms' ends (v): 520 ft (158.5 m), 61+90 to 67+10
 // the piers: the 85 ft span over 103rd centred on the street; the station's spans; then 85 ft spans to the ends
-const PIERS_ST = [-72, -47, -22, 13, 37, 62];
-const PIERS = [-174, -140, -106, ...PIERS_ST, 96, 130, 164, 198];
-const D_N = -72, D_S = 62;                                       // the wide station deck's ends (on piers)
+const PIERS_ST = [-86, -54, -22, 13, 35, 57, 78];
+const PIERS = [-174, -140, -112, ...PIERS_ST, 104, 130, 164, 198];
+const D_N = -86, D_S = 78;                                       // the wide station deck's ends (on piers)
 const ST = { u0: -13.9, u1: -1.5, v0: -38, v1: -23.5, h: 4.4 }; // the stationhouse
 const UP_TRACKS = [20.6, 24.6];                                  // the Union Pacific's track centres (u)
 const EGG = [-19.8, -11.6];                                      // S Eggleston Ave's curbs (u)
@@ -303,6 +304,9 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN }) {
   for (const [u, v, i] of [[-24, -30, 2], [-10.6, 52, 3], [12.6, -40, 4], [12.6, 36, 5], [-30, -14, 6], [-31, 14, 7],
     [30, -16, 8], [-24, 60, 9], [-36, -40, 11]]) T.push({ u, v, height: 8 + (i % 3) * 1.2, crown: 2.6 + (i % 2) * 0.7, seed: 40 + i });
   put(K.trees(T.map(({ u, v, ...t }) => ({ x: u, z: v, ...t }))), 0, 0, 0);
+  // tree grates (2026-11-28: no tree stands on bare paving): Eggleston's street trees in its west sidewalk, the plazas' on the pavers
+  { const gg = new THREE.BoxGeometry(1.5, 0.065, 1.5), gm = new THREE.MeshStandardMaterial({ color: 0x3b3b3a, roughness: 0.9 }); gm.name = "treeGrate";
+    for (const t of T) if ((t.u > EGG[0] - 3.2 && t.u < EGG[0]) || (t.u > plazaU0 && t.u < plazaU1 && Math.abs(t.v) > 10.2)) put(new THREE.Mesh(gg, gm), t.u, 0.0325, t.v); }
   // people: on the platforms, in the plazas, at the stops
   for (const s of SIDES) put(K.crowd({ n: 14, width: 80, depth: 2.6, seed: s > 0 ? 11 : 12, walkers: 0.3 }), s * (EDGE + 2.0), surf(-10), -14, side(s));
   put(K.crowd({ n: 14, width: 16, depth: 9, seed: 21, walkers: 0.6 }), 0, 0, -16);

@@ -37,7 +37,8 @@ IP=$(doctl compute droplet create "$NAME" --size "$SIZE" --region "$REGION" --im
   --ssh-keys "$KEY" --wait --format PublicIPv4 --no-header)
 PRICE=$(doctl compute size list --output json | python3 -c "import json,sys; print(next(s['price_hourly'] for s in json.load(sys.stdin) if s['slug'] == '$SIZE'))" 2>/dev/null || echo 0)
 cost() { python3 -c "print(f'about \${$PRICE * ($(date +%s) - $STARTED) / 3600:.2f}')"; }
-trap 'echo "Destroying $NAME after $(elapsed) ($(cost) at \$$PRICE/hr)"; doctl compute droplet delete -f "$NAME"' EXIT
+# KEEP=1 keeps the droplet after a successful run (it still bills: delete it with the command printed); errors always destroy it
+trap 'rc=$?; if [ "${KEEP:-0}" = 1 ] && [ $rc = 0 ]; then echo "Keeping $NAME after $(elapsed) ($(cost) so far, \$$PRICE/hr): doctl compute droplet delete -f $NAME"; else echo "Destroying $NAME after $(elapsed) ($(cost) at \$$PRICE/hr)"; doctl compute droplet delete -f "$NAME"; fi' EXIT
 echo "  $IP"
 echo "Waiting for it to boot..."
 waited=0

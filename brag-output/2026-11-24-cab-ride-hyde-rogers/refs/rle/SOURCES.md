@@ -25,3 +25,5 @@ licensed, so kept in `private/bsky-acannon-2026-11-20/` and not to be committed 
 
 The column's 2.4 m diameter is assumed (the brief's reading of the photos; nothing in them gives an absolute scale); every other size is scaled from it.
 The white wrap and the reddish lower band are temporary finishes and were not modeled.
+
+| private/CTA_RLE_FEIS_20220805_AppE_DescriptOfAlts_1of2.pdf, _2of2.pdf | https://www.transitchicago.com/assets/1/6/CTA_RLE_FEIS_20220805_AppE_DescriptOfAlts_1of2.pdf (and 2of2) | CTA / FTA | public document | August 5, 2022 | FEIS Appendix E, Description of Alternatives | Platform length and width (520 ft by 26 ft, island, ten-car trains), section 3.3 |

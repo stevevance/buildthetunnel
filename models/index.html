@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cab ride models | Build the Tunnel</title>
+<meta name="description" content="The stations, buildings, rail structures and trains modeled for the CrossTowner cab ride films, with stills, 3D viewers and GLB downloads.">
+<link rel="canonical" href="https://tunnel.stevevance.net/models/">
+<link rel="icon" href="../favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Build the Tunnel">
+<meta property="og:title" content="Cab ride models">
+<meta property="og:description" content="The stations, buildings, rail structures and trains modeled for the CrossTowner cab ride films, with stills and 3D files.">
+<meta property="og:url" content="https://tunnel.stevevance.net/models/">
+<meta property="og:image" content="https://tunnel.stevevance.net/models/img/project-1901/02-aerial-from-southwest-after.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+<style>
+  :root {
+    --crcl: #0b7285; --crcl-dark: #095c6c; --gain: #f4a300; --ink: #1c2427;
+    --muted: #5b6569; --line: #d7dee2; --tint: #eef5f6; --paper: #f6f8f9;
+  }
+  body { color: var(--ink); background: #fff; padding-bottom: 3rem; }
+  a { color: var(--crcl-dark); }
+  .bg-crcl { background: var(--crcl) !important; }
+  .site-header h1 { letter-spacing: -.01em; }
+  :focus-visible { outline: 3px solid var(--gain); outline-offset: 2px; }
+  .btn:focus-visible { outline: 3px solid var(--gain); outline-offset: 2px; box-shadow: none; }
+  .btn-crcl { background: var(--crcl); border-color: var(--crcl); color: #fff; }
+  .btn-crcl:hover, .btn-crcl:focus { background: var(--crcl-dark); border-color: var(--crcl-dark); color: #fff; }
+  .btn-outline-crcl { border-color: var(--crcl); color: var(--crcl); }
+  .btn-outline-crcl:hover, .btn-outline-crcl:focus { background: var(--crcl); color: #fff; }
+
+  main { max-width: 1240px; }
+  .intro { max-width: 760px; }
+  .group-nav { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: .9rem 0 0; }
+  .group-link { font-size: .88rem; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; background: #fff; }
+  .group-link:hover, .group-link:focus { border-color: var(--crcl); background: var(--tint); }
+
+  .group { margin-top: 2.2rem; scroll-margin-top: 1rem; }
+  .group h2 { color: var(--crcl); font-size: 1.3rem; font-weight: 700; margin: 0 0 .9rem; }
+  .group-n { font-size: .8rem; font-weight: 600; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; vertical-align: middle; }
+  .cards-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
+  .mc { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; }
+  .mc:hover, .mc:focus { border-color: var(--crcl); background: var(--tint); color: inherit; }
+  .mc-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper); display: block; }
+  .mc-body { display: flex; flex-direction: column; gap: .25rem; padding: .7rem .85rem .85rem; min-width: 0; }
+  .mc-chips { display: flex; gap: .35rem; flex-wrap: wrap; }
+  .mc-name { font-weight: 700; color: var(--crcl); font-size: 1.05rem; line-height: 1.25; margin-top: .1rem; }
+  .mc-line { font-size: .88rem; color: #424a4d; }
+  .mc-where { font-size: .8rem; color: var(--muted); }
+  .mc-counts { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .mc-film { font-size: .76rem; color: var(--muted); font-style: italic; margin: 0; }
+
+  .chip { display: inline-block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; border-radius: 999px; padding: 1px 8px; border: 1px solid transparent; }
+  .st-exists { background: #e7eef0; color: #33464c; border-color: #cfdade; }
+  .st-proposed { background: #fff3d6; color: #7a5200; border-color: #f4d58a; }
+  .st-building { background: #ffe4cc; color: #8a4300; border-color: #f2bf8f; }
+  .chip-3d { background: var(--crcl); color: #fff; }
+
+  /* the opened card */
+  .model-dialog { width: min(1080px, 100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 12px; box-shadow: 0 18px 60px rgba(0, 0, 0, .35); color: var(--ink); }
+  .model-dialog::backdrop { background: rgba(12, 22, 26, .6); }
+  .model-body { padding: 1.1rem 1.25rem 1.4rem; }
+  .md-head { display: flex; align-items: flex-start; gap: 1rem; justify-content: space-between; }
+  .md-title h2 { font-size: 1.5rem; font-weight: 700; color: var(--crcl); margin: .3rem 0 .15rem; text-wrap: balance; }
+  .md-where { margin: 0; font-size: .92rem; }
+  .md-line { max-width: 72ch; margin: .8rem 0 .3rem; }
+  .md-sources { font-size: .82rem; color: var(--muted); max-width: 90ch; margin: 0 0 .9rem; }
+  .viewer { position: relative; aspect-ratio: 16 / 9; max-height: 62vh; width: 100%; background: linear-gradient(#f3f6f7, #dfe7ea); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
+  .viewer-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
+  .viewer-load { position: relative; }
+  .viewer-msg { margin: 0; color: var(--muted); font-size: .95rem; position: relative; }
+  .mv { width: 100%; height: 100%; --poster-color: transparent; }
+  .mv-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0, 0, 0, .08); }
+  .mv-progress span { display: block; height: 100%; width: 0; background: var(--crcl); transition: width .2s; }
+  .dl { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: .8rem 0 0; }
+  .lic { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 0 .4rem; }
+  .md-h { font-size: 1.05rem; font-weight: 700; color: var(--crcl); margin: 1.4rem 0 .6rem; }
+  .stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .9rem; }
+  .still { margin: 0; min-width: 0; }
+  .still img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); display: block; }
+  .still figcaption { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
+  .no-glb { margin: .2rem 0 0; }
+
+  .page-notes { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); max-width: 860px; }
+  @media (max-width: 560px) {
+    .model-dialog { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
+    .model-body { padding: .9rem 1rem 1.2rem; }
+    .stills { grid-template-columns: 1fr; }
+    .viewer { aspect-ratio: 4 / 3; }
+  }
+  @media (prefers-reduced-motion: reduce) { .mv-progress span { transition: none; } }
+</style>
+<script type="module" src="app.js"></script>
+</head>
+<body>
+
+<header class="site-header bg-crcl text-white px-3 py-2">
+  <h1 class="h5 mb-0">Cab ride models</h1>
+  <p class="small opacity-75 mb-0">The stations, buildings, rail structures and trains modeled for the CrossTowner cab ride films.</p>
+  <nav class="small mt-2 d-flex flex-wrap column-gap-3 row-gap-1" aria-label="Site">
+    <a href="../" class="text-white text-decoration-none opacity-75">Home</a>
+    <a href="../planner/" class="text-white text-decoration-none opacity-75">Trip planner</a>
+    <a href="../popular.html" class="text-white text-decoration-none opacity-75">Popular trips</a>
+    <a href="../analysis.html" class="text-white text-decoration-none opacity-75">Analysis</a>
+    <a href="../videos.html" class="text-white text-decoration-none opacity-75">Videos</a>
+    <a href="./" class="text-white text-decoration-none fw-semibold" style="border-bottom:2px solid #fff;padding-bottom:1px" aria-current="page">Models</a>
+    <a href="../signup.html" class="text-white text-decoration-none opacity-75">Get updates</a>
+  </nav>
+</header>
+
+<main class="container-fluid px-3 mt-3">
+  <div class="intro">
+    <p class="mb-1">Every model here was built for the <a href="../cabride/">cab ride from Hyde Park to Rogers Park</a>,
+    or alongside it. Stations, buildings and trains that are proposed are drawn as their public plans and renderings show them.</p>
+    <p class="small text-secondary mb-0" id="summary">Loading the models…</p>
+  </div>
+  <nav class="group-nav" id="group-nav" aria-label="Kinds of model"></nav>
+  <div id="groups"></div>
+
+  <footer class="page-notes small text-secondary">
+    <p class="mb-1">Models and images by Steven Vance, dedicated to the public domain under
+      <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="noopener">CC0 1.0</a>.</p>
+    <p class="mb-1">Map data &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap contributors</a>.</p>
+    <p class="mb-0">Proposed buildings and stations are interpretations of public drawings and renderings, not official designs.</p>
+  </footer>
+</main>
+
+<dialog class="model-dialog" id="model-dialog" aria-labelledby="model-title">
+  <div class="model-body" id="model-body"></div>
+</dialog>
+
+</body>
+</html>

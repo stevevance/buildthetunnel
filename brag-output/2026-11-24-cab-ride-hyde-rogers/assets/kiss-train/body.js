@@ -424,7 +424,7 @@ const sideLayouts = {
   G: { entry: [-5.32, 5.32], raised: [-8.48, 8.48], bank: 0, logos: [10.87], numberEnd: -1, hatch: -10.09 },
   E: { entry: [-5.37, 5.37], raised: [-8.47, 8.47], bank: 0, logos: [10.87], numberEnd: 1, hatch: -10.09 },
   F: { entry: [-6.07, 6.07], raised: [-9.32, 9.32], bank: 0, logos: [7.72], numberEnd: 1, bicycle: true },
-  A: { entry: [-6.57, 4.13], raised: [-9.67, 7.48], bank: -1.22, logos: [-11.00, 6.04], numberEnd: -1 },
+  A: { entry: [-6.57, 4.13], raised: [-9.67, 7.48], bank: -1.22, logos: [-11.93, 6.04], numberEnd: -1 },   // (the wordmark 2.26 m clear of the door, as on B; at -11.00 it covered the door)
 };
 
 const glassTones = {

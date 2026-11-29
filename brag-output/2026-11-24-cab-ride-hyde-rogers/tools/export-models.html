@@ -23,7 +23,7 @@ renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.A
 const MODELS = {
   "crosstowner-train": { make: () => buildCrossTowner({ THREE, layout: true }), cam: [16, 6, 26], look: [0, 2, -25] },
   "flirt-powerpack": { make: () => buildPowerPack({ THREE, bogies: true }), cam: [9, 4.5, 11], look: [0, 2.4, 0] },
-  "kiss-train": { make: () => buildKiss({ THREE }), frame: [0.55, 0.32, 1.0] },   // (from ahead and to the side of its leading cab)
+  "kiss-train": { make: () => buildKiss({ THREE, layout: true }), cam: [10, 4.5, 15], look: [0, 2.0, -22] },   // (from ahead and to the side of its leading cab; the cars strung out along -z, as the FLIRT)
   "ballys-resort": { make: () => buildBallysResort({ THREE }), frame: [-0.9, 0.55, 1.1] },   // (framed on its bounding box, from the south-west)
   "ballys-chicago": { make: () => buildBallys({ THREE, origin: BALLYS_CENTRE }), cam: [-260, 140, 220], look: [0, 20, 0] },
   "obama-center": { make: () => buildObamaCenter({ THREE, origin: OBAMA_CENTRE }), cam: [-250, 150, 250], look: [15, 20, 55] },   // from over Stony Island, south-west of the tower

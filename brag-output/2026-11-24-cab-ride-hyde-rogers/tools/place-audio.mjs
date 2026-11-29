@@ -61,12 +61,9 @@ if (fs.existsSync(path.join(ROOT, "assets/audio/rumble.m4a"))) add("rumble", "ru
 const NOTICE_SEED = 7;
 const rand = (() => { let a = NOTICE_SEED >>> 0; return () => { a = (a + 0x6D2B79F5) >>> 0; let x = Math.imul(a ^ (a >>> 15), 1 | a); x = (x + Math.imul(x ^ (x >>> 7), 61 | x)) ^ x; return ((x ^ (x >>> 14)) >>> 0) / 4294967296; }; })();
 const gaps = [];                                                  // [from, to] in film seconds, filled in below
-// 59th, where the ride opens standing (after the opening shot: first.t in): the welcome, then the doors close
-const first = info.arrivals[0];
-add("prechime0", "prechime.m4a", first.t + 0.2, 2, 0.8);
-add("welcome", "welcome.m4a", first.t + 1.5, 1, 1);
-add("closing0", "closing.m4a", first.t + first.dwell - 2.1, 1, 1);
-add("closechime0", "closechime.m4a", first.t + first.dwell - 1.1, 2, 0.7);
+// 63rd, where the film opens standing (info.arrivals[0]), is seen from the air (the opening chase): nothing plays there.
+// The train pulls out, "Next stop, 59th" plays on the way, and at 59th, where the view has dissolved into the cab, "This
+// is 59th" and then the welcome (since the opening chase, 2026-11-28; before, the film opened at 59th with the welcome).
 info.arrivals.slice(1).forEach(({ t, name, dwell, final }, k) => {
   // "Next stop…" ends just before the train stops, after the doors have closed at the stop before. Where the run is too
   // short for the chime before it as well, it goes without.
@@ -82,6 +79,7 @@ info.arrivals.slice(1).forEach(({ t, name, dwell, final }, k) => {
   if (final) add(`this${i}`, `this${i}.m4a`, t + 0.9, 1, 1);     // the film's last stop (Howard/Clark): "This is…", and the doors stay open
   else if (dwell >= 6) {                                          // a stop shown in full: "This is…", then "Doors closing"
     add(`this${i}`, `this${i}.m4a`, t + 0.9, 1, 1);
+    if (i === 1) add("welcome", "welcome.m4a", t + 0.9 + dur("this1.m4a") + 0.3, 1, 1);   // 59th: "This is an X1 train to Highland Park."
     add(`closing${i}`, "closing.m4a", t + dwell - 3.1, 1, 1);
     add(`closechime${i}`, "closechime.m4a", t + dwell - 2.1, 2, 0.7);
   } else add(`closechime${i}`, "closechime.m4a", t + dwell - 1.6, 2, 0.6);

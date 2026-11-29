@@ -45,7 +45,7 @@ from them:
 |---|---|---|
 | Track spacing | yard lead, Track 1, Track 2 13'-0" (3.96 m) apart; Track 2 swings to 35'-2" (10.71 m) from Track 1, 281+00 to 286+00 | the track centre lines (Track 2's swing as a cosine reverse curve, in 7 m pieces) |
 | Crossovers | 278+80 to 284+40, just south of the overpass | a double crossover Tracks 1-2 at 279+00 to 280+80 and Track 1 to the yard lead at 282+60 to 284+00 (form assumed) |
-| Track ends | 293+40, no bumpers labeled; the yard lead's line ends about 293+05 | bumpers there; Tracks 1 and 2 run past the platform as tail tracks beside the stationhouse |
+| Track ends | 293+40, no bumpers labeled; the yard lead's line ends about 293+05 | v2 and v3: bumpers there, with Tracks 1 and 2 running past the platform as tail tracks beside the stationhouse. Since v4: side platforms and a stub end, the running tracks' bumper heads at about 289+99 (t -103.8, rail ends 290+08) at the entrance block's north face and the yard lead's 6 m north of the west platform, with nothing beside the stationhouse (from the 2026 renderings; see below for the site plan's own reading) |
 | Profile | TOR 12.17 ft north of 287+00, 13.11 at 290+00, 12.26 at 293+00; ground 5.3-8.3 ft | rails 1.59-1.88 m over the model's flat ground, taken as 6.95 ft (the mean from 287+00 to 293+00) |
 | E 130th St overpass | 277+80 to 278+40; road 31.35 ft, 5.85 m over TOR | a deck 18.3 m wide over the three tracks, the road on fill either side (structure assumed) |
 | Position | 466 m from the overpass to the track ends (278+10 to 293+40); 375 m from the diagonal road (about 281+10) | measured from OpenStreetMap's E 130th St (ways 435502180, 773670630) and road 24068369 where they cross the RLE ways; the ends fall 19-30 m north of OSM's bumpers, and the model moves them 24 m north. The line, heading and offsets still follow OSM's RLE ways |
@@ -55,6 +55,18 @@ The site plan on the January 2026 board (`private/130th-site-plan-20260116.png`)
 canopy, the rest under the closed section), then the entrance block and an 82 m stationhouse beside the track strip, the bus
 canopy across the apron (about 13 x 47 m) with the sawtooth bays on its south side. It draws no yard lead beside the
 platform; version 2 keeps the drawings' yard lead and moves the buildings 4 m west for it.
+
+Georeferenced (2026-11-28, for v5) through the same board's inset (`private/130th-site-inset-20260116.png`, which draws the
+site plan's frame among the streets) against OpenStreetMap: control points Greenwood Ave / E 130th Pl (the lawn's north
+leg), Greenwood Ave / E 132nd St, a node on the E 132nd St curve, Greenwood's nearest point to the tracks, and the track
+centre line (across only); a similarity fit, 0.313 m per inset pixel (0.106 m per site-plan pixel, agreeing with the 0.107
+above), rotation under 0.1 degree, residuals 3.4 m or less. Overlay: `~/Desktop/model-previews-2026-11-26/rle-130th/v5-05-siteplan-georef.png`.
+In the model's frame it gives: the track hatching's end t -237 (285+61); the platforms' end and the building's north face
+t -200 (286+83); the building's south end t -118 (289+52); the walk across Greenwood t -203 (286+73); the bus bays t -169
+to -135; the site's new road parallel to the tracks at s -91. That is 100-135 m north of the model (v4/v5) and about 235 m
+north of CT-1030, so it was not adopted: see NOTES.md, "RLE 130th v5".
+The September 29, 2026 Cook County Nearmap survey (viewed by Steven; screenshot in the session) shows the site untouched:
+the lawn, its loop road and the rail corridor, as in March 2026 (`private/nearmap-20260309-vertical-z18.png`).
 
 The renderings were matched by camera (side-by-sides in `~/Desktop/model-previews-2026-11-26/rle-130th/v2-*`): VIS01, VIS02,
 VIS03, the April 2025 aerial and the April 2025 stationhouse view.

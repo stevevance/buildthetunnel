@@ -34,7 +34,7 @@
 // is where planStart would be along the plan, so a point s metres along the straight is D0 + s.
 import { ME_LINE, JOIN_SIGMA, ME_SIDES, UPN_LINE, BROWN_LINE, BROWN_ADDISON } from "./tracks.js";
 import { buildRiverBridge } from "./webster-bridge.js";
-import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB } from "./crosstowner-train.js";
+import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "./crosstowner-train.js";
 import { buildKiss, KISS_LENGTH } from "./kiss-train/index.js";
 import { ballysPlan } from "./ballys-chicago.js";
 import { buildBallysResort } from "./ballys-resort/index.js";
@@ -54,13 +54,14 @@ import { buildNorthMichigan875, northMichigan875Site } from "./875-north-michiga
 import { buildElizabeth410, elizabeth410Site } from "./elizabeth-410.js";
 import { buildMarcey1840, marcey1840Site } from "./marcey-1840.js";
 import { buildSaltShed, saltShedSite } from "./salt-shed.js";
+import { buildChicago700w, chicago700wSite } from "./chicago-700w.js";
 import STREETS from "./streets-named.js";
 import { buildNorthAveYard, northAveYardSite } from "./north-ave-yard.js";
 import { buildNewCity, newCitySite } from "./new-city.js";
 import { buildChicagoBlueEntrance, chicagoBlueEntranceSite, buildBlueLineKiosks, blueLineKiosksSite } from "./chicago-blue-entrance.js";
 import { buildHowardClark, howardClarkSite, HOWARD_CLARK_CENTRE } from "./howard-clark.js";
 import { buildStation63rd, station63rdSite } from "./station-63rd.js";
-import { buildWoodlawnCentral, woodlawnCentralSite } from "./woodlawn-central.js";
+import { buildWoodlawnCentral, woodlawnCentralSite, WOODLAWN_CENTRAL_CENTRE } from "./woodlawn-central.js";
 import { buildLowLine, lowLineSite } from "./low-line.js";
 import { buildOhioFeeder, ohioFeederSite } from "./ohio-feeder.js";
 import { buildProject1901, project1901Site } from "./project-1901.js";
@@ -88,7 +89,7 @@ const JOIN_AFTER_CH = 100;
 const UPN_SHIFT = 2.15;
 export const CLYBOURN = [-87.668152, 41.917096];   // the CrossTowner GTFS's Clybourn stop
 export const ROGERS_PARK = [-87.675533, 42.008999];   // and its Rogers Park stop, the film's last
-export const MAP_PAST_END = 1000;                  // how far past Rogers Park the minimap's plate goes (tools/export-route.mjs)
+export const MAP_PAST_END = 1300;                  // how far past Rogers Park the minimap's plate goes (tools/export-route.mjs): on past Howard/Clark's platforms (about 1,150 m on), where the film ends
 const LOW_LINE = [[-87.651300, 41.897030], [-87.651600, 41.897292], [-87.651881, 41.897507], [-87.652158, 41.897685], [-87.652511, 41.897879],
   [-87.652784, 41.898003], [-87.653160, 41.898151], [-87.653554, 41.898271], [-87.653840, 41.898341], [-87.654482, 41.898476], [-87.655161, 41.898616], [-87.655518, 41.898700], [-87.655794, 41.898772], [-87.656034, 41.898845],
   [-87.656498, 41.899007], [-87.656751, 41.899108], [-87.656997, 41.899214], [-87.657216, 41.899316], [-87.657510, 41.899470], [-87.657769, 41.899619],
@@ -456,9 +457,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // SOUTH_STOPS[0] is still 59th. Position from the CrossTowner GTFS (crosstownerstation-63rd-street); where it stops, below.
   const S63 = stopAt("63rd", -87.590475, 41.780241, "63rd St");
   const CALLS = [S63, ...SOUTH_STOPS, ...ALL, ...NORTH_STOPS, HC]; // every stop in the film, in order
-  // the ones shown in full: 63rd, Union Station, Rogers Park, and Chicago/Halsted, where the train stands while the
-  // camera climbs away from it (shot 2). (59th, no longer the first, is a short stop, as 55th-56th-57th.)
-  const FULL_STOPS = [S63, STN[2], CH, LAST];
+  // the ones shown in full: 59th, Union Station, Rogers Park, and Chicago/Halsted, where the train stands while the
+  // camera climbs away from it (shot 2). (63rd, where the film opens, stands OPEN_STAND under the opening chase: see phases.)
+  const FULL_STOPS = [FIRST, STN[2], CH, LAST];
   let JOIN_D = 0, joinBest = Infinity;                            // where the line meets the UP North's track
   for (let d = 0; d < LENGTH; d += 0.5) {
     const p = path.getPointAt(d / LENGTH);
@@ -514,8 +515,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
   ALL.push(...NORTH_STOPS, ...SOUTH_STOPS);
   // Howard/Clark's side platforms (assets/howard-clark.js) are 106 m long and end at the south abutment of the bridge over
-  // Howard St, 9.1 m short of its centreline (HOWARD_CLARK_CENTRE); the train stops with its nose 3 m short of that end.
-  HC.platTo = pdLL(...HOWARD_CLARK_CENTRE) - 9.1; HC.platFrom = HC.platTo - 106; HC.stop = HC.platTo - 3 - NOSE;
+  // Howard St, 9.1 m short of its centreline (HOWARD_CLARK_CENTRE). The train stops with its nose a car length (the cab
+  // car, 21.6 m) and 3 m short of that end, so the canopy, the station sign and the riders frame the last shot (Steven,
+  // 2026-11-28: "Yes"); its 74.8 m still stand on the platform, 6.6 m from its south end, so every door is on it.
+  HC.platTo = pdLL(...HOWARD_CLARK_CENTRE) - 9.1; HC.platFrom = HC.platTo - 106; HC.stop = HC.platTo - 3 - CONSIST[0].len - NOSE;
   // 63rd's western island (assets/station-63rd.js) runs from 128.5 to 3.6 m south of the GTFS stop; the train stops with
   // its nose 3 m short of the north end, under the island's north stairs, the 63rd St bridge just ahead.
   S63.platTo = S63.d - 3.6; S63.platFrom = S63.d - 128.5; S63.stop = S63.platTo - 3 - NOSE;
@@ -1071,6 +1074,25 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // Ave, 7 storeys each on the corner of Chicago and Halsted, 11.5 and 13.4 m from the line's centre where it keeps to
   // the railroad's strip (RR_STRIP), clear of the platforms (8.6 m)
   const KEPT = [[-87.64805, 41.8958291], [-87.6484805, 41.8961227]].map(([lon, lat]) => lonLat(lon, lat));
+  // Halsted St's real centreline from Erie St to north of the river, [z, x] in local metres, from OSM's Halsted ways
+  // (2026-11-28): the at-grade street (ways 337517720, 990135815, 621300836), the middle of the two one-way carriageways
+  // round the station (464711479/621625478 and the viaduct ways 242897402-621625482), the bascule bridge (24231504) and
+  // the street north of it (624683181, 623095622, 242897403). It is not straight: x -2291 at the south ramp's foot,
+  // -2295 at Chicago Ave, -2301 at the south bank, -2310 at the north ramp's foot. The viaduct follows it (VIA_X), so it
+  // meets city.roads' at-grade Halsted at both ends with no jog, and the buildings beside it clear by themselves: the
+  // nearest, 681-695 N Green (OSM way 210307922; Steven, 2026-11-28), is 9.9 m from it, 1.9 m off the deck's edge, and
+  // Halsted Pointe's paving 10.2 m (an earlier clearHalsted cut both of those and 734 N Halsted back to a deck 6 m west)
+  const HAL_LINE = [[-3241.2, -2290.0], [-3297.8, -2290.6], [-3324.4, -2291.3], [-3397.9, -2293.0], [-3443.5, -2293.9], [-3510.5, -2293.4],
+    [-3557, -2294.5], [-3602.7, -2295.2], [-3650, -2296.2], [-3722, -2300.3], [-3753.9, -2301.3], [-3804, -2303.1], [-3896.8, -2306.5],
+    [-3935, -2307.8], [-4018.4, -2310.5]];
+  const VIA_X = (z) => {
+    if (z >= HAL_LINE[0][0]) return HAL_LINE[0][1];
+    for (let i = 1; i < HAL_LINE.length; i++) if (z >= HAL_LINE[i][0]) {
+      const [z0, x0] = HAL_LINE[i - 1], [z1, x1] = HAL_LINE[i];
+      return x0 + (x1 - x0) * (z - z0) / (z1 - z0);
+    }
+    return HAL_LINE[HAL_LINE.length - 1][1];
+  };
   const MCC_CENTRE = lonLat(-87.6155, 41.8524);
   const skybridge = (b) => {
     if (b.h > 6 || Math.hypot(b.p[0] - MCC_CENTRE.x, b.p[1] - MCC_CENTRE.z) > 400) return false;
@@ -1251,6 +1273,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const ELIZABETH = elizabeth410Site(city.origin);                  // (and 410 N Elizabeth, going up: assets/elizabeth-410.js)
     const MARCEY = marcey1840Site(city.origin);                       // (and 1840 N Marcey, approved: assets/marcey-1840.js)
     const SALT_SHED = saltShedSite(city.origin);                      // (and the Morton Salt shed, now the Salt Shed: assets/salt-shed.js)
+    const CHICAGO_700W = chicago700wSite(city.origin);                // (and the Tribune's Freedom Center North, 700 W Chicago: assets/chicago-700w.js)
     const NORTH_AVE_YARD = northAveYardSite(city.origin);             // (and the UP's yard by North Ave: assets/north-ave-yard.js)
     const NEW_CITY = newCitySite(city.origin);                        // (and NewCity, Halsted and Clybourn: assets/new-city.js)
     const CHI_BLUE = [...chicagoBlueEntranceSite(city.origin), ...blueLineKiosksSite(city.origin)];   // (and the Blue Line's entrance kiosks at Chicago and Grand: assets/chicago-blue-entrance.js)
@@ -1287,6 +1310,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (ELIZABETH.some((r) => inside(cx, cz, r))) return;             // (and 410 N Elizabeth's construction site)
       if (MARCEY.some((r) => inside(cx, cz, r))) return;                // (and 1840 N Marcey's two warehouses)
       if (SALT_SHED.some((r) => inside(cx, cz, r))) return;             // (and the Salt Shed)
+      if (CHICAGO_700W.some((r) => inside(cx, cz, r))) return;          // (and Freedom Center North)
       if (NORTH_AVE_YARD.some((r) => inside(cx, cz, r))) return;        // (and the North Ave yard)
       if (NEW_CITY.some((r) => inside(cx, cz, r))) return;              // (and NewCity)
       if (CHI_BLUE.some((r) => inside(cx, cz, r))) return;              // (and the Blue Line entrance kiosks)
@@ -1364,6 +1388,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildElizabeth410({ THREE, origin: city.origin, jibHeight: 60 }));
     scene.add(buildMarcey1840({ THREE, origin: city.origin }));             // (assets/marcey-1840.js)
     scene.add(buildSaltShed({ THREE, origin: city.origin }));               // (assets/salt-shed.js)
+    scene.add(buildChicago700w({ THREE, origin: city.origin }));            // (assets/chicago-700w.js: Freedom Center North)
     scene.add(buildNewCity({ THREE, origin: city.origin }));                // (assets/new-city.js)
     scene.add(buildChicagoBlueEntrance({ THREE, origin: city.origin }));    // (assets/chicago-blue-entrance.js)
     scene.add(buildBlueLineKiosks({ THREE, origin: city.origin }));         // (the same: the other four at Chicago and Grand)
@@ -1529,7 +1554,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     g.setAttribute("position", new THREE.Float32BufferAttribute(wire, 3));
     scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2c3030 })));
   };
-  surfaceTracks(SOUTH, [(s) => meSide(0, s), (s) => meSide(2, s)], true);   // the Metra Electric's other two (it is electrified)
+  // (s is metres along SOUTH, which starts at S0, not d = 0, since the start at 63rd: meSide takes d)
+  surfaceTracks(SOUTH, [(s) => meSide(0, SOUTH.d0 + s), (s) => meSide(2, SOUTH.d0 + s)], true);   // the Metra Electric's other two (it is electrified)
   // to the UP North... (the one to the east ends 100 m past Chicago/Halsted, where our line bends onto the industrial
   // spur past Prairie Material's yard: its silos stand where that track would run)
   const EAST_TRACK_END = CH.d + 100;
@@ -1978,6 +2004,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...fifthThirdArenaSite(city.origin));                 // (assets/fifth-third-arena.js: the arena and its lots)
     MODEL_SITES.push(...station63rdSite(city.origin));                     // (assets/station-63rd.js: the embankment's top at 63rd St)
     MODEL_SITES.push(...woodlawnCentralSite(city.origin));                 // (assets/woodlawn-central.js: its ten sub areas)
+    MODEL_SITES.push(...chicago700wSite(city.origin));                     // (assets/chicago-700w.js: Freedom Center North and its truck court)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;
@@ -2109,7 +2136,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           as Streetsblog Chicago printed them). CDOT's streets are wider (Halsted 64-104 ft, Chicago 91 ft); here they
           keep the film's 16 m, so the lanes are squeezed in. The girders, piers, bearings, finishes and colors are
           assumed ---- */
-  const VIA_DECK = 8.4, VIA_HALF = 8, VIA_HX = -2300, VIA_CZ = -3600;   // deck top above the ground, half-width; Halsted's and Chicago's centrelines in city.roads (local metres)
+  // deck top above the ground, half-width; Chicago's centreline (city.roads) and where Halsted crosses it (local metres).
+  // Halsted's deck follows the street's real line, VIA_X(z) (see HAL_LINE): VIA_HX is only its x at Chicago Ave
+  const VIA_DECK = 8.4, VIA_HALF = 8, VIA_CZ = -3600, VIA_HX = VIA_X(VIA_CZ);
   {
     const DECK = VIA_DECK, HALF = VIA_HALF, HX = VIA_HX, CZ = VIA_CZ, RAMP = 110;   // ramp length
     const SLAB = 0.28, DEPTH = 1.4;                               // the deck slab; slab and girders together, so 7.0 m clear over the rails
@@ -2139,15 +2168,21 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const WHEEL = new THREE.CylinderGeometry(0.5, 0.5, 0.3, 12).rotateX(Math.PI / 2);
 
     // each street, from (ax, az) to (bx, bz), at full height between s0 and s1 meters along it: P(s, lat, y) is a point
-    // `lat` meters to its right (east on Halsted, south on Chicago); curb: half its roadway's width
-    const street = (ax, az, bx, bz, s0, s1, curb) => {
+    // `lat` meters to its right (east on Halsted, south on Chicago); curb: half its roadway's width; off(s): how far the
+    // street's centreline bends right of the straight line there (Halsted's real line wanders up to 4 m off a chord), and
+    // dir(s) its heading there. sOf measures along the straight line, so it is unchanged by the bend
+    const street = (ax, az, bx, bz, s0, s1, curb, off = () => 0) => {
       const len = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / len, uz = (bz - az) / len;
-      return { len, ux, uz, s0, s1, curb, gaps: { [-1]: [], [1]: [] },
-        P: (s, lat, y) => V(ax + ux * s - uz * lat, y, az + uz * s + ux * lat),
+      return { len, ux, uz, s0, s1, curb, off, gaps: { [-1]: [], [1]: [] },
+        P: (s, lat, y) => V(ax + ux * s - uz * (lat + off(s)), y, az + uz * s + ux * (lat + off(s))),
+        dir: (s) => { const k = off(s + 0.5) - off(s - 0.5), dx = ux - uz * k, dz = uz + ux * k, m = Math.hypot(dx, dz); return [dx / m, dz / m]; },
         h: (s) => DECK * smooth((s - (s0 - RAMP)) / RAMP) * (1 - smooth((s - s1) / RAMP)),
         sOf: (x, z) => (x - ax) * ux + (z - az) * uz };
     };
-    const H = street(HX, -3270, HX, -3990, 220, 420, 4.9);         // Halsted St, south to north: one lane south, two north
+    // Halsted St, south to north: one 3.3 m lane each way (Steven, 2026-11-28: "wider sidewalks, and one travel lane in
+    // each direction"; it had one lane south and two north), so behind each curb a 1.4 m raised bike lane and a 2.9 m
+    // sidewalk. It runs on the street's real line (VIA_X; Steven: "move the viaduct to where it really belongs")
+    const H = street(HX, -3270, HX, -3990, 220, 420, 3.3, (s) => VIA_X(-3270 - s) - HX);
     // North of Chicago Ave, Halsted stays up: the viaduct runs on to the North Branch, the street crosses the river on its
     // bascule bridge (OSM way 24231504, bridge=movable, layer 1; its leaves down) at about the viaduct's height, and comes
     // down to grade on fill north of it. Measured on the Cook County 2022 LiDAR (ISGS DSM and DTM, spring 2022, before the
@@ -2157,6 +2192,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // deck comes down 2 m over the 64 m before the river. bank: the river's banks along Halsted (city.water), as s; end:
     // the foot of the ramp
     H.bank = [484, 534]; H.end = 720;
+    // South of the railway Halsted climbs on solid fill, not on spans: the 2022 LiDAR's bare earth and surface agree along
+    // its centreline from Erie St (180.7 m NAVD88) up past Huron (183.8) and Superior (185.0, both meeting it at grade, as
+    // OSM has them) to 185.9 m at z -3535, and the ground drops away under the deck only from z -3550, where OSM's bridge
+    // begins (ways 242897403/621625477). So the spans start no further south than that (bridge0, as s), and the ramp south
+    // of it is fill between retaining walls (Steven, 2026-11-28: "I don't think the roads go under like this")
+    H.bridge0 = -3270 - -3550;
     {
       const K = [[H.s1, DECK], [H.bank[0], 6.4], [(H.bank[0] + H.bank[1]) / 2, 6.0], [H.bank[1], 5.0], [H.end, 0]], h0 = H.h;
       H.h = (s) => {
@@ -2169,7 +2210,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const C = street(-2640, CZ, -2080, CZ, 220, 450, 6.0);         // Chicago Ave, west to east: a bus lane and a lane each way
     H.other = C; C.other = H;
     // a matrix on street st: at s along it, lat across it, y up; its x along the street, z across it
-    const frame = (st, s, lat, y, sx = 1, sy = 1, sz = 1) => new THREE.Matrix4().makeBasis(V(st.ux, 0, st.uz), V(0, 1, 0), V(-st.uz, 0, st.ux)).setPosition(st.P(s, lat, y)).scale(V(sx, sy, sz));
+    const frame = (st, s, lat, y, sx = 1, sy = 1, sz = 1) => { const [dx, dz] = st.dir(s); return new THREE.Matrix4().makeBasis(V(dx, 0, dz), V(0, 1, 0), V(-dz, 0, dx)).setPosition(st.P(s, lat, y)).scale(V(sx, sy, sz)); };
     // a matrix at (x, y, z) facing (fx, fz)
     const facing = (x, y, z, fx, fz, sx = 1, sy = 1, sz = 1) => new THREE.Matrix4().makeBasis(V(fz, 0, -fx), V(0, 1, 0), V(fx, 0, fz)).setPosition(x, y, z).scale(V(sx, sy, sz));
     const boxS = (mat, st, s0, s1, l0, l1, y0, y1) => put(mat, BOX, frame(st, (s0 + s1) / 2, (l0 + l1) / 2, (y0 + y1) / 2, s1 - s0, y1 - y0, l1 - l0));
@@ -2190,13 +2231,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       let a = st.s0, b = st.s1;
       while (st.h(a - 0.5) >= HMIN) a -= 0.5;
       while (st.h(b + 0.5) >= HMIN && !(st.bank && b + 0.5 > st.bank[0])) b += 0.5;   // (Halsted's spans end at the river)
-      st.lo = Math.min(lo - 3, st.cc - HALF, a); st.hi = Math.max(hi + 3, st.cc + HALF, b);
+      st.lo = Math.min(lo - 3, st.cc - HALF, Math.max(a, st.bridge0 ?? -Infinity)); st.hi = Math.max(hi + 3, st.cc + HALF, b);
       st.on = st.s0 - RAMP; while (st.h(st.on) < 0.25) st.on += 0.5;      // where the parapets begin and end, on the ramps
       st.off = st.end ?? st.s1 + RAMP; while (st.h(st.off) < 0.25) st.off -= 0.5;
     }
     // the station's stairs come up through Halsted's east parapet onto its sidewalk (see openStation): gaps there
     for (const sg of [1, -1]) {
-      const ss = [STAIR_IN, PLAT_OUT].map((lat) => { let d = CH.d; while (d < LENGTH - 5 && at(d, sg * lat).p.x > HX + HALF) d += 0.25; const p = at(d, sg * lat).p; return H.sOf(p.x, p.z); });
+      const ss = [STAIR_IN, PLAT_OUT].map((lat) => { let d = CH.d; while (d < LENGTH - 5 && at(d, sg * lat).p.x > VIA_X(at(d, sg * lat).p.z) + HALF) d += 0.25; const p = at(d, sg * lat).p; return H.sOf(p.x, p.z); });
       H.gaps[1].push([Math.min(...ss) - 0.7, Math.max(...ss) + 0.7]);
     }
     for (const st of [H, C]) st.breaks = [st.lo, st.hi, st.on, st.off, ...[HALF, HALF - PAR_W, st.other.curb].flatMap((k) => [st.cc - k, st.cc + k]), ...st.gaps[1].flat(), ...(st.bank || [])];
@@ -2273,11 +2314,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       for (let i = 0; i < w * h / 60; i++) { c.fillStyle = hash(i) < 0.5 ? "rgba(20, 20, 20, 0.12)" : "rgba(140, 140, 136, 0.1)"; c.fillRect(hash(i + 0.1) * w, hash(i + 0.2) * h, 3, 3); }
     };
     const yellow2 = (c, x, L) => { c.fillStyle = "#e0b43a"; c.fillRect(x - 4, 0, 2, L); c.fillRect(x + 2, 0, 2, L); };
-    // Halsted: a 12 m tile across its roadway (x) and along it (y): the double yellow, and the dashes between the two lanes north
+    // Halsted: a 12 m tile across its roadway (x) and along it (y): the double yellow down the middle, a lane each side
     const hRoad = std({ map: tex(H.curb * 2 * PX, 12 * PX, (c) => {
       const W = H.curb * 2 * PX, L = 12 * PX, x = (lat) => (lat + H.curb) * PX;
-      asphalt(c, W, L); yellow2(c, x(-H.curb / 3), L);
-      c.fillStyle = "#e8e8e2"; c.fillRect(x(H.curb / 3) - 1, 0, 3, 3 * PX);
+      asphalt(c, W, L); yellow2(c, x(0), L);
     }) });
     // Chicago: red bus lanes at the curbs, marked CTA BUS ONLY (read from the bottom up by those driving in each), a lane each way
     const BUSL = 3.2;
@@ -2582,7 +2622,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       });
       const busMat = std({ map: busTex, roughness: 0.5 }), dark = std({ color: 0x161718 }), roofMat = std({ color: 0xc4c8c9, roughness: 0.6 });
       busTex.wrapS = busTex.wrapT = THREE.ClampToEdgeWrapping;
-      const s = H.stop[1] + 1.0 - BL / 2, lat = H.curb * 2 / 3, y = H.h(s) + 0.02;   // in the middle of the curb lane, its front door at the sign
+      const s = H.stop[1] + 1.0 - BL / 2, lat = H.curb / 2, y = H.h(s) + 0.02;   // in the middle of the northbound lane, its front door at the sign
       const M = frame(H, s, lat, y), P = (x, yy, z) => V(x, yy, z).applyMatrix4(M);
       const uv = (px, py) => [px / 1024, 1 - py / 512];
       const r4 = (a, b, c2, d, x0, y0, x1, y1) => quad(busMat, a, b, c2, d, uv(x0, y1), uv(x1, y1), uv(x1, y0), uv(x0, y0));   // corners as seen from outside: bottom left first
@@ -3294,7 +3334,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // 18th's: up onto the East 18th St footbridge, which crosses just past the north end of the island
   islandStation(M18, M18.island.edges, { top: BRIDGE_DECK, reach: (side) => bridgeCross(side) - BRIDGE_W / 2 });
   // Chicago/Halsted's: where a line `side` metres from the centreline passes under the Halsted St viaduct's east edge
-  openStation(CH, { top: VIA_DECK, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > VIA_HX + VIA_HALF) d += 0.25; return d; } });
+  openStation(CH, { top: VIA_DECK, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > VIA_X(at(d, side).p.z) + VIA_HALF) d += 0.25; return d; } });
   // Clybourn's: stairs down from each platform to a pedestrian tunnel under the tracks (assumed)
   openStation(CLY, { top: -3.6, down: true, reach: () => CLY.bridge });
   // (and the new stops on the UP North, all assumed, likewise)
@@ -3783,25 +3823,34 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // at the rest: partway through, the film dissolves over XFADE (XFADE_SHORT) seconds to the end of the stop (the clock
   // running on through what is skipped), by when the people waiting have boarded and those getting off are on their way out.
   const DWELL = 6, DWELL_SHORT = 3, DWELL_REAL = 60, XFADE = 2.2, XFADE_SHORT = 1.2;
-  const dwellOf = (S) => (FULL_STOPS.includes(S) ? DWELL : DWELL_SHORT), xfadeOf = (S) => (FULL_STOPS.includes(S) ? XFADE : XFADE_SHORT);
-  // what a stop takes on the clock: DWELL_REAL, but 30 s north of Clybourn (Steven, 2026-11-27)
-  const realDwellOf = (S) => (NORTH_STOPS.includes(S) ? 30 : DWELL_REAL);
+  // The opening chase (2026-11-28): the film opens on the train standing at 63rd for OPEN_STAND, seen from the air, and
+  // follows it to 59th; HANDOFF after it stops there, the view has dissolved into the cab (INTRO). 59th stands
+  // FIRST_DWELL in all, so the cab sees it stand about as long as when the film opened there (v9), with time for
+  // "This is 59th" and then the welcome (tools/place-audio.mjs) before the doors close.
+  const OPEN_STAND = 2.5, HANDOFF = 2.0, FIRST_DWELL = 10.0;
+  const dwellOf = (S) => (S === S63 ? OPEN_STAND : S === FIRST ? FIRST_DWELL : FULL_STOPS.includes(S) ? DWELL : DWELL_SHORT), xfadeOf = (S) => (FULL_STOPS.includes(S) ? XFADE : XFADE_SHORT);
+  // what a stop takes on the clock: DWELL_REAL, but 30 s north of Clybourn (Steven, 2026-11-27), Howard/Clark too
+  const realDwellOf = (S) => (NORTH_STOPS.includes(S) || S === HC ? 30 : DWELL_REAL);
   // The train (assumed: a 4-car FLIRT; typical figures, not from a data sheet). SI units.
   // top: 79 mph, the most Metra's lines allow (the FLIRT itself could do 160 km/h)
   const TRAIN = { mass: 145e3 * 1.06, effort: 200e3, power: 2.6e6, accel: 1.2, brake: 1.0, top: 79 / 2.23694, length: 75 };
   const CANT_IN = 6, DEFICIENCY_IN = 3;                           // each curve's elevation (assumed) and the cant deficiency any vehicle may use, inches
   const DEPART_59 = 7 * 3600 + 42 * 60;                           // leaving 59th at 7:42 AM (trip X1_NB_1_0700, one of every 30 minutes; the main film's 7:53 from McCormick Place). Since the start at 63rd (the GTFS: 7:40 there) the clock is set back from this (CLOCK0, below), so from 59th on it reads as it did
   const END_CREDITS = 9;                                          // seconds of black, with the credits, after the ride
-  const FINAL_DWELL = 11;                                         // seconds the train stands at Howard/Clark, doors open, the film's last stop, before the credits (long enough for its trip card, then "Plan your own trip")
+  const END_CARD = 1.6;                                           // seconds after the train stops at Howard/Clark that its trip card (and the dimming under it) comes up
+  const FINAL_DWELL = 14;                                         // seconds the train stands at Howard/Clark, doors open, the film's last stop, before the credits (long enough for a clear look at it, its trip card, then "Plan your own trip")
   const McC = SOUTH_STOPS[SOUTH_STOPS.length - 1];
   // the speed-up at d metres along: SPEEDUP_ENDS, easing to SPEEDUP after McCormick Place and back once the train has
   // left Chicago/Halsted (its aerial shot is played at SPEEDUP)
   // ...slowed to BRIDGE_K for the overhead shot of the Webster Ave bridge, and after Rogers Park easing to END_K for the
-  // run in to Howard/Clark under the ending's cards (END_K sets the film's length: 342 s, as before Howard/Clark was its end)
-  const BRIDGE_K = 3, END_K = 3.25;
+  // run in to Howard/Clark under the ending's cards (END_K is slow enough that Rogers Park's cards are over before the
+  // arrival at Howard/Clark, which no card covers; it and FINAL_DWELL set the film's length, now 362 s)
+  // ...and slowed to OPEN_K from 63rd to 59th, so the opening chase lasts about 9 s, easing back once out of 59th
+  const BRIDGE_K = 3, END_K = 2.3, OPEN_K = 6.5;
   const speedupAt = (d) => {
     let k = SPEEDUP + (SPEEDUP_ENDS - SPEEDUP)
       * (1 - smooth((d - (McC.stop + 60)) / (M18.platFrom - 80 - (McC.stop + 60))) + smooth((d - (CH.stop + 60)) / 400));
+    k += (OPEN_K - k) * (1 - smooth((d - FIRST.stop) / 150));
     k += (BRIDGE_K - k) * smooth((d - (BRIDGE.d0 - 450)) / 250) * (1 - smooth((d - (BRIDGE.d1 + TRAIN_LONG + 30)) / 250));
     return k + (END_K - k) * smooth((d - (LAST.stop + 40)) / 400);
   };
@@ -3850,21 +3899,23 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       phases.push({ run, T: run.tf[run.n] }, { T: final ? FINAL_DWELL : dwellOf(CALLS[i]), station: CALLS[i], final });
     }
   }
-  // The film opens on a shot from high over Jackson Park (SHOTS[4]), the train already standing at 59th; the ride, and
-  // everything timed to it, starts INTRO seconds in, the shot dissolving into the cab over its last INTRO_FADE.
-  const INTRO = 11, INTRO_FADE = 1.4;
-  let tAcc = INTRO, realAcc = 0;
+  // The film opens on the opening chase (SHOTS[4]): the ride starts at 0, the train standing at 63rd, and the camera
+  // follows it from the air to 59th; INTRO is the hand-off, HANDOFF after it stops there, the shot dissolving into the
+  // cab over its last INTRO_FADE (set below, once the stops are timed).
+  const INTRO_FADE = 1.4;
+  let tAcc = 0, realAcc = 0;
   for (const ph of phases) {
     ph.t0 = tAcc; tAcc += ph.T; ph.real0 = realAcc;
     if (ph.station) {
-      ph.real = ph.final ? speedupAt(ph.station.stop) * ph.T : realDwellOf(ph.station);   // (the last stop: no time skipped)
+      ph.real = ph.final ? Math.min(realDwellOf(ph.station), speedupAt(ph.station.stop) * ph.T) : realDwellOf(ph.station);   // (the last stop: no time skipped, its clock slowed to fit; the HUD's pill says it's a 30-second stop)
       ph.k = Math.min(speedupAt(ph.station.stop), ph.real / ph.T);   // (the clock slows, rather than runs back, at a stop shorter than its time on screen)
       ph.xf = xfadeOf(ph.station); realAcc += ph.real;
     } else realAcc += ph.run.T;
   }
   const P59 = phases.find((q) => q.station === FIRST), CLOCK0 = DEPART_59 - P59.real0 - P59.real;   // the clock as the film opens, at 63rd (about 7:39)
+  const INTRO = P59.t0 + HANDOFF;                                 // the opening chase hands off to the cab, the train standing at 59th
   const RIDE = tAcc, DURATION = Math.ceil(RIDE + END_CREDITS);
-  const clampT = (t) => Math.min(Math.max(t, INTRO), RIDE - 1e-6);   // (through the opening shot, the moment the ride begins)
+  const clampT = (t) => Math.min(Math.max(t, 0), RIDE - 1e-6);
   const phaseAt = (t) => { t = clampT(t); let p = phases[0]; for (const q of phases) { if (q.t0 <= t) p = q; else break; } return p; };
   // where a run has got to, `tau` film seconds into it: [metres along the alignment, real m/s, real seconds into the run]
   const runAt = (p, tau) => {
@@ -3962,7 +4013,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     { from: timeAtDist(PORTAL2 - 120), to: HERO_END, fadeOut: HERO_FADE },
     // 3: the Webster Ave bridge from above, cut to as the train nears it and cut away once its tail is over
     { from: timeAtDist(BRIDGE.d0 - 140), to: timeAtDist(BRIDGE.d1 + TRAIN_LONG + 15), cut: true },
-    // 4: the opening, from high over Jackson Park south of 59th, past the Obama Center, down into the station
+    // 4: the opening chase (CHASE), from over 63rd, past the Obama Center, to 59th, into the cab
     { from: -1, to: INTRO, fadeOut: INTRO_FADE, intro: true },
   ];
   const shotAt = (t) => SHOTS.findIndex((s) => t > s.from && t < s.to);
@@ -4040,8 +4091,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     add("flirt", { dir: -1, track: (d) => meSide(2, d), ...at8(McC27, 50), pass: McC27.stop + 20, tp: arrive(McC27) + 1.3, vis: shown(McC27) });
     // Addison/Lincoln: a double-decker runs through southbound on the other track
     add("kiss", { dir: -1, track: otherAt, ...at8(ADD, 55), pass: ADD.stop, tp: arrive(ADD) + 1.4, vis: shown(ADD) });
-    // Rogers Park: a southbound double-decker draws in at the east platform as the film ends; its riders get on
-    add("kiss", { dir: -1, track: otherAt, ...at8(LAST, 45), ts: arrive(LAST) + 0.8, tl: Infinity, vis: [arrive(LAST) - 12, DURATION] });
+    // Rogers Park: a southbound double-decker draws in at the east platform as our train stands there; its riders get on.
+    // It stays, behind us, until we reach Howard/Clark
+    add("kiss", { dir: -1, track: otherAt, ...at8(LAST, 45), ts: arrive(LAST) + 0.8, tl: Infinity, vis: [arrive(LAST) - 12, arrive(HC)] });
     // The standing ones stop with their tail at the platform's far (north) end, so the cab sees them there
     for (const [m, S] of [[list[0], S63], [list[1], McC], [list[4], LAST]]) m.stopD = S.platTo - 3 - m.len;
     return list;
@@ -4097,18 +4149,33 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const HIGH = chAt.clone().addScaledVector(loopward, -950).setY(380);
   const HIGH_LOOK = chAt.clone().addScaledVector(loopward, 900).setY(60);
   const ease = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (x * 6 - 15) + 10); };
-  // The opening shot's flight (since the start at 63rd, 2026-11-28): from 140 m up over 64th St, east of the tracks,
-  // looking north-west at Woodlawn Central's two Phase 1 towers beside the station (assets/woodlawn-central.js), the
-  // Obama Center's tower beyond them to the north; then lower, south-east of the towers; then in over 63rd St's western
-  // island to just behind and above the operator's seat, looking where the cab looks (so it dissolves into it).
-  const INTRO_FLIGHT = (() => {
-    const eye = distAt(INTRO), P = (lon, lat, y) => { const q = lonLat(lon, lat); return new THREE.Vector3(q.x, y, q.z); };
-    // (framed so the towers stay clear of the cards, which sit left of centre: at first low in the frame, the Obama
-    // tower right of centre on the skyline; then right of centre, looking west of them, as the flight comes down)
-    const pos = [P(-87.5893, 41.7772, 140), P(-87.5899, 41.7783, 85), at(eye - 95, 18, 38).p, at(eye - 9, sideAt(eye) + 0.9, 4.0).p];
-    const look = [P(-87.590052, 41.779842, 98), P(-87.5922, 41.7801, 22), at(eye, 0, 3).p, at(eye + 30, sideAt(eye + 30) - 0.2, 1.75).p];
-    return { pos: new THREE.CatmullRomCurve3(pos, false, "centripetal"), look: new THREE.CatmullRomCurve3(look, false, "centripetal") };
-  })();
+  // The opening chase (Steven, 2026-11-28: "camera starts at 63rd to see the woodlawn central ... train drives and camera
+  // follows ... camera zooms into train ... pov switches to cab"). The camera is set each frame relative to the cab
+  // (the track's centre at the operator's eye, distAt(t)), so it follows the train: at an angle `th` from straight ahead
+  // (degrees: 180 behind, 90 on the right, which is east here, 270 on the left), `R` metres out and `H` up, looking at a
+  // point `a` metres ahead, `s` to the right and `h` up. Keys [t, th, R, H, a, s, h], eased between (a cubic through them,
+  // at rest at the last): south-east of the train standing at 63rd, Woodlawn Central's towers beside it (right of the
+  // cards, which sit left of centre); over the tracks behind it as it pulls out, round to its west, looking north-east
+  // across it at the Obama Center as it runs past the campus; then in behind it as it brakes into 59th, ending just
+  // behind and above the operator's seat looking where the cab looks (the cab's own pose, at(eye ± ...) below), into
+  // which it dissolves.
+  const CHASE = [
+    [0, 150, 380, 160, -85, -122, 0],
+    [phases[1].t0 + 2.0, 165, 340, 150, -20, -90, 0],
+    [phases[1].t0 + 3.8, 212, 270, 125, 330, 110, 0],             // (the Obama Center's tower right of centre, clear of the card)
+    [P59.t0 - 2.5, 242, 190, 85, 60, 220, 15],
+    [INTRO - INTRO_FADE, 195, 28, 11, 40, 0, 2],                  // (nearer than this, the dissolve crowds with the train's roof)
+    [INTRO - 0.1, 180 - 5.7, 9.04, 4.0, 30, -0.2, 1.75],
+  ];
+  const chaseAt = (t) => {                                        // the keys' values at t (C1: Catmull-Rom slopes, none at the end)
+    const K = CHASE, n = K.length - 1;
+    t = Math.min(Math.max(t, K[0][0]), K[n][0]);
+    let i = 0; while (i < n - 1 && t > K[i + 1][0]) i++;
+    const slope = (j) => (j === n ? K[j].map(() => 0) : K[j].map((_, c) => (K[j + 1][c] - K[Math.max(j - 1, 0)][c]) / (K[j + 1][0] - K[Math.max(j - 1, 0)][0])));
+    const h = K[i + 1][0] - K[i][0], s = (t - K[i][0]) / h, m0 = slope(i), m1 = slope(i + 1);
+    const h00 = 2 * s ** 3 - 3 * s * s + 1, h10 = s ** 3 - 2 * s * s + s, h01 = 3 * s * s - 2 * s ** 3, h11 = s ** 3 - s * s;
+    return K[i].map((v, c) => h00 * v + h10 * h * m0[c] + h01 * K[i + 1][c] + h11 * h * m1[c]).slice(1);
+  };
 
   function drawScene(t, shot = -1) {
     const dist = distAt(t), air = shot >= 0, dark = air && !!SHOTS[shot].dark;
@@ -4154,10 +4221,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         placeTrain(oncoming, front, sideAt, 1);
         oncoming.userData.glass.envMapRotation.y = dist / 26;     // the lamps' reflections cross the glass as the train moves
       } else if (SHOTS[shot].intro) {
-        const u = ease(Math.min(1, t / (INTRO - 0.1)));
-        airCam.fov = 40 + 18 * smooth(u * 1.4 - 0.4);           // widening toward the cab's, for the dissolve
-        airCam.position.copy(INTRO_FLIGHT.pos.getPointAt(u));
-        airCam.lookAt(INTRO_FLIGHT.look.getPointAt(u));
+        // the opening chase (CHASE): round the cab, on the level (so the camera doesn't tip with the track's grade)
+        const [th, R, H, la, ls, lh] = chaseAt(t), c = at(dist, sideAt(dist)), u = smooth((t - (P59.t0 - 3)) / 4.5);
+        const f = new THREE.Vector3(c.tan.x, 0, c.tan.z).normalize(), r = new THREE.Vector3().crossVectors(f, UP), a = th * Math.PI / 180;
+        airCam.fov = 40 + 18 * smooth((t - (INTRO - INTRO_FADE - 1.2)) / (INTRO_FADE + 1.1));   // widening toward the cab's, for the dissolve
+        airCam.position.copy(c.p).addScaledVector(f, R * Math.cos(a)).addScaledVector(r, R * Math.sin(a)).addScaledVector(UP, H);
+        airCam.lookAt(c.p.clone().addScaledVector(f, la).addScaledVector(r, ls).addScaledVector(UP, lh));
         scene.fog.density = HAZE_DENSITY * (0.55 + 0.45 * u);    // a clearer day from up high
       } else if (shot === 3) {
         // high over the east bank, a little south of the bridge, drifting toward it as the train crosses
@@ -4425,14 +4494,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       text: "A new tunnel links the lines, so trains run through downtown. This X1 runs from South Chicago to Highland Park." },
     // and that it's a proposal (cards marked `keep` stay when the rest are left out: see drawStory)
     { from: OPENING.done + 0.3, to: OPENING.done + 6.3, kicker: "A PROPOSAL", color: GOLD, keep: true,
-      text: "The CrossTowner and its new tunnel are proposed, not built. This ride shows how they could work." },
+      text: "The CrossTowner and its new tunnel are proposed. This ride shows how they could work." },
     // the Metra Electric: 59th, Hyde Park, and where the X1 leaves it
-    // over the opening shot: the Obama Center's tower beyond Woodlawn Central's, then Woodlawn Central's as the flight
-    // comes down past them into 63rd (59th is ~300 m from the tower, 63rd ~770 m)
-    { from: 0.6, to: 5.0, kicker: "THE OBAMA CENTER", color: TEAL,
-      text: "59th St, the next stop, is the Metra stop closest to the Obama Presidential Center in Jackson Park." },
-    { from: 5.2, to: INTRO - 0.7, kicker: "WOODLAWN CENTRAL", color: TEAL,
+    // over the opening chase: the train standing at 63rd beside Woodlawn Central's towers, and pulling out
+    { from: 0.5, to: arrive(S63) + OPEN_STAND + 2.4, kicker: "WOODLAWN CENTRAL", color: TEAL,
       text: "The Apostolic Church of God plans homes, a hotel and shops around its church. First: two towers beside the 63rd St station." },
+    // as the chase passes the campus, on the way to 59th (Steven, 2026-11-28)
+    { from: arrive(S63) + OPEN_STAND + 3.4, to: arrive(SOUTH_STOPS[0]) + 0.2, kicker: "THE OBAMA CENTER", color: TEAL,
+      text: "The Obama Presidential Center, in Jackson Park. 59th St, the next stop, is the Metra stop closest to it." },
     { from: arrive(SOUTH_STOPS[2]) - 1.5, to: arrive(SOUTH_STOPS[2]) + 4.5, kicker: "TODAY'S TRACKS", color: TEAL,
       text: "From Hyde Park to 18th St, the X1 runs on the Metra Electric, as it runs today, stopping where its trains stop." },
     { from: arrive(M18) + 0.4, to: arrive(M18) + DWELL + 0.6, kicker: "INTO THE TUNNEL", color: TEAL,
@@ -4462,9 +4531,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       note: "Today: Trip Planner, 2 transfers \u00b7 CrossTowner: this ride" },
     // The ending, from Rogers Park to the stop at Howard/Clark: the whole trip (the Trip Planner's 8 AM figures, station to
     // station), one seat, campus to campus, and jobs (analysis/r5r_jobs_59th.R: 1,122,206 today, 1,277,235 with CrossTowner).
-    // The first at Rogers Park, the next three over the run in to Howard/Clark (the jobs over its braking), the last as the
-    // train stops and stands there with its doors open (END_K sets that run's length to fit them)
-    ...((e) => [
+    // Rogers Park's four (e): the first over its stop, the next three over the run out of it, all done before the arrival
+    // at Howard/Clark, which no card covers (END_K sets that run's length to fit them). Howard/Clark's two (h): its trip
+    // card END_CARD after the train stops there, then "Plan your own trip" as it stands with its doors open
+    ...((e, h) => [
       { from: e, to: e + 5.4, kicker: "HYDE PARK TO ROGERS PARK", color: GOLD,
         trip: { from: "59th St", to: "Rogers Park", today: 79, with: 49 },
         note: "CrossTowner Trip Planner, 8 AM, station to station" },
@@ -4474,13 +4544,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         text: "From the University of Chicago to Rogers Park, home of Loyola University, in one ride." },
       { from: e + 15.2, to: e + 20.2, kicker: "MORE JOBS IN REACH", color: GOLD,
         text: "About 155,000 more jobs within an hour of 59th St by transit.", note: "U.S. Census LODES 2023 jobs \u00b7 8 AM departures" },
-      // Howard/Clark, as the train pulls in and stands: a trip from there (Steven, 2026-11-28; the Trip Planner's share link,
+      // Howard/Clark, once the train has stopped there: a trip from there (Steven, 2026-11-28; the Trip Planner's share link,
       // 8 AM, Clark & Howard to the Garfield Park Conservatory: tunnel.stevevance.net/planner/?ol=Clark+%26+Howard...&td=64&xd=49)
-      { from: e + 20.4, to: e + 26.4, kicker: "NORTH SIDE TO WEST SIDE", color: GOLD,
+      { from: h + END_CARD, to: h + END_CARD + 6.0, kicker: "NORTH SIDE TO WEST SIDE", color: GOLD,
         trip: { from: "Howard/Clark", to: "Garfield Park Conservatory", today: 64, with: 49 },
         note: "CrossTowner Trip Planner, 8 AM" },
-      { from: e + 26.6, to: DURATION - END_CREDITS - 1.0, cta: true },
-    ])(arrive(LAST) + 0.4),
+      { from: h + END_CARD + 6.2, to: DURATION - END_CREDITS - 1.0, cta: true },
+    ])(arrive(LAST) + 0.4, arrive(HC)),
   ];
   // (keepOnly: just the cards marked `keep`, the opening's and the note that it's a proposal, for a film without the rest)
   const drawStory = (t, keepOnly = false) => {
@@ -4608,7 +4678,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     xs.sort((a, b) => a.d - b.d);
     const kept = [];
     for (const x of xs) {
-      if (x.d < 0 || x.d > LAST.stop + 60 || (x.d > RAMP_START - 20 && x.d < RAMP_END + 20)) continue;
+      if (x.d < 0 || x.d > HC.platFrom - 120 || (x.d > RAMP_START - 20 && x.d < RAMP_END + 20)) continue;   // (none at Howard/Clark, as at ALL's stops)
       if (ALL.some((S) => x.d > S.platFrom - 120 && x.d < S.platTo + 120)) continue;
       if (kept.some((k) => k.n === x.n && Math.abs(k.d - x.d) < 120)) continue;   // (a divided road's other half)
       kept.push({ ...x, t: timeAtDist(x.d), over: EMB(x.d) > EMB_GAP });
@@ -4622,7 +4692,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   })();
   // The modelled places, for the web page's chapters (tools/chapters.mjs): where each is nearest the line (d), how far
   // off (m), and when the train passes there; `place`: its key in the page's places.json, where it has one
-  const POIS = [["Obama Presidential Center", -87.585879, 41.786262], ["Museum of Science and Industry", -87.5829253, 41.7905495],
+  const POIS = [["Woodlawn Central", ...WOODLAWN_CENTRAL_CENTRE], ["Obama Presidential Center", -87.585879, 41.786262], ["Museum of Science and Industry", -87.5829253, 41.7905495],
     ["Solstice on the Park", -87.585885, 41.793668], ["McCormick Place", -87.6155, 41.8524], ["Soldier Field", -87.616685, 41.862331],
     ["Museum Park", -87.6222, 41.8662], ["Willis Tower", -87.635895, 41.878885, "willis"], ["875 N Michigan", -87.623098, 41.898821],
     ["Bally's Chicago", -87.6455, 41.8945, "ballys"], ["Halsted Pointe", -87.64677, 41.89899, "halsted-pointe"],
@@ -4657,7 +4727,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const clock = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")} ${hh < 12 ? "AM" : "PM"}`;
     ctx.save();
     ctx.font = `700 ${16 * K}px Helvetica, Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    const a = `${Math.round(speedupAt(distAt(Math.min(t, RIDE))))}\u00d7 speed`, wa = ctx.measureText(`${SPEEDUP_ENDS}\u00d7 speed`).width;
+    const fin = stopPhases[stopPhases.length - 1], atEnd = t >= fin.t0;   // (standing at Howard/Clark: its own, slower clock)
+    const a = `${Math.round(atEnd ? fin.k : speedupAt(distAt(Math.min(t, RIDE))))}\u00d7 speed`, wa = ctx.measureText(`${SPEEDUP_ENDS}\u00d7 speed`).width;
     ctx.font = `500 ${15 * K}px Helvetica, Arial, sans-serif`;
     const wb = ctx.measureText("00:00:00 AM").width, w = 34 * K + wa + 14 * K + wb + 16 * K;
     ctx.fillStyle = "rgba(8,14,18,0.78)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
@@ -4665,10 +4736,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const dx of [0, 9 * K]) { ctx.beginPath(); ctx.moveTo(x + 13 * K + dx, y + 10 * K); ctx.lineTo(x + 22 * K + dx, y + h / 2); ctx.lineTo(x + 13 * K + dx, y + h - 10 * K); ctx.fill(); }
     ctx.fillStyle = "#fff"; ctx.font = `700 ${16 * K}px Helvetica, Arial, sans-serif`; ctx.fillText(a, x + 38 * K, y + h / 2 + K);
     // while a stop's dissolve skips ahead, the clock lights up and a second pill says what the stop really takes
-    // (only where the dissolve skips at least a second; the stop's own time on the pill)
-    const skipOf = (q) => { const m = q.t0 + q.T / 2; return q.real - q.k * q.T < 1 ? 0 : smooth((t - (m - q.xf / 2 - 0.3)) / 0.3) * (1 - smooth((t - (m + q.xf / 2 + 0.5)) / 0.4)); };
-    const skipStop = stopPhases.reduce((a, q) => (skipOf(q) > skipOf(a) ? q : a), stopPhases[0]), skipping = skipOf(skipStop);
-    ctx.fillStyle = skipping > 0.5 ? "#f4c400" : "rgba(255,255,255,0.78)"; ctx.font = `${skipping > 0.5 ? 700 : 500} ${15 * K}px Helvetica, Arial, sans-serif`; ctx.fillText(clock, x + 38 * K + wa + 14 * K, y + h / 2 + K);
+    // (only where the dissolve skips at least a second; the stop's own time on the pill). Howard/Clark, the last, skips
+    // nothing: its pill shows from just after the train stops to the end, and the clock stays white
+    const skipOf = (q) => { const m = q.t0 + q.T / 2; return q.final ? smooth((t - (q.t0 + 0.6)) / 0.4) : q.real - q.k * q.T < 1 ? 0 : smooth((t - (m - q.xf / 2 - 0.3)) / 0.3) * (1 - smooth((t - (m + q.xf / 2 + 0.5)) / 0.4)); };
+    const skipStop = stopPhases.reduce((a, q) => (skipOf(q) > skipOf(a) ? q : a), stopPhases[0]), skipping = skipOf(skipStop), lit = skipStop.final ? 0 : skipping;
+    ctx.fillStyle = lit > 0.5 ? "#f4c400" : "rgba(255,255,255,0.78)"; ctx.font = `${lit > 0.5 ? 700 : 500} ${15 * K}px Helvetica, Arial, sans-serif`; ctx.fillText(clock, x + 38 * K + wa + 14 * K, y + h / 2 + K);
     if (skipping > 0) {
       const label = `${skipStop.real}-second stop`, y2 = y, x2 = x + w + 10 * K;
       ctx.globalAlpha = skipping; ctx.font = `700 ${15 * K}px Helvetica, Arial, sans-serif`;
@@ -4727,9 +4799,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       view(air < 1 ? airCtx : ctx, shot);
       if (air < 1) { ctx.globalAlpha = air; ctx.drawImage(airCanvas, 0, 0); ctx.globalAlpha = 1; }
     }
-    // once the doors close at Rogers Park, the view dims under the ending's cards
-    // (without the cards there's nothing over the ending to dim for)
-    const dim = CARDS ? 0.45 * smooth((t - (arrive(LAST) + DWELL)) / 1.5) : 0;
+    // once the train has stopped at Howard/Clark, the view dims under its trip card and "Plan your own trip" (the run
+    // in from Rogers Park and the arrival stay clear; without the cards there's nothing over the ending to dim for)
+    const dim = CARDS ? 0.45 * smooth((t - (arrive(HC) + END_CARD)) / 1.5) : 0;
     if (dim > 0) { ctx.fillStyle = `rgba(0,0,0,${dim})`; ctx.fillRect(0, 0, width, height); }
     if (t < OPENING.done) drawOpening(t);                         // (the minimap itself is on the signals screen: drawSignals)
     if (t > INTRO - INTRO_FADE) { ctx.save(); ctx.globalAlpha = smooth((t - (INTRO - INTRO_FADE)) / INTRO_FADE); drawBadge(t); ctx.restore(); }
@@ -4938,6 +5010,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     })),
     streets: STREET_X.map((x) => [x.n, Math.round(x.d), +x.t.toFixed(2), x.over ? "over" : "under"]), pois: POIS, pullTo: +PULL_TO.toFixed(2),
     dwell: DWELL, cover: COVER, gaps: GAPS, overs: OVERS.map((o) => [o.name, o.d]), calls: CALLS.map((S) => [S.name, S.d]), bridge: [BRIDGE.d0, BRIDGE.d1], upnwEnd: UPNW_END, rampStart: RAMP_START, rampEnd: RAMP_END, banked: (() => { const r = []; let from = null; bankTable.forEach((v, i) => { const on = Math.abs(v) > 0.004; if (on && from === null) from = i; if (!on && from !== null) { r.push([from * BANK_STEP, i * BANK_STEP, +Math.max(...bankTable.slice(from, i).map(Math.abs)).toFixed(3), Math.sign(bankTable[from + 1])]); from = null; } }); return r; })(),
-    stations: CALLS.map((S) => ({ name: S.name, d: S.d, off: S.best, platFrom: S.platFrom, platTo: S.platTo })),
+    stations: CALLS.map((S) => ({ name: S.name, d: S.d, off: S.best, platFrom: S.platFrom, platTo: S.platTo, stop: S.stop })),
+    train: { nose: NOSE, length: TRAIN_LONG, cars: CONSIST.map((c) => c.len) },   // (the cab's eye is `stop`; tools/web-panos.sh finds the last car from these)
     arrivals: phases.filter((ph) => ph.station).map((ph) => ({ name: ph.station.name, t: ph.t0, dwell: ph.T, ...(ph.final ? { final: true } : {}) })), wholeRide: WHOLE_RIDE } };
 }

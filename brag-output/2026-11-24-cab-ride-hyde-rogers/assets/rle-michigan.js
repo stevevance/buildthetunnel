@@ -9,7 +9,7 @@
 //     from 200 m northwest of the station's middle to 190 m southeast of it, cut off square: a 9.2 m box girder on single
 //     round columns for the approaches, and a 15.9 m station deck on heavier hammerhead piers, every 85 ft (25.9 m), with
 //     the 85 ft span centred on Michigan Avenue.
-//   - Two side platforms, 120 m long and 4.2 m wide, and one double canopy over both platforms and both tracks (102 m).
+//   - Two side platforms, 158.5 m (520 ft) long and 4.2 m wide, and one double canopy over both platforms and both tracks (102 m).
 //   - The red elevator towers (one per platform) and red stair enclosures: the main stair beside the near tower rising to
 //     the northwest, the auxiliary stair east of Michigan Avenue rising to the platforms' southeast end, and the far
 //     side's stair (assumed).
@@ -40,8 +40,10 @@
 //     plan, drawn with south at the top.
 //   - The ground: Cook County's 2022 LiDAR (ISGS IL_Cook_DTM_2022) gives 184.0 m NAVD88 at RLE_MICHIGAN_CENTRE.
 //
-// Assumed, not from any drawing: the platform's height (1.1 m above top of rail) and its length and ends (no drawing shows
-// them; 120 m holds an 8-car train, placed from the renderings so the auxiliary stair lands at its southeast end); the
+// Assumed, not from any drawing: the platform's height (1.1 m above top of rail) and its ends (no drawing shows
+// them; 520 ft (158.5 m), the FEIS length, from 161+28 to 166+48: inside the 2022 sheets' spread track centres, which hold
+// from 160+70, and north of the centre pocket track's stub at about 167+65; the auxiliary stair lands at its southeast
+// end, by the drawings' auxiliary entrance at 166+59); the
 // canopy's clear height (4.2 m, read from VIS02); the stairs' runs; the far side's stair; the stationhouse's depth and
 // height (15 x 5 m) and its place along the line (from the 2025 aerial; the 2022 drawing puts it nearer Michigan Avenue);
 // the towers' size; the pier caps; the bus shelters' places and sizes; the utility building.
@@ -78,10 +80,10 @@ const PW = 4.2;                                                   // platform wi
 const DECK_HALF = EDGE + PW + 0.22;                               // 7.95: the station deck is 15.9 m wide
 const MICH_X = 40;                                                // Michigan Avenue's centre line crosses the tracks' centre line
 const SPAN = 25.908;                                              // 85 ft
-const PIERS = [-5, -4, -3, -2, -1, 0].map((i) => MICH_X + SPAN / 2 + i * SPAN);   // the station piers: -76.55 ... 52.95
-const ST0 = PIERS[0], ST1 = PIERS[5];                             // the station deck, X
+const PIERS = [-6, -5, -4, -3, -2, -1, 0, 1].map((i) => MICH_X + SPAN / 2 + i * SPAN);   // the station piers: -102.46 ... 78.86
+const ST0 = PIERS[0], ST1 = PIERS[PIERS.length - 1];                             // the station deck, X
 const END0 = -200, END1 = 190;                                    // where the model's guideway stops, X
-const P0 = -67.5, P1 = 52.5;                                      // the platforms, X (120 m)
+const P0 = -84, P1 = 74.5;                                        // the platforms, X (158.5 m = 520 ft, the FEIS length; 161+28 to 166+48)
 const C0 = -54, C1 = 48;                                          // the canopy, X
 const H0 = -26, H1 = -5, HD = 7.5, HH = 5.0;                      // the stationhouse: X, half-depth, height (v3: 21 m, VIS01 and VIS02)
 const TOWER_X = -22, TOWER_FAR_X = -18, TW = 4.0, TD = 3.6, TH = 15.6;
@@ -299,6 +301,7 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
   // the new street along the plaza's north side (Kensington Avenue carried west of Michigan; the 2026 plan), 10 m wide
   flat("asphalt", [[mX(-10, -43), -43], [mX(-10, -33), -33], [-150, -33], [-150, -43]], -0.03);
   flat("sidewalk", [[mX(-10, -33), -33], [mX(-10, -31), -31], [-150, -31], [-150, -33]], 0.0);
+  flat("sidewalk", [[mX(-10, -45), -45], [mX(-10, -43), -43], [-150, -43], [-150, -45]], 0.0);   // its north sidewalk (2026-11-28: the crosswalk at X -2 to 2 ended in nothing)
   for (let X = -140; X < -5; X += 8) flat("yellow", [[X, -38.1], [X + 4, -38.1], [X + 4, -37.9], [X, -37.9]], -0.02);
   flat("brickPave", [[-2, -33], [2, -33], [2, -43], [-2, -43]], -0.025);
 
@@ -322,6 +325,9 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
   for (let Z = -86; Z <= -44; Z += 11) T.push({ x: mX(-11.5, Z), z: Z, height: 9, crown: 3.0 });
   for (const [X, Z] of [[80, -40], [95, -55], [110, -30], [70, -62], [102, -14], [-80, 18], [-50, 20], [-20, 22], [10, 21], [40, 19], [-100, -30], [-120, -20]])
     T.push({ x: X, z: Z, height: 10, crown: 3.4 });
+  // a tree grate for the street tree on the east plaza (2026-11-28: no tree stands on bare paving)
+  { const gg = new THREE.BoxGeometry(1.5, 0.065, 1.5), gm = new THREE.MeshStandardMaterial({ color: 0x3b3b3a, roughness: 0.9 }); gm.name = "treeGrate";
+    for (const t of T) if (t.z > -18 && t.z < 12 && t.x > mX(10, t.z) && t.x < 86) put(new THREE.Mesh(gg, gm), t.x, 0.0325, t.z); }
   put(K.trees(T.map((t, i) => ({ ...t, seed: i + 3, detail: 1 }))), 0, 0, 0);   // detail 1: a lighter glTF
   put(K.crowd({ n: 38, width: 70, depth: 12, seed: 4, walkers: 0.6 }), -18, 0, -22);
   put(K.crowd({ n: 8, width: 18, depth: 6, seed: 8, walkers: 0.6 }), 60, 0, -14);

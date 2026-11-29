@@ -31,7 +31,12 @@ page.on("pageerror", (e) => console.error("page error:", e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html${process.env.PARAMS ? "?" + process.env.PARAMS : ""}`, { waitUntil: "load" });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 for (const t of times) {
-  if (t.startsWith("info:")) { console.log(JSON.stringify(await page.evaluate((keys) => Object.fromEntries(keys.map((k) => [k, window.__cabRide.info[k]])), t.slice(5).split(",")))); continue; }   // info:key,key
+  if (t.startsWith("info:")) {                                     // info:key,key
+    const keys = t.slice(5).split(","), got = await page.evaluate((keys) => Object.fromEntries(keys.map((k) => [k, window.__cabRide.info[k]])), keys);
+    const missing = keys.filter((k) => got[k] === undefined);       // (JSON.stringify would leave them out without a word)
+    if (missing.length) { await browser.close(); server.close(); throw new Error(`info: no ${missing.join(", ")} in the film's info (assets/cab-ride.js)`); }
+    console.log(JSON.stringify(got)); continue;
+  }
   const data = await page.evaluate((t) => {
     const m = /^p(\d+)@(\d+)$/.exec(t);
     const v = /^v(.+)$/.exec(t);
