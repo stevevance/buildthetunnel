@@ -1198,9 +1198,49 @@ the house: X -1.42 and 24.49; across Michigan: 50.39). Done in the flyover's for
 piers replace its even spacing from x -118 to 100, with one pier midway in each joining gap (x -123.8 and 96.4, spans
 of about 19 and 20 m); in its stills the two either side of Michigan stand at the edges of the aerial's roadway.
 
+## v11 notes: 8x to Howard/Clark, Evanston to Salt Shed, no HUD in the credits (2026-11-28)
+
+**8x after Rogers Park.** Steven: "maintain 8x speed after rogers park where it's currently 2-4x ... remove the jobs card
+that's here if it won't fit anymore." `speedupAt` no longer eases to `END_K` (2.3, now gone) after Rogers Park, so the
+run to Howard/Clark plays at `SPEEDUP_ENDS` (8x) and brakes in as before: 8.1 s, was 21.2 s. Times: Rogers Park 310.65
+(stands 6 s), Howard/Clark 324.78, ride's end 338.78, credits 339; 348 s (was 361). Rogers Park's cards are now keyed
+back from the arrival at Howard/Clark (`h`): "HYDE PARK TO ROGERS PARK" h-17.8 to h-12.4 (306.98-312.38, so it comes up
+as the train brakes into Rogers Park), "ONE SEAT" 312.58-317.38, "CAMPUS TO CAMPUS" 317.58-322.38, ending 2.4 s before the
+stop so the pull-in is clear. "MORE JOBS IN REACH" (about 155,000 more jobs within an hour of 59th St) didn't fit and is
+removed. Howard/Clark's trip card (326.38-332.38), "Plan your own trip" (332.58-338.0) and the dimming are unchanged. The
+14 s stand at Howard/Clark still shows "2× speed" with the "30-second stop" pill (the stop's 30 s stretched over 14 s);
+left as in v10. Rumble remade, `tools/place-audio.mjs` re-run. Chapters (dry run): Rogers Park 5:06, Howard/Clark 5:20,
+Credits 5:37.
+
+**Evanston to Salt Shed.** Steven: "right after division/halsted, add a card that says 'evanston to salt shed, tk minutes
+faster'". A trip card, "EVANSTON TO SALT SHED", Evanston (Davis St) to Salt Shed, 56 today vs 38 with CrossTowner (18
+minutes faster), from `HERO_END + 7.5` to `arrive(CLY) - 1.2` (231.66-239.13: 1.7 s after the train leaves Division/
+Elston, once "TODAY'S TRACKS" is done). Numbers from the planner's own code run in Node on its local data (planner/app.js's
+walk graph from `data/walk/` and `bestTotal` over the 8 AM `data/matrix/` shards; no browser, no live site): from Davis
+St's point in `stations.json` (42.0481, -87.6847; the planner's Evanston (Davis St.) station, served by the X1 and X4) to
+the Salt Shed's front on Elston Ave (41.9063, -87.6597; the walk snaps 3 m to Elston). Today: UP North Davis St to
+Clybourn, the #9 bus to Division (Blue Line), a 14-minute walk (1.6 + 41 + 13.8). With CrossTowner: the X4 to
+Division/Elston, a 7-minute walk (1.6 + 30 + 6.9). The Salt Shed's station is Division/Elston; Clybourn is beyond the
+20-minute walk. From the shed's centre (41.90618, -87.659204, which snaps 19 m to another edge) it's 60 vs 43 (17 faster),
+so the saving is 17-18 minutes whichever point a geocoder returns. The script is in the session's scratchpad (not kept).
+
+**No HUD in the credits.** Steven: "get rid of this in the credits" (the "2× speed" badge). The badge (with its stop
+pill), the street pill and the captions now fade out over the first 0.6 s of the final fade (`hud`, from 337.1 s), and
+those three draw functions multiply the caller's alpha instead of setting their own, so the badge's stop pill also fades in
+with the badge after the opening. In the v11 preview's own frames the opaque fade already hid the badge by 349 s, so where
+the screenshot came from (the fade's first second, or the web page) isn't certain; it's gone from the fade's start now.
+Checked in stills (234.5, 309, 315, 320, 323.5, 329, 335, 341 s).
+
+The "2× speed" badge during the 14 s stand at Howard/Clark (30 real seconds) stays as it is (Steven, 2026-11-28: "leave it").
+
 410 N Elizabeth, the crane (2026-11-28): Steven, "make the tower crane half as tall". `buildElizabeth410`'s default
 `jibHeight` is now `(FINAL_ROOF + 20) / 2` = 63.1 m (was 126.2 m, 20 m over the final roof); the mast, tower head, tie
 bars and counter-jib follow it, and the hook still hangs over level 7 (shorter ropes). The film passes its own
 `jibHeight: 60` (cab-ride.js:1388), so the film is unchanged unless that is halved too (30 m would leave the jib about
 2 m over the core's climbing forms at 28.2 m). Gallery stills 01-04 retaken at the new height (05, from the film, kept);
 copies on the Desktop as `crane-half-*.png`.
+
+Credits (2026-11-28): Steven, of the credits slide, "this was never removed from the video": the "Train look inspired by
+Acrobatic Train (x282665.com)" line is gone from the credits' second column (cab-ride.js, the CREDITS block), which now
+has three lines. v12 at 1080 (`cab-ride-hyde-rogers-preview-v12-1080.mp4`) has it removed; the v12 720 preview still
+shows it.

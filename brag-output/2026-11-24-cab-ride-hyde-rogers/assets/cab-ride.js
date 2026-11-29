@@ -3842,17 +3842,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const McC = SOUTH_STOPS[SOUTH_STOPS.length - 1];
   // the speed-up at d metres along: SPEEDUP_ENDS, easing to SPEEDUP after McCormick Place and back once the train has
   // left Chicago/Halsted (its aerial shot is played at SPEEDUP)
-  // ...slowed to BRIDGE_K for the overhead shot of the Webster Ave bridge, and after Rogers Park easing to END_K for the
-  // run in to Howard/Clark under the ending's cards (END_K is slow enough that Rogers Park's cards are over before the
-  // arrival at Howard/Clark, which no card covers; it and FINAL_DWELL set the film's length, now 362 s)
+  // ...slowed to BRIDGE_K for the overhead shot of the Webster Ave bridge. From Rogers Park to Howard/Clark it stays at
+  // SPEEDUP_ENDS (Steven, 2026-11-28: "maintain 8x speed after rogers park"; it used to ease to an END_K of 2.3 there),
+  // so the ending's cards are timed to fit that shorter run (see the cards)
   // ...and slowed to OPEN_K from 63rd to 59th, so the opening chase lasts about 9 s, easing back once out of 59th
-  const BRIDGE_K = 3, END_K = 2.3, OPEN_K = 6.5;
+  const BRIDGE_K = 3, OPEN_K = 6.5;
   const speedupAt = (d) => {
     let k = SPEEDUP + (SPEEDUP_ENDS - SPEEDUP)
       * (1 - smooth((d - (McC.stop + 60)) / (M18.platFrom - 80 - (McC.stop + 60))) + smooth((d - (CH.stop + 60)) / 400));
     k += (OPEN_K - k) * (1 - smooth((d - FIRST.stop) / 150));
     k += (BRIDGE_K - k) * smooth((d - (BRIDGE.d0 - 450)) / 250) * (1 - smooth((d - (BRIDGE.d1 + TRAIN_LONG + 30)) / 250));
-    return k + (END_K - k) * smooth((d - (LAST.stop + 40)) / 400);
+    return k;
   };
   // Each curve of the plan, and the speed it allows: Vmax (mph) = sqrt((Ea + Eu) / (0.0007 D)), D the degree
   // of curvature. It holds from the cab entering the curve until the tail of the train has left it.
@@ -4522,6 +4522,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       text: "About 48,500 more workers could reach O'Hare within an hour by transit.", note: "Analysis of U.S. Census LODES 2023 jobs data" },
     { from: HERO_END + 0.3, to: HERO_END + 7.3, kicker: "TODAY'S TRACKS", color: TEAL,
       text: "North of Chicago/Halsted, the X1 would join Metra's Union Pacific North tracks, as they run today." },
+    // Out of Division/Elston, by the Salt Shed (Steven, 2026-11-28: "evanston to salt shed, tk minutes faster"): the Trip
+    // Planner's 8 AM data, run in Node with its own walking and matrix code (planner/app.js bestTotal), from Evanston's
+    // Davis St station to the Salt Shed's front on Elston Ave (41.9063, -87.6597). Today 56: UP North to Clybourn, the #9
+    // bus to Division (Blue Line), a 14-minute walk. With CrossTowner 38: the X4 to Division/Elston, a 7-minute walk
+    { from: HERO_END + 7.5, to: arrive(CLY) - 1.2, kicker: "EVANSTON TO SALT SHED", color: GOLD,
+      trip: { from: "Evanston (Davis St)", to: "Salt Shed", today: 56, with: 38 },
+      note: "CrossTowner Trip Planner, 8 AM" },
     { from: arrive(NORTH_STOPS[1]) - 2.0, to: arrive(NORTH_STOPS[1]) + 4.5, kicker: "ON THE LEFT", color: TEAL,
       text: "Trains on the UP North keep to the left-hand track, a holdover from the Chicago & North Western, which built the line." },
     // 18th (by Soldier Field) to Clybourn (by Foundry Park), on the film's own clock, against today's fastest trip in the
@@ -4530,27 +4537,27 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       trip: { from: "Foundry Park", to: "Soldier Field", today: 51, with: WHOLE_RIDE },
       note: "Today: Trip Planner, 2 transfers \u00b7 CrossTowner: this ride" },
     // The ending, from Rogers Park to the stop at Howard/Clark: the whole trip (the Trip Planner's 8 AM figures, station to
-    // station), one seat, campus to campus, and jobs (analysis/r5r_jobs_59th.R: 1,122,206 today, 1,277,235 with CrossTowner).
-    // Rogers Park's four (e): the first over its stop, the next three over the run out of it, all done before the arrival
-    // at Howard/Clark, which no card covers (END_K sets that run's length to fit them). Howard/Clark's two (h): its trip
-    // card END_CARD after the train stops there, then "Plan your own trip" as it stands with its doors open
-    ...((e, h) => [
-      { from: e, to: e + 5.4, kicker: "HYDE PARK TO ROGERS PARK", color: GOLD,
+    // station), one seat, and campus to campus. Since the run out of Rogers Park stays at 8x (Steven, 2026-11-28) it is
+    // about 8 s, so Rogers Park's three are keyed back from the arrival at Howard/Clark (h): the last ends 2.4 s before the
+    // train stops there, so the pull-in stays clear, and the first comes up as the train brakes into Rogers Park. The
+    // fourth, "MORE JOBS IN REACH" (about 155,000 more jobs within an hour of 59th St, analysis/r5r_jobs_59th.R:
+    // 1,122,206 today, 1,277,235 with CrossTowner), no longer fit and is gone, as Steven allowed. Howard/Clark's two:
+    // its trip card END_CARD after the train stops there, then "Plan your own trip" as it stands with its doors open
+    ...((h) => [
+      { from: h - 17.8, to: h - 12.4, kicker: "HYDE PARK TO ROGERS PARK", color: GOLD,
         trip: { from: "59th St", to: "Rogers Park", today: 79, with: 49 },
         note: "CrossTowner Trip Planner, 8 AM, station to station" },
-      { from: e + 5.6, to: e + 10.2, kicker: "ONE SEAT", color: TEAL,
+      { from: h - 12.2, to: h - 7.4, kicker: "ONE SEAT", color: TEAL,
         text: "No transfer needed! Today the same trip takes the Metra Electric, a 10-minute walk, and the Red Line." },
-      { from: e + 10.4, to: e + 15.0, kicker: "CAMPUS TO CAMPUS", color: TEAL,
+      { from: h - 7.2, to: h - 2.4, kicker: "CAMPUS TO CAMPUS", color: TEAL,
         text: "From the University of Chicago to Rogers Park, home of Loyola University, in one ride." },
-      { from: e + 15.2, to: e + 20.2, kicker: "MORE JOBS IN REACH", color: GOLD,
-        text: "About 155,000 more jobs within an hour of 59th St by transit.", note: "U.S. Census LODES 2023 jobs \u00b7 8 AM departures" },
       // Howard/Clark, once the train has stopped there: a trip from there (Steven, 2026-11-28; the Trip Planner's share link,
       // 8 AM, Clark & Howard to the Garfield Park Conservatory: tunnel.stevevance.net/planner/?ol=Clark+%26+Howard...&td=64&xd=49)
       { from: h + END_CARD, to: h + END_CARD + 6.0, kicker: "NORTH SIDE TO WEST SIDE", color: GOLD,
         trip: { from: "Howard/Clark", to: "Garfield Park Conservatory", today: 64, with: 49 },
         note: "CrossTowner Trip Planner, 8 AM" },
       { from: h + END_CARD + 6.2, to: DURATION - END_CREDITS - 1.0, cta: true },
-    ])(arrive(LAST) + 0.4, arrive(HC)),
+    ])(arrive(HC)),
   ];
   // (keepOnly: just the cards marked `keep`, the opening's and the note that it's a proposal, for a film without the rest)
   const drawStory = (t, keepOnly = false) => {
@@ -4645,7 +4652,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     const ICON = 30 * K;                                          // room for the speaker, before the words
     const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + PAD * 2 + ICON, h = lines.length * LINE + PAD * 1.3;
-    ctx.globalAlpha = Math.min(1, (t - cap.start) / 0.12, (cap.end - t) / 0.12);
+    ctx.globalAlpha *= Math.min(1, (t - cap.start) / 0.12, (cap.end - t) / 0.12);   // (times the caller's, which fades the HUD out at the end)
     ctx.fillStyle = "rgba(8,14,18,0.82)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14 * K); ctx.fill();
     {                                                             // a speaker, sounding: it is the announcer talking
       const sx = x + PAD + 1 * K, sy = y + PAD * 0.65 + LINE * 0.5 + K;
@@ -4713,7 +4720,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     if (!sa) return;
     const M = width / 1280, K = M * 0.95, x = 62.4 * M, y = 44 * M + 34 * K + 10 * K, h = 30 * K;
     ctx.save();
-    ctx.globalAlpha = sa.a;
+    ctx.globalAlpha *= sa.a;                                      // (times the caller's, which fades the HUD out at the end)
     ctx.font = `700 ${15 * K}px Helvetica, Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
     const w = ctx.measureText(sa.x.n).width + 28 * K;
     ctx.fillStyle = "#1c6b3c"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 5 * K); ctx.fill();     // Chicago's street-sign green
@@ -4743,14 +4750,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     ctx.fillStyle = lit > 0.5 ? "#f4c400" : "rgba(255,255,255,0.78)"; ctx.font = `${lit > 0.5 ? 700 : 500} ${15 * K}px Helvetica, Arial, sans-serif`; ctx.fillText(clock, x + 38 * K + wa + 14 * K, y + h / 2 + K);
     if (skipping > 0) {
       const label = `${skipStop.real}-second stop`, y2 = y, x2 = x + w + 10 * K;
-      ctx.globalAlpha = skipping; ctx.font = `700 ${15 * K}px Helvetica, Arial, sans-serif`;
+      const a0 = ctx.globalAlpha;                                 // (the caller's: the badge's fade in after the opening, and out at the end)
+      ctx.globalAlpha = a0 * skipping; ctx.font = `700 ${15 * K}px Helvetica, Arial, sans-serif`;
       const w2 = 46 * K + ctx.measureText(label).width + 18 * K;
       ctx.fillStyle = "#f4c400"; ctx.beginPath(); ctx.roundRect(x2, y2, w2, h, h / 2); ctx.fill();
       ctx.fillStyle = "#1b1b1d";                                  // a skip-ahead mark: two arrows and a bar
       for (const dx of [0, 9 * K]) { ctx.beginPath(); ctx.moveTo(x2 + 13 * K + dx, y2 + 10 * K); ctx.lineTo(x2 + 22 * K + dx, y2 + h / 2); ctx.lineTo(x2 + 13 * K + dx, y2 + h - 10 * K); ctx.fill(); }
       ctx.fillRect(x2 + 32 * K, y2 + 10 * K, 2.5 * K, h - 20 * K);
       ctx.fillText(label, x2 + 44 * K, y2 + h / 2 + K);
-      ctx.globalAlpha = 1;
+      ctx.globalAlpha = a0;
     }
     ctx.restore();
   };
@@ -4804,9 +4812,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const dim = CARDS ? 0.45 * smooth((t - (arrive(HC) + END_CARD)) / 1.5) : 0;
     if (dim > 0) { ctx.fillStyle = `rgba(0,0,0,${dim})`; ctx.fillRect(0, 0, width, height); }
     if (t < OPENING.done) drawOpening(t);                         // (the minimap itself is on the signals screen: drawSignals)
-    if (t > INTRO - INTRO_FADE) { ctx.save(); ctx.globalAlpha = smooth((t - (INTRO - INTRO_FADE)) / INTRO_FADE); drawBadge(t); ctx.restore(); }
-    if (t > INTRO) drawStreet(t);
-    if (CAPTIONS) drawCaption(t);
+    // the HUD's pills (speed and clock, the stop's length, the street, the captions) go out over the first 0.6 s of the
+    // final fade, so none of them is left over the credits (Steven, 2026-11-28: "get rid of this in the credits")
+    const hud = 1 - smooth((t - (DURATION - END_CREDITS - 1.9)) / 0.6);
+    if (t > INTRO - INTRO_FADE && hud > 0) { ctx.save(); ctx.globalAlpha = smooth((t - (INTRO - INTRO_FADE)) / INTRO_FADE) * hud; drawBadge(t); ctx.restore(); }
+    if (t > INTRO && hud > 0) { ctx.save(); ctx.globalAlpha = hud; drawStreet(t); ctx.restore(); }
+    if (CAPTIONS && hud > 0) { ctx.save(); ctx.globalAlpha = hud; drawCaption(t); ctx.restore(); }
     if (CARDS) drawStory(t); else if (!WEB) drawStory(t, true);
     // the end: fade to black over two seconds, then the credits
     const fade = smooth((t - (DURATION - END_CREDITS - 1.9)) / 2.0);
@@ -4879,7 +4890,6 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           "Drawn with three.js; preview tooling: HyperFrames",
           "Trip times: CrossTowner Trip Planner (Conveyal R5)"],
          ["Station art: Art Institute of Chicago (public domain)",
-          "Train look inspired by Acrobatic Train (x282665.com)",
           "Jobs: U.S. Census LODES 2023; stations: Metra GTFS",
           "Music: \u201cThis Time With Soul!\u201d by laerlooper, CC BY 2.5"]]
           .forEach((lines, c) => lines.forEach((l, i) => text(l, (c ? 810 : COL / K) * K + dx, (580 + i * 24) * K, font, dim)));

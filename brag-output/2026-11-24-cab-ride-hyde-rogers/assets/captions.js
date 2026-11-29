@@ -221,6 +221,16 @@ export default [
   "text": "Doors open on the left."
  },
  {
+  "start": 248.1,
+  "end": 249.49,
+  "text": "This is a walkthrough train."
+ },
+ {
+  "start": 249.54,
+  "end": 252.25,
+  "text": "Please make use of all available space."
+ },
+ {
   "start": 257.38,
   "end": 259.23,
   "text": "Next stop, Addison and Lincoln."
@@ -234,16 +244,6 @@ export default [
   "start": 261.12,
   "end": 263.23,
   "text": "Doors open on the left."
- },
- {
-  "start": 268.9,
-  "end": 270.29,
-  "text": "This is a walkthrough train."
- },
- {
-  "start": 270.34,
-  "end": 273.05,
-  "text": "Please make use of all available space."
  },
  {
   "start": 275.61,
@@ -286,18 +286,18 @@ export default [
   "text": "Doors closing."
  },
  {
-  "start": 333.19,
-  "end": 334.93,
+  "start": 320.13,
+  "end": 321.86,
   "text": "Next stop, Howard and Clark."
  },
  {
-  "start": 334.98,
-  "end": 337.14,
+  "start": 321.91,
+  "end": 324.08,
   "text": "Doors open on the left."
  },
  {
-  "start": 338.79,
-  "end": 340.79,
+  "start": 325.73,
+  "end": 327.73,
   "text": "This is Howard and Clark."
  }
 ];
