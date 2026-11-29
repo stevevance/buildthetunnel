@@ -1063,3 +1063,137 @@ RLE 111th, the UP tracks (2026-11-28): the two trees west of the station that st
 tracks are gone (the row is now two, at x -40 and -31). The UP crossing at 111th Street is at grade: the rails come down
 from their 1.0 m bed on 14 m ramps to sit flush with the sidewalks (0.43) and the asphalt (0.31) between z -11 and 11
 (Steven: "the railroad crossing needs to be same level as the asphalt"). GLB re-exported (181,882 triangles).
+
+## RLE Michigan v4: stair, stationhouse, bus road (rle-michigan.js, drop-in site-michigan.js; 2026-11-28)
+
+Steven compared the flyover's view of the drop-in with CTA's VIS01 and picked three differences. Platforms (x -84 to
+74.5), canopy, piers and the drop-in's frame unchanged.
+
+| What | Was | Now (both modules) |
+|---|---|---|
+| Main stair | a closed-looking red box from beside the tower, foot hidden behind it | kit `stairEnclosure` with `legs: false, stringers: true`; the kit's redMesh cloned see-through (opacity 0.62, one new material) so the frame and treads show; foot on the plaza at X -29.5, 1.5 m past the tower (a way in at its side), rising north-west to X -49.5, top landing under the canopy; bike racks (7) under the low end at X -38.5. The far and auxiliary stairs the same build |
+| Stationhouse and tower | house 15 m deep (front at Z -7.5), tower at X -22 standing in front of its glass | house under the deck (front at Z -6.8), dark brick (#5f5752), glass doors facing the plaza; tower at X -26 to -22, against its north-west corner, brick filling the 1.25 m behind it |
+| Bus road | the "new street": 10 m two-way, centre line, parallel to the tracks the whole way, meeting Michigan obliquely | the January 2026 plan's bus road: one 6.5 m lane, one-way toward Michigan, arrows, no centre line; parallel to the tracks along the plaza (curb Z -33, the shelters kept at X -44 and -58), a 20 m curve at X -36 (34.3 degrees), then square to Michigan (its centre line meets Michigan about 73 m north of the tracks' crossing); both buses face Michigan |
+| Ground | | plaza to the road's curb; a crosswalk across the road by Michigan and (full model) one across Michigan at the plaza's corner (VIS01); Michigan's west sidewalk opens for the road; trees within 5.75 m of the road's centre line dropped, grates under trees on the west plaza; poles, bollards and the pylon (it stood in Michigan's asphalt) along the curb |
+
+References: VIS01 (stair from the plaza beside the stationhouse rising away from the tower, bikes under its low end,
+tower at the house's corner, the bus road meeting Michigan square with the shelter at its turn and a bus facing
+Michigan); the January 2026 plan board (south at the top: an east-west leg from Michigan, then a turn to run beside the
+tracks, the plaza the triangle between them, the station and Michigan); the January 2026 aerial (shelter and plaza
+order). The leg's length (corner about 36 m west of Michigan's centre line) was read off the 338 px board; scale
+assumed, not measured. Stills: scratchpad michigan-fix/r1-r3. Counts (glTF): 175,890 triangles, 64 materials
+(`rle-michigan-v4.glb`, copied to models/glb/rle-michigan.glb). The stairs' stringers dip 1.25 m below the foot
+(buried; bbox min y -1.25). For the flyover: re-copy site-michigan.js; if its own deck under the station is narrower
+or thinner than 15.9 m x 1.9 m, the stationhouse roof can still show past it.
+
+## RLE Michigan v5: two-wing stationhouse, stair clear of the tower (rle-michigan.js, drop-in site-michigan.js; 2026-11-28)
+
+Steven, with VIS01 beside the flyover: "the station box has two sides, at a 45 degree angle to each other, and there is
+a separation between the elevator core and the stairs."
+
+| What | v4 | v5 (both modules) |
+|---|---|---|
+| Stationhouse | one box, X -26 to -5 | two wings: the front wing (kit `stationhouse`, glass doors and roundel to the plaza) X -24 to -5, front at Z -6.8; a plain brick wing (own box, roofFlat coping) 6 m long and 6 m deep, its face turned 45 degrees back from the tower's back north-west corner (X -26, Z -7.85) to X -30.2, Z -3.6, under the deck (constants `HJ`, `WL`, `WD`) |
+| Tower | X -26 to -22 against the house's corner | unchanged, now standing in front of the wings' joint; the brick behind it kept |
+| Main stair | bottom landing 1.5 m past the tower | 4 m clear of the tower (`GAP`; about one tower width, read off VIS01 at the ground), foot beyond the angled wing's end; its run 19 m (`RUN_MAIN`; the other stairs keep 20) so the top landing (X -51 to -54) stays under the canopy; `legs: false, stringers: true`; bike racks follow it (`STAIR_FOOT - 9`) |
+| Utility building | X -54 to -42 | X -54 to -44: the moved stair's stringers (1.25 m deep) would have cut its roof at X -42 |
+
+Planters, benches, trees, poles, the bus road and the far and auxiliary stairs unchanged (checked: none in the new
+wing's or stair's footprint). Assumed, not from a plan: the wing's length, depth and exact angle (read as 45 degrees
+from VIS01), the 4 m gap. Stills: scratchpad michigan-wings/r1, r2, r2b (drop-in), r3full (full model); previews
+`v5-0*.png` on the Desktop. Counts (glTF): 175,914 triangles, 64 materials (`rle-michigan-v5.glb`, copied to
+models/glb/rle-michigan-v5.glb, a new name for the gallery's cache; models.json updated; uploaded to R2).
+
+## RLE Michigan v6: lighter brick, the tower free of the house, no plaza door on it (rle-michigan.js, drop-in site-michigan.js; 2026-11-28)
+
+Steven's interview, after VIS01, v4 and v5 side by side. What's wrong with v5: "Too dark" and "Tower placement" (the
+brick almost black where VIS01's walls are a lighter grey-brown with a light roof edge; VIS01's red tower stands in front
+of the stationhouse, touching the ground ahead of the joint between the two wings, ours was flush with the front wall).
+Doors: "Left wing, facing the plaza" (already so; kept). Keep as is: the red mesh stair, the bus road and the plaza; the
+tower's size and cladding "looks right, but it has a door on the plaza level that doesn't belong". Not flagged, so left
+alone: the two-wing shape and the size and length.
+
+| What | v5 | v6 (both modules) |
+|---|---|---|
+| Brick | `#5f5752` (read about `#34322d` under the deck) | `#c2a292`, for the kit's stationhouse and the own `brick` material (the angled wing). VIS01's lit wall around the roundel samples `#6d5a50` (`#6a5a50` to `#735f54`); the harness's deck shade multiplies brick by about 0.28 (linear), so the albedo is lifted until the wall reads `#6c5a4f` in the drop-in's VIS01-like view |
+| Coping | front wing: the kit's light steel coping; angled wing: `roofFlat` grey | both light: the angled wing's coping is the kit's `steel` (0.25 m, 0.08 m overhang, as the front wing's) |
+| Tower | X -26 to -22, back face at Z -8.05 (0.1 m off the deck), v4's brick block filling to the house front (Z -6.8), the angled wing's corner at Z -7.85 right behind it: it read as part of the wall | unchanged in place (it can't go back without hitting the deck, and going forward would leave its platform door off the platform's edge); the brick block removed, and the angled wing re-anchored at the front wing's corner (the joint, X -24, Z -6.8), so the tower stands free on the plaza, its back 1.25 m ahead of the joint, centred on it. The wing keeps its size and 45 degree turn; corners now X -24 to -28.2, Z -6.8 to 1.7 |
+| Tower doors | `-z` at the plaza level, `+z` at the platform | `+z` at the platform only (no rendering shows a ground-level door elsewhere) |
+| Main stair | foot 4 m clear of the tower | unchanged (the tower didn't move in X) |
+
+Assumed: the lighting correction (the film's light under the deck may differ from the harness's); the elevator's
+ground-level entrance (none modelled now). Stills: scratchpad michigan-v6/r1, r2 (drop-in), r2full (full model),
+sheets r1-sheet.jpg, r2-sheet.jpg; previews `v6-0*.png` on the Desktop. Counts (glTF): 175,878 triangles, 64
+materials, 14,209,304 bytes (`rle-michigan-v6.glb`, copied to models/glb/rle-michigan-v6.glb; models.json updated;
+uploaded to R2).
+
+## RLE Michigan v7: the stationhouse from Steven's plan sketch, doors to Michigan Ave (rle-michigan.js, drop-in site-michigan.js; 2026-11-28)
+
+Steven: "the doors of the station house are supposed to face michigan avenue, and that wall also needs to be parallel to
+michigan ave. in a plan view, it looks like this." His sketch (north up, Michigan Ave a band on the east): the house is
+part A, a rectangle on the tracks, and part B, a wedge south-east of it whose east wall is parallel to Michigan; the
+elevator at A's east corner, at the north end of B's east wall; the stair running north-west from A's north corner, its
+north-east edge continuing A's north-east face, so A's north-east face (about 203 px) separates the elevator and the stair.
+
+| What | v6 | v7 (both modules) |
+|---|---|---|
+| Stationhouse | front wing X -24 to -5 under the deck, doors facing the plaza (-Z); 45 degree wing at its north-west corner | one brick mass, two parts. A, on the tracks: X 4.3 to 11.4 (7.1 m), Z -11.65 (flush with the tower's north-east face) to 1.15 (12.8 m), plain walls. B: from A's south-east face to the door wall, which runs parallel to Michigan from the tower's south corner (X 15.4, Z -8.05) to the tip on A's south-west line (X 22.05, Z 1.15), 11.35 m; its middle 15.6 m from the model's Michigan centre line (5.6 m behind the right-of-way line, as sketched). Constants `AX0`, `AX1`, `AZ0`, `BZ0`, `AZ1`, `MB`, `DM`, `NM`, `wallX` |
+| Doors | kit front on the -Z face | on B's east wall only: a thin kit `stationhouse` (0.8 m deep) turned to face east, 5.6 m of glass with the "Michigan Avenue Station" band 2.7 m short of the tower, the roundel between them (VIS01). B's own brick wall stands 0.25 m behind it |
+| Tower | X -26 to -22 | X 11.4 to 15.4, same Z, in the notch at A's east corner; its east corner 13.75 m from Michigan's centre line, sticking out past the door wall |
+| Main stair | foot 4 m clear of the tower at X -30 | foot (bottom landing) against A's north-west face, X 4.3 to 2.3; flight to X -16.7, top landing to -19.7, under the canopy at the platform's edge; Z unchanged (its north-east side 0.35 m inside A's face line); bike racks at X -6.7 |
+| Plaza | | a light walk (sidewalk material) from Michigan's right-of-way to the doors, square to the door wall; 6 people at the doors; the Roseland sign moved by the pier south-east of the doors (X 24.5, Z 3.2 to 6.8; the stair crossed its old place); two planters and a bench shifted west off the tower (`[5, -18.5]`, `[12.5, -14.9]`, bench `[5, -15.8]`) |
+| Piers (full model) | the one at X -24.75 inside the house, low cap | none in the house; X -24.75 gets the crossbeam cap; the pier at X 27.05 stands 4.7 m out from the door wall's line, 2 m past the tip |
+
+Angle: Michigan's bearing by the station is 178.47 degrees (OSM ways 1323985095 and 33834704, November 2026), the line's
+124.31, so the door wall is 54.16 degrees to the tracks and 35.84 degrees to A's south-east face (the sketch: 45 and 45).
+The model's own Michigan Ave (lines, plaza edge, trees, bus road) still assumes due north-south, 1.53 degrees off; and
+OSM's centre line crosses the RLE at X 37.44, not 40, so in the flyover's imagery the door wall stands about 2.1 m nearer
+the real street than the model's lines. Scale: the tower as the yardstick, 0.035 m a pixel (108 px for 3.6 to 4.0 m);
+the door wall then scales to 11.35 m, about what VIS01 shows left of the tower, so no scale-up. Assumed: the sketch's
+Michigan band read as the street's right-of-way; A's extent across the line (12.8 m) and B's walls; the walk's width.
+Stills: scratchpad michigan-v7/r1, r2, r3 (drop-in harness copy, with a plan view clipped at 5.5 m and a band for OSM's
+Michigan Ave), r2full (full model); sheets r1-sheet.jpg, r2-sheet.jpg, r3-plan-vs-sketch.jpg; previews `v7-0*` on the
+Desktop. Counts (glTF): 184,801 triangles (+8,923, mostly the 6 people), 64 materials, 14,703,288 bytes
+(`rle-michigan-v7.glb`, copied to models/glb/rle-michigan-v7.glb; models.json updated; uploaded to R2). For the
+flyover: re-copy site-michigan.js. The harness's stand-in piers (every 26 m from X -247) put one at X 13, inside B; if the
+flyover's piers are there too, one pokes through B's roof; the full model's (X 1.15, 27.05) clear the house.
+
+## RLE Michigan v8: Michigan Ave where it really is, no pier in the road (rle-michigan.js, drop-in site-michigan.js; 2026-11-28)
+
+Steven, of the flyover's still: "now the pier is in the middle of the road". The flyover had our piers at X 1.15 and 27.05,
+but they were spaced from the model's Michigan (X 40, due north-south); in its imagery the real street is at X 37.44.
+
+Michigan measured at the crossing:
+
+| What | Value | Source |
+|---|---|---|
+| Centre line | crosses the RLE at X 37.44, bearing 178.47 (54.16 degrees to the line: a width across Michigan is 1.234 times longer along the line) | OSM ways 1323985095, 33834704; no `width`, `lanes`, `parking` or `sidewalk` tags. South of Z 15.5 it splits round the UP viaduct's piers (oneway ways 1323985093/94); the model keeps one roadway |
+| Curb to curb | 13.1 m (43 ft); 4 lanes of about 3.3 m | March 2026 Nearmap vertical (`refs/rle-michigan/private/`), brightness profiles across the street north of the UP: 58.5 px at 0.223 m a pixel (1.40625 / 2^19 degrees a pixel, the viewer's lon/lat grid) |
+| Sidewalks | 3.5 m each, to a 66 ft (20.1 m) right-of-way | same profiles (89 px outer edge to outer edge = 19.85 m, a standard 66 ft street); OSM's sidewalk ways 1317977871 and 1378125573 sit at plus or minus 9.0 m, about right |
+| Along the line, Z 0 | west sidewalk edge X 25.03, west curb 29.36, east curb 45.52, east sidewalk edge 49.85 | at Z -7.95 (the deck's north-east edge) all 5.74 less, at Z +7.95 5.74 more |
+
+| What | v7 | v8 (both modules) |
+|---|---|---|
+| Michigan's lines | `MICH_X` 40, due north-south (`mX` with `AX`), ROW 20 m, curbs 15 m apart | `MICH_X` 37.44, `MROW` 10.06, `MCURB` 6.55; `mX` at the real bearing (`DM`, `kz = DM[0] / DM[1]`): rle-michigan.js:108-109, 326-329; site-michigan.js:51-52, 149. The plaza's edge, the east plaza and lawn, the tree grates' test, the walk to the doors (`toRow`, now 3.1 m at its middle) all follow (rle-michigan.js:358-365, 415; site-michigan.js:178-185, 209) |
+| The street (full model only) | axis-aligned strips | the strips in a group `michigan-ave`, centred on the crossing, turned 1.53 degrees; asphalt 13.1 m, sidewalks 3.5 m, bus lanes 3.1 m, dashes at 3.27 m; the west sidewalk's gap and the crosswalk at the plaza's corner placed by the bus road's edges measured along the street (rle-michigan.js:369-390) |
+| Bus road junction | turned 34.3 degrees to meet a north-south Michigan square | `RTH = 90 - 54.16 = 35.84` degrees, so it meets the real Michigan square; `sAt` and `U_ROW`/`U_END` at the real lines (rle-michigan.js:334-337; site-michigan.js:154-157) |
+| Station piers | X -102.46 ... 78.86 (27.05 in Michigan's west sidewalk edge in the imagery, 1.15 by the house) | the FEIS's 85 ft span over Michigan centred on X 37.44: **X -105.05, -79.15, -53.24, -27.33, -1.42, 24.49, 50.39, 76.30** (rle-michigan.js:111 `PIERS`, unchanged code; drop-in exports them as `RLE_MICHIGAN_PIERS`, site-michigan.js:46). Approach piers every 85 ft beyond |
+| Bollards | along Michigan's ROW | the same, skipping any within 2.2 m of a pier (the one at the NW pier) (rle-michigan.js:397; site-michigan.js:192) |
+| Tree at X 40, Z 19 | | X 36 (it stood 1 m into the real west sidewalk) |
+
+Piers either side of Michigan, X 24.49 and 50.39 (column radius 1.22): 10.50 m from the centre line, so their faces are 2.73 m
+back from the curbs and stand 0.78 m into the back of the 3.5 m sidewalks (2.7 m of walk left between curb and column).
+The north-west one is 1.48 m clear of the stationhouse's tip (X 22.05, Z 1.15; 1.40 m from its coping), beyond the door
+wall's end. Clearing the sidewalks fully would need a 91 ft span and leave 0.65 m to the house, so the FEIS's 85 ft
+stays. The other piers keep 85 ft; -1.42 stands 5.7 m north-west of A; none in the house, the stairs or the utility
+building; the platforms (to X 74.5) still end before the deck (76.30).
+
+Assumed: that OSM's centre line is the roadway's middle (the Nearmap picture isn't georeferenced well enough to check it to
+better than a metre); one roadway through the crossing. Stills: scratchpad michigan-v8/r1, r2 (drop-in harness copy with
+the model's piers as magenta discs and OSM's Michigan lines: centre yellow, curbs white, ROW orange), r1full, r2full (full
+model); sheets r1-sheet.jpg, r2-sheet.jpg; previews `v8-0*.png` on the Desktop. Counts (glTF): 184,375 triangles (-426),
+64 materials, 14,662,244 bytes (`rle-michigan-v8.glb`, copied to models/glb/rle-michigan-v8.glb; models.json updated;
+uploaded to R2). For the flyover: re-copy site-michigan.js and put its station piers at `RLE_MICHIGAN_PIERS` (the two by
+the house: X -1.42 and 24.49; across Michigan: 50.39). Done in the flyover's fork the same day (rle-video): our eight
+piers replace its even spacing from x -118 to 100, with one pier midway in each joining gap (x -123.8 and 96.4, spans
+of about 19 and 20 m); in its stills the two either side of Michigan stand at the edges of the aerial's roadway.
