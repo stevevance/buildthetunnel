@@ -47,8 +47,9 @@
  *      edge there, so every access point is a graph node.
  *   5. Edges are written to the ~1 km tiles they touch (an edge crossing a tile
  *      line goes in every tile it touches and carries an id so the browser can
- *      de-duplicate it). Only tiles within 2 km of a station are kept: a
- *      20-minute walk is ~1.5 km, so no walk to a station can leave that disk.
+ *      de-duplicate it). Only tiles within 4.2 km of a station are kept: a
+ *      20-minute walk is ~1.5 km and a 15-minute bike ride at 10 mph ~4.0 km
+ *      (the planner's bike options), so no trip to a station can leave that disk.
  *
  * OUTPUT
  *   <out>/index.json   { v, built, source, grid, tiles: ["i_j", ...],
@@ -103,7 +104,7 @@ const PLATFORM_M = 150;        // a platform way this close counts as the statio
 const SNAP_M = 100;            // else snap the station to a street this close...
 const SNAP_FAR_M = 300;        // ...or, failing that, this close (flagged "far")
 const PRUNE_M = 100;           // drop dead-end driveway/path stubs shorter than this
-const KEEP_TILE_M = 2000;      // keep tiles within this distance of a station
+const KEEP_TILE_M = 4200;      // keep tiles within this distance of a station (a 15-minute bike ride is ~4.0 km)
 
 // The tile grid, in millionths of a degree. 0.012 deg of longitude x 0.009 deg
 // of latitude is ~0.99 km x 1.00 km at Chicago's latitude.

@@ -92,6 +92,14 @@ window.PLANNER_CONFIG = {
   maxWalkMin: 20,       /* access/egress cap in whole minutes (a walk under 21 min counts); also the matrix's max_walk_time */
   detourFactor: 1.3,    /* straight-line -> street-network fudge; only used when
                            the walking network can't be loaded (see walkBase) */
+
+  /* Bike model, for "I will bike there" (bike to the start, park, walk off the
+   * train) and "I will bring my bike with me" (bike at both ends). The bike
+   * rides the same walking network, at bike speed. Changing maxBikeMin past
+   * ~15 needs bigger walk tiles (KEEP_TILE_M in build-walk-tiles.mjs). */
+  bikeSpeedKmh: 16.09,  /* 10 mph, an average with stops */
+  maxBikeMin: 15,       /* a ride under 16 min counts, like the walk */
+  bikeParkMin: 2,       /* park and lock at the start, "bike there" only */
   /* Origin stations to try: the 8 closest by walking time. Each one costs a
    * matrix shard download (~11 KB gzipped), so they're capped; destination
    * stations cost nothing extra (they're cells in shards already loaded), so
@@ -107,6 +115,6 @@ window.PLANNER_CONFIG = {
    * own folder (the Worker's responses are cached for a year): after a rebuild,
    * upload it under a new version and set that here, at the end of walkBase and
    * as walkVersion. ("data/walk" reads a local build instead, for testing.) */
-  walkBase: "https://buildthetunnel-media.buildthetunnel.workers.dev/walk/2026-11-27",
-  walkVersion: "2026-11-27"
+  walkBase: "https://buildthetunnel-media.buildthetunnel.workers.dev/walk/2026-11-29",
+  walkVersion: "2026-11-29"
 };

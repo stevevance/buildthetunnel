@@ -109,6 +109,30 @@
   walking and riding are accounted for. Read it as a typical wait for that trip, not as the wait you'd get by
   arriving at exactly 8:00.</p>
 
+  <h2>Biking to the station</h2>
+  <p>A bike puts many more stations within reach than a walk does. Under the trip form you can choose one of two
+  bike options instead of walking:</p>
+  <ul>
+    <li><b>I will bike there:</b> you bike from your starting point to the station, park and lock the bike there,
+    and walk from the last station to your destination as usual. Parking and locking adds <b>2 minutes</b>.</li>
+    <li><b>I will bring my bike with me:</b> you bike to the first station, take the bike on the train, and bike
+    from the last station to your destination. No parking time is added.</li>
+  </ul>
+  <p>A biked end works just like a walked one, at a different speed and limit. The ride is routed on the same
+  OpenStreetMap streets and paths as the walk, at an average <b>10 mph</b> (16.09 km/h, including stops), and
+  every station within a <b>15-minute ride</b> counts (as with the walk, anything under 16 minutes). The parking
+  time doesn't count toward the 15 minutes. The same choice applies to both the "today" and the CrossTowner trip,
+  so the comparison stays fair. Walking inside the trip (at a transfer, or within a station) is unchanged.</p>
+  <p class="text-secondary">Because the bike uses the walking network, it skips expressways but can use a few
+  pedestrian-only paths and stairways a cyclist would have to walk, so biked times are slightly optimistic. The
+  15-minute limit is about 2.5 miles of streets.</p>
+  <p><b>Bikes on board.</b> The planner doesn't change the route to suit bike rules; it shows the same fastest
+  trip and flags what applies. At the time of writing, CTA's rules don't allow bikes on 'L' trains on weekdays
+  from 7 to 9 AM and 4 to 6 PM, so with "bring my bike" a trip that uses an 'L' line (or the Red Line Extension)
+  carries a note. Metra allows bikes on all trains, and we assume the proposed CrossTowner trains will too. CTA
+  and Pace buses carry bikes on a front rack with room for only two or three, so a bus leg isn't a sure thing with
+  a bike.</p>
+
   <h2>Which route it shows in the future scenario</h2>
   <p>In the future scenario, when more than one reasonable trip exists, the planner <b>prefers the CrossTowner
   route</b> even if it's a little slower. Specifically: among all the options that are within <b>12 minutes</b>
@@ -221,7 +245,7 @@
   tied to your identity and isn't shared with other sites; clearing your browser storage resets it.</p>
   <p>Each logged trip also notes <b>how you arrived</b> (the site that linked you here and any campaign tags in
   the link) and a coarse <b>device type</b> (phone, tablet, or desktop), so we can understand the planner's reach.
-  None of this identifies you.</p>
+  It also notes whether you chose to walk or one of the bike options. None of this identifies you.</p>
 
   <h2>Credit</h2>
   <p class="text-secondary">Made by Steven Vance, using the Star:Line Chicago CrossTowner map and synthetic

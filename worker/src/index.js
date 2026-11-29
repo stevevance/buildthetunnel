@@ -141,6 +141,7 @@ async function handleFeedback(request, env, cors) {
 }
 
 /* ---- /track ------------------------------------------------------------ */
+const ACCESS_MODES = new Set(["walk", "bike_there", "bring_bike", "walk25"]);
 // Logs a planned trip for ranking popular corridors. Deliberately stores only
 // the boarding/alighting station names (never the typed address or coordinates)
 // plus the two travel times.
@@ -190,15 +191,18 @@ async function handleTrack(request, env, cors) {
   // a home address), so we can see which terminal riders choose.
   const oTerm = String(body.origin_terminal || "").slice(0, 60) || null;
   const dTerm = String(body.dest_terminal   || "").slice(0, 60) || null;
+  // How the rider reaches the stations: walk (both ends), bike_there (bike to the start, park, walk off the train) or
+  // bring_bike (bike at both ends); walk25 is reserved for the planned 25-minute walk toggle. Anything else -> null.
+  const accessMode = ACCESS_MODES.has(String(body.access_mode || "")) ? String(body.access_mode) : null;
   await env.DB.prepare(
-    "INSERT INTO trips (created_at, origin, destination, slice, today_min, scenario_min, cid, source, result, transfers_today, transfers_scenario, x_route, ttoken, device, ref_host, utm_source, utm_medium, utm_campaign, fail_reason, origin_walk_min, dest_walk_min, origin_typed, dest_typed, origin_input, dest_input, origin_lat, origin_lon, dest_lat, dest_lon, origin_terminal, dest_terminal) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
+    "INSERT INTO trips (created_at, origin, destination, slice, today_min, scenario_min, cid, source, result, transfers_today, transfers_scenario, x_route, ttoken, device, ref_host, utm_source, utm_medium, utm_campaign, fail_reason, origin_walk_min, dest_walk_min, origin_typed, dest_typed, origin_input, dest_input, origin_lat, origin_lon, dest_lat, dest_lon, origin_terminal, dest_terminal, access_mode) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)"
   ).bind(
     new Date().toISOString(), origin, dest, slice,
     toInt(body.today_min), toInt(body.scenario_min), cid, source, result,
     toInt(body.transfers_today), toInt(body.transfers_scenario), xroute,
     ttoken, device, refHost, utmSrc, utmMed, utmCamp,
     failReason, toInt(body.origin_walk_min), toInt(body.dest_walk_min),
-    oTyped, dTyped, oInput, dInput, oLat, oLon, dLat, dLon, oTerm, dTerm
+    oTyped, dTyped, oInput, dInput, oLat, oLon, dLat, dLon, oTerm, dTerm, accessMode
   ).run();
   return json({ ok: true }, 200, cors);
 }

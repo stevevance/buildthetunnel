@@ -62,7 +62,10 @@ CREATE TABLE IF NOT EXISTS trips (
   dest_lat     REAL,      -- geocoded destination coordinates — failed searches ONLY
   dest_lon     REAL,
   origin_terminal TEXT,   -- O'Hare terminal label if the origin is a terminal (e.g. "O'Hare — Terminal 3")
-  dest_terminal   TEXT    -- O'Hare terminal label if the destination is a terminal — captures terminal choice
+  dest_terminal   TEXT,   -- O'Hare terminal label if the destination is a terminal — captures terminal choice
+  access_mode     TEXT    -- how the rider reaches the stations: walk | bike_there | bring_bike (walk25 reserved);
+                          --   NULL on rows from before the column (2026-11-29). Existing databases:
+                          --   ALTER TABLE trips ADD COLUMN access_mode TEXT;
   -- On a no_route row, origin/destination hold the NEAREST station name to each
   -- end (not a boarded station) so coverage gaps localize to real places; the
   -- *_typed and *_lat/*_lon columns keep the raw place and its coordinates so

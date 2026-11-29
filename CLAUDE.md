@@ -38,7 +38,7 @@ The D1 database is **`planner_emails`** (binding `DB`) with four tables:
 |-------|---------|-------------|
 | `emails` | Advocacy email list; one row per address, re-submissions ignored. Dead addresses are marked, not deleted: skip rows where `bad_at` is set when emailing the list | `email` (PK), `created_at`, `source`, `user_agent`, `bad_at`, `bad_reason` |
 | `feedback` | User feedback; `trip` holds the share params for context | `id` (PK), `created_at`, `message`, `email` (optional), `trip`, `user_agent` |
-| `trips` | One row per planned trip (or failed search), for usage analytics | `origin`/`destination` (stations, not addresses), `today_min`/`scenario_min`, `transfers_*`, `x_route`, `result` (`ok`/`no_route`/…), `source`, `cid` (anonymous localStorage UUID), `ttoken`, `shared`, `device`, `ref_host`, `utm_*` |
+| `trips` | One row per planned trip (or failed search), for usage analytics | `origin`/`destination` (stations, not addresses), `today_min`/`scenario_min`, `transfers_*`, `x_route`, `result` (`ok`/`no_route`/…), `source`, `cid` (anonymous localStorage UUID), `ttoken`, `shared`, `device`, `ref_host`, `utm_*`, `access_mode` (`walk`/`bike_there`/`bring_bike`; NULL before 2026-11-29) |
 | `cabride_events` | The cab ride page's play events (`POST /play` from `cabride/app.js`): plays, every 10% reached by playing, arriving at the 360 stop by playing (`arrive360`) or jumping there (`jump360`), "Continue the ride", the end, chapter and stop jumps, the platform view, wards turned on. Only the live site sends them (`cabride/config.js` `STATS_URL`) | `event`, `detail`, `t` (film seconds), `sid` (one visit), `cid`, `video`, `device`, `ref_host`, `utm_*` |
 
 Query the live (remote) database with wrangler — run from `worker/`:

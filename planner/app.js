@@ -5,9 +5,9 @@
  *   1. The user types an origin and destination address; each is geocoded via
  *      the Worker's Geocode.earth proxy and validated to be inside a
  *      Metra-service county.
- *   2. Each endpoint's walk to the stations around it is routed on the street
- *      network (prebuilt OpenStreetMap tiles; see "walking on the street
- *      network" below).
+ *   2. Each endpoint's walk (or bike ride, if the rider says they'll bike) to
+ *      the stations around it is routed on the street network (prebuilt
+ *      OpenStreetMap tiles; see "walking on the street network" below).
  *   3. For a chosen departure slice we look up the precomputed station-to-
  *      station minutes from those stations for both the "today" and "scenario"
  *      networks, add the walking access/egress, and show the best total for
@@ -32,9 +32,10 @@
     return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
   }
 
-  // Walking minutes for a straight-line distance, with the street detour fudge.
-  function walkMinutes(km) {
-    return (km * CFG.detourFactor) / CFG.walkSpeedKmh * 60;
+  // Walking minutes for a straight-line distance, with the street detour fudge
+  // (biking minutes when mode is "bike").
+  function walkMinutes(km, mode) {
+    return (km * CFG.detourFactor) / (mode === "bike" ? CFG.bikeSpeedKmh : CFG.walkSpeedKmh) * 60;
   }
 
   // Ray-casting point-in-polygon for one ring ([[lon,lat],...]).
@@ -79,6 +80,8 @@
                               // Rosemont) belong to two stations each
   var stationById = {};       // station id -> station (for airport egress lookup)
   var endpoints = { from: null, to: null };  // {lat,lon,label}
+  var accessMode = "walk";    // walk | there (bike to the start and park it) |
+                              // bring (bike at both ends); see endMode()
   var map, fromMarker, toMarker, routeLayer;
 
   /* ---- data loading ----------------------------------------------------- */
@@ -328,6 +331,9 @@
   // proposed station's are assumed. If the tiles can't be loaded or the
   // address is off the network, that end falls back to the straight-line
   // estimate (walkMinutes), so the planner never breaks.
+  //
+  // A biked end (endMode) runs the same Dijkstra on the same network at bike
+  // speed, capped at maxBikeMin, over the bigger set of tiles that reaches.
   var WALK_SNAP_M = 400;      // no street or path this close = off the network
   var WALK_PAD_M = 50;        // load tiles a little past the walk radius
   var walkIndexP = null;      // Promise of the walk index (reset if it fails)
@@ -347,9 +353,25 @@
                               // meters, flags (1 = don't snap), [x0,y0,x1,y1..]
   };
 
-  function walkMPerMin() { return CFG.walkSpeedKmh * 1000 / 60; }
-  // The cap counts whole minutes: a walk under maxWalkMin + 1 (20.99 min) is a 20-minute walk (Steven, 2026-11-29)
-  function walkCapM() { return (CFG.maxWalkMin + 1) * walkMPerMin(); }
+  // How one end of the trip reaches its stations: "bike" or "walk". "Bike
+  // there" bikes the start only (the bike stays parked at the station);
+  // "bring my bike" bikes both ends. An O'Hare terminal or a South Shore
+  // station end is never biked (it has no walk either).
+  function endMode(side) {
+    var ep = endpoints[side];
+    if (ep && (ep.airport || ep.ssl)) return "walk";
+    return (accessMode === "bring" || (accessMode === "there" && side === "from")) ? "bike" : "walk";
+  }
+  // Minutes to park and lock the bike at the start: "bike there" only (a
+  // brought bike boards with you). Added to the access time, outside the cap.
+  function parkMin(side) {
+    return (accessMode === "there" && side === "from" && endMode(side) === "bike") ? CFG.bikeParkMin : 0;
+  }
+  function maxMin(mode) { return mode === "bike" ? CFG.maxBikeMin : CFG.maxWalkMin; }
+  function walkMPerMin(mode) { return (mode === "bike" ? CFG.bikeSpeedKmh : CFG.walkSpeedKmh) * 1000 / 60; }
+  // The cap counts whole minutes: a walk under maxWalkMin + 1 (20.99 min) is a 20-minute walk (Steven, 2026-11-29);
+  // a bike ride likewise under maxBikeMin + 1
+  function walkCapM(mode) { return (maxMin(mode) + 1) * walkMPerMin(mode); }
   function walkURL(rel) {
     return CFG.walkBase + rel + (CFG.walkVersion ? "?v=" + encodeURIComponent(CFG.walkVersion) : "");
   }
@@ -480,13 +502,14 @@
     };
   }
 
-  // Walk outward from a point: snap it, then Dijkstra up to the walk cap.
-  // Returns { net: true, lat, lon, snap, dist, prev, stations: { id: { m, min,
-  // node } } }, or { net: false } when the point is off the network.
-  function walkFrom(lat, lon) {
+  // Walk (or, mode "bike", bike) outward from a point: snap it, then Dijkstra
+  // up to that mode's cap. Returns { net: true, mode, lat, lon, snap, dist,
+  // prev, stations: { id: { m, min, node } } }, or { net: false } when the
+  // point is off the network.
+  function walkFrom(lat, lon, mode) {
     var snap = walkSnap(lat, lon);
     if (!snap) return { net: false, why: "off-network" };
-    var cap = walkCapM(), N = WG.nx.length, ei0 = snap.ei, len0 = WG.elen[ei0];
+    var cap = walkCapM(mode), N = WG.nx.length, ei0 = snap.ei, len0 = WG.elen[ei0];
     var dist = new Float64Array(N), prev = new Int32Array(N), heap = walkHeap(), i;
     for (i = 0; i < N; i++) { dist[i] = Infinity; prev[i] = -1; }
     // The address reaches both ends of the edge it snapped onto.
@@ -502,8 +525,8 @@
     }
     // Lazy deletion: a node can sit in the heap twice; re-expanding it is
     // harmless (its neighbours can't improve), so no visited set is needed.
-    var res = { net: true, lat: lat, lon: lon, snap: snap, dist: dist, prev: prev, stations: {} };
-    var mpm = walkMPerMin();
+    var res = { net: true, mode: mode, lat: lat, lon: lon, snap: snap, dist: dist, prev: prev, stations: {} };
+    var mpm = walkMPerMin(mode);
     Object.keys(WALK.stations).forEach(function (id) {
       var a = WALK.stations[id].a, best = null;
       for (var j = 0; j < a.length; j++) {
@@ -541,26 +564,28 @@
     return out;
   }
 
-  // Walk times from one end of the trip (memoized per point). Resolves to a
-  // walkFrom() result, { net: false } to fall back to straight-line estimates,
-  // or null for an end that isn't walked (an O'Hare terminal or South Shore
-  // station). Never rejects.
+  // Walk (or bike) times from one end of the trip, in that end's endMode
+  // (memoized per point and mode). Resolves to a walkFrom() result,
+  // { net: false } to fall back to straight-line estimates, or null for an end
+  // that isn't walked (an O'Hare terminal or South Shore station). Never
+  // rejects.
   function prepareWalk(which) {
     var ep = endpoints[which];
     if (!ep || ep.airport || ep.ssl) return Promise.resolve(null);
-    var key = ep.lat.toFixed(6) + "," + ep.lon.toFixed(6);
+    var mode = endMode(which);
+    var key = ep.lat.toFixed(6) + "," + ep.lon.toFixed(6) + "," + mode;
     if (walkCache[key]) return walkCache[key];
     var p = walkIndex().then(function (idx) {
       if (!idx) return { net: false, why: "no-index" };
       // Every street a walk within the cap can use lies within the cap of the
       // address (the snap connector counts against the cap too).
-      var keys = walkTilesAround(ep.lat, ep.lon, walkCapM() + WALK_PAD_M);
+      var keys = walkTilesAround(ep.lat, ep.lon, walkCapM(mode) + WALK_PAD_M);
       return Promise.all(keys.map(walkTile)).then(function (tiles) {
         for (var i = 0; i < tiles.length; i++) {
           if (!tiles[i]) return { net: false, why: "tiles" };
           walkAddTile(keys[i], tiles[i]);
         }
-        return walkFrom(ep.lat, ep.lon);
+        return walkFrom(ep.lat, ep.lon, mode);
       });
     }).catch(function () { return { net: false, why: "error" }; }).then(function (res) {
       if (!res.net && res.why !== "off-network") delete walkCache[key];   // retry later
@@ -572,17 +597,18 @@
     return p;
   }
 
-  // Walking minutes from a trip end to a station: { min, est } -- est when
-  // it's the straight-line estimate (no network for this end, or a station
-  // past the edge of the OSM extract) -- or null if it's beyond the walk cap.
+  // Walking (or biking) minutes from a trip end to a station: { min, est } --
+  // est when it's the straight-line estimate (no network for this end, or a
+  // station past the edge of the OSM extract) -- or null if it's beyond the
+  // end's cap.
   function walkTo(side, s) {
-    var ep = endpoints[side], w = walks[side];
+    var ep = endpoints[side], w = walks[side], mode = endMode(side);
     if (w && w.net && WALK && WALK.stations[s.id]) {
       var r = w.stations[s.id];
       return r ? { min: r.min, est: false } : null;
     }
-    var m = walkMinutes(haversineKm(ep.lat, ep.lon, s.lat, s.lon));
-    return m < CFG.maxWalkMin + 1 ? { min: m, est: true } : null;
+    var m = walkMinutes(haversineKm(ep.lat, ep.lon, s.lat, s.lon), mode);
+    return m < maxMin(mode) + 1 ? { min: m, est: true } : null;
   }
 
   /* ---- nearest stations within the walk cap ----------------------------- */
@@ -590,14 +616,15 @@
   // CFG.nearestK (each costs a shard download); destinations aren't (they're
   // just cells in the shards already loaded), so no better station is lost.
   function nearestStations(side, network) {
-    var cands = [];
+    var cands = [], park = parkMin(side);
     for (var i = 0; i < stations.length; i++) {
       var s = stations[i];
       // On the "today" network, only stations that exist today are boardable;
       // scenario allows the infill stations too.
       if (network === "today" && !s.exists_today) continue;
       var w = walkTo(side, s);
-      if (w) cands.push({ station: s, walk: w.min, est: w.est });
+      // `walk` is the whole access time, so it includes parking the bike
+      if (w) cands.push({ station: s, walk: w.min + park, park: park, est: w.est });
     }
     cands.sort(function (a, b) { return a.walk - b.walk; });
     return side === "to" ? cands : cands.slice(0, CFG.nearestK);
@@ -605,14 +632,15 @@
 
   // The single closest station to a point, ignoring the walk cap — used to
   // explain *why* a trip found no route (usually: the nearest station is too
-  // far to walk).
-  function nearestAnyStation(lat, lon) {
+  // far to walk). `walk` is the straight-line estimate in minutes, biking when
+  // mode is "bike".
+  function nearestAnyStation(lat, lon, mode) {
     var best = null, bestKm = Infinity;
     for (var i = 0; i < stations.length; i++) {
       var km = haversineKm(lat, lon, stations[i].lat, stations[i].lon);
       if (km < bestKm) { bestKm = km; best = stations[i]; }
     }
-    return best ? { station: best, km: bestKm, walk: walkMinutes(bestKm) } : null;
+    return best ? { station: best, km: bestKm, walk: walkMinutes(bestKm, mode) } : null;
   }
 
   // Fetch (and cache) one origin shard: { destId: minutes }.
@@ -724,6 +752,7 @@
             best = {
               total: total, rt: rt, nlegs: nlegs,
               access: entry.o.walk, egress: d.walk,
+              park: entry.o.park || 0,      // of access, minutes to park and lock the bike
               // true when that walk is a straight-line estimate, not routed
               accessEst: !!entry.o.est, egressEst: !!d.est,
               // "station-to-station" line covers the rail + connector time.
@@ -793,15 +822,18 @@
     return pool[0];
   }
 
-  // Walking minutes from an endpoint to a station, in the planner's own walk
-  // model: routed on the street network when this end was, else the
-  // straight-line estimate. null when the endpoint isn't reached on foot: an
-  // O'Hare terminal (people mover / fixed egress) or a South Shore station.
-  function epWalkMin(which, station) {
+  // Walking (or biking, for a biked end) minutes from an endpoint to a station,
+  // in the planner's own walk model: routed on the street network when this
+  // end was, else the straight-line estimate. null when the endpoint isn't
+  // reached on foot: an O'Hare terminal (people mover / fixed egress) or a
+  // South Shore station.
+  // `routedOnly`: null unless the station is in this end's routed reach.
+  function epWalkMin(which, station, routedOnly) {
     var ep = endpoints[which];
     if (!ep || ep.airport || ep.ssl || !station) return null;
     var w = walks[which], r = w && w.net && station.id && w.stations[station.id];
-    return r ? r.min : walkMinutes(haversineKm(ep.lat, ep.lon, station.lat, station.lon));
+    if (routedOnly) return r ? r.min : null;
+    return r ? r.min : walkMinutes(haversineKm(ep.lat, ep.lon, station.lat, station.lon), endMode(which));
   }
 
   // Walking minutes between two stations named by legs (an out-of-station
@@ -817,8 +849,11 @@
   // endpoint the hop is to/from a specific terminal, and is labeled as an ATS
   // ride or a walk depending on which station served it — so we never call the
   // people mover a "walk". `est` marks a walk that couldn't be routed on the
-  // street network and is a straight-line estimate.
-  function hopLi(side, station, minutes, boardName, est) {
+  // street network and is a straight-line estimate. A biked end says "Bike";
+  // `park` (minutes, included in `minutes`) adds the park-and-lock step, and
+  // `onFoot` (minutes, also included) the walk inside the station between the
+  // bike and the boarding stop -- so the "Bike" figure is only the ride.
+  function hopLi(side, station, minutes, boardName, est, park, onFoot) {
     var ep = endpoints[side];
     // A South Shore endpoint *is* the boarding/alighting station (you start or
     // end on the platform), so there's no access/egress walk to show. Nor is
@@ -836,9 +871,20 @@
         : "<li>" + verb + " to <b>" + term + "</b></li>";
     }
     var estTxt = est ? ' <span class="text-secondary">(straight-line estimate)</span>' : "";
+    var verb = endMode(side) === "bike" ? "Bike " : "Walk ", pk = park || 0, wk = onFoot || 0;
+    // The address is at the station: no ride to speak of, only the walk to the stop
+    if (wk && Math.round(minutes - pk - wk) < 1) {
+      return side === "from"
+        ? "<li>" + (pk ? "Park and lock (" + fmtMin(pk) + "), walk " : "Walk ") + fmtMin(wk) +
+          " to the stop at <b>" + boardName + "</b></li>"
+        : "<li>Walk " + fmtMin(minutes) + " to your destination</li>";
+    }
     return side === "from"
-      ? "<li>Walk " + fmtMin(minutes) + estTxt + " to <b>" + boardName + "</b></li>"
-      : "<li>Walk " + fmtMin(minutes) + estTxt + " to your destination</li>";
+      ? "<li>" + verb + fmtMin(minutes - pk - wk) + estTxt + " to <b>" + boardName + "</b>" +
+        (pk ? ", park and lock (" + fmtMin(pk) + ")" : "") +
+        (wk ? ", walk " + fmtMin(wk) + " to the stop" : "") + "</li>"
+      : "<li>" + (wk ? "Walk " + fmtMin(wk) + " out of the station, bike " : verb) +
+        fmtMin(minutes - wk) + estTxt + " to your destination</li>";
   }
 
   /* ---- render ----------------------------------------------------------- */
@@ -885,18 +931,43 @@
       // to our walk out to that station and the pair is exact. Without them
       // all we can do is estimate the whole thing straight-line from the
       // endpoint to the station the legs name.
-      var accessMin, egressMin;
+      var accessMin, egressMin, accessOnFoot = 0, egressOnFoot = 0;
       if (r.walked) {
         accessMin = r.access + ((first && first.wb) || 0);
         egressMin = r.egress + ((last && last.wa) || 0);
+        // A biked end rides to the station it really uses when that's in reach
+        // and no slower: biking to the station the cell was keyed under and then
+        // walking R5's way on (11 min from 51st/53rd to 55th-56th-57th) isn't a
+        // trip anyone would make. The minutes saved show up as waiting below.
+        // (Only across to another station: a walk within the keyed one, out to
+        // its bus bay say, stays part of the trip.)
+        if (endMode("from") === "bike" && first && first.wb >= 1 && bSt !== r.board) {
+          var dA = epWalkMin("from", bSt, true);
+          if (dA != null && dA + r.park <= accessMin) accessMin = dA + r.park;
+        }
+        if (endMode("to") === "bike" && last && last.wa >= 1 && aSt !== r.alight) {
+          var dE = epWalkMin("to", aSt, true);
+          if (dE != null && dE <= egressMin) egressMin = dE;
+        }
+        // A walk R5 still has inside the station (to a bus bay, say) is on foot,
+        // not part of the bike ride.
+        if (endMode("from") === "bike" && bSt === r.board) accessOnFoot = Math.round((first && first.wb) || 0);
+        if (endMode("to") === "bike" && aSt === r.alight) egressOnFoot = Math.round((last && last.wa) || 0);
       } else {
         accessMin = epWalkMin("from", bSt);
         egressMin = epWalkMin("to", aSt);
-        if (accessMin == null) accessMin = r.access;
+        accessMin = accessMin == null ? r.access : accessMin + r.park;   // r.access has the parking already
         if (egressMin == null) egressMin = r.egress;
       }
       var wc = (bSt.wheelchair === 1 && aSt.wheelchair === 1) ?
         '<div class="small text-crcl mb-1">&#9855; Both stations are wheelchair-accessible</div>' : '';
+      // Bringing the bike aboard: CTA rail (SUBWAY legs, the Red Line Extension
+      // too) bars bikes in the weekday rush, and this is an 8 AM trip. The trip
+      // isn't hidden -- the matrix can't route around a line -- just flagged.
+      if (accessMode === "bring" && r.legs && r.legs.some(function (l) { return l.mode === "SUBWAY"; })) {
+        wc += '<div class="small text-danger-emphasis mb-1">&#128690; CTA\'s rules don\'t allow bikes on ' +
+          '\'L\' trains weekdays 7-9 AM</div>';
+      }
       var rr = parseRoutes(r.routes, net);
       var xfers = rr ? rr.transfers : 0;
       // Waiting time, so the steps add up to the total above them. What's left
@@ -931,7 +1002,7 @@
       var steps;
       if (r.legs && r.legs.length) {
         // Detailed legs: board/alight stations + in-vehicle ride per vehicle.
-        steps = hopLi("from", bSt, accessMin, stationLabel(bSt) || first.from, r.accessEst);
+        steps = hopLi("from", bSt, accessMin, stationLabel(bSt) || first.from, r.accessEst, r.park, accessOnFoot);
         var ref = [endpoints.from.lat, endpoints.from.lon], prevToNm = "";
         r.legs.forEach(function (leg, i) {
           var label = routeLabel(leg.line, net) || leg.mode;
@@ -973,10 +1044,10 @@
           steps += '<li>Ride ' + leg.ride + ' min &rarr; alight at <b>' + toNm + '</b></li>';
           prevToNm = toNm;
         });
-        steps += hopLi("to", aSt, egressMin, null, r.egressEst);
+        steps += hopLi("to", aSt, egressMin, null, r.egressEst, 0, egressOnFoot);
       } else {
         // Fallback: route sequence only (no station-level detail).
-        steps = hopLi("from", r.board, r.access, stationLabel(r.board), r.accessEst);
+        steps = hopLi("from", r.board, r.access, stationLabel(r.board), r.accessEst, r.park);
         if (rr && rr.labels.length) {
           rr.labels.forEach(function (lbl, i) {
             steps += '<li>' + (i === 0 ? 'Board the <b>' : 'Transfer to the <b>') + lbl + '</b></li>';
@@ -1025,6 +1096,9 @@
     var note = document.getElementById("method-note");
     if (note) note.innerHTML = 'Precomputed median travel time in a 30-minute period ' +
       sliceLabel(slice) + ', assuming 2.75 mph walk speed and a 20-minute maximum walk to any one station. ' +
+      (accessMode === "walk" ? "" : "A biked end assumes 10 mph on the same streets and paths and at most a " +
+        CFG.maxBikeMin + "-minute ride" + (accessMode === "there" ? ", plus " + CFG.bikeParkMin +
+        " minutes to park and lock at the start" : "") + ". ") +
       'Every walk is measured on OpenStreetMap\'s streets and paths: the walk between your address and a station ' +
       'is routed in your browser, and walking inside the trip — to the platform, at a transfer, or out at the far ' +
       'end — comes from the trip planning engine, so the steps add up to the total. Walks to proposed stations ' +
@@ -1037,11 +1111,12 @@
   // station is beyond the walk cap and how far it is, so the user knows what to
   // fix. Rendered as a warning alert (not easily-missed grey text).
   function noRouteHtml() {
-    var cap = CFG.maxWalkMin;
+    var mFrom = endMode("from"), mTo = endMode("to");
     var ends = [
-      { label: "starting point", side: "from", n: nearestAnyStation(endpoints.from.lat, endpoints.from.lon) },
-      { label: "destination",    side: "to",   n: nearestAnyStation(endpoints.to.lat,   endpoints.to.lon) }
+      { label: "starting point", side: "from", mode: mFrom, n: nearestAnyStation(endpoints.from.lat, endpoints.from.lon, mFrom) },
+      { label: "destination",    side: "to",   mode: mTo,   n: nearestAnyStation(endpoints.to.lat,   endpoints.to.lon,   mTo) }
     ];
+    function reach(mode) { return maxMin(mode) + "-minute " + (mode === "bike" ? "bike ride" : "walk"); }
     // An end is out of reach when no station is within the walk cap -- on the
     // street network when it was routed, which can be the case even though a
     // station looks close as the crow flies (across a river or a rail yard).
@@ -1052,17 +1127,21 @@
       ? '<p class="mb-2">' + far.map(function (e) {
           var mi = (e.n.km * 0.621371).toFixed(1), w = walks[e.side];
           return (w && w.net)
-            ? "Your " + e.label + " is more than a <b>" + cap + "-minute walk</b> from any station by street " +
+            ? "Your " + e.label + " is more than a <b>" + reach(e.mode) + "</b> from any station by street " +
               "(the nearest, " + stationLabel(e.n.station) + ", is " + mi + " mi away as the crow flies)."
-            : "Your " + e.label + " is about a <b>" + Math.round(e.n.walk) +
-              "-minute walk</b> from the nearest station (" + stationLabel(e.n.station) + ", " + mi + " mi away).";
+            : "Your " + e.label + " is about a <b>" + Math.round(e.n.walk) + "-minute " +
+              (e.mode === "bike" ? "bike ride" : "walk") + "</b> from the nearest station (" +
+              stationLabel(e.n.station) + ", " + mi + " mi away).";
         }).join(" ") + '</p>'
       : '<p class="mb-2">There\'s no rail connection between these two points in the network.</p>';
     return '<div class="alert alert-warning" role="alert">' +
       '<h2 class="h5 alert-heading mb-2">🚫 No rail trip found</h2>' + why +
-      '<p class="mb-0 small">A trip needs a train station within a ' + cap +
-      '-minute walk of <em>each</em> end. The trip planner doesn\'t include bus routes yet, ' +
-      'so it can\'t plan a bus ride to the station. Try an address closer to a station.</p></div>';
+      '<p class="mb-0 small">A trip needs a train station within a ' +
+      (mFrom === mTo ? reach(mFrom) + ' of <em>each</em> end'
+                     : reach(mFrom) + ' of the start and a ' + reach(mTo) + ' of the destination') +
+      '. The trip planner doesn\'t include bus routes yet, so it can\'t plan a bus ride to the station. ' +
+      'Try an address closer to a station' + (accessMode === "walk" ? ', or one of the bike options' : '') +
+      '.</p></div>';
   }
 
   function sliceLabel(id) {
@@ -1300,8 +1379,19 @@
       L.polyline(latlngs, { color: "#7B2CBF", weight: 4, opacity: 1, dashArray: "10 6" }).addTo(routeLayer);
     }
     var d2 = function (p, lat, lon) { var dy = p[0] - lat, dx = p[1] - lon; return dy * dy + dx * dx; };
+    // A bike ride to or from a station: green dashes, longer than a walk's dots.
+    function bike(latlngs) {
+      L.polyline(latlngs, { color: "#ffffff", weight: 7, opacity: 0.9 }).addTo(routeLayer);
+      L.polyline(latlngs, { color: "#2F855A", weight: 4, opacity: 1, dashArray: "8 6" }).addTo(routeLayer);
+    }
     // Draw a walk and add its points to the fit set.
     function drawWalk(latlngs) { walk(latlngs); latlngs.forEach(function (p) { allPts.push(p); }); }
+    // The hop between an end of the trip and its station: a walk, or a bike ride for a biked end.
+    function drawAccess(side, latlngs) {
+      if (endMode(side) !== "bike") return drawWalk(latlngs);
+      bike(latlngs);
+      latlngs.forEach(function (p) { allPts.push(p); });
+    }
     // Draw the ATS guideway clipped between two points, oriented A->B (lineSlice
     // returns it in native order, so flip it or A stitches to the far end and
     // draws a straight backtrack). Falls back to a straight dash.
@@ -1384,7 +1474,7 @@
         // connector); i>0 are transfer walks, drawn straight.
         if (from) {
           if (i === 0 && fromAirport) drawAirportHop(r.board, endpoints.from);
-          else if (i === 0) drawWalk(accessLine("from", fromSt, r.board));
+          else if (i === 0) drawAccess("from", accessLine("from", fromSt, r.board));
           else walk([prevPt, from]);
           allPts.push(from);
         }
@@ -1395,7 +1485,7 @@
         if (to) { prevPt = to; prevSt = toSt; }
       });
       if (toAirport) drawAirportHop(r.alight, endpoints.to);
-      else if (prevSt) drawWalk(accessLine("to", prevSt, r.alight));
+      else if (prevSt) drawAccess("to", accessLine("to", prevSt, r.alight));
       else walk([prevPt, [endpoints.to.lat, endpoints.to.lon]]);
     } else if (r) {
       ride([[endpoints.from.lat, endpoints.from.lon], [r.board.lat, r.board.lon],
@@ -1475,6 +1565,7 @@
     if (endpoints.from.airport) p.set("oa", endpoints.from.airport);   // O'Hare terminal
     if (endpoints.to.airport)   p.set("da", endpoints.to.airport);
     p.set("sl", slice);
+    if (accessMode !== "walk") p.set("bike", accessMode);   // there | bring
     if (today) p.set("td", Math.round(today.total));
     if (scen) p.set("xd", Math.round(scen.total));
     return p;
@@ -1561,9 +1652,13 @@
       }).catch(function () {});
     } catch (e) {}
   }
-  // Attach the anonymous id + session context to a logging payload and send it.
+  // accessMode -> the trips table's access_mode
+  var ACCESS_LOG = { walk: "walk", there: "bike_there", bring: "bring_bike" };
+  // Attach the anonymous id + session context (and how the rider reaches the
+  // stations) to a logging payload and send it.
   function logTrack(payload) {
     payload.cid = clientId();
+    payload.access_mode = ACCESS_LOG[accessMode] || "walk";
     payload.device = DEVICE;
     payload.ref_host = ATTR.ref_host;
     payload.utm_source = ATTR.utm_source;
@@ -1629,8 +1724,9 @@
     var oReach = oCands.length > 0, dReach = dCands.length > 0;
     // Nearest station to each end, ignoring the walk cap. Airport and South Shore
     // ends always have a serving station/hub, so skip them.
-    var oNear = f && !f.airport && !f.ssl ? nearestAnyStation(f.lat, f.lon) : null;
-    var dNear = t && !t.airport && !t.ssl ? nearestAnyStation(t.lat, t.lon) : null;
+    // The *_walk_min it logs are biking minutes for a biked end (see access_mode).
+    var oNear = f && !f.airport && !f.ssl ? nearestAnyStation(f.lat, f.lon, endMode("from")) : null;
+    var dNear = t && !t.airport && !t.ssl ? nearestAnyStation(t.lat, t.lon, endMode("to")) : null;
 
     var reason;
     if (!oReach && !dReach) reason = "both_no_station";
@@ -1710,12 +1806,35 @@
   function applyPermalink() {
     var p = new URLSearchParams(location.search);
     if (!p.get("olat") || !p.get("dlat")) return;
+    setAccessMode(p.get("bike"));   // before the endpoints, so their prefetch is in the right mode
     if (p.get("oa") && OHARE.terminals[p.get("oa")]) setOhareEndpoint("from", p.get("oa"));
     else setEndpoint("from", snapSouthShore({ lat: +p.get("olat"), lon: +p.get("olon"), label: p.get("ol") || "Origin" }));
     if (p.get("da") && OHARE.terminals[p.get("da")]) setOhareEndpoint("to", p.get("da"));
     else setEndpoint("to", snapSouthShore({ lat: +p.get("dlat"), lon: +p.get("dlon"), label: p.get("dl") || "Destination" }));
     if (p.get("sl")) document.getElementById("slice").value = p.get("sl");
     onPlan("permalink");
+  }
+
+  /* ---- walk / bike there / bring the bike ------------------------------- */
+  // Set the access choice (anything unknown is "walk") and its radio button.
+  function setAccessMode(m) {
+    accessMode = (m === "there" || m === "bring") ? m : "walk";
+    var r = document.getElementById("access-" + accessMode);
+    if (r) r.checked = true;
+  }
+  // Changing it re-plans a trip already on screen, and starts the new mode's
+  // tiles loading.
+  function wireAccess() {
+    var radios = document.querySelectorAll('input[name="access"]');
+    for (var i = 0; i < radios.length; i++) {
+      radios[i].addEventListener("change", function () {
+        if (!this.checked) return;
+        setAccessMode(this.value);
+        if (endpoints.from && endpoints.to) onPlan();
+      });
+    }
+    var on = document.querySelector('input[name="access"]:checked');
+    setAccessMode(on ? on.value : "walk");   // a browser may restore a checked radio on reload
   }
 
   /* ---- geocode autocomplete wiring -------------------------------------- */
@@ -1947,6 +2066,7 @@
     document.getElementById("plan").addEventListener("click", onPlan);
     document.getElementById("swap").addEventListener("click", onSwap);
     document.getElementById("reset").addEventListener("click", onReset);
+    wireAccess();
     // Live geocode autocomplete for the Option B address fields.
     wireAutocomplete("from", "from-list", "from");
     wireAutocomplete("to", "to-list", "to");
