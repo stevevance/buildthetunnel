@@ -348,7 +348,8 @@
   };
 
   function walkMPerMin() { return CFG.walkSpeedKmh * 1000 / 60; }
-  function walkCapM() { return CFG.maxWalkMin * walkMPerMin(); }
+  // The cap counts whole minutes: a walk under maxWalkMin + 1 (20.99 min) is a 20-minute walk (Steven, 2026-11-29)
+  function walkCapM() { return (CFG.maxWalkMin + 1) * walkMPerMin(); }
   function walkURL(rel) {
     return CFG.walkBase + rel + (CFG.walkVersion ? "?v=" + encodeURIComponent(CFG.walkVersion) : "");
   }
@@ -496,7 +497,7 @@
       var n = heap.pop(), dn = dist[n], adj = WG.adj[n];
       for (i = 0; i < adj.length; i++) {
         var e = adj[i], m = WG.ea[e] === n ? WG.eb[e] : WG.ea[e], dm = dn + WG.elen[e];
-        if (dm < dist[m] && dm <= cap) { dist[m] = dm; prev[m] = e; heap.push(dm, m); }
+        if (dm < dist[m] && dm < cap) { dist[m] = dm; prev[m] = e; heap.push(dm, m); }
       }
     }
     // Lazy deletion: a node can sit in the heap twice; re-expanding it is
@@ -581,7 +582,7 @@
       return r ? { min: r.min, est: false } : null;
     }
     var m = walkMinutes(haversineKm(ep.lat, ep.lon, s.lat, s.lon));
-    return m <= CFG.maxWalkMin ? { min: m, est: true } : null;
+    return m < CFG.maxWalkMin + 1 ? { min: m, est: true } : null;
   }
 
   /* ---- nearest stations within the walk cap ----------------------------- */

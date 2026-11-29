@@ -76,7 +76,8 @@
     closest to the station. Proposed stations (the CrossTowner infill stations and the Red Line Extension) have
     no entrances yet, so walks to them start and end at an <b>assumed entrance</b> on the nearest street.</li>
     <li>Every station within a <b>20-minute walk</b> of your destination is tried, and the eight closest within
-    a 20-minute walk of your starting point. If an end has no station within that walk, it's out of reach and
+    a 20-minute walk of your starting point. The limit counts whole minutes, so a walk of 20 minutes and some seconds
+    (anything under 21) still counts. If an end has no station within that walk, it's out of reach and
     the trip isn't shown.</li>
     <li>The total is <code>walk to station + train time + walk from station</code>, and the planner keeps the
     fastest combination.</li>

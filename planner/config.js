@@ -89,7 +89,7 @@ window.PLANNER_CONFIG = {
 
   /* Walk model -- must match precompute_matrix.R. */
   walkSpeedKmh: 4.43,   /* 2.75 mph */
-  maxWalkMin: 20,       /* access/egress cap; also the matrix's max_walk_time */
+  maxWalkMin: 20,       /* access/egress cap in whole minutes (a walk under 21 min counts); also the matrix's max_walk_time */
   detourFactor: 1.3,    /* straight-line -> street-network fudge; only used when
                            the walking network can't be loaded (see walkBase) */
   /* Origin stations to try: the 8 closest by walking time. Each one costs a
