@@ -258,32 +258,32 @@
       "line": "A proposed elevated station on CTA's Red Line Extension (opening planned for 2030), from CTA's plan-and-profile sheets.",
       "stills": [
         {
-          "src": "img/rle-103rd/01-v3-07-view-overview-se.jpg",
-          "thumb": "img/rle-103rd/01-v3-07-view-overview-se-t.jpg",
-          "caption": "Overview southeast",
+          "src": "img/rle-103rd/01-overview-se.jpg",
+          "thumb": "img/rle-103rd/01-overview-se-t.jpg",
+          "caption": "Overview from the south-east",
           "w": 1400,
-          "h": 800
+          "h": 788
         },
         {
-          "src": "img/rle-103rd/02-v3-08-view-overview-nw.jpg",
-          "thumb": "img/rle-103rd/02-v3-08-view-overview-nw-t.jpg",
-          "caption": "Overview northwest",
+          "src": "img/rle-103rd/02-overview-nw.jpg",
+          "thumb": "img/rle-103rd/02-overview-nw-t.jpg",
+          "caption": "Overview from the north-west",
           "w": 1400,
-          "h": 800
+          "h": 788
         },
         {
-          "src": "img/rle-103rd/03-v3-10-view-canopy-under.jpg",
-          "thumb": "img/rle-103rd/03-v3-10-view-canopy-under-t.jpg",
-          "caption": "Canopy under",
+          "src": "img/rle-103rd/03-103rd-st.jpg",
+          "thumb": "img/rle-103rd/03-103rd-st-t.jpg",
+          "caption": "103rd St beneath the station, looking east",
           "w": 1400,
-          "h": 800
+          "h": 788
         },
         {
-          "src": "img/rle-103rd/04-v3-09-view-platform.jpg",
-          "thumb": "img/rle-103rd/04-v3-09-view-platform-t.jpg",
-          "caption": "Platform",
+          "src": "img/rle-103rd/04-platform.jpg",
+          "thumb": "img/rle-103rd/04-platform-t.jpg",
+          "caption": "On the west platform, looking south",
           "w": 1400,
-          "h": 800
+          "h": 788
         }
       ],
       "glb": "rle-103rd.glb",
@@ -302,23 +302,30 @@
       "line": "A proposed elevated station on CTA's Red Line Extension, built from the shared RLE parts kit.",
       "stills": [
         {
-          "src": "img/rle-111th/01-v3-07-view-overview.jpg",
-          "thumb": "img/rle-111th/01-v3-07-view-overview-t.jpg",
-          "caption": "Overview",
+          "src": "img/rle-111th/01-overview-se.jpg",
+          "thumb": "img/rle-111th/01-overview-se-t.jpg",
+          "caption": "Overview from the south-east, with the stationhouse on 111th St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-111th/02-rle-111th.jpg",
-          "thumb": "img/rle-111th/02-rle-111th-t.jpg",
-          "caption": "Rle 111th",
-          "w": 1200,
-          "h": 800
+          "src": "img/rle-111th/02-overview-nw.jpg",
+          "thumb": "img/rle-111th/02-overview-nw-t.jpg",
+          "caption": "Overview from the north-west, with the UP tracks",
+          "w": 1400,
+          "h": 788
         },
         {
-          "src": "img/rle-111th/03-v3-08-view-platform.jpg",
-          "thumb": "img/rle-111th/03-v3-08-view-platform-t.jpg",
-          "caption": "Platform",
+          "src": "img/rle-111th/03-111th-st.jpg",
+          "thumb": "img/rle-111th/03-111th-st-t.jpg",
+          "caption": "The stationhouse and the east stair from 111th St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rle-111th/04-platform.jpg",
+          "thumb": "img/rle-111th/04-platform-t.jpg",
+          "caption": "On the platform, looking north",
           "w": 1400,
           "h": 788
         }
@@ -339,32 +346,32 @@
       "line": "A proposed elevated station on CTA's Red Line Extension, matched to CTA's June 2026 renderings.",
       "stills": [
         {
-          "src": "img/rle-michigan/01-v3-04-overview.jpg",
-          "thumb": "img/rle-michigan/01-v3-04-overview-t.jpg",
-          "caption": "Overview",
+          "src": "img/rle-michigan/01-overview-n.jpg",
+          "thumb": "img/rle-michigan/01-overview-n-t.jpg",
+          "caption": "The plaza, the one-way bus road and the stationhouse, from the north",
           "w": 1400,
-          "h": 800
+          "h": 788
         },
         {
-          "src": "img/rle-michigan/02-v3-05-street-michigan-ave.jpg",
-          "thumb": "img/rle-michigan/02-v3-05-street-michigan-ave-t.jpg",
-          "caption": "Street michigan ave",
+          "src": "img/rle-michigan/02-doors.jpg",
+          "thumb": "img/rle-michigan/02-doors-t.jpg",
+          "caption": "The stationhouse doors, facing Michigan Ave",
           "w": 1400,
-          "h": 800
+          "h": 788
         },
         {
-          "src": "img/rle-michigan/03-v3-06-pier-detail.jpg",
-          "thumb": "img/rle-michigan/03-v3-06-pier-detail-t.jpg",
-          "caption": "Pier detail",
+          "src": "img/rle-michigan/03-michigan-ave.jpg",
+          "thumb": "img/rle-michigan/03-michigan-ave-t.jpg",
+          "caption": "Michigan Ave beneath the station",
           "w": 1400,
-          "h": 800
+          "h": 788
         },
         {
-          "src": "img/rle-michigan/04-v3-07-platform.jpg",
-          "thumb": "img/rle-michigan/04-v3-07-platform-t.jpg",
-          "caption": "Platform",
+          "src": "img/rle-michigan/04-platform.jpg",
+          "thumb": "img/rle-michigan/04-platform-t.jpg",
+          "caption": "On the platform",
           "w": 1400,
-          "h": 800
+          "h": 788
         }
       ],
       "glb": "rle-michigan-v8.glb",
@@ -383,30 +390,30 @@
       "line": "The Red Line's proposed new southern terminal, between Altgeld Gardens and the Kensington branch.",
       "stills": [
         {
-          "src": "img/rle-130th/01-v3-04-overview.jpg",
-          "thumb": "img/rle-130th/01-v3-04-overview-t.jpg",
-          "caption": "Overview",
-          "w": 1400,
-          "h": 900
-        },
-        {
-          "src": "img/rle-130th/02-v3-07-overpass.jpg",
-          "thumb": "img/rle-130th/02-v3-07-overpass-t.jpg",
-          "caption": "Overpass",
+          "src": "img/rle-130th/01-overview-nw.jpg",
+          "thumb": "img/rle-130th/01-overview-nw-t.jpg",
+          "caption": "Overview from the north-west: side platforms, the stub-end tracks and the park-and-ride lot",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-130th/03-v3-06-tracks.jpg",
-          "thumb": "img/rle-130th/03-v3-06-tracks-t.jpg",
-          "caption": "Tracks",
+          "src": "img/rle-130th/02-bus-bays.jpg",
+          "thumb": "img/rle-130th/02-bus-bays-t.jpg",
+          "caption": "The sawtooth bus bays and the stationhouse",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-130th/04-v3-05-platform.jpg",
-          "thumb": "img/rle-130th/04-v3-05-platform-t.jpg",
-          "caption": "Platform",
+          "src": "img/rle-130th/03-entrance.jpg",
+          "thumb": "img/rle-130th/03-entrance-t.jpg",
+          "caption": "The stationhouse entrance",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rle-130th/04-platforms.jpg",
+          "thumb": "img/rle-130th/04-platforms-t.jpg",
+          "caption": "The side platforms, looking south toward the stub end",
           "w": 1400,
           "h": 788
         }
