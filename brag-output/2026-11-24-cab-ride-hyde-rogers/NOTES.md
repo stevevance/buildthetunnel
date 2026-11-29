@@ -1197,3 +1197,10 @@ uploaded to R2). For the flyover: re-copy site-michigan.js and put its station p
 the house: X -1.42 and 24.49; across Michigan: 50.39). Done in the flyover's fork the same day (rle-video): our eight
 piers replace its even spacing from x -118 to 100, with one pier midway in each joining gap (x -123.8 and 96.4, spans
 of about 19 and 20 m); in its stills the two either side of Michigan stand at the edges of the aerial's roadway.
+
+410 N Elizabeth, the crane (2026-11-28): Steven, "make the tower crane half as tall". `buildElizabeth410`'s default
+`jibHeight` is now `(FINAL_ROOF + 20) / 2` = 63.1 m (was 126.2 m, 20 m over the final roof); the mast, tower head, tie
+bars and counter-jib follow it, and the hook still hangs over level 7 (shorter ropes). The film passes its own
+`jibHeight: 60` (cab-ride.js:1388), so the film is unchanged unless that is halved too (30 m would leave the jib about
+2 m over the core's climbing forms at 28.2 m). Gallery stills 01-04 retaken at the new height (05, from the film, kept);
+copies on the Desktop as `crane-half-*.png`.

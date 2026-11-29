@@ -50,8 +50,9 @@
 //     climbing forms, the guardrails, the reshoring, the Jersey-barrier fence with black screen, the yard's containers.
 //     Permits: the crane February 19, 2026 (a "Phase 2" permit to tie it in and climb it was approved October 23, 2026),
 //     a construction hoist September 2, 2026.
-//   Assumed: the crane's height, the jib at 126.2 m, 20 m over the final roof, as asked (a real crane at this stage stands
-//   free at perhaps 50-60 m and is climbed and tied in as the tower rises; pass jibHeight); its jib (60 m) and counter-jib
+//   Assumed: the crane's height, the jib at 63.1 m, half the 126.2 m (20 m over the final roof) first drawn (Steven,
+//   2026-11-28: "make the tower crane half as tall"; a real crane at this stage stands free at perhaps 50-60 m and is
+//   climbed and tied in as the tower rises; pass jibHeight); its jib (60 m) and counter-jib
 //   (19 m), the mast's place along the south face (9.5 m in from the east face, 1.2 m off the slab edge, from the
 //   photographs' angles), its slew (the jib to 290 degrees, west-north-west; pass jibBearing), the trolley and hook; the
 //   hoist's place (the west face, toward the yard); the slab thickness (0.23 m), the column size (0.6 x 0.9 m), the core's
@@ -102,7 +103,7 @@ export function elizabeth410Site(origin = FILM_ORIGIN) {
   return [[...r, r[0], r[1]]];
 }
 
-export function buildElizabeth410({ THREE, origin = FILM_ORIGIN, jibHeight = FINAL_ROOF + 20, jibBearing = 290 }) {
+export function buildElizabeth410({ THREE, origin = FILM_ORIGIN, jibHeight = (FINAL_ROOF + 20) / 2, jibBearing = 290 }) {
   const L = local(origin), [cx, cz] = L(...ELIZABETH_410_CENTRE), g = new THREE.Group();
   g.position.set(cx, 0, cz);
   let seed = 7;
