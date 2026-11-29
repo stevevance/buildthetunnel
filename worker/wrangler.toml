@@ -20,7 +20,7 @@ compatibility_date = "2026-07-13"
 # breaks mid-migration or if the domain is ever removed), the
 # buildthetunnel.ngrok.io testing tunnel (kept intentionally), and local preview.
 [vars]
-ALLOWED_ORIGINS = "https://tunnel.stevevance.net,https://stevevance.github.io,https://buildthetunnel.ngrok.io,http://localhost:8000,http://127.0.0.1:8000"
+ALLOWED_ORIGINS = "https://tunnel.stevevance.net,https://circle.stevevance.net,https://stevevance.github.io,https://buildthetunnel.ngrok.io,http://localhost:8000,http://127.0.0.1:8000"
 
 [[d1_databases]]
 binding = "DB"
