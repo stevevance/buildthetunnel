@@ -13,18 +13,20 @@
 //     over W 103rd St is 35 m (piers 22 m north and 13 m south of its centre line, as the renderings show); the station's
 //     other spans are 24-25 m, and 34 m beyond it. Station piers carry the deck's edge beams on pedestals (kit v3).
 //   - Two side platforms (kit platform), 4.4 m wide and 128 m long, from 68 m north of the 103rd St centre line to 60 m south
-//     of it, 1.07 m above the rail; each under its own canopy (kit canopy, columns on the deck's outer edge; 64 m north to
+//     of it, 1.07 m above the rail; each under its own canopy (kit canopy, columns on the deck's outer edge; 60 m north to
 //     38 m south), "103rd" signs, glass windscreens.
 //   - A stopped southbound 8-car 7000-series train at the west platform (kit train), as in VIS01.
-//   - The main stationhouse north of 103rd (kit stationhouse, dark brick, glass front facing the north plaza; 12.4 m wide,
-//     14.5 m deep, 4.4 m tall, its east end against the north pier and its west half out past the deck's edge, under the
-//     stair), a freestanding monolith sign in the south plaza (kit v3, VIS03), and on each
-//     side of the deck, outboard: a red elevator tower at the platform's north end, and a red stair enclosure rising south
-//     from a red lobby at its foot to the platform (kit elevatorTower, stairEnclosure; the stairs' solid red skirts under
-//     the flights are the module's own, as the kit has none).
+//   - The main stationhouse north of 103rd (kit stationhouse, dark brick, glass front facing the north plaza): since version 4
+//     the January 2026 plan's "STATION" outline, 22.0 m wide and 28.8 m long, 35.4 to 64.2 m north of the 103rd St centre
+//     line, 4.4 m tall, under the deck and both stairs. In it, on each side of the deck: a red elevator tower rising through
+//     its north corner to the platform (two elevators, one per platform), and one red enclosure rising south out of its roof
+//     to the platform, holding a stair (outboard) and an escalator pair (inboard), with a red box at its foot on the
+//     building's side (kit elevatorTower, stairEnclosure; the solid red skirts under the flights are the module's own, as the
+//     kit has none). A freestanding monolith sign in the south plaza (kit v3, VIS03). North of the stationhouse, two low
+//     service buildings (the plan's two small rectangles; their use is not labelled).
 //   - The exit-only auxiliary entrance south of 103rd: on each side of the deck a red exit enclosure (kit exitEnclosure)
-//     24-33 m south of the street's centre line, and a red stair enclosure rising south from it to the platform; a red
-//     elevator tower at the east platform's south end (VIS03, the 2025 aerial).
+//     24-33 m south of the street's centre line, and a red stair enclosure rising south from it to the platform. No
+//     elevator there (version 4).
 //   - The plazas (kit pavers, planters, bollards, seat block, bike racks, Divvy dock, pylon, light poles, bus shelters,
 //     trees, people), the red sawtooth screen toward the railroad, a CTA bus (#7900, VIS01) on 103rd; W 103rd St with red
 //     bus lanes, S Eggleston Ave (two-way); the Union Pacific's two tracks and their crossing of 103rd, with gates.
@@ -67,6 +69,29 @@
 //     solved cameras; Eggleston's street trees south of 103rd dropped (none in VIS01).
 // The cameras: the session scratchpad's rle/103rd-v3/cams2.json. Counts: about 178,000 triangles, 63 materials.
 //
+// Version 4 (December 4, 2026; Steven: "are there really 3 elevators? usually cta would put the elevators connected to the
+// station house, not this far away"): the stationhouse and the elevators, from sources that version 3 misread.
+//   - CTA's September 2025 meeting deck (slide 9): "elevators and escalators in main stationhouse on north side of W. 103rd
+//     St" and an "exit-only auxiliary station on south side".
+//   - The January 2026 board's plan enlargement, georeferenced to OpenStreetMap: the two alleys either side of 103rd St
+//     (OSM ways 38781462 and 723983668, 51.8 m north and 53.5 m south of the centre line) are 201 px apart on it, so 0.524 m
+//     per pixel (+-0.015: the alleys read to +-5 px); the Union Pacific's tracks (20.6 and 24.6 m east) then fall within
+//     1 px and 103rd St's centre line within 2 px (1 m). A pixel is half a metre, so a plan dimension is +-1 m at best.
+//     The "STATION" outline: 22.0 m wide (11.0 m either side of the centre line), from 35.4 to 64.2 m north of 103rd St,
+//     with an entrance recess 11 m wide in its south face. Version 3's stationhouse (23.5-38 m north) stood in the plan's
+//     north plaza, and its 12.4 m width was scaled as if the building stood beside the pier.
+//   - The April 2025 aerial: one tall red tower on each side at the canopies' north end, at the foot of the red stair,
+//     against the low building. They are the stationhouse's elevators: two, one per platform, now in its north corners
+//     (version 3 had them 79 m north, at the stretched platforms' ends). The canopies now start at the towers (60.2 m north).
+//   - No source shows an elevator south of 103rd: VIS03's red at the right is the east stair, and VIS04 (June 2026) shows
+//     only the exit enclosures. Version 3's tower at the east platform's south end is gone.
+// Assumed in version 4: where in the stationhouse the elevators and escalators are (the plan shows no interior; the towers'
+// place along the line is the aerial's), the escalators sharing the stairs' red enclosures, the building's height, and the
+// two service buildings' height and use. Not changed, though the plan differs: the plan's piers stand 70 and 21.5 m north
+// and 10.5, 31.4 and 54.5 m south of 103rd St (the model's: 86, 54 and 22 north; 13, 35 and 57 south), and its outline of
+// the structure overhead is 21 m wide (the model's deck: 15.9 m).
+// Counts (version 4): 178,330 triangles, 65 materials (glTF).
+//
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]). Pass { origin: RLE_103RD_CENTRE } to put
 // the guideway's centre line over the middle of 103rd St at (0, 0, 0). It needs a browser (or another DOM with <canvas>):
 // the textures are painted on canvas. Nothing is random.
@@ -107,8 +132,12 @@ const D_N = -86, D_S = 78;                                       // the wide sta
  * moved 3.9 m east, its west face 1.6 m inside the plaza's edge, toward where CTA's 2022 drawings have it (under the
  * structure, its east side about 16 ft east of Track 2). It still stands between the piers at v -54 and -22. Was
  * { u0: -13.9, u1: -1.5 }.
+ * Version 4 (2026-12-04): rebuilt from the January 2026 plan (see the header): 22.0 m wide, centred under the deck, 35.4
+ * to 64.2 m north of 103rd St. Its west face (u -11.0) is 3.0 m east of Eggleston's east curb (u -14.0), with the plaza's
+ * paving between them as the sidewalk. Was { u0: -10.0, u1: 2.4, v0: -38, v1: -23.5, h: 4.4 }.
  */
-const ST = { u0: -10.0, u1: 2.4, v0: -38, v1: -23.5, h: 4.4 };
+const ST = { u0: -11.0, u1: 11.0, v0: -64.2, v1: -35.4, h: 4.4 };
+const EL = { v: ST.v0 + 1.85, w: 4.0, d: 3.6 };                  // the elevator towers (centre, length, depth): in the stationhouse's north corners
 const UP_TRACKS = [20.6, 24.6];                                  // the Union Pacific's track centres (u)
 // S Eggleston Ave's curbs (u). 360-page patch (2026-12-04, Steven: "the stairs are over the road"): the west stair, its
 // lobby and the elevator tower reach u -12.3, past the old east curb (-11.6), so the street is moved 2.4 m west, its east
@@ -238,7 +267,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
 
   // ======== the side platforms, canopies, signs, the stopped train ========
   const pm = (P_N + P_S) / 2, PL = P_S - P_N, surf = (v) => rle103rdTor(v) + PLAT_H;
-  const C_N = -63.5, C_S = 38;                                     // the canopies' ends (v)
+  const C_N = EL.v + EL.w / 2 + 0.15, C_S = 38;                    // the canopies' ends (v): from the elevator towers' south faces (version 4; was -63.5)
   for (const s of SIDES) {
     put(K.platform({ kind: "side", length: PL, width: PW, tor: TOR_D, height: PLAT_H, name: "103rd",
       screens: [[-30, -18], [8, 20]], grid: GRID }), s * EDGE, deckY(pm), pm, side(s));
@@ -260,20 +289,32 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
     quad("red", [uc - w, rise - 0.36 - d, foot + run], [uc + w, rise - 0.36 - d, foot + run], [uc + w, rise - 0.36 - d, foot + run + 3.5], [uc - w, rise - 0.36 - d, foot + run + 3.5]);
   };
 
-  // ======== the main stationhouse (north of 103rd) and its towers and stairs ========
+  // ======== the main stationhouse (north of 103rd), with the elevators, the escalators and the stairs in it ========
+  // (version 4: the January 2026 plan's outline; the glass front is the plan's entrance recess, u -6.3 to 4.7)
   put(K.stationhouse({ width: ST.u1 - ST.u0, depth: ST.v1 - ST.v0, height: ST.h, brick: "dark", name: "103rd Street",
-    front: { x0: -2.6, x1: 2.85 } }), (ST.u0 + ST.u1) / 2, 0, (ST.v0 + ST.v1) / 2, 0);
+    front: { x0: -6.3, x1: 4.7 } }), (ST.u0 + ST.u1) / 2, 0, (ST.v0 + ST.v1) / 2, 0);
   const STAIR_W = 4.0, SU = DECKW / 2 + STAIR_W / 2 - 0.55;        // stair centre lines, tucked 0.55 m under the deck's edge
   for (const s of SIDES) {
-    // the elevator tower at the platform's north end, its car door at platform level on the inboard face
-    const tv = P_N + 4, top = surf(tv);
-    put(K.elevatorTower({ width: 4.0, depth: 3.6, height: top + 4.6, doors: [{ face: "+x", y: 0 }, { face: "-z", y: top }] }), s * (DECKW / 2 + 1.5), 0, tv, side(s));
-    // the stair: a red lobby at its foot, the flight rising south to a landing on the platform's outer edge
+    // the elevator: a red tower rising through the stationhouse's north corner (0.15 m proud of its north wall, 0.25 m of
+    // its side wall), its ground-floor door inside the building, its car door at platform level on the inboard face
+    const top = surf(EL.v);
+    put(K.elevatorTower({ width: EL.w, depth: EL.d, height: top + 4.6, doors: [{ face: "-z", y: top }] }), s * (DECKW / 2 + 1.5), 0, EL.v, side(s));
+    // the stair and the escalators: one red enclosure rising south out of the stationhouse's roof (their feet are inside
+    // it, 6 m from the elevator) to a landing on the platform's outer edge: the stair in the outer half, an escalator pair
+    // in the inner half; a red box on the building's side at their foot, up to the elevator tower (no door: the way in
+    // is through the stationhouse)
     const foot = -54, run = 24, rise = surf(foot + run) - 0.02;
-    put(K.elevatorTower({ width: 6.0, depth: 5.0, height: 6.0, glass: false, doors: [{ face: "+z", y: 0 }] }), s * (SU + 0.4), 0, foot - 3, side(s));
-    put(K.stairEnclosure({ rise, run, width: STAIR_W, height: 4.2, landingBottom: 0.1, landingTop: 3.5, legs: false, landings: 0 }), s * SU, 0, foot, ALONG_W);
+    const enc = { rise, run, width: STAIR_W / 2, height: 4.2, landingBottom: 0.1, landingTop: 3.5, legs: false };
+    const boxN = EL.v + EL.w / 2 - 0.05;                          // the box's north face, just inside the tower's south face
+    put(K.elevatorTower({ width: foot - boxN, depth: 5.0, height: 6.0, glass: false, doors: [] }), s * (SU + 0.4), 0, (foot + boxN) / 2, side(s));
+    put(K.stairEnclosure({ ...enc, landings: 0 }), s * (SU + STAIR_W / 4), 0, foot, ALONG_W);
+    put(K.stairEnclosure({ ...enc, kind: "escalator" }), s * (SU - STAIR_W / 4), 0, foot, ALONG_W);
     skirt(s * SU, foot, run, rise);
   }
+  // two low service buildings north of the stationhouse, under the deck: the plan's two small rectangles in a paved yard
+  // (their use isn't labelled; 3.2 m tall is assumed)
+  flat("sidewalk", -8.9, 8.4, -83.3, -67.6, 0.03);
+  box("concreteDark", -6.3, -3.1, 0, 3.2, -80.2, -69.7); box("concreteDark", 3.1, 6.3, 0, 3.2, -77.6, -69.7);
 
   // ======== the exit-only auxiliary entrance (south of 103rd) ========
   for (const s of SIDES) {
@@ -283,10 +324,8 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
     put(K.stairEnclosure({ rise, run, width: STAIR_W, height: 4.2, landingBottom: 0.1, landingTop: 3.5, legs: false, landings: 0 }), s * SU, 0, foot, ALONG_W);
     skirt(s * SU, foot, run, rise);
   }
-  // an elevator tower at the east platform's south end, its blue-doored base on the plaza (VIS03; the red top behind the far
-  // canopy's south end in the 2025 aerial); none on the west side there (the aerial shows the near stair's landing alone)
-  { const tv = P_S - 2, top = surf(tv);
-    put(K.elevatorTower({ width: 4.0, depth: 3.6, height: top + 4.6, doors: [{ face: "-x", y: 0 }, { face: "-z", y: top }] }), DECKW / 2 + 1.5, 0, tv, ALONG_E); }
+  // (version 4: no elevator south of 103rd. Version 3's tower at the east platform's south end is gone: CTA's September 2025
+  // deck puts the elevators in the main stationhouse, and VIS03 and VIS04 show only the exit enclosures and their stairs.)
 
   // ======== the plazas ========
   const plazaU0 = EGG[1] + 0.1, plazaU1 = 14.2;
@@ -308,7 +347,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
   put(K.bikeRack({ n: 6 }), -9.6, 0, 34, ALONG_W);
   put(K.pylon({ name: "103rd" }), 2.6, 0, -25);                     // the roundel pylon beside the north pier (VIS01, VIS02)
   put(K.monolith({ name: "103rd", line2: "Station" }), 6.2, 0, 41);  // the tall standing sign in the south plaza (VIS03)
-  for (const [u, v] of [[-10.6, -16], [9.8, -31], [-10.6, -40], [-9.6, 17], [9.6, 23], [-9.6, 40], [9.6, 42]]) put(K.lightPole(), u, 0, v, u < 0 ? 0 : Math.PI);
+  for (const [u, v] of [[-10.6, -16], [9.8, -31], [-12.5, -46], [-9.6, 17], [9.6, 23], [-9.6, 40], [9.6, 42]]) put(K.lightPole(), u, 0, v, u < 0 ? 0 : Math.PI);
   // bus shelters on 103rd, west of Eggleston and east of the plaza
   put(K.busShelter(), -27, 0, -9.0); put(K.busShelter(), -27, 0, 9.0, Math.PI);
   // the red sawtooth screen along the east side, toward the railroad (VIS02)
@@ -318,7 +357,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
   // ======== trees, people, the bus ========
   const T = [];
   for (let v = -78, i = 0; v <= 56; v += 11, i++) if (v < -12 || v > 50) T.push({ u: EGG[0] - 1.6, v, height: 8.5 + (i % 3), crown: 2.8 + (i % 2) * 0.6, seed: 10 + i });
-  for (const [u, v, i] of [[-24, -30, 2], [-10.6, 52, 3], [12.6, -40, 4], [12.6, 36, 5], [-30, -14, 6], [-31, 14, 7],
+  for (const [u, v, i] of [[-24, -30, 2], [-10.6, 52, 3], [12.8, -33, 4], [12.6, 36, 5], [-30, -14, 6], [-31, 14, 7],
     [30, -16, 8], [-24, 60, 9], [-36, -40, 11]]) T.push({ u, v, height: 8 + (i % 3) * 1.2, crown: 2.6 + (i % 2) * 0.7, seed: 40 + i });
   put(K.trees(T.map(({ u, v, ...t }) => ({ x: u, z: v, ...t }))), 0, 0, 0);
   // tree grates (2026-11-28: no tree stands on bare paving): Eggleston's street trees in its west sidewalk, the plazas' on the pavers

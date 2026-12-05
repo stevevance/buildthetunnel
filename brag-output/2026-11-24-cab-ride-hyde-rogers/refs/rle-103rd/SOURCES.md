@@ -71,3 +71,33 @@ on November 28, 2026. chicago-l.org and news copies were not checked.
   half (VIS02); the bus crossing Eggleston (VIS01); the roundel pylon beside the north pier (VIS01, VIS02); the Divvy
   dock and the tall sign (modelled as the kit's monolith) in the south plaza (VIS03).
 - Side by sides (rendering left, model right): `~/Desktop/model-previews-2026-11-26/rle-103rd/v3-01` to `v3-06`.
+
+## Version 4 (December 4, 2026): the stationhouse and the elevators
+
+Nothing new was downloaded except OpenStreetMap geometry. Sources used, all from the allowed list: CTA's own documents
+and renderings above, and OpenStreetMap. The Nearmap image in `private/` was not opened or used. No Google Maps, Street
+View, YoChicago, Mapillary or Apple Look Around.
+
+| Source (file in `private/`) | What version 4 took from it |
+|---|---|
+| `sep2025-p-09.png` (September 2025 deck, slide 9) | "Will include elevators and escalators in main stationhouse on north side of W. 103rd St"; "Exit-only auxiliary station on south side of W. 103rd St". This decides that the elevators belong to the stationhouse and that the south side has none |
+| `board-2026-01-p2-a.jpg` (January 2026 board, plan enlargement, 303 x 351 px; `board-02.png` is the same page) | The "STATION" outline: x 198-240, y 78.5-133.5 px, with an entrance recess (x 207-228) in its south face; the north plaza (pink) between it and 103rd St; a smaller outline with two small rectangles north of it; the piers (circles) at y 67, 160, 221, 261, 305; the two exit enclosures south of 103rd |
+| `PH_20250408_103rd-Street-Station-Aerial-View.jpg` | One tall red tower on each side at the canopies' north end, at the foot of the red stair, against the low building: two elevators, one per platform. The red at the far canopy's south end is the east exit stair's top, not a tower |
+| `PH_20250408_103rd-St-Main-Stationhouse-Rendering.jpg` | The stationhouse's west end under the stair, the tower beyond the stair's foot, the pier in the plaza in front |
+| `20260618_103RD_STATION_VIS03.jpg`, `VIS04.jpg` | South of 103rd: the exit enclosures ("Stop! No entry") and stairs only; no elevator |
+| `plan-georeference-v4.jpg` (made here) | The plan with the model's footprints drawn on it at 0.524 m/px, beside the model from straight above |
+
+**Georeferencing the plan** (as the 130th St board was): OpenStreetMap, December 4, 2026, via the Chicago Cityscape CLI.
+- Control, along the line: the alleys north and south of W 103rd St, west of the line (ways 38781462 and 723983668),
+  51.75 m north and 53.5 m south of the 103rd St centre line; on the plan at y 104 and y 305 (each read to about 2.5 px).
+  105.25 m over 201 px: **0.524 m per pixel, +-0.015 (3%)**.
+- Checks: the Union Pacific's two tracks (ways 58060389, 58064707; 20.6 and 24.6 m east of the RLE centre line) fall at
+  x 258.3 and 265.9 against the plan's lines at 259 and 266 (0.4 m); 103rd St's centre line falls at y 202.8 against
+  201 (0.9 m); the roadway of 103rd St comes to 13.6 m.
+- S Eggleston Ave on the plan is west of OpenStreetMap's: its centre line 19.4 m west of the RLE centre line (OSM: 14.3 m)
+  and its east curb 13.6-14.1 m west, which agrees with the model's `EGG` east curb (14.0 m).
+- One pixel is 0.52 m, so no plan dimension is better than about +-1 m.
+
+**Cameras:** version 3's solved cameras were in an earlier session's scratchpad, which no longer exists. The version 4
+side-by-sides (`~/Desktop/model-previews-2026-11-26/rle-103rd/06-` to `11-sbs-*-v4.jpg`) use cameras set by eye; the
+stationhouse view's camera stands north of where CTA's did, because the model's bus is in the way there.

@@ -255,40 +255,40 @@
       "film": "standalone",
       "status": "Proposed",
       "where": "103rd St near Eggleston Ave, Washington Heights",
-      "line": "A proposed elevated station on CTA's Red Line Extension (opening planned for 2030), from CTA's plan-and-profile sheets.",
+      "line": "A proposed elevated station on CTA's Red Line Extension (opening planned for 2030): the stationhouse north of 103rd St with the elevators and escalators, exit-only stairs south of it.",
       "stills": [
         {
-          "src": "img/rle-103rd/01-overview-se.jpg",
-          "thumb": "img/rle-103rd/01-overview-se-t.jpg",
-          "caption": "Overview from the south-east",
+          "src": "img/rle-103rd/01-stationhouse-sw.jpg",
+          "thumb": "img/rle-103rd/01-stationhouse-sw-t.jpg",
+          "caption": "Stationhouse, from the south-west",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-103rd/02-overview-nw.jpg",
-          "thumb": "img/rle-103rd/02-overview-nw-t.jpg",
-          "caption": "Overview from the north-west",
+          "src": "img/rle-103rd/02-stationhouse-nw.jpg",
+          "thumb": "img/rle-103rd/02-stationhouse-nw-t.jpg",
+          "caption": "Stationhouse, from the north-west",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-103rd/03-103rd-st.jpg",
-          "thumb": "img/rle-103rd/03-103rd-st-t.jpg",
-          "caption": "103rd St beneath the station, looking east",
+          "src": "img/rle-103rd/03-103rd-st-looking-north.jpg",
+          "thumb": "img/rle-103rd/03-103rd-st-looking-north-t.jpg",
+          "caption": "From 103rd St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-103rd/04-platform.jpg",
-          "thumb": "img/rle-103rd/04-platform-t.jpg",
-          "caption": "On the west platform, looking south",
+          "src": "img/rle-103rd/04-south-exit-only.jpg",
+          "thumb": "img/rle-103rd/04-south-exit-only-t.jpg",
+          "caption": "South side, exit only",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "rle-103rd-v2.glb",
-      "glbBytes": 14396912,
-      "triangles": 177518,
+      "glb": "rle-103rd-v4.glb",
+      "glbBytes": 14474972,
+      "triangles": 178330,
       "materials": 65,
       "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2025–26)"
     },

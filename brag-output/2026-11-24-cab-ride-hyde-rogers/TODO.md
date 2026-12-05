@@ -202,6 +202,13 @@ and the alders' cut.
   the lanes (they ran along 103rd St); the kit's bus is now a New Flyer XD40. GLBs re-exported for the gallery
   (rle-103rd-v2, rle-111th-v2, rle-130th-v8, rle-michigan-v9). Its stills still show the old stationhouse spot, and the
   renderings matches (VIS02, the 2025 stationhouse view) haven't been re-checked.
+- RLE 103rd v4 (2026-12-04; Steven, by the modeling session: "are there really 3 elevators? usually cta would put the
+  elevators connected to the station house, not this far away"): the stationhouse rebuilt from CTA's January 2026 plan
+  (22.0 x 28.8 m, 35.4 to 64.2 m north of 103rd St; it was 12.4 x 14.5 m on what the plan shows as the north plaza), two
+  elevators, one per platform, as red towers through its north corners, an escalator pair in each north stair's enclosure,
+  two low service buildings north of it; the three freestanding towers removed, so the south side is exit-only. Gallery:
+  rle-103rd-v4.glb and four new stills. Not settled: the plan's piers and deck width differ from the model's (not changed);
+  where the elevators and escalators sit inside (the plan has no interior). Awaiting Steven's review.
 
 ## Open questions (2026-11-27)
 

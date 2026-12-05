@@ -1,0 +1,13 @@
+## RLE 103rd v4: the stationhouse from the January 2026 plan, two elevators in it (assets/rle-103rd.js, 2026-12-04)
+
+Steven, watching the tour: "are there really 3 elevators? usually cta would put the elevators connected to the station house, not this far away".
+- **Sources** (all in refs/rle-103rd/private/): the September 2025 deck, slide 9 ("elevators and escalators in main stationhouse on north side", "exit-only auxiliary station on south side"); the January 2026 board's plan enlargement; the April 2025 aerial (one tall red tower each side at the canopies' north end, against the low building); VIS03 and VIS04 (no elevator south of 103rd).
+- **Plan georeferenced to OSM:** the alleys north and south of 103rd St (ways 38781462, 723983668; 105.25 m apart) are 201 px apart, so 0.524 m/px, +-0.015 (3%). Checks: the UP tracks within 1 px (0.4 m), 103rd St's centre line within 2 px (0.9 m). One pixel is half a metre, so +-1 m at best.
+- **Stationhouse:** now 22.0 m wide (u -11 to 11) and 28.8 m long, 35.4 to 64.2 m north of 103rd St (was 12.4 x 14.5 m, 23.5 to 38 m north, which is the plan's north plaza). West face 3.0 m east of Eggleston's east curb (u -14.0). Glass front in the plan's 11 m entrance recess.
+- **Elevators: two**, one per platform, red towers through the stationhouse's north corners (v -64.35 to -60.35), where the aerial has them. Removed: the two towers at the platforms' north ends (v -79) and the one at the east platform's south end. The canopies now start at the towers (v -60.2, was -63.5).
+- **Escalators:** an escalator pair shares each north stair's red enclosure (stair outboard, escalators inboard, 2 m each); their feet are inside the stationhouse. The south side keeps the two exit enclosures and their stairs.
+- **Added:** two low service buildings north of the stationhouse (the plan's two small rectangles; use and height assumed).
+- **Assumed:** where in the building the elevators and escalators are (the plan has no interior), the escalators' place in the stair enclosures, the building's height (4.4 m).
+- **Not changed, though the plan differs:** its piers (70 and 21.5 m north; 10.5, 31.4, 54.5 m south; the model 86, 54, 22; 13, 35, 57) and its 21 m outline of the structure overhead (the model's deck is 15.9 m).
+- **Kept:** all five 360-page patches (stationhouse clear of Eggleston, EGG, sloped spans, `train`, the UP gates); the API and exports; rle-kit.js untouched.
+- 178,330 triangles, 65 materials (was 177,518 / 65). `rle-103rd-v4.glb` and stills `*-v4.jpg` in ~/Desktop/model-previews-2026-11-26/rle-103rd/. Version 3's solved cameras are gone with their scratchpad, so the six side-by-sides use cameras set by eye.
