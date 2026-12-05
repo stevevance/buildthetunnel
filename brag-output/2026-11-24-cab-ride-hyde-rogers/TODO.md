@@ -180,7 +180,9 @@ and the alders' cut.
   2026-12-04).
 - RLE 103rd (2026-12-04, from the RLE 360 modeling session): the stationhouse moved 3.9 m east, out of S Eggleston Ave, and
   `buildRle103rd` takes `train: false`; S Eggleston Ave moved 2.4 m west (`EGG` [-22.2, -14.0]), clear of the west stair
-  (Steven: "the stairs are over the road"); the kit's bus is now a New Flyer XD40. GLBs re-exported for the gallery
+  (Steven: "the stairs are over the road"); each guideway span slopes from pier to pier, where it was laid flat and stepped
+  10-15 cm at every pier (Steven: "the elevated guideway is disjointed at several pylons"; 111th already slopes its spans,
+  Michigan's and 130th's decks are level); the kit's bus is now a New Flyer XD40. GLBs re-exported for the gallery
   (rle-103rd-v2, rle-111th-v2, rle-130th-v8, rle-michigan-v9). Its stills still show the old stationhouse spot, and the
   renderings matches (VIS02, the 2025 stationhouse view) haven't been re-checked.
 

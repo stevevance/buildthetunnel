@@ -212,13 +212,20 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
   const flat = (k, u0, u1, v0, v1, y) => quad(k, [u0, y, v1], [u1, y, v1], [u1, y, v0], [u0, y, v0],
     [u0 / 8, -v1 / 8], [u1 / 8, -v1 / 8], [u1 / 8, -v0 / 8], [u0 / 8, -v0 / 8]);
 
-  // ======== the guideway: one kit girder per span, each at the profile's height at its middle ========
+  /*
+   * ======== the guideway: one kit girder per span ========
+   * 360-page patch (2026-12-04, Steven: "the elevated guideway is disjointed at several pylons"): each span was laid flat
+   * at the profile's height at its middle, so on the 0.5% grade the deck stepped 10-15 cm at every pier. Now each span
+   * slopes from the profile's height at one pier to its height at the next (its middle at their average), so the spans meet.
+   */
   const deckY = (v) => rle103rdTor(v) - TOR_D;
   for (let i = 0; i < PIERS.length - 1; i++) {
     const v0 = PIERS[i], v1 = PIERS[i + 1], vm = (v0 + v1) / 2, wide = v0 >= D_N && v1 <= D_S;
-    put(K.guideway(wide ? { length: v1 - v0, width: DECKW, depth: DEPTH - TOR_D, soffitWidth: 8.4, parapets: [false, false] }
-      : { length: v1 - v0, width: 9.24, depth: DEPTH - TOR_D, soffitWidth: 5.2, parapets: [true, true] }), 0, deckY(vm), vm, ALONG_W);
-    put(K.trackPair({ length: v1 - v0, centres: 2 * TC }), 0, deckY(vm), vm, ALONG_W);
+    const y0 = deckY(v0), y1 = deckY(v1), len = Math.hypot(v1 - v0, y1 - y0), pitch = Math.atan2(y1 - y0, v1 - v0);
+    // (ALONG_W turns the part's +x to the south, toward v1, so a positive turn about its z raises the v1 end)
+    put(K.guideway(wide ? { length: len, width: DECKW, depth: DEPTH - TOR_D, soffitWidth: 8.4, parapets: [false, false] }
+      : { length: len, width: 9.24, depth: DEPTH - TOR_D, soffitWidth: 5.2, parapets: [true, true] }), 0, (y0 + y1) / 2, vm, ALONG_W).rotation.z = pitch;
+    put(K.trackPair({ length: len, centres: 2 * TC }), 0, (y0 + y1) / 2, vm, ALONG_W).rotation.z = pitch;
   }
   for (const v of PIERS) {
     const station = v >= D_N && v <= D_S;
