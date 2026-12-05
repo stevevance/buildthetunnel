@@ -1,0 +1,2971 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-05T01:19:28Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 14088728030,
+  "lat": 41.8674648,
+  "lon": -87.6272234,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728031,
+  "lat": 41.8672364,
+  "lon": -87.6273832,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728032,
+  "lat": 41.8676049,
+  "lon": -87.6275110,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728033,
+  "lat": 41.8673673,
+  "lon": -87.6276452,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728034,
+  "lat": 41.8674346,
+  "lon": -87.6302716,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728035,
+  "lat": 41.8672090,
+  "lon": -87.6304249,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728036,
+  "lat": 41.8673229,
+  "lon": -87.6306975,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728037,
+  "lat": 41.8675520,
+  "lon": -87.6306010,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728038,
+  "lat": 41.8675600,
+  "lon": -87.6326402,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728039,
+  "lat": 41.8672885,
+  "lon": -87.6328366,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728040,
+  "lat": 41.8674013,
+  "lon": -87.6323235,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728041,
+  "lat": 41.8671045,
+  "lon": -87.6392245,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "forward"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728042,
+  "lat": 41.8673187,
+  "lon": -87.6390291,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728043,
+  "lat": 41.8672203,
+  "lon": -87.6394127,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal"
+  }
+},
+{
+  "type": "node",
+  "id": 14088728044,
+  "lat": 41.8674317,
+  "lon": -87.6392338,
+  "tags": {
+    "highway": "traffic_signals",
+    "traffic_signals": "signal",
+    "traffic_signals:direction": "backward"
+  }
+},
+{
+  "type": "way",
+  "id": 29250567,
+  "bounds": {
+    "minlat": 41.8637500,
+    "minlon": -87.6376667,
+    "maxlat": 41.8672823,
+    "maxlon": -87.6375821
+  },
+  "geometry": [
+    { "lat": 41.8637500, "lon": -87.6376667 },
+    { "lat": 41.8640042, "lon": -87.6376116 },
+    { "lat": 41.8641397, "lon": -87.6375833 },
+    { "lat": 41.8642761, "lon": -87.6375821 },
+    { "lat": 41.8642940, "lon": -87.6375823 },
+    { "lat": 41.8651355, "lon": -87.6376067 },
+    { "lat": 41.8660920, "lon": -87.6376293 },
+    { "lat": 41.8666722, "lon": -87.6376495 },
+    { "lat": 41.8668219, "lon": -87.6376443 },
+    { "lat": 41.8669337, "lon": -87.6376388 },
+    { "lat": 41.8671237, "lon": -87.6376127 },
+    { "lat": 41.8672823, "lon": -87.6375943 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:track_ref": "5B",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 56237818,
+  "bounds": {
+    "minlat": 41.8615736,
+    "minlon": -87.6314242,
+    "maxlat": 41.8672013,
+    "maxlon": -87.6304822
+  },
+  "geometry": [
+    { "lat": 41.8672013, "lon": -87.6314242 },
+    { "lat": 41.8670775, "lon": -87.6313754 },
+    { "lat": 41.8668119, "lon": -87.6312628 },
+    { "lat": 41.8660009, "lon": -87.6308980 },
+    { "lat": 41.8655874, "lon": -87.6307156 },
+    { "lat": 41.8652559, "lon": -87.6306029 },
+    { "lat": 41.8649602, "lon": -87.6305439 },
+    { "lat": 41.8645847, "lon": -87.6305225 },
+    { "lat": 41.8634281, "lon": -87.6304956 },
+    { "lat": 41.8628648, "lon": -87.6304822 },
+    { "lat": 41.8626711, "lon": -87.6304938 },
+    { "lat": 41.8623358, "lon": -87.6305163 },
+    { "lat": 41.8621195, "lon": -87.6305432 },
+    { "lat": 41.8619319, "lon": -87.6305707 },
+    { "lat": 41.8615736, "lon": -87.6306263 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237820,
+  "bounds": {
+    "minlat": 41.8618818,
+    "minlon": -87.6315263,
+    "maxlat": 41.8672000,
+    "maxlon": -87.6305815
+  },
+  "geometry": [
+    { "lat": 41.8672000, "lon": -87.6315263 },
+    { "lat": 41.8670675, "lon": -87.6314773 },
+    { "lat": 41.8667020, "lon": -87.6313164 },
+    { "lat": 41.8656154, "lon": -87.6308282 },
+    { "lat": 41.8652479, "lon": -87.6306995 },
+    { "lat": 41.8650122, "lon": -87.6306512 },
+    { "lat": 41.8646966, "lon": -87.6306298 },
+    { "lat": 41.8634261, "lon": -87.6305922 },
+    { "lat": 41.8629807, "lon": -87.6305815 },
+    { "lat": 41.8627130, "lon": -87.6305868 },
+    { "lat": 41.8623971, "lon": -87.6306145 },
+    { "lat": 41.8619187, "lon": -87.6306523 },
+    { "lat": 41.8618818, "lon": -87.6306558 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237835,
+  "bounds": {
+    "minlat": 41.8626930,
+    "minlon": -87.6314738,
+    "maxlat": 41.8672007,
+    "maxlon": -87.6305278
+  },
+  "geometry": [
+    { "lat": 41.8626930, "lon": -87.6305332 },
+    { "lat": 41.8629307, "lon": -87.6305278 },
+    { "lat": 41.8634301, "lon": -87.6305439 },
+    { "lat": 41.8646246, "lon": -87.6305707 },
+    { "lat": 41.8649722, "lon": -87.6305976 },
+    { "lat": 41.8652199, "lon": -87.6306458 },
+    { "lat": 41.8654676, "lon": -87.6307209 },
+    { "lat": 41.8657233, "lon": -87.6308282 },
+    { "lat": 41.8667040, "lon": -87.6312628 },
+    { "lat": 41.8669058, "lon": -87.6313566 },
+    { "lat": 41.8671215, "lon": -87.6314425 },
+    { "lat": 41.8672007, "lon": -87.6314738 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56384667,
+  "bounds": {
+    "minlat": 41.8632172,
+    "minlon": -87.6363698,
+    "maxlat": 41.8686423,
+    "maxlon": -87.6357100
+  },
+  "geometry": [
+    { "lat": 41.8686423, "lon": -87.6363698 },
+    { "lat": 41.8684836, "lon": -87.6362893 },
+    { "lat": 41.8683452, "lon": -87.6362191 },
+    { "lat": 41.8682641, "lon": -87.6361869 },
+    { "lat": 41.8682168, "lon": -87.6361718 },
+    { "lat": 41.8681657, "lon": -87.6361613 },
+    { "lat": 41.8680617, "lon": -87.6361403 },
+    { "lat": 41.8674703, "lon": -87.6360495 },
+    { "lat": 41.8664215, "lon": -87.6358982 },
+    { "lat": 41.8657891, "lon": -87.6358095 },
+    { "lat": 41.8652565, "lon": -87.6357607 },
+    { "lat": 41.8649590, "lon": -87.6357341 },
+    { "lat": 41.8647623, "lon": -87.6357287 },
+    { "lat": 41.8641970, "lon": -87.6357100 },
+    { "lat": 41.8638248, "lon": -87.6357109 },
+    { "lat": 41.8637052, "lon": -87.6357105 },
+    { "lat": 41.8635737, "lon": -87.6357180 },
+    { "lat": 41.8634039, "lon": -87.6357408 },
+    { "lat": 41.8633170, "lon": -87.6357556 },
+    { "lat": 41.8632172, "lon": -87.6357811 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-8",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384670,
+  "bounds": {
+    "minlat": 41.8655423,
+    "minlon": -87.6371543,
+    "maxlat": 41.8690556,
+    "maxlon": -87.6364208
+  },
+  "geometry": [
+    { "lat": 41.8655423, "lon": -87.6364208 },
+    { "lat": 41.8657021, "lon": -87.6364610 },
+    { "lat": 41.8658369, "lon": -87.6364838 },
+    { "lat": 41.8660566, "lon": -87.6365160 },
+    { "lat": 41.8666852, "lon": -87.6366154 },
+    { "lat": 41.8671275, "lon": -87.6366736 },
+    { "lat": 41.8674454, "lon": -87.6367224 },
+    { "lat": 41.8680497, "lon": -87.6368094 },
+    { "lat": 41.8684747, "lon": -87.6368726 },
+    { "lat": 41.8685620, "lon": -87.6368923 },
+    { "lat": 41.8686014, "lon": -87.6369036 },
+    { "lat": 41.8686346, "lon": -87.6369161 },
+    { "lat": 41.8687142, "lon": -87.6369475 },
+    { "lat": 41.8688088, "lon": -87.6369961 },
+    { "lat": 41.8688988, "lon": -87.6370552 },
+    { "lat": 41.8690556, "lon": -87.6371543 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-1",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384671,
+  "bounds": {
+    "minlat": 41.8636794,
+    "minlon": -87.6371044,
+    "maxlat": 41.8671325,
+    "maxlon": -87.6358792
+  },
+  "geometry": [
+    { "lat": 41.8636794, "lon": -87.6358792 },
+    { "lat": 41.8638584, "lon": -87.6358883 },
+    { "lat": 41.8639862, "lon": -87.6359178 },
+    { "lat": 41.8640931, "lon": -87.6359514 },
+    { "lat": 41.8642179, "lon": -87.6360037 },
+    { "lat": 41.8643188, "lon": -87.6360506 },
+    { "lat": 41.8644596, "lon": -87.6361136 },
+    { "lat": 41.8645609, "lon": -87.6361518 },
+    { "lat": 41.8649320, "lon": -87.6362920 },
+    { "lat": 41.8654244, "lon": -87.6364731 },
+    { "lat": 41.8656791, "lon": -87.6365683 },
+    { "lat": 41.8659438, "lon": -87.6366675 },
+    { "lat": 41.8662112, "lon": -87.6367698 },
+    { "lat": 41.8665050, "lon": -87.6368819 },
+    { "lat": 41.8667555, "lon": -87.6369804 },
+    { "lat": 41.8667955, "lon": -87.6369936 },
+    { "lat": 41.8669552, "lon": -87.6370558 },
+    { "lat": 41.8671325, "lon": -87.6371044 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384673,
+  "bounds": {
+    "minlat": 41.8626189,
+    "minlon": -87.6359889,
+    "maxlat": 41.8681190,
+    "maxlon": -87.6353585
+  },
+  "geometry": [
+    { "lat": 41.8681190, "lon": -87.6359097 },
+    { "lat": 41.8679225, "lon": -87.6358004 },
+    { "lat": 41.8678575, "lon": -87.6357689 },
+    { "lat": 41.8677943, "lon": -87.6357402 },
+    { "lat": 41.8676983, "lon": -87.6357043 },
+    { "lat": 41.8675929, "lon": -87.6356732 },
+    { "lat": 41.8675392, "lon": -87.6356649 },
+    { "lat": 41.8674854, "lon": -87.6356565 },
+    { "lat": 41.8671258, "lon": -87.6356082 },
+    { "lat": 41.8664779, "lon": -87.6355179 },
+    { "lat": 41.8662257, "lon": -87.6354837 },
+    { "lat": 41.8658095, "lon": -87.6354367 },
+    { "lat": 41.8652570, "lon": -87.6353986 },
+    { "lat": 41.8650689, "lon": -87.6353841 },
+    { "lat": 41.8647503, "lon": -87.6353747 },
+    { "lat": 41.8639306, "lon": -87.6353585 },
+    { "lat": 41.8638014, "lon": -87.6353620 },
+    { "lat": 41.8637737, "lon": -87.6353673 },
+    { "lat": 41.8636509, "lon": -87.6353902 },
+    { "lat": 41.8635570, "lon": -87.6354154 },
+    { "lat": 41.8634379, "lon": -87.6354565 },
+    { "lat": 41.8633440, "lon": -87.6355075 },
+    { "lat": 41.8632401, "lon": -87.6355718 },
+    { "lat": 41.8631874, "lon": -87.6356081 },
+    { "lat": 41.8630434, "lon": -87.6357073 },
+    { "lat": 41.8627747, "lon": -87.6358924 },
+    { "lat": 41.8626189, "lon": -87.6359889 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-12",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384675,
+  "bounds": {
+    "minlat": 41.8629605,
+    "minlon": -87.6361416,
+    "maxlat": 41.8683816,
+    "maxlon": -87.6355316
+  },
+  "geometry": [
+    { "lat": 41.8683816, "lon": -87.6361416 },
+    { "lat": 41.8682066, "lon": -87.6360461 },
+    { "lat": 41.8680947, "lon": -87.6359926 },
+    { "lat": 41.8680360, "lon": -87.6359686 },
+    { "lat": 41.8679550, "lon": -87.6359416 },
+    { "lat": 41.8678537, "lon": -87.6359204 },
+    { "lat": 41.8674709, "lon": -87.6358631 },
+    { "lat": 41.8671236, "lon": -87.6358101 },
+    { "lat": 41.8664561, "lon": -87.6357107 },
+    { "lat": 41.8657959, "lon": -87.6356221 },
+    { "lat": 41.8652508, "lon": -87.6355798 },
+    { "lat": 41.8650629, "lon": -87.6355598 },
+    { "lat": 41.8647722, "lon": -87.6355504 },
+    { "lat": 41.8641480, "lon": -87.6355316 },
+    { "lat": 41.8639645, "lon": -87.6355496 },
+    { "lat": 41.8638070, "lon": -87.6355652 },
+    { "lat": 41.8637617, "lon": -87.6355724 },
+    { "lat": 41.8635433, "lon": -87.6356276 },
+    { "lat": 41.8633803, "lon": -87.6356835 },
+    { "lat": 41.8632411, "lon": -87.6357341 },
+    { "lat": 41.8629605, "lon": -87.6358803 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-10",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384676,
+  "bounds": {
+    "minlat": 41.8670433,
+    "minlon": -87.6374924,
+    "maxlat": 41.8696864,
+    "maxlon": -87.6369841
+  },
+  "geometry": [
+    { "lat": 41.8670433, "lon": -87.6369841 },
+    { "lat": 41.8674421, "lon": -87.6370599 },
+    { "lat": 41.8680506, "lon": -87.6371396 },
+    { "lat": 41.8684957, "lon": -87.6372027 },
+    { "lat": 41.8686552, "lon": -87.6372259 },
+    { "lat": 41.8689668, "lon": -87.6372801 },
+    { "lat": 41.8691766, "lon": -87.6373322 },
+    { "lat": 41.8693015, "lon": -87.6373691 },
+    { "lat": 41.8696864, "lon": -87.6374924 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "5 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "S-1",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384678,
+  "bounds": {
+    "minlat": 41.8673707,
+    "minlon": -87.6372999,
+    "maxlat": 41.8679158,
+    "maxlon": -87.6371446
+  },
+  "geometry": [
+    { "lat": 41.8679158, "lon": -87.6372999 },
+    { "lat": 41.8674463, "lon": -87.6371605 },
+    { "lat": 41.8673707, "lon": -87.6371446 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384685,
+  "bounds": {
+    "minlat": 41.8666736,
+    "minlon": -87.6373105,
+    "maxlat": 41.8692815,
+    "maxlon": -87.6368476
+  },
+  "geometry": [
+    { "lat": 41.8666736, "lon": -87.6368476 },
+    { "lat": 41.8668993, "lon": -87.6369036 },
+    { "lat": 41.8671268, "lon": -87.6369378 },
+    { "lat": 41.8674419, "lon": -87.6369798 },
+    { "lat": 41.8680514, "lon": -87.6370622 },
+    { "lat": 41.8685312, "lon": -87.6371325 },
+    { "lat": 41.8686402, "lon": -87.6371489 },
+    { "lat": 41.8688191, "lon": -87.6371774 },
+    { "lat": 41.8689570, "lon": -87.6372103 },
+    { "lat": 41.8690939, "lon": -87.6372519 },
+    { "lat": 41.8692815, "lon": -87.6373105 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "S-2",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384686,
+  "bounds": {
+    "minlat": 41.8663413,
+    "minlon": -87.6373105,
+    "maxlat": 41.8692815,
+    "maxlon": -87.6367212
+  },
+  "geometry": [
+    { "lat": 41.8692815, "lon": -87.6373105 },
+    { "lat": 41.8690924, "lon": -87.6372288 },
+    { "lat": 41.8689834, "lon": -87.6371765 },
+    { "lat": 41.8688927, "lon": -87.6371422 },
+    { "lat": 41.8687881, "lon": -87.6371080 },
+    { "lat": 41.8686393, "lon": -87.6370730 },
+    { "lat": 41.8685675, "lon": -87.6370608 },
+    { "lat": 41.8680544, "lon": -87.6369879 },
+    { "lat": 41.8674444, "lon": -87.6369038 },
+    { "lat": 41.8671276, "lon": -87.6368596 },
+    { "lat": 41.8666776, "lon": -87.6367959 },
+    { "lat": 41.8665590, "lon": -87.6367762 },
+    { "lat": 41.8663413, "lon": -87.6367212 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "S-3",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384688,
+  "bounds": {
+    "minlat": 41.8658719,
+    "minlon": -87.6372076,
+    "maxlat": 41.8678336,
+    "maxlon": -87.6365388
+  },
+  "geometry": [
+    { "lat": 41.8678336, "lon": -87.6372076 },
+    { "lat": 41.8675607, "lon": -87.6371329 },
+    { "lat": 41.8674411, "lon": -87.6371067 },
+    { "lat": 41.8673715, "lon": -87.6370875 },
+    { "lat": 41.8671301, "lon": -87.6370172 },
+    { "lat": 41.8670433, "lon": -87.6369841 },
+    { "lat": 41.8666736, "lon": -87.6368476 },
+    { "lat": 41.8663413, "lon": -87.6367212 },
+    { "lat": 41.8658719, "lon": -87.6365388 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56384691,
+  "bounds": {
+    "minlat": 41.8646554,
+    "minlon": -87.6368289,
+    "maxlat": 41.8691375,
+    "maxlon": -87.6359031
+  },
+  "geometry": [
+    { "lat": 41.8646554, "lon": -87.6359031 },
+    { "lat": 41.8647722, "lon": -87.6359152 },
+    { "lat": 41.8648691, "lon": -87.6359299 },
+    { "lat": 41.8652704, "lon": -87.6360142 },
+    { "lat": 41.8657958, "lon": -87.6360910 },
+    { "lat": 41.8663979, "lon": -87.6361801 },
+    { "lat": 41.8674653, "lon": -87.6363317 },
+    { "lat": 41.8680855, "lon": -87.6364190 },
+    { "lat": 41.8685111, "lon": -87.6364835 },
+    { "lat": 41.8685438, "lon": -87.6364917 },
+    { "lat": 41.8686114, "lon": -87.6365125 },
+    { "lat": 41.8686887, "lon": -87.6365419 },
+    { "lat": 41.8687735, "lon": -87.6365829 },
+    { "lat": 41.8689099, "lon": -87.6366717 },
+    { "lat": 41.8691375, "lon": -87.6368289 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-5",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388043,
+  "bounds": {
+    "minlat": 41.8576654,
+    "minlon": -87.6376306,
+    "maxlat": 41.8706222,
+    "maxlon": -87.6368285
+  },
+  "geometry": [
+    { "lat": 41.8576654, "lon": -87.6369953 },
+    { "lat": 41.8578286, "lon": -87.6369828 },
+    { "lat": 41.8579851, "lon": -87.6369613 },
+    { "lat": 41.8581333, "lon": -87.6369452 },
+    { "lat": 41.8583243, "lon": -87.6369344 },
+    { "lat": 41.8585331, "lon": -87.6369268 },
+    { "lat": 41.8589226, "lon": -87.6369059 },
+    { "lat": 41.8592150, "lon": -87.6369013 },
+    { "lat": 41.8595187, "lon": -87.6368908 },
+    { "lat": 41.8600124, "lon": -87.6368728 },
+    { "lat": 41.8603936, "lon": -87.6368513 },
+    { "lat": 41.8605983, "lon": -87.6368445 },
+    { "lat": 41.8608061, "lon": -87.6368378 },
+    { "lat": 41.8614363, "lon": -87.6368285 },
+    { "lat": 41.8621684, "lon": -87.6368378 },
+    { "lat": 41.8629435, "lon": -87.6368580 },
+    { "lat": 41.8636796, "lon": -87.6368767 },
+    { "lat": 41.8644257, "lon": -87.6368955 },
+    { "lat": 41.8648721, "lon": -87.6369070 },
+    { "lat": 41.8650010, "lon": -87.6369103 },
+    { "lat": 41.8654414, "lon": -87.6369264 },
+    { "lat": 41.8655982, "lon": -87.6369331 },
+    { "lat": 41.8662796, "lon": -87.6369855 },
+    { "lat": 41.8666145, "lon": -87.6370262 },
+    { "lat": 41.8667914, "lon": -87.6370534 },
+    { "lat": 41.8671325, "lon": -87.6371044 },
+    { "lat": 41.8673707, "lon": -87.6371446 },
+    { "lat": 41.8674462, "lon": -87.6371509 },
+    { "lat": 41.8678336, "lon": -87.6372076 },
+    { "lat": 41.8679657, "lon": -87.6372249 },
+    { "lat": 41.8685341, "lon": -87.6373072 },
+    { "lat": 41.8692008, "lon": -87.6374065 },
+    { "lat": 41.8692894, "lon": -87.6374189 },
+    { "lat": 41.8696864, "lon": -87.6374924 },
+    { "lat": 41.8699142, "lon": -87.6375290 },
+    { "lat": 41.8700736, "lon": -87.6375523 },
+    { "lat": 41.8700888, "lon": -87.6375538 },
+    { "lat": 41.8701062, "lon": -87.6375568 },
+    { "lat": 41.8706222, "lon": -87.6376306 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "15 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388054,
+  "bounds": {
+    "minlat": 41.8637927,
+    "minlon": -87.6359097,
+    "maxlat": 41.8681190,
+    "maxlon": -87.6352890
+  },
+  "geometry": [
+    { "lat": 41.8637927, "lon": -87.6352892 },
+    { "lat": 41.8640938, "lon": -87.6352890 },
+    { "lat": 41.8649720, "lon": -87.6353023 },
+    { "lat": 41.8652596, "lon": -87.6353217 },
+    { "lat": 41.8657284, "lon": -87.6353490 },
+    { "lat": 41.8660566, "lon": -87.6353825 },
+    { "lat": 41.8664008, "lon": -87.6354298 },
+    { "lat": 41.8667967, "lon": -87.6354766 },
+    { "lat": 41.8671322, "lon": -87.6355359 },
+    { "lat": 41.8674824, "lon": -87.6355812 },
+    { "lat": 41.8675433, "lon": -87.6355938 },
+    { "lat": 41.8675882, "lon": -87.6356065 },
+    { "lat": 41.8677005, "lon": -87.6356450 },
+    { "lat": 41.8677825, "lon": -87.6356819 },
+    { "lat": 41.8678676, "lon": -87.6357280 },
+    { "lat": 41.8679592, "lon": -87.6357891 },
+    { "lat": 41.8681190, "lon": -87.6359097 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "5 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-13",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388063,
+  "bounds": {
+    "minlat": 41.8649181,
+    "minlon": -87.6360781,
+    "maxlat": 41.8683554,
+    "maxlon": -87.6352191
+  },
+  "geometry": [
+    { "lat": 41.8683554, "lon": -87.6360781 },
+    { "lat": 41.8680307, "lon": -87.6357898 },
+    { "lat": 41.8679192, "lon": -87.6356931 },
+    { "lat": 41.8678830, "lon": -87.6356650 },
+    { "lat": 41.8678600, "lon": -87.6356488 },
+    { "lat": 41.8677972, "lon": -87.6356098 },
+    { "lat": 41.8677135, "lon": -87.6355627 },
+    { "lat": 41.8675996, "lon": -87.6355128 },
+    { "lat": 41.8675535, "lon": -87.6355000 },
+    { "lat": 41.8674748, "lon": -87.6354780 },
+    { "lat": 41.8671275, "lon": -87.6354322 },
+    { "lat": 41.8668196, "lon": -87.6353774 },
+    { "lat": 41.8664939, "lon": -87.6353406 },
+    { "lat": 41.8661134, "lon": -87.6352966 },
+    { "lat": 41.8658630, "lon": -87.6352732 },
+    { "lat": 41.8655882, "lon": -87.6352555 },
+    { "lat": 41.8652623, "lon": -87.6352422 },
+    { "lat": 41.8649181, "lon": -87.6352191 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "5 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-14",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388069,
+  "bounds": {
+    "minlat": 41.8658719,
+    "minlon": -87.6371543,
+    "maxlat": 41.8690556,
+    "maxlon": -87.6365388
+  },
+  "geometry": [
+    { "lat": 41.8690556, "lon": -87.6371543 },
+    { "lat": 41.8687780, "lon": -87.6370190 },
+    { "lat": 41.8686366, "lon": -87.6369739 },
+    { "lat": 41.8685963, "lon": -87.6369674 },
+    { "lat": 41.8684853, "lon": -87.6369494 },
+    { "lat": 41.8680510, "lon": -87.6368878 },
+    { "lat": 41.8674451, "lon": -87.6368001 },
+    { "lat": 41.8671228, "lon": -87.6367543 },
+    { "lat": 41.8666776, "lon": -87.6366894 },
+    { "lat": 41.8664971, "lon": -87.6366461 },
+    { "lat": 41.8661275, "lon": -87.6365951 },
+    { "lat": 41.8659907, "lon": -87.6365723 },
+    { "lat": 41.8658719, "lon": -87.6365388 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "S-4",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388073,
+  "bounds": {
+    "minlat": 41.8632172,
+    "minlon": -87.6363698,
+    "maxlat": 41.8686423,
+    "maxlon": -87.6356333
+  },
+  "geometry": [
+    { "lat": 41.8632172, "lon": -87.6357811 },
+    { "lat": 41.8635049, "lon": -87.6356997 },
+    { "lat": 41.8636265, "lon": -87.6356632 },
+    { "lat": 41.8637331, "lon": -87.6356424 },
+    { "lat": 41.8638388, "lon": -87.6356333 },
+    { "lat": 41.8645655, "lon": -87.6356416 },
+    { "lat": 41.8648422, "lon": -87.6356496 },
+    { "lat": 41.8650868, "lon": -87.6356590 },
+    { "lat": 41.8652519, "lon": -87.6356821 },
+    { "lat": 41.8657925, "lon": -87.6357321 },
+    { "lat": 41.8664123, "lon": -87.6358189 },
+    { "lat": 41.8671350, "lon": -87.6359247 },
+    { "lat": 41.8674667, "lon": -87.6359741 },
+    { "lat": 41.8679635, "lon": -87.6360495 },
+    { "lat": 41.8680832, "lon": -87.6360713 },
+    { "lat": 41.8681658, "lon": -87.6360942 },
+    { "lat": 41.8682635, "lon": -87.6361350 },
+    { "lat": 41.8683558, "lon": -87.6361864 },
+    { "lat": 41.8686423, "lon": -87.6363698 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-9",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388086,
+  "bounds": {
+    "minlat": 41.8626189,
+    "minlon": -87.6361416,
+    "maxlat": 41.8683816,
+    "maxlon": -87.6354552
+  },
+  "geometry": [
+    { "lat": 41.8626189, "lon": -87.6359889 },
+    { "lat": 41.8629745, "lon": -87.6358106 },
+    { "lat": 41.8632781, "lon": -87.6356577 },
+    { "lat": 41.8634682, "lon": -87.6355833 },
+    { "lat": 41.8635516, "lon": -87.6355567 },
+    { "lat": 41.8636464, "lon": -87.6355275 },
+    { "lat": 41.8637765, "lon": -87.6354946 },
+    { "lat": 41.8639352, "lon": -87.6354733 },
+    { "lat": 41.8640102, "lon": -87.6354578 },
+    { "lat": 41.8641231, "lon": -87.6354552 },
+    { "lat": 41.8644556, "lon": -87.6354632 },
+    { "lat": 41.8651508, "lon": -87.6354860 },
+    { "lat": 41.8652535, "lon": -87.6355016 },
+    { "lat": 41.8658106, "lon": -87.6355431 },
+    { "lat": 41.8662187, "lon": -87.6355890 },
+    { "lat": 41.8664690, "lon": -87.6356245 },
+    { "lat": 41.8671243, "lon": -87.6357224 },
+    { "lat": 41.8675306, "lon": -87.6357760 },
+    { "lat": 41.8677178, "lon": -87.6358058 },
+    { "lat": 41.8677870, "lon": -87.6358185 },
+    { "lat": 41.8678809, "lon": -87.6358470 },
+    { "lat": 41.8679285, "lon": -87.6358646 },
+    { "lat": 41.8679765, "lon": -87.6358864 },
+    { "lat": 41.8680549, "lon": -87.6359294 },
+    { "lat": 41.8681359, "lon": -87.6359661 },
+    { "lat": 41.8683816, "lon": -87.6361416 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-11",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388104,
+  "bounds": {
+    "minlat": 41.8650010,
+    "minlon": -87.6371379,
+    "maxlat": 41.8690987,
+    "maxlon": -87.6362142
+  },
+  "geometry": [
+    { "lat": 41.8690987, "lon": -87.6371379 },
+    { "lat": 41.8688232, "lon": -87.6369454 },
+    { "lat": 41.8687137, "lon": -87.6368732 },
+    { "lat": 41.8686520, "lon": -87.6368349 },
+    { "lat": 41.8686085, "lon": -87.6368142 },
+    { "lat": 41.8684761, "lon": -87.6367605 },
+    { "lat": 41.8684104, "lon": -87.6367408 },
+    { "lat": 41.8680478, "lon": -87.6366906 },
+    { "lat": 41.8674474, "lon": -87.6366032 },
+    { "lat": 41.8671244, "lon": -87.6365572 },
+    { "lat": 41.8665570, "lon": -87.6364570 },
+    { "lat": 41.8654324, "lon": -87.6363041 },
+    { "lat": 41.8652754, "lon": -87.6362836 },
+    { "lat": 41.8651258, "lon": -87.6362518 },
+    { "lat": 41.8650010, "lon": -87.6362142 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-2",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388112,
+  "bounds": {
+    "minlat": 41.8646554,
+    "minlon": -87.6365909,
+    "maxlat": 41.8688724,
+    "maxlon": -87.6359031
+  },
+  "geometry": [
+    { "lat": 41.8646554, "lon": -87.6359031 },
+    { "lat": 41.8649690, "lon": -87.6359098 },
+    { "lat": 41.8651088, "lon": -87.6359165 },
+    { "lat": 41.8652660, "lon": -87.6359370 },
+    { "lat": 41.8655805, "lon": -87.6359652 },
+    { "lat": 41.8657959, "lon": -87.6359921 },
+    { "lat": 41.8660648, "lon": -87.6360245 },
+    { "lat": 41.8664270, "lon": -87.6360751 },
+    { "lat": 41.8674646, "lon": -87.6362291 },
+    { "lat": 41.8680905, "lon": -87.6363179 },
+    { "lat": 41.8683846, "lon": -87.6363689 },
+    { "lat": 41.8684770, "lon": -87.6363958 },
+    { "lat": 41.8684869, "lon": -87.6363995 },
+    { "lat": 41.8686685, "lon": -87.6364807 },
+    { "lat": 41.8687461, "lon": -87.6365106 },
+    { "lat": 41.8688724, "lon": -87.6365909 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-6",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56388113,
+  "bounds": {
+    "minlat": 41.8642978,
+    "minlon": -87.6365909,
+    "maxlat": 41.8688724,
+    "maxlon": -87.6358307
+  },
+  "geometry": [
+    { "lat": 41.8688724, "lon": -87.6365909 },
+    { "lat": 41.8687012, "lon": -87.6364637 },
+    { "lat": 41.8685971, "lon": -87.6364049 },
+    { "lat": 41.8684501, "lon": -87.6363270 },
+    { "lat": 41.8683917, "lon": -87.6363043 },
+    { "lat": 41.8683465, "lon": -87.6362927 },
+    { "lat": 41.8682323, "lon": -87.6362654 },
+    { "lat": 41.8680925, "lon": -87.6362443 },
+    { "lat": 41.8674761, "lon": -87.6361561 },
+    { "lat": 41.8664336, "lon": -87.6359975 },
+    { "lat": 41.8657867, "lon": -87.6359109 },
+    { "lat": 41.8652618, "lon": -87.6358626 },
+    { "lat": 41.8651368, "lon": -87.6358441 },
+    { "lat": 41.8649440, "lon": -87.6358307 },
+    { "lat": 41.8648112, "lon": -87.6358374 },
+    { "lat": 41.8646624, "lon": -87.6358562 },
+    { "lat": 41.8644676, "lon": -87.6358830 },
+    { "lat": 41.8643797, "lon": -87.6358897 },
+    { "lat": 41.8642978, "lon": -87.6358910 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "10 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-7",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 56393203,
+  "bounds": {
+    "minlat": 41.8660901,
+    "minlon": -87.6383983,
+    "maxlat": 41.8687593,
+    "maxlon": -87.6377210
+  },
+  "geometry": [
+    { "lat": 41.8687593, "lon": -87.6377326 },
+    { "lat": 41.8685366, "lon": -87.6377210 },
+    { "lat": 41.8683870, "lon": -87.6377225 },
+    { "lat": 41.8682160, "lon": -87.6377401 },
+    { "lat": 41.8680219, "lon": -87.6377670 },
+    { "lat": 41.8676354, "lon": -87.6378261 },
+    { "lat": 41.8674318, "lon": -87.6378530 },
+    { "lat": 41.8671876, "lon": -87.6378879 },
+    { "lat": 41.8671189, "lon": -87.6379045 },
+    { "lat": 41.8670845, "lon": -87.6379136 },
+    { "lat": 41.8669575, "lon": -87.6379523 },
+    { "lat": 41.8667750, "lon": -87.6380178 },
+    { "lat": 41.8666494, "lon": -87.6380720 },
+    { "lat": 41.8665673, "lon": -87.6381110 },
+    { "lat": 41.8664605, "lon": -87.6381664 },
+    { "lat": 41.8662926, "lon": -87.6382822 },
+    { "lat": 41.8661682, "lon": -87.6383595 },
+    { "lat": 41.8660901, "lon": -87.6383983 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 56393209,
+  "bounds": {
+    "minlat": 41.8663768,
+    "minlon": -87.6380528,
+    "maxlat": 41.8683870,
+    "maxlon": -87.6377225
+  },
+  "geometry": [
+    { "lat": 41.8683870, "lon": -87.6377225 },
+    { "lat": 41.8680088, "lon": -87.6377227 },
+    { "lat": 41.8676686, "lon": -87.6377243 },
+    { "lat": 41.8674322, "lon": -87.6377335 },
+    { "lat": 41.8671221, "lon": -87.6377840 },
+    { "lat": 41.8670483, "lon": -87.6377991 },
+    { "lat": 41.8668531, "lon": -87.6378557 },
+    { "lat": 41.8666084, "lon": -87.6379569 },
+    { "lat": 41.8663768, "lon": -87.6380528 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 56393212,
+  "bounds": {
+    "minlat": 41.8673594,
+    "minlon": -87.6375336,
+    "maxlat": 41.8678927,
+    "maxlon": -87.6375316
+  },
+  "geometry": [
+    { "lat": 41.8678927, "lon": -87.6375336 },
+    { "lat": 41.8674807, "lon": -87.6375316 },
+    { "lat": 41.8674372, "lon": -87.6375334 },
+    { "lat": 41.8673594, "lon": -87.6375316 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed:backward": "15 mph",
+    "maxspeed:forward": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 95475431,
+  "bounds": {
+    "minlat": 41.8640430,
+    "minlon": -87.6375581,
+    "maxlat": 41.8671995,
+    "maxlon": -87.6374704
+  },
+  "geometry": [
+    { "lat": 41.8640430, "lon": -87.6375581 },
+    { "lat": 41.8642743, "lon": -87.6375081 },
+    { "lat": 41.8643934, "lon": -87.6374854 },
+    { "lat": 41.8644847, "lon": -87.6374744 },
+    { "lat": 41.8645405, "lon": -87.6374704 },
+    { "lat": 41.8651379, "lon": -87.6374877 },
+    { "lat": 41.8664337, "lon": -87.6375258 },
+    { "lat": 41.8667656, "lon": -87.6375062 },
+    { "lat": 41.8671189, "lon": -87.6375054 },
+    { "lat": 41.8671995, "lon": -87.6375078 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:track_ref": "3B",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 95475432,
+  "bounds": {
+    "minlat": 41.8640430,
+    "minlon": -87.6375963,
+    "maxlat": 41.8672823,
+    "maxlon": -87.6375276
+  },
+  "geometry": [
+    { "lat": 41.8640430, "lon": -87.6375581 },
+    { "lat": 41.8642827, "lon": -87.6375276 },
+    { "lat": 41.8644770, "lon": -87.6375285 },
+    { "lat": 41.8651364, "lon": -87.6375481 },
+    { "lat": 41.8661042, "lon": -87.6375707 },
+    { "lat": 41.8665086, "lon": -87.6375857 },
+    { "lat": 41.8668169, "lon": -87.6375931 },
+    { "lat": 41.8671035, "lon": -87.6375963 },
+    { "lat": 41.8672823, "lon": -87.6375943 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:track_ref": "4B",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 95475439,
+  "bounds": {
+    "minlat": 41.8643410,
+    "minlon": -87.6374652,
+    "maxlat": 41.8669655,
+    "maxlon": -87.6374179
+  },
+  "geometry": [
+    { "lat": 41.8643410, "lon": -87.6374481 },
+    { "lat": 41.8645732, "lon": -87.6374200 },
+    { "lat": 41.8647392, "lon": -87.6374179 },
+    { "lat": 41.8651397, "lon": -87.6374309 },
+    { "lat": 41.8662553, "lon": -87.6374596 },
+    { "lat": 41.8664969, "lon": -87.6374592 },
+    { "lat": 41.8665045, "lon": -87.6374594 },
+    { "lat": 41.8667862, "lon": -87.6374556 },
+    { "lat": 41.8669655, "lon": -87.6374652 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:track_ref": "2B",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 151216593,
+  "bounds": {
+    "minlat": 41.8675765,
+    "minlon": -87.6316141,
+    "maxlat": 41.8685886,
+    "maxlon": -87.6306721
+  },
+  "geometry": [
+    { "lat": 41.8675765, "lon": -87.6314444 },
+    { "lat": 41.8684228, "lon": -87.6316141 },
+    { "lat": 41.8684244, "lon": -87.6315486 },
+    { "lat": 41.8684246, "lon": -87.6314740 },
+    { "lat": 41.8684338, "lon": -87.6309927 },
+    { "lat": 41.8684863, "lon": -87.6309933 },
+    { "lat": 41.8684920, "lon": -87.6307597 },
+    { "lat": 41.8685886, "lon": -87.6307583 },
+    { "lat": 41.8685882, "lon": -87.6306977 },
+    { "lat": 41.8676536, "lon": -87.6306721 },
+    { "lat": 41.8676316, "lon": -87.6306755 },
+    { "lat": 41.8676169, "lon": -87.6306905 },
+    { "lat": 41.8676035, "lon": -87.6307056 },
+    { "lat": 41.8675986, "lon": -87.6307213 },
+    { "lat": 41.8675935, "lon": -87.6307645 },
+    { "lat": 41.8675765, "lon": -87.6314444 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1154",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Clark Street",
+    "addr:street:name": "Clark",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "brand": "Target",
+    "brand:wikidata": "Q1046951",
+    "building": "retail",
+    "building:levels": "3",
+    "chicago:building_id": "834521",
+    "grocery": "yes",
+    "name": "Target",
+    "opening_hours": "Mo-Su 08:00-22:00",
+    "phone": "+1-312-212-6300",
+    "shop": "department_store",
+    "website": "https://www.target.com/sl/chicago-south-loop/1889"
+  }
+},
+{
+  "type": "way",
+  "id": 604078117,
+  "bounds": {
+    "minlat": 41.8674736,
+    "minlon": -87.6375336,
+    "maxlat": 41.8678927,
+    "maxlon": -87.6374732
+  },
+  "geometry": [
+    { "lat": 41.8678927, "lon": -87.6375336 },
+    { "lat": 41.8674736, "lon": -87.6374732 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "30 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Subdivision",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 626352342,
+  "bounds": {
+    "minlat": 41.8672013,
+    "minlon": -87.6315280,
+    "maxlat": 41.8675219,
+    "maxlon": -87.6314242
+  },
+  "geometry": [
+    { "lat": 41.8675219, "lon": -87.6315280 },
+    { "lat": 41.8673612, "lon": -87.6314827 },
+    { "lat": 41.8672950, "lon": -87.6314577 },
+    { "lat": 41.8672013, "lon": -87.6314242 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352343,
+  "bounds": {
+    "minlat": 41.8675219,
+    "minlon": -87.6319467,
+    "maxlat": 41.8696821,
+    "maxlon": -87.6315280
+  },
+  "geometry": [
+    { "lat": 41.8696821, "lon": -87.6319467 },
+    { "lat": 41.8693226, "lon": -87.6318770 },
+    { "lat": 41.8683359, "lon": -87.6316919 },
+    { "lat": 41.8679624, "lon": -87.6316195 },
+    { "lat": 41.8676688, "lon": -87.6315578 },
+    { "lat": 41.8675219, "lon": -87.6315280 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352344,
+  "bounds": {
+    "minlat": 41.8672007,
+    "minlon": -87.6315790,
+    "maxlat": 41.8675212,
+    "maxlon": -87.6314738
+  },
+  "geometry": [
+    { "lat": 41.8672007, "lon": -87.6314738 },
+    { "lat": 41.8673512, "lon": -87.6315310 },
+    { "lat": 41.8675212, "lon": -87.6315790 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352345,
+  "bounds": {
+    "minlat": 41.8675212,
+    "minlon": -87.6320352,
+    "maxlat": 41.8699697,
+    "maxlon": -87.6315790
+  },
+  "geometry": [
+    { "lat": 41.8675212, "lon": -87.6315790 },
+    { "lat": 41.8675869, "lon": -87.6315927 },
+    { "lat": 41.8678385, "lon": -87.6316463 },
+    { "lat": 41.8683319, "lon": -87.6317402 },
+    { "lat": 41.8692787, "lon": -87.6319172 },
+    { "lat": 41.8696462, "lon": -87.6319869 },
+    { "lat": 41.8699697, "lon": -87.6320352 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352346,
+  "bounds": {
+    "minlat": 41.8672000,
+    "minlon": -87.6316290,
+    "maxlat": 41.8675206,
+    "maxlon": -87.6315263
+  },
+  "geometry": [
+    { "lat": 41.8675206, "lon": -87.6316290 },
+    { "lat": 41.8673731, "lon": -87.6315873 },
+    { "lat": 41.8672000, "lon": -87.6315263 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352348,
+  "bounds": {
+    "minlat": 41.8675206,
+    "minlon": -87.6319548,
+    "maxlat": 41.8692107,
+    "maxlon": -87.6316290
+  },
+  "geometry": [
+    { "lat": 41.8692107, "lon": -87.6319548 },
+    { "lat": 41.8683319, "lon": -87.6317938 },
+    { "lat": 41.8678565, "lon": -87.6317080 },
+    { "lat": 41.8675909, "lon": -87.6316490 },
+    { "lat": 41.8675206, "lon": -87.6316290 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626360728,
+  "bounds": {
+    "minlat": 41.8674753,
+    "minlon": -87.6375329,
+    "maxlat": 41.8685344,
+    "maxlon": -87.6373754
+  },
+  "geometry": [
+    { "lat": 41.8685344, "lon": -87.6375329 },
+    { "lat": 41.8682138, "lon": -87.6374861 },
+    { "lat": 41.8680187, "lon": -87.6374573 },
+    { "lat": 41.8674753, "lon": -87.6373754 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "30 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Subdivision",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "3",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 626360734,
+  "bounds": {
+    "minlat": 41.8660472,
+    "minlon": -87.6372999,
+    "maxlat": 41.8679158,
+    "maxlon": -87.6370613
+  },
+  "geometry": [
+    { "lat": 41.8679158, "lon": -87.6372999 },
+    { "lat": 41.8674778, "lon": -87.6372317 },
+    { "lat": 41.8671275, "lon": -87.6371821 },
+    { "lat": 41.8670001, "lon": -87.6371635 },
+    { "lat": 41.8667487, "lon": -87.6371268 },
+    { "lat": 41.8664542, "lon": -87.6370968 },
+    { "lat": 41.8660472, "lon": -87.6370613 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "15 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Amtrak Chicago Subdivision",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "6",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626363119,
+  "bounds": {
+    "minlat": 41.8653431,
+    "minlon": -87.6365271,
+    "maxlat": 41.8683047,
+    "maxlon": -87.6361063
+  },
+  "geometry": [
+    { "lat": 41.8683047, "lon": -87.6365271 },
+    { "lat": 41.8653431, "lon": -87.6361063 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "5 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-4",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 626363120,
+  "bounds": {
+    "minlat": 41.8653350,
+    "minlon": -87.6366499,
+    "maxlat": 41.8682953,
+    "maxlon": -87.6362159
+  },
+  "geometry": [
+    { "lat": 41.8653350, "lon": -87.6362159 },
+    { "lat": 41.8682953, "lon": -87.6366499 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "5 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Maintenance Facility Yard",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "no",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "T-3",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "service": "yard",
+    "tunnel": "building_passage",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 763014471,
+  "bounds": {
+    "minlat": 41.8674745,
+    "minlon": -87.6375348,
+    "maxlat": 41.8682114,
+    "maxlon": -87.6374232
+  },
+  "geometry": [
+    { "lat": 41.8682114, "lon": -87.6375348 },
+    { "lat": 41.8680235, "lon": -87.6375056 },
+    { "lat": 41.8674745, "lon": -87.6374232 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "30 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Subdivision",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 1019877007,
+  "bounds": {
+    "minlat": 41.8679019,
+    "minlon": -87.6319923,
+    "maxlat": 41.8721192,
+    "maxlon": -87.6315469
+  },
+  "geometry": [
+    { "lat": 41.8679019, "lon": -87.6315469 },
+    { "lat": 41.8680905, "lon": -87.6315811 },
+    { "lat": 41.8682249, "lon": -87.6316077 },
+    { "lat": 41.8684351, "lon": -87.6316486 },
+    { "lat": 41.8688232, "lon": -87.6317236 },
+    { "lat": 41.8689626, "lon": -87.6317490 },
+    { "lat": 41.8689899, "lon": -87.6317540 },
+    { "lat": 41.8690878, "lon": -87.6317727 },
+    { "lat": 41.8692662, "lon": -87.6318068 },
+    { "lat": 41.8693733, "lon": -87.6318276 },
+    { "lat": 41.8696243, "lon": -87.6318764 },
+    { "lat": 41.8697675, "lon": -87.6319006 },
+    { "lat": 41.8698271, "lon": -87.6319097 },
+    { "lat": 41.8698705, "lon": -87.6319164 },
+    { "lat": 41.8700421, "lon": -87.6319338 },
+    { "lat": 41.8701671, "lon": -87.6319414 },
+    { "lat": 41.8704726, "lon": -87.6319504 },
+    { "lat": 41.8706680, "lon": -87.6319563 },
+    { "lat": 41.8708807, "lon": -87.6319636 },
+    { "lat": 41.8714644, "lon": -87.6319845 },
+    { "lat": 41.8716146, "lon": -87.6319923 },
+    { "lat": 41.8719691, "lon": -87.6319391 },
+    { "lat": 41.8721192, "lon": -87.6318926 },
+    { "lat": 41.8721178, "lon": -87.6319725 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1019877010,
+  "bounds": {
+    "minlat": 41.8675554,
+    "minlon": -87.6323364,
+    "maxlat": 41.8721114,
+    "maxlon": -87.6316807
+  },
+  "geometry": [
+    { "lat": 41.8721114, "lon": -87.6323364 },
+    { "lat": 41.8718910, "lon": -87.6322546 },
+    { "lat": 41.8716163, "lon": -87.6321969 },
+    { "lat": 41.8714611, "lon": -87.6321886 },
+    { "lat": 41.8708252, "lon": -87.6321646 },
+    { "lat": 41.8708140, "lon": -87.6321643 },
+    { "lat": 41.8706979, "lon": -87.6321608 },
+    { "lat": 41.8704612, "lon": -87.6321537 },
+    { "lat": 41.8701209, "lon": -87.6321448 },
+    { "lat": 41.8699987, "lon": -87.6321414 },
+    { "lat": 41.8699301, "lon": -87.6321324 },
+    { "lat": 41.8698553, "lon": -87.6321227 },
+    { "lat": 41.8698389, "lon": -87.6321206 },
+    { "lat": 41.8697969, "lon": -87.6321148 },
+    { "lat": 41.8695468, "lon": -87.6320698 },
+    { "lat": 41.8692668, "lon": -87.6320172 },
+    { "lat": 41.8689364, "lon": -87.6319524 },
+    { "lat": 41.8685974, "lon": -87.6318943 },
+    { "lat": 41.8682320, "lon": -87.6318179 },
+    { "lat": 41.8679494, "lon": -87.6317647 },
+    { "lat": 41.8675554, "lon": -87.6316807 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1037810257,
+  "bounds": {
+    "minlat": 41.8670965,
+    "minlon": -87.6390877,
+    "maxlat": 41.8671308,
+    "maxlon": -87.6381680
+  },
+  "geometry": [
+    { "lat": 41.8670965, "lon": -87.6390877 },
+    { "lat": 41.8671053, "lon": -87.6384223 },
+    { "lat": 41.8671308, "lon": -87.6381680 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1052113366,
+  "bounds": {
+    "minlat": 41.8671746,
+    "minlon": -87.6333094,
+    "maxlat": 41.8671976,
+    "maxlon": -87.6317252
+  },
+  "geometry": [
+    { "lat": 41.8671746, "lon": -87.6333094 },
+    { "lat": 41.8671837, "lon": -87.6325613 },
+    { "lat": 41.8671976, "lon": -87.6317252 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1052113367,
+  "bounds": {
+    "minlat": 41.8654320,
+    "minlon": -87.6313130,
+    "maxlat": 41.8672080,
+    "maxlon": -87.6305703
+  },
+  "geometry": [
+    { "lat": 41.8672027, "lon": -87.6313130 },
+    { "lat": 41.8672080, "lon": -87.6306832 },
+    { "lat": 41.8671604, "lon": -87.6306823 },
+    { "lat": 41.8671602, "lon": -87.6306441 },
+    { "lat": 41.8665523, "lon": -87.6306284 },
+    { "lat": 41.8660282, "lon": -87.6306110 },
+    { "lat": 41.8660281, "lon": -87.6305940 },
+    { "lat": 41.8657358, "lon": -87.6305825 },
+    { "lat": 41.8654320, "lon": -87.6305703 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1052113368,
+  "bounds": {
+    "minlat": 41.8651906,
+    "minlon": -87.6303454,
+    "maxlat": 41.8672406,
+    "maxlon": -87.6286392
+  },
+  "geometry": [
+    { "lat": 41.8651906, "lon": -87.6302387 },
+    { "lat": 41.8655045, "lon": -87.6302632 },
+    { "lat": 41.8656669, "lon": -87.6302781 },
+    { "lat": 41.8658655, "lon": -87.6302897 },
+    { "lat": 41.8666381, "lon": -87.6303258 },
+    { "lat": 41.8671863, "lon": -87.6303454 },
+    { "lat": 41.8672047, "lon": -87.6303355 },
+    { "lat": 41.8672164, "lon": -87.6303102 },
+    { "lat": 41.8672191, "lon": -87.6302939 },
+    { "lat": 41.8672275, "lon": -87.6295772 },
+    { "lat": 41.8672406, "lon": -87.6286392 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1052113369,
+  "bounds": {
+    "minlat": 41.8672430,
+    "minlon": -87.6284932,
+    "maxlat": 41.8672532,
+    "maxlon": -87.6276409
+  },
+  "geometry": [
+    { "lat": 41.8672532, "lon": -87.6276409 },
+    { "lat": 41.8672430, "lon": -87.6284932 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1052113370,
+  "bounds": {
+    "minlat": 41.8675634,
+    "minlon": -87.6284796,
+    "maxlat": 41.8675737,
+    "maxlon": -87.6276514
+  },
+  "geometry": [
+    { "lat": 41.8675634, "lon": -87.6284796 },
+    { "lat": 41.8675737, "lon": -87.6276514 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1052113371,
+  "bounds": {
+    "minlat": 41.8675408,
+    "minlon": -87.6303906,
+    "maxlat": 41.8697452,
+    "maxlon": -87.6286487
+  },
+  "geometry": [
+    { "lat": 41.8675601, "lon": -87.6286487 },
+    { "lat": 41.8675509, "lon": -87.6293969 },
+    { "lat": 41.8675408, "lon": -87.6303016 },
+    { "lat": 41.8675472, "lon": -87.6303322 },
+    { "lat": 41.8675652, "lon": -87.6303513 },
+    { "lat": 41.8675879, "lon": -87.6303560 },
+    { "lat": 41.8676302, "lon": -87.6303604 },
+    { "lat": 41.8685512, "lon": -87.6303859 },
+    { "lat": 41.8697452, "lon": -87.6303906 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1175745610,
+  "bounds": {
+    "minlat": 41.8666434,
+    "minlon": -87.6305506,
+    "maxlat": 41.8671046,
+    "maxlon": -87.6304834
+  },
+  "geometry": [
+    { "lat": 41.8666434, "lon": -87.6304834 },
+    { "lat": 41.8666434, "lon": -87.6305303 },
+    { "lat": 41.8670018, "lon": -87.6305506 },
+    { "lat": 41.8671046, "lon": -87.6305232 },
+    { "lat": 41.8671031, "lon": -87.6304865 },
+    { "lat": 41.8666434, "lon": -87.6304834 }
+  ],
+  "tags": {
+    "barrier": "wall",
+    "leisure": "garden"
+  }
+},
+{
+  "type": "way",
+  "id": 1175745612,
+  "bounds": {
+    "minlat": 41.8676277,
+    "minlon": -87.6306139,
+    "maxlat": 41.8688589,
+    "maxlon": -87.6305693
+  },
+  "geometry": [
+    { "lat": 41.8676277, "lon": -87.6305693 },
+    { "lat": 41.8678273, "lon": -87.6305712 },
+    { "lat": 41.8682803, "lon": -87.6306023 },
+    { "lat": 41.8685967, "lon": -87.6306139 },
+    { "lat": 41.8688589, "lon": -87.6306134 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1225311844,
+  "bounds": {
+    "minlat": 41.8669501,
+    "minlon": -87.6352132,
+    "maxlat": 41.8670729,
+    "maxlon": -87.6351147
+  },
+  "geometry": [
+    { "lat": 41.8669510, "lon": -87.6352053 },
+    { "lat": 41.8669502, "lon": -87.6351274 },
+    { "lat": 41.8669501, "lon": -87.6351147 },
+    { "lat": 41.8670729, "lon": -87.6351200 },
+    { "lat": 41.8670729, "lon": -87.6352014 },
+    { "lat": 41.8670327, "lon": -87.6351992 },
+    { "lat": 41.8670327, "lon": -87.6351813 },
+    { "lat": 41.8670060, "lon": -87.6351802 },
+    { "lat": 41.8670059, "lon": -87.6352132 },
+    { "lat": 41.8669510, "lon": -87.6352053 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1225311845,
+  "bounds": {
+    "minlat": 41.8663330,
+    "minlon": -87.6351298,
+    "maxlat": 41.8664294,
+    "maxlon": -87.6351190
+  },
+  "geometry": [
+    { "lat": 41.8663330, "lon": -87.6351190 },
+    { "lat": 41.8664294, "lon": -87.6351298 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1225311846,
+  "bounds": {
+    "minlat": 41.8663376,
+    "minlon": -87.6352264,
+    "maxlat": 41.8664219,
+    "maxlon": -87.6352146
+  },
+  "geometry": [
+    { "lat": 41.8664219, "lon": -87.6352264 },
+    { "lat": 41.8663376, "lon": -87.6352146 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1243008263,
+  "bounds": {
+    "minlat": 41.8674844,
+    "minlon": -87.6339209,
+    "maxlat": 41.8674935,
+    "maxlon": -87.6336093
+  },
+  "geometry": [
+    { "lat": 41.8674935, "lon": -87.6336093 },
+    { "lat": 41.8674844, "lon": -87.6339209 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1243008264,
+  "bounds": {
+    "minlat": 41.8671654,
+    "minlon": -87.6339117,
+    "maxlat": 41.8671711,
+    "maxlon": -87.6336024
+  },
+  "geometry": [
+    { "lat": 41.8671654, "lon": -87.6339117 },
+    { "lat": 41.8671711, "lon": -87.6336024 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1267100841,
+  "bounds": {
+    "minlat": 41.8670308,
+    "minlon": -87.6355669,
+    "maxlat": 41.8670607,
+    "maxlon": -87.6355417
+  },
+  "geometry": [
+    { "lat": 41.8670607, "lon": -87.6355458 },
+    { "lat": 41.8670325, "lon": -87.6355417 },
+    { "lat": 41.8670308, "lon": -87.6355628 },
+    { "lat": 41.8670590, "lon": -87.6355669 },
+    { "lat": 41.8670607, "lon": -87.6355458 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1324080272,
+  "bounds": {
+    "minlat": 41.8674365,
+    "minlon": -87.6352185,
+    "maxlat": 41.8675060,
+    "maxlon": -87.6350755
+  },
+  "geometry": [
+    { "lat": 41.8674365, "lon": -87.6350755 },
+    { "lat": 41.8674833, "lon": -87.6350758 },
+    { "lat": 41.8675060, "lon": -87.6351098 },
+    { "lat": 41.8675057, "lon": -87.6351485 },
+    { "lat": 41.8674813, "lon": -87.6351804 },
+    { "lat": 41.8674706, "lon": -87.6351796 },
+    { "lat": 41.8674697, "lon": -87.6352184 },
+    { "lat": 41.8674559, "lon": -87.6352185 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1324080273,
+  "bounds": {
+    "minlat": 41.8671166,
+    "minlon": -87.6352095,
+    "maxlat": 41.8671896,
+    "maxlon": -87.6350695
+  },
+  "geometry": [
+    { "lat": 41.8671525, "lon": -87.6352095 },
+    { "lat": 41.8671535, "lon": -87.6351694 },
+    { "lat": 41.8671410, "lon": -87.6351694 },
+    { "lat": 41.8671180, "lon": -87.6351399 },
+    { "lat": 41.8671166, "lon": -87.6350949 },
+    { "lat": 41.8671379, "lon": -87.6350695 },
+    { "lat": 41.8671896, "lon": -87.6350695 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1324080274,
+  "bounds": {
+    "minlat": 41.8671267,
+    "minlon": -87.6351564,
+    "maxlat": 41.8671819,
+    "maxlon": -87.6350822
+  },
+  "geometry": [
+    { "lat": 41.8671318, "lon": -87.6350978 },
+    { "lat": 41.8671383, "lon": -87.6350891 },
+    { "lat": 41.8671465, "lon": -87.6350837 },
+    { "lat": 41.8671555, "lon": -87.6350822 },
+    { "lat": 41.8671645, "lon": -87.6350847 },
+    { "lat": 41.8671723, "lon": -87.6350910 },
+    { "lat": 41.8671782, "lon": -87.6351004 },
+    { "lat": 41.8671816, "lon": -87.6351118 },
+    { "lat": 41.8671819, "lon": -87.6351241 },
+    { "lat": 41.8671793, "lon": -87.6351358 },
+    { "lat": 41.8671740, "lon": -87.6351458 },
+    { "lat": 41.8671666, "lon": -87.6351529 },
+    { "lat": 41.8671578, "lon": -87.6351564 },
+    { "lat": 41.8671487, "lon": -87.6351559 },
+    { "lat": 41.8671402, "lon": -87.6351515 },
+    { "lat": 41.8671332, "lon": -87.6351435 },
+    { "lat": 41.8671285, "lon": -87.6351330 },
+    { "lat": 41.8671267, "lon": -87.6351210 },
+    { "lat": 41.8671278, "lon": -87.6351088 },
+    { "lat": 41.8671318, "lon": -87.6350978 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:postcode": "60607",
+    "addr:state": "IL",
+    "addr:street": "West Roosevelt Road",
+    "building": "service",
+    "name": "Roosevelt Road Bridgehouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1324080275,
+  "bounds": {
+    "minlat": 41.8674515,
+    "minlon": -87.6343796,
+    "maxlat": 41.8675068,
+    "maxlon": -87.6343054
+  },
+  "geometry": [
+    { "lat": 41.8674566, "lon": -87.6343210 },
+    { "lat": 41.8674631, "lon": -87.6343123 },
+    { "lat": 41.8674713, "lon": -87.6343069 },
+    { "lat": 41.8674804, "lon": -87.6343054 },
+    { "lat": 41.8674893, "lon": -87.6343079 },
+    { "lat": 41.8674971, "lon": -87.6343142 },
+    { "lat": 41.8675031, "lon": -87.6343236 },
+    { "lat": 41.8675064, "lon": -87.6343350 },
+    { "lat": 41.8675068, "lon": -87.6343473 },
+    { "lat": 41.8675041, "lon": -87.6343590 },
+    { "lat": 41.8674988, "lon": -87.6343690 },
+    { "lat": 41.8674914, "lon": -87.6343761 },
+    { "lat": 41.8674826, "lon": -87.6343796 },
+    { "lat": 41.8674735, "lon": -87.6343791 },
+    { "lat": 41.8674650, "lon": -87.6343747 },
+    { "lat": 41.8674580, "lon": -87.6343667 },
+    { "lat": 41.8674534, "lon": -87.6343562 },
+    { "lat": 41.8674515, "lon": -87.6343442 },
+    { "lat": 41.8674526, "lon": -87.6343320 },
+    { "lat": 41.8674566, "lon": -87.6343210 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "West Roosevelt Road",
+    "building": "service",
+    "name": "Roosevelt Road Bridgehouse"
+  }
+},
+{
+  "type": "way",
+  "id": 1324080298,
+  "bounds": {
+    "minlat": 41.8671235,
+    "minlon": -87.6343941,
+    "maxlat": 41.8671968,
+    "maxlon": -87.6341709
+  },
+  "geometry": [
+    { "lat": 41.8671968, "lon": -87.6343941 },
+    { "lat": 41.8671479, "lon": -87.6343920 },
+    { "lat": 41.8671235, "lon": -87.6343603 },
+    { "lat": 41.8671263, "lon": -87.6343081 },
+    { "lat": 41.8671484, "lon": -87.6342794 },
+    { "lat": 41.8671607, "lon": -87.6342812 },
+    { "lat": 41.8671615, "lon": -87.6342209 },
+    { "lat": 41.8671621, "lon": -87.6341709 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1324080299,
+  "bounds": {
+    "minlat": 41.8674457,
+    "minlon": -87.6343970,
+    "maxlat": 41.8675191,
+    "maxlon": -87.6341781
+  },
+  "geometry": [
+    { "lat": 41.8674823, "lon": -87.6341781 },
+    { "lat": 41.8674818, "lon": -87.6342294 },
+    { "lat": 41.8674813, "lon": -87.6342929 },
+    { "lat": 41.8674959, "lon": -87.6342946 },
+    { "lat": 41.8675191, "lon": -87.6343249 },
+    { "lat": 41.8675177, "lon": -87.6343698 },
+    { "lat": 41.8674932, "lon": -87.6343968 },
+    { "lat": 41.8674457, "lon": -87.6343970 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1325476091,
+  "bounds": {
+    "minlat": 41.8675177,
+    "minlon": -87.6346167,
+    "maxlat": 41.8690665,
+    "maxlon": -87.6343698
+  },
+  "geometry": [
+    { "lat": 41.8690665, "lon": -87.6346167 },
+    { "lat": 41.8683910, "lon": -87.6345120 },
+    { "lat": 41.8675177, "lon": -87.6343698 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1416627740,
+  "bounds": {
+    "minlat": 41.8677823,
+    "minlon": -87.6275863,
+    "maxlat": 41.8678367,
+    "maxlon": -87.6275629
+  },
+  "geometry": [
+    { "lat": 41.8677828, "lon": -87.6275863 },
+    { "lat": 41.8678367, "lon": -87.6275863 },
+    { "lat": 41.8678367, "lon": -87.6275752 },
+    { "lat": 41.8678367, "lon": -87.6275629 },
+    { "lat": 41.8677823, "lon": -87.6275629 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1459145092,
+  "bounds": {
+    "minlat": 41.8671607,
+    "minlon": -87.6270534,
+    "maxlat": 41.8671630,
+    "maxlon": -87.6269046
+  },
+  "geometry": [
+    { "lat": 41.8671630, "lon": -87.6269046 },
+    { "lat": 41.8671607, "lon": -87.6270534 }
+  ],
+  "tags": {
+    "barrier": "wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1498066712,
+  "bounds": {
+    "minlat": 41.8659387,
+    "minlon": -87.6382495,
+    "maxlat": 41.8669575,
+    "maxlon": -87.6379523
+  },
+  "geometry": [
+    { "lat": 41.8669575, "lon": -87.6379523 },
+    { "lat": 41.8667033, "lon": -87.6380200 },
+    { "lat": 41.8663015, "lon": -87.6381391 },
+    { "lat": 41.8659387, "lon": -87.6382495 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 1498066714,
+  "bounds": {
+    "minlat": 41.8663768,
+    "minlon": -87.6380528,
+    "maxlat": 41.8671876,
+    "maxlon": -87.6378879
+  },
+  "geometry": [
+    { "lat": 41.8663768, "lon": -87.6380528 },
+    { "lat": 41.8666397, "lon": -87.6379733 },
+    { "lat": 41.8667904, "lon": -87.6379434 },
+    { "lat": 41.8670792, "lon": -87.6379031 },
+    { "lat": 41.8671876, "lon": -87.6378879 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 1498066715,
+  "bounds": {
+    "minlat": 41.8661762,
+    "minlon": -87.6378043,
+    "maxlat": 41.8673581,
+    "maxlon": -87.6376316
+  },
+  "geometry": [
+    { "lat": 41.8661762, "lon": -87.6378043 },
+    { "lat": 41.8664713, "lon": -87.6377592 },
+    { "lat": 41.8668725, "lon": -87.6377042 },
+    { "lat": 41.8670305, "lon": -87.6376757 },
+    { "lat": 41.8673581, "lon": -87.6376316 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 1498066716,
+  "bounds": {
+    "minlat": 41.8672823,
+    "minlon": -87.6375962,
+    "maxlat": 41.8676443,
+    "maxlon": -87.6375896
+  },
+  "geometry": [
+    { "lat": 41.8672823, "lon": -87.6375943 },
+    { "lat": 41.8674373, "lon": -87.6375940 },
+    { "lat": 41.8675504, "lon": -87.6375896 },
+    { "lat": 41.8676443, "lon": -87.6375962 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 1498066717,
+  "bounds": {
+    "minlat": 41.8666126,
+    "minlon": -87.6377968,
+    "maxlat": 41.8669825,
+    "maxlon": -87.6377377
+  },
+  "geometry": [
+    { "lat": 41.8666126, "lon": -87.6377968 },
+    { "lat": 41.8667896, "lon": -87.6377690 },
+    { "lat": 41.8669825, "lon": -87.6377377 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 1498066718,
+  "bounds": {
+    "minlat": 41.8666916,
+    "minlon": -87.6378188,
+    "maxlat": 41.8678946,
+    "maxlon": -87.6375962
+  },
+  "geometry": [
+    { "lat": 41.8666916, "lon": -87.6378188 },
+    { "lat": 41.8669825, "lon": -87.6377377 },
+    { "lat": 41.8670371, "lon": -87.6377212 },
+    { "lat": 41.8671230, "lon": -87.6376963 },
+    { "lat": 41.8673581, "lon": -87.6376316 },
+    { "lat": 41.8674371, "lon": -87.6376166 },
+    { "lat": 41.8675154, "lon": -87.6376058 },
+    { "lat": 41.8676443, "lon": -87.6375962 },
+    { "lat": 41.8678946, "lon": -87.6376072 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 1498128367,
+  "bounds": {
+    "minlat": 41.8651848,
+    "minlon": -87.6380094,
+    "maxlat": 41.8706559,
+    "maxlon": -87.6372471
+  },
+  "geometry": [
+    { "lat": 41.8651848, "lon": -87.6372471 },
+    { "lat": 41.8653111, "lon": -87.6372611 },
+    { "lat": 41.8654899, "lon": -87.6372718 },
+    { "lat": 41.8657156, "lon": -87.6372946 },
+    { "lat": 41.8661211, "lon": -87.6373443 },
+    { "lat": 41.8665948, "lon": -87.6374118 },
+    { "lat": 41.8669655, "lon": -87.6374652 },
+    { "lat": 41.8671180, "lon": -87.6374963 },
+    { "lat": 41.8671995, "lon": -87.6375078 },
+    { "lat": 41.8673594, "lon": -87.6375316 },
+    { "lat": 41.8674373, "lon": -87.6375424 },
+    { "lat": 41.8678946, "lon": -87.6376072 },
+    { "lat": 41.8679597, "lon": -87.6376164 },
+    { "lat": 41.8683370, "lon": -87.6376705 },
+    { "lat": 41.8685364, "lon": -87.6377002 },
+    { "lat": 41.8687593, "lon": -87.6377326 },
+    { "lat": 41.8688238, "lon": -87.6377414 },
+    { "lat": 41.8692069, "lon": -87.6377964 },
+    { "lat": 41.8696025, "lon": -87.6378548 },
+    { "lat": 41.8701846, "lon": -87.6379399 },
+    { "lat": 41.8706559, "lon": -87.6380094 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "5 mph",
+    "name": "Lead",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:track_ref": "Lead",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 1516003216,
+  "bounds": {
+    "minlat": 41.8674759,
+    "minlon": -87.6379806,
+    "maxlat": 41.8679631,
+    "maxlon": -87.6379559
+  },
+  "geometry": [
+    { "lat": 41.8674759, "lon": -87.6379559 },
+    { "lat": 41.8675271, "lon": -87.6379585 },
+    { "lat": 41.8679631, "lon": -87.6379806 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1533773735,
+  "bounds": {
+    "minlat": 41.8676288,
+    "minlon": -87.6304228,
+    "maxlat": 41.8676302,
+    "maxlon": -87.6303604
+  },
+  "geometry": [
+    { "lat": 41.8676302, "lon": -87.6303604 },
+    { "lat": 41.8676295, "lon": -87.6303902 },
+    { "lat": 41.8676288, "lon": -87.6304228 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1582839419,
+  "bounds": {
+    "minlat": 41.8660472,
+    "minlon": -87.6373889,
+    "maxlat": 41.8682177,
+    "maxlon": -87.6370613
+  },
+  "geometry": [
+    { "lat": 41.8682177, "lon": -87.6373889 },
+    { "lat": 41.8680263, "lon": -87.6373624 },
+    { "lat": 41.8674770, "lon": -87.6372791 },
+    { "lat": 41.8671276, "lon": -87.6372309 },
+    { "lat": 41.8669989, "lon": -87.6372115 },
+    { "lat": 41.8665628, "lon": -87.6371458 },
+    { "lat": 41.8660472, "lon": -87.6370613 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "30 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Amtrak Chicago Subdivision",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "5",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1582839420,
+  "bounds": {
+    "minlat": 41.8660417,
+    "minlon": -87.6375320,
+    "maxlat": 41.8688491,
+    "maxlon": -87.6371149
+  },
+  "geometry": [
+    { "lat": 41.8688491, "lon": -87.6375320 },
+    { "lat": 41.8685370, "lon": -87.6374847 },
+    { "lat": 41.8682141, "lon": -87.6374375 },
+    { "lat": 41.8680276, "lon": -87.6374090 },
+    { "lat": 41.8674762, "lon": -87.6373257 },
+    { "lat": 41.8671280, "lon": -87.6372779 },
+    { "lat": 41.8669976, "lon": -87.6372578 },
+    { "lat": 41.8665888, "lon": -87.6371982 },
+    { "lat": 41.8660417, "lon": -87.6371149 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highspeed": "no",
+    "maxspeed": "30 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Subdivision",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "owner": "National Railroad Passenger Corporation",
+    "railway": "rail",
+    "railway:atc": "no",
+    "railway:ctc": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "no",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "1",
+    "railway:track_ref": "4",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "AMTK",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 1582839421,
+  "bounds": {
+    "minlat": 41.8660362,
+    "minlon": -87.6373754,
+    "maxlat": 41.8674753,
+    "maxlon": -87.6371626
+  },
+  "geometry": [
+    { "lat": 41.8674753, "lon": -87.6373754 },
+    { "lat": 41.8669976, "lon": -87.6373072 },
+    { "lat": 41.8660362, "lon": -87.6371626 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Subdivision",
+    "operator": "Amtrak",
+    "operator:wikidata": "Q23239",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "3",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1582839422,
+  "bounds": {
+    "minlat": 41.8660322,
+    "minlon": -87.6374232,
+    "maxlat": 41.8674745,
+    "maxlon": -87.6372108
+  },
+  "geometry": [
+    { "lat": 41.8674745, "lon": -87.6374232 },
+    { "lat": 41.8669962, "lon": -87.6373549 },
+    { "lat": 41.8665661, "lon": -87.6372936 },
+    { "lat": 41.8660322, "lon": -87.6372108 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "BNSF Chicago Subdivision",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "ref": "71",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1582839423,
+  "bounds": {
+    "minlat": 41.8660284,
+    "minlon": -87.6374732,
+    "maxlat": 41.8674736,
+    "maxlon": -87.6372573
+  },
+  "geometry": [
+    { "lat": 41.8674736, "lon": -87.6374732 },
+    { "lat": 41.8669967, "lon": -87.6374037 },
+    { "lat": 41.8665638, "lon": -87.6373395 },
+    { "lat": 41.8660284, "lon": -87.6372573 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "maxspeed:freight": "10 mph",
+    "name": "Chicago Subdivision",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "ref": "71",
+    "usage": "main"
+  }
+}
+
+  ]
+}
+

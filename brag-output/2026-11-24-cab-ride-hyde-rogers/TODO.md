@@ -111,6 +111,15 @@ and the alders' cut.
 | 5 | "right after division/halsted, add a card that says 'evanston to salt shed, tk minutes faster'" (Steven, 2026-11-28; he means Division/Elston) | Done, not yet rendered: a trip card "EVANSTON TO SALT SHED", Evanston (Davis St) to Salt Shed, 56 today vs 38 with CrossTowner, "18 minutes faster", 231.66-239.13 s (1.7 s after the train leaves Division/Elston, once "TODAY'S TRACKS" is done, to 1.2 s before Clybourn). From the planner's 8 AM data run in Node with its own walk and matrix code; the Salt Shed's nearest station is Division/Elston (7 min walk; Clybourn is out of walking range). Measured from the shed's centre instead of its front on Elston it's 60 vs 43 (17 faster). |
 | 6 | "get rid of this in the credits" (Steven, 2026-11-28, screenshot: the "2× speed 8:22:21 AM" badge over the credits) | Done, not yet rendered: the badge (with its stop pill), the street pill and the captions fade out over the first 0.6 s of the final fade (337.1 s), so none is drawn over the credits. |
 
+## For v13
+
+| # | Note | Status |
+|---|---|---|
+| 1 | "when the crosstowner is in the tunnel going from roosevelt to taylor/clinton and under the river, pull the camera to above ground to show the fire stadium, roosevelt collection, 1010 S Wells St, River City, and show the train, semi-transparently, going under the river" (Steven, 2026-12-04); slowed to "between 1.5x and 2x"; name tags on the places. Then: "we also need to render the target at 1154 S Clark St, the former union station power plant, the roosevelt road bridge, and the amtrak and metra yards north and south of roosevelt road." | In the scene (2026-12-04), stills only, not rendered: the river shot, 136.6-150.1 s at 1.75x, the camera swinging from south-east to south-west of the crossing, the train and tunnel drawn through the ground, nine name tags. The film is 358 s. See NOTES, "The river shot". Open: Steven's review of the shot and of each model; a 720p clip to check the motion. |
+| 2 | "the lower level of roosevelt collectino should be hidden by the roosevelt road viaduct" (Steven, 2026-12-04) | Done: the viaduct's deck and north sidewalk run at the collection's deck level up to its south face (no gap). |
+| 3 | "river city's wells street elevation doesn't look like this - refine it" (Steven, 2026-12-04) | Being refined (open photos and Mapillary, approved for this model only). |
+| 4 | "the roosevelt/clark intersection needs to be improved" (Steven, 2026-12-04) | Done (the bridge's v2): one slab, crosswalks, stop bars, curb radii, signal masts; Clark's ramps; its lower level's portals. Awaiting Steven's review. |
+
 ## Later
 
 - Done: a second train, the CrossTowner double-decker (`assets/kiss-train/`, from `assets/Caltrain-KISS-project.zip`),
@@ -171,11 +180,16 @@ and the alders' cut.
   the arena (the landscape plan shows about 21 m, the model 9 to 13 m); the Damen station's heights above the rail
   (from photographs, no drawing read).
 
+- The river shot's models (2026-12-04, all in the film and the gallery but River City, which waits for its Wells St
+  side): the Chicago Fire stadium (`fire-stadium-78.js`, under construction), 1010 S Wells at Riverline (`wells-1010.js`),
+  Roosevelt Collection (`roosevelt-collection.js`), River City (`river-city.js`), the Target at Clark and Roosevelt
+  (`target-clark.js`), the Union Station Power House (`union-station-power-plant.js`), the Amtrak and Metra yards
+  (`roosevelt-yards.js`) and the Roosevelt Rd bridge and viaduct (`roosevelt-road-bridge.js`). Awaiting Steven's review.
 - Standalone models in the models gallery since 2026-12-04, made for Chicago Cityscape's Development Map (not in the film):
   the CREATE rail projects (Forest Hill Flyover `forest-hill-flyover.js`, 71st St GS19 `gs19-71st-street.js`, Rock Island
   Connection `rock-island-connection.js`, Archer Ave GS9 `archer-gs9.js`), 400 Lake Shore (`lake-shore-400.js`), DuSable
   Park (`dusable-park.js`), the Lake Shore Drive bridge (`lake-shore-drive-bridge.js`), the Chicago Fire stadium at The 78
-  (`fire-stadium-78.js`), the Griffin MSI (`griffin-msi.js`) and its South Portico (`griffin-msi-south-entrance.js`).
+  (`fire-stadium-78.js`; in the film since the river shot), the Griffin MSI (`griffin-msi.js`) and its South Portico (`griffin-msi-south-entrance.js`).
 - 4160-4162 S Lake Park Ave (`lake-park-4160.js`, v2 facade): modeled 2026-12-02, standalone; not in the gallery (Steven,
   2026-12-04).
 - RLE 103rd (2026-12-04, from the RLE 360 modeling session): the stationhouse moved 3.9 m east, out of S Eggleston Ave, and

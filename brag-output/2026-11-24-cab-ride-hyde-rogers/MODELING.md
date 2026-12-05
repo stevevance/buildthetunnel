@@ -247,6 +247,13 @@ Context tokens and wall time per run, as the runs reported them. "Rule" is the c
 | 2026-12-02 | 4160 S Lake Park v2 (facade from Apple Look Around) | 10 / 120k (S) | 6.0 | 21 | 140k | +17% |
 | 2026-12-03 | Forest Hill Flyover (CREATE P3, as built; for the dev map) | 30 / 300k (L) | 14.1 | 52 | 183k | under |
 | 2026-12-03 | Rock Island Connection (CREATE P2, proposed; for the dev map) | 20 / 200k | 15.8 | 39 | 199k | under |
+| 2026-12-04 | 1010 S Wells (river shot) | 10 / 120k (S) | 7.1 | 26 | 148k | +23% |
+| 2026-12-04 | Roosevelt Collection (river shot) | 20 / 200k | 15.0 | 36 | 193k | under |
+| 2026-12-04 | River City (river shot) | 30 / 300k (L) | 17.3 | 53 | 208k | under |
+| 2026-12-04 | Target, Clark and Roosevelt (river shot) | 20 / 200k | 15.2 | 22 | 214k | +7% |
+| 2026-12-04 | Union Station Power House (river shot) | 20 / 200k | 16.8 | 29 | 183k | under |
+| 2026-12-04 | Amtrak and Metra yards at Roosevelt Rd (river shot) | 30 / 300k (L) | 20.1 | 25 | 209k | under |
+| 2026-12-04 | Roosevelt Rd bridge and viaduct, with the v2 junctions (river shot) | 30 / 300k (L) | 23.3 | 29 | 257k | under |
 
 What these runs really cost, from their transcripts (`tools/agent-cost.py`, at Opus 5.5 API rates):
 

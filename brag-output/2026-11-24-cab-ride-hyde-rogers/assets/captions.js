@@ -126,178 +126,178 @@ export default [
   "text": "Doors open on the left."
  },
  {
-  "start": 145.67,
-  "end": 147.4,
+  "start": 155.22,
+  "end": 156.95,
   "text": "Next stop, Taylor and Clinton."
  },
  {
-  "start": 147.45,
-  "end": 149.52,
+  "start": 157,
+  "end": 159.07,
   "text": "Doors open on the left."
  },
  {
-  "start": 155.06,
-  "end": 157.1,
+  "start": 164.61,
+  "end": 166.64,
   "text": "Next stop, Union Station."
  },
  {
-  "start": 157.15,
-  "end": 165.44,
+  "start": 166.69,
+  "end": 174.99,
   "text": "Transfer to Blue Line, X5, and X6 trains, the G, J, K, M, and P lines, Amtrak, and the O'Hare Flyer."
  },
  {
-  "start": 165.49,
-  "end": 168.11,
+  "start": 175.04,
+  "end": 177.66,
   "text": "Doors open on the left."
  },
  {
-  "start": 168.76,
-  "end": 170.71,
+  "start": 178.31,
+  "end": 180.26,
   "text": "This is Union Station."
  },
  {
-  "start": 170.76,
-  "end": 172.76,
+  "start": 180.31,
+  "end": 182.31,
   "text": "Doors closing."
  },
  {
-  "start": 177.75,
-  "end": 179.81,
+  "start": 187.3,
+  "end": 189.35,
   "text": "Next stop, Randolph and Clinton."
  },
  {
-  "start": 179.86,
-  "end": 184.14,
+  "start": 189.4,
+  "end": 193.69,
   "text": "Transfer to Green and Pink Line trains, and the A, C, and E lines."
  },
  {
-  "start": 184.19,
-  "end": 186.4,
+  "start": 193.74,
+  "end": 195.95,
   "text": "Doors open on the left."
  },
  {
-  "start": 203.91,
-  "end": 205.9,
+  "start": 213.45,
+  "end": 215.44,
   "text": "Next stop, Chicago and Halsted."
  },
  {
-  "start": 205.95,
-  "end": 208.16,
+  "start": 215.49,
+  "end": 217.7,
   "text": "Doors open on the left."
  },
  {
-  "start": 209.81,
-  "end": 211.76,
+  "start": 219.35,
+  "end": 221.3,
   "text": "This is Chicago and Halsted."
  },
  {
-  "start": 211.81,
-  "end": 213.81,
+  "start": 221.35,
+  "end": 223.35,
   "text": "Doors closing."
  },
  {
-  "start": 222.21,
-  "end": 224.09,
+  "start": 231.76,
+  "end": 233.63,
   "text": "Next stop, Division and Elston."
  },
  {
-  "start": 224.14,
-  "end": 226.26,
+  "start": 233.68,
+  "end": 235.81,
   "text": "Doors open on the left."
  },
  {
-  "start": 234.18,
-  "end": 235.44,
+  "start": 243.73,
+  "end": 244.98,
   "text": "Next stop, Clybourn."
  },
  {
-  "start": 235.49,
-  "end": 237.39,
+  "start": 245.03,
+  "end": 246.93,
   "text": "Transfer to the A and C lines."
  },
  {
-  "start": 237.44,
-  "end": 239.63,
+  "start": 246.98,
+  "end": 249.18,
   "text": "Doors open on the left."
  },
  {
-  "start": 248.1,
-  "end": 249.49,
+  "start": 257.65,
+  "end": 259.04,
   "text": "This is a walkthrough train."
  },
  {
-  "start": 249.54,
-  "end": 252.25,
+  "start": 259.09,
+  "end": 261.8,
   "text": "Please make use of all available space."
  },
  {
-  "start": 257.38,
-  "end": 259.23,
+  "start": 266.92,
+  "end": 268.77,
   "text": "Next stop, Addison and Lincoln."
  },
  {
-  "start": 259.28,
-  "end": 261.07,
+  "start": 268.82,
+  "end": 270.61,
   "text": "Transfer to Brown Line trains."
  },
  {
-  "start": 261.12,
-  "end": 263.23,
+  "start": 270.66,
+  "end": 272.77,
   "text": "Doors open on the left."
  },
  {
-  "start": 275.61,
-  "end": 277,
+  "start": 285.16,
+  "end": 286.55,
   "text": "Next stop, Ravenswood."
  },
  {
-  "start": 277.05,
-  "end": 279.26,
+  "start": 286.6,
+  "end": 288.81,
   "text": "Doors open on the left."
  },
  {
-  "start": 291.57,
-  "end": 293.42,
+  "start": 301.12,
+  "end": 302.96,
   "text": "Next stop, Peterson and Ridge."
  },
  {
-  "start": 293.47,
-  "end": 295.62,
+  "start": 303.01,
+  "end": 305.17,
   "text": "Doors open on the left."
  },
  {
-  "start": 306.1,
-  "end": 307.62,
+  "start": 315.65,
+  "end": 317.17,
   "text": "Next stop, Rogers Park."
  },
  {
-  "start": 307.67,
-  "end": 309.95,
+  "start": 317.22,
+  "end": 319.5,
   "text": "Doors open on the left."
  },
  {
-  "start": 311.6,
-  "end": 313.55,
+  "start": 321.15,
+  "end": 323.1,
   "text": "This is Rogers Park."
  },
  {
-  "start": 313.6,
-  "end": 315.6,
+  "start": 323.15,
+  "end": 325.15,
   "text": "Doors closing."
  },
  {
-  "start": 320.13,
-  "end": 321.86,
+  "start": 329.67,
+  "end": 331.41,
   "text": "Next stop, Howard and Clark."
  },
  {
-  "start": 321.91,
-  "end": 324.08,
+  "start": 331.46,
+  "end": 333.62,
   "text": "Doors open on the left."
  },
  {
-  "start": 325.73,
-  "end": 327.73,
+  "start": 335.27,
+  "end": 337.27,
   "text": "This is Howard and Clark."
  }
 ];

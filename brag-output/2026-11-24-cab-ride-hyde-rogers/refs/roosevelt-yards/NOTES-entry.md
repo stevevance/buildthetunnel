@@ -1,0 +1,8 @@
+### Roosevelt Rd yards (`assets/roosevelt-yards.js`, 2026-12-04)
+- Amtrak's 14th Street Coach Yard and maintenance facility (east, by the river) and Metra/BNSF's 14th Street yard (west, by Canal St), Polk St to 16th St, for the river shot (t = 136.6-150.1 s). `buildRooseveltYards({ THREE, origin, trains = true, level = 0.15 })`, `rooseveltYardsSite(origin)` (one ring, 31 ha), `ROOSEVELT_YARDS_CENTRE`, `ROOSEVELT_YARDS_BBOX`, `rooseveltYardsBuildingFootprints()`.
+- The file is assembled: edit `refs/roosevelt-yards/module-src.js` (code) or rerun `generate-data.py` (data), then `refs/roosevelt-yards/build-module.sh`. Don't edit `assets/roosevelt-yards.js` by hand.
+- Measured: 246 OSM tracks; 23 OSM buildings and 2 LiDAR-only sheds with LiDAR roof heights; 19 light towers and 46 train positions from the 2022 LiDAR. Assumed: 16 more Metra trains (the LiDAR caught that yard nearly empty), consists and liveries, flat ground, roof and wall colours.
+- 55,575 triangles and 29 materials with trains (22,987 and 13 without); 240 vehicles, 233 of them instanced boxes, plus one `assets/amtrak-cardinal.js` train (v2, copied unchanged) beside the Amtrak Car Shop.
+- Nothing but ground and tracks within 20 m of Roosevelt Rd's centreline (lat 41.86731), for the roosevelt-road-bridge model. The Union Station power plant's parcel (18 m round its footprint) and the ComEd substation are off the site.
+- Not drawn: the St. Charles Air Line and B&OCT viaducts over the yard's south end at 16th St, signals, wash-rack equipment.
+- Flat layers use polygonOffset and 5-15 cm lifts so they don't flicker from 1 km away; if the film's ground still shows through, raise `level`.

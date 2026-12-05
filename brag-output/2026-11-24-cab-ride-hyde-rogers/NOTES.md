@@ -1400,3 +1400,119 @@ shows it.
   from OSM; levels from the 2022 LiDAR. The columns, glass wall, terrace layout and elevator are assumed (no renderings
   read). 3,880 triangles, 8 materials, 8 meshes. Stills: `previews/griffin-msi-south-entrance/`. GLB exported 2026-12-04 (models gallery).
   The porch, columns and glass wall sit inside the OSM footprint, so the basemap's museum box may hide them on the map.
+
+## The river shot: under the South Branch, from above (2026-12-04; for v13)
+
+Steven: "when the crosstowner is in the tunnel going from roosevelt to taylor/clinton and under the river, pull the camera
+to above ground to show the fire stadium, roosevelt collection, 1010 S Wells St, River City, and show the train,
+semi-transparently, going under the river"; then "we also need to render the target at 1154 S Clark St, the former union
+station power plant, the roosevelt road bridge, and the amtrak and metra yards north and south of roosevelt road".
+
+- **The shot** is `SHOTS[5]` (`RIVER`, `river: true`), from the cab at `RIVER_SHOT[0]` (360 m before the water) to
+  `RIVER_SHOT[1]` (200 m past it): 136.6 to 150.1 s, dissolving in and out of the cab. `RIVER_X` is where the centreline
+  lies under OSM's water (found from `city.water`).
+- **Speed:** `RIVER_K` = 1.75 there (Steven: "use between 1.5x and 2x"), eased in over the 140 m before the shot and out
+  over the 160 m after it (`speedupAt`). The film is 358 s (was 348); the badge reads "2x speed". Every arrival after
+  Roosevelt is about 10 s later. `tools/place-audio.mjs` re-run (index.html, captions.js); the rumble remade.
+- **Camera:** `riverCam` swings round `RIVER_PIVOT` (on Roosevelt Rd just east of the crossing), `RIVER_ORBIT` from 46
+  degrees east of due south, 890 m out and 330 m up (over The 78: the stadium below, the Target and Roosevelt Collection
+  beyond) to 24 degrees west of south, 850 m out and 400 m up (over the yards), looking at `RIVER_LOOK`. From the
+  south-east alone River City stood hidden behind 1010 S Wells; from the south-west it stands clear, and the power house,
+  the bridge and the yards show.
+- **The ghost:** the train, the bore and the two stations' boxes are drawn through the ground in a pass of their own
+  after the picture (`drawGhost`, called from `drawScene`). They live on layer `GHOST` (1); `hemi` and `sun` are on it
+  too. The train is a fifth FLIRT (`ghost`, a lit one), every material see-through (`GHOST_ALPHA` 0.85). The pass clears
+  the depth buffer, draws the train's depth only (`colorWrite` off), then its colour, so only its nearest faces show. The
+  bore is a teal band as wide as the bore with pale walls, Roosevelt's platforms to Taylor/Clinton's (`ghostBore`); a
+  dark band read as a street beside Roosevelt Rd. Not drawn in the page's 360 cube.
+- **Name tags** (`TAGS`, `drawTags`): pills over each place, coming up 0.3 s apart from 0.7 s into the shot, projected
+  with the shot's camera: the stadium, Target, Roosevelt Collection, 1010 S Wells, River City (a taller stem, clear of
+  1010's), the power plant, the bridge, the yards and the river (a point in the water 160-240 m south of the crossing).
+- **The "REGIONAL RAIL" card** moved from 2.5 s after Roosevelt's stop to just after the shot (`RIVER.to + 0.3`), where
+  it runs on into the stop at Taylor/Clinton: it would have covered the tags.
+- **Flat streets cut:** Roosevelt Rd, Clark St's upper level and the Lumber St ramp are skipped in the street loop where
+  their segments' middles lie in the bridge's footprint (`onViaduct`); Wells St and Clark's lower level pass under.
+- **Models hooked in** (import, site, city-box skip, `scene.add`, `MODEL_SITES`): `fire-stadium-78.js` (state
+  "construction"), `wells-1010.js`, `roosevelt-collection.js`, `river-city.js` (`waterLevel: -RIVER_DOWN`),
+  `target-clark.js` (`clarkRamp: false`: the viaduct draws Clark's ramps), `union-station-power-plant.js`,
+  `roosevelt-yards.js` (with `amtrak-cardinal.js`, the amtrak session's train, v2, used once), `roosevelt-road-bridge.js`
+  (`waterY: -RIVER_DOWN`).
+- **Not settled:** the viaduct's soffit is 3.5-3.9 m over the yards' flat ground (really 5.9 m: the yards are 1.5-2.5 m
+  below Roosevelt's datum, the film's ground is flat), so no train stands within 20 m of it; whether the power house
+  still stands (latest dated source January 2021; the 2022 LiDAR shows it); River City's Wells St side (being refined);
+  no clip of the shot rendered yet, only stills (`~/Desktop/model-previews-2026-11-26/river-shot/`).
+- **At the v13 render:** chapters (`tools/chapters.mjs`), the page's data (`tools/export-web.mjs`,
+  `tools/chapters.mjs --page ../../cabride/data`, `tools/export-route.mjs`), the 360 tiles if the hero view changed (it
+  didn't), upload under a new version name.
+
+### The river shot's models (the agents' notes)
+
+### Roosevelt Road bridge and viaduct (`assets/roosevelt-road-bridge.js`, 2026-12-04)
+
+- One deck, 990 m, from grade just west of Canal St (-87.63966) to grade at State St (-87.62772): fill with retaining walls to -87.6381, girders on 12 bents over the yards, the 1928 double-leaf bascule (deck trusses, two round limestone bridge houses on the south-west and north-east corners, yellow fenders), then fill with three short bridges (22 m east of the pier, 25 m over Wells St, 35 m over the Rock Island). Also Clark St's upper level (north bridge and ramp, south block and two ramps round the lower level's portal), the Lumber St ramp and the Canal St aprons.
+- y = 0 is 180.66 m NAVD88 (as Roosevelt Collection and Target). Deck heights from the 2022 LiDAR DSM: +3.9 at the west abutment, +5.4 to +5.8 over the yards, +7.2 at mid-span, +7.25 at Wells St, +7.4 to +8.0 along Roosevelt Collection, +7.95 and +7.6 at the Rock Island bridge's ends, +6.8 at Clark St.
+- North side, Wells St to the Rock Island: the sidewalk rises from the deck to Roosevelt Collection's 8.4 m deck at its south face and laps 0.6 m under it, so its podium wall is covered (no gap). East of the tracks an apron at deck level meets the Target model's south edge. Turn the Target's `clarkRamp` off: this model draws Clark St north of Roosevelt Rd.
+- `waterY` defaults to the film's -2.44 (real river -5.07, a flat map 0); `yardY` sets where the yard bents' columns stand (the real yard is 1.6 to 2.4 m below y = 0); `previewWater` is for stills only.
+- Exports for the neighbours: `rooseveltRoadDeck(origin)` ([x, z, y] along the centreline), `rooseveltRoadBents(origin)` (every support line), `rooseveltRoadSpanAt(x)`, the site rings, bbox and the bridge houses' footprints.
+- Assumed, not checked against an aerial: which track gaps hold the bents, the lane layout and bike lanes, the obelisks' and lamps' positions, girder and truss sizes. No stairs are drawn.
+- v2 (same day, after Steven's "the roosevelt/clark intersection needs to be improved"): Roosevelt Rd and Clark St's upper level meet in one plain slab (x 333.5 to 367) with crosswalks and stop bars on all four legs, corner sidewalks with curb radii and four signal masts, and no lane lines, median or lamp posts through it; the same at Canal St. Wells St passes under the deck, so it has no junction. Clark's lower level is real (OSM layer -1, LiDAR): a headwall and dark opening at each end, its roadway at grade between the ramps. North leg: east carriageway on a bridge then fill, west ramp on fill along Target's east wall (the Target model's figures).
+- 12,239 triangles, 17 materials, builds in about 13 ms. Sources: `refs/roosevelt-road-bridge/SOURCES.md`.
+
+### Roosevelt Rd yards (`assets/roosevelt-yards.js`, 2026-12-04)
+- Amtrak's 14th Street Coach Yard and maintenance facility (east, by the river) and Metra/BNSF's 14th Street yard (west, by Canal St), Polk St to 16th St, for the river shot (t = 136.6-150.1 s). `buildRooseveltYards({ THREE, origin, trains = true, level = 0.15 })`, `rooseveltYardsSite(origin)` (one ring, 31 ha), `ROOSEVELT_YARDS_CENTRE`, `ROOSEVELT_YARDS_BBOX`, `rooseveltYardsBuildingFootprints()`.
+- The file is assembled: edit `refs/roosevelt-yards/module-src.js` (code) or rerun `generate-data.py` (data), then `refs/roosevelt-yards/build-module.sh`. Don't edit `assets/roosevelt-yards.js` by hand.
+- Measured: 246 OSM tracks; 23 OSM buildings and 2 LiDAR-only sheds with LiDAR roof heights; 19 light towers and 46 train positions from the 2022 LiDAR. Assumed: 16 more Metra trains (the LiDAR caught that yard nearly empty), consists and liveries, flat ground, roof and wall colours.
+- 55,575 triangles and 29 materials with trains (22,987 and 13 without); 240 vehicles, 233 of them instanced boxes, plus one `assets/amtrak-cardinal.js` train (v2, copied unchanged) beside the Amtrak Car Shop.
+- Nothing but ground and tracks within 20 m of Roosevelt Rd's centreline (lat 41.86731), for the roosevelt-road-bridge model. The Union Station power plant's parcel (18 m round its footprint) and the ComEd substation are off the site.
+- Not drawn: the St. Charles Air Line and B&OCT viaducts over the yard's south end at 16th St, signals, wash-rack equipment.
+- Flat layers use polygonOffset and 5-15 cm lifts so they don't flicker from 1 km away; if the film's ground still shows through, raise `level`.
+
+### Union Station Power House (assets/union-station-power-plant.js), 2026-12-04
+
+- The former Union Station Power House, 301 W. Taylor St. (Graham, Anderson, Probst & White, 1931), for the river shot (t = 136.6-150.1 s). Modeled as it stands: no source found says it has been demolished (latest dated one, Preservation Chicago, January 2021: threatened).
+- One block 26.5 x 33.1 m turned 6.8 degrees to the river wall (OpenStreetMap), roof 31.0 m, attic 33.6 m, raised middle 33.0 m, stacks to 54 m and 56.6 m (2022 LiDAR). Strips of windows from two Commons photos: nine on the east and west walls, six on the south; the north wall is assumed to match the south.
+- Also: two flues on the north wall, the rust-coloured stack on the west wall, a lean-to, the dock, the river wall and fender piles (the last three assumed). `pad: false` leaves out the dock's surface.
+- `unionStationPowerPlantSite()` is the plant's parcel only (3 m west of the west wall to the river wall) and clears city-wide.js i = 10349 and 10350, the two stacks. Also exports `UNION_STATION_POWER_PLANT_BBOX` and `unionStationPowerPlantFootprints()`.
+- 9,728 triangles, 14 materials. The river wall goes down to y = -3.2 (the river is 3 m below the dock): it shows only where the film draws the water below the ground.
+- Left out: the "301 TAYLOR" letters, the steam pipe bridge to the yard, whatever stands 3-7 m high along the river north of the building.
+- Stills and the GLB: ~/Desktop/model-previews-2026-11-26/union-station-power-plant/. Sources: refs/union-station-power-plant/SOURCES.md.
+
+- **Roosevelt Collection** (`assets/roosevelt-collection.js`, refs/roosevelt-collection/): 150 W Roosevelt Rd, for the
+  planned aerial over Roosevelt Rd (t about 136-150 s). Footprints from OSM, heights from a 6 m grid of the 2022 LiDAR
+  (y = 0 at 180.66 m NAVD88): parking podium to the deck at 8.4 m (level with the Roosevelt Rd viaduct), the two shop
+  wings (outer ranges 20 m), the north block 25 m with the AMC cinema's box 28 m, Lofts West and East 40 m with a 45.5 m
+  section each, Delano Court's loop, the lawn, gardens, playground, two pavilions and about 64 trees. Only Phase 1 exists;
+  the proposed towers were never built. 3,203 triangles, 15 materials. Its site removes city boxes 1082, 10351, 10700,
+  7979, 7980 and 10352-10374. Facades assumed from 2008 renderings (no aerial: the Cook County orthos failed). In the
+  film the deck's podium shows as a wall along Roosevelt Rd, because the film's Roosevelt Rd is flat, not a viaduct.
+
+- **Target, Clark and Roosevelt** (`assets/target-clark.js`, refs/target-clark/): 1154 S Clark St is the north-WEST corner of
+  Clark and Roosevelt (centre -87.63113, 41.86800), east of the Rock Island tracks, not the south-east corner. Outline from
+  OSM way 151216593, heights from a 2.5 m grid of the 2022 LiDAR, y = 0 at 180.66 m NAVD88 (as Roosevelt Collection). The
+  store's floor and corner rotunda are at the Roosevelt Rd viaduct's level (+6.75 m), over a parking level at grade; roof
+  +19.65 m (12.9 m above Roosevelt), rotunda +22.45 m; north of it a parking deck at +6.55 m with its ramp, stair towers,
+  and the store's second entrance. White roof with five sedum beds (NAIP) and 18 units (LiDAR); red walls under a gray band,
+  two bullseyes (2015 Commons photo). Options: `parkingLots` (stalls, cars, the drive apron), `clarkRamp` (Clark's west ramp
+  along the east wall: turn it off if roosevelt-road-bridge.js draws it), `trees`. 2,490 triangles, 20 materials. Its site
+  removes city boxes 788 (the deck) and 796 (the store). It stops at z = 163 survey m, Roosevelt Rd's north sidewalk: the
+  viaduct's deck must meet it at about +6.75 m (Clark) to +7.8 m (the tracks), or the plaza's concrete face shows.
+
+### 1010 S. Wells at Riverline (assets/wells-1010.js), 2026-12-04
+
+- CMK Companies' 22-story, 388-unit tower by Gensler (PD 225 Building G), under construction (15th floor in August
+  2026). Drawn as designed, light "proposed" look, for the planned aerial over Roosevelt Rd (t about 136-150 s).
+- Footprint from OSM way 1491636109; height 69.2 m (227 ft, Urbanize) to the roof, mechanical screen to 74.6 m.
+- A 82 x 33 m glass slab on a three-level podium (glazed ground floor, garage behind a fin screen) that it overhangs
+  by 8 m at each end on columns, with a gold soffit; the "cascading" glass is a canvas texture of stepped bays.
+- 188 triangles, 9 materials. Its site clears city-wide boxes i 10636 and 10637. Refs: refs/wells-1010/SOURCES.md.
+- Not verified: floor heights, the mechanical screen's extent, podium-roof planters (assumed); the ground elevation.
+
+- **River City** (`assets/river-city.js`, 2026-12-04, tier L): Goldberg's 1986 S-shaped block at 800 S Wells, for the
+  planned aerial shot over the Clinton-Roosevelt river crossing (t about 136-150 s). Two curved slabs of rounded silo bays
+  (one round-cornered window per bay per floor) either side of the skylit River Road atrium, stepping 9 to 14 floors as the
+  2022 LiDAR shows them bay by bay, two plain 54 m towers at Polk St, the glazed base on flared columns, the 14 m plinth
+  with its roof park and pavilion, the marina's docks with boats, gardens and the surface lot (`parkingLots`). The S's
+  line is a hand trace refined against the LiDAR (refs/river-city/spine.py); OSM gives the plinth, docks and gardens.
+  Docks sit at the film's water level (-2.44 m; `waterLevel` option). 10,687 triangles, 14 materials. The site clears
+  city-wide boxes 35026, 38242, 38244, 38245, 38247 (the plinth, pavilion and OSM pieces); The Reed (35044, 147.6 m)
+  and 1010 S Wells (38238/9) stay. Sources: refs/river-city/SOURCES.md.

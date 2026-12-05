@@ -1777,7 +1777,7 @@
       "slug": "fire-stadium-78",
       "name": "Chicago Fire stadium at The 78",
       "kind": "proposed",
-      "film": "standalone",
+      "film": "hp",
       "status": "Under construction",
       "where": "1331 S Wells St, South Loop",
       "line": "Gensler's 22,000-seat soccer stadium for the Chicago Fire, drawn under construction as of December 2026 (the GLB); the finished design is shown too.",
@@ -2029,6 +2029,270 @@
       "triangles": 3880,
       "materials": 8,
       "sources": "OSM; Cook County LiDAR (2022)"
+    },
+    {
+      "slug": "roosevelt-road-bridge",
+      "name": "Roosevelt Rd bridge and viaduct",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Roosevelt Rd from Canal St to State St, over the South Branch and the rail yards",
+      "line": "The 1928 bascule bridge and the viaduct that carries Roosevelt Rd over the yards, Wells St and the Rock Island tracks, with the Clark St junction on the deck.",
+      "stills": [
+        {
+          "src": "img/roosevelt-road-bridge/01-aerial.jpg",
+          "thumb": "img/roosevelt-road-bridge/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/roosevelt-road-bridge/02-bascule-from-south.jpg",
+          "thumb": "img/roosevelt-road-bridge/02-bascule-from-south-t.jpg",
+          "caption": "Bascule span",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/roosevelt-road-bridge/03-clark-intersection-se.jpg",
+          "thumb": "img/roosevelt-road-bridge/03-clark-intersection-se-t.jpg",
+          "caption": "Clark St junction",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/roosevelt-road-bridge/04-yard-bents.jpg",
+          "thumb": "img/roosevelt-road-bridge/04-yard-bents-t.jpg",
+          "caption": "Over the yards",
+          "w": 1400,
+          "h": 787
+        }
+      ],
+      "glb": "roosevelt-road-bridge-v2.glb",
+      "glbBytes": 616848,
+      "triangles": 12239,
+      "materials": 17,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos"
+    },
+    {
+      "slug": "roosevelt-yards",
+      "name": "Amtrak and Metra yards at Roosevelt Rd",
+      "kind": "rail",
+      "film": "hp",
+      "status": "Exists",
+      "where": "West bank of the South Branch, Polk St to 16th St",
+      "line": "Amtrak's 14th Street Coach Yard and shops and Metra/BNSF's 14th Street yard: tracks, sheds and standing trains.",
+      "stills": [
+        {
+          "src": "img/roosevelt-yards/01-aerial.jpg",
+          "thumb": "img/roosevelt-yards/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/roosevelt-yards/02-from-roosevelt-rd-looking-north.jpg",
+          "thumb": "img/roosevelt-yards/02-from-roosevelt-rd-looking-north-t.jpg",
+          "caption": "North from Roosevelt Rd",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/roosevelt-yards/03-from-roosevelt-rd-looking-south.jpg",
+          "thumb": "img/roosevelt-yards/03-from-roosevelt-rd-looking-south-t.jpg",
+          "caption": "South from Roosevelt Rd",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/roosevelt-yards/04-detail-amtrak-train-by-car-shop.jpg",
+          "thumb": "img/roosevelt-yards/04-detail-amtrak-train-by-car-shop-t.jpg",
+          "caption": "Amtrak train by the car shop",
+          "w": 1400,
+          "h": 787
+        }
+      ],
+      "glb": "roosevelt-yards.glb",
+      "glbBytes": 2640952,
+      "triangles": 55575,
+      "materials": 29,
+      "sources": "OSM; Cook County LiDAR (2022); USDA NAIP aerial"
+    },
+    {
+      "slug": "union-station-power-plant",
+      "name": "Union Station Power House",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "301 W Taylor St, on the South Branch's west bank",
+      "line": "The 1931 Art Deco power house by Graham, Anderson, Probst & White, with its two stacks. Threatened with demolition.",
+      "stills": [
+        {
+          "src": "img/union-station-power-plant/01-aerial-se.jpg",
+          "thumb": "img/union-station-power-plant/01-aerial-se-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/union-station-power-plant/02-street-nw.jpg",
+          "thumb": "img/union-station-power-plant/02-street-nw-t.jpg",
+          "caption": "From the north-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/union-station-power-plant/03-river-east.jpg",
+          "thumb": "img/union-station-power-plant/03-river-east-t.jpg",
+          "caption": "From the river",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/union-station-power-plant/04-detail-roof.jpg",
+          "thumb": "img/union-station-power-plant/04-detail-roof-t.jpg",
+          "caption": "Roof and stacks",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "union-station-power-plant.glb",
+      "glbBytes": 433444,
+      "triangles": 9728,
+      "materials": 14,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY)"
+    },
+    {
+      "slug": "roosevelt-collection",
+      "name": "Roosevelt Collection",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "150 W Roosevelt Rd, South Loop",
+      "line": "Shops, a cinema and two loft buildings round a raised court, level with the Roosevelt Rd viaduct, over parking.",
+      "stills": [
+        {
+          "src": "img/roosevelt-collection/01-aerial.jpg",
+          "thumb": "img/roosevelt-collection/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/roosevelt-collection/02-detail-circle-cinema.jpg",
+          "thumb": "img/roosevelt-collection/02-detail-circle-cinema-t.jpg",
+          "caption": "Circle and cinema",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/roosevelt-collection/03-street-deck-north.jpg",
+          "thumb": "img/roosevelt-collection/03-street-deck-north-t.jpg",
+          "caption": "On the deck",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/roosevelt-collection/04-film-se-oblique.jpg",
+          "thumb": "img/roosevelt-collection/04-film-se-oblique-t.jpg",
+          "caption": "From the south-east",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "roosevelt-collection.glb",
+      "glbBytes": 162704,
+      "triangles": 3203,
+      "materials": 15,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons images (CC BY)"
+    },
+    {
+      "slug": "target-clark",
+      "name": "Target, Clark St and Roosevelt Rd",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "1154 S Clark St, South Loop",
+      "line": "The store at viaduct level with its corner rotunda, over parking at grade, and the parking deck north of it.",
+      "stills": [
+        {
+          "src": "img/target-clark/01-street-corner.jpg",
+          "thumb": "img/target-clark/01-street-corner-t.jpg",
+          "caption": "Corner entrance",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/target-clark/02-aerial-se.jpg",
+          "thumb": "img/target-clark/02-aerial-se-t.jpg",
+          "caption": "Aerial from the south-east",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/target-clark/03-aerial-nw.jpg",
+          "thumb": "img/target-clark/03-aerial-nw-t.jpg",
+          "caption": "Aerial from the north-west",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/target-clark/04-deck.jpg",
+          "thumb": "img/target-clark/04-deck-t.jpg",
+          "caption": "Parking deck",
+          "w": 1400,
+          "h": 787
+        }
+      ],
+      "glb": "target-clark.glb",
+      "glbBytes": 327100,
+      "triangles": 2490,
+      "materials": 20,
+      "sources": "OSM; Cook County LiDAR (2022); USDA NAIP aerial; Wikimedia Commons photo (CC0)"
+    },
+    {
+      "slug": "wells-1010",
+      "name": "1010 S Wells at Riverline",
+      "kind": "proposed",
+      "film": "hp",
+      "status": "Under construction",
+      "where": "1010 S Wells St, South Loop",
+      "line": "CMK's 22-story rental tower by Gensler, the first building of Riverline, drawn as designed.",
+      "stills": [
+        {
+          "src": "img/wells-1010/01-aerial.jpg",
+          "thumb": "img/wells-1010/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/wells-1010/02-street-wells.jpg",
+          "thumb": "img/wells-1010/02-street-wells-t.jpg",
+          "caption": "Wells St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/wells-1010/03-cantilever-detail.jpg",
+          "thumb": "img/wells-1010/03-cantilever-detail-t.jpg",
+          "caption": "Overhang",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/wells-1010/04-street-river-west.jpg",
+          "thumb": "img/wells-1010/04-street-river-west-t.jpg",
+          "caption": "From the river",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "wells-1010.glb",
+      "glbBytes": 154772,
+      "triangles": 188,
+      "materials": 9,
+      "sources": "OSM; PD 225 elevations and site plans (Gensler); City permits"
     }
   ]
 }

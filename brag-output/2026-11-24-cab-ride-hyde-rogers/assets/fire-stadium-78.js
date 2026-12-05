@@ -1,7 +1,7 @@
 /*
  * The Chicago Fire FC stadium (McDonald's Park) at The 78, 1331 S. Wells St., South Loop: Gensler's 22,000-seat
  * soccer stadium for Related Midwest's 62-acre site between Roosevelt Road, Clark Street and the Chicago River. Broke
- * ground March 3, 2026; opens for the 2028 MLS season. Standalone, for Chicago Cityscape's development map; not in the film.
+ * ground March 3, 2026; opens for the 2028 MLS season. Made for Chicago Cityscape's development map; in the film since 2026-12-04 (the river shot), under construction.
  *
  * Two states (option `state`):
  *   "construction" (the default): the stadium as it stands in early December 2026, after the October 2026 photos and

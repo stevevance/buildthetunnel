@@ -68,6 +68,14 @@ import { buildProject1901, project1901Site } from "./project-1901.js";
 import { buildDamenGreenLine, damenGreenLineSite } from "./damen-green-line.js";
 import { buildMalcolmXCollege, malcolmXCollegeSite } from "./malcolm-x-college.js";
 import { buildFifthThirdArena, fifthThirdArenaSite } from "./fifth-third-arena.js";
+import { buildFireStadium78, fireStadium78Site, FIRE_STADIUM_78_CENTRE } from "./fire-stadium-78.js";
+import { buildWells1010, wells1010Site, WELLS_1010_CENTRE } from "./wells-1010.js";
+import { buildRooseveltCollection, rooseveltCollectionSite, ROOSEVELT_COLLECTION_CENTRE } from "./roosevelt-collection.js";
+import { buildRiverCity, riverCitySite, RIVER_CITY_CENTRE } from "./river-city.js";
+import { buildTargetClark, targetClarkSite, TARGET_CLARK_CENTRE } from "./target-clark.js";
+import { buildUnionStationPowerPlant, unionStationPowerPlantSite, UNION_STATION_POWER_PLANT_CENTRE } from "./union-station-power-plant.js";
+import { buildRooseveltYards, rooseveltYardsSite } from "./roosevelt-yards.js";
+import { buildRooseveltRoadBridge, rooseveltRoadBridgeSite, ROOSEVELT_ROAD_BRIDGE_CENTRE } from "./roosevelt-road-bridge.js";
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -927,6 +935,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       return false;
     });
     const quad = (arr, a, b, c, d) => arr.push(...a, ...b, ...c, ...a, ...c, ...d);
+    // Roosevelt Rd from Canal St to State St, with Clark St's upper level and the Lumber St ramp, is up on its viaduct
+    // (assets/roosevelt-road-bridge.js): its footprint's rings cut the flat streets here. Wells St and Clark's lower level
+    // pass under the deck, out of sight.
+    const RR_BRIDGE = rooseveltRoadBridgeSite(city.origin);
+    const onViaduct = (x, z) => RR_BRIDGE.some((p) => {
+      let hit = false;
+      for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) hit = !hit;
+      return hit;
+    });
     for (const rd of city.roads || []) {
       for (let i = 0; i + 3 < rd.p.length; i += 2) {
         const x0 = rd.p[i], z0 = rd.p[i + 1], x1 = rd.p[i + 2], z1 = rd.p[i + 3], len = Math.hypot(x1 - x0, z1 - z0);
@@ -936,6 +953,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         const mx = (x0 + x1) / 2, mz = (z0 + z1) / 2;
         if (mx > -2312 && mx < -2290 && mz > -3815 && mz < -3730) continue;  // Halsted St over the North Branch: up on its bridge (see the viaducts)
         if (mx > -1742 && mx < -1733 && mz > -3182 && mz < -3160) continue;  // the Ohio St feeder's emergency road: up on its deck (assets/ohio-feeder.js)
+        if (onViaduct(mx, mz)) continue;                                     // Roosevelt Rd's viaduct and its ramps
         const nx = (z1 - z0) / len * rd.w / 2, nz = -(x1 - x0) / len * rd.w / 2, e = rd.w * 0.4 / len;   // run on a little so corners close
         const ax = x0 - (x1 - x0) * e, az = z0 - (z1 - z0) * e, bx = x1 + (x1 - x0) * e, bz = z1 + (z1 - z0) * e;
         const y = 0.012;
@@ -1284,6 +1302,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const MALCOLM_X_COLLEGE = malcolmXCollegeSite(city.origin);       // (and Malcolm X College with its garage: assets/malcolm-x-college.js)
     const FIFTH_THIRD_ARENA = fifthThirdArenaSite(city.origin);       // (and Fifth Third Arena, the Blackhawks Ice Center: assets/fifth-third-arena.js)
     const WOODLAWN_CENTRAL = woodlawnCentralSite(city.origin);        // (and Woodlawn Central's ten sub areas, the church's among them: assets/woodlawn-central.js)
+    const FIRE_STADIUM = [fireStadium78Site(city.origin).flat()];     // (and the Chicago Fire stadium's site at The 78: assets/fire-stadium-78.js)
+    const WELLS_1010 = wells1010Site(city.origin);                    // (and 1010 S. Wells at Riverline, going up: assets/wells-1010.js)
+    const ROOSEVELT_COLLECTION = rooseveltCollectionSite(city.origin);   // (and Roosevelt Collection: assets/roosevelt-collection.js)
+    const RIVER_CITY = [riverCitySite(city.origin).flat()];           // (and River City, with its plinth and pavilion: assets/river-city.js)
+    const TARGET_CLARK = targetClarkSite(city.origin);                // (and the Target at Clark St and Roosevelt Rd: assets/target-clark.js)
+    const POWER_PLANT = unionStationPowerPlantSite(city.origin);      // (and the Union Station Power House, 301 W Taylor St: assets/union-station-power-plant.js)
+    const ROOSEVELT_YARDS = rooseveltYardsSite(city.origin);          // (and the Amtrak and Metra yards either side of Roosevelt Rd: assets/roosevelt-yards.js)
+    const ROOSEVELT_BRIDGE = rooseveltRoadBridgeSite(city.origin);    // (and the Roosevelt Rd bridge and viaduct: assets/roosevelt-road-bridge.js)
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
@@ -1321,6 +1347,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (MALCOLM_X_COLLEGE.some((r) => inside(cx, cz, r))) return;     // (and Malcolm X College and its garage, two 6 m boxes)
       if (FIFTH_THIRD_ARENA.some((r) => inside(cx, cz, r))) return;     // (and Fifth Third Arena's 6 m box, i 33860)
       if (WOODLAWN_CENTRAL.some((r) => inside(cx, cz, r))) return;      // (and OSM's boxes on Woodlawn Central's sub areas, the church's too)
+      if (FIRE_STADIUM.some((r) => inside(cx, cz, r))) return;          // (and anything on the Fire stadium's site)
+      if (WELLS_1010.some((r) => inside(cx, cz, r))) return;            // (and 1010 S. Wells, OSM's boxes i 10636 and 10637)
+      if (ROOSEVELT_COLLECTION.some((r) => inside(cx, cz, r))) return;  // (and Roosevelt Collection's 28 boxes: i 1082, 10351, 10700, 7979, 7980, 10352-10374)
+      if (RIVER_CITY.some((r) => inside(cx, cz, r))) return;            // (and River City's five boxes; The Reed, north of it, stays)
+      if (TARGET_CLARK.some((r) => inside(cx, cz, r))) return;          // (and the Target's store and parking deck, i 796 and 788)
+      if (POWER_PLANT.some((r) => inside(cx, cz, r))) return;           // (and the power house and its two stacks, i 10349 and 10350)
+      if (ROOSEVELT_YARDS.some((r) => inside(cx, cz, r))) return;       // (and every box on the yards' land: the shops, sheds and huts are the model's)
+      if (ROOSEVELT_BRIDGE.some((r) => inside(cx, cz, r))) return;      // (and the bridge's two houses, and anything under the deck)
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
       if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
@@ -1394,6 +1428,16 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildBlueLineKiosks({ THREE, origin: city.origin }));         // (the same: the other four at Chicago and Grand)
     scene.add(buildOhioFeeder({ THREE, origin: city.origin }));             // (assets/ohio-feeder.js)
     scene.add(buildLowLine({ THREE, origin: city.origin }));                // (assets/low-line.js: the Low Line, Kinzie St to the north portal)
+    // (assets/fire-stadium-78.js: the Chicago Fire's stadium at The 78, under construction as it stood in December 2026
+    // (Steven, 2026-12-04); seen from above in the river shot, SHOTS[5])
+    scene.add(buildFireStadium78({ THREE, origin: city.origin, state: "construction" }));
+    scene.add(buildWells1010({ THREE, origin: city.origin }));              // (assets/wells-1010.js: 1010 S. Wells at Riverline, as designed)
+    scene.add(buildRooseveltCollection({ THREE, origin: city.origin }));    // (assets/roosevelt-collection.js)
+    scene.add(buildRiverCity({ THREE, origin: city.origin, waterLevel: -RIVER_DOWN }));   // (assets/river-city.js: its docks at the film's water level)
+    scene.add(buildTargetClark({ THREE, origin: city.origin, clarkRamp: false }));   // (assets/target-clark.js: 1154 S Clark St; Clark's ramp is the viaduct's)
+    scene.add(buildUnionStationPowerPlant({ THREE, origin: city.origin }));   // (assets/union-station-power-plant.js)
+    scene.add(buildRooseveltYards({ THREE, origin: city.origin }));         // (assets/roosevelt-yards.js: tracks, shops and standing trains, Polk St to 16th St)
+    scene.add(buildRooseveltRoadBridge({ THREE, origin: city.origin, waterY: -RIVER_DOWN }));   // (assets/roosevelt-road-bridge.js: Canal St to State St)
     scene.add(buildProject1901({ THREE, origin: city.origin }));            // (assets/project-1901.js: the United Center, the Music Hall and the West Garage)
     scene.add(buildDamenGreenLine({ THREE, origin: city.origin }));         // (assets/damen-green-line.js: the Damen station and 332 m of the Lake St elevated)
     scene.add(buildMalcolmXCollege({ THREE, origin: city.origin }));        // (assets/malcolm-x-college.js: the college, its tower and its garage)
@@ -2005,6 +2049,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...station63rdSite(city.origin));                     // (assets/station-63rd.js: the embankment's top at 63rd St)
     MODEL_SITES.push(...woodlawnCentralSite(city.origin));                 // (assets/woodlawn-central.js: its ten sub areas)
     MODEL_SITES.push(...chicago700wSite(city.origin));                     // (assets/chicago-700w.js: Freedom Center North and its truck court)
+    MODEL_SITES.push(fireStadium78Site(city.origin).flat());               // (assets/fire-stadium-78.js: the Fire stadium's construction site)
+    MODEL_SITES.push(...wells1010Site(city.origin));                       // (assets/wells-1010.js: 1010 S. Wells at Riverline)
+    MODEL_SITES.push(...rooseveltCollectionSite(city.origin));             // (assets/roosevelt-collection.js: it plants its own trees)
+    MODEL_SITES.push(riverCitySite(city.origin).flat());                   // (assets/river-city.js: its plinth's park and gardens)
+    MODEL_SITES.push(...targetClarkSite(city.origin));                     // (assets/target-clark.js: its plaza's trees are its own)
+    MODEL_SITES.push(...unionStationPowerPlantSite(city.origin));          // (assets/union-station-power-plant.js: the plant's parcel)
+    MODEL_SITES.push(...rooseveltYardsSite(city.origin));                  // (assets/roosevelt-yards.js: no street trees in the yards)
+    MODEL_SITES.push(...rooseveltRoadBridgeSite(city.origin));             // (assets/roosevelt-road-bridge.js: none on or under the deck)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;
@@ -3846,12 +3898,24 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // SPEEDUP_ENDS (Steven, 2026-11-28: "maintain 8x speed after rogers park"; it used to ease to an END_K of 2.3 there),
   // so the ending's cards are timed to fit that shorter run (see the cards)
   // ...and slowed to OPEN_K from 63rd to 59th, so the opening chase lasts about 9 s, easing back once out of 59th
-  const BRIDGE_K = 3, OPEN_K = 6.5;
+  // ...and slowed to RIVER_K where the line passes under the South Branch, between Roosevelt and Taylor/Clinton, for the
+  // shot from above (Steven, 2026-12-04: "pull the camera to above ground to show the fire stadium, roosevelt collection,
+  // 1010 S Wells St, River City, and show the train, semi-transparently, going under the river"; "use between 1.5x and 2x")
+  const BRIDGE_K = 3, OPEN_K = 6.5, RIVER_K = 1.75;
+  // RIVER_X: the first and last metre of the centreline that lie under OpenStreetMap's water there; RIVER_SHOT: where the
+  // cab is when that shot begins (clear of Roosevelt's platforms) and ends (the tail well past the river)
+  const RIVER_X = (() => {
+    let d0 = 0, d1 = 0;
+    for (let d = STN[0].stop + 100; d < STN[1].stop - 100; d += 1) { const p = at(d).p; if (city.water.some((w) => inside(p.x, p.z, w))) { d0 = d0 || d; d1 = d; } }
+    return { d0, d1 };
+  })();
+  const RIVER_SHOT = [RIVER_X.d0 - 360, RIVER_X.d1 + 200];
   const speedupAt = (d) => {
     let k = SPEEDUP + (SPEEDUP_ENDS - SPEEDUP)
       * (1 - smooth((d - (McC.stop + 60)) / (M18.platFrom - 80 - (McC.stop + 60))) + smooth((d - (CH.stop + 60)) / 400));
     k += (OPEN_K - k) * (1 - smooth((d - FIRST.stop) / 150));
     k += (BRIDGE_K - k) * smooth((d - (BRIDGE.d0 - 450)) / 250) * (1 - smooth((d - (BRIDGE.d1 + TRAIN_LONG + 30)) / 250));
+    k += (RIVER_K - k) * smooth((d - (RIVER_SHOT[0] - 140)) / 140) * (1 - smooth((d - RIVER_SHOT[1]) / 160));
     return k;
   };
   // Each curve of the plan, and the speed it allows: Vmax (mph) = sqrt((Ea + Eu) / (0.0007 D)), D the degree
@@ -4015,7 +4079,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     { from: timeAtDist(BRIDGE.d0 - 140), to: timeAtDist(BRIDGE.d1 + TRAIN_LONG + 15), cut: true },
     // 4: the opening chase (CHASE), from over 63rd, past the Obama Center, to 59th, into the cab
     { from: -1, to: INTRO, fadeOut: INTRO_FADE, intro: true },
+    // 5: under the South Branch, from above: the Fire's stadium, Roosevelt Collection, 1010 S Wells and River City, with
+    // the train and its tunnel drawn through the ground (the ghost, below)
+    { from: timeAtDist(RIVER_SHOT[0]), to: timeAtDist(RIVER_SHOT[1]), river: true },
   ];
+  const RIVER = SHOTS[5];
   const shotAt = (t) => SHOTS.findIndex((s) => t > s.from && t < s.to);
   const airWeight = (t) => {
     const s = SHOTS[shotAt(t)], out = s && s.fadeOut || AIR_FADE;
@@ -4148,6 +4216,56 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const loopward = new THREE.Vector3(-1313 - chAt.x, 0, -1658 - chAt.z).normalize();   // from the station toward Willis Tower
   const HIGH = chAt.clone().addScaledVector(loopward, -950).setY(380);
   const HIGH_LOOK = chAt.clone().addScaledVector(loopward, 900).setY(60);
+  /* ---- the river shot (SHOTS[5]). Its camera swings round the crossing: from south-east of it, over The 78 (the stadium
+          below, the Target and Roosevelt Collection beyond), to south-south-west of it, over the yards, from where River
+          City stands clear of 1010 S Wells, and the power house, the Roosevelt Rd bridge and the yards all show. ---- */
+  const RIVER_PIVOT = lonLat(-87.63393, 41.86775);                // just east of the crossing, on Roosevelt Rd
+  const RIVER_ORBIT = [[46, 890, 330], [-24, 850, 400]];          // from, to: degrees round the pivot from due south toward east, metres out, metres up
+  const RIVER_LOOK = [[-87.6335, 41.8688], [-87.6339, 41.8680]].map(([lon, lat]) => { const q = lonLat(lon, lat); return new THREE.Vector3(q.x, 0, q.z); });
+  const riverLook = new THREE.Vector3();
+  const riverCam = (t) => {
+    const e = smooth((t - RIVER.from) / (RIVER.to - RIVER.from)), mix = (k) => RIVER_ORBIT[0][k] + (RIVER_ORBIT[1][k] - RIVER_ORBIT[0][k]) * e;
+    const az = mix(0) * Math.PI / 180, r = mix(1);
+    airCam.fov = 40;
+    airCam.position.set(RIVER_PIVOT.x + r * Math.sin(az), mix(2), RIVER_PIVOT.z + r * Math.cos(az));
+    airCam.lookAt(riverLook.lerpVectors(RIVER_LOOK[0], RIVER_LOOK[1], e));
+  };
+  // The ghost: the train, the bore and the two stations either side of the river, drawn through the ground in a pass of
+  // their own over the finished picture (drawGhost). They live on layer GHOST, which no other pass sees. The train is a
+  // lit one (its windows and lamps on, as in the tunnel) with every material made see-through.
+  const GHOST = 1, GHOST_ALPHA = 0.85;
+  const ghost = makeTrain(true, TO_NORTH), ghostMats = new Set(), ghostBore = [];
+  ghost.traverse((o) => {
+    o.layers.set(GHOST); o.castShadow = false; o.receiveShadow = false;
+    for (const m of [].concat(o.material || [])) ghostMats.add(m);
+  });
+  for (const m of ghostMats) { m.opacity *= GHOST_ALPHA; m.transparent = true; }
+  hemi.layers.enable(GHOST); sun.layers.enable(GHOST);
+  {
+    const band = (d0, d1, a, b, color, opacity) => {
+      const m = along(d0, d1, a, 0.05, b, 0.05, new THREE.MeshBasicMaterial({ color, transparent: true, opacity, depthWrite: false, fog: false, side: THREE.DoubleSide }));
+      m.layers.set(GHOST); m.renderOrder = -1; m.visible = false; ghostBore.push(m);
+    };
+    const d0 = STN[0].platFrom, d1 = STN[1].platTo;
+    // (in the CrossTowner's teal, as the line is on the film's maps, so it isn't taken for a street; pale walls)
+    for (const S of [STN[0], STN[1]]) band(S.platFrom, S.platTo, -PLAT_OUT, PLAT_OUT, 0x0f8ea6, 0.45);   // the two stations' boxes
+    band(d0, d1, -R, R, 0x0f8ea6, 0.6);                           // the bore, as wide as it is
+    band(d0, d1, -R - 0.5, -R + 0.5, 0xd8f2ff, 0.75); band(d0, d1, R - 0.5, R + 0.5, 0xd8f2ff, 0.75);   // its two walls
+  }
+  // The ghost's pass: a fresh depth buffer over the finished picture; first the train's depth alone, then its colour, so
+  // that only its nearest faces show (not its far side through its near one), over the bore's band.
+  const drawGhost = () => {
+    const bg = scene.background, auto = renderer.autoClear;
+    scene.background = null; renderer.autoClear = false; renderer.clearDepth();
+    airCam.layers.set(GHOST);
+    for (const m of ghostMats) m.colorWrite = false;
+    for (const m of ghostBore) m.visible = false;
+    renderer.render(scene, airCam);
+    for (const m of ghostMats) m.colorWrite = true;
+    for (const m of ghostBore) m.visible = true;
+    renderer.render(scene, airCam);
+    airCam.layers.set(0); scene.background = bg; renderer.autoClear = auto;
+  };
   const ease = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (x * 6 - 15) + 10); };
   // The opening chase (Steven, 2026-11-28: "camera starts at 63rd to see the woodlawn central ... train drives and camera
   // follows ... camera zooms into train ... pov switches to cab"). The camera is set each frame relative to the cab
@@ -4178,7 +4296,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   };
 
   function drawScene(t, shot = -1) {
-    const dist = distAt(t), air = shot >= 0, dark = air && !!SHOTS[shot].dark;
+    const dist = distAt(t), air = shot >= 0, dark = air && !!SHOTS[shot].dark, river = air && !!SHOTS[shot].river;
     setPeople(t);
     const on = oncomingAt(t);
     meetTrain.visible = t > MEET_T - 14 && t < MEET_GONE && on + TRAIN_LONG < PORTAL2 - 30;
@@ -4196,7 +4314,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.fog.density = HAZE_DENSITY + (0.0105 - HAZE_DENSITY) * under;
     hemi.intensity = 1.5 * (1 - under); sun.intensity = 2.2 * (1 - under);
     head.intensity = 30 + 230 * under;
-    camera.visible = !air; train.visible = air && !dark;         // the cab interior and the train's outside never share a frame
+    camera.visible = !air; train.visible = air && !dark && !river;   // the cab interior and the train's outside never share a frame (in the river shot the ghost stands in)
+    ghost.visible = river; for (const m of ghostBore) m.visible = river;
     const sbFront = southboundAt(t);
     southbound.visible = shot === 2 && sbFront + KISS_LENGTH < LENGTH - 5;
     if (southbound.visible) placeTrain(southbound, sbFront, otherAt, -1);
@@ -4228,6 +4347,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         airCam.position.copy(c.p).addScaledVector(f, R * Math.cos(a)).addScaledVector(r, R * Math.sin(a)).addScaledVector(UP, H);
         airCam.lookAt(c.p.clone().addScaledVector(f, la).addScaledVector(r, ls).addScaledVector(UP, lh));
         scene.fog.density = HAZE_DENSITY * (0.55 + 0.45 * u);    // a clearer day from up high
+      } else if (river) {
+        riverCam(t);
+        scene.fog.density = HAZE_DENSITY * 0.6;                   // a clearer day from up here
       } else if (shot === 3) {
         // high over the east bank, a little south of the bridge, drifting toward it as the train crosses
         const u = (t - S.from) / (S.to - S.from), mid = (BRIDGE.d0 + BRIDGE.d1) / 2;
@@ -4254,8 +4376,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         const frame = Math.round(t * FPS);
         if (frame !== shadowFrame) { renderer.shadowMap.needsUpdate = true; shadowFrame = frame; }
       }
-      shadowCatcher.visible = !dark;
-      if (cubeShot) cubeShot(); else renderer.render(scene, airCam);   // (or the web page's 360 view: see cube)
+      if (river) placeTrain(ghost, Math.min(dist + NOSE, LENGTH - 2), sideAt, 1);
+      shadowCatcher.visible = !dark && !river;
+      if (cubeShot) cubeShot(); else { renderer.render(scene, airCam); if (river) drawGhost(); }   // (or the web page's 360 view: see cube)
       shadowCatcher.visible = false;
       return;
     }
@@ -4510,7 +4633,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       text: "This tunnel doesn't exist yet. The Clinton\u2013Roosevelt Connector would run under Roosevelt Rd and Clinton St." },
     { from: arrive(STN[0]) + 0.4, to: arrive(STN[0]) + DWELL + 0.4, kicker: "NO TRANSFER", color: TEAL,
       text: "Riders from the South Side would reach the West Loop without changing trains." },
-    { from: arrive(STN[0]) + DWELL + 2.5, to: arrive(STN[0]) + DWELL + 10.5, kicker: "REGIONAL RAIL", color: TEAL,
+    // (after the river shot, whose name tags it would crowd; it runs on into the stop at Taylor/Clinton)
+    { from: RIVER.to + 0.3, to: RIVER.to + 8.3, kicker: "REGIONAL RAIL", color: TEAL,
       text: "Frequent, all-day trains on Metra's tracks: the missing middle between the \u2018L\u2019 and commuter rail." },
     { from: arrive(STN[2]) + 0.4, to: SHOTS[1].from + 0.2, kicker: "UNION STATION", color: TEAL,
       text: "Today, Metra trains here end their runs and turn back. With the tunnel, they could run through." },
@@ -4715,6 +4839,43 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const x = STREET_X.find((q) => t >= q.from && t < q.to);
     return x ? { x, a: Math.min(1, (t - x.from) / 0.15, (x.to - t) / 0.2) } : null;
   };
+  // The river shot's name tags: each place's name on a pill over it, with a line down to it, coming up one after another
+  const TAGS = [
+    { name: "Chicago Fire stadium (under construction)", at: FIRE_STADIUM_78_CENTRE, y: 12 },
+    { name: "Target", at: TARGET_CLARK_CENTRE, y: 20 },
+    { name: "Roosevelt Collection", at: ROOSEVELT_COLLECTION_CENTRE, y: 26 },
+    { name: "1010 S Wells", at: WELLS_1010_CENTRE, y: 75 },
+    { name: "River City", at: RIVER_CITY_CENTRE, y: 46, lift: 84 },
+    { name: "Union Station power plant", at: UNION_STATION_POWER_PLANT_CENTRE, y: 34 },
+    { name: "Roosevelt Rd bridge", at: ROOSEVELT_ROAD_BRIDGE_CENTRE, y: 9 },
+    { name: "Amtrak and Metra yards", at: [-87.6377, 41.8650], y: 6 },
+    { name: "Chicago River", y: 0, water: true },
+  ].map((g) => ({ ...g, p: g.at ? lonLat(...g.at) : null }));
+  {
+    // (the river's: a point in the water 240 to 160 m south of where the line crosses it, so its pill stands clear of the crossing)
+    const c = at((RIVER_X.d0 + RIVER_X.d1) / 2).p, tries = [];
+    for (const dz of [240, 220, 200, 180, 160]) for (const dx of [0, 15, -15, 30, -30, 45, -45]) tries.push({ x: c.x + dx, z: c.z + dz });
+    TAGS.find((g) => g.water).p = tries.find((q) => city.water.some((w) => inside(q.x, q.z, w))) || { x: c.x, z: c.z };
+  }
+  const tagAt = new THREE.Vector3();
+  const drawTags = (t, air) => {
+    const K = width / 1280 * 0.95, h = 28 * K;
+    riverCam(t); airCam.updateMatrixWorld(); airCam.updateProjectionMatrix();
+    ctx.save(); ctx.textBaseline = "middle"; ctx.textAlign = "center"; ctx.font = `700 ${15 * K}px Helvetica, Arial, sans-serif`;
+    TAGS.forEach((g, i) => {
+      const a = air * smooth((t - (RIVER.from + 0.7 + 0.3 * i)) / 0.5), lift = (g.lift || 40) * K;
+      tagAt.set(g.p.x, g.y, g.p.z).project(airCam);
+      if (a <= 0 || tagAt.z > 1) return;
+      const w = ctx.measureText(g.name).width + 26 * K, y = (1 - tagAt.y) / 2 * height;
+      const x = Math.min(Math.max((tagAt.x + 1) / 2 * width, w / 2 + 12 * K), width - w / 2 - 12 * K);   // (kept on the frame)
+      ctx.globalAlpha = a;
+      ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 1.5 * K; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - lift); ctx.stroke();
+      ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 3 * K, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = g.water ? "rgba(24,82,140,0.9)" : "rgba(8,14,18,0.82)"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - lift - h, w, h, h / 2); ctx.fill();
+      ctx.fillStyle = "#fff"; ctx.fillText(g.name, x, y - lift - h / 2 + K);
+    });
+    ctx.restore();
+  };
   const drawStreet = (t) => {
     const sa = streetAt(t);
     if (!sa) return;
@@ -4809,6 +4970,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     // once the train has stopped at Howard/Clark, the view dims under its trip card and "Plan your own trip" (the run
     // in from Rogers Park and the arrival stay clear; without the cards there's nothing over the ending to dim for)
+    if (air > 0 && SHOTS[shot].river) drawTags(t, air);
     const dim = CARDS ? 0.45 * smooth((t - (arrive(HC) + END_CARD)) / 1.5) : 0;
     if (dim > 0) { ctx.fillStyle = `rgba(0,0,0,${dim})`; ctx.fillRect(0, 0, width, height); }
     if (t < OPENING.done) drawOpening(t);                         // (the minimap itself is on the signals screen: drawSignals)
