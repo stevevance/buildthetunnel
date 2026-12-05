@@ -354,9 +354,12 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
     for (const r of [-0.7175, 0.7175]) box("rail", t + r - 0.035, t + r + 0.035, 0.5, 0.67, -84, 64);
   }
   flat("concreteDark", 18.0, 27.2, -7, 7, 0.55);
-  for (const [u, v, dir] of [[17.6, -8.6, 1], [27.6, 8.6, -1]]) {
+  // Each gate stands at the right-hand curb of the lanes it stops (west of the tracks on the south curb for eastbound
+  // traffic, east of them on the north curb for westbound), its arm across those lanes to 1.3 m short of the centre line.
+  // (Until 2026-12-04 the arms ran along 103rd St, beside it, from the opposite corners.)
+  for (const [u, v, dir] of [[17.6, 8.6, 1], [27.6, -8.6, -1]]) {
     box("darkSteel", u - 0.12, u + 0.12, 0, 4.2, v - 0.12, v + 0.12);
-    for (let i = 0; i < 7; i++) { const a = u - dir * (0.3 + i), b = u - dir * (1.3 + i); box(i % 2 ? "busRed" : "white", Math.min(a, b), Math.max(a, b), 1.15, 1.27, v - 0.06, v + 0.06); }
+    for (let i = 0; i < 7; i++) { const a = v - dir * (0.3 + i), b = v - dir * (1.3 + i); box(i % 2 ? "busRed" : "white", u - 0.06, u + 0.06, 1.15, 1.27, Math.min(a, b), Math.max(a, b)); }
   }
 
   // ======== the meshes ========
