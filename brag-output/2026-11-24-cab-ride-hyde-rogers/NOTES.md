@@ -383,6 +383,14 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
     - Music Hall: 135 x 118 m (OSM's construction outline, which matches the City's plans to 1-2 m); a 19 ft
       brick-framed base with storefronts, a planted terrace on it along the north and west with the stair up from
       Monroe St, a 39 ft tier, the hall to 78 ft 6 in (23.9 m) and a 66 ft east block, in dark bronze metal panels.
+      Refined 2026-12-03 (v2) to all four RIOS elevations and BrickVisual/RIOS's September 2026 renderings (Sun-Times,
+      kept in `refs/project-1901/private/`): the main front faces east onto the plaza south of the arena, a glazed
+      lobby (19-47 ft) under a lit soffit, the "CHICAGO LOVES MUSIC" marquee over red doors, "MUSIC HALL" letters,
+      wings that sweep down (the renderings; the April elevations show steps), the hall's hipped top, patchwork
+      perforated and embossed bronze panels, the loading dock's two coiling doors on Adams St, a perforated black
+      guard round the terrace, louvered rooftop equipment, a pale membrane roof (assumed). 2,483 triangles, 35
+      materials (was 2,136 / 27). Stills and `project-1901-v2.glb`: `~/Desktop/model-previews-2026-11-26/project-1901/`
+      (`music-hall-*-v2.png`); views script `refs/project-1901/music-hall-views.sh`.
     - West Garage: 88 x 103 m, two levels and parking on the roof (29 ft; fascia about 32 ft), dark brick with
       storefronts facing the arena and the park, a dark green stair core to 47 ft. OSM's outline stops 21 m short of
       Madison St; both City plans carry the building to a 10 ft setback there, so the plans are followed.
@@ -1244,3 +1252,151 @@ Credits (2026-11-28): Steven, of the credits slide, "this was never removed from
 Acrobatic Train (x282665.com)" line is gone from the credits' second column (cab-ride.js, the CREDITS block), which now
 has three lines. v12 at 1080 (`cab-ride-hyde-rogers-preview-v12-1080.mp4`) has it removed; the v12 720 preview still
 shows it.
+
+## Archer GS9: the Archer Ave underpass at the Belt Railway (archer-gs9.js; standalone, 2026-12-02)
+
+- CREATE GS9 for the Development Map's Models layer (issue #4); no film hook. `buildArcherGs9`, `ARCHER_GS9_CENTRE`, `archerGs9Site`.
+- Laid out in skewed coordinates (a along Archer, o square off it). y = 0 is the street at the ends, 183.51 m NAVD88; rails at 1.19.
+- 6.5% grades, K = 19 ft/%, low point -5.2 m: fitted to the 2018 deck's p. 19 wall ends. Structure depth 1.85 m assumed.
+- Single-sided pit plus a ground apron, so it works on a flat map: no leak in a ray test to 70 degrees of pitch, except
+  through the footprints of the two buildings just north (their 3D extrusions hide it).
+- 32,740 triangles, 21 materials. refs/archer-gs9/SOURCES.md.
+- v2 (2026-12-02): 23 neighboring buildings (`buildings: false` or hide "gs9-buildings" leaves them out), LiDAR heights, assumed
+  facades. No building overlaps the walls, road or bridge; 5274 Archer's two are 2.4 and 3.3 m from the north wall. Fixed corner
+  walk and verge overlaps at 5301, 5285 and 5244-5260; the apron now runs under 5274's, so the ray test is clean to 70 degrees
+  without them. CDOT recommended buying those lots (2018 p. 30), but no drawing shows a building removed. 44,711 / 37.
+
+## 4160-4162 S Lake Park Ave (2026-12-02, tier S)
+
+- `assets/lake-park-4160.js` (`buildLakePark4160`, `LAKE_PARK_4160_CENTRE`, `lakePark4160Site`): an 1888 two-story
+  masonry house (Assessor), OSM way 210913665's 15.0 x 7.4 m footprint, gable ridge 10.3 m along the long axis, eaves
+  5.5 m, ground 182.3 m NAVD88 (2022 LiDAR); one-story 3.0 m rear addition 8 m long (LiDAR; its 6 m width assumed).
+  Front gable, stoop and door face Lake Park Ave (ENE). The LiDAR's 5 m return in the front yard is a tree (NAIP).
+- Standalone: about 206 m from the nearest track point, so no film hook. Windows, floors, chimney and colors assumed;
+  no street photo found. 1,216 triangles, 8 materials. GLB on the Desktop. refs/lake-park-4160/SOURCES.md.
+- v2 facade (2026-12-02, tier S, from Apple Look Around, approved by Steven for this model, photo in private/): Queen
+  Anne front with limestone ashlar first floor, south turret (fish-scale second floor, bell roof), north brick entry
+  bay, 6-step stoop and cream wood bay above, beltcourse, fish-scale gable. v1 had the door on the south half (+c is
+  SSE); v2 puts it at c = -2.4 (north), checked in the north still. Massing unchanged. 2,550 triangles, 12 materials.
+
+## Forest Hill Flyover, CREATE P3 (forest-hill-flyover.js; standalone, 2026-12-03, tier L)
+
+- For the Development Map: `buildForestHillFlyover`, `FOREST_HILL_FLYOVER_CENTRE` [-87.67855, 41.75755],
+  `FOREST_HILL_FLYOVER_BBOX` [-87.6822, 41.7508, -87.6737, 41.7644], `forestHillFlyoverSite`. No film hook.
+- It carries CSX's Blue Island Sub (2 tracks, N-S) over the BRC Kenton Line (2) and Metra SWS (1), not Metra.
+  Viaduct per OSM bridge=yes (41.75569-41.76199, ~700 m), walled approaches to 79th and to just south of 71st.
+- y = 0 = 185.8 m NAVD88 (junction ground). The 2022 LiDAR predates the flyover: deck heights are assumed (top of rail
+  11.2 m, 23 ft clearance under a 48 m, 2.8 m-deep span; ~1.1% grades to +3.4 S / +3.5 N). Ends tie to the old bed.
+- 118,512 triangles (ties instanced), 12 materials. GLB + stills on the Desktop. refs/forest-hill-flyover/SOURCES.md.
+- 2026-12-03 (GS19 run): north end now +5.3 m (level for its last 60 m) to meet GS19; the two connection tracks climb to
+  +5.3 m on walled fill over their last 485 m (they cross 71st on GS19's bridge). 122,402 triangles. forest-hill-flyover-v2.glb.
+
+## GS19, the 71st St grade separation, CREATE (gs19-71st-street.js; standalone, as completed Q3 2027, 2026-12-03, tier L)
+
+- For the Development Map, beside Forest Hill: `buildGs1971stStreet({ THREE, origin, apron })`, `GS19_71ST_STREET_CENTRE`
+  [-87.67863, 41.76476], `GS19_71ST_STREET_BBOX` [-87.6795, 41.7642, -87.6777, 41.7683], `gs1971stStreetSite`. No film hook.
+- CSX (and Metra SWS) over a lowered 71st St (CREATE fact sheet, July 2026): one girder span, three tracks, stone-faced walls;
+  71st St 2.2 m below grade, 4.6 m clearance; tracks +5.3 m, easing to the old bed at 69th St, where it ends.
+- Joins Forest Hill on the line lat 41.764235 (FH z = -742.5): same centreline, spacing, top of rail, walls; rails agree to 1 cm.
+- y = 0 = 184.0 m NAVD88 (71st St's grade); both models' heights there are local-ground relative (top of rail 189.3 m).
+- 21,966 triangles, 15 materials. GLB + 11 stills on the Desktop. refs/gs19-71st-street/SOURCES.md. Stills need the
+  harness ground not to hide the pit: previews/gs19-71st-street/both.js (gitignored) also builds both models together.
+
+## Rock Island Connection, CREATE P2 (rock-island-connection.js; standalone, PLANNED, 2026-12-03, tier M)
+
+- For the Development Map: `buildRockIslandConnection`, `ROCK_ISLAND_CONNECTION_CENTRE` [-87.6400, 41.7592],
+  bbox [-87.65139, 41.75599, -87.63453, 41.76351] (v3), `rockIslandConnectionSite`, `rockIslandConnectionBuildingFootprints`
+  (9 OSM buildings between Parnell and Normal, 74th-75th), `ROCK_ISLAND_CONNECTION_REMOVED`, `rockIslandConnectionDesign`.
+- Alignment assumed from the CREATE fact-sheet schematic: 2 tracks 6.5 m north of the SWS along 75th from Morgan, one
+  340 m curve onto the Rock Island ~75 m north of 74th, 95 m on the raised RI bed to 73rd. Profile is computed: 2% max,
+  8.8 m top of rail over every track crossed (23 ft + 1.8 m structure). Peak +13.9 m. y = 0 = 181.0 m NAVD88.
+- Existing tracks from OSM with 2022 LiDAR bed heights. Lighter concrete = proposed. No trains. 2014 EIS not used.
+- v2 (2026-12-03): GENERATED; edit refs/rock-island-connection/generator/module.tpl.js, run gen.py r c (data in ../data).
+  Existing ways joined into 8 chains on one smoothed LiDAR bed surface; viaducts (abutments + steel deck) wherever an
+  OSM street crosses (Morgan, Peoria, Halsted, Union, 74th x3, 75th at RI; Sangamon/Green/Emerald/Lowe dead-end, LiDAR
+  solid); corridor extended to Aberdeen's east abutment; edges cut square; new tracks turn out of the SWS main.
+- v3 (2026-12-03): sides from LiDAR cross-sections every 25 m (SIDES; SOURCES.md table): concrete retaining walls
+  (coping, pilasters at 8 m, weathered texture) on the Rock Island 76th-74th, NS west side 74th-72nd, RI east at 72nd;
+  grass slopes elsewhere (corridor, NS/curves 76th-74th, RI north of 74th). Cinder tops; decks span the full top.
+  76th St viaducts drawn (ends 8 m past the south abutments); north ends moved from ~73rd to 72nd's south abutments.
+- 40,932 triangles + 147 instanced pilasters, 13 materials. GLB + stills (-v3) on the Desktop.
+
+## 400 Lake Shore, north tower (lake-shore-400.js; standalone, as of Dec 2026, 2026-12-03, tier L)
+
+- For the Development Map: `buildLakeShore400({ THREE, origin, southTower = true, grounds = true })`,
+  `LAKE_SHORE_400_CENTRE` [-87.61488, 41.88987], `LAKE_SHORE_400_BBOX` [-87.61539, 41.88916, -87.61431, 41.89021],
+  `lakeShore400Site`, `lakeShore400BuildingFootprints` (OSM ways 1361811949 tower, 1491872307 canopy). No film hook.
+- The first tower is the NORTH one (not south): 857 ft / 261.2 m (SOM), 72 stories, exterior done July 2026, drawn
+  finished, no crane. Footprint from OSM; east end steps back 11 x 2.6 m from 150 m up (photos, ENR); faceted bays.
+- South tower (not started): faint outlined placeholder, child "south-tower-placeholder". DuSable Park not drawn.
+- y = 0 = 179.4 m NAVD88. 11,317 triangles, 15 materials + 1 line. GLB + stills on the Desktop. refs/lake-shore-400/.
+
+## Chicago Fire stadium at The 78 / McDonald's Park (fire-stadium-78.js; standalone, as of Dec 2026, 2026-12-03, tier L)
+
+- For the Development Map: `buildFireStadium78({ THREE, origin, state = "construction" | "designed" })`,
+  `FIRE_STADIUM_78_CENTRE` [-87.63218, 41.86463], `FIRE_STADIUM_78_BBOX` [-87.633296, 41.863687, -87.630685, 41.866165],
+  `fireStadium78Site` (OSM 1392247399's fence line), `fireStadium78BuildingFootprints` (returns []: OSM has no buildings there).
+- Default "construction": lower bowl + concourse deck at 9.6 m on columns, upper-bowl column stubs W/N/S, shoring E,
+  tower crane E, crawler crane W, 2 boom pumps, red fence (Schell's Oct 2026 photos; club: steel "soon"). No rakes, steel, roof.
+- "designed" (proposed look): 175 x 200 m brick box, parapet 23.0 m, truss + PVC canopy to 30.9 m (PD SO2025-0018863).
+- Turned 1.12 deg to Wells. y = 0 = 12'-0" CCD (~180.3 m NAVD88). 8,724 tris / 11 mats (designed 10,588 / 16).
+- GLBs (both states) + stills on the Desktop; refs/fire-stadium-78/ (export-glb.mjs, osm_site.py in generator/).
+
+## DuSable Park (dusable-park.js; dev map, standalone; built 2026-12-03 on the models droplet, trees v2 2026-12-03, tier S)
+
+- `buildDusablePark({ THREE, origin, previewWater })`, `DUSABLE_PARK_CENTRE` [-87.6132, 41.88954], `DUSABLE_PARK_BBOX`
+  [-87.613908, 41.888773, -87.612539, 41.890402], `dusableParkSite(origin)`. Outline OSM way 30503627; layout by eye from
+  the Ross Barney/Brook axonometric: entry plaza + statue (assumed) + DUSABLE pylon, three hills (to 3.4 m), steps and an
+  arched bridge to the flyover (permit 101082662; 6.5 m end assumed), two corten portal pavilions 6.1 m (permit 101077431),
+  prairie + stone-stump ring, boardwalk with rock strip and seawall cap, mural wall. Stays east of 400 Lake Shore's bbox.
+- Trees v2 (Steven: refine, re-place, some started below grade): named `TREE_GROUPS` (beds along the drive and north edge,
+  big-hill flanks, lake/river promenades, oval loop, statue-plaza frame, 4 layered conifers by the pavilions); base y from
+  `groundAt()` (every prism and mound mesh is recorded as drawn). Node ray check: 35/35 within 5 cm. 19,990 tris, 24 mats.
+- Stills: `~/Desktop/model-previews-2026-11-26/dusable-park/*-v2.png`. The renderings/axonometric aren't in this checkout
+  (refs/dusable-park/private holds only the droplet transcript; no SOURCES.md). Old previews/GLB in `previews/dusable-park/`.
+
+## Lake Shore Drive bridge (lake-shore-drive-bridge.js; dev map, standalone; 2026-12-03, tier L)
+
+- `buildLakeShoreDriveBridge({ THREE, origin, waterY = 0, previewWater = false })`, `LAKE_SHORE_DRIVE_BRIDGE_CENTRE`
+  [-87.614086, 41.888424] (mid-span), `LAKE_SHORE_DRIVE_BRIDGE_BBOX` [-87.614401, 41.887789, -87.613777, 41.889058],
+  `lakeShoreDriveBridgeSite(origin)`, `lakeShoreDriveBridgeBuildingFootprints(origin)` (the 4 OSM bridge houses).
+- Outer Drive / Link / FDR Memorial Bridge as it stands, leaves closed. Plan from OSM (1.2-degree skew, 67 m channel);
+  heights from a 2 m LiDAR grid: upper deck +12.0, lower deck/east trail +5.8, house roofs +25.8, river -3.53 (y 0 =
+  179.4 m). The map draws water at y 0, so piers start at waterY (default 0); waterY -3.53 for the true river.
+- Truss panels, pier depth (to s = +-56), soffit curve and tower details assumed from HAER IL-54 and Commons photos.
+- NE bridge house's outer wall is 0.1-1 m from DuSable Park's outline; deck end 0.4-1.2 m from it. 400 Lake Shore >8 m.
+- 7,676 tris (372 instanced), 12 mats. Stills, GLB, sidecar: `~/Desktop/model-previews-2026-11-26/lake-shore-drive-bridge/`.
+  refs/lake-shore-drive-bridge/ (SOURCES.md, lidar-grid.py, export-glb.mjs, combined.js for the neighbours still).
+- v2 (2026-12-03, tier M): upper-deck approaches on girders and bents from OSM ways + a 3 m LiDAR grid
+  (lidar-grid-approaches.py): north 244 m to REF z -305 (fill begins toward Grand Ave), south 152 m to z 230 (the
+  Randolph/Wacker ramps split off); the NB exit to Illinois St; Lower LSD north falling to grade at z -243 (assumed);
+  the Navy Pier Flyover (+5.4 to +4.5, rising to +7.2) over DuSable's west strip and plaza to z -265, and its branch
+  east to Navy Pier (+4.5 to +3.0). Site ring and BBOX now cover them: [-87.614404, 41.886419, -87.612874, 41.891251].
+- DuSable's pedestrian bridge (BRIDGE_N, assumed 6.5 m) ends over open water; the flyover branch's south edge is at
+  DuSable-local (17.0, -120.5), deck +3.0 m: move BRIDGE_N to about -120 and its end height to 3.0.
+- 21,740 tris (1,430 instanced), 14 mats; files with a -v2 suffix in the Desktop folder.
+
+## Griffin Museum of Science and Industry (griffin-msi.js; dev map, standalone; 2026-12-03, tier L)
+
+- `buildGriffinMsi({ THREE, origin })`, `GRIFFIN_MSI_CENTRE` [-87.5829253, 41.7905495] (the dome), `GRIFFIN_MSI_BBOX`
+  [-87.585039, 41.790047, -87.580835, 41.791534], `griffinMsiBuildingFootprints(origin)` (OSM way 24826230 only; the two
+  2.9 m Entry Hall kiosks north of it, ways 24925366/7, stay on the basemap). Replaces the film-only msi.js for the map.
+- Whole museum minus the South Portico (griffin-msi-south-entrance.js draws it): its arm ends at z 54.8, 0.5 m behind
+  that model's glass; the south wings flank it only, 0.6 m into its terrace. Seam checked with refs/griffin-msi/combo.js.
+- Heights from a 1e-5 deg DSM/DTM grid (y 0 = 178.7 m, as the south entrance): hall 13.3/15.4, arms 21.7 eave/27.0
+  ridge, dome 46.0, pavilions 10.85/15.6/22.7, corridors 9.9, junctions 13.4, Space Center 6.7, its dome 20.4.
+- Columns, caryatids, porticos' and colonnades' counts assumed from Commons photos. 24,139 tris (122 instanced), 10 mats.
+- Stills, GLB, sidecar: `~/Desktop/model-previews-2026-11-26/griffin-msi/`. refs/griffin-msi/ (SOURCES.md, sample.py,
+  lidar_plot.py, check.mjs, export.mjs, combo.js).
+
+## Griffin MSI South Portico entrance (griffin-msi-south-entrance.js; dev map, standalone; 2026-12-03)
+
+- **Griffin MSI South Portico entrance** (`assets/griffin-msi-south-entrance.js`, dev map only, standalone; 2026-12-03, droplet).
+  RAMSA's $22M Driehaus Foundation South Portico (broke ground 2026-10-13, due 2027-12), drawn finished in the light
+  "proposed" look: 8 context columns, the entablature and pediment, a glass wall behind the columns, rebuilt steps, a +1.3 m
+  terrace with a 23-table cafe on two wings, and a glass elevator from the plaza. Exports `buildGriffinMsiSouthEntrance`,
+  `GRIFFIN_MSI_SOUTH_ENTRANCE_CENTRE` [-87.58291, 41.7899] and `GRIFFIN_MSI_SOUTH_ENTRANCE_BBOX`
+  [-87.583175, 41.789823, -87.582645, 41.790067]. No footprints function, so the basemap's museum stays. Width and front line
+  from OSM; levels from the 2022 LiDAR. The columns, glass wall, terrace layout and elevator are assumed (no renderings
+  read). 3,880 triangles, 8 materials, 8 meshes. Stills: `previews/griffin-msi-south-entrance/`. GLB exported 2026-12-04 (models gallery).
+  The porch, columns and glass wall sit inside the OSM footprint, so the basemap's museum box may hide them on the map.

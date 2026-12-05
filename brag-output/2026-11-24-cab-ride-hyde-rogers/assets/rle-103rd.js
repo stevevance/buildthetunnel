@@ -101,7 +101,14 @@ const P_N = -83.25, P_S = 75.25;                                 // the platform
 const PIERS_ST = [-86, -54, -22, 13, 35, 57, 78];
 const PIERS = [-174, -140, -112, ...PIERS_ST, 104, 130, 164, 198];
 const D_N = -86, D_S = 78;                                       // the wide station deck's ends (on piers)
-const ST = { u0: -13.9, u1: -1.5, v0: -38, v1: -23.5, h: 4.4 }; // the stationhouse
+/*
+ * The stationhouse. 360-page patch (2026-12-04, Steven: "the station house is in the roadway"): the renderings' fit put
+ * its west face at u -13.9, 2.3 m into S Eggleston Ave (its east curb at u -11.6; Cook County's at about -9.7), so it is
+ * moved 3.9 m east, its west face 1.6 m inside the plaza's edge, toward where CTA's 2022 drawings have it (under the
+ * structure, its east side about 16 ft east of Track 2). It still stands between the piers at v -54 and -22. Was
+ * { u0: -13.9, u1: -1.5 }.
+ */
+const ST = { u0: -10.0, u1: 2.4, v0: -38, v1: -23.5, h: 4.4 };
 const UP_TRACKS = [20.6, 24.6];                                  // the Union Pacific's track centres (u)
 const EGG = [-19.8, -11.6];                                      // S Eggleston Ave's curbs (u)
 
@@ -123,7 +130,7 @@ export function rle103rdSite(origin = FILM_ORIGIN) {
   return [[...r, r[0], r[1]]];
 }
 
-export function buildRle103rd({ THREE, origin = FILM_ORIGIN }) {
+export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {   // 360-page patch: train: false leaves out the stopped train (Chicago Cityscape's platform view, where it would hide everything west of the line)
   const [cx, cz] = local(origin)(...RLE_103RD_CENTRE);
   const K = rleKit({ THREE });
   const g = new THREE.Group();
@@ -228,7 +235,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN }) {
     put(K.canopy({ length: C_S - C_N, kind: "single", width: PW + 0.3, clear: 3.9, pitch: 0.35 }), s * EDGE, surf((C_N + C_S) / 2), (C_N + C_S) / 2, side(s));
   }
   // a southbound train stopped at the west platform (CTA runs on the right: southbound on the west track)
-  put(K.train({ cars: 8, number: 7121, dest: "130th" }), -TC, rle103rdTor(-4), -4, ALONG_W);
+  if (train) put(K.train({ cars: 8, number: 7121, dest: "130th" }), -TC, rle103rdTor(-4), -4, ALONG_W);   // 360-page patch: the `if`
 
   // the stairs' red skirts (not in the kit): the renderings clad each flight's underside and sides in solid red panels, 1.4 m
   // deep below the treads, and the landing at the top down to the deck, with no posts; the kit's stairEnclosure (legs: false)

@@ -1,0 +1,3053 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-03T06:14:47Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 56237807,
+  "bounds": {
+    "minlat": 41.7515860,
+    "minlon": -87.6389908,
+    "maxlat": 41.7634061,
+    "maxlon": -87.6346189
+  },
+  "geometry": [
+    { "lat": 41.7515860, "lon": -87.6389908 },
+    { "lat": 41.7517631, "lon": -87.6389292 },
+    { "lat": 41.7519963, "lon": -87.6388568 },
+    { "lat": 41.7526446, "lon": -87.6386436 },
+    { "lat": 41.7531408, "lon": -87.6384666 },
+    { "lat": 41.7536941, "lon": -87.6382600 },
+    { "lat": 41.7542213, "lon": -87.6380615 },
+    { "lat": 41.7546626, "lon": -87.6378791 },
+    { "lat": 41.7551798, "lon": -87.6376646 },
+    { "lat": 41.7560222, "lon": -87.6373387 },
+    { "lat": 41.7567475, "lon": -87.6370597 },
+    { "lat": 41.7574358, "lon": -87.6368063 },
+    { "lat": 41.7580240, "lon": -87.6365930 },
+    { "lat": 41.7582501, "lon": -87.6365193 },
+    { "lat": 41.7585102, "lon": -87.6364348 },
+    { "lat": 41.7588224, "lon": -87.6363396 },
+    { "lat": 41.7592305, "lon": -87.6362068 },
+    { "lat": 41.7595957, "lon": -87.6360874 },
+    { "lat": 41.7600849, "lon": -87.6359077 },
+    { "lat": 41.7606901, "lon": -87.6356730 },
+    { "lat": 41.7614294, "lon": -87.6353860 },
+    { "lat": 41.7621916, "lon": -87.6350897 },
+    { "lat": 41.7634061, "lon": -87.6346189 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57680198,
+  "bounds": {
+    "minlat": 41.7458454,
+    "minlon": -87.6394604,
+    "maxlat": 41.7546671,
+    "maxlon": -87.6374689
+  },
+  "geometry": [
+    { "lat": 41.7546671, "lon": -87.6394604 },
+    { "lat": 41.7544310, "lon": -87.6394524 },
+    { "lat": 41.7542269, "lon": -87.6394349 },
+    { "lat": 41.7540338, "lon": -87.6394175 },
+    { "lat": 41.7538207, "lon": -87.6393920 },
+    { "lat": 41.7533323, "lon": -87.6393181 },
+    { "lat": 41.7532094, "lon": -87.6392995 },
+    { "lat": 41.7527242, "lon": -87.6392231 },
+    { "lat": 41.7524310, "lon": -87.6391801 },
+    { "lat": 41.7521929, "lon": -87.6391480 },
+    { "lat": 41.7518957, "lon": -87.6391024 },
+    { "lat": 41.7512724, "lon": -87.6390098 },
+    { "lat": 41.7508042, "lon": -87.6389414 },
+    { "lat": 41.7501668, "lon": -87.6388449 },
+    { "lat": 41.7496104, "lon": -87.6387601 },
+    { "lat": 41.7493494, "lon": -87.6387215 },
+    { "lat": 41.7489272, "lon": -87.6386598 },
+    { "lat": 41.7486420, "lon": -87.6386182 },
+    { "lat": 41.7482258, "lon": -87.6385431 },
+    { "lat": 41.7479786, "lon": -87.6384908 },
+    { "lat": 41.7477995, "lon": -87.6384412 },
+    { "lat": 41.7476584, "lon": -87.6383916 },
+    { "lat": 41.7474973, "lon": -87.6383178 },
+    { "lat": 41.7471531, "lon": -87.6381408 },
+    { "lat": 41.7469410, "lon": -87.6380362 },
+    { "lat": 41.7466088, "lon": -87.6378618 },
+    { "lat": 41.7463377, "lon": -87.6377224 },
+    { "lat": 41.7458454, "lon": -87.6374689 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "15 mph",
+    "name": "Chicago District",
+    "operator": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1321054",
+    "railway": "rail",
+    "railway:traffic_mode": "freight",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57684455,
+  "bounds": {
+    "minlat": 41.7578185,
+    "minlon": -87.6583687,
+    "maxlat": 41.7580536,
+    "maxlon": -87.6419057
+  },
+  "geometry": [
+    { "lat": 41.7578185, "lon": -87.6583687 },
+    { "lat": 41.7578349, "lon": -87.6574932 },
+    { "lat": 41.7578565, "lon": -87.6556932 },
+    { "lat": 41.7578945, "lon": -87.6533824 },
+    { "lat": 41.7579275, "lon": -87.6512514 },
+    { "lat": 41.7579616, "lon": -87.6488039 },
+    { "lat": 41.7579926, "lon": -87.6468714 },
+    { "lat": 41.7580064, "lon": -87.6459168 },
+    { "lat": 41.7580286, "lon": -87.6442938 },
+    { "lat": 41.7580536, "lon": -87.6424605 },
+    { "lat": 41.7580476, "lon": -87.6422218 },
+    { "lat": 41.7580356, "lon": -87.6420367 },
+    { "lat": 41.7580227, "lon": -87.6419057 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57707991,
+  "bounds": {
+    "minlat": 41.7578115,
+    "minlon": -87.6574932,
+    "maxlat": 41.7580086,
+    "maxlon": -87.6419023
+  },
+  "geometry": [
+    { "lat": 41.7578349, "lon": -87.6574932 },
+    { "lat": 41.7578275, "lon": -87.6568197 },
+    { "lat": 41.7578125, "lon": -87.6562685 },
+    { "lat": 41.7578115, "lon": -87.6560190 },
+    { "lat": 41.7578385, "lon": -87.6541160 },
+    { "lat": 41.7578875, "lon": -87.6508987 },
+    { "lat": 41.7579175, "lon": -87.6489340 },
+    { "lat": 41.7579576, "lon": -87.6461271 },
+    { "lat": 41.7579609, "lon": -87.6459157 },
+    { "lat": 41.7579886, "lon": -87.6441503 },
+    { "lat": 41.7580076, "lon": -87.6424632 },
+    { "lat": 41.7580086, "lon": -87.6422633 },
+    { "lat": 41.7579966, "lon": -87.6420809 },
+    { "lat": 41.7579784, "lon": -87.6419023 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "3",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "service": "siding"
+  }
+},
+{
+  "type": "way",
+  "id": 57708102,
+  "bounds": {
+    "minlat": 41.7550793,
+    "minlon": -87.6394591,
+    "maxlat": 41.7597295,
+    "maxlon": -87.6392713
+  },
+  "geometry": [
+    { "lat": 41.7550793, "lon": -87.6394591 },
+    { "lat": 41.7552694, "lon": -87.6394470 },
+    { "lat": 41.7554725, "lon": -87.6394202 },
+    { "lat": 41.7556846, "lon": -87.6393920 },
+    { "lat": 41.7559516, "lon": -87.6393580 },
+    { "lat": 41.7560317, "lon": -87.6393478 },
+    { "lat": 41.7561643, "lon": -87.6393252 },
+    { "lat": 41.7562278, "lon": -87.6393210 },
+    { "lat": 41.7563639, "lon": -87.6393102 },
+    { "lat": 41.7565580, "lon": -87.6392982 },
+    { "lat": 41.7568001, "lon": -87.6392888 },
+    { "lat": 41.7571012, "lon": -87.6392767 },
+    { "lat": 41.7574463, "lon": -87.6392740 },
+    { "lat": 41.7578885, "lon": -87.6392740 },
+    { "lat": 41.7580046, "lon": -87.6392736 },
+    { "lat": 41.7583127, "lon": -87.6392727 },
+    { "lat": 41.7585018, "lon": -87.6392727 },
+    { "lat": 41.7588609, "lon": -87.6392713 },
+    { "lat": 41.7593011, "lon": -87.6392713 },
+    { "lat": 41.7597295, "lon": -87.6392748 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57708111,
+  "bounds": {
+    "minlat": 41.7528552,
+    "minlon": -87.6395087,
+    "maxlat": 41.7539067,
+    "maxlon": -87.6394577
+  },
+  "geometry": [
+    { "lat": 41.7528552, "lon": -87.6394577 },
+    { "lat": 41.7531684, "lon": -87.6394698 },
+    { "lat": 41.7536036, "lon": -87.6394980 },
+    { "lat": 41.7539067, "lon": -87.6395087 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "15 mph",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 57716883,
+  "bounds": {
+    "minlat": 41.7576584,
+    "minlon": -87.6635459,
+    "maxlat": 41.7577215,
+    "maxlon": -87.6571576
+  },
+  "geometry": [
+    { "lat": 41.7576810, "lon": -87.6635459 },
+    { "lat": 41.7576804, "lon": -87.6632959 },
+    { "lat": 41.7576754, "lon": -87.6629499 },
+    { "lat": 41.7576664, "lon": -87.6625382 },
+    { "lat": 41.7576584, "lon": -87.6620098 },
+    { "lat": 41.7576584, "lon": -87.6616597 },
+    { "lat": 41.7576644, "lon": -87.6609785 },
+    { "lat": 41.7576994, "lon": -87.6587576 },
+    { "lat": 41.7577215, "lon": -87.6571576 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1321054",
+    "railway": "disused",
+    "railway:traffic_mode": "freight",
+    "service": "spur"
+  }
+},
+{
+  "type": "way",
+  "id": 57716891,
+  "bounds": {
+    "minlat": 41.7578125,
+    "minlon": -87.6617004,
+    "maxlat": 41.7578325,
+    "maxlon": -87.6599659
+  },
+  "geometry": [
+    { "lat": 41.7578325, "lon": -87.6599659 },
+    { "lat": 41.7578195, "lon": -87.6608202 },
+    { "lat": 41.7578125, "lon": -87.6617004 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 57716892,
+  "bounds": {
+    "minlat": 41.7576042,
+    "minlon": -87.6828293,
+    "maxlat": 41.7578645,
+    "maxlon": -87.6599659
+  },
+  "geometry": [
+    { "lat": 41.7578325, "lon": -87.6599659 },
+    { "lat": 41.7578365, "lon": -87.6605560 },
+    { "lat": 41.7578415, "lon": -87.6609208 },
+    { "lat": 41.7578615, "lon": -87.6617482 },
+    { "lat": 41.7578645, "lon": -87.6620527 },
+    { "lat": 41.7578645, "lon": -87.6627608 },
+    { "lat": 41.7578585, "lon": -87.6637492 },
+    { "lat": 41.7578623, "lon": -87.6648509 },
+    { "lat": 41.7578562, "lon": -87.6653137 },
+    { "lat": 41.7578545, "lon": -87.6653719 },
+    { "lat": 41.7578458, "lon": -87.6655825 },
+    { "lat": 41.7578398, "lon": -87.6658222 },
+    { "lat": 41.7578281, "lon": -87.6661737 },
+    { "lat": 41.7578256, "lon": -87.6666440 },
+    { "lat": 41.7578058, "lon": -87.6683065 },
+    { "lat": 41.7577940, "lon": -87.6696899 },
+    { "lat": 41.7577857, "lon": -87.6703757 },
+    { "lat": 41.7577647, "lon": -87.6721056 },
+    { "lat": 41.7577551, "lon": -87.6730746 },
+    { "lat": 41.7577438, "lon": -87.6738937 },
+    { "lat": 41.7577275, "lon": -87.6751848 },
+    { "lat": 41.7577004, "lon": -87.6762483 },
+    { "lat": 41.7576774, "lon": -87.6772179 },
+    { "lat": 41.7576694, "lon": -87.6780212 },
+    { "lat": 41.7576562, "lon": -87.6788087 },
+    { "lat": 41.7576552, "lon": -87.6788664 },
+    { "lat": 41.7576304, "lon": -87.6803467 },
+    { "lat": 41.7576167, "lon": -87.6819537 },
+    { "lat": 41.7576042, "lon": -87.6827995 },
+    { "lat": 41.7576042, "lon": -87.6828293 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57716896,
+  "bounds": {
+    "minlat": 41.7578175,
+    "minlon": -87.6599083,
+    "maxlat": 41.7578333,
+    "maxlon": -87.6584371
+  },
+  "geometry": [
+    { "lat": 41.7578333, "lon": -87.6599083 },
+    { "lat": 41.7578285, "lon": -87.6595529 },
+    { "lat": 41.7578205, "lon": -87.6590218 },
+    { "lat": 41.7578175, "lon": -87.6584371 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 57716903,
+  "bounds": {
+    "minlat": 41.7578515,
+    "minlon": -87.6586235,
+    "maxlat": 41.7582217,
+    "maxlon": -87.6419200
+  },
+  "geometry": [
+    { "lat": 41.7582217, "lon": -87.6419200 },
+    { "lat": 41.7581917, "lon": -87.6421265 },
+    { "lat": 41.7581706, "lon": -87.6423599 },
+    { "lat": 41.7581606, "lon": -87.6426187 },
+    { "lat": 41.7581466, "lon": -87.6436661 },
+    { "lat": 41.7581146, "lon": -87.6459769 },
+    { "lat": 41.7580776, "lon": -87.6484633 },
+    { "lat": 41.7580356, "lon": -87.6512554 },
+    { "lat": 41.7579986, "lon": -87.6536842 },
+    { "lat": 41.7579616, "lon": -87.6561786 },
+    { "lat": 41.7579546, "lon": -87.6564348 },
+    { "lat": 41.7579496, "lon": -87.6565997 },
+    { "lat": 41.7579395, "lon": -87.6568157 },
+    { "lat": 41.7579195, "lon": -87.6571697 },
+    { "lat": 41.7578875, "lon": -87.6577410 },
+    { "lat": 41.7578775, "lon": -87.6580066 },
+    { "lat": 41.7578655, "lon": -87.6582989 },
+    { "lat": 41.7578515, "lon": -87.6586235 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716904,
+  "bounds": {
+    "minlat": 41.7582217,
+    "minlon": -87.6419200,
+    "maxlat": 41.7582697,
+    "maxlon": -87.6416692
+  },
+  "geometry": [
+    { "lat": 41.7582697, "lon": -87.6416692 },
+    { "lat": 41.7582397, "lon": -87.6418060 },
+    { "lat": 41.7582217, "lon": -87.6419200 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716906,
+  "bounds": {
+    "minlat": 41.7578515,
+    "minlon": -87.6586235,
+    "maxlat": 41.7578866,
+    "maxlon": -87.6569132
+  },
+  "geometry": [
+    { "lat": 41.7578866, "lon": -87.6569132 },
+    { "lat": 41.7578515, "lon": -87.6586235 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "freight",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57716907,
+  "bounds": {
+    "minlat": 41.7578185,
+    "minlon": -87.6583687,
+    "maxlat": 41.7578866,
+    "maxlon": -87.6569132
+  },
+  "geometry": [
+    { "lat": 41.7578185, "lon": -87.6583687 },
+    { "lat": 41.7578454, "lon": -87.6578208 },
+    { "lat": 41.7578721, "lon": -87.6572779 },
+    { "lat": 41.7578866, "lon": -87.6569132 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 57716908,
+  "bounds": {
+    "minlat": 41.7577906,
+    "minlon": -87.6602273,
+    "maxlat": 41.7578185,
+    "maxlon": -87.6583687
+  },
+  "geometry": [
+    { "lat": 41.7577906, "lon": -87.6602273 },
+    { "lat": 41.7578175, "lon": -87.6584371 },
+    { "lat": 41.7578185, "lon": -87.6583687 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57716909,
+  "bounds": {
+    "minlat": 41.7587599,
+    "minlon": -87.6405507,
+    "maxlat": 41.7588129,
+    "maxlon": -87.6404743
+  },
+  "geometry": [
+    { "lat": 41.7588129, "lon": -87.6404743 },
+    { "lat": 41.7587599, "lon": -87.6405507 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716911,
+  "bounds": {
+    "minlat": 41.7588129,
+    "minlon": -87.6404743,
+    "maxlat": 41.7597288,
+    "maxlon": -87.6397107
+  },
+  "geometry": [
+    { "lat": 41.7597288, "lon": -87.6397107 },
+    { "lat": 41.7595862, "lon": -87.6397823 },
+    { "lat": 41.7594612, "lon": -87.6398587 },
+    { "lat": 41.7593361, "lon": -87.6399446 },
+    { "lat": 41.7592361, "lon": -87.6400224 },
+    { "lat": 41.7591430, "lon": -87.6401082 },
+    { "lat": 41.7590360, "lon": -87.6402101 },
+    { "lat": 41.7589380, "lon": -87.6403187 },
+    { "lat": 41.7588129, "lon": -87.6404743 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716914,
+  "bounds": {
+    "minlat": 41.7597288,
+    "minlon": -87.6397107,
+    "maxlat": 41.7599303,
+    "maxlon": -87.6396192
+  },
+  "geometry": [
+    { "lat": 41.7599303, "lon": -87.6396192 },
+    { "lat": 41.7598433, "lon": -87.6396535 },
+    { "lat": 41.7597288, "lon": -87.6397107 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716915,
+  "bounds": {
+    "minlat": 41.7584838,
+    "minlon": -87.6416612,
+    "maxlat": 41.7586018,
+    "maxlon": -87.6408900
+  },
+  "geometry": [
+    { "lat": 41.7584838, "lon": -87.6416612 },
+    { "lat": 41.7585858, "lon": -87.6409598 },
+    { "lat": 41.7586018, "lon": -87.6408900 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "layer": "1",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 57716921,
+  "bounds": {
+    "minlat": 41.7586018,
+    "minlon": -87.6408900,
+    "maxlat": 41.7587421,
+    "maxlon": -87.6405780
+  },
+  "geometry": [
+    { "lat": 41.7586018, "lon": -87.6408900 },
+    { "lat": 41.7586288, "lon": -87.6408136 },
+    { "lat": 41.7586809, "lon": -87.6406942 },
+    { "lat": 41.7587421, "lon": -87.6405780 }
+  ],
+  "tags": {
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 57716936,
+  "bounds": {
+    "minlat": 41.7653651,
+    "minlon": -87.6394563,
+    "maxlat": 41.7670053,
+    "maxlon": -87.6394119
+  },
+  "geometry": [
+    { "lat": 41.7670053, "lon": -87.6394563 },
+    { "lat": 41.7665466, "lon": -87.6394376 },
+    { "lat": 41.7653651, "lon": -87.6394119 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716939,
+  "bounds": {
+    "minlat": 41.7670053,
+    "minlon": -87.6394613,
+    "maxlat": 41.7671918,
+    "maxlon": -87.6394563
+  },
+  "geometry": [
+    { "lat": 41.7671918, "lon": -87.6394613 },
+    { "lat": 41.7670053, "lon": -87.6394563 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716940,
+  "bounds": {
+    "minlat": 41.7651994,
+    "minlon": -87.6394119,
+    "maxlat": 41.7653651,
+    "maxlon": -87.6394076
+  },
+  "geometry": [
+    { "lat": 41.7653651, "lon": -87.6394119 },
+    { "lat": 41.7651994, "lon": -87.6394076 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716946,
+  "bounds": {
+    "minlat": 41.7599303,
+    "minlon": -87.6396192,
+    "maxlat": 41.7633777,
+    "maxlon": -87.6393438
+  },
+  "geometry": [
+    { "lat": 41.7633777, "lon": -87.6393620 },
+    { "lat": 41.7632635, "lon": -87.6393545 },
+    { "lat": 41.7628254, "lon": -87.6393438 },
+    { "lat": 41.7626513, "lon": -87.6393438 },
+    { "lat": 41.7625333, "lon": -87.6393464 },
+    { "lat": 41.7624133, "lon": -87.6393505 },
+    { "lat": 41.7622192, "lon": -87.6393639 },
+    { "lat": 41.7618250, "lon": -87.6393920 },
+    { "lat": 41.7612999, "lon": -87.6394282 },
+    { "lat": 41.7609407, "lon": -87.6394537 },
+    { "lat": 41.7606376, "lon": -87.6394738 },
+    { "lat": 41.7604435, "lon": -87.6394926 },
+    { "lat": 41.7602665, "lon": -87.6395208 },
+    { "lat": 41.7601324, "lon": -87.6395530 },
+    { "lat": 41.7600354, "lon": -87.6395811 },
+    { "lat": 41.7599303, "lon": -87.6396192 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716948,
+  "bounds": {
+    "minlat": 41.7582697,
+    "minlon": -87.6416692,
+    "maxlat": 41.7587599,
+    "maxlon": -87.6405507
+  },
+  "geometry": [
+    { "lat": 41.7587599, "lon": -87.6405507 },
+    { "lat": 41.7587421, "lon": -87.6405780 },
+    { "lat": 41.7586829, "lon": -87.6406688 },
+    { "lat": 41.7585658, "lon": -87.6408699 },
+    { "lat": 41.7584888, "lon": -87.6410242 },
+    { "lat": 41.7584127, "lon": -87.6411905 },
+    { "lat": 41.7583707, "lon": -87.6413165 },
+    { "lat": 41.7583187, "lon": -87.6414815 },
+    { "lat": 41.7582697, "lon": -87.6416692 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716955,
+  "bounds": {
+    "minlat": 41.7671918,
+    "minlon": -87.6395023,
+    "maxlat": 41.7688295,
+    "maxlon": -87.6394613
+  },
+  "geometry": [
+    { "lat": 41.7688295, "lon": -87.6395023 },
+    { "lat": 41.7684161, "lon": -87.6394913 },
+    { "lat": 41.7677099, "lon": -87.6394752 },
+    { "lat": 41.7671918, "lon": -87.6394613 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716981,
+  "bounds": {
+    "minlat": 41.7653659,
+    "minlon": -87.6394075,
+    "maxlat": 41.7670060,
+    "maxlon": -87.6393642
+  },
+  "geometry": [
+    { "lat": 41.7653659, "lon": -87.6393642 },
+    { "lat": 41.7658133, "lon": -87.6393706 },
+    { "lat": 41.7664375, "lon": -87.6393853 },
+    { "lat": 41.7670060, "lon": -87.6394075 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716982,
+  "bounds": {
+    "minlat": 41.7652001,
+    "minlon": -87.6393642,
+    "maxlat": 41.7653659,
+    "maxlon": -87.6393616
+  },
+  "geometry": [
+    { "lat": 41.7652001, "lon": -87.6393616 },
+    { "lat": 41.7653659, "lon": -87.6393642 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716983,
+  "bounds": {
+    "minlat": 41.7671924,
+    "minlon": -87.6394376,
+    "maxlat": 41.7688308,
+    "maxlon": -87.6394135
+  },
+  "geometry": [
+    { "lat": 41.7671924, "lon": -87.6394135 },
+    { "lat": 41.7679839, "lon": -87.6394336 },
+    { "lat": 41.7684071, "lon": -87.6394376 },
+    { "lat": 41.7686441, "lon": -87.6394336 },
+    { "lat": 41.7688308, "lon": -87.6394292 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716984,
+  "bounds": {
+    "minlat": 41.7670060,
+    "minlon": -87.6394135,
+    "maxlat": 41.7671924,
+    "maxlon": -87.6394075
+  },
+  "geometry": [
+    { "lat": 41.7670060, "lon": -87.6394075 },
+    { "lat": 41.7671924, "lon": -87.6394135 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716991,
+  "bounds": {
+    "minlat": 41.7635603,
+    "minlon": -87.6393706,
+    "maxlat": 41.7638487,
+    "maxlon": -87.6393510
+  },
+  "geometry": [
+    { "lat": 41.7638487, "lon": -87.6393706 },
+    { "lat": 41.7636657, "lon": -87.6393558 },
+    { "lat": 41.7635603, "lon": -87.6393510 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 57716992,
+  "bounds": {
+    "minlat": 41.7640938,
+    "minlon": -87.6393746,
+    "maxlat": 41.7648551,
+    "maxlon": -87.6393478
+  },
+  "geometry": [
+    { "lat": 41.7648551, "lon": -87.6393478 },
+    { "lat": 41.7646410, "lon": -87.6393505 },
+    { "lat": 41.7642899, "lon": -87.6393719 },
+    { "lat": 41.7640938, "lon": -87.6393746 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 57716995,
+  "bounds": {
+    "minlat": 41.7581796,
+    "minlon": -87.6419187,
+    "maxlat": 41.7582287,
+    "maxlon": -87.6416706
+  },
+  "geometry": [
+    { "lat": 41.7581796, "lon": -87.6419187 },
+    { "lat": 41.7582007, "lon": -87.6418047 },
+    { "lat": 41.7582287, "lon": -87.6416706 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716996,
+  "bounds": {
+    "minlat": 41.7587879,
+    "minlon": -87.6404354,
+    "maxlat": 41.7597283,
+    "maxlon": -87.6396487
+  },
+  "geometry": [
+    { "lat": 41.7587879, "lon": -87.6404354 },
+    { "lat": 41.7588879, "lon": -87.6403053 },
+    { "lat": 41.7589810, "lon": -87.6401994 },
+    { "lat": 41.7590680, "lon": -87.6401095 },
+    { "lat": 41.7591520, "lon": -87.6400291 },
+    { "lat": 41.7592431, "lon": -87.6399486 },
+    { "lat": 41.7593621, "lon": -87.6398561 },
+    { "lat": 41.7594782, "lon": -87.6397796 },
+    { "lat": 41.7595972, "lon": -87.6397085 },
+    { "lat": 41.7597283, "lon": -87.6396487 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716997,
+  "bounds": {
+    "minlat": 41.7587309,
+    "minlon": -87.6405145,
+    "maxlat": 41.7587879,
+    "maxlon": -87.6404354
+  },
+  "geometry": [
+    { "lat": 41.7587309, "lon": -87.6405145 },
+    { "lat": 41.7587879, "lon": -87.6404354 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57716998,
+  "bounds": {
+    "minlat": 41.7599313,
+    "minlon": -87.6395592,
+    "maxlat": 41.7622122,
+    "maxlon": -87.6393156
+  },
+  "geometry": [
+    { "lat": 41.7599313, "lon": -87.6395592 },
+    { "lat": 41.7600604, "lon": -87.6395194 },
+    { "lat": 41.7602255, "lon": -87.6394779 },
+    { "lat": 41.7603955, "lon": -87.6394484 },
+    { "lat": 41.7605906, "lon": -87.6394229 },
+    { "lat": 41.7608117, "lon": -87.6394041 },
+    { "lat": 41.7611798, "lon": -87.6393840 },
+    { "lat": 41.7617610, "lon": -87.6393438 },
+    { "lat": 41.7622122, "lon": -87.6393156 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57717000,
+  "bounds": {
+    "minlat": 41.7597283,
+    "minlon": -87.6396487,
+    "maxlat": 41.7599313,
+    "maxlon": -87.6395592
+  },
+  "geometry": [
+    { "lat": 41.7597283, "lon": -87.6396487 },
+    { "lat": 41.7598353, "lon": -87.6395986 },
+    { "lat": 41.7599313, "lon": -87.6395592 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57717008,
+  "bounds": {
+    "minlat": 41.7578870,
+    "minlon": -87.6568663,
+    "maxlat": 41.7581796,
+    "maxlon": -87.6419187
+  },
+  "geometry": [
+    { "lat": 41.7578870, "lon": -87.6568663 },
+    { "lat": 41.7578968, "lon": -87.6564271 },
+    { "lat": 41.7579235, "lon": -87.6558608 },
+    { "lat": 41.7579335, "lon": -87.6555470 },
+    { "lat": 41.7579526, "lon": -87.6542381 },
+    { "lat": 41.7579896, "lon": -87.6517771 },
+    { "lat": 41.7580276, "lon": -87.6492880 },
+    { "lat": 41.7580656, "lon": -87.6466836 },
+    { "lat": 41.7581066, "lon": -87.6439585 },
+    { "lat": 41.7581266, "lon": -87.6425316 },
+    { "lat": 41.7581346, "lon": -87.6423398 },
+    { "lat": 41.7581536, "lon": -87.6421172 },
+    { "lat": 41.7581796, "lon": -87.6419187 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57717009,
+  "bounds": {
+    "minlat": 41.7582287,
+    "minlon": -87.6416706,
+    "maxlat": 41.7587309,
+    "maxlon": -87.6405145
+  },
+  "geometry": [
+    { "lat": 41.7582287, "lon": -87.6416706 },
+    { "lat": 41.7582687, "lon": -87.6415123 },
+    { "lat": 41.7583157, "lon": -87.6413581 },
+    { "lat": 41.7583667, "lon": -87.6411998 },
+    { "lat": 41.7584247, "lon": -87.6410631 },
+    { "lat": 41.7584968, "lon": -87.6409061 },
+    { "lat": 41.7585808, "lon": -87.6407573 },
+    { "lat": 41.7586478, "lon": -87.6406406 },
+    { "lat": 41.7587309, "lon": -87.6405145 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 57781894,
+  "bounds": {
+    "minlat": 41.7636751,
+    "minlon": -87.6345653,
+    "maxlat": 41.7652696,
+    "maxlon": -87.6339725
+  },
+  "geometry": [
+    { "lat": 41.7652696, "lon": -87.6339725 },
+    { "lat": 41.7643374, "lon": -87.6343132 },
+    { "lat": 41.7636751, "lon": -87.6345653 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781895,
+  "bounds": {
+    "minlat": 41.7652696,
+    "minlon": -87.6339725,
+    "maxlat": 41.7654847,
+    "maxlon": -87.6338947
+  },
+  "geometry": [
+    { "lat": 41.7654847, "lon": -87.6338947 },
+    { "lat": 41.7652696, "lon": -87.6339725 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781896,
+  "bounds": {
+    "minlat": 41.7654847,
+    "minlon": -87.6338947,
+    "maxlat": 41.7670962,
+    "maxlon": -87.6332939
+  },
+  "geometry": [
+    { "lat": 41.7670962, "lon": -87.6332939 },
+    { "lat": 41.7654847, "lon": -87.6338947 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781897,
+  "bounds": {
+    "minlat": 41.7670962,
+    "minlon": -87.6332939,
+    "maxlat": 41.7673042,
+    "maxlon": -87.6332188
+  },
+  "geometry": [
+    { "lat": 41.7673042, "lon": -87.6332188 },
+    { "lat": 41.7670962, "lon": -87.6332939 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781898,
+  "bounds": {
+    "minlat": 41.7673042,
+    "minlon": -87.6332188,
+    "maxlat": 41.7689286,
+    "maxlon": -87.6326126
+  },
+  "geometry": [
+    { "lat": 41.7689286, "lon": -87.6326126 },
+    { "lat": 41.7673042, "lon": -87.6332188 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781899,
+  "bounds": {
+    "minlat": 41.7652696,
+    "minlon": -87.6339175,
+    "maxlat": 41.7654817,
+    "maxlon": -87.6338397
+  },
+  "geometry": [
+    { "lat": 41.7652696, "lon": -87.6339175 },
+    { "lat": 41.7654817, "lon": -87.6338397 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781900,
+  "bounds": {
+    "minlat": 41.7636651,
+    "minlon": -87.6345183,
+    "maxlat": 41.7652696,
+    "maxlon": -87.6339175
+  },
+  "geometry": [
+    { "lat": 41.7636651, "lon": -87.6345183 },
+    { "lat": 41.7644414, "lon": -87.6342220 },
+    { "lat": 41.7652696, "lon": -87.6339175 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781901,
+  "bounds": {
+    "minlat": 41.7634061,
+    "minlon": -87.6346189,
+    "maxlat": 41.7636651,
+    "maxlon": -87.6345183
+  },
+  "geometry": [
+    { "lat": 41.7634061, "lon": -87.6346189 },
+    { "lat": 41.7636651, "lon": -87.6345183 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781902,
+  "bounds": {
+    "minlat": 41.7516959,
+    "minlon": -87.6390072,
+    "maxlat": 41.7634191,
+    "maxlon": -87.6346659
+  },
+  "geometry": [
+    { "lat": 41.7634191, "lon": -87.6346659 },
+    { "lat": 41.7625508, "lon": -87.6350052 },
+    { "lat": 41.7614844, "lon": -87.6354209 },
+    { "lat": 41.7603500, "lon": -87.6358621 },
+    { "lat": 41.7599708, "lon": -87.6360070 },
+    { "lat": 41.7596977, "lon": -87.6361049 },
+    { "lat": 41.7594426, "lon": -87.6361961 },
+    { "lat": 41.7590375, "lon": -87.6363288 },
+    { "lat": 41.7585032, "lon": -87.6364951 },
+    { "lat": 41.7579520, "lon": -87.6366762 },
+    { "lat": 41.7574148, "lon": -87.6368720 },
+    { "lat": 41.7571607, "lon": -87.6369659 },
+    { "lat": 41.7567515, "lon": -87.6371174 },
+    { "lat": 41.7560172, "lon": -87.6373964 },
+    { "lat": 41.7551808, "lon": -87.6377182 },
+    { "lat": 41.7546616, "lon": -87.6379328 },
+    { "lat": 41.7540102, "lon": -87.6381863 },
+    { "lat": 41.7535840, "lon": -87.6383539 },
+    { "lat": 41.7529467, "lon": -87.6385940 },
+    { "lat": 41.7524355, "lon": -87.6387723 },
+    { "lat": 41.7521253, "lon": -87.6388702 },
+    { "lat": 41.7518142, "lon": -87.6389654 },
+    { "lat": 41.7516959, "lon": -87.6390072 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781903,
+  "bounds": {
+    "minlat": 41.7634191,
+    "minlon": -87.6346659,
+    "maxlat": 41.7636751,
+    "maxlon": -87.6345653
+  },
+  "geometry": [
+    { "lat": 41.7636751, "lon": -87.6345653 },
+    { "lat": 41.7634191, "lon": -87.6346659 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781906,
+  "bounds": {
+    "minlat": 41.7673052,
+    "minlon": -87.6331638,
+    "maxlat": 41.7689286,
+    "maxlon": -87.6325603
+  },
+  "geometry": [
+    { "lat": 41.7673052, "lon": -87.6331638 },
+    { "lat": 41.7689286, "lon": -87.6325603 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781908,
+  "bounds": {
+    "minlat": 41.7670912,
+    "minlon": -87.6332430,
+    "maxlat": 41.7673052,
+    "maxlon": -87.6331638
+  },
+  "geometry": [
+    { "lat": 41.7670912, "lon": -87.6332430 },
+    { "lat": 41.7673052, "lon": -87.6331638 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 57781911,
+  "bounds": {
+    "minlat": 41.7654817,
+    "minlon": -87.6338397,
+    "maxlat": 41.7670912,
+    "maxlon": -87.6332430
+  },
+  "geometry": [
+    { "lat": 41.7654817, "lon": -87.6338397 },
+    { "lat": 41.7670912, "lon": -87.6332430 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "old_railway_operator": "CRI&P",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 233574178,
+  "bounds": {
+    "minlat": 41.7578866,
+    "minlon": -87.6569132,
+    "maxlat": 41.7578870,
+    "maxlon": -87.6568663
+  },
+  "geometry": [
+    { "lat": 41.7578866, "lon": -87.6569132 },
+    { "lat": 41.7578870, "lon": -87.6568663 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "freight",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 330307674,
+  "bounds": {
+    "minlat": 41.7575944,
+    "minlon": -87.6621854,
+    "maxlat": 41.7576994,
+    "maxlon": -87.6587576
+  },
+  "geometry": [
+    { "lat": 41.7575944, "lon": -87.6621854 },
+    { "lat": 41.7575954, "lon": -87.6615323 },
+    { "lat": 41.7576034, "lon": -87.6605734 },
+    { "lat": 41.7576144, "lon": -87.6598506 },
+    { "lat": 41.7576254, "lon": -87.6595529 },
+    { "lat": 41.7576414, "lon": -87.6593584 },
+    { "lat": 41.7576581, "lon": -87.6592226 },
+    { "lat": 41.7576804, "lon": -87.6590419 },
+    { "lat": 41.7576924, "lon": -87.6588930 },
+    { "lat": 41.7576994, "lon": -87.6587576 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1321054",
+    "railway": "disused",
+    "railway:traffic_mode": "freight",
+    "service": "spur"
+  }
+},
+{
+  "type": "way",
+  "id": 340721459,
+  "bounds": {
+    "minlat": 41.7502480,
+    "minlon": -87.6394577,
+    "maxlat": 41.7528552,
+    "maxlon": -87.6391893
+  },
+  "geometry": [
+    { "lat": 41.7502480, "lon": -87.6391893 },
+    { "lat": 41.7505701, "lon": -87.6392432 },
+    { "lat": 41.7512734, "lon": -87.6393491 },
+    { "lat": 41.7515556, "lon": -87.6393894 },
+    { "lat": 41.7518447, "lon": -87.6394202 },
+    { "lat": 41.7520648, "lon": -87.6394376 },
+    { "lat": 41.7522839, "lon": -87.6394524 },
+    { "lat": 41.7524850, "lon": -87.6394564 },
+    { "lat": 41.7528552, "lon": -87.6394577 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 340721465,
+  "bounds": {
+    "minlat": 41.7578870,
+    "minlon": -87.6568663,
+    "maxlat": 41.7580906,
+    "maxlon": -87.6419054
+  },
+  "geometry": [
+    { "lat": 41.7580622, "lon": -87.6419054 },
+    { "lat": 41.7580746, "lon": -87.6420461 },
+    { "lat": 41.7580876, "lon": -87.6422674 },
+    { "lat": 41.7580906, "lon": -87.6425490 },
+    { "lat": 41.7580876, "lon": -87.6428574 },
+    { "lat": 41.7580726, "lon": -87.6438512 },
+    { "lat": 41.7580430, "lon": -87.6459177 },
+    { "lat": 41.7580406, "lon": -87.6460493 },
+    { "lat": 41.7580066, "lon": -87.6483855 },
+    { "lat": 41.7579686, "lon": -87.6508612 },
+    { "lat": 41.7579265, "lon": -87.6536507 },
+    { "lat": 41.7578945, "lon": -87.6557481 },
+    { "lat": 41.7578870, "lon": -87.6568663 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 340721467,
+  "bounds": {
+    "minlat": 41.7622122,
+    "minlon": -87.6393156,
+    "maxlat": 41.7630975,
+    "maxlon": -87.6392941
+  },
+  "geometry": [
+    { "lat": 41.7622122, "lon": -87.6393156 },
+    { "lat": 41.7624763, "lon": -87.6392982 },
+    { "lat": 41.7626563, "lon": -87.6392941 },
+    { "lat": 41.7628014, "lon": -87.6392955 },
+    { "lat": 41.7630975, "lon": -87.6393035 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 341498472,
+  "bounds": {
+    "minlat": 41.7578325,
+    "minlon": -87.6599659,
+    "maxlat": 41.7578333,
+    "maxlon": -87.6599083
+  },
+  "geometry": [
+    { "lat": 41.7578333, "lon": -87.6599083 },
+    { "lat": 41.7578325, "lon": -87.6599659 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 764032836,
+  "bounds": {
+    "minlat": 41.7578333,
+    "minlon": -87.6599083,
+    "maxlat": 41.7578515,
+    "maxlon": -87.6586235
+  },
+  "geometry": [
+    { "lat": 41.7578515, "lon": -87.6586235 },
+    { "lat": 41.7578333, "lon": -87.6599083 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 885986002,
+  "bounds": {
+    "minlat": 41.7635610,
+    "minlon": -87.6393478,
+    "maxlat": 41.7648551,
+    "maxlon": -87.6393153
+  },
+  "geometry": [
+    { "lat": 41.7635610, "lon": -87.6393153 },
+    { "lat": 41.7639648, "lon": -87.6393290 },
+    { "lat": 41.7648551, "lon": -87.6393478 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 885986003,
+  "bounds": {
+    "minlat": 41.7648551,
+    "minlon": -87.6393616,
+    "maxlat": 41.7652001,
+    "maxlon": -87.6393478
+  },
+  "geometry": [
+    { "lat": 41.7648551, "lon": -87.6393478 },
+    { "lat": 41.7652001, "lon": -87.6393616 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 885986004,
+  "bounds": {
+    "minlat": 41.7638487,
+    "minlon": -87.6393779,
+    "maxlat": 41.7640938,
+    "maxlon": -87.6393706
+  },
+  "geometry": [
+    { "lat": 41.7640938, "lon": -87.6393746 },
+    { "lat": 41.7639671, "lon": -87.6393779 },
+    { "lat": 41.7638487, "lon": -87.6393706 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 885986005,
+  "bounds": {
+    "minlat": 41.7640938,
+    "minlon": -87.6394076,
+    "maxlat": 41.7651994,
+    "maxlon": -87.6393746
+  },
+  "geometry": [
+    { "lat": 41.7651994, "lon": -87.6394076 },
+    { "lat": 41.7647530, "lon": -87.6393934 },
+    { "lat": 41.7640938, "lon": -87.6393746 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 885986053,
+  "bounds": {
+    "minlat": 41.7528552,
+    "minlon": -87.6394631,
+    "maxlat": 41.7550793,
+    "maxlon": -87.6394577
+  },
+  "geometry": [
+    { "lat": 41.7528552, "lon": -87.6394577 },
+    { "lat": 41.7537126, "lon": -87.6394618 },
+    { "lat": 41.7541098, "lon": -87.6394631 },
+    { "lat": 41.7546671, "lon": -87.6394604 },
+    { "lat": 41.7550793, "lon": -87.6394591 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 996157139,
+  "bounds": {
+    "minlat": 41.7550793,
+    "minlon": -87.6416733,
+    "maxlat": 41.7580226,
+    "maxlon": -87.6394591
+  },
+  "geometry": [
+    { "lat": 41.7550793, "lon": -87.6394591 },
+    { "lat": 41.7556966, "lon": -87.6394618 },
+    { "lat": 41.7558707, "lon": -87.6394658 },
+    { "lat": 41.7560037, "lon": -87.6394712 },
+    { "lat": 41.7561278, "lon": -87.6394859 },
+    { "lat": 41.7562678, "lon": -87.6395154 },
+    { "lat": 41.7564109, "lon": -87.6395610 },
+    { "lat": 41.7565550, "lon": -87.6396187 },
+    { "lat": 41.7566950, "lon": -87.6396871 },
+    { "lat": 41.7568281, "lon": -87.6397689 },
+    { "lat": 41.7569461, "lon": -87.6398480 },
+    { "lat": 41.7570792, "lon": -87.6399553 },
+    { "lat": 41.7572102, "lon": -87.6400747 },
+    { "lat": 41.7573043, "lon": -87.6401699 },
+    { "lat": 41.7574113, "lon": -87.6403000 },
+    { "lat": 41.7575224, "lon": -87.6404461 },
+    { "lat": 41.7576274, "lon": -87.6406044 },
+    { "lat": 41.7577215, "lon": -87.6407693 },
+    { "lat": 41.7578005, "lon": -87.6409370 },
+    { "lat": 41.7578695, "lon": -87.6411127 },
+    { "lat": 41.7579275, "lon": -87.6412870 },
+    { "lat": 41.7579796, "lon": -87.6414748 },
+    { "lat": 41.7580226, "lon": -87.6416733 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 996157140,
+  "bounds": {
+    "minlat": 41.7580226,
+    "minlon": -87.6419054,
+    "maxlat": 41.7580622,
+    "maxlon": -87.6416733
+  },
+  "geometry": [
+    { "lat": 41.7580226, "lon": -87.6416733 },
+    { "lat": 41.7580622, "lon": -87.6419054 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 996157141,
+  "bounds": {
+    "minlat": 41.7491774,
+    "minlon": -87.6416679,
+    "maxlat": 41.7579816,
+    "maxlon": -87.6390699
+  },
+  "geometry": [
+    { "lat": 41.7579816, "lon": -87.6416679 },
+    { "lat": 41.7579345, "lon": -87.6414640 },
+    { "lat": 41.7578815, "lon": -87.6412817 },
+    { "lat": 41.7578005, "lon": -87.6410590 },
+    { "lat": 41.7577215, "lon": -87.6408793 },
+    { "lat": 41.7576464, "lon": -87.6407291 },
+    { "lat": 41.7575584, "lon": -87.6405776 },
+    { "lat": 41.7574533, "lon": -87.6404220 },
+    { "lat": 41.7573653, "lon": -87.6403107 },
+    { "lat": 41.7572453, "lon": -87.6401766 },
+    { "lat": 41.7571172, "lon": -87.6400492 },
+    { "lat": 41.7570021, "lon": -87.6399513 },
+    { "lat": 41.7569031, "lon": -87.6398775 },
+    { "lat": 41.7567941, "lon": -87.6398024 },
+    { "lat": 41.7566610, "lon": -87.6397260 },
+    { "lat": 41.7565500, "lon": -87.6396710 },
+    { "lat": 41.7564269, "lon": -87.6396227 },
+    { "lat": 41.7563259, "lon": -87.6395892 },
+    { "lat": 41.7561958, "lon": -87.6395543 },
+    { "lat": 41.7560897, "lon": -87.6395355 },
+    { "lat": 41.7559587, "lon": -87.6395181 },
+    { "lat": 41.7558316, "lon": -87.6395141 },
+    { "lat": 41.7556896, "lon": -87.6395141 },
+    { "lat": 41.7551773, "lon": -87.6395087 },
+    { "lat": 41.7546531, "lon": -87.6395114 },
+    { "lat": 41.7539067, "lon": -87.6395087 },
+    { "lat": 41.7528162, "lon": -87.6395087 },
+    { "lat": 41.7525031, "lon": -87.6395060 },
+    { "lat": 41.7523130, "lon": -87.6394993 },
+    { "lat": 41.7521279, "lon": -87.6394926 },
+    { "lat": 41.7518657, "lon": -87.6394712 },
+    { "lat": 41.7516836, "lon": -87.6394551 },
+    { "lat": 41.7514895, "lon": -87.6394309 },
+    { "lat": 41.7513285, "lon": -87.6394081 },
+    { "lat": 41.7511023, "lon": -87.6393746 },
+    { "lat": 41.7504430, "lon": -87.6392713 },
+    { "lat": 41.7501528, "lon": -87.6392204 },
+    { "lat": 41.7498767, "lon": -87.6391775 },
+    { "lat": 41.7495305, "lon": -87.6391278 },
+    { "lat": 41.7491774, "lon": -87.6390699 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 996157142,
+  "bounds": {
+    "minlat": 41.7579816,
+    "minlon": -87.6419057,
+    "maxlat": 41.7580227,
+    "maxlon": -87.6416679
+  },
+  "geometry": [
+    { "lat": 41.7580227, "lon": -87.6419057 },
+    { "lat": 41.7579816, "lon": -87.6416679 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "25 mph",
+    "name": "Kenton Line Subdivision",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 996157143,
+  "bounds": {
+    "minlat": 41.7513285,
+    "minlon": -87.6416531,
+    "maxlat": 41.7579365,
+    "maxlon": -87.6394081
+  },
+  "geometry": [
+    { "lat": 41.7579365, "lon": -87.6416531 },
+    { "lat": 41.7578895, "lon": -87.6414520 },
+    { "lat": 41.7578245, "lon": -87.6412454 },
+    { "lat": 41.7577435, "lon": -87.6410255 },
+    { "lat": 41.7576524, "lon": -87.6408297 },
+    { "lat": 41.7575694, "lon": -87.6406741 },
+    { "lat": 41.7574764, "lon": -87.6405333 },
+    { "lat": 41.7573633, "lon": -87.6403818 },
+    { "lat": 41.7572352, "lon": -87.6402356 },
+    { "lat": 41.7571112, "lon": -87.6401122 },
+    { "lat": 41.7569881, "lon": -87.6400049 },
+    { "lat": 41.7568411, "lon": -87.6398949 },
+    { "lat": 41.7567210, "lon": -87.6398172 },
+    { "lat": 41.7565930, "lon": -87.6397528 },
+    { "lat": 41.7564379, "lon": -87.6396871 },
+    { "lat": 41.7563259, "lon": -87.6396455 },
+    { "lat": 41.7562148, "lon": -87.6396173 },
+    { "lat": 41.7560707, "lon": -87.6395905 },
+    { "lat": 41.7559327, "lon": -87.6395744 },
+    { "lat": 41.7558106, "lon": -87.6395664 },
+    { "lat": 41.7556405, "lon": -87.6395624 },
+    { "lat": 41.7551553, "lon": -87.6395597 },
+    { "lat": 41.7544800, "lon": -87.6395597 },
+    { "lat": 41.7535496, "lon": -87.6395583 },
+    { "lat": 41.7529513, "lon": -87.6395583 },
+    { "lat": 41.7524790, "lon": -87.6395543 },
+    { "lat": 41.7523400, "lon": -87.6395503 },
+    { "lat": 41.7522129, "lon": -87.6395409 },
+    { "lat": 41.7520638, "lon": -87.6395235 },
+    { "lat": 41.7518317, "lon": -87.6394913 },
+    { "lat": 41.7515786, "lon": -87.6394524 },
+    { "lat": 41.7513285, "lon": -87.6394081 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "25 mph",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "3",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "service": "siding"
+  }
+},
+{
+  "type": "way",
+  "id": 996157144,
+  "bounds": {
+    "minlat": 41.7579365,
+    "minlon": -87.6419023,
+    "maxlat": 41.7579784,
+    "maxlon": -87.6416531
+  },
+  "geometry": [
+    { "lat": 41.7579784, "lon": -87.6419023 },
+    { "lat": 41.7579365, "lon": -87.6416531 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "25 mph",
+    "old_railway_operator": "BRC",
+    "operator": "Belt Railway of Chicago",
+    "operator:wikidata": "Q816193",
+    "railway": "rail",
+    "railway:track_ref": "3",
+    "railway:traffic_mode": "freight",
+    "reporting_marks": "BRC",
+    "service": "siding"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100103,
+  "bounds": {
+    "minlat": 41.7599368,
+    "minlon": -87.6393183,
+    "maxlat": 41.7622122,
+    "maxlon": -87.6392748
+  },
+  "geometry": [
+    { "lat": 41.7599368, "lon": -87.6392748 },
+    { "lat": 41.7600494, "lon": -87.6392767 },
+    { "lat": 41.7602385, "lon": -87.6392780 },
+    { "lat": 41.7605336, "lon": -87.6392847 },
+    { "lat": 41.7608427, "lon": -87.6392928 },
+    { "lat": 41.7611478, "lon": -87.6393008 },
+    { "lat": 41.7614819, "lon": -87.6393075 },
+    { "lat": 41.7616950, "lon": -87.6393129 },
+    { "lat": 41.7619881, "lon": -87.6393183 },
+    { "lat": 41.7622122, "lon": -87.6393156 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100104,
+  "bounds": {
+    "minlat": 41.7597295,
+    "minlon": -87.6392748,
+    "maxlat": 41.7599368,
+    "maxlon": -87.6392748
+  },
+  "geometry": [
+    { "lat": 41.7597295, "lon": -87.6392748 },
+    { "lat": 41.7599368, "lon": -87.6392748 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100110,
+  "bounds": {
+    "minlat": 41.7630975,
+    "minlon": -87.6393103,
+    "maxlat": 41.7633787,
+    "maxlon": -87.6393035
+  },
+  "geometry": [
+    { "lat": 41.7630975, "lon": -87.6393035 },
+    { "lat": 41.7633787, "lon": -87.6393103 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100111,
+  "bounds": {
+    "minlat": 41.7633787,
+    "minlon": -87.6393153,
+    "maxlat": 41.7635610,
+    "maxlon": -87.6393103
+  },
+  "geometry": [
+    { "lat": 41.7633787, "lon": -87.6393103 },
+    { "lat": 41.7635610, "lon": -87.6393153 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100112,
+  "bounds": {
+    "minlat": 41.7630975,
+    "minlon": -87.6393296,
+    "maxlat": 41.7633783,
+    "maxlon": -87.6393035
+  },
+  "geometry": [
+    { "lat": 41.7633783, "lon": -87.6393296 },
+    { "lat": 41.7632515, "lon": -87.6393129 },
+    { "lat": 41.7630975, "lon": -87.6393035 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100113,
+  "bounds": {
+    "minlat": 41.7633783,
+    "minlon": -87.6393510,
+    "maxlat": 41.7635603,
+    "maxlon": -87.6393296
+  },
+  "geometry": [
+    { "lat": 41.7635603, "lon": -87.6393510 },
+    { "lat": 41.7633783, "lon": -87.6393296 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100114,
+  "bounds": {
+    "minlat": 41.7635600,
+    "minlon": -87.6393706,
+    "maxlat": 41.7638487,
+    "maxlon": -87.6393671
+  },
+  "geometry": [
+    { "lat": 41.7638487, "lon": -87.6393706 },
+    { "lat": 41.7635600, "lon": -87.6393671 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100115,
+  "bounds": {
+    "minlat": 41.7633777,
+    "minlon": -87.6393671,
+    "maxlat": 41.7635600,
+    "maxlon": -87.6393620
+  },
+  "geometry": [
+    { "lat": 41.7635600, "lon": -87.6393671 },
+    { "lat": 41.7633777, "lon": -87.6393620 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "maxspeed": "79 mph",
+    "maxspeed:freight": "40 mph",
+    "name": "Southwest Sub District",
+    "operator": "Metra",
+    "operator:freight": "Norfolk Southern Railway",
+    "operator:wikidata": "Q1814208",
+    "owner": "Norfolk Southern Railway",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:ctc": "yes",
+    "railway:etms": "yes",
+    "railway:preferred_direction": "both",
+    "railway:ptc": "yes",
+    "railway:radio": "US:AAR",
+    "railway:track_class": "4",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "ref": "SWS",
+    "reporting_marks": "NIRC;METX;NS",
+    "usage": "main",
+    "workrules": "US:GCOR"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100122,
+  "bounds": {
+    "minlat": 41.7639780,
+    "minlon": -87.6394910,
+    "maxlat": 41.7651986,
+    "maxlon": -87.6394525
+  },
+  "geometry": [
+    { "lat": 41.7651986, "lon": -87.6394589 },
+    { "lat": 41.7650667, "lon": -87.6394758 },
+    { "lat": 41.7649692, "lon": -87.6394910 },
+    { "lat": 41.7648603, "lon": -87.6394863 },
+    { "lat": 41.7647158, "lon": -87.6394630 },
+    { "lat": 41.7644641, "lon": -87.6394525 },
+    { "lat": 41.7641680, "lon": -87.6394642 },
+    { "lat": 41.7639780, "lon": -87.6394718 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "track",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100123,
+  "bounds": {
+    "minlat": 41.7651986,
+    "minlon": -87.6394607,
+    "maxlat": 41.7653644,
+    "maxlon": -87.6394589
+  },
+  "geometry": [
+    { "lat": 41.7653644, "lon": -87.6394607 },
+    { "lat": 41.7651986, "lon": -87.6394589 }
+  ],
+  "tags": {
+    "access": "private",
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "highway": "track",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100124,
+  "bounds": {
+    "minlat": 41.7651979,
+    "minlon": -87.6395084,
+    "maxlat": 41.7653636,
+    "maxlon": -87.6395040
+  },
+  "geometry": [
+    { "lat": 41.7653636, "lon": -87.6395084 },
+    { "lat": 41.7651979, "lon": -87.6395040 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100125,
+  "bounds": {
+    "minlat": 41.7651971,
+    "minlon": -87.6395553,
+    "maxlat": 41.7653629,
+    "maxlon": -87.6395501
+  },
+  "geometry": [
+    { "lat": 41.7653629, "lon": -87.6395553 },
+    { "lat": 41.7651971, "lon": -87.6395501 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100132,
+  "bounds": {
+    "minlat": 41.7653644,
+    "minlon": -87.6395029,
+    "maxlat": 41.7670046,
+    "maxlon": -87.6394607
+  },
+  "geometry": [
+    { "lat": 41.7670046, "lon": -87.6395029 },
+    { "lat": 41.7657634, "lon": -87.6394840 },
+    { "lat": 41.7653644, "lon": -87.6394607 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "track",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100133,
+  "bounds": {
+    "minlat": 41.7670046,
+    "minlon": -87.6395080,
+    "maxlat": 41.7671911,
+    "maxlon": -87.6395029
+  },
+  "geometry": [
+    { "lat": 41.7671911, "lon": -87.6395080 },
+    { "lat": 41.7670046, "lon": -87.6395029 }
+  ],
+  "tags": {
+    "access": "private",
+    "bridge": "yes",
+    "highway": "track",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100134,
+  "bounds": {
+    "minlat": 41.7670040,
+    "minlon": -87.6395567,
+    "maxlat": 41.7671904,
+    "maxlon": -87.6395507
+  },
+  "geometry": [
+    { "lat": 41.7671904, "lon": -87.6395567 },
+    { "lat": 41.7670040, "lon": -87.6395507 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100135,
+  "bounds": {
+    "minlat": 41.7670033,
+    "minlon": -87.6396055,
+    "maxlat": 41.7671898,
+    "maxlon": -87.6396026
+  },
+  "geometry": [
+    { "lat": 41.7671898, "lon": -87.6396055 },
+    { "lat": 41.7670033, "lon": -87.6396026 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+},
+{
+  "type": "way",
+  "id": 1564100144,
+  "bounds": {
+    "minlat": 41.7671911,
+    "minlon": -87.6395493,
+    "maxlat": 41.7688289,
+    "maxlon": -87.6395080
+  },
+  "geometry": [
+    { "lat": 41.7688289, "lon": -87.6395493 },
+    { "lat": 41.7683418, "lon": -87.6395459 },
+    { "lat": 41.7679569, "lon": -87.6395307 },
+    { "lat": 41.7671911, "lon": -87.6395080 }
+  ],
+  "tags": {
+    "access": "private",
+    "highway": "track",
+    "layer": "1",
+    "operator:wikidata": "Q1814208",
+    "railway": "abandoned"
+  }
+}
+
+  ]
+}
+

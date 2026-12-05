@@ -1,0 +1,13 @@
+# Forest Hill Flyover (CREATE P3): sources
+
+| File | URL | Author / publisher | License | Date | Shows | Taken from it |
+|---|---|---|---|---|---|---|
+| private/eric-allix-rogers-2026-11-27.webp (+ .jpg, 1600 px) | https://bsky.app/profile/ericallixrogers.com/post/3n3d7cgssys2m | Eric Allix Rogers | Blanket permission to Steven; not an open license, so kept in private/ | 2026-11-27 | Ground level beside the viaduct: plate girders on two-column bents with caps, a massive rectangular pier, riprap and a gravel access road | Two-column bents, cap beams, solid wall piers, girder fascia with stiffeners, handrail, riprap |
+| private/benesch-forest-hill-flyover.jpg | https://www.benesch.com/wp-content/uploads/2025/12/forest-hill-flyover.jpg | Benesch | News/press photo (private/) | 2025-12 | Aerial: double-track viaduct with a CSX train, ground tracks either side, modular wall approach | Double track, deck edges, grey steel, wall approach |
+| private/75cip-2025-10-23-update.pdf, private/75cip-2025-06-10-update.pdf (+ extracted oct-007/008.jpg) | https://75thcip.org/files/upload/document_library/20251023_75thStCIP_QuarterlyConstructionUpdate.pdf ; .../20250610_75thStCIP_Q2_ConstructionUpdate.pdf | 75th St CIP (CREATE partners) | Public document | 2025-06, 2025-10 | Construction stats (modular retaining wall pieces, 288 drilled shafts, 25.7M lb structural steel); photos of the precast modular wall and an aerial looking north along the flyover | Modular precast retaining walls on the approaches, panel rhythm; layout along the corridor |
+| (web text) | https://www.benesch.com/forest-hill-flyover-completion-marks-major-milestone-for-create-program/ ; https://www.createprogram.org/create-partners-celebrate-completion-of-forest-hill-flyover-the-largest-project-in-program-history/ | Benesch; CREATE | | 2025-11 / 2026-01 | "carries north-south rail traffic over the east-west tracks"; CSX-led; complete 2025-11-14 | That the flyover carries CSX over BRC/Metra/NS |
+| (own plot) t1 profile | 2022 Cook County LiDAR DTM/DSM, ISGS (Elevation/IL_Cook_DTM_2022, IL_Cook_DSM_2022) | ISGS | Public | spring 2022 | The pre-flyover CSX bed along the corridor; ground 185.8 m at the junction | y = 0 datum; approach end heights. Deck heights NOT measurable (LiDAR predates construction) |
+| (data) | OpenStreetMap via cli/overpass.php | OSM contributors | ODbL | 2026-12-03 | Every track's line, the bridge=yes extent (41.75569-41.76199) | All alignments; viaduct extent |
+
+Tried and not available on 2026-12-03: CookOrtho2025 (server error 500.37), USGS and USDA NAIP image services (timed out). Trains.com returned 403.
+Not used: Google Maps/Street View, Nearmap, Mapillary, the 2014 75th St CIP environmental documents (FEIS, exhibits).

@@ -46,6 +46,18 @@
 //     stair" at the north-west. The volumes' extents are scaled off the elevations (2.65 px/ft at 140 dpi): the
 //     39 ft tier 19 to 122 m from the west end and 31 to 114 m from the north end; the hall 31.5 to 105.5 m and 37 to
 //     108 m; the east block (66 ft) 105.5 to 122.5 m.
+//     Refined 2026-12-03 to the four elevations (the east one, page 32, added) and BrickVisual's two exterior
+//     renderings for RIOS (September 2026, published by the Sun-Times; refs/project-1901/private/), the latest
+//     sources. Measured off the elevations (0.115-0.118 m a pixel): the east lobby's glass 7.5 to 14.4 m up (the
+//     model runs it from the terrace, 5.8 m) and 43.5 m wide, centred on the main doors' recess; the hall's top
+//     74 ft at its north and south walls, 78'-6" over the middle half (a hipped top, east elevation); the loading
+//     dock's two coiling doors, the first and third bays from Damen Ave on Adams St; the east block's cantilever to
+//     about 3.5 m from the base's east wall (south elevation). From the renderings (not dimensioned): the main front
+//     faces east onto the plaza south of the arena; the glass sits back under a lit soffit; the black marquee band
+//     ("CHICAGO LOVES MUSIC") over the red main doors; "MUSIC HALL" in white letters above the glass's south end;
+//     the front's top arches about 1 m and its wings sweep down to about 15.5 m at the ends (the April elevations
+//     show plain steps there: the renderings, later, are followed); a perforated black guard round the terrace; the
+//     cladding a patchwork of bronze panels, perforated and embossed.
 //   - The West Garage: the September 2026 site plan and landscape roof plan (parking on the roof), 88 x 103 m; RIOS's
 //     sections and renderings (rev. 04.21.2026): level P2 18'-10", roof 29', building height low 42', high 47' (the
 //     dark green stair and lift core on the south side); retail storefronts under a deep dark-brick band, an open
@@ -70,8 +82,11 @@
 //     (drawn by the film itself) for the path between them and the notch in the south forecourt. The plan shows about
 //     21 m between the garage and the arena where the model has 9 to 13 m (the garage placed from Damen Ave as on the
 //     plan, the arena as OpenStreetMap has it): not settled.
-//   Assumed: the Music Hall's north-south extents where no elevation dimensions them (the east block), its chamfered
-//   corners (the west elevation shows shoulders; 7 m), which roofs are planted, the stair as ten plain steps; the
+//   Assumed: the Music Hall's north-south extents where no elevation dimensions them (the east block), which roofs are
+//   planted, the stair as ten plain steps with a stepped bed beside it; the roofs' pale grey membrane (no source shows
+//   them); the rooftop equipment screens' places and sizes; the wings' flare (shape and 15.5 m ends, from the
+//   renderings' perspective); the letters' and the marquee's sizes; the panels' sizes and tones; the guard's height
+//   (1.1 m); the soffit's depth (3 m); the canopy over the entry recess (4.4 m to the terrace); the
 //   garage's bay width (8.8 m), its cores' plan sizes and the roof's stall lines; the United Center's window bays
 //   (20 m apart), its doors, and the signs' sizes; no trees, people or cars. The film's ground is flat. On the ground:
 //   the sidewalks' widths (they reach to the film's curbs, and its streets are narrower than the real ones); every
@@ -79,7 +94,8 @@
 //   the site); the West Park as four lawns and a walk; the grove east of the Music Hall as three beds; the planting
 //   strips along the curbs (14 m long, 5 m apart) standing in for the plan's street trees.
 //   Reference images: refs/project-1901/SOURCES.md
-//   Size: 2,136 triangles, 27 materials (one mesh per material; canvas textures of 1024 px at most).
+//   Size: 2,483 triangles, 35 materials (one mesh per material; canvas textures of 1024 px at most). Before the Music
+//   Hall's refinement (2026-12-03): 2,136 and 27.
 //
 //   import * as THREE from "three";
 //   import { buildProject1901, project1901Site } from "./project-1901.js";
@@ -200,19 +216,78 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
     } },
     // the Music Hall
     mhframe: { w: 10, h: 5.8, fit: true, full: true, paint: (c) => {   // a brick-clad precast frame round a storefront
-      c.fillStyle = "#c08a6c"; c.fillRect(0, 0, 10, 5.8); courses(c, 10, 5.8, 0.3, "rgba(120,70,50,0.25)");
+      c.fillStyle = "#b27a5e"; c.fillRect(0, 0, 10, 5.8); courses(c, 10, 5.8, 0.3, "rgba(120,70,50,0.25)");
       c.fillStyle = "#2a2d31"; c.fillRect(0.55, 0, 8.9, 4.7); c.fillStyle = "#3d4a55"; c.fillRect(0.55, 2.6, 8.9, 2.1);
       c.fillStyle = "rgba(230,180,110,0.22)"; c.fillRect(0.55, 0.2, 8.9, 2.3);
       c.fillStyle = "#17181a"; for (let x = 0.55; x <= 9.46; x += 1.483) c.fillRect(x - 0.04, 0, 0.08, 4.7); c.fillRect(0.55, 2.6, 8.9, 0.08);
     } },
-    mhbrick: { w: 4, h: 4, paint: (c) => { c.fillStyle = "#a5664c"; c.fillRect(0, 0, 4, 4); courses(c, 4, 4, 0.25, "rgba(90,45,30,0.3)"); } },
+    mhbrick: { w: 4, h: 4, paint: (c) => { c.fillStyle = "#9a5f47"; c.fillRect(0, 0, 4, 4); courses(c, 4, 4, 0.25, "rgba(90,45,30,0.3)"); } },
     mhribs: { w: 4, h: 5.8, full: true, paint: (c) => {              // the perforated metal screen: upright ribs
       for (let x = 0, i = 0; x < 4; x += 0.25, i++) { c.fillStyle = i % 2 ? "#5e3524" : "#7b4a33"; c.fillRect(x, 0, 0.26, 5.8); }
       c.fillStyle = "#4a2a1d"; c.fillRect(0, 5.5, 4, 0.3);
     } },
-    mhmetal: { w: 9, h: 6, paint: (c) => metal(c, "#6b4a3b", 1) },   // metal panel cladding
-    mhdark: { w: 9, h: 6, paint: (c) => metal(c, "#4d382d", 2) },    // embossed metal panel cladding, darker in the drawings
-    mhroof: { w: 8, h: 8, paint: (c) => { c.fillStyle = "#5b5550"; c.fillRect(0, 0, 8, 8); c.fillStyle = "#544e49"; c.fillRect(0, 0, 8, 0.12); c.fillRect(0, 0, 0.12, 8); } },
+    /*
+     * The upper volumes' cladding, as RIOS's elevations and BrickVisual's renderings show it: a patchwork of bronze-brown
+     * metal panels in rows 3 m tall, some perforated (a fine grid of holes that glows when lit), some embossed (ribs).
+     */
+    mhpanel: { w: 24, h: 12, px: [1024, 512], paint: (c) => {
+      const tones = ["#5d4130", "#573c2c", "#624533", "#523829", "#5a3f2f", "#604331"];
+      c.fillStyle = "#4e3426"; c.fillRect(0, 0, 24, 12);
+      let s = 1;
+      for (let y = 0; y < 12; y += 3) {
+        for (let x = 0; x < 24;) {
+          const w = Math.min(24 - x, 3 + Math.floor(hash(s * 1.7) * 4) * 1.5); s++;
+          c.fillStyle = tones[Math.floor(hash(s * 2.3) * tones.length)]; c.fillRect(x, y, w, 3);
+          if (hash(s * 3.1) < 0.4) { c.fillStyle = "rgba(0,0,0,0.09)"; for (let k = 0.15; k < 3; k += 0.3) c.fillRect(x, y + k, w, 0.12); }   // embossed
+          else {                                                    // perforated
+            c.fillStyle = "rgba(235,170,110,0.10)";
+            for (let yy = y + 0.12, r = 0; yy < y + 3; yy += 0.24, r++) for (let xx = x + 0.08 + (r % 2) * 0.12; xx < x + w; xx += 0.24) c.fillRect(xx, yy, 0.08, 0.08);
+          }
+          c.fillStyle = "rgba(15,8,5,0.6)"; c.fillRect(x, y, 0.06, 3);
+          x += w;
+        }
+        c.fillStyle = "rgba(15,8,5,0.6)"; c.fillRect(0, y, 24, 0.06);
+      }
+    } },
+    mhroofm: { w: 12, h: 12, paint: (c) => {                         // a pale grey membrane roof (assumed), its sheets' seams
+      c.fillStyle = "#a6a49f"; c.fillRect(0, 0, 12, 12);
+      for (let k = 0; k < 4; k++) { c.fillStyle = `rgba(0,0,0,${(0.02 + 0.03 * hash(k + 9.1)).toFixed(3)})`; c.fillRect(k * 3, 0, 3, 12); }
+      c.fillStyle = "rgba(60,60,58,0.35)"; for (let x = 0; x < 12; x += 3) c.fillRect(x, 0, 0.06, 12);
+      c.fillStyle = "#8e8c88"; c.fillRect(5.7, 5.7, 0.6, 0.6);         // a drain
+    } },
+    mhglass: { w: 6, h: 8.6, fit: true, full: true, paint: (c) => {  // the east lobby's curtain wall, terrace to soffit
+      const g = c.createLinearGradient(0, 0, 0, 8.6); g.addColorStop(0, "#6b5a48"); g.addColorStop(0.4, "#43494d"); g.addColorStop(1, "#2f3a42");
+      c.fillStyle = g; c.fillRect(0, 0, 6, 8.6);
+      c.fillStyle = "rgba(255,214,150,0.3)"; c.fillRect(0, 0.15, 6, 2.8);   // the lit lobby
+      c.fillStyle = "rgba(255,230,180,0.25)"; c.fillRect(0, 4.1, 6, 2.2);    // the balcony level's lobby
+      c.fillStyle = "#2a2724"; c.fillRect(0, 3.5, 6, 0.4);                    // its slab edge
+      c.fillStyle = "rgba(25,25,26,0.7)"; c.fillRect(0, 1.0, 6, 0.06); c.fillRect(0, 4.9, 6, 0.06);   // the railings inside
+      c.fillStyle = "#1c1c1e"; for (const x of [0, 1.5, 3, 4.5]) c.fillRect(x, 0, 0.09, 8.6); c.fillRect(0, 8.45, 6, 0.15);
+    } },
+    mhsoffit: { w: 3, h: 3, paint: (c) => {                          // the lit soffit over the lobby and the entry
+      c.fillStyle = "#b8946e"; c.fillRect(0, 0, 3, 3); c.fillStyle = "#fff1cf"; c.beginPath(); c.arc(1.5, 1.5, 0.16, 0, 7); c.fill();
+    } },
+    mhentry: { w: 25.7, h: 4.4, px: [1024, 192], fit: true, full: true, paint: (c) => {   // the main doors, under the marquee
+      c.fillStyle = "#9a5f47"; c.fillRect(0, 0, 25.7, 4.4); courses(c, 25.7, 4.4, 0.25, "rgba(90,45,30,0.3)");
+      c.fillStyle = "#2b2f33"; c.fillRect(1.2, 0, 23.3, 4.0); c.fillStyle = "rgba(255,200,140,0.28)"; c.fillRect(1.2, 0.1, 23.3, 2.7);
+      c.fillStyle = "#a8262b"; c.fillRect(9.5, 0, 6.7, 2.6);           // the red doors
+      c.fillStyle = "#151515"; for (const x of [4.6, 5.8, 7.0, 17.8, 19.0, 20.2]) c.fillRect(x, 2.75, 0.9, 0.45);   // ticket windows' signs
+      c.fillStyle = "#121314"; for (let x = 1.2; x <= 24.6; x += 1.554) c.fillRect(x - 0.04, 0, 0.08, 4.0); c.fillRect(1.2, 2.6, 23.3, 0.07);
+    } },
+    mhdock: { w: 9.5, h: 5.8, fit: true, full: true, paint: (c) => {  // the loading dock on Adams St: a coiling door in a brick frame
+      c.fillStyle = "#b27a5e"; c.fillRect(0, 0, 9.5, 5.8); courses(c, 9.5, 5.8, 0.3, "rgba(120,70,50,0.25)");
+      c.fillStyle = "#6c6e70"; c.fillRect(0.6, 0, 8.3, 4.6); c.fillStyle = "rgba(0,0,0,0.25)"; for (let y = 0.1; y < 4.6; y += 0.16) c.fillRect(0.6, y, 8.3, 0.05);
+      c.fillStyle = "#3a3b3d"; c.fillRect(0.6, 4.45, 8.3, 0.15);
+    } },
+    mhrail: { w: 2, h: 1.1, px: [256, 128], full: true, paint: (c) => {   // the terrace's perforated black metal guard
+      c.fillStyle = "#1c1a19"; c.fillRect(0, 0, 2, 1.1);
+      c.fillStyle = "rgba(150,140,128,0.5)"; for (let y = 0.06; y < 1.0; y += 0.1) for (let x = 0.03; x < 2; x += 0.1) c.fillRect(x, y, 0.045, 0.045);
+      c.fillStyle = "#2c2927"; c.fillRect(0, 1.03, 2, 0.07);
+    } },
+    mhscreen: { w: 3, h: 2.4, full: true, paint: (c) => {             // louvered screens round the rooftop equipment
+      c.fillStyle = "#5f6163"; c.fillRect(0, 0, 3, 2.4); c.fillStyle = "rgba(0,0,0,0.3)"; for (let y = 0.1; y < 2.4; y += 0.2) c.fillRect(0, y, 3, 0.07);
+      c.fillStyle = "rgba(0,0,0,0.4)"; c.fillRect(0, 0, 0.08, 2.4);
+    } },
     paver: { w: 8, h: 8, paint: (c) => { c.fillStyle = "#b5b1a7"; c.fillRect(0, 0, 8, 8); c.fillStyle = "#a5a197"; for (let k = 0; k < 8; k++) { c.fillRect(k, 0, 0.05, 8); c.fillRect(0, k, 8, 0.05); } } },
     sedum: { w: 8, h: 8, paint: (c) => {
       c.fillStyle = "#668a4a"; c.fillRect(0, 0, 8, 8);
@@ -243,16 +318,6 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
     walk: { w: 6, h: 6, paint: (c) => { c.fillStyle = "#c4c1b8"; c.fillRect(0, 0, 6, 6); c.fillStyle = "#b2afa6"; for (let k = 0; k < 6; k += 1.5) { c.fillRect(k, 0, 0.05, 6); c.fillRect(0, k, 6, 0.05); } } },
     lawn: { w: 8, h: 8, paint: (c) => { c.fillStyle = "#7fa56a"; c.fillRect(0, 0, 8, 8); c.fillStyle = "rgba(255,255,255,0.05)"; for (let k = 0; k < 8; k += 2) c.fillRect(k, 0, 1, 8); } },
   };
-  function metal(c, base, s) {                                     // panels 3 m x 2 m, each a little off the next
-    c.fillStyle = base; c.fillRect(0, 0, 9, 6);
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 3; j++) {
-      c.fillStyle = `rgba(${hash(s + i * 3 + j + 0.5) < 0.5 ? "255,220,190" : "0,0,0"},${(0.006 + 0.014 * hash(s * 5 + i + j * 7.3)).toFixed(3)})`;
-      c.fillRect(i * 3, j * 2, 3, 2);
-    }
-    c.fillStyle = "rgba(20,10,8,0.55)";
-    for (let x = 0; x < 9; x += 3) c.fillRect(x, 0, 0.06, 6);
-    for (let y = 0; y < 6; y += 2) c.fillRect(0, y, 9, 0.06);
-  }
   const tileTexture = (T) => {
     const [pw, ph] = T.px || [256, 256], cv = document.createElement("canvas");
     cv.width = pw; cv.height = ph;
@@ -282,6 +347,7 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
       const b = r[(i + 1) % r.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
       if (len < 0.05) return;
       let s = typeof side === "function" ? side(a, b, i) : side;
+      if (s == null) { run += len; return; }                       // (a gap: no wall on this side)
       if (typeof s === "string") s = { k: s };
       const T = TILES[s.k], k = lit((b[1] - a[1]) / len, -(b[0] - a[0]) / len), lo = tint.map((v) => v * k * grad), hi = tint.map((v) => v * k);
       const u0 = s.u0 ?? (T.fit ? 0 : run / T.w), u1 = s.u1 ?? (T.fit ? Math.max(1, Math.round(len / T.w)) : (run + len) / T.w);
@@ -373,26 +439,110 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
   {
     // the base: OpenStreetMap's outline, clockwise from the north-west corner, with the walls' finishes off the four
     // elevations (f: frames with storefronts, b: brick infill, r: the perforated metal screen)
+    /*
+     * Refined 2026-12-03 to RIOS's elevations (rev. 04.21.2026, all four) and BrickVisual's renderings for RIOS
+     * (September 2026: the east front at night, the view from the terrace): the main front faces east, onto the plaza
+     * south of the arena, with a glazed lobby at the balcony level under a deep lit soffit, the marquee over the main
+     * doors, "MUSIC HALL" in white letters by the glass, and wings whose tops sweep down to the sides. The base is
+     * brick-clad precast with storefronts, a perforated metal screen, and the loading dock's two coiling doors on Adams
+     * St; a terrace with a perforated black guard runs round its roof; the upper volumes are a patchwork of bronze metal
+     * panels, perforated and embossed.
+     *
+     * The base: OpenStreetMap's outline, clockwise from the north-west corner, with the walls' finishes off the four
+     * elevations (f: frames with storefronts, b: brick infill, r: the perforated metal screen, d: a coiling door at the
+     * loading dock, e: the main doors in the east recess). South elevation, scaled at 0.1176 m a pixel: the coiling
+     * doors are the first and third bays from Damen Ave.
+     */
     const BASE = [[-4632.6, -1774.7, "f"], [-4614.8, -1775.0, "b"], [-4614.6, -1766.8, "b"], [-4609.0, -1767.0, "b"], [-4604.3, -1764.7, "b"],
       [-4601.8, -1760.8, "b"], [-4601.7, -1755.9, "f"], [-4582.5, -1756.4, "r"], [-4538.5, -1757.4, "f"], [-4499.5, -1758.3, "f"], [-4498.7, -1722.9, "b"],
-      [-4507.8, -1722.7, "b"], [-4507.2, -1697.0, "b"], [-4498.4, -1697.3, "f"], [-4497.6, -1659.3, "f"], [-4527.9, -1658.6, "r"], [-4576.4, -1657.6, "f"],
-      [-4629.9, -1656.4, "f"], [-4630.6, -1678.1, "b"], [-4631.6, -1726.4, "f"]];
-    const KEY = { f: "mhframe", b: "mhbrick", r: "mhribs" }, base = BASE.map(([x, z]) => [x, z]);
+      [-4507.8, -1722.7, "e"], [-4507.2, -1697.0, "b"], [-4498.4, -1697.3, "f"], [-4497.6, -1659.3, "f"], [-4527.9, -1658.6, "r"], [-4576.4, -1657.6, "f"],
+      [-4603.4, -1657.0, "d"], [-4613.4, -1656.8, "f"], [-4622.9, -1656.6, "d"], [-4629.9, -1656.4, "f"], [-4630.6, -1678.1, "b"], [-4631.6, -1726.4, "f"]];
+    const KEY = { f: "mhframe", b: "mhbrick", r: "mhribs", d: "mhdock", e: "mhentry" }, base = BASE.map(([x, z]) => [x, z]);
     wall(base, 0, MH.base, (a, b, i) => KEY[BASE[i][2]]);
     cap(base, MH.base, "paver");
-    // the terrace's planting, along the north and west edges, and the pavilion on it
+    /*
+     * The terrace's guard, round the base's roof: none where the feature stair arrives (the base's wall at x -4601.7)
+     * or round the entry's recess, which the marquee's canopy bridges (the guard runs along its front instead).
+     */
+    const inRecess = (p) => p[0] > -4508.5 && p[0] < -4498 && p[1] > -1723.5 && p[1] < -1696.5;
+    wall(base, MH.base, MH.base + 1.1, (a, b) => ((Math.abs(a[0] + 4601.75) < 0.3 && Math.abs(b[0] + 4601.75) < 0.3) || (inRecess(a) && inRecess(b)) ? null : "mhrail"));
+    const shade3 = (nx, ny, nz) => 0.74 + 0.34 * Math.max(0, nx * SUN.x + ny * SUN.y + nz * SUN.z), tone = (s) => [s, s, s];
+    // one upright face from A to B ([x, z]), y0 to y1, in tile k, with its shade
+    const face = (k, A, B, y0, y1, s) => {
+      const T = TILES[k], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u1 = T.fit ? Math.max(1, Math.round(L / T.w)) : L / T.w;
+      const v0 = T.full ? 0 : y0 / T.h, v1 = T.full ? 1 : y1 / T.h, lo = tone(s * 0.92), hi = tone(s);
+      quad(k, [A[0], y0, A[1]], [B[0], y0, B[1]], [B[0], y1, B[1]], [A[0], y1, A[1]], lo, hi, 0, u1, v0, v0, v1, v1);
+    };
+    /*
+     * A volume run west to east from x0 to x1, standing on y0, its top following `prof` ([z, y] from north to south):
+     * its top in topKey(i) between points i and i + 1 (a roof key is mapped in plan, the cladding by height), its ends
+     * and sides in `side`; foot(z, east) is where an end wall starts (higher over the east lobby's glass).
+     */
+    const prism = (x0, x1, y0, prof, topKey, side, foot = () => y0) => {
+      const S = TILES[side];
+      for (let i = 0; i + 1 < prof.length; i++) {
+        const [za, ha] = prof[i], [zb, hb] = prof[i + 1], dz = zb - za, dh = hb - ha, L = Math.hypot(dz, dh);
+        const k = topKey(i), T = TILES[k], c = tone(shade3(0, dz / L, -dh / L)), v = (z, h) => (k === side ? h / T.h : z / T.h);
+        quad(k, [x0, ha, za], [x1, ha, za], [x1, hb, zb], [x0, hb, zb], c, c, x0 / T.w, x1 / T.w, v(za, ha), v(za, ha), v(zb, hb), v(zb, hb));
+        for (const [x, nx, east] of [[x0, -1, false], [x1, 1, true]]) {
+          const yb = foot((za + zb) / 2, east), s = lit(nx, 0);
+          if (Math.max(ha, hb) <= yb) continue;
+          quad(side, [x, yb, za], [x, yb, zb], [x, hb, zb], [x, ha, za], tone(s * 0.92), tone(s), za / S.w, zb / S.w, yb / S.h, yb / S.h, hb / S.h, ha / S.h);
+        }
+      }
+      const [zn, hn] = prof[0], [zs, hs] = prof[prof.length - 1];
+      face(side, [x0, zn], [x1, zn], y0, hn, lit(0, -1));
+      face(side, [x0, zs], [x1, zs], y0, hs, lit(0, 1));
+    };
+    // the terrace's planting along the north and west edges (and the south-west corner), and the pavilion on it
     box(-4598, -4514, -1755.5, -1747, MH.base, MH.base + 0.35, "sedum", "sedum");
     box(-4630.5, -4617.5, -1744, -1672, MH.base, MH.base + 0.35, "sedum", "sedum");
-    box(-4629, -4619, -1756, -1747, MH.base, 11.6, "mhdark", "mhroof");
-    // the landscape feature stair, up from the plaza on Monroe St to the terrace, rising to the west
-    for (let i = 0; i < 10; i++) box(-4601.7 + i * 1.9, -4601.7 + (i + 1) * 1.9, -1766.5, -1756.6, 0, MH.base * (10 - i) / 10, "paver", "paver");
-    // the tier at the balcony level, the hall, and the east block
-    box(-4614, -4510.5, -1743.6, -1661.4, MH.base, MH.tier, "mhmetal", "mhroof");
+    box(-4629.5, -4615, -1661.5, -1657.8, MH.base, MH.base + 0.35, "sedum", "sedum");
+    box(-4629, -4619, -1756, -1747, MH.base, 11.6, "mhpanel", "mhroofm");
+    // the landscape feature stair, up from the plaza on Monroe St to the terrace, rising to the west, with a bed beside it
+    for (let i = 0; i < 10; i++) box(-4601.7 + i * 1.9, -4601.7 + (i + 1) * 1.9, -1766.5, -1759.6, 0, MH.base * (10 - i) / 10, "paver", "paver");
+    for (let i = 0; i < 5; i++) box(-4601.7 + i * 3.8, -4601.7 + (i + 1) * 3.8, -1759.6, -1756.6, 0, MH.base * (5 - i) / 5 + 0.4, "walk", "sedum");
+    // the tier at the balcony level (39 ft) and its planted strip
+    box(-4614, -4527.5, -1743.6, -1661.4, MH.base, MH.tier, "mhpanel", "mhroofm");
     box(-4612.5, -4603.5, -1740, -1665, MH.tier, MH.tier + 0.3, "sedum", "sedum");
-    const hall = oct(-4601.5, -4527.5, -1737.9, -1667.2, 7);
-    wall(hall, MH.tier, MH.hall, (a, b, i) => (i % 2 ? "mhdark" : "mhmetal"));
-    cap(hall, MH.hall - 0.4, "mhroof");
-    box(-4527.5, -4510.5, -1740, -1668, MH.tier, MH.east, "mhdark", "mhroof");
+    /*
+     * The hall (78'-6"): on the east elevation its top rises from about 74 ft at the north and south walls to 78'-6"
+     * over the middle half; the plain walls of the south and north elevations stand straight up from the tier.
+     */
+    const HZ = [-1737.9, -1667.2], hallProf = [];
+    for (let k = 0; k <= 10; k++) {
+      const z = HZ[0] + (HZ[1] - HZ[0]) * k / 10, d = Math.abs(z - (HZ[0] + HZ[1]) / 2);
+      hallProf.push([z, MH.hall - 1.4 * Math.min(1, Math.max(0, (d - 17) / 18.35))]);
+    }
+    prism(-4601.5, -4527.5, MH.tier, hallProf, () => "mhroofm", "mhpanel");
+    /*
+     * The east front (the lobby block, 66 ft): its top arches about 1 m over the middle and, past the glass, sweeps
+     * down in a flare to about 51 ft at the north and south ends (the renderings' wings; the April elevations show
+     * plain steps there). Its face stands 3.5 m in from the base's east wall (the south elevation's cantilever); the
+     * lobby's glass, terrace to soffit (19 to 47 ft), is set 3 m further back under the cladding.
+     */
+    const ZC = -1702.5, G = [-1723.4, -1679.9], frontProf = [];
+    const frontH = (d) => (d <= 24 ? MH.east + 1.0 * (1 - (d / 24) ** 2) : 15.5 + (MH.east - 15.5) * (1 - (d - 24) / 17.1) ** 2);
+    const zs = new Set([...G]);
+    for (let k = 0; k <= 6; k++) { zs.add(ZC - 24 - 17.1 * k / 6); zs.add(ZC + 24 + 17.1 * k / 6); }
+    for (let d = -20; d <= 20; d += 4) zs.add(ZC + d);
+    for (const z of [...zs].sort((a, b) => a - b)) frontProf.push([z, frontH(Math.abs(z - ZC))]);
+    prism(-4527.5, -4501, MH.base, frontProf, (i) => (Math.abs((frontProf[i][0] + frontProf[i + 1][0]) / 2 - ZC) > 24 ? "mhpanel" : "mhroofm"), "mhpanel",
+      (z, east) => (east && z > G[0] && z < G[1] ? 14.4 : MH.base));
+    face("mhglass", [-4504, G[1]], [-4504, G[0]], MH.base, 14.4, lit(1, 0));
+    face("mhpanel", [-4504, G[0]], [-4501, G[0]], MH.base, 14.4, lit(0, -1));
+    face("mhpanel", [-4504, G[1]], [-4501, G[1]], MH.base, 14.4, lit(0, 1));
+    cap(rect(-4504, -4501, G[0], G[1]), 14.4, "mhsoffit");
+    sign("sign-music", "MUSIC", [-4500.85, -1679.2], [-4500.85, -1688.2], 17.2, 19.9, "#4f3527", "#f6f1e7", lit(1, 0));
+    sign("sign-hall", "HALL", [-4500.85, -1679.2], [-4500.85, -1688.2], 14.6, 17.1, "#4f3527", "#f6f1e7", lit(1, 0));
+    // the marquee: a canopy over the entry's recess at the terrace's level, its black band carried on past the doors
+    box(-4507.8, -4497.95, -1722.8, -1697.1, 4.4, MH.base, "mhrail", "paver");
+    cap(rect(-4507.8, -4497.95, -1722.8, -1697.1), 4.4, "mhsoffit");
+    face("mhrail", [-4497.95, -1722.8], [-4497.95, -1697.1], MH.base, MH.base + 1.1, lit(1, 0));
+    sign("sign-marquee", "CHICAGO LOVES MUSIC", [-4497.8, -1679.9], [-4497.8, -1722.8], 4.45, 5.75, "#121315", "#f2f0ea", lit(1, 0), 6);
+    // rooftop equipment behind louvered screens (assumed places; the south elevation shows them over the east end)
+    box(-4549, -4535, -1712, -1693, MH.hall - 0.3, MH.hall + 2.4, "mhscreen", "mhroofm");
+    box(-4524, -4515, -1692, -1684, 20.3, 22.6, "mhscreen", "mhroofm");
   }
 
   /* ---- 3. the West Garage ---- */

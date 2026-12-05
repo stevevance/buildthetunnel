@@ -77,7 +77,7 @@ that source out and names it in its report.
 | | Sources |
 |---|---|
 | Allowed | OpenStreetMap; the 2022 Cook County LiDAR (`cook-county-lidar` skill); Cook County orthophotos (e.g. `CookOrtho2025`); USDA NAIP; openly licensed Wikimedia Commons photos; Flickr photos under generous licenses (CC0, Public Domain Mark, CC BY, CC BY-SA; prefer these over news photos); Daniel Schell's photos; public documents from the City, Cook County, CTA, Metra and Plan Commission (decks, PD ordinances, landmark reports, drawings); news photos and renderings (kept in `private/`) |
-| Ask Steven first | Nearmap, Mapillary, anything else not listed. An approval covers that one task only |
+| Ask Steven first | Nearmap, Mapillary (license notes: `refs/MAPILLARY.md`), anything else not listed. An approval covers that one task only |
 | Never | Google Maps in any form (Street View, satellite, 3D), YoChicago |
 
 - Run Overpass only through `php ~/Sites/"Chicago Cityscape"/cli/overpass.php --json`, with the query on stdin and stderr
@@ -241,6 +241,12 @@ Context tokens and wall time per run, as the runs reported them. "Rule" is the c
 | 2026-11-28 | Bally's landscape check against HKS (read-only) | 10 / 120k (S) | 8.7 | 25 | 127k | +6% |
 | 2026-11-28 | Double-decker GLB fix (cars stacked in the export) | 15 / 150k | 7.9 | 41 | 134k | under |
 | 2026-11-28 | Bally's landscape to HKS Phase 1 | 20 / 200k | 20.0 | 48 | 232k | +16% |
+| 2026-12-02 | Archer GS9 (CREATE underpass) | 20 / 200k | 11.4 | 22 | 188k | under |
+| 2026-12-02 | Archer GS9 v2 (23 neighboring buildings, conflict check) | 20 / 200k | 14.3 | 32 | 223k | +11% |
+| 2026-12-02 | 4160 S Lake Park house (standalone) | 10 / 120k (S) | 8.9 | 34 | 138k | +15% |
+| 2026-12-02 | 4160 S Lake Park v2 (facade from Apple Look Around) | 10 / 120k (S) | 6.0 | 21 | 140k | +17% |
+| 2026-12-03 | Forest Hill Flyover (CREATE P3, as built; for the dev map) | 30 / 300k (L) | 14.1 | 52 | 183k | under |
+| 2026-12-03 | Rock Island Connection (CREATE P2, proposed; for the dev map) | 20 / 200k | 15.8 | 39 | 199k | under |
 
 What these runs really cost, from their transcripts (`tools/agent-cost.py`, at Opus 5.5 API rates):
 

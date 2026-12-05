@@ -81,7 +81,9 @@ const H = { west: 15.85, eastExp: 13.4, main: 12.8, northBand: 10.7, eastBand: 1
 
 function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
-export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN }) {
+// parkingLots: false leaves out the west and east lots and their stall stripes (Chicago Cityscape's development map draws the
+// arena without them)
+export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parkingLots = true }) {
   const { F, a, L, toLocal } = frame(origin);
   const root = new THREE.Group();
   root.name = "fifth-third-arena";
@@ -216,11 +218,11 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN }) {
   top(PLANT, 13, 31, 76.3, 79, 0.09); top(PLANT, 74, 104, 76.7, 79.4, 0.09); top(PLANT, 112, 180, 77.2, 79.4, 0.09);
   top(CONCRETE, -12, 0, -5.4, 76, 0.06);                                // the walk along the west wall
   top(ASPHALT, -20, -12, -29, 82, 0.05);                                // the west drive (OSM), Van Buren St to Jackson
-  top(ASPHALT, -114, -20, -12, 60, 0.05);                               // the west lot (assumed)
+  if (parkingLots) top(ASPHALT, -114, -20, -12, 60, 0.05);              // the west lot (assumed)
   top(PLANT, -114, -20, 60, 76, 0.07);                                  // and its lawn to Jackson Blvd (assumed)
   top(ASPHALT, -12, 150, -12.4, -5.4, 0.05);                            // the south drive (OSM)
   top(CONCRETE, -12, 150, -5.4, 0, 0.06);                               // the loading apron
-  poly(ASPHALT, EAST_LOT.map(([lon, lat]) => toLocal(...L(lon, lat))), 0.05);   // the east lot (OSM)
+  if (parkingLots) poly(ASPHALT, EAST_LOT.map(([lon, lat]) => toLocal(...L(lon, lat))), 0.05);   // the east lot (OSM)
 
   for (const [m, b] of bins) {
     const g = new THREE.BufferGeometry();
@@ -245,9 +247,11 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN }) {
   const stripes = [];
   const rowU = (u0, u1, w0, w1) => { for (let w = w0; w <= w1; w += 2.75) stripes.push([(u0 + u1) / 2, 0.05, w, u1 - u0, 0.025, 0.12]); };
   const rowW = (w0, w1, u0, u1) => { for (let u = u0; u <= u1; u += 2.75) stripes.push([u, 0.05, (w0 + w1) / 2, 0.12, 0.025, w1 - w0]); };
+  if (parkingLots) {
   for (const [u0, u1] of [[-114, -109], [-102, -92], [-85, -75], [-68, -58], [-51, -41], [-34, -29]]) rowU(u0, u1, -10, 58);   // west lot
   for (const [u0, u1] of [[222.5, 228], [235.5, 246.5], [253.5, 259]]) rowU(u0, u1, 2, 68);                                 // east lot
   for (const [w0, w1] of [[-5.5, -0.5], [-23, -12.5], [-35.5, -30]]) rowW(w0, w1, 152, 215);                               // south of it
+  }
   inst(STRIPE, stripes);
 
   // ---- 5. signs: the January 2026 name, on the north and west walls of USG Arena's block ----

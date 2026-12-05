@@ -1,5 +1,5 @@
 {
-  "generated": "2026-11-28",
+  "generated": "2026-12-04",
   "models": [
     {
       "slug": "howard-clark",
@@ -286,10 +286,10 @@
           "h": 788
         }
       ],
-      "glb": "rle-103rd.glb",
-      "glbBytes": 14341476,
-      "triangles": 176956,
-      "materials": 64,
+      "glb": "rle-103rd-v2.glb",
+      "glbBytes": 14394100,
+      "triangles": 177494,
+      "materials": 65,
       "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2025–26)"
     },
     {
@@ -330,10 +330,10 @@
           "h": 788
         }
       ],
-      "glb": "rle-111th.glb",
-      "glbBytes": 16960552,
-      "triangles": 181882,
-      "materials": 64,
+      "glb": "rle-111th-v2.glb",
+      "glbBytes": 17013256,
+      "triangles": 182420,
+      "materials": 65,
       "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
     },
     {
@@ -374,10 +374,10 @@
           "h": 788
         }
       ],
-      "glb": "rle-michigan-v8.glb",
-      "glbBytes": 14662244,
-      "triangles": 184375,
-      "materials": 64,
+      "glb": "rle-michigan-v9.glb",
+      "glbBytes": 14766576,
+      "triangles": 185451,
+      "materials": 65,
       "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
     },
     {
@@ -418,10 +418,10 @@
           "h": 788
         }
       ],
-      "glb": "rle-130th.glb",
-      "glbBytes": 17237488,
-      "triangles": 182781,
-      "materials": 63,
+      "glb": "rle-130th-v8.glb",
+      "glbBytes": 17496788,
+      "triangles": 185471,
+      "materials": 64,
       "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
     },
     {
@@ -553,10 +553,10 @@
           "h": 598
         }
       ],
-      "glb": "project-1901.glb",
-      "glbBytes": 387516,
-      "triangles": 2136,
-      "materials": 27,
+      "glb": "project-1901-v2.glb",
+      "glbBytes": 570064,
+      "triangles": 2483,
+      "materials": 35,
       "sources": "OSM; Cook County LiDAR (2022); City PD 522 file, RIOS sheets (2026); Plan Commission deck (Jan 2025); Wikimedia Commons photos (CC BY-SA)"
     },
     {
@@ -1596,6 +1596,439 @@
       "triangles": 878,
       "materials": 12,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons (Sea Cow, CC BY-SA 4.0)"
+    },
+    {
+      "slug": "forest-hill-flyover",
+      "name": "Forest Hill Flyover (CREATE P3)",
+      "kind": "rail",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "Near 75th St and Western Ave, Ashburn / Chicago Lawn",
+      "line": "CSX's Blue Island Subdivision lifted on a steel viaduct over the Belt Railway's Kenton Line and Metra SouthWest Service.",
+      "stills": [
+        {
+          "src": "img/forest-hill-flyover/01-aerial.jpg",
+          "thumb": "img/forest-hill-flyover/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/forest-hill-flyover/02-street-brc.jpg",
+          "thumb": "img/forest-hill-flyover/02-street-brc-t.jpg",
+          "caption": "Over the Belt Railway",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/forest-hill-flyover/03-street-south-approach.jpg",
+          "thumb": "img/forest-hill-flyover/03-street-south-approach-t.jpg",
+          "caption": "South approach",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/forest-hill-flyover/04-deck.jpg",
+          "thumb": "img/forest-hill-flyover/04-deck-t.jpg",
+          "caption": "Deck",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "forest-hill-flyover-v3.glb",
+      "glbBytes": 4446080,
+      "triangles": 122506,
+      "materials": 12,
+      "sources": "OSM; Cook County LiDAR (2022); CREATE fact sheets"
+    },
+    {
+      "slug": "gs19-71st-street",
+      "name": "71st St grade separation (CREATE GS19)",
+      "kind": "rail",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "71st St at the CSX tracks near Western Ave, Chicago Lawn",
+      "line": "71st St lowered under a new bridge carrying CSX and Metra SouthWest Service, as it will be when done in 2027. It joins the Forest Hill Flyover.",
+      "stills": [
+        {
+          "src": "img/gs19-71st-street/01-aerial.jpg",
+          "thumb": "img/gs19-71st-street/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/gs19-71st-street/02-street-71st-west.jpg",
+          "thumb": "img/gs19-71st-street/02-street-71st-west-t.jpg",
+          "caption": "71st St, west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/gs19-71st-street/03-under-the-bridge.jpg",
+          "thumb": "img/gs19-71st-street/03-under-the-bridge-t.jpg",
+          "caption": "Under the bridge",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/gs19-71st-street/04-both-wide.jpg",
+          "thumb": "img/gs19-71st-street/04-both-wide-t.jpg",
+          "caption": "With the Forest Hill Flyover",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "gs19-71st-street-v2.glb",
+      "glbBytes": 957744,
+      "triangles": 22078,
+      "materials": 15,
+      "sources": "OSM; Cook County LiDAR (2022); CREATE fact sheet (July 2026)"
+    },
+    {
+      "slug": "rock-island-connection",
+      "name": "Rock Island Connection (CREATE P2)",
+      "kind": "rail",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "75th St to 72nd St, west of Halsted, Auburn Gresham",
+      "line": "A planned two-track Metra flyover that lifts SouthWest Service trains off the 75th St freight corridor onto the Rock Island.",
+      "stills": [
+        {
+          "src": "img/rock-island-connection/01-aerial.jpg",
+          "thumb": "img/rock-island-connection/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rock-island-connection/02-ri-75th-aerial.jpg",
+          "thumb": "img/rock-island-connection/02-ri-75th-aerial-t.jpg",
+          "caption": "Over the Rock Island at 75th",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rock-island-connection/03-street-75th.jpg",
+          "thumb": "img/rock-island-connection/03-street-75th-t.jpg",
+          "caption": "75th St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rock-island-connection/04-street-74th.jpg",
+          "thumb": "img/rock-island-connection/04-street-74th-t.jpg",
+          "caption": "74th St",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "rock-island-connection-v3.glb",
+      "glbBytes": 3121364,
+      "triangles": 40932,
+      "materials": 13,
+      "sources": "OSM; Cook County LiDAR (2022); CREATE fact sheet (alignment assumed)"
+    },
+    {
+      "slug": "archer-gs9",
+      "name": "Archer Ave underpass (CREATE GS9)",
+      "kind": "rail",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "Archer Ave at the Belt Railway, Archer Heights / Garfield Ridge",
+      "line": "Archer Ave lowered under the Belt Railway's two tracks, which stay where they are, with the buildings beside it.",
+      "stills": [
+        {
+          "src": "img/archer-gs9/01-aerial-southeast.jpg",
+          "thumb": "img/archer-gs9/01-aerial-southeast-t.jpg",
+          "caption": "Aerial from the southeast",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/archer-gs9/02-aerial-northwest.jpg",
+          "thumb": "img/archer-gs9/02-aerial-northwest-t.jpg",
+          "caption": "Aerial from the northwest",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/archer-gs9/03-street-west-of-tracks.jpg",
+          "thumb": "img/archer-gs9/03-street-west-of-tracks-t.jpg",
+          "caption": "Archer, west of the tracks",
+          "w": 1400,
+          "h": 800
+        },
+        {
+          "src": "img/archer-gs9/04-north-buildings-and-wall.jpg",
+          "thumb": "img/archer-gs9/04-north-buildings-and-wall-t.jpg",
+          "caption": "North wall and buildings",
+          "w": 1400,
+          "h": 800
+        }
+      ],
+      "glb": "archer-gs9-v2.glb",
+      "glbBytes": 3249188,
+      "triangles": 44711,
+      "materials": 37,
+      "sources": "OSM; Cook County LiDAR (2022); CDOT/CREATE GS9 deck (2018)"
+    },
+    {
+      "slug": "fire-stadium-78",
+      "name": "Chicago Fire stadium at The 78",
+      "kind": "proposed",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "1331 S Wells St, South Loop",
+      "line": "Gensler's 22,000-seat soccer stadium for the Chicago Fire, drawn under construction as of December 2026 (the GLB); the finished design is shown too.",
+      "stills": [
+        {
+          "src": "img/fire-stadium-78/01-aerial.jpg",
+          "thumb": "img/fire-stadium-78/01-aerial-t.jpg",
+          "caption": "Aerial, under construction",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fire-stadium-78/02-street-wells.jpg",
+          "thumb": "img/fire-stadium-78/02-street-wells-t.jpg",
+          "caption": "Wells St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fire-stadium-78/03-crane-detail.jpg",
+          "thumb": "img/fire-stadium-78/03-crane-detail-t.jpg",
+          "caption": "Cranes",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fire-stadium-78/04-designed-aerial.jpg",
+          "thumb": "img/fire-stadium-78/04-designed-aerial-t.jpg",
+          "caption": "As designed",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "fire-stadium-78.glb",
+      "glbBytes": 637152,
+      "triangles": 8724,
+      "materials": 11,
+      "sources": "OSM; PD SO2025-0018863; Daniel Schell photos (Oct 2026)"
+    },
+    {
+      "slug": "lake-shore-400",
+      "name": "400 Lake Shore, north tower",
+      "kind": "proposed",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "400 N Lake Shore Dr, Streeterville",
+      "line": "SOM's 857 ft north tower on the old Chicago Spire site, exterior finished in July 2026; the south tower is a faint placeholder.",
+      "stills": [
+        {
+          "src": "img/lake-shore-400/01-aerial.jpg",
+          "thumb": "img/lake-shore-400/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/lake-shore-400/02-street-east.jpg",
+          "thumb": "img/lake-shore-400/02-street-east-t.jpg",
+          "caption": "From the east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/lake-shore-400/03-crown.jpg",
+          "thumb": "img/lake-shore-400/03-crown-t.jpg",
+          "caption": "Crown",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/lake-shore-400/04-plaza.jpg",
+          "thumb": "img/lake-shore-400/04-plaza-t.jpg",
+          "caption": "Plaza",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "lake-shore-400.glb",
+      "glbBytes": 367656,
+      "triangles": 11317,
+      "materials": 15,
+      "sources": "OSM; Cook County LiDAR (2022); SOM and Related Midwest releases (2026); Wikimedia Commons photos (CC BY)"
+    },
+    {
+      "slug": "dusable-park",
+      "name": "DuSable Park",
+      "kind": "proposed",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "401 N DuSable Lake Shore Dr, at the mouth of the Chicago River",
+      "line": "The 3.5-acre peninsula park east of Lake Shore Drive, drawn as designed and finished: hills, pavilions, prairie and a boardwalk.",
+      "stills": [
+        {
+          "src": "img/dusable-park/01-aerial.jpg",
+          "thumb": "img/dusable-park/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/dusable-park/02-eye-across-oval-hill.jpg",
+          "thumb": "img/dusable-park/02-eye-across-oval-hill-t.jpg",
+          "caption": "Across the oval hill",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/dusable-park/03-eye-river-pavilions.jpg",
+          "thumb": "img/dusable-park/03-eye-river-pavilions-t.jpg",
+          "caption": "River pavilions",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "dusable-park.glb",
+      "glbBytes": 957656,
+      "triangles": 19978,
+      "materials": 24,
+      "sources": "OSM; Ross Barney/Brook axonometric; City building permits"
+    },
+    {
+      "slug": "lake-shore-drive-bridge",
+      "name": "Lake Shore Drive bridge",
+      "kind": "existing",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "DuSable Lake Shore Dr over the Chicago River, Streeterville / Lakeshore East",
+      "line": "The 1937 double-deck bascule (the Link Bridge, now the FDR Memorial Bridge), with its approaches and the Navy Pier Flyover.",
+      "stills": [
+        {
+          "src": "img/lake-shore-drive-bridge/01-aerial.jpg",
+          "thumb": "img/lake-shore-drive-bridge/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/lake-shore-drive-bridge/02-flyover-plaza.jpg",
+          "thumb": "img/lake-shore-drive-bridge/02-flyover-plaza-t.jpg",
+          "caption": "Navy Pier Flyover",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/lake-shore-drive-bridge/03-lower-lsd.jpg",
+          "thumb": "img/lake-shore-drive-bridge/03-lower-lsd-t.jpg",
+          "caption": "Lower Lake Shore Drive",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/lake-shore-drive-bridge/04-with-neighbours.jpg",
+          "thumb": "img/lake-shore-drive-bridge/04-with-neighbours-t.jpg",
+          "caption": "With its neighbors",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "lake-shore-drive-bridge-v2.glb",
+      "glbBytes": 419288,
+      "triangles": 21740,
+      "materials": 14,
+      "sources": "OSM; Cook County LiDAR (2022); HAER IL-54; Wikimedia Commons photos"
+    },
+    {
+      "slug": "griffin-msi",
+      "name": "Griffin Museum of Science and Industry",
+      "kind": "existing",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "57th St and Lake Shore Dr, Jackson Park, Hyde Park",
+      "line": "The 1893 Palace of Fine Arts, rebuilt in limestone, with its dome, pavilions and the Henry Crown Space Center.",
+      "stills": [
+        {
+          "src": "img/griffin-msi/01-aerial-south.jpg",
+          "thumb": "img/griffin-msi/01-aerial-south-t.jpg",
+          "caption": "Aerial from the south",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/griffin-msi/02-aerial-north.jpg",
+          "thumb": "img/griffin-msi/02-aerial-north-t.jpg",
+          "caption": "Aerial from the north",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/griffin-msi/03-dome.jpg",
+          "thumb": "img/griffin-msi/03-dome-t.jpg",
+          "caption": "Dome",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/griffin-msi/04-street-north-entrance.jpg",
+          "thumb": "img/griffin-msi/04-street-north-entrance-t.jpg",
+          "caption": "North entrance",
+          "w": 1400,
+          "h": 787
+        }
+      ],
+      "glb": "griffin-msi.glb",
+      "glbBytes": 988820,
+      "triangles": 24139,
+      "materials": 10,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos"
+    },
+    {
+      "slug": "griffin-msi-south-entrance",
+      "name": "Griffin MSI South Portico entrance",
+      "kind": "proposed",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "The museum's south side, facing the Columbia Basin, Jackson Park",
+      "line": "RAMSA's rebuilt South Portico as a full-time accessible entrance (due December 2027): glass wall, terrace cafe and elevator. Layout assumed.",
+      "stills": [
+        {
+          "src": "img/griffin-msi-south-entrance/01-aerial.jpg",
+          "thumb": "img/griffin-msi-south-entrance/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/griffin-msi-south-entrance/02-street-south.jpg",
+          "thumb": "img/griffin-msi-south-entrance/02-street-south-t.jpg",
+          "caption": "From the south",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/griffin-msi-south-entrance/03-terrace-cafe.jpg",
+          "thumb": "img/griffin-msi-south-entrance/03-terrace-cafe-t.jpg",
+          "caption": "Terrace cafe",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/griffin-msi-south-entrance/04-with-south-entrance.jpg",
+          "thumb": "img/griffin-msi-south-entrance/04-with-south-entrance-t.jpg",
+          "caption": "With the museum",
+          "w": 1400,
+          "h": 787
+        }
+      ],
+      "glb": "griffin-msi-south-entrance.glb",
+      "glbBytes": 285616,
+      "triangles": 3880,
+      "materials": 8,
+      "sources": "OSM; Cook County LiDAR (2022)"
     }
   ]
 }

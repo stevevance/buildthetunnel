@@ -309,15 +309,15 @@ export function buildHalstedPointe({ THREE, origin = FILM_ORIGIN, phases = [1, 2
   const std = (o) => new THREE.MeshStandardMaterial(o);
   const MATS = {
     p1: null,   // (below: its atlas)
-    fins: std({ map: finsTex, roughness: 0.45, metalness: 0.45 }),
+    fins: std({ map: finsTex, roughness: 0.7, metalness: 0.15 }),
     store: std({ map: storeTex, roughness: 0.35, metalness: 0.15 }),
-    glass: std({ map: glassTex, roughness: 0.2, metalness: 0.3, vertexColors: true }),
+    glass: std({ map: glassTex, roughness: 0.6, metalness: 0.05, vertexColors: true }),   // matte enough that the sun leaves no white streak (Steven, 2026-12-03: "make it less shiny")
     frame: std({ map: frameTex, roughness: 0.55, metalness: 0.1, vertexColors: true }),
     brick: std({ map: brickTex, roughness: 0.85 }),
-    metal: std({ map: metalTex, roughness: 0.45, metalness: 0.5 }),
+    metal: std({ map: metalTex, roughness: 0.7, metalness: 0.2 }),
     base: std({ map: baseTex, roughness: 0.6, metalness: 0.1 }),
     hotel: std({ map: hotelTex, roughness: 0.7, metalness: 0.05, vertexColors: true }),
-    screen: std({ map: screenTex, roughness: 0.45, metalness: 0.45 }),
+    screen: std({ map: screenTex, roughness: 0.7, metalness: 0.15 }),
     slab: std({ color: 0xeeede8, roughness: 0.6 }),
     soffit: std({ color: 0xcfb08a, roughness: 0.7 }),        // the undulating balconies' warm undersides (the renderings)
     soffitLight: std({ color: 0xd9d9d4, roughness: 0.7 }),

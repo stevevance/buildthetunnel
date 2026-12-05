@@ -47,6 +47,8 @@ export function obamaSite(origin = FILM_ORIGIN) {                   // the same 
   const L = localiser(origin), q = OBAMA_SITE.flatMap(([lon, lat]) => L(lon, lat));
   return [...q, q[0], q[1]];
 }
+// The same site as a list of rings, the form Chicago Cityscape's development map takes (its "replaces" option)
+export function obamaSiteRings(origin = FILM_ORIGIN) { return [obamaSite(origin)]; }
 const localiser = (origin) => {
   const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
   return (lon, lat) => [(lon - origin[0]) * KX, (origin[1] - lat) * KY];

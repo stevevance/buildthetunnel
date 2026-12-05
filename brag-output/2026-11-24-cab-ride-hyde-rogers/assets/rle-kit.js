@@ -281,7 +281,7 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     white: std({ color: 0xf4f4f2, roughness: 0.4 }), black: std({ color: 0x1b1b1d, roughness: 0.6 }),
     rubber: std({ color: 0x18181a, roughness: 0.95 }), hub: std({ color: 0x9a9da0, roughness: 0.4, metalness: 0.6 }),
     busWhite: std({ color: 0xf1f2f0, roughness: 0.35 }), busBlue: std({ color: col(P.busBlue), roughness: 0.4 }),
-    busRed: std({ color: col(P.busRed), roughness: 0.4 }), stainless: std({ map: tex(T.stainless), roughness: 0.3, metalness: 0.75 }),
+    busRed: std({ color: col(P.busRed), roughness: 0.4 }), busGlass: std({ color: 0x1c2228, roughness: 0.06, metalness: 0.6 }), stainless: std({ map: tex(T.stainless), roughness: 0.3, metalness: 0.75 }),
     ctaRed: std({ color: col(P.ctaRed), roughness: 0.5 }), ctaBlue: std({ color: col(P.ctaBlue), roughness: 0.5 }),
     divvy: std({ color: col(P.divvy), roughness: 0.45 }), lamp: std({ color: 0xfff6dc, emissive: 0xfff1c8, emissiveIntensity: 0.6 }),
     headlight: std({ color: 0xffffff, emissive: 0xfff7e0, emissiveIntensity: 0.8 }), tail: std({ color: 0xc0201a, emissive: 0x800000 }),
@@ -1177,33 +1177,92 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
   }
 
   // ======== a 40-foot CTA bus ========
+  /*
+   * 360-page patch (2026-12-04, Steven: "the bus should be refined"): a New Flyer Xcelsior XD40 in CTA's white, read from
+   * the 40-foot buses CTA runs. The front is raked (the windscreen leans back 14 cm over its height, a black mask wraps
+   * round onto the sides) with the destination sign above it and a folded bike rack on the bumper; dark tinted windows in a
+   * band with black pillars; two doors on the curb side, glazed full height; the blue-over-red stripes broken at the doors;
+   * wheels seen in black wheel arches; mirrors on arms ahead of the front corners; the air-conditioning pod at the rear of
+   * the roof; the engine's louvres, a small window and the tail lights at the back. Assumed: the sizes of every part.
+   */
   function bus({ route = "103", dest = "103rd ST", number = "7900" } = {}) {
     const b = builder("bus"), { length: L, width: W, height: H } = D.bus, l = L / 2, w = W / 2, y0 = 0.32;
-    // the body: white, rounded at the roof's edges (a section, extruded), with a dark band of windows
-    b.prismX("busWhite", -l, l, [[-w, y0], [w, y0], [w, H - 0.25], [w - 0.12, H - 0.08], [w - 0.3, H], [-w + 0.3, H], [-w + 0.12, H - 0.08], [-w, H - 0.25]], 1, false);
-    for (const x of [-l, l]) b.quad("busWhite", [x, y0, -w], [x, y0, w], [x, H - 0.1, w], [x, H - 0.1, -w]);
+    const F = l - 0.32;                                                                      // where the raked front cap begins
+    // the body: white, its roof's edges rounded, the skirt tucked in a little below the stripes
+    const sec = [[-w + 0.05, y0], [w - 0.05, y0], [w, 0.6], [w, H - 0.25], [w - 0.12, H - 0.08], [w - 0.3, H], [-w + 0.3, H], [-w + 0.12, H - 0.08], [-w, H - 0.25], [-w, 0.6]];
+    b.prismX("busWhite", -l, F, sec, 1, true);
+    // the front cap, drawn in side profile (x, y) and carried across the bus: bumper, raked windscreen, sign header
+    const cap = new THREE.Shape([[F, y0], [l, y0], [l, 1.05], [l - 0.14, 2.5], [l - 0.2, H - 0.12], [F, H]].map(([x, y]) => new THREE.Vector2(x, y)));
+    b.geo("busWhite", new THREE.ExtrudeGeometry(cap, { depth: W - 0.06, bevelEnabled: false }), [0, 0, -w + 0.03]);
+    const slope = (y) => l - 0.14 * (y - 1.05) / 1.45;                                       // the windscreen's face, x at height y
+    for (const [ya, yb] of [[1.1, 2.46]]) b.quad("busGlass", [slope(ya) + 0.012, ya, -w + 0.1], [slope(ya) + 0.012, ya, w - 0.1], [slope(yb) + 0.012, yb, w - 0.1], [slope(yb) + 0.012, yb, -w + 0.1]);
+    b.box("black", l - 0.035, l + 0.004, 1.05, 1.12, -w + 0.06, w - 0.06);                  // the windscreen's lower frame
+    // the black mask wrapping round onto each side of the cap, and the driver's and door's front windows behind it
     for (const sg of [-1, 1]) {
-      const z = sg * (w + 0.01);
-      b.box("glassPlain", -l + 0.6, l - 1.9, 1.3, 2.45, z - 0.005, z + 0.005);                 // the windows
-      for (let x = -l + 0.6; x <= l - 1.9; x += 1.45) b.box("black", x - 0.04, x + 0.04, 1.3, 2.45, z - 0.008, z + 0.008);
-      b.box("busBlue", -l + 0.2, l - 0.2, 1.02, 1.14, z - 0.006, z + 0.006);                   // the stripes: blue over red
-      b.box("busRed", -l + 0.2, l - 0.2, 0.9, 1.0, z - 0.006, z + 0.006);
-      b.box("busBlue", -l + 0.05, -l + 1.6, 2.5, 2.6, z - 0.006, z + 0.006);
+      const z = sg * (w - 0.025);
+      b.quad("busGlass", [F - 0.9, 1.15, z], [slope(1.15) - 0.03, 1.15, z], [slope(2.45) - 0.03, 2.45, z], [F - 0.9, 2.45, z]);
     }
-    const z = w + 0.012;                                                                     // doors on the right (+z) side
-    for (const [xa, xb] of [[l - 1.75, l - 0.65], [-0.6, 0.6]]) { b.box("glassPlain", xa, xb, 0.4, 2.45, z - 0.005, z + 0.004); b.box("black", (xa + xb) / 2 - 0.02, (xa + xb) / 2 + 0.02, 0.4, 2.45, z - 0.006, z + 0.006); }
-    b.box("glassPlain", l + 0.005, l + 0.015, 1.15, 2.45, -w + 0.12, w - 0.12);              // windshield and signs
-    b.sign(labels.busFront(route, dest), [l + 0.02, 2.75, 0], W - 0.4, 0.28, Math.PI / 2);
+    // the destination sign in a black header, above the windscreen
+    b.box("black", l - 0.22, l - 0.15, 2.56, H - 0.14, -w + 0.12, w - 0.12);
+    b.sign(labels.busFront(route, dest), [l - 0.14, 2.78, 0], W - 0.5, 0.26, Math.PI / 2);
+    // bumper, headlights (paired, low at the corners), the folded bike rack
+    b.box("black", l - 0.04, l + 0.07, 0.26, 0.56, -w + 0.02, w - 0.02);
+    for (const sg of [-1, 1]) for (const dz of [0, 0.24]) b.box("headlight", l, l + 0.02, 0.66, 0.8, sg * (w - 0.22 - dz) - 0.09, sg * (w - 0.22 - dz) + 0.09);
+    b.box("darkSteel", l + 0.07, l + 0.12, 0.5, 1.0, -0.62, 0.62);
+    for (const zz of [-0.55, 0, 0.55]) b.box("stainless", l + 0.12, l + 0.2, 0.52, 0.98, zz - 0.03, zz + 0.03);
+    b.box("stainless", l + 0.12, l + 0.22, 0.92, 0.98, -0.62, 0.62);
+    // the side windows: dark glass in a band, black pillars; on the curb side (+z) broken by the two doors
+    const doors = [[F - 1.25, F - 0.1], [-0.65, 0.6]];
+    const runs = (sg) => {
+      const r = [], cuts = sg > 0 ? doors : [];
+      let x = -l + 0.45;
+      for (const [d0, d1] of [...cuts, [F - 0.9, F - 0.9]].sort((p, q) => p[0] - q[0])) { if (d0 - x > 0.3) r.push([x, d0 - 0.08]); x = Math.max(x, d1 + 0.08); }
+      return r;
+    };
+    for (const sg of [-1, 1]) {
+      const z = sg * (w + 0.006);
+      for (const [x0, x1] of runs(sg)) {
+        b.box("black", x0 - 0.04, x1 + 0.04, 1.24, 2.5, z - 0.004, z + 0.004);
+        b.box("busGlass", x0, x1, 1.3, 2.44, z - 0.007, z + 0.007);
+        for (let x = x0 + 1.4; x < x1 - 0.3; x += 1.4) b.box("black", x - 0.05, x + 0.05, 1.3, 2.44, z - 0.009, z + 0.009);
+      }
+      // the stripes, blue over red, broken at the doors
+      for (const [x0, x1] of sg > 0 ? [[-l + 0.15, doors[1][0] - 0.05], [doors[1][1] + 0.05, doors[0][0] - 0.05], [doors[0][1] + 0.05, l - 0.05]] : [[-l + 0.15, l - 0.05]]) {
+        b.box("busBlue", x0, x1, 1.0, 1.12, z - 0.005, z + 0.005);
+        b.box("busRed", x0, x1, 0.88, 0.98, z - 0.005, z + 0.005);
+      }
+    }
+    // the doors on the curb side: two leaves each, glazed nearly full height, in stainless frames
+    for (const [xa, xb] of doors) {
+      const z = w + 0.012, xm = (xa + xb) / 2;
+      b.box("stainless", xa, xb, 0.36, 2.5, z - 0.006, z + 0.002);
+      for (const [p, q] of [[xa + 0.06, xm - 0.03], [xm + 0.03, xb - 0.06]]) b.box("busGlass", p, q, 0.5, 2.42, z + 0.002, z + 0.006);
+      b.box("black", xm - 0.02, xm + 0.02, 0.36, 2.5, z + 0.002, z + 0.007);
+    }
     b.sign(labels.number(number), [-l + 2.2, 2.75, w + 0.012], 0.7, 0.26);
-    b.box("busWhite", -2.4, 0.4, H, H + 0.32, -0.8, 0.8);                                     // the roof's air-conditioning pod
-    b.box("glassPlain", -l - 0.015, -l - 0.005, 1.7, 2.45, -w + 0.3, w - 0.3);
-    for (const sg of [-1, 1]) { b.box("headlight", l, l + 0.03, 0.6, 0.78, sg * (w - 0.35) - 0.15, sg * (w - 0.35) + 0.15); b.box("tail", -l - 0.03, -l, 0.6, 1.1, sg * (w - 0.2) - 0.1, sg * (w - 0.2) + 0.1); }
-    b.box("black", l - 0.02, l + 0.05, 0.25, 0.5, -w, w); b.box("black", -l - 0.05, -l + 0.02, 0.25, 0.5, -w, w);   // bumpers
+    // the wheels, seen in black arches; their tyres and hubs drawn on the side and as short cylinders underneath
     for (const x of [l - 2.4, -l + 3.4]) for (const sg of [-1, 1]) {
-      b.geo("rubber", new THREE.CylinderGeometry(0.5, 0.5, 0.32, 18), [x, 0.5, sg * (w - 0.2)], [Math.PI / 2, 0, 0]);
-      b.geo("hub", new THREE.CylinderGeometry(0.28, 0.28, 0.02, 12), [x, 0.5, sg * (w - 0.03)], [Math.PI / 2, 0, 0]);
-      b.box("black", x - 0.65, x + 0.65, 0.55, 1.05, sg * w - 0.005, sg * w + 0.005);           // wheel wells
+      const z = sg * (w + 0.004);
+      b.geo("black", new THREE.CircleGeometry(0.64, 24, 0, Math.PI), [x, 0.5, z]);
+      b.box("black", x - 0.64, x + 0.64, y0, 0.5, z - 0.002, z + 0.002);
+      b.geo("rubber", new THREE.CircleGeometry(0.5, 24), [x, 0.5, z + sg * 0.004]);
+      b.geo("hub", new THREE.CircleGeometry(0.29, 20), [x, 0.5, z + sg * 0.008]);
+      b.geo("darkSteel", new THREE.CircleGeometry(0.08, 12), [x, 0.5, z + sg * 0.011]);
+      b.geo("rubber", new THREE.CylinderGeometry(0.5, 0.5, 0.3, 18), [x, 0.5, sg * (w - 0.17)], [Math.PI / 2, 0, 0]);
     }
+    // mirrors: an arm from each front corner forward and out, a tall black head at its end
+    for (const sg of [-1, 1]) {
+      b.rod("black", [F + 0.1, 2.55, sg * (w - 0.05)], [l + 0.22, 2.62, sg * (w + 0.22)], 0.025);
+      b.box("black", l + 0.17, l + 0.27, 2.05, 2.62, sg * (w + 0.2) - 0.08, sg * (w + 0.2) + 0.08);
+    }
+    // the roof: the air-conditioning pod toward the rear, rounded, and two escape hatches ahead of it
+    b.prismX("busWhite", -l + 0.6, -l + 3.6, [[-0.98, H], [0.98, H], [0.92, H + 0.24], [0.76, H + 0.32], [-0.76, H + 0.32], [-0.92, H + 0.24]], 1, true);
+    for (const x of [0.6, 2.8]) b.box("darkSteel", x - 0.45, x + 0.45, H, H + 0.04, -0.4, 0.4);
+    // the back: the engine's louvres, a small window, the tail lights, the bumper
+    b.box("busGlass", -l - 0.012, -l - 0.004, 1.9, 2.45, -w + 0.35, w - 0.35);
+    for (let y = 0.62; y < 1.5; y += 0.11) b.box("black", -l - 0.012, -l - 0.004, y, y + 0.05, -0.85, 0.85);
+    for (const sg of [-1, 1]) b.box("tail", -l - 0.03, -l, 0.6, 1.2, sg * (w - 0.17) - 0.1, sg * (w - 0.17) + 0.1);
+    b.box("black", -l - 0.06, -l + 0.02, 0.26, 0.52, -w + 0.02, w - 0.02);
     return b.done();
   }
 

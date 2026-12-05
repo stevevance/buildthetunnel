@@ -161,7 +161,9 @@ function centreline() {
   return { len, at, sAtZ };
 }
 
-export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true }) {   // train: false leaves out the stopped train (a platform view)
+// train: false leaves out the stopped train (a platform view); parkingLot: false leaves out the parking lot south of 111th
+// Street and its trees (Chicago Cityscape's development map draws the station without it)
+export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, parkingLot = true }) {
   const L = local(origin), [cx, cz] = L(...RLE_111TH_CENTRE), g = new THREE.Group();
   g.name = "rle-111th";
   g.position.set(cx, 0, cz);
@@ -302,7 +304,7 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true }
 
   // ======== the parking lot south of 111th Street (module): under and east of the structure, 119+00 to 123+80 ========
   const lotOutline = [];                     // its outline, [x, z] in the model's metres: the west edge, then the east edge back (out.userData.parkingLot)
-  { const a = sOf(11900), b = Math.min(sOf(12380), path.len - 1), u0 = -8, u1 = 62, n = 24, pos = [], uv = [], idx = [];
+  if (parkingLot) { const a = sOf(11900), b = Math.min(sOf(12380), path.len - 1), u0 = -8, u1 = 62, n = 24, pos = [], uv = [], idx = [];
     for (let i = 0; i <= n; i++) {
       const s = a + (b - a) * i / n;
       for (const u of [u0, u1]) { const [x, z] = at(s, u); pos.push(x, 0.03, z); uv.push(u / 18, (s - a) / 2.7); }

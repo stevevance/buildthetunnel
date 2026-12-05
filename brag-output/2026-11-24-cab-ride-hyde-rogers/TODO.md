@@ -171,6 +171,18 @@ and the alders' cut.
   the arena (the landscape plan shows about 21 m, the model 9 to 13 m); the Damen station's heights above the rail
   (from photographs, no drawing read).
 
+- Standalone models in the models gallery since 2026-12-04, made for Chicago Cityscape's Development Map (not in the film):
+  the CREATE rail projects (Forest Hill Flyover `forest-hill-flyover.js`, 71st St GS19 `gs19-71st-street.js`, Rock Island
+  Connection `rock-island-connection.js`, Archer Ave GS9 `archer-gs9.js`), 400 Lake Shore (`lake-shore-400.js`), DuSable
+  Park (`dusable-park.js`), the Lake Shore Drive bridge (`lake-shore-drive-bridge.js`), the Chicago Fire stadium at The 78
+  (`fire-stadium-78.js`), the Griffin MSI (`griffin-msi.js`) and its South Portico (`griffin-msi-south-entrance.js`).
+- 4160-4162 S Lake Park Ave (`lake-park-4160.js`, v2 facade): modeled 2026-12-02, standalone; not in the gallery (Steven,
+  2026-12-04).
+- RLE 103rd (2026-12-04, from the RLE 360 modeling session): the stationhouse moved 3.9 m east, out of S Eggleston Ave, and
+  `buildRle103rd` takes `train: false`; the kit's bus is now a New Flyer XD40. GLBs re-exported for the gallery
+  (rle-103rd-v2, rle-111th-v2, rle-130th-v8, rle-michigan-v9). Its stills still show the old stationhouse spot, and the
+  renderings matches (VIS02, the 2025 stationhouse view) haven't been re-checked.
+
 ## Open questions (2026-11-27)
 
 - The embankment north of Clybourn: between Armitage and Webster the track bed stands only 2.3-3.7 m above the ground
