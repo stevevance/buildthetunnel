@@ -1539,3 +1539,8 @@ station power plant, the roosevelt road bridge, and the amtrak and metra yards n
 - Fitted to the neighbours, not to the ground: nudged up to 2.5 m west at Roosevelt Rd (the viaduct model's pier is square to the road) and up to 3.9 m west near 14th St, and the third track ends 440 m early, both for the bridge model's Clark St ramp site. Trim that ramp rectangle's south-west corner and both can go back to OSM (`nudge`, `Z3A`, `Z3B`).
 - The real bed is at grade at Roosevelt Rd (180.3-180.8 m NAVD88), +3.9 m at Polk St and +2.8 m at 16th-18th St; the model is flat at y = 0.14.
 - Clearances: `refs/rock-island-line/clearances.txt`. Stills and GLBs: `node refs/rock-island-line/views.mjs <out-dir> --glb`.
+- **The train sound in the river shot** (2026-12-04; Steven: "the rumbling noise of the train should be more muted in
+  this scene"): `info.river` gives the shot's times, `tools/place-audio.mjs --ride` passes them on, and
+  `build.make_rumble()` eases the rumble to `RIVER_RUMBLE` (0.3) and the roar and motor whine to `RIVER_ROAR` (0.08) over
+  `RIVER_FADE` (0.6 s) at each end, as if heard from the street. Measured 139-148 s: -31.5 dB mean. `place-audio.mjs` must
+  be run again after the rumble is remade, since it reads the file's length (the rumble's `data-duration` had stayed 348).

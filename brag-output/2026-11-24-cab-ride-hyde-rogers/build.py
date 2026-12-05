@@ -157,11 +157,17 @@ def make_chimes():
 
 def make_rumble():
     """The sound of the train: a low rumble and roar that follow its speed, a faint motor whine, and
-    a ventilation hum that stays when it stops. Synthesised from noise; nothing recorded."""
+    a ventilation hum that stays when it stops. Synthesised from noise; nothing recorded.
+    In the river shot (the camera above ground while the train passes under the South Branch) it is muffled: the
+    rumble at RIVER_RUMBLE of its level, the roar and the whine nearly gone, as heard from the street (Steven,
+    2026-12-04: "the rumbling noise of the train should be more muted in this scene")."""
     import math, random, struct, wave
     ride = json.loads(subprocess.run(["node", "tools/place-audio.mjs", "--ride"], cwd=HERE, check=True,
                                      capture_output=True, text=True).stdout)
     mph, (t_in, t_out), length = ride["mph"], ride["tunnel"], ride["duration"]
+    r_in, r_out = ride.get("river") or (0, 0)
+    RIVER_RUMBLE, RIVER_ROAR, RIVER_FADE = 0.3, 0.08, 0.6           # levels in the river shot; seconds to ease to them
+    ease = lambda u: (lambda c: c * c * (3 - 2 * c))(min(max(u, 0.0), 1.0))
     RATE, TOP_MPH = 24000, 65.0
     rng = random.Random(7)                       # the same "noise" every build
     k_low = 1 - math.exp(-2 * math.pi * 85 / RATE)      # one-pole low-pass filters at 85, 160 and 520 Hz
@@ -176,13 +182,15 @@ def make_rumble():
         speed = mph[j] + (mph[j + 1] - mph[j]) * (t * 10 - j)           # mph right now
         v = min(speed / TOP_MPH, 1.2)
         inside = 1.0 if t_in < t < t_out else 0.6                       # louder in the tunnel
+        above = ease((t - r_in) / RIVER_FADE) * (1 - ease((t - (r_out - RIVER_FADE)) / RIVER_FADE)) if r_out > r_in else 0.0   # 1 in the river shot
+        rumble_k, roar_k = 1 - (1 - RIVER_RUMBLE) * above, 1 - (1 - RIVER_ROAR) * above
         w = rng.uniform(-1, 1)
         low += k_low * (w - low); low2 += k_low * (low - low2)          # deep rumble (two poles)
         m1 += k_mid1 * (w - m1); m2 += k_mid2 * (w - m2)                # roar: what's between 160 and 520 Hz
         phase += 2 * math.pi * (60 + 7.5 * speed) / RATE                # motor whine rises with speed
-        whine = (math.sin(phase) + 0.4 * math.sin(2 * phase)) * 0.012 * min(1.0, v * 2.5)
-        hum = 0.006 * math.sin(2 * math.pi * 118 * t) + low2 * 0.25     # ventilation, always there
-        x = (low2 * 5.5 * (0.1 + 0.9 * v) + (m2 - m1) * 0.9 * v ** 1.5) * inside + whine + hum
+        whine = (math.sin(phase) + 0.4 * math.sin(2 * phase)) * 0.012 * min(1.0, v * 2.5) * roar_k
+        hum = (0.006 * math.sin(2 * math.pi * 118 * t) + low2 * 0.25) * rumble_k   # ventilation, always there
+        x = (low2 * 5.5 * (0.1 + 0.9 * v) * rumble_k + (m2 - m1) * 0.9 * v ** 1.5 * roar_k) * inside + whine + hum
         x *= min(1.0, t / 1.0) * min(1.0, max(0.0, (length - t) / 2.5))  # fade in and out
         frames += struct.pack("<h", int(max(-1.0, min(1.0, x * 0.55)) * 32767))
     mono = os.path.join(AUDIO, "rumble-mono.wav")

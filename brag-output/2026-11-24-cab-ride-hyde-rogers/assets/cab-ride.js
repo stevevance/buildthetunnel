@@ -5187,7 +5187,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     };
   }
   return { render, preview, view, cube, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
-    curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)],   // (shots' dark: the one in the tunnel)
+    curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
     spots: Object.fromEntries([["lakeside", [-87.612514, 41.852671]], ["addison", BROWN_ADDISON[0][0]]].map(([k, [lon, lat]]) => {
       const x = (lon - city.origin[0]) * 111320 * Math.cos(city.origin[1] * Math.PI / 180), z = (city.origin[1] - lat) * 111070, d = planD({ x, z });

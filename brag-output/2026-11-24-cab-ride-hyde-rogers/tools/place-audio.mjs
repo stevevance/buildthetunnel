@@ -30,7 +30,7 @@ const { info } = createCabRide({ ...THREE, WebGLRenderer: NoRenderer }, city, ca
 
 // `--ride` just prints the ride's timing (for build.py, which makes the sound of the train from it)
 if (process.argv.includes("--ride")) {
-  console.log(JSON.stringify({ duration: info.duration, ride: info.ride, mph: info.mph, tunnel: info.tunnel }));
+  console.log(JSON.stringify({ duration: info.duration, ride: info.ride, mph: info.mph, tunnel: info.tunnel, river: info.river }));
   process.exit(0);
 }
 
