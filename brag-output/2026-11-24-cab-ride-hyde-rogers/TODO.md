@@ -115,9 +115,9 @@ and the alders' cut.
 
 | # | Note | Status |
 |---|---|---|
-| 1 | "when the crosstowner is in the tunnel going from roosevelt to taylor/clinton and under the river, pull the camera to above ground to show the fire stadium, roosevelt collection, 1010 S Wells St, River City, and show the train, semi-transparently, going under the river" (Steven, 2026-12-04); slowed to "between 1.5x and 2x"; name tags on the places. Then: "we also need to render the target at 1154 S Clark St, the former union station power plant, the roosevelt road bridge, and the amtrak and metra yards north and south of roosevelt road." | In the scene (2026-12-04), stills only, not rendered: the river shot, 136.6-150.1 s at 1.75x, the camera swinging from south-east to south-west of the crossing, the train and tunnel drawn through the ground, nine name tags. The film is 358 s. See NOTES, "The river shot". Open: Steven's review of the shot and of each model; a 720p clip to check the motion. |
+| 1 | "when the crosstowner is in the tunnel going from roosevelt to taylor/clinton and under the river, pull the camera to above ground to show the fire stadium, roosevelt collection, 1010 S Wells St, River City, and show the train, semi-transparently, going under the river" (Steven, 2026-12-04); slowed to "between 1.5x and 2x"; name tags on the places. Then: "we also need to render the target at 1154 S Clark St, the former union station power plant, the roosevelt road bridge, and the amtrak and metra yards north and south of roosevelt road." | In the scene (2026-12-04), stills only, not rendered: the river shot, 136.6-150.1 s at 1.75x, the camera swinging from south-east to south-west of the crossing, the train and tunnel drawn through the ground, eight name tags (none on the Target: "don't label the target in the river shot"). The film is 358 s. See NOTES, "The river shot". Open: Steven's review of the shot and of each model; a 720p clip to check the motion. |
 | 2 | "the lower level of roosevelt collectino should be hidden by the roosevelt road viaduct" (Steven, 2026-12-04) | Done: the viaduct's deck and north sidewalk run at the collection's deck level up to its south face (no gap). |
-| 3 | "river city's wells street elevation doesn't look like this - refine it" (Steven, 2026-12-04) | Being refined (open photos and Mapillary, approved for this model only). |
+| 3 | "river city's wells street elevation doesn't look like this - refine it" (Steven, 2026-12-04) | Done (2026-12-04, v2): the base on Wells is a rock-faced stone wall with wide glazed round arches and narrow round-headed windows, a ledge with planters, a glass strip, a coved overhang and a railed fascia, from David Wilson's 2004 photos (Commons) and Goldberg's east elevation; its north 18 m is a lower terrace (LiDAR). Mapillary wasn't reached (no token, no browser), so today's condition isn't checked. Awaiting Steven's review. |
 | 4 | "the roosevelt/clark intersection needs to be improved" (Steven, 2026-12-04) | Done (the bridge's v2): one slab, crosswalks, stop bars, curb radii, signal masts; Clark's ramps; its lower level's portals. Awaiting Steven's review. |
 
 ## Later
@@ -180,8 +180,7 @@ and the alders' cut.
   the arena (the landscape plan shows about 21 m, the model 9 to 13 m); the Damen station's heights above the rail
   (from photographs, no drawing read).
 
-- The river shot's models (2026-12-04, all in the film and the gallery but River City, which waits for its Wells St
-  side): the Chicago Fire stadium (`fire-stadium-78.js`, under construction), 1010 S Wells at Riverline (`wells-1010.js`),
+- The river shot's models (2026-12-04, all in the film and the gallery): the Chicago Fire stadium (`fire-stadium-78.js`, under construction), 1010 S Wells at Riverline (`wells-1010.js`),
   Roosevelt Collection (`roosevelt-collection.js`), River City (`river-city.js`), the Target at Clark and Roosevelt
   (`target-clark.js`), the Union Station Power House (`union-station-power-plant.js`), the Amtrak and Metra yards
   (`roosevelt-yards.js`) and the Roosevelt Rd bridge and viaduct (`roosevelt-road-bridge.js`). Awaiting Steven's review.

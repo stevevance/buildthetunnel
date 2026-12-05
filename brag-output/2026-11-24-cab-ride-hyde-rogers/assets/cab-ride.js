@@ -72,7 +72,7 @@ import { buildFireStadium78, fireStadium78Site, FIRE_STADIUM_78_CENTRE } from ".
 import { buildWells1010, wells1010Site, WELLS_1010_CENTRE } from "./wells-1010.js";
 import { buildRooseveltCollection, rooseveltCollectionSite, ROOSEVELT_COLLECTION_CENTRE } from "./roosevelt-collection.js";
 import { buildRiverCity, riverCitySite, RIVER_CITY_CENTRE } from "./river-city.js";
-import { buildTargetClark, targetClarkSite, TARGET_CLARK_CENTRE } from "./target-clark.js";
+import { buildTargetClark, targetClarkSite } from "./target-clark.js";
 import { buildUnionStationPowerPlant, unionStationPowerPlantSite, UNION_STATION_POWER_PLANT_CENTRE } from "./union-station-power-plant.js";
 import { buildRooseveltYards, rooseveltYardsSite } from "./roosevelt-yards.js";
 import { buildRooseveltRoadBridge, rooseveltRoadBridgeSite, ROOSEVELT_ROAD_BRIDGE_CENTRE } from "./roosevelt-road-bridge.js";
@@ -4840,9 +4840,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     return x ? { x, a: Math.min(1, (t - x.from) / 0.15, (x.to - t) / 0.2) } : null;
   };
   // The river shot's name tags: each place's name on a pill over it, with a line down to it, coming up one after another
+  // (none for the Target: Steven, 2026-12-04, "don't label the target in the river shot")
   const TAGS = [
     { name: "Chicago Fire stadium (under construction)", at: FIRE_STADIUM_78_CENTRE, y: 12 },
-    { name: "Target", at: TARGET_CLARK_CENTRE, y: 20 },
     { name: "Roosevelt Collection", at: ROOSEVELT_COLLECTION_CENTRE, y: 26 },
     { name: "1010 S Wells", at: WELLS_1010_CENTRE, y: 75 },
     { name: "River City", at: RIVER_CITY_CENTRE, y: 46, lift: 84 },

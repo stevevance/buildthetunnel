@@ -2293,6 +2293,50 @@
       "triangles": 188,
       "materials": 9,
       "sources": "OSM; PD 225 elevations and site plans (Gensler); City permits"
+    },
+    {
+      "slug": "river-city",
+      "name": "River City",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "800 S Wells St, on the South Branch, South Loop",
+      "line": "Bertrand Goldberg's 1986 S-shaped apartment block of rounded bays over a stone-faced base, with its marina.",
+      "stills": [
+        {
+          "src": "img/river-city/01-aerial.jpg",
+          "thumb": "img/river-city/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/river-city/02-street-wells-south-east.jpg",
+          "thumb": "img/river-city/02-street-wells-south-east-t.jpg",
+          "caption": "Wells St, from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/river-city/03-street-river.jpg",
+          "thumb": "img/river-city/03-street-river-t.jpg",
+          "caption": "From the river",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/river-city/04-elevation-wells.jpg",
+          "thumb": "img/river-city/04-elevation-wells-t.jpg",
+          "caption": "Wells St elevation",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "river-city-v2.glb",
+      "glbBytes": 926600,
+      "triangles": 11886,
+      "materials": 19,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA)"
     }
   ]
 }

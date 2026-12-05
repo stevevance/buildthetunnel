@@ -254,6 +254,7 @@ Context tokens and wall time per run, as the runs reported them. "Rule" is the c
 | 2026-12-04 | Union Station Power House (river shot) | 20 / 200k | 16.8 | 29 | 183k | under |
 | 2026-12-04 | Amtrak and Metra yards at Roosevelt Rd (river shot) | 30 / 300k (L) | 20.1 | 25 | 209k | under |
 | 2026-12-04 | Roosevelt Rd bridge and viaduct, with the v2 junctions (river shot) | 30 / 300k (L) | 23.3 | 29 | 257k | under |
+| 2026-12-04 | River City v2 (Wells St side from photos and Goldberg's elevation) | 20 / 200k | 19.0 | 39 | 233k | +17% |
 
 What these runs really cost, from their transcripts (`tools/agent-cost.py`, at Opus 5.5 API rates):
 
