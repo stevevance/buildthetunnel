@@ -73,9 +73,9 @@ import { buildWells1010, wells1010Site, WELLS_1010_CENTRE } from "./wells-1010.j
 import { buildRooseveltCollection, rooseveltCollectionSite, ROOSEVELT_COLLECTION_CENTRE } from "./roosevelt-collection.js";
 import { buildRiverCity, riverCitySite, RIVER_CITY_CENTRE } from "./river-city.js";
 import { buildTargetClark, targetClarkSite } from "./target-clark.js";
-import { buildUnionStationPowerPlant, unionStationPowerPlantSite, UNION_STATION_POWER_PLANT_CENTRE } from "./union-station-power-plant.js";
+import { buildUnionStationPowerPlant, unionStationPowerPlantSite } from "./union-station-power-plant.js";
 import { buildRooseveltYards, rooseveltYardsSite } from "./roosevelt-yards.js";
-import { buildRooseveltRoadBridge, rooseveltRoadBridgeSite, ROOSEVELT_ROAD_BRIDGE_CENTRE } from "./roosevelt-road-bridge.js";
+import { buildRooseveltRoadBridge, rooseveltRoadBridgeSite } from "./roosevelt-road-bridge.js";
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -4840,23 +4840,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     return x ? { x, a: Math.min(1, (t - x.from) / 0.15, (x.to - t) / 0.2) } : null;
   };
   // The river shot's name tags: each place's name on a pill over it, with a line down to it, coming up one after another
-  // (none for the Target: Steven, 2026-12-04, "don't label the target in the river shot")
+  // (none for the Target, the river, the power plant or the bridge: Steven, 2026-12-04, "don't label the target in the
+  // river shot", "don't label the river, the power plant, or the bridge")
   const TAGS = [
     { name: "Chicago Fire stadium (under construction)", at: FIRE_STADIUM_78_CENTRE, y: 12 },
     { name: "Roosevelt Collection", at: ROOSEVELT_COLLECTION_CENTRE, y: 26 },
     { name: "1010 S Wells", at: WELLS_1010_CENTRE, y: 75 },
     { name: "River City", at: RIVER_CITY_CENTRE, y: 46, lift: 84 },
-    { name: "Union Station power plant", at: UNION_STATION_POWER_PLANT_CENTRE, y: 34 },
-    { name: "Roosevelt Rd bridge", at: ROOSEVELT_ROAD_BRIDGE_CENTRE, y: 9 },
     { name: "Amtrak and Metra yards", at: [-87.6377, 41.8650], y: 6 },
-    { name: "Chicago River", y: 0, water: true },
-  ].map((g) => ({ ...g, p: g.at ? lonLat(...g.at) : null }));
-  {
-    // (the river's: a point in the water 240 to 160 m south of where the line crosses it, so its pill stands clear of the crossing)
-    const c = at((RIVER_X.d0 + RIVER_X.d1) / 2).p, tries = [];
-    for (const dz of [240, 220, 200, 180, 160]) for (const dx of [0, 15, -15, 30, -30, 45, -45]) tries.push({ x: c.x + dx, z: c.z + dz });
-    TAGS.find((g) => g.water).p = tries.find((q) => city.water.some((w) => inside(q.x, q.z, w))) || { x: c.x, z: c.z };
-  }
+  ].map((g) => ({ ...g, p: lonLat(...g.at) }));
   const tagAt = new THREE.Vector3();
   const drawTags = (t, air) => {
     const K = width / 1280 * 0.95, h = 28 * K;
@@ -4871,7 +4863,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       ctx.globalAlpha = a;
       ctx.strokeStyle = "rgba(255,255,255,0.95)"; ctx.lineWidth = 1.5 * K; ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y - lift); ctx.stroke();
       ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(x, y, 3 * K, 0, Math.PI * 2); ctx.fill();
-      ctx.fillStyle = g.water ? "rgba(24,82,140,0.9)" : "rgba(8,14,18,0.82)"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - lift - h, w, h, h / 2); ctx.fill();
+      ctx.fillStyle = "rgba(8,14,18,0.82)"; ctx.beginPath(); ctx.roundRect(x - w / 2, y - lift - h, w, h, h / 2); ctx.fill();
       ctx.fillStyle = "#fff"; ctx.fillText(g.name, x, y - lift - h / 2 + K);
     });
     ctx.restore();

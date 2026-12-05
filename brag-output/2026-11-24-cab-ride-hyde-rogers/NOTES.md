@@ -1426,9 +1426,9 @@ station power plant, the roosevelt road bridge, and the amtrak and metra yards n
   bore is a teal band as wide as the bore with pale walls, Roosevelt's platforms to Taylor/Clinton's (`ghostBore`); a
   dark band read as a street beside Roosevelt Rd. Not drawn in the page's 360 cube.
 - **Name tags** (`TAGS`, `drawTags`): pills over each place, coming up 0.3 s apart from 0.7 s into the shot, projected
-  with the shot's camera: the stadium, Roosevelt Collection, 1010 S Wells, River City (a taller stem, clear of 1010's),
-  the power plant, the bridge, the yards and the river (a point in the water 160-240 m south of the crossing). None for
-  the Target (Steven: "don't label the target in the river shot").
+  with the shot's camera: the stadium, Roosevelt Collection, 1010 S Wells, River City (a taller stem, clear of 1010's)
+  and the yards. None for the Target, the river, the power plant or the bridge (Steven: "don't label the target in the
+  river shot"; "don't label the river, the power plant, or the bridge").
 - **The "REGIONAL RAIL" card** moved from 2.5 s after Roosevelt's stop to just after the shot (`RIVER.to + 0.3`), where
   it runs on into the stop at Taylor/Clinton: it would have covered the tags.
 - **Flat streets cut:** Roosevelt Rd, Clark St's upper level and the Lumber St ramp are skipped in the street loop where
