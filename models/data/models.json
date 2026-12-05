@@ -2337,6 +2337,87 @@
       "triangles": 11886,
       "materials": 19,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA)"
+    },
+    {
+      "slug": "rock-island-line",
+      "name": "Rock Island District tracks, Polk St to 18th St",
+      "kind": "rail",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Between Clark St and Wells St, under the Roosevelt Rd viaduct, South Loop",
+      "line": "Metra's Rock Island main line south of LaSalle Street Station: three tracks to Roosevelt Rd, two beyond. A Metra train runs south on it in the film's river shot.",
+      "stills": [
+        {
+          "src": "img/rock-island-line/01-tracks-and-neighbours-aerial.jpg",
+          "thumb": "img/rock-island-line/01-tracks-and-neighbours-aerial-t.jpg",
+          "caption": "Aerial, with its neighbors",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rock-island-line/02-under-the-viaduct-from-above.jpg",
+          "thumb": "img/rock-island-line/02-under-the-viaduct-from-above-t.jpg",
+          "caption": "Under the Roosevelt Rd viaduct",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rock-island-line/03-train-south-of-the-viaduct.jpg",
+          "thumb": "img/rock-island-line/03-train-south-of-the-viaduct-t.jpg",
+          "caption": "A train south of the viaduct",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/rock-island-line/04-whole-line-from-the-south.jpg",
+          "thumb": "img/rock-island-line/04-whole-line-from-the-south-t.jpg",
+          "caption": "From the south",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "rock-island-line.glb",
+      "glbBytes": 266928,
+      "triangles": 6840,
+      "materials": 3,
+      "sources": "OSM; Cook County LiDAR (2022)"
+    },
+    {
+      "slug": "metra-train",
+      "name": "Metra Rock Island train",
+      "kind": "trains",
+      "film": "hp",
+      "status": "Exists",
+      "where": "An MP36PH-3S locomotive and six gallery cars, as on the Rock Island District",
+      "line": "The Metra train that runs south through the film's river shot: the locomotive leading, stainless bilevel gallery cars, the last a cab car.",
+      "stills": [
+        {
+          "src": "img/metra-train/01-train-side.jpg",
+          "thumb": "img/metra-train/01-train-side-t.jpg",
+          "caption": "Side",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/metra-train/02-train-from-above.jpg",
+          "thumb": "img/metra-train/02-train-from-above-t.jpg",
+          "caption": "From above",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/metra-train/03-cab-car-end.jpg",
+          "thumb": "img/metra-train/03-cab-car-end-t.jpg",
+          "caption": "Cab car",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "metra-train.glb",
+      "glbBytes": 204764,
+      "triangles": 2092,
+      "materials": 10,
+      "sources": "Wikimedia Commons photos"
     }
   ]
 }

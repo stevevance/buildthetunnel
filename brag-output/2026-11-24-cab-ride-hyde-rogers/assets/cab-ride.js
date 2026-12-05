@@ -76,6 +76,7 @@ import { buildTargetClark, targetClarkSite } from "./target-clark.js";
 import { buildUnionStationPowerPlant, unionStationPowerPlantSite } from "./union-station-power-plant.js";
 import { buildRooseveltYards, rooseveltYardsSite } from "./roosevelt-yards.js";
 import { buildRooseveltRoadBridge, rooseveltRoadBridgeSite } from "./roosevelt-road-bridge.js";
+import { buildRockIslandLine, rockIslandLineSite, rockIslandTrack, buildMetraTrain } from "./rock-island-line.js";
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -1310,6 +1311,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const POWER_PLANT = unionStationPowerPlantSite(city.origin);      // (and the Union Station Power House, 301 W Taylor St: assets/union-station-power-plant.js)
     const ROOSEVELT_YARDS = rooseveltYardsSite(city.origin);          // (and the Amtrak and Metra yards either side of Roosevelt Rd: assets/roosevelt-yards.js)
     const ROOSEVELT_BRIDGE = rooseveltRoadBridgeSite(city.origin);    // (and the Roosevelt Rd bridge and viaduct: assets/roosevelt-road-bridge.js)
+    const ROCK_ISLAND = rockIslandLineSite(city.origin);              // (and the Rock Island District's track bed, Polk St to 18th St: assets/rock-island-line.js)
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
@@ -1355,6 +1357,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (POWER_PLANT.some((r) => inside(cx, cz, r))) return;           // (and the power house and its two stacks, i 10349 and 10350)
       if (ROOSEVELT_YARDS.some((r) => inside(cx, cz, r))) return;       // (and every box on the yards' land: the shops, sheds and huts are the model's)
       if (ROOSEVELT_BRIDGE.some((r) => inside(cx, cz, r))) return;      // (and the bridge's two houses, and anything under the deck)
+      if (ROCK_ISLAND.some((r) => inside(cx, cz, r))) return;           // (and anything on the Rock Island's track bed)
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
       if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
@@ -1438,6 +1441,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildUnionStationPowerPlant({ THREE, origin: city.origin }));   // (assets/union-station-power-plant.js)
     scene.add(buildRooseveltYards({ THREE, origin: city.origin }));         // (assets/roosevelt-yards.js: tracks, shops and standing trains, Polk St to 16th St)
     scene.add(buildRooseveltRoadBridge({ THREE, origin: city.origin, waterY: -RIVER_DOWN }));   // (assets/roosevelt-road-bridge.js: Canal St to State St)
+    scene.add(buildRockIslandLine({ THREE, origin: city.origin }));         // (assets/rock-island-line.js: Metra's Rock Island tracks, under the viaduct)
     scene.add(buildProject1901({ THREE, origin: city.origin }));            // (assets/project-1901.js: the United Center, the Music Hall and the West Garage)
     scene.add(buildDamenGreenLine({ THREE, origin: city.origin }));         // (assets/damen-green-line.js: the Damen station and 332 m of the Lake St elevated)
     scene.add(buildMalcolmXCollege({ THREE, origin: city.origin }));        // (assets/malcolm-x-college.js: the college, its tower and its garage)
@@ -2057,6 +2061,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...unionStationPowerPlantSite(city.origin));          // (assets/union-station-power-plant.js: the plant's parcel)
     MODEL_SITES.push(...rooseveltYardsSite(city.origin));                  // (assets/roosevelt-yards.js: no street trees in the yards)
     MODEL_SITES.push(...rooseveltRoadBridgeSite(city.origin));             // (assets/roosevelt-road-bridge.js: none on or under the deck)
+    MODEL_SITES.push(...rockIslandLineSite(city.origin));                  // (assets/rock-island-line.js: nor on the track bed)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;
@@ -4230,6 +4235,22 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     airCam.position.set(RIVER_PIVOT.x + r * Math.sin(az), mix(2), RIVER_PIVOT.z + r * Math.cos(az));
     airCam.lookAt(riverLook.lerpVectors(RIVER_LOOK[0], RIVER_LOOK[1], e));
   };
+  // A Metra train runs south on the Rock Island District's west track through the shot (Steven, 2026-12-04: "render a
+  // metra train on the rock island line, going south"): its nose METRA_FROM metres down the track from Polk St as the
+  // shot begins, between Roosevelt Collection and the Target, then under the viaduct and on past the stadium, at
+  // METRA_MPH (assumed: it has just left LaSalle Street Station), times the film's speed there.
+  const RI_TRACK = rockIslandTrack(city.origin, "southbound").map(([x, y, z]) => new THREE.Vector3(x, y, z));   // every 5 m, north to south
+  const riAt = (s) => { const k = Math.min(Math.max(s / 5, 0), RI_TRACK.length - 1.001), i = Math.floor(k); return RI_TRACK[i].clone().lerp(RI_TRACK[i + 1], k - i); };
+  const metra = buildMetraTrain({ THREE, cars: 6 });
+  metra.visible = false; scene.add(metra);
+  const METRA_FROM = 480, METRA_MPH = 30;
+  const placeMetra = (t) => {
+    const nose = METRA_FROM + (METRA_MPH / 2.23694) * RIVER_K * (t - RIVER.from);
+    for (const car of metra.children) {
+      const a = riAt(nose - car.userData.from), b = riAt(nose - car.userData.from - car.userData.len);
+      car.position.copy(a).add(b).multiplyScalar(0.5); car.lookAt(a);
+    }
+  };
   // The ghost: the train, the bore and the two stations either side of the river, drawn through the ground in a pass of
   // their own over the finished picture (drawGhost). They live on layer GHOST, which no other pass sees. The train is a
   // lit one (its windows and lamps on, as in the tunnel) with every material made see-through.
@@ -4316,6 +4337,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     head.intensity = 30 + 230 * under;
     camera.visible = !air; train.visible = air && !dark && !river;   // the cab interior and the train's outside never share a frame (in the river shot the ghost stands in)
     ghost.visible = river; for (const m of ghostBore) m.visible = river;
+    metra.visible = river; if (river) placeMetra(t);
     const sbFront = southboundAt(t);
     southbound.visible = shot === 2 && sbFront + KISS_LENGTH < LENGTH - 5;
     if (southbound.visible) placeTrain(southbound, sbFront, otherAt, -1);

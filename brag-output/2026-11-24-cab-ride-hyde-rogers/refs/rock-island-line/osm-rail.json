@@ -1,0 +1,2313 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-05T01:56:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 56178094,
+  "bounds": {
+    "minlat": 41.8548089,
+    "minlon": -87.6362687,
+    "maxlat": 41.8591393,
+    "maxlon": -87.6330774
+  },
+  "geometry": [
+    { "lat": 41.8548089, "lon": -87.6362687 },
+    { "lat": 41.8548414, "lon": -87.6362394 },
+    { "lat": 41.8549262, "lon": -87.6361510 },
+    { "lat": 41.8550640, "lon": -87.6359873 },
+    { "lat": 41.8555275, "lon": -87.6354179 },
+    { "lat": 41.8560293, "lon": -87.6347987 },
+    { "lat": 41.8562010, "lon": -87.6346078 },
+    { "lat": 41.8563466, "lon": -87.6344639 },
+    { "lat": 41.8564753, "lon": -87.6343609 },
+    { "lat": 41.8566111, "lon": -87.6342671 },
+    { "lat": 41.8567213, "lon": -87.6342010 },
+    { "lat": 41.8568171, "lon": -87.6341498 },
+    { "lat": 41.8568411, "lon": -87.6341369 },
+    { "lat": 41.8568685, "lon": -87.6341239 },
+    { "lat": 41.8574034, "lon": -87.6338711 },
+    { "lat": 41.8576428, "lon": -87.6337670 },
+    { "lat": 41.8584520, "lon": -87.6333880 },
+    { "lat": 41.8591393, "lon": -87.6330774 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Freeport Subdivision",
+    "old_railway_operator": "IC",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56179943,
+  "bounds": {
+    "minlat": 41.8609375,
+    "minlon": -87.6349679,
+    "maxlat": 41.8609444,
+    "maxlon": -87.6341140
+  },
+  "geometry": [
+    { "lat": 41.8609444, "lon": -87.6341140 },
+    { "lat": 41.8609375, "lon": -87.6349679 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "bridge:movable": "bascule",
+    "bridge:name": "St. Charles Air Line Bridge",
+    "bridge:wikidata": "Q3495246",
+    "bridge:wikipedia": "en:St. Charles Air Line Bridge",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "2",
+    "name": "St. Charles Air Line",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "usage": "branch"
+  }
+},
+{
+  "type": "way",
+  "id": 56179949,
+  "bounds": {
+    "minlat": 41.8608735,
+    "minlon": -87.6333970,
+    "maxlat": 41.8609161,
+    "maxlon": -87.6330854
+  },
+  "geometry": [
+    { "lat": 41.8608735, "lon": -87.6330854 },
+    { "lat": 41.8609161, "lon": -87.6333970 }
+  ],
+  "tags": {
+    "access": "private",
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "old_name": "St. Charles Air Line",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "usage": "branch"
+  }
+},
+{
+  "type": "way",
+  "id": 56179954,
+  "bounds": {
+    "minlat": 41.8604330,
+    "minlon": -87.6330854,
+    "maxlat": 41.8608735,
+    "maxlon": -87.6304582
+  },
+  "geometry": [
+    { "lat": 41.8604330, "lon": -87.6304582 },
+    { "lat": 41.8604417, "lon": -87.6306074 },
+    { "lat": 41.8604490, "lon": -87.6306799 },
+    { "lat": 41.8604546, "lon": -87.6307282 },
+    { "lat": 41.8604609, "lon": -87.6307765 },
+    { "lat": 41.8604677, "lon": -87.6308256 },
+    { "lat": 41.8605046, "lon": -87.6310323 },
+    { "lat": 41.8605276, "lon": -87.6311671 },
+    { "lat": 41.8605584, "lon": -87.6313575 },
+    { "lat": 41.8605975, "lon": -87.6315990 },
+    { "lat": 41.8607737, "lon": -87.6325455 },
+    { "lat": 41.8608735, "lon": -87.6330854 }
+  ],
+  "tags": {
+    "access": "private",
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "St. Charles Air Line",
+    "old_name": "St. Charles Air Line",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "usage": "branch"
+  }
+},
+{
+  "type": "way",
+  "id": 56179955,
+  "bounds": {
+    "minlat": 41.8604330,
+    "minlon": -87.6304582,
+    "maxlat": 41.8604419,
+    "maxlon": -87.6302262
+  },
+  "geometry": [
+    { "lat": 41.8604419, "lon": -87.6302262 },
+    { "lat": 41.8604330, "lon": -87.6304582 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "St. Charles Air Line",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "usage": "branch"
+  }
+},
+{
+  "type": "way",
+  "id": 56179956,
+  "bounds": {
+    "minlat": 41.8609161,
+    "minlon": -87.6341140,
+    "maxlat": 41.8609444,
+    "maxlon": -87.6333970
+  },
+  "geometry": [
+    { "lat": 41.8609161, "lon": -87.6333970 },
+    { "lat": 41.8609328, "lon": -87.6336615 },
+    { "lat": 41.8609405, "lon": -87.6338193 },
+    { "lat": 41.8609444, "lon": -87.6341140 }
+  ],
+  "tags": {
+    "access": "private",
+    "electrified": "no",
+    "gauge": "1435",
+    "old_name": "St. Charles Air Line",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "railway": "rail",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "mixed",
+    "usage": "branch"
+  }
+},
+{
+  "type": "way",
+  "id": 56237818,
+  "bounds": {
+    "minlat": 41.8615736,
+    "minlon": -87.6314242,
+    "maxlat": 41.8672013,
+    "maxlon": -87.6304822
+  },
+  "geometry": [
+    { "lat": 41.8672013, "lon": -87.6314242 },
+    { "lat": 41.8670775, "lon": -87.6313754 },
+    { "lat": 41.8668119, "lon": -87.6312628 },
+    { "lat": 41.8660009, "lon": -87.6308980 },
+    { "lat": 41.8655874, "lon": -87.6307156 },
+    { "lat": 41.8652559, "lon": -87.6306029 },
+    { "lat": 41.8649602, "lon": -87.6305439 },
+    { "lat": 41.8645847, "lon": -87.6305225 },
+    { "lat": 41.8634281, "lon": -87.6304956 },
+    { "lat": 41.8628648, "lon": -87.6304822 },
+    { "lat": 41.8626711, "lon": -87.6304938 },
+    { "lat": 41.8623358, "lon": -87.6305163 },
+    { "lat": 41.8621195, "lon": -87.6305432 },
+    { "lat": 41.8619319, "lon": -87.6305707 },
+    { "lat": 41.8615736, "lon": -87.6306263 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237819,
+  "bounds": {
+    "minlat": 41.8611028,
+    "minlon": -87.6306685,
+    "maxlat": 41.8618818,
+    "maxlon": -87.6306558
+  },
+  "geometry": [
+    { "lat": 41.8618818, "lon": -87.6306558 },
+    { "lat": 41.8614372, "lon": -87.6306601 },
+    { "lat": 41.8611028, "lon": -87.6306685 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56237820,
+  "bounds": {
+    "minlat": 41.8618818,
+    "minlon": -87.6315263,
+    "maxlat": 41.8672000,
+    "maxlon": -87.6305815
+  },
+  "geometry": [
+    { "lat": 41.8672000, "lon": -87.6315263 },
+    { "lat": 41.8670675, "lon": -87.6314773 },
+    { "lat": 41.8667020, "lon": -87.6313164 },
+    { "lat": 41.8656154, "lon": -87.6308282 },
+    { "lat": 41.8652479, "lon": -87.6306995 },
+    { "lat": 41.8650122, "lon": -87.6306512 },
+    { "lat": 41.8646966, "lon": -87.6306298 },
+    { "lat": 41.8634261, "lon": -87.6305922 },
+    { "lat": 41.8629807, "lon": -87.6305815 },
+    { "lat": 41.8627130, "lon": -87.6305868 },
+    { "lat": 41.8623971, "lon": -87.6306145 },
+    { "lat": 41.8619187, "lon": -87.6306523 },
+    { "lat": 41.8618818, "lon": -87.6306558 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237823,
+  "bounds": {
+    "minlat": 41.8582602,
+    "minlon": -87.6308615,
+    "maxlat": 41.8590292,
+    "maxlon": -87.6308311
+  },
+  "geometry": [
+    { "lat": 41.8582602, "lon": -87.6308615 },
+    { "lat": 41.8586642, "lon": -87.6308431 },
+    { "lat": 41.8590292, "lon": -87.6308311 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56237824,
+  "bounds": {
+    "minlat": 41.8619187,
+    "minlon": -87.6306523,
+    "maxlat": 41.8626930,
+    "maxlon": -87.6305332
+  },
+  "geometry": [
+    { "lat": 41.8626930, "lon": -87.6305332 },
+    { "lat": 41.8623454, "lon": -87.6305861 },
+    { "lat": 41.8619187, "lon": -87.6306523 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56237825,
+  "bounds": {
+    "minlat": 41.8615736,
+    "minlon": -87.6306263,
+    "maxlat": 41.8626930,
+    "maxlon": -87.6305332
+  },
+  "geometry": [
+    { "lat": 41.8615736, "lon": -87.6306263 },
+    { "lat": 41.8619929, "lon": -87.6305976 },
+    { "lat": 41.8622926, "lon": -87.6305716 },
+    { "lat": 41.8626930, "lon": -87.6305332 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237826,
+  "bounds": {
+    "minlat": 41.8549989,
+    "minlon": -87.6308495,
+    "maxlat": 41.8576732,
+    "maxlon": -87.6307009
+  },
+  "geometry": [
+    { "lat": 41.8576732, "lon": -87.6308495 },
+    { "lat": 41.8571136, "lon": -87.6308320 },
+    { "lat": 41.8567394, "lon": -87.6308156 },
+    { "lat": 41.8564637, "lon": -87.6307914 },
+    { "lat": 41.8560288, "lon": -87.6307500 },
+    { "lat": 41.8557260, "lon": -87.6307275 },
+    { "lat": 41.8554309, "lon": -87.6307141 },
+    { "lat": 41.8549989, "lon": -87.6307009 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237827,
+  "bounds": {
+    "minlat": 41.8576732,
+    "minlon": -87.6308524,
+    "maxlat": 41.8578668,
+    "maxlon": -87.6308495
+  },
+  "geometry": [
+    { "lat": 41.8578668, "lon": -87.6308524 },
+    { "lat": 41.8576732, "lon": -87.6308495 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237829,
+  "bounds": {
+    "minlat": 41.8550238,
+    "minlon": -87.6307961,
+    "maxlat": 41.8576748,
+    "maxlon": -87.6306479
+  },
+  "geometry": [
+    { "lat": 41.8550238, "lon": -87.6306479 },
+    { "lat": 41.8555839, "lon": -87.6306685 },
+    { "lat": 41.8559689, "lon": -87.6306899 },
+    { "lat": 41.8564415, "lon": -87.6307370 },
+    { "lat": 41.8567214, "lon": -87.6307600 },
+    { "lat": 41.8571669, "lon": -87.6307849 },
+    { "lat": 41.8576748, "lon": -87.6307961 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237830,
+  "bounds": {
+    "minlat": 41.8576748,
+    "minlon": -87.6308042,
+    "maxlat": 41.8578679,
+    "maxlon": -87.6307961
+  },
+  "geometry": [
+    { "lat": 41.8576748, "lon": -87.6307961 },
+    { "lat": 41.8578679, "lon": -87.6308042 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237831,
+  "bounds": {
+    "minlat": 41.8696821,
+    "minlon": -87.6320345,
+    "maxlat": 41.8709564,
+    "maxlon": -87.6319467
+  },
+  "geometry": [
+    { "lat": 41.8709564, "lon": -87.6320345 },
+    { "lat": 41.8703293, "lon": -87.6320004 },
+    { "lat": 41.8701215, "lon": -87.6319896 },
+    { "lat": 41.8699578, "lon": -87.6319789 },
+    { "lat": 41.8696821, "lon": -87.6319467 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237832,
+  "bounds": {
+    "minlat": 41.8706919,
+    "minlon": -87.6321427,
+    "maxlat": 41.8712132,
+    "maxlon": -87.6320713
+  },
+  "geometry": [
+    { "lat": 41.8712132, "lon": -87.6321427 },
+    { "lat": 41.8706919, "lon": -87.6320713 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56237833,
+  "bounds": {
+    "minlat": 41.8704252,
+    "minlon": -87.6320497,
+    "maxlat": 41.8709564,
+    "maxlon": -87.6320345
+  },
+  "geometry": [
+    { "lat": 41.8709564, "lon": -87.6320345 },
+    { "lat": 41.8704252, "lon": -87.6320497 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56237835,
+  "bounds": {
+    "minlat": 41.8626930,
+    "minlon": -87.6314738,
+    "maxlat": 41.8672007,
+    "maxlon": -87.6305278
+  },
+  "geometry": [
+    { "lat": 41.8626930, "lon": -87.6305332 },
+    { "lat": 41.8629307, "lon": -87.6305278 },
+    { "lat": 41.8634301, "lon": -87.6305439 },
+    { "lat": 41.8646246, "lon": -87.6305707 },
+    { "lat": 41.8649722, "lon": -87.6305976 },
+    { "lat": 41.8652199, "lon": -87.6306458 },
+    { "lat": 41.8654676, "lon": -87.6307209 },
+    { "lat": 41.8657233, "lon": -87.6308282 },
+    { "lat": 41.8667040, "lon": -87.6312628 },
+    { "lat": 41.8669058, "lon": -87.6313566 },
+    { "lat": 41.8671215, "lon": -87.6314425 },
+    { "lat": 41.8672007, "lon": -87.6314738 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237837,
+  "bounds": {
+    "minlat": 41.8692107,
+    "minlon": -87.6321427,
+    "maxlat": 41.8712132,
+    "maxlon": -87.6319548
+  },
+  "geometry": [
+    { "lat": 41.8712132, "lon": -87.6321427 },
+    { "lat": 41.8700736, "lon": -87.6320889 },
+    { "lat": 41.8699298, "lon": -87.6320781 },
+    { "lat": 41.8697640, "lon": -87.6320567 },
+    { "lat": 41.8696162, "lon": -87.6320299 },
+    { "lat": 41.8692107, "lon": -87.6319548 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237838,
+  "bounds": {
+    "minlat": 41.8692107,
+    "minlon": -87.6320352,
+    "maxlat": 41.8699697,
+    "maxlon": -87.6319548
+  },
+  "geometry": [
+    { "lat": 41.8699697, "lon": -87.6320352 },
+    { "lat": 41.8695982, "lon": -87.6320030 },
+    { "lat": 41.8692107, "lon": -87.6319548 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56237839,
+  "bounds": {
+    "minlat": 41.8696821,
+    "minlon": -87.6320486,
+    "maxlat": 41.8703852,
+    "maxlon": -87.6319467
+  },
+  "geometry": [
+    { "lat": 41.8703852, "lon": -87.6320486 },
+    { "lat": 41.8701815, "lon": -87.6320272 },
+    { "lat": 41.8700137, "lon": -87.6320004 },
+    { "lat": 41.8696821, "lon": -87.6319467 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56237840,
+  "bounds": {
+    "minlat": 41.8703852,
+    "minlon": -87.6320994,
+    "maxlat": 41.8714941,
+    "maxlon": -87.6320486
+  },
+  "geometry": [
+    { "lat": 41.8703852, "lon": -87.6320486 },
+    { "lat": 41.8704252, "lon": -87.6320497 },
+    { "lat": 41.8706919, "lon": -87.6320713 },
+    { "lat": 41.8714941, "lon": -87.6320994 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237842,
+  "bounds": {
+    "minlat": 41.8722813,
+    "minlon": -87.6322970,
+    "maxlat": 41.8740149,
+    "maxlon": -87.6322124
+  },
+  "geometry": [
+    { "lat": 41.8740149, "lon": -87.6322970 },
+    { "lat": 41.8730370, "lon": -87.6322765 },
+    { "lat": 41.8727559, "lon": -87.6322726 },
+    { "lat": 41.8727414, "lon": -87.6322724 },
+    { "lat": 41.8726312, "lon": -87.6322668 },
+    { "lat": 41.8722813, "lon": -87.6322124 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "6",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237844,
+  "bounds": {
+    "minlat": 41.8722811,
+    "minlon": -87.6323251,
+    "maxlat": 41.8725861,
+    "maxlon": -87.6322292
+  },
+  "geometry": [
+    { "lat": 41.8725861, "lon": -87.6323251 },
+    { "lat": 41.8722811, "lon": -87.6322292 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237858,
+  "bounds": {
+    "minlat": 41.8722821,
+    "minlon": -87.6322568,
+    "maxlat": 41.8740154,
+    "maxlon": -87.6321402
+  },
+  "geometry": [
+    { "lat": 41.8740154, "lon": -87.6322568 },
+    { "lat": 41.8730367, "lon": -87.6322301 },
+    { "lat": 41.8729192, "lon": -87.6322273 },
+    { "lat": 41.8727802, "lon": -87.6322180 },
+    { "lat": 41.8727561, "lon": -87.6322142 },
+    { "lat": 41.8726100, "lon": -87.6321913 },
+    { "lat": 41.8722821, "lon": -87.6321402 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "5",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237865,
+  "bounds": {
+    "minlat": 41.8722823,
+    "minlon": -87.6321323,
+    "maxlat": 41.8740169,
+    "maxlon": -87.6321066
+  },
+  "geometry": [
+    { "lat": 41.8722823, "lon": -87.6321244 },
+    { "lat": 41.8724218, "lon": -87.6321247 },
+    { "lat": 41.8726065, "lon": -87.6321166 },
+    { "lat": 41.8727565, "lon": -87.6321074 },
+    { "lat": 41.8727709, "lon": -87.6321066 },
+    { "lat": 41.8728420, "lon": -87.6321092 },
+    { "lat": 41.8730409, "lon": -87.6321148 },
+    { "lat": 41.8740169, "lon": -87.6321323 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "4",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237869,
+  "bounds": {
+    "minlat": 41.8717294,
+    "minlon": -87.6320575,
+    "maxlat": 41.8720048,
+    "maxlon": -87.6320391
+  },
+  "geometry": [
+    { "lat": 41.8720048, "lon": -87.6320391 },
+    { "lat": 41.8719284, "lon": -87.6320486 },
+    { "lat": 41.8717294, "lon": -87.6320575 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237870,
+  "bounds": {
+    "minlat": 41.8723490,
+    "minlon": -87.6320902,
+    "maxlat": 41.8740174,
+    "maxlon": -87.6320575
+  },
+  "geometry": [
+    { "lat": 41.8740174, "lon": -87.6320902 },
+    { "lat": 41.8730429, "lon": -87.6320651 },
+    { "lat": 41.8728386, "lon": -87.6320575 },
+    { "lat": 41.8727705, "lon": -87.6320587 },
+    { "lat": 41.8727567, "lon": -87.6320596 },
+    { "lat": 41.8726139, "lon": -87.6320694 },
+    { "lat": 41.8723490, "lon": -87.6320774 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "3",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237875,
+  "bounds": {
+    "minlat": 41.8722801,
+    "minlon": -87.6324743,
+    "maxlat": 41.8740127,
+    "maxlon": -87.6323182
+  },
+  "geometry": [
+    { "lat": 41.8740127, "lon": -87.6324743 },
+    { "lat": 41.8730369, "lon": -87.6324544 },
+    { "lat": 41.8728054, "lon": -87.6324403 },
+    { "lat": 41.8727454, "lon": -87.6324307 },
+    { "lat": 41.8726237, "lon": -87.6324114 },
+    { "lat": 41.8724549, "lon": -87.6323712 },
+    { "lat": 41.8722801, "lon": -87.6323182 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "8",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237883,
+  "bounds": {
+    "minlat": 41.8717294,
+    "minlon": -87.6320701,
+    "maxlat": 41.8721161,
+    "maxlon": -87.6320575
+  },
+  "geometry": [
+    { "lat": 41.8721161, "lon": -87.6320701 },
+    { "lat": 41.8717294, "lon": -87.6320575 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237886,
+  "bounds": {
+    "minlat": 41.8722839,
+    "minlon": -87.6319826,
+    "maxlat": 41.8740195,
+    "maxlon": -87.6318920
+  },
+  "geometry": [
+    { "lat": 41.8740195, "lon": -87.6319184 },
+    { "lat": 41.8730442, "lon": -87.6318921 },
+    { "lat": 41.8728187, "lon": -87.6318920 },
+    { "lat": 41.8727573, "lon": -87.6318966 },
+    { "lat": 41.8726059, "lon": -87.6319078 },
+    { "lat": 41.8724610, "lon": -87.6319353 },
+    { "lat": 41.8722839, "lon": -87.6319826 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237887,
+  "bounds": {
+    "minlat": 41.8722836,
+    "minlon": -87.6320118,
+    "maxlat": 41.8740190,
+    "maxlon": -87.6319457
+  },
+  "geometry": [
+    { "lat": 41.8740190, "lon": -87.6319652 },
+    { "lat": 41.8730423, "lon": -87.6319457 },
+    { "lat": 41.8728682, "lon": -87.6319504 },
+    { "lat": 41.8727796, "lon": -87.6319581 },
+    { "lat": 41.8727570, "lon": -87.6319602 },
+    { "lat": 41.8726065, "lon": -87.6319743 },
+    { "lat": 41.8722836, "lon": -87.6320118 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237888,
+  "bounds": {
+    "minlat": 41.8714932,
+    "minlon": -87.6321727,
+    "maxlat": 41.8720441,
+    "maxlon": -87.6321455
+  },
+  "geometry": [
+    { "lat": 41.8720441, "lon": -87.6321727 },
+    { "lat": 41.8718236, "lon": -87.6321581 },
+    { "lat": 41.8714932, "lon": -87.6321455 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237890,
+  "bounds": {
+    "minlat": 41.8714941,
+    "minlon": -87.6321171,
+    "maxlat": 41.8720791,
+    "maxlon": -87.6320994
+  },
+  "geometry": [
+    { "lat": 41.8714941, "lon": -87.6320994 },
+    { "lat": 41.8718087, "lon": -87.6321073 },
+    { "lat": 41.8720791, "lon": -87.6321171 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237892,
+  "bounds": {
+    "minlat": 41.8718087,
+    "minlon": -87.6321073,
+    "maxlat": 41.8721157,
+    "maxlon": -87.6320892
+  },
+  "geometry": [
+    { "lat": 41.8721157, "lon": -87.6320892 },
+    { "lat": 41.8718087, "lon": -87.6321073 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237895,
+  "bounds": {
+    "minlat": 41.8717932,
+    "minlon": -87.6322340,
+    "maxlat": 41.8721132,
+    "maxlon": -87.6321851
+  },
+  "geometry": [
+    { "lat": 41.8721132, "lon": -87.6322340 },
+    { "lat": 41.8717932, "lon": -87.6321851 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 56237896,
+  "bounds": {
+    "minlat": 41.8725861,
+    "minlon": -87.6324260,
+    "maxlat": 41.8740133,
+    "maxlon": -87.6323251
+  },
+  "geometry": [
+    { "lat": 41.8740133, "lon": -87.6324260 },
+    { "lat": 41.8730370, "lon": -87.6324010 },
+    { "lat": 41.8729172, "lon": -87.6323893 },
+    { "lat": 41.8727815, "lon": -87.6323723 },
+    { "lat": 41.8727531, "lon": -87.6323654 },
+    { "lat": 41.8725861, "lon": -87.6323251 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "7",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 233582725,
+  "bounds": {
+    "minlat": 41.8714941,
+    "minlon": -87.6321727,
+    "maxlat": 41.8720441,
+    "maxlon": -87.6320994
+  },
+  "geometry": [
+    { "lat": 41.8720441, "lon": -87.6321727 },
+    { "lat": 41.8717329, "lon": -87.6321247 },
+    { "lat": 41.8714941, "lon": -87.6320994 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 315402539,
+  "bounds": {
+    "minlat": 41.8590292,
+    "minlon": -87.6308408,
+    "maxlat": 41.8615736,
+    "maxlon": -87.6306263
+  },
+  "geometry": [
+    { "lat": 41.8590292, "lon": -87.6308311 },
+    { "lat": 41.8590824, "lon": -87.6308316 },
+    { "lat": 41.8594851, "lon": -87.6308408 },
+    { "lat": 41.8597511, "lon": -87.6308131 },
+    { "lat": 41.8601006, "lon": -87.6307675 },
+    { "lat": 41.8602554, "lon": -87.6307521 },
+    { "lat": 41.8603593, "lon": -87.6307416 },
+    { "lat": 41.8604546, "lon": -87.6307282 },
+    { "lat": 41.8609157, "lon": -87.6306840 },
+    { "lat": 41.8611028, "lon": -87.6306685 },
+    { "lat": 41.8615736, "lon": -87.6306263 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352342,
+  "bounds": {
+    "minlat": 41.8672013,
+    "minlon": -87.6315280,
+    "maxlat": 41.8675219,
+    "maxlon": -87.6314242
+  },
+  "geometry": [
+    { "lat": 41.8675219, "lon": -87.6315280 },
+    { "lat": 41.8673612, "lon": -87.6314827 },
+    { "lat": 41.8672950, "lon": -87.6314577 },
+    { "lat": 41.8672013, "lon": -87.6314242 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352343,
+  "bounds": {
+    "minlat": 41.8675219,
+    "minlon": -87.6319467,
+    "maxlat": 41.8696821,
+    "maxlon": -87.6315280
+  },
+  "geometry": [
+    { "lat": 41.8696821, "lon": -87.6319467 },
+    { "lat": 41.8693226, "lon": -87.6318770 },
+    { "lat": 41.8683359, "lon": -87.6316919 },
+    { "lat": 41.8679624, "lon": -87.6316195 },
+    { "lat": 41.8676688, "lon": -87.6315578 },
+    { "lat": 41.8675219, "lon": -87.6315280 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352344,
+  "bounds": {
+    "minlat": 41.8672007,
+    "minlon": -87.6315790,
+    "maxlat": 41.8675212,
+    "maxlon": -87.6314738
+  },
+  "geometry": [
+    { "lat": 41.8672007, "lon": -87.6314738 },
+    { "lat": 41.8673512, "lon": -87.6315310 },
+    { "lat": 41.8675212, "lon": -87.6315790 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352345,
+  "bounds": {
+    "minlat": 41.8675212,
+    "minlon": -87.6320352,
+    "maxlat": 41.8699697,
+    "maxlon": -87.6315790
+  },
+  "geometry": [
+    { "lat": 41.8675212, "lon": -87.6315790 },
+    { "lat": 41.8675869, "lon": -87.6315927 },
+    { "lat": 41.8678385, "lon": -87.6316463 },
+    { "lat": 41.8683319, "lon": -87.6317402 },
+    { "lat": 41.8692787, "lon": -87.6319172 },
+    { "lat": 41.8696462, "lon": -87.6319869 },
+    { "lat": 41.8699697, "lon": -87.6320352 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352346,
+  "bounds": {
+    "minlat": 41.8672000,
+    "minlon": -87.6316290,
+    "maxlat": 41.8675206,
+    "maxlon": -87.6315263
+  },
+  "geometry": [
+    { "lat": 41.8675206, "lon": -87.6316290 },
+    { "lat": 41.8673731, "lon": -87.6315873 },
+    { "lat": 41.8672000, "lon": -87.6315263 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 626352348,
+  "bounds": {
+    "minlat": 41.8675206,
+    "minlon": -87.6319548,
+    "maxlat": 41.8692107,
+    "maxlon": -87.6316290
+  },
+  "geometry": [
+    { "lat": 41.8692107, "lon": -87.6319548 },
+    { "lat": 41.8683319, "lon": -87.6317938 },
+    { "lat": 41.8678565, "lon": -87.6317080 },
+    { "lat": 41.8675909, "lon": -87.6316490 },
+    { "lat": 41.8675206, "lon": -87.6316290 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 763014446,
+  "bounds": {
+    "minlat": 41.8714932,
+    "minlon": -87.6321851,
+    "maxlat": 41.8717932,
+    "maxlon": -87.6321455
+  },
+  "geometry": [
+    { "lat": 41.8717932, "lon": -87.6321851 },
+    { "lat": 41.8714932, "lon": -87.6321455 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 763014665,
+  "bounds": {
+    "minlat": 41.8720441,
+    "minlon": -87.6321784,
+    "maxlat": 41.8720722,
+    "maxlon": -87.6321727
+  },
+  "geometry": [
+    { "lat": 41.8720722, "lon": -87.6321784 },
+    { "lat": 41.8720441, "lon": -87.6321727 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070096,
+  "bounds": {
+    "minlat": 41.8717932,
+    "minlon": -87.6322676,
+    "maxlat": 41.8721126,
+    "maxlon": -87.6321851
+  },
+  "geometry": [
+    { "lat": 41.8721126, "lon": -87.6322676 },
+    { "lat": 41.8719823, "lon": -87.6322274 },
+    { "lat": 41.8717932, "lon": -87.6321851 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "8",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070097,
+  "bounds": {
+    "minlat": 41.8721126,
+    "minlon": -87.6323182,
+    "maxlat": 41.8722801,
+    "maxlon": -87.6322676
+  },
+  "geometry": [
+    { "lat": 41.8722801, "lon": -87.6323182 },
+    { "lat": 41.8721126, "lon": -87.6322676 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "8",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070098,
+  "bounds": {
+    "minlat": 41.8722808,
+    "minlon": -87.6323251,
+    "maxlat": 41.8725861,
+    "maxlon": -87.6322607
+  },
+  "geometry": [
+    { "lat": 41.8725861, "lon": -87.6323251 },
+    { "lat": 41.8723922, "lon": -87.6322792 },
+    { "lat": 41.8722808, "lon": -87.6322607 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070099,
+  "bounds": {
+    "minlat": 41.8721132,
+    "minlon": -87.6322607,
+    "maxlat": 41.8722808,
+    "maxlon": -87.6322340
+  },
+  "geometry": [
+    { "lat": 41.8722808, "lon": -87.6322607 },
+    { "lat": 41.8721132, "lon": -87.6322340 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070100,
+  "bounds": {
+    "minlat": 41.8721140,
+    "minlon": -87.6322292,
+    "maxlat": 41.8722811,
+    "maxlon": -87.6321874
+  },
+  "geometry": [
+    { "lat": 41.8722811, "lon": -87.6322292 },
+    { "lat": 41.8721140, "lon": -87.6321874 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070101,
+  "bounds": {
+    "minlat": 41.8721141,
+    "minlon": -87.6322124,
+    "maxlat": 41.8722813,
+    "maxlon": -87.6321846
+  },
+  "geometry": [
+    { "lat": 41.8722813, "lon": -87.6322124 },
+    { "lat": 41.8721141, "lon": -87.6321846 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "6",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070102,
+  "bounds": {
+    "minlat": 41.8720791,
+    "minlon": -87.6321177,
+    "maxlat": 41.8721153,
+    "maxlon": -87.6321171
+  },
+  "geometry": [
+    { "lat": 41.8721153, "lon": -87.6321177 },
+    { "lat": 41.8720791, "lon": -87.6321171 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "5",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070103,
+  "bounds": {
+    "minlat": 41.8721153,
+    "minlon": -87.6321402,
+    "maxlat": 41.8722821,
+    "maxlon": -87.6321177
+  },
+  "geometry": [
+    { "lat": 41.8722821, "lon": -87.6321402 },
+    { "lat": 41.8721153, "lon": -87.6321177 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "5",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070104,
+  "bounds": {
+    "minlat": 41.8721153,
+    "minlon": -87.6321244,
+    "maxlat": 41.8722823,
+    "maxlon": -87.6321177
+  },
+  "geometry": [
+    { "lat": 41.8721153, "lon": -87.6321177 },
+    { "lat": 41.8722823, "lon": -87.6321244 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "4",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070105,
+  "bounds": {
+    "minlat": 41.8721157,
+    "minlon": -87.6320892,
+    "maxlat": 41.8722829,
+    "maxlon": -87.6320770
+  },
+  "geometry": [
+    { "lat": 41.8722829, "lon": -87.6320770 },
+    { "lat": 41.8721157, "lon": -87.6320892 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070106,
+  "bounds": {
+    "minlat": 41.8722829,
+    "minlon": -87.6320774,
+    "maxlat": 41.8723490,
+    "maxlon": -87.6320728
+  },
+  "geometry": [
+    { "lat": 41.8723490, "lon": -87.6320774 },
+    { "lat": 41.8722829, "lon": -87.6320728 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070107,
+  "bounds": {
+    "minlat": 41.8721161,
+    "minlon": -87.6320728,
+    "maxlat": 41.8722829,
+    "maxlon": -87.6320701
+  },
+  "geometry": [
+    { "lat": 41.8722829, "lon": -87.6320728 },
+    { "lat": 41.8721161, "lon": -87.6320701 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070108,
+  "bounds": {
+    "minlat": 41.8720048,
+    "minlon": -87.6320391,
+    "maxlat": 41.8721168,
+    "maxlon": -87.6320291
+  },
+  "geometry": [
+    { "lat": 41.8721168, "lon": -87.6320291 },
+    { "lat": 41.8720048, "lon": -87.6320391 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070109,
+  "bounds": {
+    "minlat": 41.8721168,
+    "minlon": -87.6320291,
+    "maxlat": 41.8722836,
+    "maxlon": -87.6320118
+  },
+  "geometry": [
+    { "lat": 41.8722836, "lon": -87.6320118 },
+    { "lat": 41.8721168, "lon": -87.6320291 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070110,
+  "bounds": {
+    "minlat": 41.8721169,
+    "minlon": -87.6320223,
+    "maxlat": 41.8722839,
+    "maxlon": -87.6319826
+  },
+  "geometry": [
+    { "lat": 41.8722839, "lon": -87.6319826 },
+    { "lat": 41.8721169, "lon": -87.6320223 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070111,
+  "bounds": {
+    "minlat": 41.8720048,
+    "minlon": -87.6320391,
+    "maxlat": 41.8721169,
+    "maxlon": -87.6320223
+  },
+  "geometry": [
+    { "lat": 41.8721169, "lon": -87.6320223 },
+    { "lat": 41.8720048, "lon": -87.6320391 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "1",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070112,
+  "bounds": {
+    "minlat": 41.8720791,
+    "minlon": -87.6321177,
+    "maxlat": 41.8721153,
+    "maxlon": -87.6321171
+  },
+  "geometry": [
+    { "lat": 41.8720791, "lon": -87.6321171 },
+    { "lat": 41.8721153, "lon": -87.6321177 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "4",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070113,
+  "bounds": {
+    "minlat": 41.8722829,
+    "minlon": -87.6320774,
+    "maxlat": 41.8723490,
+    "maxlon": -87.6320770
+  },
+  "geometry": [
+    { "lat": 41.8723490, "lon": -87.6320774 },
+    { "lat": 41.8722829, "lon": -87.6320770 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070114,
+  "bounds": {
+    "minlat": 41.8720722,
+    "minlon": -87.6321846,
+    "maxlat": 41.8721141,
+    "maxlon": -87.6321784
+  },
+  "geometry": [
+    { "lat": 41.8721141, "lon": -87.6321846 },
+    { "lat": 41.8720722, "lon": -87.6321784 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:track_ref": "6",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 943070115,
+  "bounds": {
+    "minlat": 41.8720722,
+    "minlon": -87.6321874,
+    "maxlat": 41.8721140,
+    "maxlon": -87.6321784
+  },
+  "geometry": [
+    { "lat": 41.8721140, "lon": -87.6321874 },
+    { "lat": 41.8720722, "lon": -87.6321784 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "8",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1392246800,
+  "bounds": {
+    "minlat": 41.8594136,
+    "minlon": -87.6329506,
+    "maxlat": 41.8600592,
+    "maxlon": -87.6321626
+  },
+  "geometry": [
+    { "lat": 41.8594136, "lon": -87.6329506 },
+    { "lat": 41.8595617, "lon": -87.6328721 },
+    { "lat": 41.8597527, "lon": -87.6327109 },
+    { "lat": 41.8598214, "lon": -87.6326288 },
+    { "lat": 41.8599287, "lon": -87.6324558 },
+    { "lat": 41.8599883, "lon": -87.6323306 },
+    { "lat": 41.8600592, "lon": -87.6321626 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Freeport Subdivision",
+    "old_railway_operator": "IC",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1392246802,
+  "bounds": {
+    "minlat": 41.8604563,
+    "minlon": -87.6301449,
+    "maxlat": 41.8607210,
+    "maxlon": -87.6289452
+  },
+  "geometry": [
+    { "lat": 41.8604563, "lon": -87.6301449 },
+    { "lat": 41.8604870, "lon": -87.6299952 },
+    { "lat": 41.8606609, "lon": -87.6293436 },
+    { "lat": 41.8607058, "lon": -87.6291241 },
+    { "lat": 41.8607210, "lon": -87.6289452 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Freeport Subdivision",
+    "old_railway_operator": "IC",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1392246803,
+  "bounds": {
+    "minlat": 41.8604005,
+    "minlon": -87.6304596,
+    "maxlat": 41.8604563,
+    "maxlon": -87.6301449
+  },
+  "geometry": [
+    { "lat": 41.8604005, "lon": -87.6304596 },
+    { "lat": 41.8604419, "lon": -87.6302262 },
+    { "lat": 41.8604563, "lon": -87.6301449 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Freeport Subdivision",
+    "old_railway_operator": "IC",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1392246807,
+  "bounds": {
+    "minlat": 41.8601597,
+    "minlon": -87.6317958,
+    "maxlat": 41.8604005,
+    "maxlon": -87.6304596
+  },
+  "geometry": [
+    { "lat": 41.8601597, "lon": -87.6317958 },
+    { "lat": 41.8601943, "lon": -87.6316613 },
+    { "lat": 41.8602142, "lon": -87.6315698 },
+    { "lat": 41.8603416, "lon": -87.6308395 },
+    { "lat": 41.8603553, "lon": -87.6307910 },
+    { "lat": 41.8603593, "lon": -87.6307416 },
+    { "lat": 41.8604005, "lon": -87.6304596 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Freeport Subdivision",
+    "old_railway_operator": "IC",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1392246808,
+  "bounds": {
+    "minlat": 41.8600592,
+    "minlon": -87.6321626,
+    "maxlat": 41.8601597,
+    "maxlon": -87.6317958
+  },
+  "geometry": [
+    { "lat": 41.8600592, "lon": -87.6321626 },
+    { "lat": 41.8601117, "lon": -87.6319900 },
+    { "lat": 41.8601597, "lon": -87.6317958 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Freeport Subdivision",
+    "old_railway_operator": "IC",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1436819899,
+  "bounds": {
+    "minlat": 41.8578679,
+    "minlon": -87.6308311,
+    "maxlat": 41.8590292,
+    "maxlon": -87.6308042
+  },
+  "geometry": [
+    { "lat": 41.8578679, "lon": -87.6308042 },
+    { "lat": 41.8584501, "lon": -87.6308121 },
+    { "lat": 41.8587439, "lon": -87.6308217 },
+    { "lat": 41.8590292, "lon": -87.6308311 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1436819900,
+  "bounds": {
+    "minlat": 41.8578668,
+    "minlon": -87.6308934,
+    "maxlat": 41.8618818,
+    "maxlon": -87.6306558
+  },
+  "geometry": [
+    { "lat": 41.8618818, "lon": -87.6306558 },
+    { "lat": 41.8616940, "lon": -87.6306647 },
+    { "lat": 41.8614286, "lon": -87.6306907 },
+    { "lat": 41.8611536, "lon": -87.6307117 },
+    { "lat": 41.8609194, "lon": -87.6307343 },
+    { "lat": 41.8604609, "lon": -87.6307765 },
+    { "lat": 41.8603553, "lon": -87.6307910 },
+    { "lat": 41.8602674, "lon": -87.6307963 },
+    { "lat": 41.8601252, "lon": -87.6308143 },
+    { "lat": 41.8597267, "lon": -87.6308802 },
+    { "lat": 41.8595511, "lon": -87.6308934 },
+    { "lat": 41.8589075, "lon": -87.6308765 },
+    { "lat": 41.8582602, "lon": -87.6308615 },
+    { "lat": 41.8578668, "lon": -87.6308524 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Joliet Sub District",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "2",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1436819901,
+  "bounds": {
+    "minlat": 41.8699697,
+    "minlon": -87.6320486,
+    "maxlat": 41.8703852,
+    "maxlon": -87.6320352
+  },
+  "geometry": [
+    { "lat": 41.8699697, "lon": -87.6320352 },
+    { "lat": 41.8701275, "lon": -87.6320433 },
+    { "lat": 41.8703852, "lon": -87.6320486 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1436819902,
+  "bounds": {
+    "minlat": 41.8709564,
+    "minlon": -87.6320575,
+    "maxlat": 41.8717294,
+    "maxlon": -87.6320345
+  },
+  "geometry": [
+    { "lat": 41.8717294, "lon": -87.6320575 },
+    { "lat": 41.8709564, "lon": -87.6320345 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1436819903,
+  "bounds": {
+    "minlat": 41.8712132,
+    "minlon": -87.6321455,
+    "maxlat": 41.8714932,
+    "maxlon": -87.6321427
+  },
+  "geometry": [
+    { "lat": 41.8714932, "lon": -87.6321455 },
+    { "lat": 41.8712132, "lon": -87.6321427 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "Metra",
+    "operator:wikidata": "Q1814208",
+    "passenger_lines": "3",
+    "railway": "rail",
+    "railway:preferred_direction": "both",
+    "railway:traffic_mode": "passenger",
+    "reporting_marks": "NIRC",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1448100394,
+  "bounds": {
+    "minlat": 41.8591393,
+    "minlon": -87.6330774,
+    "maxlat": 41.8594136,
+    "maxlon": -87.6329506
+  },
+  "geometry": [
+    { "lat": 41.8591393, "lon": -87.6330774 },
+    { "lat": 41.8594136, "lon": -87.6329506 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "name": "Freeport Subdivision",
+    "old_railway_operator": "IC",
+    "operator": "Canadian National Railway",
+    "operator:wikidata": "Q624798",
+    "passenger_lines": "1",
+    "railway": "rail",
+    "railway:track_ref": "2",
+    "railway:traffic_mode": "mixed",
+    "usage": "main"
+  }
+}
+
+  ]
+}
+

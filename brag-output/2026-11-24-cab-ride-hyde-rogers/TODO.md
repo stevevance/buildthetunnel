@@ -119,7 +119,7 @@ and the alders' cut.
 | 2 | "the lower level of roosevelt collectino should be hidden by the roosevelt road viaduct" (Steven, 2026-12-04) | Done: the viaduct's deck and north sidewalk run at the collection's deck level up to its south face (no gap). |
 | 3 | "river city's wells street elevation doesn't look like this - refine it" (Steven, 2026-12-04) | Done (2026-12-04, v2): the base on Wells is a rock-faced stone wall with wide glazed round arches and narrow round-headed windows, a ledge with planters, a glass strip, a coved overhang and a railed fascia, from David Wilson's 2004 photos (Commons) and Goldberg's east elevation; its north 18 m is a lower terrace (LiDAR). Mapillary wasn't reached (no token, no browser), so today's condition isn't checked. Awaiting Steven's review. |
 | 4 | "the roosevelt/clark intersection needs to be improved" (Steven, 2026-12-04) | Done (the bridge's v2): one slab, crosswalks, stop bars, curb radii, signal masts; Clark's ramps; its lower level's portals. Awaiting Steven's review. |
-| 5 | "render a metra train on the rock island line, going south." (Steven, 2026-12-04, pointing at the river shot between Roosevelt Collection and the Target) | In progress: an agent is modeling the Rock Island tracks, Polk St to 18th St, and a Metra train (`assets/rock-island-line.js`); then the film runs it south through the river shot. |
+| 5 | "render a metra train on the rock island line, going south." (Steven, 2026-12-04, pointing at the river shot between Roosevelt Collection and the Target) | Done (2026-12-04), seen in stills and a 720p clip: `assets/rock-island-line.js` draws the Rock Island's tracks from Polk St to 18th St, under the viaduct between Roosevelt Collection and the Target, and a Metra train (an MP36PH-3S and six gallery cars) runs south on the west track through the shot at 30 mph (assumed), from 42 m north of Roosevelt Rd's middle to 275 m south of it (`placeMetra`, `METRA_FROM`). The tracks are nudged 2.5-3.9 m west of OSM's line to clear the viaduct model's pier and Clark St ramp. Awaiting Steven's review. |
 
 ## Later
 
@@ -184,7 +184,8 @@ and the alders' cut.
 - The river shot's models (2026-12-04, all in the film and the gallery): the Chicago Fire stadium (`fire-stadium-78.js`, under construction), 1010 S Wells at Riverline (`wells-1010.js`),
   Roosevelt Collection (`roosevelt-collection.js`), River City (`river-city.js`), the Target at Clark and Roosevelt
   (`target-clark.js`), the Union Station Power House (`union-station-power-plant.js`), the Amtrak and Metra yards
-  (`roosevelt-yards.js`) and the Roosevelt Rd bridge and viaduct (`roosevelt-road-bridge.js`). Awaiting Steven's review.
+  (`roosevelt-yards.js`), the Roosevelt Rd bridge and viaduct (`roosevelt-road-bridge.js`), and the Rock Island tracks with a
+  Metra train (`rock-island-line.js`). Awaiting Steven's review.
 - Standalone models in the models gallery since 2026-12-04, made for Chicago Cityscape's Development Map (not in the film):
   the CREATE rail projects (Forest Hill Flyover `forest-hill-flyover.js`, 71st St GS19 `gs19-71st-street.js`, Rock Island
   Connection `rock-island-connection.js`, Archer Ave GS9 `archer-gs9.js`), 400 Lake Shore (`lake-shore-400.js`), DuSable

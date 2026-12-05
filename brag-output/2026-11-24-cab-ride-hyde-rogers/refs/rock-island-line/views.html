@@ -1,0 +1,57 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>rock island line views</title>
+<script type="importmap">{"imports":{"three":"../../assets/vendor/three.module.js"}}</script></head>
+<body style="margin:0;background:#c4d3e0">
+<canvas id="c" width="1400" height="788"></canvas>
+<script type="module">
+// The Rock Island line and its train with their neighbours, from set viewpoints, plus the counts and the two GLBs.
+// Driven by refs/rock-island-line/views.mjs.
+import * as THREE from "../../assets/vendor/three.module.js";
+import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
+import * as RI from "../../assets/rock-island-line.js";
+const FILM = [-87.620063, 41.863968];
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+const count = (obj) => { let tris = 0; const mats = new Set(); obj.traverse((o) => { if (!o.isMesh) return; const g = o.geometry; tris += ((g.index ? g.index.count : g.attributes.position.count) / 3) * (o.isInstancedMesh ? o.count : 1); (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats.add(m)); }); return { triangles: tris, materials: mats.size }; };
+const scene0 = () => {
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
+  scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(300, 500, 300); scene.add(sun);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.MeshLambertMaterial({ color: 0x9a9c98 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
+  return scene;
+};
+const shot = (scene, cam, look, fov = 40) => { const c = new THREE.PerspectiveCamera(fov, 1400 / 788, 0.5, 9000); c.position.set(...cam); c.lookAt(...look); renderer.render(scene, c); return renderer.domElement.toDataURL("image/png"); };
+// the film's way of standing a train on a track: each vehicle at the middle of its two ends, looking at its front end
+const place = (train, pts, nose) => {
+  const at = (s) => { const f = Math.max(0, Math.min(pts.length - 1.001, s / 5)), i = Math.floor(f), t = f - i; return new THREE.Vector3(...pts[i]).lerp(new THREE.Vector3(...pts[i + 1]), t); };
+  for (const v of train.children) { const a = at(nose - v.userData.from), b = at(nose - v.userData.from - v.userData.len); v.position.copy(a).add(b).multiplyScalar(0.5); v.lookAt(a); }
+};
+const glb = (obj) => new Promise((res, rej) => new GLTFExporter().parse(obj, (buf) => { const u = new Uint8Array(buf); let s = ""; for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000)); res(btoa(s)); }, rej, { binary: true }));
+window.run = async (wantGlb) => {
+  const out = { stills: {}, glb: {}, counts: {}, log: [] };
+  const t0 = performance.now(), lineObj = RI.buildRockIslandLine({ THREE, origin: FILM }), t1 = performance.now(), train = RI.buildMetraTrain({ THREE, cars: 6 }), t2 = performance.now();
+  out.counts = { line: count(lineObj), train: count(train), buildMs: [Math.round(t1 - t0), Math.round(t2 - t1)], trainLen: train.userData.len, vehicles: train.children.map((v) => v.userData) };
+  const A = scene0(); A.add(lineObj);
+  for (const [file, fn] of [["roosevelt-road-bridge.js", "buildRooseveltRoadBridge"], ["roosevelt-collection.js", "buildRooseveltCollection"], ["target-clark.js", "buildTargetClark"], ["fire-stadium-78.js", "buildFireStadium78"]]) {
+    try { const m = await import(`../../assets/${file}`); A.add(await m[fn]({ THREE, origin: FILM })); } catch (e) { out.log.push(file + ": " + e.message); }
+  }
+  const pts = RI.rockIslandTrack(FILM, "southbound");
+  place(train, pts, pts.findIndex((p) => p[2] >= -170) * 5); A.add(train);
+  out.stills["1-tracks-and-neighbours-aerial"] = shot(A, [-600, 480, 80], [-925, 0, -330]);
+  out.stills["2-under-the-viaduct-from-above"] = shot(A, [-905, 210, -250], [-946, 0, -384], 45);
+  out.stills["5-river-shot-camera"] = shot(A, [-509, 330, 196], [-915, 0, -290], 35);
+  out.stills["6-train-south-of-the-viaduct"] = shot(A, [-850, 30, -205], [-922, 3, -292], 40);
+  out.stills["7-whole-line-from-the-south"] = shot(A, [-760, 650, 1050], [-900, 0, -100], 50);
+  const B = scene0(), t = RI.buildMetraTrain({ THREE, cars: 6, layout: true }), len = t.userData.len; B.add(t);
+  out.stills["3-train-side"] = shot(B, [-46, 4.5, -27], [0, 2.6, -27], 40);
+  out.stills["4-train-from-above"] = shot(B, [-60, 62, 42], [0, 0, -len / 2 + 14], 50);
+  out.stills["8-cab-car-end"] = shot(B, [-13, 6, -len - 17], [0, 2.6, -len + 12], 40);
+  if (wantGlb) {
+    out.glb["rock-island-line"] = await glb(RI.buildRockIslandLine({ THREE, origin: RI.ROCK_ISLAND_LINE_CENTRE }));
+    out.glb["metra-train"] = await glb(t);
+  }
+  return out;
+};
+window.ready = true;
+</script></body></html>

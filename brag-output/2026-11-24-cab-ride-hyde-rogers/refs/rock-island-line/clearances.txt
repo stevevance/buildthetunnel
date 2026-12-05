@@ -1,0 +1,13 @@
+Roosevelt Collection ring 0: clear by 3.0 m
+Target ring 0: clear by 5.2 m
+Fire stadium (The 78) ring 0: clear by 0.9 m
+Roosevelt Rd bridge ring 0: OVERLAP, bed edge inside for z -394 to -359
+Roosevelt Rd bridge ring 2: clear by 0.7 m
+Roosevelt Rd bridge ring 8: clear by 3.4 m
+southbound track centre to abutment x=-965.2: 4.3 m, bent x=-940.9: 12.1 m, abutment x=-930.4: 22.0 m
+northbound track centre to abutment x=-965.2: 8.4 m, bent x=-940.9: 8.0 m, abutment x=-930.4: 17.9 m
+east track centre to abutment x=-965.2: 12.5 m, bent x=-940.9: 3.9 m, abutment x=-930.4: 13.8 m
+southbound: 343 points, 1710 m, z -897 to 797, sharpest turn 0.94 deg per 5 m
+northbound: 343 points, 1710 m, z -897 to 797, sharpest turn 0.93 deg per 5 m
+east: 146 points, 725 m, z -897 to -184, sharpest turn 0.62 deg per 5 m
+bbox [-87.632193,41.856787,-87.630514,41.872048], site ring 345 points
