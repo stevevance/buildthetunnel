@@ -163,7 +163,8 @@ function centreline() {
 
 // train: false leaves out the stopped train (a platform view); parkingLot: false leaves out the parking lot south of 111th
 // Street and its trees (Chicago Cityscape's development map draws the station without it)
-export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, parkingLot = true }) {
+// makeTrain(opts) builds the stopped train in place of the kit's train() (Chicago Cityscape passes in its CTA 7000-series)
+export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, parkingLot = true, makeTrain = null }) {
   const L = local(origin), [cx, cz] = L(...RLE_111TH_CENTRE), g = new THREE.Group();
   g.name = "rle-111th";
   g.position.set(cx, 0, cz);
@@ -343,7 +344,7 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
     crowd(-190, 6.0, 0.06, { n: 8, width: 9, depth: 16, seed: 21, walkers: 0.5 });       // the market (VIS04A)
   }
   // a northbound train stopped at the north half of the east platform (the April 2025 aerial shows one there)
-  if (train) { const a = sPN + 1, b = a + 8 * (14.63 + 0.3); span(K.train({ cars: 8, number: 7111, dest: "95th / Dan Ryan" }), a, b, TC, torY(a), torY(b), true); }
+  if (train) { const a = sPN + 1, b = a + 8 * (14.63 + 0.3); span((makeTrain || K.train)({ cars: 8, number: 7111, dest: "95th / Dan Ryan" }), a, b, TC, torY(a), torY(b), true); }
   // a CTA #111 bus, eastbound on 111th Street
   put(K.bus({ route: "111", dest: "111th/King Drive", number: "8111" }), 42, 0.3, 3.6);
 

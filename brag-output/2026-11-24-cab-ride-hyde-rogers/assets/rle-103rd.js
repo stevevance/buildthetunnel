@@ -162,7 +162,7 @@ export function rle103rdSite(origin = FILM_ORIGIN) {
   return [[...r, r[0], r[1]]];
 }
 
-export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {   // 360-page patch: train: false leaves out the stopped train (Chicago Cityscape's platform view, where it would hide everything west of the line)
+export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeTrain = null }) {   // 360-page patch: makeTrain(opts) builds the stopped train in place of the kit's train() (Chicago Cityscape passes its CTA 7000-series, model/cta-7000.js)   // 360-page patch: train: false leaves out the stopped train (Chicago Cityscape's platform view, where it would hide everything west of the line)
   const [cx, cz] = local(origin)(...RLE_103RD_CENTRE);
   const K = rleKit({ THREE });
   const g = new THREE.Group();
@@ -274,7 +274,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true }) {  
     put(K.canopy({ length: C_S - C_N, kind: "single", width: PW + 0.3, clear: 3.9, pitch: 0.35 }), s * EDGE, surf((C_N + C_S) / 2), (C_N + C_S) / 2, side(s));
   }
   // a southbound train stopped at the west platform (CTA runs on the right: southbound on the west track)
-  if (train) put(K.train({ cars: 8, number: 7121, dest: "130th" }), -TC, rle103rdTor(-4), -4, ALONG_W);   // 360-page patch: the `if`
+  if (train) put((makeTrain || K.train)({ cars: 8, number: 7121, dest: "130th" }), -TC, rle103rdTor(-4), -4, ALONG_W);   // 360-page patch: the `if`
 
   // the stairs' red skirts (not in the kit): the renderings clad each flight's underside and sides in solid red panels, 1.4 m
   // deep below the treads, and the landing at the top down to the deck, with no posts; the kit's stairEnclosure (legs: false)
