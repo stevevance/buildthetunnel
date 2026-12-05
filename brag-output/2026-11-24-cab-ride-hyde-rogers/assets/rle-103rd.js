@@ -110,7 +110,10 @@ const D_N = -86, D_S = 78;                                       // the wide sta
  */
 const ST = { u0: -10.0, u1: 2.4, v0: -38, v1: -23.5, h: 4.4 };
 const UP_TRACKS = [20.6, 24.6];                                  // the Union Pacific's track centres (u)
-const EGG = [-19.8, -11.6];                                      // S Eggleston Ave's curbs (u)
+// S Eggleston Ave's curbs (u). 360-page patch (2026-12-04, Steven: "the stairs are over the road"): the west stair, its
+// lobby and the elevator tower reach u -12.3, past the old east curb (-11.6), so the street is moved 2.4 m west, its east
+// curb 1.7 m clear of them. Was [-19.8, -11.6]. (Chicago Cityscape's scene moves Cook County's pavement to match.)
+const EGG = [-22.2, -14.0];
 
 function local(origin) {
   const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
