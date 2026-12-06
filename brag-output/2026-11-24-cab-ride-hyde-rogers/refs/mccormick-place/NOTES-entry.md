@@ -1,9 +1,9 @@
-- **McCormick Place halls** (2026-12-06, `assets/mccormick-place.js`, `buildMccormickPlace`): the North (1986: 29 m hall,
-  12 masts at about 47.5 m, cable fans), South (1997: 29 m, 34 m clerestory band, glazed stepped frontage on King Dr with
-  slim towers), West (2007: 28.5/31.4 m halls, 36 m spine and band, 42.8 m penthouses), Lakeside Center (1971: dark
-  glass, a flat black roof at 28.2 m with a 3.2 m truss edge overhanging the glass, Arie Crown fly tower), the Grand
-  Concourse (eaves 31, ridge 39.1) and the Sky Bridge. Heights from the 2022 LiDAR over 181.1 m NAVD88, outlines from
-  OSM. North and South start at COVER_UP (7.1 m), so the film's undercroft and station stay open; the film passes
-  `base: false`, and `overTracks: false` drops the Concourse. 15,966 triangles, 12 materials. Not checked against
-  photos (Commons refused, HTTP 429). Stills and GLB: `previews/mccormick-place/`, drawn by
-  `refs/mccormick-place/views.mjs` (a Node software rasterizer, since the droplet has no Chrome).
+- **McCormick Place halls v2** (2026-12-06, `assets/mccormick-place.js`, `buildMccormickPlace`): v1 read its LiDAR grid
+  against the requested bbox, but exportImage (imageSR 4326, mismatched aspect) had widened the extent north-south, so
+  every grid-placed feature was squeezed ~0.75 about z = 72. `refs/mccormick-place/lidar_grid.py` now reads against the
+  returned extent (`ij()`); everything re-measured (`measure_v2.py`, `maps_v2.py`) and checked with getSamples. The
+  North's 12 masts are now 36.5 m apart (they match the coordinator's points to 1 m), its hall is 144 x 280 m in the masts' frame. The
+  South gained its 40 m wide 34.3 m east strip, the West its 43 m plant block and 34.4 m strip, and the Concourse
+  roof is one slope (39.1 to 32.2 m), not a gable. From Commons photos (fetched politely): the South's King Dr stone
+  fins, base and curved canopy, and the West north block's deep canopy. Undercroft rule, options and exports unchanged.
+  17,157 triangles, 13 materials. Stills (tools/model-views.mjs) in `previews/mccormick-place/v2/`, GLB beside them.

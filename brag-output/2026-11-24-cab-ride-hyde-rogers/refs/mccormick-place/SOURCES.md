@@ -16,13 +16,39 @@ Model: `assets/mccormick-place.js` (North, South, West buildings, Lakeside Cente
   (`osm.ql`, `osm_fetch.py`, `osm.json`) and from the film's city files (`extract.mjs`, `footprints.json`): the
   outlines and railways listed in the module's header. `gen_data.py` writes the module's data block from them.
 
+## v2 (2026-12-06): the grid fix
+
+v1 read the grids against the requested bbox (41.8460..41.8575), but the server, asked for imageSR 4326 at 1370 x 1277,
+kept square pixels in degrees and returned 41.84406..41.85944. `lidar_grid.py` now saves the returned extent
+(`private/<svc>.extent.json`) and `ij()` reads against it; `lidar_stats.py` and `lidar_more.py` use it.
+`measure_v2.py` (feature extents per height window, line fits, `samples` = direct getSamples points) and `maps_v2.py`
+(character height maps and sections) did the re-measurement. getSamples agreed with the grid at every point checked
+(penthouse 42.5, band 36.1, spine 34.9, plant block 44.9, South east strip 34.2, South band 34.3, Concourse 39.1/32.2,
+mast A1 48.1, wing 19.3, strip 11.3).
+
+## Photos (v2), `photos/`, 1600 px thumbnails from Wikimedia Commons (API, descriptive User-Agent, 4 s apart)
+
+| File | Commons page | Author | Licence | Date | Shows | Taken from it |
+|---|---|---|---|---|---|---|
+| north-1.jpg | File:North Building, McCormick Place.jpg | Sea Cow | CC BY-SA 4.0 | 2022-07-02 | the halls from the north, high up | North's light grey walls, white roof |
+| north-lsd.jpg | File:Lake Shore Drive S.jpg | Sea Cow | CC BY-SA 4.0 | 2022-07-02 | aerial south along LSD | the halls' roof tones |
+| south-1.jpg | File:McCormick Place exterior.jpg | Patrick Bray / USACE | Public domain | 2020-03-23 | South Building, King Dr frontage | glass between tan stone fins, stone base, curved canopy |
+| south-2.jpg | File:McCormick place south (1333257681).jpg | Rob Jacob | CC BY 2.0 | 2007-08-03 | South Building interior concourse | (context only) |
+| south-king.jpg | File:King Dr south at McCormick Sq - Chicago, IL - October 2026.jpg | AlphaBeta135 | CC BY 4.0 | 2026-10-06 | King Dr, the bridge over it | (mccormick-square's bridge; context only) |
+| south-3.jpg | File:20070110 McCormick Place (1).JPG | TonyTheTiger | CC BY-SA 3.0 | 2007-01-10 | South from Lake Shore Dr | the low glass along the east side |
+| west-1.jpg | File:McCormick Place - West Building, Cermak Road, ... (52907567457).jpg | Warren LeMay | CC BY-SA 2.0 | 2022-11-07 | West Building at Cermak and King | the north block's deep canopy, soffit beams, glass, silver panels |
+| west-2.jpg | File:20070110 McCormick Place (3).JPG | TonyTheTiger | CC BY-SA 3.0 | 2007-01-10 | West Building | the same canopy |
+| lakeside-1.jpg | File:McCormick lakeside center (1334148798).jpg | Rob Jacob | CC BY 2.0 | 2007-08-04 | Lakeside interior | (interior only) |
+| lakeside-2.jpg | File:Lakeside1 (1012123793).jpg | Ofer Inbar | CC BY 2.0 | 2007-08-04 | Lakeside interior | (interior only) |
+| concourse-1.jpg | File:McCormick Place Grand Concourse 27Nov07.JPG | Игорь Феденко | CC BY-SA 3.0 | 2007-11-27 | Grand Concourse interior | white frame, glass |
+| skybridge-1.jpg | File:McCormick Place Pedestrian Bridge 02Dec08.JPG | Игорь Феденко | CC BY 3.0 | 2008-12-02 | Sky Bridge deck, the South's canopy | the canopy's curve |
+
+Full URLs and metadata: `commons.json`. Contact sheets (`private/sheet-*.jpg`) are not shared.
+
 ## Not used
 
-- Wikimedia Commons photographs: the API refused the downloads (HTTP 429, twice), so no photo was used and no image is
-  stored here. `commons.py` is kept to fetch them later. Candidates: "North Building, McCormick Place.jpg",
-  "McCormick Place exterior.jpg", "2014 Chicago Loop aerial 02.jpg", "Lake Shore Drive S.jpg", and the November 2023
-  set "McCormick Place North and South Buildings, Martin Luther King Drive, ..." (Category:McCormick Place North
-  Building).
+- No exterior photo of Lakeside Center turned up in the categories fetched; its look is still v1's (dark glass, black
+  roof and trusses). Flickr was not searched.
 - Steven Vance's undercroft photos (`refs/mccormick-place-station/private/`) were not in this checkout; the corridor
   rule comes from the film's code (`COVER_UP`, `OVER_TRACKS`).
 

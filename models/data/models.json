@@ -2392,22 +2392,22 @@
       "line": "The North, South and West buildings, Lakeside Center and the Grand Concourse, raised over the Metra Electric and the McCormick Place station.",
       "stills": [
         {
-          "src": "img/mccormick-place/01-aerial.jpg",
-          "thumb": "img/mccormick-place/01-aerial-t.jpg",
-          "caption": "Aerial from the south-east",
+          "src": "img/mccormick-place/01-aerial-ne-v2.jpg",
+          "thumb": "img/mccormick-place/01-aerial-ne-v2-t.jpg",
+          "caption": "Aerial from the north-east",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/mccormick-place/02-aerial-nw.jpg",
-          "thumb": "img/mccormick-place/02-aerial-nw-t.jpg",
-          "caption": "Aerial from the north-west",
+          "src": "img/mccormick-place/02-king-dr-v2.jpg",
+          "thumb": "img/mccormick-place/02-king-dr-v2-t.jpg",
+          "caption": "The South building on King Dr",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/mccormick-place/03-film-approach.jpg",
-          "thumb": "img/mccormick-place/03-film-approach-t.jpg",
+          "src": "img/mccormick-place/03-film-approach-v2.jpg",
+          "thumb": "img/mccormick-place/03-film-approach-v2-t.jpg",
           "caption": "In the film: the approach",
           "w": 1400,
           "h": 788
@@ -2420,11 +2420,11 @@
           "h": 788
         }
       ],
-      "glb": "mccormick-place.glb",
-      "glbBytes": 1158280,
-      "triangles": 15966,
-      "materials": 12,
-      "sources": "OSM; Cook County LiDAR (2022)"
+      "glb": "mccormick-place-v2.glb",
+      "glbBytes": 1244680,
+      "triangles": 17157,
+      "materials": 13,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA, public domain)"
     },
     {
       "slug": "union-station-chicago",
@@ -2499,6 +2499,43 @@
       "triangles": 8692,
       "materials": 13,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY-SA)"
+    },
+    {
+      "slug": "ogilvie-500-west-madison",
+      "name": "Ogilvie Transportation Center and 500 W Madison",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "500 W Madison St, West Loop",
+      "line": "Helmut Jahn's 1987 tower with its curved glass atrium over Madison St, and Metra's train shed and platforms north to Lake St.",
+      "stills": [
+        {
+          "src": "img/ogilvie-500-west-madison/01-aerial.jpg",
+          "thumb": "img/ogilvie-500-west-madison/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/ogilvie-500-west-madison/02-madison.jpg",
+          "thumb": "img/ogilvie-500-west-madison/02-madison-t.jpg",
+          "caption": "The atrium on Madison St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/ogilvie-500-west-madison/03-platform.jpg",
+          "thumb": "img/ogilvie-500-west-madison/03-platform-t.jpg",
+          "caption": "Under the train shed",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "ogilvie-500-west-madison.glb",
+      "glbBytes": 376880,
+      "triangles": 5022,
+      "materials": 16,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos"
     },
     {
       "slug": "rock-island-line",

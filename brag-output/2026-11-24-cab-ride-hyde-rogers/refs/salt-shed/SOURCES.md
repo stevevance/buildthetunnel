@@ -211,3 +211,15 @@ refused the connection. So the stage's position is assumed.
   OpenStreetMap building outlines (magenta).
 - **Taken for the model:** the brick block's footprint (x -22.4 to 5.4, z -62.5 to -47.8) and heights (roof 15.4 m median,
   parapet 16.0 m, the west bay 16.2-16.9 m), the wings (north 8.8 m, east 8.7 m, the one-story wing 5.5 m to the shed).
+
+## v3 search (2026-12-06): the Fairgrounds stage and the "SALT SHED" sign
+
+Nothing new found, so nothing was added and the model was not changed. Searched:
+- Wikimedia Commons: a geosearch within 600 m of `SALT_SHED_CENTRE` (32 files; the only one of the venue is still
+  "File:Morton Salt.jpg", 2004), and a full-text search for "Salt Shed" (82 hits: New York's DSNY Spring Street shed and
+  others, none in Chicago). The Wikipedia article "The Salt Shed" uses only Morton_Salt.jpg.
+- Flickr, limited to CC BY, CC BY-SA, CC0 and Public Domain Mark: "salt shed chicago" (one unrelated hit),
+  "\"salt shed\" elston" (none). The concert photos the venue's name turns up (Andy Eclov's, July 2024, and others) are
+  all rights reserved, close-ups of performers.
+- Openverse's API now answers 401 (it needs a key), so it couldn't be searched again.
+- Cook County `CookOrtho2025` exportImage: HTTP 500, then a 90 s timeout. Not tried a third time.

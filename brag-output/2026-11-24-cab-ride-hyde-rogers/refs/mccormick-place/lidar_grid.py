@@ -44,13 +44,33 @@ def read_tiff(b):
             out[k:k + len(a)] = a; k += len(a)
     return w, h, comp, out
 
-def grab(svc):
-    f = os.path.join(HERE, "private", svc + ".f32")
-    if os.path.exists(f):
-        d = open(f, "rb").read(); return list(struct.unpack("<" + "f" * (len(d) // 4), d))
+# v2 FIX: with imageSR=4326 and a size whose aspect isn't the bbox's (in degrees), the server keeps square pixels in
+# degrees and WIDENS the extent (here north-south: 1277 rows x 1.2044e-5 deg = 0.01538 deg, not 0.0115). v1 read the
+# image against the requested bbox, which squeezed every z by ~0.75 about z = 72. The grid is now always read against
+# the extent the exportImage JSON returns, saved beside the grid as private/<svc>.extent.json; use ij() / at_xz().
+def _request(svc):
     q = urllib.parse.urlencode(dict(bbox=f"{W},{S},{E},{N}", bboxSR=4326, imageSR=4326, size=f"{NX},{NY}", format="tiff",
         pixelType="F32", compression="None", interpolation="RSP_BilinearInterpolation", f="json")).encode()
-    r = json.load(urllib.request.urlopen(f"https://data.isgs.illinois.edu/arcgis/rest/services/Elevation/{svc}/ImageServer/exportImage", q, timeout=120))
+    return json.load(urllib.request.urlopen(f"https://data.isgs.illinois.edu/arcgis/rest/services/Elevation/{svc}/ImageServer/exportImage", q, timeout=120))
+
+def extent(svc):
+    f = os.path.join(HERE, "private", svc + ".extent.json")
+    if not os.path.exists(f):
+        r = _request(svc); e = r["extent"]
+        json.dump(dict(xmin=e["xmin"], ymin=e["ymin"], xmax=e["xmax"], ymax=e["ymax"], width=r.get("width"), height=r.get("height")), open(f, "w"))
+    return json.load(open(f))
+
+def ij(svc, lon, lat):
+    """column, row (floats, pixel centres at +0.5) of lon/lat in the grid, against the RETURNED extent"""
+    e = extent(svc)
+    return (lon - e["xmin"]) / (e["xmax"] - e["xmin"]) * NX, (e["ymax"] - lat) / (e["ymax"] - e["ymin"]) * NY
+
+def grab(svc):
+    f = os.path.join(HERE, "private", svc + ".f32")
+    extent(svc)
+    if os.path.exists(f):
+        d = open(f, "rb").read(); return list(struct.unpack("<" + "f" * (len(d) // 4), d))
+    r = _request(svc)
     b = urllib.request.urlopen(r["href"], timeout=120).read()
     w, h, comp, a = read_tiff(b)
     print(svc, w, h, "compression", comp)
@@ -72,7 +92,7 @@ if __name__ == "__main__":
         t = 0 if v != v else max(0, min(255, int((v - ground) / 50 * 255)))
         rgb[i * 3:i * 3 + 3] = bytes((t, t, t))
     fp = json.load(open(os.path.join(HERE, "footprints.json")))
-    def px(lon, lat): return (lon - W) / (E - W) * NX, (N - lat) / (N - S) * NY
+    def px(lon, lat): return ij("IL_Cook_DSM_2022", lon, lat)
     seen = set()
     for f in ("city.js", "city-corridor.js"):
         for bld in fp[f]["list"]:

@@ -81,6 +81,8 @@ import { buildOldPostOffice, oldPostOfficeSite } from "./old-post-office.js";
 import { buildMccormickPlace, mccormickPlaceSite } from "./mccormick-place.js";
 import { buildUnionStationChicago, unionStationChicagoSite } from "./union-station-chicago.js";
 import { buildMccormickSquare, mccormickSquareSite } from "./mccormick-square.js";
+import { buildOgilvie500WestMadison, ogilvie500WestMadisonSite } from "./ogilvie-500-west-madison.js";
+import { buildHowardClarkArea, howardClarkAreaSite } from "./howard-clark-area.js";
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -1320,6 +1322,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const MCCORMICK_PLACE = mccormickPlaceSite(city.origin);         // (and McCormick Place's halls: assets/mccormick-place.js)
     const UNION_STATION = unionStationChicagoSite(city.origin);      // (and Union Station's headhouse, concourse and south canopies: assets/union-station-chicago.js)
     const MCC_SQUARE = mccormickSquareSite(city.origin);             // (and Wintrust Arena, the Marriott Marquis, the Hyatt: assets/mccormick-square.js)
+    const OGILVIE = ogilvie500WestMadisonSite(city.origin);          // (and Ogilvie and 500 W Madison: assets/ogilvie-500-west-madison.js)
+    const HOWARD_AREA = howardClarkAreaSite(city.origin);            // (and the buildings round Howard/Clark, one ring each: assets/howard-clark-area.js)
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
@@ -1370,6 +1374,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (MCCORMICK_PLACE.some((r) => inside(cx, cz, r))) return;      // (the undercroft is still drawn: undercroft(b) runs before this)
       if (UNION_STATION.some((r) => inside(cx, cz, r))) return;
       if (MCC_SQUARE.some((r) => inside(cx, cz, r))) return;
+      if (OGILVIE.some((r) => inside(cx, cz, r))) return;
+      if (HOWARD_AREA.some((r) => inside(cx, cz, r))) return;
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
       if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
@@ -1458,6 +1464,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildMccormickPlace({ THREE, origin: city.origin, base: false }));   // (assets/mccormick-place.js: the halls over the Metra Electric from 7.1 m up)
     scene.add(buildUnionStationChicago({ THREE, origin: city.origin }));    // (assets/union-station-chicago.js: the headhouse, the concourse building, the south canopies)
     scene.add(buildMccormickSquare({ THREE, origin: city.origin }));        // (assets/mccormick-square.js: Wintrust Arena and the two hotels)
+    scene.add(buildOgilvie500WestMadison({ THREE, origin: city.origin }));  // (assets/ogilvie-500-west-madison.js: the tower, the atrium, the train shed)
+    scene.add(buildHowardClarkArea({ THREE, origin: city.origin, film: true }));   // (assets/howard-clark-area.js: the buildings round the station)
     scene.add(buildProject1901({ THREE, origin: city.origin }));            // (assets/project-1901.js: the United Center, the Music Hall and the West Garage)
     scene.add(buildDamenGreenLine({ THREE, origin: city.origin }));         // (assets/damen-green-line.js: the Damen station and 332 m of the Lake St elevated)
     scene.add(buildMalcolmXCollege({ THREE, origin: city.origin }));        // (assets/malcolm-x-college.js: the college, its tower and its garage)
@@ -2082,6 +2090,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...mccormickPlaceSite(city.origin));                  // (assets/mccormick-place.js)
     MODEL_SITES.push(...unionStationChicagoSite(city.origin));             // (assets/union-station-chicago.js)
     MODEL_SITES.push(...mccormickSquareSite(city.origin));                 // (assets/mccormick-square.js)
+    MODEL_SITES.push(...ogilvie500WestMadisonSite(city.origin));           // (assets/ogilvie-500-west-madison.js)
+    MODEL_SITES.push(...howardClarkAreaSite(city.origin));                 // (assets/howard-clark-area.js: its buildings)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;

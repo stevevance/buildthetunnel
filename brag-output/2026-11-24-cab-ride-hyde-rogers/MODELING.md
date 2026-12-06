@@ -290,6 +290,10 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-12-05 | McCormick Place halls (droplet) | 30 min / 300k, $15 | 18 | 87 | ? ($3.98) | no; no photos (Commons HTTP 429), no Chrome for stills |
 | 2026-12-05 | Union Station headhouse (droplet) | 30 min / 300k, $15 | 19 | 60 | ? ($2.70) | no |
 | 2026-12-05 | Wintrust Arena and McCormick Square hotels (droplet) | 20 min / 200k, $10 | ? | ? | ? ($2.94) | no; tower heights assumed (no LiDAR returns on the glass) |
+| 2026-12-05 | Ogilvie and 500 W Madison (droplet) | 20 min / 200k, $10 | 15 | 65 | ? ($3.95) | no |
+| 2026-12-05 | Howard/Clark surroundings (droplet) | 20 min / 200k, $10 | ? | ? | ? ($1.93) | no; no OSM tags or photos (Overpass refused) |
+| 2026-12-05 | Salt Shed stage and sign, v3 search (droplet) | 10 min / 120k, $5 | 10.5 | 37 | ? ($1.20) | no; nothing found, model unchanged |
+| 2026-12-05 | McCormick Place v2, grid fix and photos (droplet) | 30 min / 300k, $15 | 13 | 55 | ? ($2.82) | no |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.

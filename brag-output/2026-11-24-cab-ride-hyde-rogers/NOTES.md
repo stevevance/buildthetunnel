@@ -1619,3 +1619,55 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 - Not in the film yet: the coordinator adds the import, the scene.add and the MODEL_SITES entry (see the report). The
   film's city buildings inside `mccormickSquareSite()` need dropping the way FIFTH_THIRD_ARENA's are (cab-ride.js ~1350).
 - In the film (hooked in on the Mac) beside McCormick Place. Its agent found the mccormick-place grid offset north-south (confirmed; fixed in mccormick-place v2). In the gallery.
+
+### McCormick Place halls v2 (`assets/mccormick-place.js`)
+
+- **McCormick Place halls v2** (2026-12-05, `assets/mccormick-place.js`, `buildMccormickPlace`): v1 read its LiDAR grid
+  against the requested bbox, but exportImage (imageSR 4326, mismatched aspect) had widened the extent north-south, so
+  every grid-placed feature was squeezed ~0.75 about z = 72. `refs/mccormick-place/lidar_grid.py` now reads against the
+  returned extent (`ij()`); everything re-measured (`measure_v2.py`, `maps_v2.py`) and checked with getSamples. The
+  North's 12 masts are now 36.5 m apart (they match the coordinator's points to 1 m), its hall is 144 x 280 m in the masts' frame. The
+  South gained its 40 m wide 34.3 m east strip, the West its 43 m plant block and 34.4 m strip, and the Concourse
+  roof is one slope (39.1 to 32.2 m), not a gable. From Commons photos (fetched politely): the South's King Dr stone
+  fins, base and curved canopy, and the West north block's deep canopy. Undercroft rule, options and exports unchanged.
+  17,157 triangles, 13 materials. Stills (tools/model-views.mjs) in `previews/mccormick-place/v2/`, GLB beside them.
+- Checked in the film on the Mac (the approach, 85 s). Gallery GLB `mccormick-place-v2.glb`.
+
+### Ogilvie Transportation Center and 500 W Madison (assets/ogilvie-500-west-madison.js), 2026-12-05
+
+- Replaces the OSM boxes on the Clinton-Canal block from Madison St to 10 m short of Lake St (`ogilvie500WestMadisonSite`);
+  the Lake St "L"'s stair at Clinton (city-wide.js i = 37740) stays.
+- 500 W Madison: 15 m granite podium, an 81 x 37 m slab to 160 m with a 170 m crown, the curved glass cascade over Madison
+  St, a central glass bay, an arched entrance, stepped terraces down the north side. Heights from the 2022 LiDAR (glass
+  gives sparse returns: the main roof is the 90th percentile; the published 179 m wasn't reached).
+- The train shed: the deck at 5.0 m over Washington and Randolph, eight island platforms, sixteen tracks that fan into
+  ten over the Lake St viaduct, eight 12 m roof bays at 11.4-12.6 m (west half to 60 m north of Randolph, east half to
+  Randolph), the Clinton and Canal walls.
+- Not checked against any photograph: the facade's look and colours, the platform count and layout, the throat.
+- About 5,000 triangles, 16 materials. Generator scripts and the LiDAR grid in refs/ogilvie-500-west-madison/.
+- Hooked into the film on the Mac. Not in any video frame (the line is underground there, and the hero aerial looks north); it shows only in the 360 view, to the south-east, once `tools/web-panos.sh` is re-run. In the gallery.
+
+### Howard/Clark surroundings (`assets/howard-clark-area.js`)
+
+- **Howard/Clark area** (`assets/howard-clark-area.js`, 2026-12-05): the 119 buildings round the Howard/Clark stop for the
+  film's ending, from OSM footprints (via the city layer) and 2022 Cook County LiDAR heights per building. Types inferred
+  from size, height and frontage: courtyard flats and three-flats (brick, limestone base and coping, sills), gabled
+  houses, garages, shopfronts on Howard and Clark/Chicago Ave, the shopping centre's three big boxes, the 51 m tower at
+  Chicago Ave in Evanston. 60,961 triangles, 14 materials, windows instanced. Facades assumed (no photos used); no
+  building names (Overpass was unreachable from the droplet). `{ film: true }` sets every building on y = 0.
+  Site = the building footprints only; howardClarkSite()'s area is excluded. GLB in previews/howard-clark-area/.
+- Hooked into the film on the Mac with a skip check for its rings (the agent's hook left the city layer's copies in place). Seen at the ending (333 s). Not in the gallery: unnamed buildings with invented facades (ask Steven).
+
+### Salt Shed v3 (2026-12-05): stage and sign, searched again, unchanged
+
+- Searched again for openly licensed photos of the Fairgrounds stage and the "SALT SHED" sign on the Packaging Building.
+  Commons (a 600 m geosearch and a "Salt Shed" text search) and Flickr (CC BY, BY-SA, CC0, PDM) had none. Openverse
+  now needs an API key (401).
+- Cook County's CookOrtho2025 failed again (HTTP 500, then a timeout), so the stage's position and footprint are still
+  unmeasured.
+- `assets/salt-shed.js` is unchanged: the stage's place, size and design, and the sign's letters, stay assumed as in v2.
+  Counts unchanged.
+- Standalone stills: `previews/salt-shed/1-4`. The film stills made with `tools/stills.mjs` on the droplet came out
+  blank (t = 228 and 233 black, 231.5 white), so the film frame wasn't checked.
+- Next sources: a newer NAIP (2023 or later) or a working CookOrtho2025 for the stage. For the sign, a photo needs
+  Steven's OK (news photos go in `private/`).

@@ -4,20 +4,29 @@
 //
 // What it draws (Wintrust Arena, the Marriott Marquis, the Hyatt and its garage are mccormick-square's; the Metra station
 // under the halls is the film's own, assets/cab-ride.js, OVER_TRACKS / COVER_UP / ISLAND_UP):
-//   - North Building (1986): the main hall, 144 x 205 m, roof 29 m, its roof hung from 12 white masts (two rows of six,
-//     47.5 m tall, 28 m apart, the rows 73 m apart) by fans of cables; a 19 m wing at its north-west end; 11.5 m strips
-//     along both long sides (the rest of the OSM outline). Built over the tracks: everything starts at COVER_UP (7.1 m).
-//   - South Building (1997): the hall at 29 m with its 34 m glazed clerestory band, the stepped glass frontage on Martin
-//     Luther King Drive with a slim tower at each step, metal panel walls elsewhere. Also over the tracks, from 7.1 m.
-//   - West Building (2007): the 28.5 m hall with its 36 m north-south roof spine, the 31.4 m north block with its ridge,
-//     the link between them (29.4 m, a 36 m east-west band, the 42.8 m penthouse row), on a 15 m base over the whole
+// v2 (2026-12-06): v1 read its LiDAR grid against the requested bbox, but exportImage (imageSR 4326, an aspect that
+// didn't match) had widened the extent north-south, so every grid-placed feature sat squeezed by ~0.75 about z = 72.
+// The grid is now read against the extent the server returned (refs/mccormick-place/lidar_grid.py ij()), and everything
+// v1 took from it is re-measured (measure_v2.py, maps_v2.py) and checked with direct getSamples points.
+//
+//   - North Building (1986): the main hall, 144 x 280 m, roof 29 m, its roof hung from 12 white masts (two rows of six,
+//     43-48 m, 36.5 m apart along each row, the rows 72 m apart) by fans of cables; a 19.3 m wing at its north end;
+//     11.5 m strips along both long sides (the rest of the OSM outline); a dark glazing band under the hall's fascia.
+//     Built over the tracks: everything starts at COVER_UP (7.1 m).
+//   - South Building (1997): the hall at 29 m with its 34.3 m clerestory band (diagonal, 24 m wide) and a 34.3 m strip
+//     about 40 m wide along its east side; the stepped glass frontage on Martin Luther King Drive between tan stone fins
+//     on a stone base, under a curved canopy, a slim tower at each step; metal panel walls elsewhere. Over the tracks,
+//     from 7.1 m.
+//   - West Building (2007): the 28.9 m hall with its 35-36.5 m north-south roof spine and a 43 m plant block, the 31.6 m
+//     north block with its ridge and its deep flat canopy (white soffit beams) on the north and east, the link between
+//     them (29.4 m, a 36.2 m east-west band, the 42.8 m penthouse row, a 34.4 m strip), on a 15 m base over the whole
 //     outline; glass on the north block's north and east faces.
 //   - Lakeside Center (1971, Gene Summers for C.F. Murphy Associates): the dark glass curtain wall with black steel
 //     mullions, the vast flat black roof (top 28.2 m, a 3.2 m deep edge of black trusses) overhanging the glass all round,
 //     the Arie Crown Theater's fly tower above the roof at the south end; the glass runs down to the lower level on the
 //     lake side (5 m below the street).
-//   - The Grand Concourse between North and South (a glazed hall, eaves 31 m, gabled glass roof to 39.1 m, floor at
-//     COVER_UP over the tracks) and the Sky Bridge from it over Lake Shore Drive to Lakeside Center, both at low detail.
+//   - The Grand Concourse between North and South (a glazed hall, its glass roof one slope from 39.1 m on the north edge
+//     to 32.2 m on the south, floor at COVER_UP over the tracks) and the Sky Bridge from it over Lake Shore Drive to Lakeside Center, both at low detail.
 //
 // What spans the tracks (the Metra Electric's 4 and the Chicago Subdivision's 2, and the island platform): the North
 // and South buildings' volumes (from COVER_UP = 7.1 m up: the film's undercroft walls and slab are under them) and the
@@ -29,12 +38,17 @@
 //   lakeside / north / south / west / concourse: false  leave out one building.
 //
 // Where the numbers come from (refs/mccormick-place/; SOURCES.md lists every source):
-//   Measured, 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 / IL_Cook_DTM_2022, 1 m grids; lidar_grid.py,
-//   lidar_stats.py, lidar_more.py), over ground y = 0 = 181.1 m NAVD88 (the streets' median): every roof height above,
-//   the North Building's mast tops (12 peaks at 43-48 m, positions to about 1 m), its hall and wing extents (sections in
-//   the masts' own frame), the South's 34 m band, the West's spine, ridge, band and penthouses, the Concourse's ridge
-//   (39.1 m) and eaves (31-32 m), Lakeside's roof (209.3 m NAVD88 over the inner and the overhanging parts alike), its
-//   fly tower (31-32 m), the lake side's lower ground (-4 to -5 m).
+//   Measured, 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 / IL_Cook_DTM_2022, 1 m grids read against the returned
+//   extent; lidar_grid.py, measure_v2.py, maps_v2.py, lidar_more.py; direct getSamples checks), over ground y = 0 =
+//   181.1 m NAVD88 (the streets' median): every roof height above; the North Building's mast tops and positions (12 peaks
+//   at 43-48 m, matching the coordinator's getSamples points to 1 m), its hall (u -214..66, v -98..46) and wing
+//   (u -318..-214) in the masts' own frame; the South's band (centre line (-185, 287) to (105, 198), 24 m wide), its east
+//   strip and its 37.4 m rooftop block; the West's spine (x -439..-413, z 212-404), ridge (x -479.5), band (z 182-199),
+//   penthouse row (x -536..-457, z 195-201, 42.8 m), 34.4 m strip and 43 m plant block; the Concourse's single slope
+//   (39.1 to 32.2 m); Lakeside's roof (28.2-28.3 m over the inner and the overhanging parts alike); its fly tower (30-32 m
+//   round (315, 77)); the lake side's lower ground (-4 to -5 m).
+//   Photos (Wikimedia Commons, CC BY / BY-SA / public domain, refs/mccormick-place/photos/): the South's King Drive glass,
+//   stone fins, stone base and curved canopy; the West north block's canopy and soffit beams; the North's light grey walls.
 //   OSM (December 2026): the outlines (North 769452749, West 769452759 and its parts 769743254/65/69, Lakeside 136340574
 //   and its glass line 1025043590, Grand Concourse 769724044, Sky Bridge 769427391 and 1286933676, the platform
 //   315945073, the railways' building passages); the South Building's outline is the film's city file's (OSM), so the
@@ -43,9 +57,10 @@
 //   the roof; the masts' section (1.3 m) and their cable fans (6 per mast, to the roof at 10, 22 and 34 m either side);
 //   the South's towers (5 m square, 32 m, at the frontage's steps: the LiDAR shows only 31-32 m bumps there) and which
 //   walls are glass; the West's glass faces; the Concourse's gabled section and floor height; the Sky Bridge's deck
-//   (5.5 m) and roof (9.6 m); all colours. No photographs were used (Commons refused the downloads, HTTP 429).
+//   (5.5 m) and roof (9.6 m); the South canopy's reach (7 m) and the West canopy's (8 m); the fin spacing (9 m); colours
+//   beyond what the photos show. Lakeside's look is still unchecked against an exterior photo (Commons had interiors only).
 //
-// Counts (default options): 15,966 triangles, 12 materials, one mesh per material; built in 110-180 ms in Node.
+// Counts (default options): 17,157 triangles, 13 materials, one mesh per material; built in 40-160 ms in Node.
 // Coordinates: local metres, y up, x = (lon - lon0)·111320·cos(lat0), z = (lat0 - lat)·111070 round `origin` [lon, lat].
 
 export const MCCORMICK_PLACE_CENTRE = [-87.6155, 41.8524];
@@ -202,6 +217,7 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
   mat("blackSteel", 0x111214, 0.7, 0.2);           // Lakeside's roof, trusses and mullions
   mat("concrete", 0x9c9a94, 0.95);                 // ground floors, slabs, towers
   mat("towerWhite", 0xd9d6cf, 0.85);               // the South's towers
+  mat("stone", 0xc4b090, 0.85);                    // the South's tan stone fins and base on King Drive (photos)
 
   // ---- primitives, into a material's position list, in this model's local frame (shifted at the end) ----
   const tri = (k, a, b, c) => M[k].pos.push(...a, ...b, ...c);
@@ -282,20 +298,22 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
 
   // ---- North Building (1986) ----
   if (north) {
-    const L = Math.hypot(52, 131), u = [52 / L, 131 / L];       // the mast rows' direction (LiDAR)
+    const L = Math.hypot(51, 175), u = [51 / L, 175 / L];       // the mast rows' direction (v2: LiDAR read right, getSamples)
     const c = [0, 0];
-    const hall = clip(D.north, frameQuad(c, u, -145, 60, -107, 37));
-    const wing = clip(D.north, frameQuad(c, u, -232, -145, -107, 17));
+    const hall = clip(D.north, frameQuad(c, u, -214, 66, -98, 46));    // v2: the 29 m hall in the masts' frame
+    const wing = clip(D.north, frameQuad(c, u, -318, -214, -98, 27));  // v2: the 19.3 m wing
     prism(D.north, C, 11.5, "panel", "roofGrey", "concrete");   // the low strips, over the whole outline
     prism(hall, 11.5, 27.6, "panel");
     prism(hall, 27.6, 29.0, "tentRoof", "tentRoof");             // the white roof and its fascia
     bands("frame", hall, [11.8, 19.5], 0.5);
-    prism(wing, 11.5, 19.0, "panel", "roofGrey");
+    bands("glass", hall, [23.5], 1.6);                           // the dark glazing band under the fascia (photos)
+    prism(wing, 11.5, 19.3, "panel", "roofGrey");
     bands("glass", wing, [14.5, 16.5], 1.2);
     if (base) groundFloor(D.north);
-    // the 12 masts (tops measured) and their cable fans across the hall (v), 6 per mast
-    const MASTS = [[-44, -115, 48.1], [-34, -89, 47.6], [-24, -62, 47.0], [-13, -37, 42.8], [-2, -10, 45.7], [8, 16, 47.6],
-      [-115, -99, 45.0], [-104, -74, 43.5], [-94, -47, 48.0], [-83, -21, 47.0], [-72, 5, 46.1], [-62, 32, 47.6]];
+    // the 12 masts (v2: tops and positions from the grid read against the returned extent; they match the coordinator's
+    // getSamples points to 1 m: two rows of six, 36.5 m apart along the row, the rows 72 m apart) and their cable fans
+    const MASTS = [[-44, -178, 48.1], [-34, -143, 47.6], [-24, -107, 47.0], [-13, -74, 42.8], [-2, -38, 45.7], [8, -3, 47.6],
+      [-115, -157, 45.0], [-104, -123, 43.5], [-94, -87, 48.0], [-83, -52, 47.0], [-72, -18, 46.1], [-62, 19, 47.6]];
     const v = [u[1], -u[0]];
     for (const [x, z, top0] of MASTS) {
       const top = Math.max(top0, 46.5);                  // (the lower peaks are the LiDAR missing the slim tip)
@@ -315,14 +333,31 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
     // the glazed frontage: the walls facing west onto King Drive
     const facesKing = (ax, az, bx, bz) => outwardX(ax, az, bx, bz) < -0.55 || (ax < -150 && bx < -150 && outwardZ(ax, az, bx, bz) > 0.6);
     prism(r, C, 29, (i, ax, az, bx, bz) => (facesKing(ax, az, bx, bz) ? "glass" : "panel"), "roofGrey", "concrete");
-    mullions("frame", r, C, 29, 3.0, 0.35, facesKing);
+    // v2, from the photos: the King Drive glass hangs between tan stone fins on a stone base, under a curved canopy
+    mullions("frame", r, C + 3, 29, 3.0, 0.3, facesKing);
+    mullions("stone", r, C, 29, 9.0, 1.3, facesKing);
+    bands("stone", r, [C + 1.5], 3, facesKing);
     bands("frame", r, [14, 21.5], 0.4, facesKing);
     bands("frame", r, [28.4], 1.2);
-    // the clerestory band (34 m), 20 m wide, along the line the LiDAR shows
-    const a = [-185, 233], b = [105, 166], Lb = Math.hypot(b[0] - a[0], b[1] - a[1]), ub = [(b[0] - a[0]) / Lb, (b[1] - a[1]) / Lb];
-    const band = clip(r, frameQuad([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ub, -Lb / 2 - 40, Lb / 2 + 40, -10, 10));
-    prism(band, 29, 34, "glass", "roofGrey");
-    mullions("frame", band, 29, 34, 4.5, 0.3);
+    for (let i = 0; i < r.length; i += 2) {                     // the canopy: 7 m out from the wall top, rising 2.2 m
+      const j = (i + 2) % r.length, ax = r[i], az = r[i + 1], bx = r[j], bz = r[j + 1], Ls = Math.hypot(bx - ax, bz - az);
+      if (Ls < 3 || !facesKing(ax, az, bx, bz)) continue;
+      const nx = (bz - az) / Ls, nz = -(bx - ax) / Ls, A = [ax, 29, az], B = [bx, 29, bz], A2 = [ax + nx * 7, 31.2, az + nz * 7], B2 = [bx + nx * 7, 31.2, bz + nz * 7];
+      quad("frame", A, A2, B2, B); quad("frame", A, B, B2, A2);
+      quad("frame", [A2[0], 30.6, A2[2]], A2, B2, [B2[0], 30.6, B2[2]]);
+    }
+    // the clerestory band (34.3 m), 24 m wide, along the line the LiDAR shows (v2: re-measured; centre z 244 at x -40)
+    const a = [-185, 287.3], b = [105, 197.6], Lb = Math.hypot(b[0] - a[0], b[1] - a[1]), ub = [(b[0] - a[0]) / Lb, (b[1] - a[1]) / Lb];
+    const band = clip(r, frameQuad([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ub, -Lb / 2 - 40, Lb / 2 + 40, -12, 12));
+    prism(band, 29, 34.3, "glass", "roofGrey");
+    mullions("frame", band, 29, 34.3, 4.5, 0.3);
+    // v2: the 34.3 m strip, about 40 m wide, along the east side (z 85-375; v1 missed it), as two convex pieces
+    for (const q of [[40, 85, 200, 85, 200, 250, 85, 250], [85, 250, 200, 250, 200, 380, 108, 380]]) {
+      const s = clip(r, q);
+      prism(s, 29, 34.3, "panel", "roofGrey");
+      bands("glass", s, [32.2], 2.4);
+    }
+    fbox("panel", [65, 167], [1, 0], -4.5, 4.5, -4.5, 4.5, 34.3, 37.4, "roofGrey");   // v2: a rooftop block at 37.4 m
     // a slim tower at each step of the frontage (outer corners on the west side)
     const p = pts(r);
     for (let i = 0; i < p.length; i++) {
@@ -338,19 +373,26 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
 
   // ---- West Building (2007) ----
   if (west) {
+    // v2: every position below re-measured on the grid read against the returned extent, checked with getSamples
+    const rect = (x0, x1, z0, z1) => [x0, z0, x1, z0, x1, z1, x0, z1];
     prism(D.west, 0, 15, "panel", "roofGrey");
-    prism(D.westHall, 15, 28.5, "panel", "roofGrey");
-    prism(D.westNorth, 0, 31.4, (i, ax, az, bx, bz) => (outwardZ(ax, az, bx, bz) < -0.6 || outwardX(ax, az, bx, bz) > 0.6 ? "glass" : "panel"), "roofGrey");
+    prism(D.westHall, 15, 28.9, "panel", "roofGrey");
+    prism(D.westNorth, 0, 31.6, (i, ax, az, bx, bz) => (outwardZ(ax, az, bx, bz) < -0.6 || outwardX(ax, az, bx, bz) > 0.6 ? "glass" : "panel"), "roofGrey");
     const glassy = (ax, az, bx, bz) => outwardZ(ax, az, bx, bz) < -0.6 || outwardX(ax, az, bx, bz) > 0.6;
-    mullions("frame", D.westNorth, 0, 31.4, 3.0, 0.35, glassy);
+    mullions("frame", D.westNorth, 0, 31.6, 3.0, 0.35, glassy);
     bands("frame", D.westNorth, [5, 10.5, 16, 21.5, 27], 0.35, glassy);
+    // the north block's deep flat canopy (photos: Cermak Rd and King Dr), 8 m out on the north and east, white soffit beams
+    prism(rect(-525, -431, -7, 172), 31.6, 32.8, "frame", "roofGrey", "frame");
+    for (let x = -521; x <= -435; x += 6) bar("frame", [x, 31.0, -7], [x, 31.0, 1.5], 0.4, 1.2);
+    for (let z = -3; z <= 168; z += 6) bar("frame", [-439.5, 31.0, z], [-431, 31.0, z], 0.4, 1.2);
     prism(D.westLink, 15, 29.4, "panel", "roofGrey");
-    const N = [0, -1];
-    prism(clip(D.westHall, frameQuad([-426, 270], N, -110, 110, -14, 14)), 28.5, 36, "glass", "roofGrey");   // the hall's spine
-    prism(clip(D.westNorth, frameQuad([-480, 100], N, -70, 70, -4, 4)), 31.4, 34, "panel", "roofGrey");      // the north block's ridge
-    const linkAll = (r) => clip(r, frameQuad([-430, 159.5], [1, 0], -110, 110, -4.5, 4.5));
-    prism(linkAll(D.west), 29, 36, "glass", "roofGrey");                                                     // the east-west band
-    prism(clip(D.west, frameQuad([-496, 166.5], [1, 0], -39, 39, -3.5, 3.5)), 36, 42.8, "panel", "roofGrey"); // the penthouse row
+    prism(clip(D.westHall, rect(-439, -413, 212, 256)), 28.9, 36.5, "glass", "roofGrey");   // the hall's spine, north part 36.5 m
+    prism(clip(D.westHall, rect(-439, -413, 256, 404)), 28.9, 35.1, "glass", "roofGrey");   // and the rest at 35.1 m
+    prism(clip(D.westNorth, rect(-482.5, -476.5, 30, 172)), 31.6, 34, "panel", "roofGrey");  // the north block's ridge
+    prism(clip(D.west, rect(-546, -300, 182, 199)), 29, 36.2, "glass", "roofGrey");          // the east-west band
+    prism(clip(D.west, rect(-520, -385, 199, 211)), 28.9, 34.4, "panel", "roofGrey");        // the 34.4 m strip south of it
+    prism(clip(D.west, rect(-536, -457, 195, 201)), 36.2, 42.8, "panel", "roofGrey");        // the penthouse row
+    prism(clip(D.westHall, rect(-396, -366, 293, 322)), 28.9, 43, "panel", "roofGrey");      // a 43 m rooftop plant block
   }
 
   // ---- Lakeside Center (1971) ----
@@ -373,28 +415,32 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
         bar("blackSteel", [x0, TOP - EDGE + 0.2, z0], [x1, TOP - 0.2, z1], 0.3, 0.3);
       }
     }
-    // the Arie Crown Theater's fly tower above the roof at the south end (LiDAR: 31-32 m round (315, 77))
+    // the Arie Crown Theater's fly tower, barely above the roof at the south end (v2: LiDAR 30-32 m speckles round
+    // (315, 77), about 30 x 54 m; it sits near z = 72, where v1's squeeze moved nothing, so its place is unchanged)
     const u = longestAxis(g);
-    fbox("blackSteel", [316, 77], u, -15, 15, -24, 24, TOP, 31.8);
+    fbox("blackSteel", [315, 77], u, -15, 15, -27, 27, TOP, 31.5);
     // the plinth under the overhang on the lake side, where the ground drops to the lower level
     prism(g, LOW - 0.5, LOW, "concrete", null);
   }
 
   // ---- the Grand Concourse and the Sky Bridge ----
   if (concourse && overTracks) {
-    const r = D.concourse, u = longestAxis(r), B = obb(r, u), EAVE = 31, RIDGE = 39.1;
+    // v2: the roof is one slope, not a gable: 39.1 m along the north edge down to 32.2 m along the south (LiDAR sections
+    // at x = -150, -56 and 40, checked with getSamples), across the OSM outline's 20 m
+    const r = D.concourse, u = longestAxis(r), B = obb(r, u), EAVE = 32.2, RIDGE = 39.1;
     prism(r, C + 0.05, EAVE, "glassLight", null, "concrete");
     cap("concrete", r, C + 0.9, true);                                   // its floor
     mullions("frame", r, C + 0.9, EAVE, 4.0, 0.35);
     bands("frame", r, [C + 0.9, 19, EAVE], 0.5);
-    // the gabled glass roof over its box, the ridge along its length
-    const mid = (B.b0 + B.b1) / 2, P3 = (a, b, y) => { const [x, z] = B.P(a, b); return [x, y, z]; };
-    const e0 = [P3(B.a0, B.b0, EAVE), P3(B.a1, B.b0, EAVE)], e1 = [P3(B.a0, B.b1, EAVE), P3(B.a1, B.b1, EAVE)], rg = [P3(B.a0, mid, RIDGE), P3(B.a1, mid, RIDGE)];
-    quad("glassLight", e0[0], rg[0], rg[1], e0[1]); quad("glassLight", e1[1], rg[1], rg[0], e1[0]);
-    tri("glassLight", e0[0], e1[0], rg[0]); tri("glassLight", e1[1], e0[1], rg[1]);
-    bar("frame", rg[0], rg[1], 0.8);
+    // b0 is the north side (v points south): the high edge
+    const P3 = (a, b, y) => { const [x, z] = B.P(a, b); return [x, y, z]; };
+    const n0 = [P3(B.a0, B.b0, EAVE), P3(B.a1, B.b0, EAVE)], hi = [P3(B.a0, B.b0, RIDGE), P3(B.a1, B.b0, RIDGE)], lo = [P3(B.a0, B.b1, EAVE), P3(B.a1, B.b1, EAVE)];
+    quad("glassLight", hi[0], lo[0], lo[1], hi[1]);                      // the sloping glass roof
+    quad("glassLight", n0[0], hi[0], hi[1], n0[1]);                      // the north wall's upper part
+    tri("glassLight", n0[0], lo[0], hi[0]); tri("glassLight", lo[1], n0[1], hi[1]);   // the ends
+    bar("frame", hi[0], hi[1], 0.8);
     for (let a = B.a0; a <= B.a1 + 0.1; a += (B.a1 - B.a0) / Math.round((B.a1 - B.a0) / 9)) {
-      bar("frame", P3(a, B.b0, EAVE), P3(a, mid, RIDGE), 0.4); bar("frame", P3(a, B.b1, EAVE), P3(a, mid, RIDGE), 0.4);
+      bar("frame", P3(a, B.b0, RIDGE), P3(a, B.b1, EAVE), 0.4); bar("frame", P3(a, B.b0, EAVE), P3(a, B.b0, RIDGE), 0.35);
     }
     // its lower walls down to the ground, except over the tracks and the platform
     walls(r, 0, C, (i, ax, az, bx, bz) => (nearTracks((ax + bx) / 2, (az + bz) / 2) || inside((ax + bx) / 2, (az + bz) / 2, D.north) || inside((ax + bx) / 2, (az + bz) / 2, D.south) ? null : "concrete"));

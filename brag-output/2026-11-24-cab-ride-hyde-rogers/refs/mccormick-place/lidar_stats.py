@@ -9,7 +9,9 @@ from lidar_grid import grab, png, W, S, E, N, NX, NY
 HERE = os.path.dirname(os.path.abspath(__file__))
 C = (-87.6155, 41.8524); KX = 111320 * math.cos(math.radians(C[1])); KZ = 111070
 dsm, dtm = grab("IL_Cook_DSM_2022"), grab("IL_Cook_DTM_2022")
-def ij(lon, lat): return int((lon - W) / (E - W) * NX), int((N - lat) / (N - S) * NY)
+from lidar_grid import ij as _ij
+def ij(lon, lat):             # v2: against the extent the server returned, not the requested bbox
+    i, j = _ij("IL_Cook_DSM_2022", lon, lat); return int(i), int(j)
 def loc(lon, lat): return round((lon - C[0]) * KX, 2), round((C[1] - lat) * KZ, 2)
 els = json.load(open(os.path.join(HERE, "osm.json")))["elements"]
 WANT = {769452749: "north", 204886155: "south", 769452759: "west", 769743254: "west-north-part", 769743265: "west-hall-part",

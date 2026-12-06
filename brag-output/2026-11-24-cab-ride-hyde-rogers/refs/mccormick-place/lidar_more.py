@@ -3,13 +3,13 @@
 # NAVD88 (the streets' median ground). python3 -I lidar_more.py
 import json, os, math, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from lidar_grid import grab, W, S, E, N, NX, NY
+from lidar_grid import grab, ij, NX, NY
 HERE = os.path.dirname(os.path.abspath(__file__))
 C = (-87.6155, 41.8524); KX = 111320 * math.cos(math.radians(C[1])); KZ = 111070; G = 181.1
 dsm, dtm = grab("IL_Cook_DSM_2022"), grab("IL_Cook_DTM_2022")
-def at(grid, x, z):
+def at(grid, x, z):           # v2: against the extent the server returned (lidar_grid.ij), not the requested bbox
     lon, lat = C[0] + x / KX, C[1] - z / KZ
-    i, j = int((lon - W) / (E - W) * NX), int((N - lat) / (N - S) * NY)
+    fi, fj = ij("IL_Cook_DSM_2022", lon, lat); i, j = int(fi), int(fj)
     return grid[j * NX + i] - G if 0 <= i < NX and 0 <= j < NY else float("nan")
 osm = json.load(open(os.path.join(HERE, "osm-local.json")))
 def inside(x, y, ring):
