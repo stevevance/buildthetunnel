@@ -174,9 +174,9 @@ and the alders' cut.
   the outdoor stage. Model them from openly licensed photos (Wikimedia Commons, Flickr under generous licenses).
   Done in v2 (2026-11-28; see NOTES.md, Salt Shed); the stage's place and design and the sign's letters were assumed. A
   refinement from open photos is queued on the models droplet (2026-12-05).
-- Queued on the models droplet (Steven, 2026-12-05): Union Station's headhouse (`union-station-chicago`), the Old Post
+- Queued on the models droplet (Steven, 2026-12-05): Union Station's headhouse (`union-station-chicago`; done 2026-12-05, in the film and the gallery, awaiting Steven's review), the Old Post
   Office (`old-post-office`; done 2026-12-05, in the film and the gallery, awaiting Steven's review), McCormick Place's halls with Lakeside Center done properly (`mccormick-place`; first pass done 2026-12-05 from the LiDAR, no photos: in the film and the gallery, awaiting Steven's review), Wintrust
-  Arena and the McCormick Square hotels (`mccormick-square`), Ogilvie Transportation Center and the tower above it, 500 W Madison
+  Arena and the McCormick Square hotels (`mccormick-square`; done 2026-12-05, in the film and the gallery, awaiting Steven's review), Ogilvie Transportation Center and the tower above it, 500 W Madison
   (`ogilvie-500-west-madison`), the Howard/Clark station's surroundings (`howard-clark-area`). Not the Michael Reese site
   (Steven: "that is in flux").
 - The 1901 Project (United Center, 1901 W Madison St, PD 522): the United Center, the Music Hall and the West Garage

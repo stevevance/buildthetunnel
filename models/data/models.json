@@ -2427,6 +2427,80 @@
       "sources": "OSM; Cook County LiDAR (2022)"
     },
     {
+      "slug": "union-station-chicago",
+      "name": "Union Station",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "210 S Canal St, West Loop",
+      "line": "The headhouse with the Great Hall's skylight, the concourse building on Jackson, the south platform canopies, and 222 and 300 S Riverside Plaza.",
+      "stills": [
+        {
+          "src": "img/union-station-chicago/01-aerial-sw.jpg",
+          "thumb": "img/union-station-chicago/01-aerial-sw-t.jpg",
+          "caption": "Aerial from the south-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/union-station-chicago/02-aerial-se.jpg",
+          "thumb": "img/union-station-chicago/02-aerial-se-t.jpg",
+          "caption": "Aerial from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/union-station-chicago/03-skylight.jpg",
+          "thumb": "img/union-station-chicago/03-skylight-t.jpg",
+          "caption": "The Great Hall's skylight",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/union-station-chicago/04-film-river-shot.jpg",
+          "thumb": "img/union-station-chicago/04-film-river-shot-t.jpg",
+          "caption": "In the film: behind the Old Post Office, from the river shot",
+          "w": 1400,
+          "h": 933
+        }
+      ],
+      "glb": "union-station-chicago.glb",
+      "glbBytes": 415344,
+      "triangles": 19488,
+      "materials": 17,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY 2.0)"
+    },
+    {
+      "slug": "mccormick-square",
+      "name": "Wintrust Arena and McCormick Square hotels",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "200 E Cermak Rd and around, Near South Side",
+      "line": "Wintrust Arena's bowl roof and glazed corners, the Marriott Marquis and the Hyatt Regency McCormick Place's two towers, with the bridge over Prairie Ave.",
+      "stills": [
+        {
+          "src": "img/mccormick-square/01-aerial-se.jpg",
+          "thumb": "img/mccormick-square/01-aerial-se-t.jpg",
+          "caption": "Aerial from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-square/02-aerial-nw.jpg",
+          "thumb": "img/mccormick-square/02-aerial-nw-t.jpg",
+          "caption": "Aerial from the north-west",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "mccormick-square.glb",
+      "glbBytes": 635056,
+      "triangles": 8692,
+      "materials": 13,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY-SA)"
+    },
+    {
       "slug": "rock-island-line",
       "name": "Rock Island District tracks, Polk St to 18th St",
       "kind": "rail",

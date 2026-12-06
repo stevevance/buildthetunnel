@@ -1,0 +1,33 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>export union-station-chicago</title></head>
+<body><script type="module">
+// Builds assets/union-station-chicago.js round its centre, counts it, exports it as .glb and loads that back to count
+// again. Driven by refs/union-station-chicago/export-glb.mjs.
+import * as THREE from "../../assets/vendor/three.module.js";
+import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
+import { buildUnionStationChicago, UNION_STATION_CHICAGO_CENTRE } from "../../assets/union-station-chicago.js";
+function count(obj) {
+  let tris = 0; const mats = new Set();
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3;
+    tris += n * (o.isInstancedMesh ? o.count : 1);
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats.add(m.name || m.uuid));
+  });
+  return { triangles: Math.round(tris), materials: mats.size };
+}
+window.run = async () => {
+  const t0 = performance.now();
+  const obj = buildUnionStationChicago({ THREE, origin: UNION_STATION_CHICAGO_CENTRE });
+  const ms = +(performance.now() - t0).toFixed(1);
+  const built = count(obj);
+  const glb = await new GLTFExporter().parseAsync(obj, { binary: true });
+  const back = await new GLTFLoader().parseAsync(glb, "");
+  const loaded = count(back.scene);
+  const box = new THREE.Box3().setFromObject(obj);
+  let s = ""; const bytes = new Uint8Array(glb); for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return { ms, built, loaded, box: [box.min.toArray().map((v) => +v.toFixed(2)), box.max.toArray().map((v) => +v.toFixed(2))], glb: btoa(s) };
+};
+window.ready = true;
+</script></body></html>

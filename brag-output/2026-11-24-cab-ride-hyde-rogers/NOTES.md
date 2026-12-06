@@ -1593,3 +1593,29 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
   photos (Commons refused, HTTP 429). Stills and GLB: `previews/mccormick-place/`, drawn by
   `refs/mccormick-place/views.mjs` (a Node software rasterizer, since the droplet has no Chrome).
 - In the film (hooked in on the Mac, `base: false`): the cab approaches the South building and stops in the untouched undercroft (85-90 s). The LAKESIDE/MEASURED fix in cab-ride.js no longer has a box to act on. In the gallery. A first pass: walls, glazing and colours need photos.
+
+### Union Station headhouse (`assets/union-station-chicago.js`)
+
+- **Chicago Union Station** (2026-12-05, `assets/union-station-chicago.js`, droplet run): the headhouse between Canal,
+  Clinton, Adams and Jackson (OSM footprint, LiDAR heights: 18 m base with 21 m corners, 40 m office block round a light
+  well, the Great Hall's barrel skylight springing at 26 m, crown 33 m), the Canal St colonnade, the low concourse
+  building along Jackson east of Canal (22 m), six platform canopies Jackson to Van Buren over dark track pits, and
+  (option `towers`, on) plain massings of 222 and 300 S. Riverside Plaza, which the city layer lacks. 19,488 triangles,
+  17 materials. `unionStationChicagoSite()` clears the headhouse block and Canal's east curb to the river, Adams to 10 m
+  short of Van Buren. Window rhythm, column count and canopy layout assumed from four CC BY Commons photos.
+  Not checked in a film frame: film stills render blank on the droplet (SwiftShader).
+- In the film (hooked in on the Mac): behind the Old Post Office at the end of the river shot. In the gallery.
+
+### McCormick Square (Wintrust Arena, Marriott Marquis, Hyatt Regency McCormick Place), 2026-12-05
+
+- `assets/mccormick-square.js`: Wintrust Arena (the bowl roof, 23.2 m at the walls to 32.2 m at the crown, measured;
+  the glazed SE and NE corners, the white cantilevered roof over the SE corner, rounded white panel volumes along
+  Cermak, brick and panel strips, the glazed bridge over Prairie Ave), the Marriott Marquis (an L of dark glass, 141 / 125 m,
+  assumed; the 33.9 m ballroom block and 23.6 m east wing, measured), the Hyatt (the 55.9 m north slab and the 108 m south
+  tower (assumed), both under flat cantilevered roofs; garage, podium, conference center, measured).
+- 8,692 triangles, 13 materials. GLB in previews/mccormick-square/.
+- The 2022 DSM has almost no returns on the tall glass towers: their heights are from storey counts, not LiDAR.
+- refs/mccormick-place's 1 m LiDAR grid is about 36 m off north-south against OSM; use direct `getSamples` sections.
+- Not in the film yet: the coordinator adds the import, the scene.add and the MODEL_SITES entry (see the report). The
+  film's city buildings inside `mccormickSquareSite()` need dropping the way FIFTH_THIRD_ARENA's are (cab-ride.js ~1350).
+- In the film (hooked in on the Mac) beside McCormick Place. Its agent found the mccormick-place grid offset north-south (confirmed; fixed in mccormick-place v2). In the gallery.
