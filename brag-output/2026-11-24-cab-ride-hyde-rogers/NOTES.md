@@ -1566,3 +1566,17 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 - **Not changed, though the plan differs:** its piers (70 and 21.5 m north; 10.5, 31.4, 54.5 m south; the model 86, 54, 22; 13, 35, 57) and its 21 m outline of the structure overhead (the model's deck is 15.9 m).
 - **Kept:** all five 360-page patches (stationhouse clear of Eggleston, EGG, sloped spans, `train`, the UP gates); the API and exports; rle-kit.js untouched.
 - 178,330 triangles, 65 materials (was 177,518 / 65). `rle-103rd-v4.glb` and stills `*-v4.jpg` in ~/Desktop/model-previews-2026-11-26/rle-103rd/. Version 3's solved cameras are gone with their scratchpad, so the six side-by-sides use cameras set by eye.
+
+### Old Main Post Office (`assets/old-post-office.js`), 2026-12-05 (models droplet)
+
+- The 1932 GAPW building, Canal St to the river, Van Buren to Harrison: the 12-storey main block (roof 55.5 m), four
+  corner towers (67.5 m), the river wing (32.5 m) with two small towers, the central east pavilion, the north light court.
+  Heights from the 2022 LiDAR over a 183.5 m NAVD88 street; footprint from OSM's building parts.
+- The Congress Pkwy / Eisenhower passage is open (32 m wide, 7.5 m clear) on the film's two carriageways; the track
+  undercroft (x -11..34 m from Canal, 6.5 m clear, columns) is open at Van Buren and Harrison. The film draws the tracks
+  at street level, so the undercroft is too (the real tracks are 6 m lower).
+- Rooftop park (lawn, ring and cross paths, planters, ~90 trees as InstancedMesh) and nine penthouses; layout assumed.
+- Window grid is a canvas texture (bay 3.05 m, floor 4.36 m) with pier relief as instances.
+- 13,486 triangles, 14 materials, 525 instances; builds in ~45 ms. GLB: previews/old-post-office/old-post-office.glb.
+- Not modeled: the structures south of Harrison (another block), interiors, signage, the riverwalk.
+- In the film (hooked in on the Mac): seen at the top left of the river shot's last seconds (149 s). In the gallery.

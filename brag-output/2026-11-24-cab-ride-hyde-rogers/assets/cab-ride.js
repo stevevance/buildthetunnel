@@ -77,6 +77,7 @@ import { buildUnionStationPowerPlant, unionStationPowerPlantSite } from "./union
 import { buildRooseveltYards, rooseveltYardsSite } from "./roosevelt-yards.js";
 import { buildRooseveltRoadBridge, rooseveltRoadBridgeSite } from "./roosevelt-road-bridge.js";
 import { buildRockIslandLine, rockIslandLineSite, rockIslandTrack, buildMetraTrain } from "./rock-island-line.js";
+import { buildOldPostOffice, oldPostOfficeSite } from "./old-post-office.js";
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -1312,6 +1313,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const ROOSEVELT_YARDS = rooseveltYardsSite(city.origin);          // (and the Amtrak and Metra yards either side of Roosevelt Rd: assets/roosevelt-yards.js)
     const ROOSEVELT_BRIDGE = rooseveltRoadBridgeSite(city.origin);    // (and the Roosevelt Rd bridge and viaduct: assets/roosevelt-road-bridge.js)
     const ROCK_ISLAND = rockIslandLineSite(city.origin);              // (and the Rock Island District's track bed, Polk St to 18th St: assets/rock-island-line.js)
+    const OLD_POST_OFFICE = oldPostOfficeSite(city.origin);          // (and the Old Main Post Office: assets/old-post-office.js)
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
@@ -1358,6 +1360,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (ROOSEVELT_YARDS.some((r) => inside(cx, cz, r))) return;       // (and every box on the yards' land: the shops, sheds and huts are the model's)
       if (ROOSEVELT_BRIDGE.some((r) => inside(cx, cz, r))) return;      // (and the bridge's two houses, and anything under the deck)
       if (ROCK_ISLAND.some((r) => inside(cx, cz, r))) return;           // (and anything on the Rock Island's track bed)
+      if (OLD_POST_OFFICE.some((r) => inside(cx, cz, r))) return;      // (and OSM's copies of the Old Post Office)
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
       if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
@@ -1442,6 +1445,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildRooseveltYards({ THREE, origin: city.origin }));         // (assets/roosevelt-yards.js: tracks, shops and standing trains, Polk St to 16th St)
     scene.add(buildRooseveltRoadBridge({ THREE, origin: city.origin, waterY: -RIVER_DOWN }));   // (assets/roosevelt-road-bridge.js: Canal St to State St)
     scene.add(buildRockIslandLine({ THREE, origin: city.origin }));         // (assets/rock-island-line.js: Metra's Rock Island tracks, under the viaduct)
+    scene.add(buildOldPostOffice({ THREE, origin: city.origin }));          // (assets/old-post-office.js: the Old Main Post Office, over Congress Pkwy)
     scene.add(buildProject1901({ THREE, origin: city.origin }));            // (assets/project-1901.js: the United Center, the Music Hall and the West Garage)
     scene.add(buildDamenGreenLine({ THREE, origin: city.origin }));         // (assets/damen-green-line.js: the Damen station and 332 m of the Lake St elevated)
     scene.add(buildMalcolmXCollege({ THREE, origin: city.origin }));        // (assets/malcolm-x-college.js: the college, its tower and its garage)
@@ -2062,6 +2066,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...rooseveltYardsSite(city.origin));                  // (assets/roosevelt-yards.js: no street trees in the yards)
     MODEL_SITES.push(...rooseveltRoadBridgeSite(city.origin));             // (assets/roosevelt-road-bridge.js: none on or under the deck)
     MODEL_SITES.push(...rockIslandLineSite(city.origin));                  // (assets/rock-island-line.js: nor on the track bed)
+    MODEL_SITES.push(...oldPostOfficeSite(city.origin));                   // (assets/old-post-office.js)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;

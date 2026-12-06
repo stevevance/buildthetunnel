@@ -2339,6 +2339,50 @@
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA)"
     },
     {
+      "slug": "old-post-office",
+      "name": "Old Main Post Office",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "433 W Van Buren St, Canal St to the river",
+      "line": "The 1932 post office over the Eisenhower Expressway and Union Station's south tracks, with its corner towers and rooftop park.",
+      "stills": [
+        {
+          "src": "img/old-post-office/01-aerial.jpg",
+          "thumb": "img/old-post-office/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/old-post-office/02-van-buren-ne.jpg",
+          "thumb": "img/old-post-office/02-van-buren-ne-t.jpg",
+          "caption": "From Van Buren St, north-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/old-post-office/03-roof-park.jpg",
+          "thumb": "img/old-post-office/03-roof-park-t.jpg",
+          "caption": "The roof park",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/old-post-office/04-congress-portal.jpg",
+          "thumb": "img/old-post-office/04-congress-portal-t.jpg",
+          "caption": "The Congress Pkwy passage",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "old-post-office.glb",
+      "glbBytes": 198328,
+      "triangles": 13486,
+      "materials": 14,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA)"
+    },
+    {
       "slug": "rock-island-line",
       "name": "Rock Island District tracks, Polk St to 18th St",
       "kind": "rail",
