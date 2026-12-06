@@ -2383,6 +2383,50 @@
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA)"
     },
     {
+      "slug": "mccormick-place",
+      "name": "McCormick Place",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "2301 S Lake Shore Dr, Near South Side",
+      "line": "The North, South and West buildings, Lakeside Center and the Grand Concourse, raised over the Metra Electric and the McCormick Place station.",
+      "stills": [
+        {
+          "src": "img/mccormick-place/01-aerial.jpg",
+          "thumb": "img/mccormick-place/01-aerial-t.jpg",
+          "caption": "Aerial from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place/02-aerial-nw.jpg",
+          "thumb": "img/mccormick-place/02-aerial-nw-t.jpg",
+          "caption": "Aerial from the north-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place/03-film-approach.jpg",
+          "thumb": "img/mccormick-place/03-film-approach-t.jpg",
+          "caption": "In the film: the approach",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place/04-film-station.jpg",
+          "thumb": "img/mccormick-place/04-film-station-t.jpg",
+          "caption": "In the film: the station under the South building",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "mccormick-place.glb",
+      "glbBytes": 1158280,
+      "triangles": 15966,
+      "materials": 12,
+      "sources": "OSM; Cook County LiDAR (2022)"
+    },
+    {
       "slug": "rock-island-line",
       "name": "Rock Island District tracks, Polk St to 18th St",
       "kind": "rail",

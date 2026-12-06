@@ -1580,3 +1580,16 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 - 13,486 triangles, 14 materials, 525 instances; builds in ~45 ms. GLB: previews/old-post-office/old-post-office.glb.
 - Not modeled: the structures south of Harrison (another block), interiors, signage, the riverwalk.
 - In the film (hooked in on the Mac): seen at the top left of the river shot's last seconds (149 s). In the gallery.
+
+### McCormick Place halls (`assets/mccormick-place.js`)
+
+- **McCormick Place halls** (2026-12-05, models droplet, `assets/mccormick-place.js`, `buildMccormickPlace`): the North (1986: 29 m hall,
+  12 masts at about 47.5 m, cable fans), South (1997: 29 m, 34 m clerestory band, glazed stepped frontage on King Dr with
+  slim towers), West (2007: 28.5/31.4 m halls, 36 m spine and band, 42.8 m penthouses), Lakeside Center (1971: dark
+  glass, a flat black roof at 28.2 m with a 3.2 m truss edge overhanging the glass, Arie Crown fly tower), the Grand
+  Concourse (eaves 31, ridge 39.1) and the Sky Bridge. Heights from the 2022 LiDAR over 181.1 m NAVD88, outlines from
+  OSM. North and South start at COVER_UP (7.1 m), so the film's undercroft and station stay open; the film passes
+  `base: false`, and `overTracks: false` drops the Concourse. 15,966 triangles, 12 materials. Not checked against
+  photos (Commons refused, HTTP 429). Stills and GLB: `previews/mccormick-place/`, drawn by
+  `refs/mccormick-place/views.mjs` (a Node software rasterizer, since the droplet has no Chrome).
+- In the film (hooked in on the Mac, `base: false`): the cab approaches the South building and stops in the untouched undercroft (85-90 s). The LAKESIDE/MEASURED fix in cab-ride.js no longer has a box to act on. In the gallery. A first pass: walls, glazing and colours need photos.

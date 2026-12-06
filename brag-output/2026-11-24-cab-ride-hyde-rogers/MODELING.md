@@ -287,6 +287,7 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-11-28 | Malcolm X College (a fork of the coordinating session) | 20 / 200k | 15.7 | 38 | 318k | +59% |
 | 2026-11-28 | Damen Green Line station (a fork of the coordinating session) | 20 / 200k | 13.6 | 30 | 322k | +61% |
 | 2026-12-05 | Old Main Post Office (droplet) | 30 min / 300k, $15 | 15 | 90 | ? ($3.75) | no; film stills timed out on the droplet, checked on the Mac |
+| 2026-12-05 | McCormick Place halls (droplet) | 30 min / 300k, $15 | 18 | 87 | ? ($3.98) | no; no photos (Commons HTTP 429), no Chrome for stills |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.
