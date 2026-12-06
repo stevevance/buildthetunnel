@@ -22,8 +22,10 @@ Nothing outside MODELING.md's allowed list was used (no Google Maps, YoChicago, 
 | osm-roads.json | OpenStreetMap via Overpass, 2026-12-04 (ODbL): roads, bridges, footways and steps round Roosevelt Rd | Centreline, bridge extents, Clark St's two levels, the Lumber St ramp, way ids |
 | osm-tracks-houses.json | OpenStreetMap via Overpass, 2026-12-04 (ODbL): the bridge houses, retaining walls, tracks, signals, Target's footprint | House positions, where the walls are, the 32 yard tracks and 3 Rock Island tracks the bents avoid |
 | gen_data.py | This model's generator | PROFILE and BENTS in assets/roosevelt-road-bridge.js |
+| naip-river-to-clark.jpg | USDA NAIP via USGS, https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer, exportImage bbox -87.6345,41.8662,-87.6305,41.8684 (1200 x 900) | USDA Farm Service Agency, served by USGS | Public domain | The service's current Cook County mosaic, before the Fire stadium's construction (fetched 2026-12-05) | Roosevelt Rd from the river to Clark St from above, north up | v3: the concrete deck, no bike lanes, the narrow median |
+| naip-clark-junction.jpg | The same service, bbox -87.6322,41.8664,-87.6300,41.8680 (1200 x 1100) | As above | Public domain | As above | The Clark St junction and its legs | v3: the concrete junction, three lanes each way, two-lane queues eastbound, Clark's planted median south of Roosevelt |
 | export-glb.mjs | Adapted from refs/lake-shore-drive-bridge/export-glb.mjs | The GLB and its counts |
 
 Roosevelt Collection's south face and deck height come from assets/roosevelt-collection.js (its site ring, 8.4 m); Target's south edge from assets/target-clark.js (its site ring).
 
-Not used: a Cook County orthophoto chip (CookOrtho2025 exportImage) did not download in one try, so the lane layout, the bike lanes and the bent positions were not checked against an aerial.
+Not used: a Cook County orthophoto chip (CookOrtho2025 exportImage) did not download in one try, so the lane layout, the bike lanes and the bent positions were not checked against an aerial. v3 (2026-12-05) checked the lane layout against NAIP (above): there are no bike lanes. The bent positions are still unchecked.

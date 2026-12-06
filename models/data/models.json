@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-04",
+  "generated": "2026-12-05",
   "models": [
     {
       "slug": "howard-clark",
@@ -2054,8 +2054,8 @@
           "h": 787
         },
         {
-          "src": "img/roosevelt-road-bridge/03-clark-intersection-se.jpg",
-          "thumb": "img/roosevelt-road-bridge/03-clark-intersection-se-t.jpg",
+          "src": "img/roosevelt-road-bridge/03-clark-intersection-se-v3.jpg",
+          "thumb": "img/roosevelt-road-bridge/03-clark-intersection-se-v3-t.jpg",
           "caption": "Clark St junction",
           "w": 1400,
           "h": 788
@@ -2068,10 +2068,10 @@
           "h": 787
         }
       ],
-      "glb": "roosevelt-road-bridge-v2.glb",
-      "glbBytes": 616848,
-      "triangles": 12239,
-      "materials": 17,
+      "glb": "roosevelt-road-bridge-v3.glb",
+      "glbBytes": 649256,
+      "triangles": 12597,
+      "materials": 21,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos"
     },
     {

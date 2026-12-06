@@ -1455,9 +1455,15 @@ station power plant, the roosevelt road bridge, and the amtrak and metra yards n
 - North side, Wells St to the Rock Island: the sidewalk rises from the deck to Roosevelt Collection's 8.4 m deck at its south face and laps 0.6 m under it, so its podium wall is covered (no gap). East of the tracks an apron at deck level meets the Target model's south edge. Turn the Target's `clarkRamp` off: this model draws Clark St north of Roosevelt Rd.
 - `waterY` defaults to the film's -2.44 (real river -5.07, a flat map 0); `yardY` sets where the yard bents' columns stand (the real yard is 1.6 to 2.4 m below y = 0); `previewWater` is for stills only.
 - Exports for the neighbours: `rooseveltRoadDeck(origin)` ([x, z, y] along the centreline), `rooseveltRoadBents(origin)` (every support line), `rooseveltRoadSpanAt(x)`, the site rings, bbox and the bridge houses' footprints.
-- Assumed, not checked against an aerial: which track gaps hold the bents, the lane layout and bike lanes, the obelisks' and lamps' positions, girder and truss sizes. No stairs are drawn.
+- Assumed, not checked against an aerial: which track gaps hold the bents, the obelisks' and lamps' positions, girder and truss sizes. No stairs are drawn.
 - v2 (same day, after Steven's "the roosevelt/clark intersection needs to be improved"): Roosevelt Rd and Clark St's upper level meet in one plain slab (x 333.5 to 367) with crosswalks and stop bars on all four legs, corner sidewalks with curb radii and four signal masts, and no lane lines, median or lamp posts through it; the same at Canal St. Wells St passes under the deck, so it has no junction. Clark's lower level is real (OSM layer -1, LiDAR): a headwall and dark opening at each end, its roadway at grade between the ramps. North leg: east carriageway on a bridge then fill, west ramp on fill along Target's east wall (the Target model's figures).
-- 12,239 triangles, 17 materials, builds in about 13 ms. Sources: `refs/roosevelt-road-bridge/SOURCES.md`.
+- v3 (2026-12-05, Steven: "the model shows green bike lanes, which roosevelt does not have"): checked against NAIP
+  (`refs/roosevelt-road-bridge/naip-*.jpg`) and the Commons photo of Target's corner. Roosevelt Rd is now pale concrete with no
+  bike lanes, three 3.9 m lanes each way and a 1 m median (it was dark asphalt, 1.8 m green bike lanes, a 2.4 m median); the
+  Clark and Canal junctions are concrete. Clark St's upper block south of Roosevelt has its own asphalt texture, two lanes each
+  way and a raised 4 m planted median with shrubs (NAIP shows it from about 10 to 55 m south; drawn the block's length). No turn
+  lanes: NAIP's lane lines aren't legible. GLB `roosevelt-road-bridge-v3.glb`.
+- 12,597 triangles, 21 materials, builds in about 13 ms. Sources: `refs/roosevelt-road-bridge/SOURCES.md`.
 
 ### Roosevelt Rd yards (`assets/roosevelt-yards.js`, 2026-12-04)
 - Amtrak's 14th Street Coach Yard and maintenance facility (east, by the river) and Metra/BNSF's 14th Street yard (west, by Canal St), Polk St to 16th St, for the river shot (t = 136.6-150.1 s). `buildRooseveltYards({ THREE, origin, trains = true, level = 0.15 })`, `rooseveltYardsSite(origin)` (one ring, 31 ha), `ROOSEVELT_YARDS_CENTRE`, `ROOSEVELT_YARDS_BBOX`, `rooseveltYardsBuildingFootprints()`.

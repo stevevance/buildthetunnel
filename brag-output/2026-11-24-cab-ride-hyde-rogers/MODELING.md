@@ -152,8 +152,8 @@ Every model, with `<slug>` in kebab case (e.g. `howard-clark`):
 
 ## On the models droplet
 
-Agents can also run on the `models-8cpu` DigitalOcean droplet, started from the Mac with Chicago Cityscape's
-`brag-droplet.sh --models` (see "Models profile" in its `brag-render` skill). Up to 6 agents at once there. What's
+Agents can also run on the `models-8cpu` DigitalOcean droplet (4 CPUs, despite the name), started from the Mac with Chicago Cityscape's
+`brag-droplet.sh --models` (see "Models profile" in its `brag-render` skill). Up to 3 agents at once there. What's
 different from the Mac:
 
 - **Overpass:** `sudo /usr/local/bin/overspan < query.ql` (Overpass QL in, JSON out), not `cli/overpass.php`.

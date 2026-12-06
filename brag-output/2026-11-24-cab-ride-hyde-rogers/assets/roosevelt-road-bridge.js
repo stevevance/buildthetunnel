@@ -46,8 +46,8 @@
  *   - Which gaps hold the bents (not seen from above), 4 columns each, cap 1.5 m deep; one pier line under the Rock
  *     Island bridge at x 275.5; 3 bents under the Clark St bridge and the Lumber St ramp; girders 1.2 m deep.
  *   - Truss: 3 trusses a leaf, 6 panels, 6.2 m deep at the piers and 1.9 m at mid-span.
- *   - The deck's layout (drawn on a 33 m section and squeezed on the narrower ones): 4.3 m sidewalks, a 1.8 m bike lane
- *     and three lanes each way, a 2.4 m median; lamp posts every 28 m; obelisks at the abutments and the bare pier
+ *   - The deck's layout (drawn on a 33 m section and squeezed on the narrower ones): 4.3 m sidewalks and three 3.9 m lanes
+ *     each way; lamp posts every 28 m; obelisks at the abutments and the bare pier
  *     corners; pilasters every 7.5 m on the retaining walls; parapets 0.95 m.
  *   - North side, Wells St to the Rock Island tracks: the sidewalk rises from the deck (7.4-8.0) to Roosevelt
  *     Collection's deck (8.4) at its south face (its site ring), 1.3-2.4 m north of the deck's own edge, on fill, so
@@ -63,11 +63,18 @@
  * under the junction has a headwall with a dark opening and the lower roadway runs out at grade between the ramps. North leg:
  * the east carriageway (12.5 m) on a bridge then fill to grade at 41.86927 (LiDAR), the west ramp (9 m) on fill along Target's
  * east wall, level to z -66 then down to grade at z -208 (the Target model's own LiDAR figures; not re-measured here).
- * No turn lanes are drawn (no aerial was available to check them).
  *
- * Sources: refs/roosevelt-road-bridge/SOURCES.md. Counts (refs/roosevelt-road-bridge/export-glb.mjs): 12,239 triangles counting
- * the 193 instances (lamp posts, obelisks, pilasters), 17 materials (18 with previewWater), one mesh per material, one
- * canvas texture of 1024 x 128; builds in about 15 ms. The same figures are in the group's userData.counts.
+ * V3 (2026-12-05, Steven: "the model shows green bike lanes, which roosevelt does not have"): from USDA NAIP through USGS's
+ * USGSNAIPPlus image service (0.6 m; the Fire stadium site still bare, so before 2025) and the Commons photo of the Target's
+ * corner: Roosevelt Rd is pale concrete with no bike lanes, three lanes each way and a narrow median (about 1 m in NAIP; it was
+ * 2.4 m); the Clark and Canal junctions are concrete too. Clark St's upper block south of Roosevelt has its own texture
+ * (it took Roosevelt's, squeezed): asphalt, two lanes each way and a raised 4 m planted median with shrubs, which NAIP shows
+ * from about 10 m to 55 m south of the junction (drawn the block's length; past 55 m assumed). Turn lanes: NAIP shows
+ * eastbound traffic queued in two lanes at Clark, but its lane lines aren't legible, so none are drawn.
+ *
+ * Sources: refs/roosevelt-road-bridge/SOURCES.md. Counts (refs/roosevelt-road-bridge/export-glb.mjs): 12,597 triangles counting
+ * the 193 instances (lamp posts, obelisks, pilasters), 21 materials (22 with previewWater), one mesh per material, two
+ * canvas textures of 1024 x 128; builds in about 15 ms. The same figures are in the group's userData.counts.
  */
 export const ROOSEVELT_ROAD_BRIDGE_CENTRE = [-87.634735, 41.867315];
 export const ROOSEVELT_ROAD_BRIDGE_GROUND_NAVD88 = 180.66;
@@ -184,8 +191,8 @@ export function buildRooseveltRoadBridge({ THREE, origin = FILM_ORIGIN, waterY =
   };
   const ew = (xs, offA, offB, top, bot) => xs.map((x) => ({ a: [x, zc(x) + offA], b: [x, zc(x) + offB], top: top(x), bot: bot(x) }));
   const ns = (list, xa, xb, bot = () => BASE) => list.map(([z, y]) => ({ a: [typeof xa === "function" ? xa(z) : xa, z], b: [typeof xb === "function" ? xb(z) : xb, z], top: y, bot: bot(z, y) }));
-  const roadTop = (secs) => {            // the marked road surface: u across (edge a to edge b), v along (12 m a tile)
-    let v = 0; const b = bat("road");
+  const roadTop = (secs, name = "road") => {      // the marked road surface: u across (edge a to edge b), v along (12 m a tile)
+    let v = 0; const b = bat(name);
     for (let i = 0; i < secs.length - 1; i++) {
       const p = secs[i], q = secs[i + 1], d = Math.hypot(q.a[0] - p.a[0], q.a[1] - p.a[1]) / 12;
       quad(b, [p.a[0], p.top, p.a[1]], [q.a[0], q.top, q.a[1]], [q.b[0], q.top, q.b[1]], [p.b[0], p.top, p.b[1]], [[0, v], [0, v + d], [1, v + d], [1, v]]); v += d;
@@ -216,7 +223,7 @@ export function buildRooseveltRoadBridge({ THREE, origin = FILM_ORIGIN, waterY =
   for (const [x0, x1, kind, w] of SPANS) {
     const xs = st(x0, x1), top = ew(xs, -w, w, deckY, () => BASE);
     for (const run of runs(xs, JUNCTIONS)) roadTop(ew(run, -w, w, deckY, () => BASE));
-    for (const [a, c] of JUNCTIONS) { const jx = xs.filter((x) => x >= a - 0.01 && x <= c + 0.01); if (jx.length > 1) plainTop(asph, ew(jx, -w, w, deckY, () => BASE)); }
+    for (const [a, c] of JUNCTIONS) { const jx = xs.filter((x) => x >= a - 0.01 && x <= c + 0.01); if (jx.length > 1) plainTop(bat("paving"), ew(jx, -w, w, deckY, () => BASE)); }
     if (kind === "fill") ribbon(conc, top, { top: false, lower: 0.03 });
     if (kind === "pier") ribbon(stone, ew(xs, -w, w, deckY, () => WB), { top: false, lower: 0.03 });
     if (kind === "viaduct" || kind === "bridge") {
@@ -330,7 +337,10 @@ export function buildRooseveltRoadBridge({ THREE, origin = FILM_ORIGIN, waterY =
 
   // ----- Clark St's upper level: south block over the lower level, the two south ramps, the north bridge and ramp -----
   { const [sa, sb] = CLARK_S, z0 = zc(354) + 16.5, block = ns([[z0, deckY(354)], ...CLARK_S_BLOCK], sa, sb);
-    ribbon(conc, block, { top: false, lower: 0.03 }); roadTop(block); edgeWall(par, block, "a"); edgeWall(par, block, "b");
+    ribbon(conc, block, { top: false, lower: 0.03 }); roadTop(block, "clarkRoad"); edgeWall(par, block, "a"); edgeWall(par, block, "b");
+    const med = ns([[z0 + 4, deckY(354)], ...CLARK_S_BLOCK.slice(0, -1), [CLARK_S_BLOCK.at(-1)[0] - 4, CLARK_S_BLOCK.at(-1)[1]]], sa + 10.75, sa + 14.75, (z, y) => y);
+    ribbon(bat("planter"), med.map((q) => ({ ...q, top: q.top + 0.18 })), { caps: true });                     // the raised, planted median (NAIP)
+    for (let z = z0 + 7; z < CLARK_S_BLOCK.at(-1)[0] - 6; z += 4.5) { const y = interp(CLARK_S_BLOCK, z) + 0.18, x = sa + 12.75 + ((z * 7) % 3 - 1) * 0.6; box(bat("shrub"), x - 0.7, x + 0.7, y, y + 0.9, z - 0.7, z + 0.7); }
     const sh = (z) => 5 * (z - 140.5) / 110;
     for (const secs of [ns(CLARK_S_RAMP, sa, sa + 8.5), ns(CLARK_S_RAMP, (z) => sb - 8.5 + sh(z), (z) => sb + sh(z))]) { ribbon(conc, secs, { top: false, lower: 0.03 }); plainTop(asph, secs); edgeWall(par, secs, "a"); edgeWall(par, secs, "b"); }
     quad(dark, [sa + 8.7, BASE, 140.56], [sb - 8.7, BASE, 140.56], [sb - 8.7, 4.2, 140.56], [sa + 8.7, 4.2, 140.56]);      // the lower level's south portal
@@ -351,19 +361,32 @@ export function buildRooseveltRoadBridge({ THREE, origin = FILM_ORIGIN, waterY =
   if (previewWater) quad(bat("water"), [X_PIER_W1, waterY + 0.02, -170], [X_PIER_E0, waterY + 0.02, -170], [X_PIER_E0, waterY + 0.02, 170], [X_PIER_W1, waterY + 0.02, 170]);
 
   // ---------- materials (matte: roughness >= 0.5, metalness <= 0.2), one mesh each ----------
-  const tex = (() => {
-    const W = 1024, H = 128, c = document.createElement("canvas"); c.width = W; c.height = H; const g = c.getContext("2d"), f = (m) => m / 33 * W;
-    g.fillStyle = "#b8b5ad"; g.fillRect(0, 0, W, H);                                               // sidewalks
-    g.fillStyle = "#47484b"; g.fillRect(f(4.3), 0, f(24.4), H);                                    // the roadway
-    g.fillStyle = "#58866a"; g.fillRect(f(4.5), 0, f(1.5), H); g.fillRect(f(27), 0, f(1.5), H);    // bike lanes
-    g.fillStyle = "#a3a098"; g.fillRect(f(15.3), 0, f(2.4), H);                                    // median
-    g.fillStyle = "#8c8982"; g.fillRect(f(4.3) - 3, 0, 3, H); g.fillRect(f(28.7), 0, 3, H);        // curbs
-    g.fillStyle = "#e9e7e0"; for (const m of [6.1, 15.2, 17.8, 26.9]) g.fillRect(f(m) - 1.5, 0, 3, H);
-    for (const m of [9.17, 12.23, 20.77, 23.83]) g.fillRect(f(m) - 1.5, 0, 3, H * 0.28);           // lane dashes, 3.4 m in 12
+  const canvasTex = (draw) => {
+    const W = 1024, H = 128, c = document.createElement("canvas"); c.width = W; c.height = H; draw(c.getContext("2d"), W, H);
     const t = new THREE.CanvasTexture(c); t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
-  })();
+  };
+  const PAVING = "#a19e97";
+  const tex = canvasTex((g, W, H) => {        // Roosevelt Rd on a 33 m section: concrete, three lanes each way, a 1 m median, no bike lanes (NAIP)
+    const f = (m) => m / 33 * W;
+    g.fillStyle = "#b8b5ad"; g.fillRect(0, 0, W, H);                                               // sidewalks
+    g.fillStyle = PAVING; g.fillRect(f(4.3), 0, f(24.4), H);                                       // the concrete roadway
+    g.fillStyle = "#8c8982"; g.fillRect(f(4.3) - 3, 0, 3, H); g.fillRect(f(28.7), 0, 3, H);        // curbs
+    g.fillStyle = "#c6c2b8"; g.fillRect(f(16.0), 0, f(1.0), H);                                    // the median
+    g.fillStyle = "#86837c"; g.fillRect(f(16.0) - 2, 0, 2, H); g.fillRect(f(17.0), 0, 2, H);      // its curbs
+    g.fillStyle = "#ecebe6"; for (const m of [8.2, 12.1, 20.9, 24.8]) g.fillRect(f(m) - 1.5, 0, 3, H * 0.28);   // lane dashes, 3.4 m in 12
+  });
+  const clarkTex = canvasTex((g, W, H) => {   // Clark St's upper level south of Roosevelt, 25.5 m: asphalt, two lanes each way, a 4 m planted median (NAIP)
+    const f = (m) => m / 25.5 * W;
+    g.fillStyle = "#b8b5ad"; g.fillRect(0, 0, W, H);                                               // sidewalks
+    g.fillStyle = "#4b4c4f"; g.fillRect(f(2.4), 0, f(20.7), H);                                    // asphalt
+    g.fillStyle = "#8c8982"; g.fillRect(f(2.4) - 3, 0, 3, H); g.fillRect(f(23.1), 0, 3, H);        // curbs
+    g.fillStyle = "#6b6553"; g.fillRect(f(10.75), 0, f(4.0), H);                                   // under the raised median
+    g.fillStyle = "#b3afa6"; g.fillRect(f(10.75) - 3, 0, 3, H); g.fillRect(f(14.75), 0, 3, H);    // its curbs
+    g.fillStyle = "#d9b43a"; g.fillRect(f(10.45) - 1, 0, 2, H); g.fillRect(f(15.05) - 1, 0, 2, H); // yellow edge lines along the median
+    g.fillStyle = "#ecebe6"; for (const m of [6.6, 18.9]) g.fillRect(f(m) - 1.5, 0, 3, H * 0.28);  // lane dashes
+  });
   const M = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, side: THREE.DoubleSide, ...extra });
-  const MATS = { road: M(0xffffff, { map: tex }), concrete: M(0xa9a59c), stone: M(0xcfc8b6), steel: M(0x2b2a2c, { roughness: 0.7, metalness: 0.15 }), girder: M(0x4d5a55, { roughness: 0.75, metalness: 0.1 }),
+  const MATS = { road: M(0xffffff, { map: tex }), clarkRoad: M(0xffffff, { map: clarkTex }), paving: M(PAVING), planter: M(0x6b6553), shrub: M(0x4a6a3a), concrete: M(0xa9a59c), stone: M(0xcfc8b6), steel: M(0x2b2a2c, { roughness: 0.7, metalness: 0.15 }), girder: M(0x4d5a55, { roughness: 0.75, metalness: 0.1 }),
     slab: M(0x9a968e), parapet: M(0xc9c4b8), sidewalk: M(0xb8b5ad), asphalt: M(0x4b4c4f), portal: M(0x141416), marking: M(0xe9e7e0), bent: M(0x8f8b83), glass: M(0x27333a, { roughness: 0.5, metalness: 0.1 }),
     roof: M(0x7f8a80), fender: M(0xd9b21f), water: M(0x4a6f7a, { roughness: 0.5 }) };
   let triangles = 0; const used = new Set();
