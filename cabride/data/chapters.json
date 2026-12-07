@@ -2,118 +2,128 @@
  "chapters": [
   {
    "kind": "station",
-   "name": "59th (University of Chicago)",
+   "name": "63rd",
+   "t": 0
+  },
+  {
+   "kind": "place",
+   "name": "Woodlawn Central",
    "t": 0
   },
   {
    "kind": "place",
    "name": "Obama Presidential Center",
-   "t": 0
+   "t": 6.64
+  },
+  {
+   "kind": "station",
+   "name": "59th (University of Chicago)",
+   "t": 7.77
   },
   {
    "kind": "place",
    "name": "Museum of Science and Industry",
-   "t": 17.89
+   "t": 22.96
   },
   {
    "kind": "station",
    "name": "55th-56th-57th",
-   "t": 18.91
+   "t": 23.98
   },
   {
    "kind": "place",
    "name": "Solstice on the Park",
-   "t": 24.39
+   "t": 29.41
   },
   {
    "kind": "station",
    "name": "51st/53rd",
-   "t": 28.55
+   "t": 33.63
   },
   {
    "kind": "station",
    "name": "47th (Kenwood)",
-   "t": 39.97
+   "t": 45.04
   },
   {
    "kind": "station",
    "name": "Oakwood Blvd",
-   "t": 54.13
+   "t": 59.2
   },
   {
    "kind": "station",
    "name": "27th",
-   "t": 69.89
+   "t": 74.97
   },
   {
    "kind": "station",
    "name": "McCormick Place",
-   "t": 80.06
+   "t": 85.14
   },
   {
    "kind": "station",
    "name": "18th (Soldier Field)",
-   "t": 92.71
+   "t": 97.78
   },
   {
    "kind": "place",
    "name": "Soldier Field",
-   "t": 105.02
+   "t": 110.07
   },
   {
    "kind": "station",
    "name": "Roosevelt",
-   "t": 118.74
+   "t": 123.81
   },
   {
    "kind": "station",
    "name": "Taylor/Clinton",
-   "t": 141.14
+   "t": 155.77
   },
   {
    "kind": "station",
    "name": "Union Station",
-   "t": 158.74
+   "t": 173.36
   },
   {
    "kind": "station",
    "name": "Randolph/Clinton",
-   "t": 178.03
+   "t": 192.65
   },
   {
    "kind": "place",
    "name": "Bally's Chicago",
-   "t": 196.8
+   "t": 211.4
   },
   {
    "kind": "station",
    "name": "Chicago/Halsted",
-   "t": 199.78
+   "t": 214.4
   },
   {
    "kind": "place",
    "name": "Halsted Pointe",
-   "t": 211.94
+   "t": 226.6
   },
   {
    "kind": "place",
    "name": "Prairie Material",
-   "t": 212.47
+   "t": 227.12
   },
   {
    "kind": "place",
    "name": "Target, Division and Larrabee",
-   "t": 212.6
+   "t": 227.24
   },
   {
    "kind": "place",
    "name": "410 N Elizabeth",
-   "t": 215.09
+   "t": 229.7
   },
   {
    "kind": "place",
    "name": "Museum Park",
-   "t": 217.28,
+   "t": 231.9,
    "view": "hero",
    "lonlat": [
     -87.6222,
@@ -123,7 +133,7 @@
   {
    "kind": "place",
    "name": "Willis Tower",
-   "t": 217.28,
+   "t": 231.9,
    "view": "hero",
    "lonlat": [
     -87.635895,
@@ -134,7 +144,7 @@
   {
    "kind": "place",
    "name": "875 N Michigan",
-   "t": 217.28,
+   "t": 231.9,
    "view": "hero",
    "lonlat": [
     -87.623098,
@@ -142,54 +152,70 @@
    ]
   },
   {
+   "kind": "place",
+   "name": "NewCity",
+   "t": 231.9,
+   "view": "hero",
+   "lonlat": [
+    -87.647,
+    41.9082
+   ],
+   "place": "new-city"
+  },
+  {
    "kind": "station",
    "name": "Division/Elston",
-   "t": 217.89
+   "t": 232.51
   },
   {
    "kind": "place",
    "name": "The Salt Shed",
-   "t": 225.71
+   "t": 240.32
   },
   {
    "kind": "place",
    "name": "North Ave yard",
-   "t": 226.87
+   "t": 241.51
   },
   {
    "kind": "place",
    "name": "1840 N Marcey",
-   "t": 228.97
+   "t": 243.58
   },
   {
    "kind": "place",
    "name": "Foundry Park",
-   "t": 231.21
+   "t": 245.82
   },
   {
    "kind": "station",
    "name": "Clybourn",
-   "t": 231.26
+   "t": 245.88
   },
   {
    "kind": "station",
    "name": "Addison/Lincoln",
-   "t": 254.85
+   "t": 269.47
   },
   {
    "kind": "station",
    "name": "Ravenswood",
-   "t": 270.89
+   "t": 285.51
   },
   {
    "kind": "station",
    "name": "Peterson/Ridge",
-   "t": 287.25
+   "t": 301.87
   },
   {
    "kind": "station",
    "name": "Rogers Park",
-   "t": 301.57
+   "t": 316.2
+  },
+  {
+   "kind": "station",
+   "name": "Howard/Clark",
+   "t": 330.32
   }
  ]
 }

@@ -6,15 +6,15 @@
 // http.server ignores Range requests): for working offline.
 export const MEDIA_BASE = "https://buildthetunnel-media.buildthetunnel.workers.dev/";
 export const VIDEO = {
-  local: "media/cabride-v4-720.mp4",
-  r2: MEDIA_BASE + "cabride-v4-1080.mp4",          // wide screens
-  r2Narrow: MEDIA_BASE + "cabride-v4-720.mp4",     // narrow ones
+  local: "media/cabride-v5-720.mp4",
+  r2: MEDIA_BASE + "cabride-v5-1080.mp4",          // wide screens
+  r2Narrow: MEDIA_BASE + "cabride-v5-720.mp4",     // narrow ones
 };
 const NARROW = "(max-width: 899.98px), (max-height: 540px)";
 
 // The 360 views' images (the small whole faces in base/ and the tiles) are on R2 too, under a version that changes with
 // every render (so no cache serves an old one); each view's meta.json stays here with the page.
-export const PANO_VERSION = "v4";
+export const PANO_VERSION = "v5";
 export function panoImages(dir) {
   return new URLSearchParams(location.search).has("local") ? dir : `${MEDIA_BASE}pano/${PANO_VERSION}/${dir.replace(/^pano\//, "")}`;
 }

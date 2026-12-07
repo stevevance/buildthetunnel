@@ -1,5 +1,5 @@
 {
- "t": 204.5,
+ "t": 219.1,
  "shot": 2,
  "levels": [
   {
@@ -18,12 +18,12 @@
  "base": 1024,
  "at": {
   "lonlat": [
-   -87.647064,
-   41.895104
+   -87.647102,
+   41.89515
   ],
   "y": 2.7,
-  "x": -2238.5,
-  "z": -3458.2
+  "x": -2241.6,
+  "z": -3463.4
  },
  "look": {
   "yaw": 341.1,
@@ -41,9 +41,9 @@
    "y": 300,
    "text": "The Willis (Sears) Tower: 110 stories, 1,451 ft to its roof. Union Station, two stops back, is two blocks west of it.",
    "draft": true,
-   "yaw": 152.8,
-   "pitch": 8.36,
-   "dist": 2024
+   "yaw": 152.78,
+   "pitch": 8.33,
+   "dist": 2030
   },
   {
    "id": "ballys",
@@ -56,9 +56,9 @@
    "walk": "About a 4-minute walk east along Chicago Ave (300 m)",
    "draft": true,
    "source": "Walk: OpenStreetMap's streets from the top of the station's stairs at 2.75 mph, with the Chicago Ave and Halsted St viaducts rebuilt",
-   "yaw": 83.38,
-   "pitch": 6.73,
-   "dist": 189
+   "yaw": 85.01,
+   "pitch": 6.64,
+   "dist": 191
   },
   {
    "id": "halsted-pointe",
@@ -71,9 +71,9 @@
    "walk": "About a 5-minute walk north on Halsted St (340 m)",
    "draft": true,
    "source": "Walk: OpenStreetMap's streets from the top of the station's stairs at 2.75 mph, with the Chicago Ave and Halsted St viaducts rebuilt",
-   "yaw": 3.23,
-   "pitch": 11.42,
-   "dist": 432
+   "yaw": 3.69,
+   "pitch": 11.54,
+   "dist": 427
   },
   {
    "id": "prairie",
@@ -86,9 +86,9 @@
    "walk": "About a 4-minute walk to the gate at the north end of Peoria St (280 m)",
    "draft": true,
    "source": "Prairie Materials (prairie.com); a Votorantim Cimentos job posting, February 2025. Walk: OpenStreetMap's streets from the top of the station's stairs at 2.75 mph, with the Chicago Ave and Halsted St viaducts rebuilt",
-   "yaw": 324.81,
-   "pitch": 2.24,
-   "dist": 314
+   "yaw": 324.74,
+   "pitch": 2.29,
+   "dist": 308
   },
   {
    "id": "elizabeth-410",
@@ -101,9 +101,13 @@
     "hero"
    ],
    "text": "The first of two towers at 400 N Elizabeth, by Tree Street Group and Mark Goodman & Associates: 33 stories and 383 apartments over a five-level podium. It's about 500 m from CrossTowner's proposed Ashland/Ogden station on the X5 and X6, and 1.2 km southwest of Chicago/Halsted. Building began in July 2026; this view shows it at level 7.",
+   "link": {
+    "href": "https://www.chicagocityscape.com/blog/410-n-elizabeth-geothermal",
+    "text": "Why this developer is heating and cooling a 33-story apartment building with the ground (Chicago Cityscape)"
+   },
    "draft": true,
    "source": "The City's planned development ordinance (PD 1528, May 2024); Chicago YIMBY's construction reports, November 2026; the station from Star:Line Chicago's CrossTowner map and synthetic schedule",
-   "yaw": 237.28,
+   "yaw": 237,
    "pitch": 1.3,
    "dist": 1207
   },
@@ -120,9 +124,9 @@
    "text": "JDL Development and Kayne Anderson's neighborhood on the old A. Finkl & Sons steel works, on the North Branch at Cortland St, about 450 m east of the X1's Clybourn stop. Its first phase, a hotel, two apartment buildings and a 39-story tower, broke ground in October 2026.",
    "draft": true,
    "source": "The City's Plan Commission deck for Foundry Park (the amendment of PD 1439, January 2026); Chicago YIMBY",
-   "yaw": 332.15,
-   "pitch": 2.19,
-   "dist": 2802
+   "yaw": 332.16,
+   "pitch": 2.2,
+   "dist": 2796
   },
   {
    "id": "salt-shed",
@@ -137,9 +141,9 @@
    "text": "The old Morton Salt shed (1929-30), a Chicago Landmark with MORTON SALT painted across its roof, now a music venue with an outdoor stage, the Fairgrounds. A short walk from the X1's next stop, Division/Elston.",
    "draft": true,
    "source": "The City's landmark designation report for the Morton Salt Company Warehouse Complex (2021); WBEZ, June 2024",
-   "yaw": 320.73,
-   "pitch": 0.44,
-   "dist": 1589
+   "yaw": 320.7,
+   "pitch": 0.45,
+   "dist": 1583
   },
   {
    "id": "bus-8",
@@ -167,9 +171,9 @@
     }
    ],
    "walk": "Under a minute's walk from the station's stairs",
-   "yaw": 345.99,
-   "pitch": 1.64,
-   "dist": 185
+   "yaw": 346.56,
+   "pitch": 1.69,
+   "dist": 180
   },
   {
    "id": "bus-66",
@@ -197,9 +201,9 @@
     }
    ],
    "walk": "Under a minute's walk from the station's stairs",
-   "yaw": 352.69,
-   "pitch": 2.27,
-   "dist": 134
+   "yaw": 353.8,
+   "pitch": 2.37,
+   "dist": 128
   },
   {
    "id": "division-elston",
@@ -212,9 +216,9 @@
     "hero"
    ],
    "text": "The X1's next stop, at Division St and Elston Ave, about 1.4 km up the line.",
-   "yaw": 309.93,
+   "yaw": 309.86,
    "pitch": 0.13,
-   "dist": 1431
+   "dist": 1425
   },
   {
    "id": "clybourn",
@@ -227,9 +231,9 @@
     "hero"
    ],
    "text": "Metra's Clybourn station, the stop after Division/Elston, where the X1 runs on the UP North's tracks. Transfer to Union Pacific Northwest trains.",
-   "yaw": 324.55,
+   "yaw": 324.54,
    "pitch": 0.06,
-   "dist": 2995
+   "dist": 2989
   }
  ]
 }

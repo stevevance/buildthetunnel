@@ -126,7 +126,7 @@ and the alders' cut.
 
 v13 rendered 2026-12-06/07: `cab-ride-hyde-rogers-preview-v13-720(-chapters).mp4` and, with the McCormick fix below,
 `cab-ride-hyde-rogers-preview-v13-1080(-chapters).mp4` (four 89.5 s pieces), which replaced Vimeo 1250156972 (a new version).
-The page (cabride/) is still on v4.
+The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.mp4` (the `--web` cut 0-349.1 s, re-encoded from a 1080 master as v4 was: x264 slow, CRF 21 / 23, keyint 60) and 360 tiles `pano/v5`.
 
 | # | Note | Status |
 |---|---|---|
