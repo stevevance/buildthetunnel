@@ -443,7 +443,8 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
       bar("frame", P3(a, B.b0, RIDGE), P3(a, B.b1, EAVE), 0.4); bar("frame", P3(a, B.b0, EAVE), P3(a, B.b0, RIDGE), 0.35);
     }
     // its lower walls down to the ground, except over the tracks and the platform
-    walls(r, 0, C, (i, ax, az, bx, bz) => (nearTracks((ax + bx) / 2, (az + bz) / 2) || inside((ax + bx) / 2, (az + bz) / 2, D.north) || inside((ax + bx) / 2, (az + bz) / 2, D.south) ? null : "concrete"));
+    // (only with base: in the film they stood across the CrossTowner's McCormick Place station, v13 at 1:27)
+    if (base) walls(r, 0, C, (i, ax, az, bx, bz) => (nearTracks((ax + bx) / 2, (az + bz) / 2) || inside((ax + bx) / 2, (az + bz) / 2, D.north) || inside((ax + bx) / 2, (az + bz) / 2, D.south) ? null : "concrete"));
   }
   if (concourse) {
     for (const r of [D.skyBridge, D.skyBridgeEast]) {

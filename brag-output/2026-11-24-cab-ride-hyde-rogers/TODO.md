@@ -122,6 +122,12 @@ and the alders' cut.
 | 5 | "render a metra train on the rock island line, going south." (Steven, 2026-12-04, pointing at the river shot between Roosevelt Collection and the Target) | Done (2026-12-04), seen in stills and a 720p clip: `assets/rock-island-line.js` draws the Rock Island's tracks from Polk St to 18th St, under the viaduct between Roosevelt Collection and the Target, and a Metra train (an MP36PH-3S and six gallery cars) runs south on the west track through the shot at 30 mph (assumed), from 42 m north of Roosevelt Rd's middle to 275 m south of it (`placeMetra`, `METRA_FROM`). The tracks are nudged 2.5-3.9 m west of OSM's line to clear the viaduct model's pier and Clark St ramp. Awaiting Steven's review. |
 | 6 | "the rumbling noise of the train should be more muted in this scene" (Steven, 2026-12-04, the river shot) | Done: in the river shot the train sound drops to 30% for the rumble and 8% for the roar and the motor whine, easing over 0.6 s at each end (`build.py` `make_rumble`, from the film's `info.river`). Measured about 11 dB down. Not heard in a full render; a 720p clip with the train sound alone is on the Desktop. |
 
+## For v14
+
+| # | Note | Status |
+|---|---|---|
+| 1 | "there is a weird beige wall here ... at mccormick place station" (Steven, 2026-12-06, v13 at 1:27, screenshot: a flat beige wall closing the station's far end across both tracks, under the lit ceiling). | Done (2026-12-06): the Grand Concourse's lower walls in `assets/mccormick-place.js` (ground to its floor, open only over the Metra tracks) stood across the CrossTowner's station; they're now drawn only with `base` (the film passes `base: false`). Checked in stills at 84, 86.5, 87.5 and 89 s: the platforms run through as in v12. In the v13 1080 render. |
+
 ## Later
 
 - Done: a second train, the CrossTowner double-decker (`assets/kiss-train/`, from `assets/Caltrain-KISS-project.zip`),
