@@ -124,6 +124,10 @@ and the alders' cut.
 
 ## For v14
 
+v13 rendered 2026-12-06/07: `cab-ride-hyde-rogers-preview-v13-720(-chapters).mp4` and, with the McCormick fix below,
+`cab-ride-hyde-rogers-preview-v13-1080(-chapters).mp4` (four 89.5 s pieces), which replaced Vimeo 1250156972 (a new version).
+The page (cabride/) is still on v4.
+
 | # | Note | Status |
 |---|---|---|
 | 1 | "there is a weird beige wall here ... at mccormick place station" (Steven, 2026-12-06, v13 at 1:27, screenshot: a flat beige wall closing the station's far end across both tracks, under the lit ceiling). | Done (2026-12-06): the Grand Concourse's lower walls in `assets/mccormick-place.js` (ground to its floor, open only over the Metra tracks) stood across the CrossTowner's station; they're now drawn only with `base` (the film passes `base: false`). Checked in stills at 84, 86.5, 87.5 and 89 s: the platforms run through as in v12. In the v13 1080 render. |
