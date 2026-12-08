@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-05",
+  "generated": "2026-12-08",
   "models": [
     {
       "slug": "howard-clark",
@@ -2293,6 +2293,57 @@
       "triangles": 188,
       "materials": 9,
       "sources": "OSM; PD 225 elevations and site plans (Gensler); City permits"
+    },
+    {
+      "slug": "hub32-kedzie",
+      "name": "Hub32 and Kedzie (Green Line)",
+      "kind": "proposed",
+      "film": "standalone",
+      "status": "Proposed",
+      "where": "132 N Kedzie Ave, East Garfield Park",
+      "line": "A proposed five-story, 51-unit building beside the CTA's Kedzie Green Line station (rezoned 2025), with the station and 300 m of the Lake St elevated.",
+      "stills": [
+        {
+          "src": "img/hub32-kedzie/01-hub32-kedzie.jpg",
+          "thumb": "img/hub32-kedzie/01-hub32-kedzie-t.jpg",
+          "caption": "Hub32's Kedzie Ave front",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/hub32-kedzie/02-station-house-ne.jpg",
+          "thumb": "img/hub32-kedzie/02-station-house-ne-t.jpg",
+          "caption": "Kedzie station house from the northeast",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/hub32-kedzie/03-roof-aerial.jpg",
+          "thumb": "img/hub32-kedzie/03-roof-aerial-t.jpg",
+          "caption": "Aerial: the roof open over the tracks",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/hub32-kedzie/04-kedzie-truck-view.jpg",
+          "thumb": "img/hub32-kedzie/04-kedzie-truck-view-t.jpg",
+          "caption": "Kedzie Ave under the L",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/hub32-kedzie/05-under-lake-st.jpg",
+          "thumb": "img/hub32-kedzie/05-under-lake-st-t.jpg",
+          "caption": "Lake St under the L",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "hub32-kedzie-v3.glb",
+      "glbBytes": 2528420,
+      "triangles": 65372,
+      "materials": 37,
+      "sources": "Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA); developer rendering (Brooks + Scarpa, Studio Dwell)"
     },
     {
       "slug": "river-city",
