@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<script type="module">
+// Build assets/st-charles-air-line.js round its centre, count it, export it as GLB, and load the GLB back to count it again.
+import * as THREE from "../../assets/vendor/three.module.js";
+import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
+import { buildStCharlesAirLine, ST_CHARLES_AIR_LINE_CENTRE } from "../../assets/st-charles-air-line.js";
+const count = (root) => {
+  let tris = 0; const mats = new Set();
+  root.updateMatrixWorld(true);
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3;
+    tris += n * (o.isInstancedMesh ? o.count : 1);
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats.add(m.uuid));
+  });
+  return { triangles: Math.round(tris), materials: mats.size };
+};
+window.run = async () => {
+  const t0 = performance.now();
+  const g = buildStCharlesAirLine({ THREE, origin: ST_CHARLES_AIR_LINE_CENTRE });
+  const ms = Math.round(performance.now() - t0), built = count(g);
+  const box = new THREE.Box3().setFromObject(g);
+  const glb = await new GLTFExporter().parseAsync(g, { binary: true });
+  const back = await new Promise((ok, no) => new GLTFLoader().parse(glb, "", (r) => ok(r.scene), no));
+  const bytes = new Uint8Array(glb); let s = ""; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  return { glb: btoa(s), built, loaded: count(back), ms, box: [box.min.toArray(), box.max.toArray()].map((v) => v.map((x) => +x.toFixed(2))) };
+};
+window.ready = true;
+</script>
