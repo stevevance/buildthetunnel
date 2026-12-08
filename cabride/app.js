@@ -1,4 +1,4 @@
-// The cab ride page: the cab-ride film, Hyde Park to Rogers Park, with the story, a map and a 360-degree view beside it.
+// The cab ride page: the cab-ride film, Woodlawn to Rogers Park, with the story, a map and a 360-degree view beside it.
 // Everything runs on film time (video.currentTime + clipStart), the clock the data in data/ is written in.
 import { videoSource, panoImages, MAP_STYLE, FOLLOW_ZOOM, PANOS, FOV, KINDS, MOBILE, MOBILE_MAX_FACE, STATS_URL } from "./config.js";
 

@@ -54,7 +54,7 @@ copy. Add `--json | jq '.[0].results'` to get clean result rows.
 
 ## Cab ride page (cabride/)
 
-https://tunnel.stevevance.net/cabride/ plays the whole Hyde Park to Rogers Park cab ride
+https://tunnel.stevevance.net/cabride/ plays the whole Woodlawn to Rogers Park cab ride
 (`brag-output/2026-11-24-cab-ride-hyde-rogers/`, rendered with `--web`) with the story cards, a chapter list, a
 MapLibre map that follows the train, and captions beside the video; at the top of the hero shot over Chicago/Halsted
 the video pauses into a 360° view (Photo Sphere Viewer, tiled cube maps in `cabride/pano/`) with hotspots from
