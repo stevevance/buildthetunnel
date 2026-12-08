@@ -11,18 +11,19 @@
 // What it draws:
 //   1. The Lake St elevated structure, 332 m of it: under the station and 100 m beyond each end of the platforms,
 //      ending in clean cut ends (the film draws no Lake St "L", so the module carries its own). Two tracks 3.8 m
-//      apart on open timber ties, the top of rail 6.5 m above the street; four plate girders; a bent every 15 m, its
-//      two columns 12 m apart at the curbs; a 22.5 m span with deep girders over Damen Ave. Painted tan.
-//   2. Two side platforms, 132 m long and 3.6 m wide, 7.6 m above the street, each under a glass canopy on white
+//      apart on open timber ties, the top of rail 6.45 m above the street (measured); four plate girders; a bent every
+//      15 m, its two columns 12 m apart at the curbs; a 22.5 m span over Damen Ave with deep girders whose tops are
+//      7.3 m up (measured). Painted tan.
+//   2. Two side platforms, 132 m long and 3.6 m wide, 7.55 m above the street, each under a glass canopy on white
 //      steel posts, with a mesh guardrail and glass windbreaks along the back, "Damen" signs, and an exit stair
 //      under its own canopy at each end.
-//   3. The station house south of Lake St, west of Damen Ave: a glass hall 12 x 37 m and 10.2 m tall (the stair and
+//   3. The station house south of Lake St, west of Damen Ave: a glass hall 12 x 37 m and 10.15 m tall (the stair and
 //      escalator up to the platforms are inside) under a thin roof with a wood soffit that overhangs the entrance; a
-//      concrete lift tower (two fins 18.9 m tall, glass between); a concrete pier beside it.
+//      concrete lift tower (two fins 18.85 m tall, glass between); a concrete pier beside it.
 //   4. The bridge over the tracks: a glass box in a bright green steel truss, 4 m wide, 38 m long, its floor about
-//      12.4 m up, from the pier (cantilevering 4 m south of it over the plaza) to the north tower; a translucent
+//      12.35 m up (the truss 11.95 to 16.15 m), from the pier (cantilevering 4 m south of it over the plaza) to the north tower; a translucent
 //      glass stair enclosure on each platform beside it.
-//   5. The north tower: the lift on the north side of Lake St in translucent cladding with a green cap, 20.6 m.
+//   5. The north tower: the lift on the north side of Lake St in translucent cladding with a green cap, 20.55 m.
 //   6. The plaza east of the hall (pale pavers), the concrete portal on its south edge, and the walks at the corner:
 //      Damen Ave's west sidewalk along the plaza and Lake St's sidewalks beside the station.
 //
@@ -36,10 +37,19 @@
 //   - The structure's height: Cook County's 2022 LiDAR (ISGS IL_Cook_DSM_2022 less IL_Cook_DTM_2022; seven sections
 //     across the line and one along it, refs/damen-green-line/lidar-lake-st-structure.txt): its top 6.3 to 6.5 m
 //     above the street along all 360 m sampled, 7 m wide, and cross girders reaching 7 m each side at the bents.
-//   - The station's own heights are not measured (it was built after the spring 2022 flight). They are stacked from
-//     the rail: platforms 1.1 m above it (CTA's standard), canopies 3.4 m above the platforms, the bridge clear of
-//     the canopies; the hall's roof, the fins and the north tower in proportion to those in Wikimedia Commons'
-//     photographs (refs/damen-green-line/SOURCES.md).
+//     v2 (2026-12-08; refs/damen-green-line/lidar-v2.py and lidar-v2.txt): 55 sections every 6 m and both tracks
+//     every 3 m. Measured: the ties 6.30 m above Lake St along the platforms (DSM median on each track, 6.16 to 6.51),
+//     6.37 m beyond them; the top of rail 6.45 m (the DSM's 95th percentile across the tracks, 6.39 to 6.63); the
+//     street under the station 181.41 to 181.74 m NAVD88 (Damen Ave 0.2 m lower than Lake St, so the deck reads
+//     6.65 m above Damen Ave; the film's ground is flat); the deep girders over Damen Ave topping out 7.2 to 7.4 m
+//     above Damen Ave (7.3 m taken). Not measurable from a first-return DSM: the girders' undersides and depths.
+//   - The station's own heights are not measured. It opened in August 2024, after the spring 2022 flight (its sites
+//     read 0 to 0.8 m above the ground in 2022), and no later elevation was reachable: Cook County's imagery services
+//     (gis.cookcountyil.gov/imagery, CookOrtho2025) timed out twice from the droplet, and Nearmap needs a login.
+//     They are stacked from the measured rail (assumed): platforms 1.1 m above it (CTA's standard), canopies 3.4 m
+//     above the platforms, the bridge clear of the canopies (truss 5.5 to 9.7 m above the rail); the hall's roof
+//     (3.7 m above the rail), the fins (12.4 m) and the north tower (14.1 m) in proportion to those in Wikimedia
+//     Commons' photographs (refs/damen-green-line/SOURCES.md).
 //   - The look, from the same photographs (AlphaBeta135 and Kidfly182, CC BY 4.0, 2024 to 2026): the tan structure;
 //     white canopy frames with glass; the blue tactile strip at the platform's edge; board-formed grey concrete; the
 //     hall's glass on slim columns under a wood soffit with a silver fascia; the green truss; the translucent stair
@@ -88,8 +98,10 @@ export function damenGreenLineSite(origin = FILM_ORIGIN) {         // the same a
 }
 
 // Heights, metres above the street
-const RAIL = 6.5, DECK = RAIL - 0.2, PLAT = RAIL + 1.1, ROOF = 11.0;   // top of rail (LiDAR), the ties, the platforms, the canopies
-const HALL = 10.2, FIN = 18.9, BRIDGE = [12.0, 16.2], TOWER = 20.6; // the hall's glass, the lift's fins, the bridge's truss, the north tower
+// (v2: RAIL, DECK and DAMEN measured, the rest stacked on RAIL as in the header; v1 had RAIL 6.5 and the rest absolute)
+const RAIL = 6.45, DECK = RAIL - 0.15, PLAT = RAIL + 1.1, ROOF = PLAT + 3.4;    // top of rail, the ties (LiDAR), the platforms, the canopies
+const HALL = RAIL + 3.7, FIN = RAIL + 12.4, BRIDGE = [RAIL + 5.5, RAIL + 9.7], TOWER = RAIL + 14.1;   // the hall's glass, the lift's fins, the bridge's truss, the north tower
+const DAMEN = 7.3;                                                  // the top of the deep girders over Damen Ave (LiDAR)
 const S0 = -166, S1 = 166, HALF = 66;                               // the structure's cut ends and the platforms' ends, along the line
 const TRACK = 1.9, EDGE = 3.45, BACK = 7.05;                        // from the axis: each track, the platforms' edges, their backs
 
@@ -238,7 +250,7 @@ export function buildDamenGreenLine({ THREE, origin = FILM_ORIGIN }) {
     box(s - 0.35, s + 0.35, -reach, reach, 4.6, 5.9, "girder", null, WHITE, { bottom: "girder" });
     for (const t of [-6, 6]) box(s - 0.3, s + 0.3, t - 0.3, t + 0.3, 0, 4.6, "column", null, WHITE);
   }
-  for (const t of [-7.3, 7.3]) box(22.5, 45, t - 0.2, t + 0.2, 4.7, 7.5, "girder", null, WHITE, { bottom: "girder" });   // over Damen Ave
+  for (const t of [-7.3, 7.3]) box(22.5, 45, t - 0.2, t + 0.2, 4.7, DAMEN, "girder", null, WHITE, { bottom: "girder" });   // over Damen Ave
 
   /* ---- 2. the platforms (k = 1 the south one, toward the Loop; k = -1 the north one, toward Harlem) ---- */
   const span = (a, b) => [Math.min(a, b), Math.max(a, b)];
@@ -284,8 +296,8 @@ export function buildDamenGreenLine({ THREE, origin = FILM_ORIGIN }) {
 
   /* ---- 4. the bridge over the tracks, and the stair enclosure on each platform beside it ---- */
   box(12.6, 16.6, -12.9, 25.4, BRIDGE[0], BRIDGE[1], "truss", "alu", WHITE, { bottom: "alu" });
-  box(4.9, 12.5, 12.3, 15.6, PLAT - 0.4, 16.6, "veil", "alu", WHITE);
-  box(4.4, 12.3, -10.9, -7.7, PLAT - 0.4, 16.6, "veil", "alu", WHITE, { bottom: "alu" });
+  box(4.9, 12.5, 12.3, 15.6, PLAT - 0.4, BRIDGE[1] + 0.4, "veil", "alu", WHITE);
+  box(4.4, 12.3, -10.9, -7.7, PLAT - 0.4, BRIDGE[1] + 0.4, "veil", "alu", WHITE, { bottom: "alu" });
 
   /* ---- 5. the north tower ---- */
   box(12.3, 21.5, -11.4, -7.3, 4.8, TOWER - 2.2, "veil", null, WHITE, { bottom: "alu" });

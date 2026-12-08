@@ -1,0 +1,25 @@
+Model Metra's Union Pacific embankment north of Ogilvie Transportation Center, from the station to Division/Elston, for the cab-ride film. Follow brag-output/2026-11-24-cab-ride-hyde-rogers/MODELING.md, including "On the models droplet".
+Tier L: 30 minutes, 300,000 tokens, 80 tool calls; at most 150,000 triangles and 60 materials.
+
+What Steven said: "ogilvie embankments from the station to division/elston."
+
+Where: Ogilvie's train shed north of Madison St (about -87.6405, 41.8830) north along the river past Lake, Fulton, Kinzie (the UP West / Geneva Subdivision splits off west near there), Grand, Hubbard, Ohio, Erie, Chicago Ave and Halsted, to Division/Elston station (-87.660303, 41.903373). The UP North and UP Northwest (Harvard Subdivision) run on this fill; Steven's earlier notes say the Geneva and Harvard Subdivision bridges pass 7.9 m over the Low Line's track north of Kinzie.
+In view: the aerial over the north portal and Chicago/Halsted (t = 210.1-233.7 s, climbing away to the north-west until the whole city is in view) and the 360 view there; the cab runs along it from Chicago/Halsted (t about 213) to Division/Elston.
+
+What the scene has there now:
+- South of the CrossTowner's join with the UP North (JOIN_D, a little north of Chicago/Halsted): no embankment at all. NOTES.md (the Low Line entry, around line 775) says "Not drawn: Metra's Ogilvie embankment, whose Geneva and Harvard Subdivision bridges pass 7.9 m over the track north of Kinzie (the film has no embankment there, so the track runs in the open)". assets/ogilvie-500-west-madison.js draws the station and the tower above it; read its header for where its train shed ends.
+- North of the join, cab-ride.js already draws our own bed's height (`EMB`, rising to 4.4 m at Division/Elston), the UP's other tracks (`surfaceTracks`, about line 1587-1641, with `UPNW_END`), fills (`fill(...)`, about line 1906), and street dips under the bed (`DIPS`, `streetDip`). Grep those and read about 40 lines around each; never read cab-ride.js whole. Don't redraw what it already draws there; add only what's missing (e.g. retaining walls, the bridges' abutments and girders over each street, the far side of the fill), and say exactly what the film should stop drawing if your module draws it better.
+- Neighbours modeled (read only their header comments; don't edit them): assets/low-line.js, assets/ohio-feeder.js, assets/north-portal.js (being built at the same time by another agent; use the film's line from refs/north-portal/portal-geometry.json to stay clear of the trench), assets/chicago-halsted-viaducts.js (the Halsted and Chicago Ave viaducts over the tracks, measured from LiDAR), the Bally's resort (assets/ballys-resort/).
+
+What to build (`assets/ogilvie-embankment.js`, `buildOgilvieEmbankment({ THREE, origin, ...options })`):
+- The fill from the train shed's north end to where the film's own fill takes over: its real height every 10-20 m from the 2022 LiDAR (the `cook-county-lidar` skill's method; bare earth may drop the fill, so use the DSM or the 2017 DEM `CookDEM2017` where it does), retaining walls or slopes as they really are (check the Cook County ortho), the tracks on top (as many as OSM has, with the UP's colours and ties as cab-ride.js draws them), and the catenary-free signal bridges if seen.
+- A bridge over every street that passes under (Lake, Fulton, Carroll, Kinzie, Grand, Hubbard, Ohio, Erie, Huron, Superior, Chicago, and on to Division as needed): abutments, girders, the clearance measured from LiDAR. One continuous track profile; clean square edges.
+- The UP West (Geneva Subdivision) splitting west near Kinzie, drawn as far as the river bridge or 300 m, and its bridge over the Low Line.
+- Export `ogilvieEmbankmentSite(origin)`, `OGILVIE_EMBANKMENT_CENTRE`, a bbox, and footprints for `replaces` (this may go on Chicago Cityscape's Development Map, so follow the dev-map rules).
+
+Sources: allowed per MODELING.md, plus, for this task only (Steven, 2026-12-08): the Cook County ArcGIS imagery (gis.cookcountyil.gov/imagery, e.g. CookOrtho2025 exportImage), the Cook County LiDAR, and Nearmap's Cook County imagery on nearmap.com. Nearmap needs a login the droplet may not have: try it at most twice, and if it isn't reachable, say so and go on; keep anything from it in refs/ogilvie-embankment/private/.
+Slug: ogilvie-embankment
+Running at the same time on this droplet: north-portal and south-portal (assets/north-portal.js, assets/south-portal.js and their refs/), and later roosevelt-road-bridge, st-charles-air-line, damen-green-line and pickens-kane. pickens-kane is a building beside this embankment at Milwaukee Ave and Kinzie St; leave its site clear and draw nothing of it. Don't touch other agents' files.
+Beyond the spec:
+- Stills: if Chrome stills of the film don't work on the droplet, render the module standalone with tools/model-views.mjs and say so; the coordinator takes the film frames on the Mac.
+- In the report: the film hook, and the exact changes cab-ride.js needs so the two don't overlap (which `surfaceTracks`/`fill` calls to shorten, which city-layer boxes to skip).

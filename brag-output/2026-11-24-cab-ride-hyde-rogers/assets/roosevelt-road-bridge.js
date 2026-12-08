@@ -15,8 +15,12 @@
  * draws it 2.44 m below the street, so waterY defaults to -2.44: the piers and fenders start just under that. Pass
  * waterY: 0 for a map that draws the river flat at grade (nothing then goes below y = 0). previewWater: true adds a flat
  * strip of water between the piers at waterY + 0.02, for stills only.
- * THE YARDS: the tracks under the west viaduct are really 1.6-2.4 m below y = 0 (178.3-179.1 m). yardY (default 0) is
- * the level the bent columns stand on; with the film's flat ground the soffit is 3.5-3.9 m above y = 0, not the real 5.9.
+ * THE YARDS: the tracks under the west viaduct are really 1.6-2.4 m below y = 0 (178.3-179.1 m), but the film's yard is
+ * flat (roosevelt-yards.js lays its tracks at y = 0.15). From v4 the deck over the yards is raised by 0.15 m minus the real
+ * ground (1.7-2.5 m, YARD_RAISE), so the bent caps' soffit stands 5.5-5.8 m over the film's tracks, as it does over the real
+ * ones; the raise eases in from Canal St's junction to bent 2 and out from bent 11 to the west pier, so Canal St, the
+ * bascule, the Lumber St ramp and everything east are unchanged. yardY (default 0) is still where the bent columns stand;
+ * leave it at 0 with this deck (on a lowered yard the clearance would be 2 m too great).
  *
  * MEASURED
  *   - Deck heights: 2022 Cook County LiDAR (ISGS DSM), along the centreline every 5 m, median of 5 samples, every 15 m
@@ -72,7 +76,16 @@
  * from about 10 m to 55 m south of the junction (drawn the block's length; past 55 m assumed). Turn lanes: NAIP shows
  * eastbound traffic queued in two lanes at Clark, but its lane lines aren't legible, so none are drawn.
  *
- * Sources: refs/roosevelt-road-bridge/SOURCES.md. Counts (refs/roosevelt-road-bridge/export-glb.mjs): 12,597 triangles counting
+ * V4 (2026-12-08, Steven: "use the true height of the roosevelt road viaduct"): re-measured at each bent and each gap
+ * (refs/roosevelt-road-bridge/measure_v4.py, measure-v4.csv): deck top (DSM) +4.7 at bent 1, +5.4 to +5.8 at bents 2-12;
+ * the ground under the deck (DTM) -2.36 at bent 1 rising to -1.59 at bent 12 (and -1.51 at the west pier); the yard beside
+ * it agrees within 0.2 m. The girders' and caps' undersides aren't seen by the LiDAR (first returns): 1.65 and 1.95 m below
+ * the deck top (assumed), so the real clearance is 5.1 (bent 1), 5.5-5.8 (bents 2-12) to the caps and 0.3 m more to the
+ * girders. The deck over the yards is now 1.7-2.5 m higher than the DSM (7.6-7.9); bent 1 and bent 12 come out 0.3 and 0.6 m
+ * short of their real clearance (the eases). rooseveltRoadBents now gives each line's top and soffit
+ * (refs/roosevelt-road-bridge/check_v4.mjs prints them against the real clearance).
+ *
+ * Sources: refs/roosevelt-road-bridge/SOURCES.md. Counts (refs/roosevelt-road-bridge/export-glb.mjs): 12,835 triangles counting
  * the 193 instances (lamp posts, obelisks, pilasters), 21 materials (22 with previewWater), one mesh per material, two
  * canvas textures of 1024 x 128; builds in about 15 ms. The same figures are in the group's userData.counts.
  */
@@ -97,9 +110,18 @@ const CL = [[-87.63979, 41.867265], [-87.63923, 41.86727], [-87.6382, 41.867275]
 const zc = (x) => interp(CL, x);
 // [x, y]: metres east of the centre, deck top above 180.66 m NAVD88 (gen_data.py)
 const PROFILE = [[-408.1,0],[-393.1,0.23],[-378.1,0.73],[-363.1,0.85],[-348.1,0.94],[-333.1,1.37],[-318.1,1.93],[-303.1,2.54],[-288.1,3.25],[-273.1,3.88],[-258.1,4.52],[-243.1,5.08],[-228.1,5.41],[-213.1,5.46],[-198.1,5.52],[-183.1,5.57],[-168.1,5.57],[-153.1,5.62],[-138.1,5.65],[-123.1,5.68],[-108.1,5.72],[-93.1,5.76],[-78.1,5.79],[-63.1,5.83],[-48.1,6.07],[-33.1,6.32],[-18.1,6.94],[-3.1,7.18],[11.9,7.22],[26.9,7.18],[41.9,7.16],[56.9,7.16],[71.9,7.16],[86.9,7.19],[101.9,7.25],[116.9,7.37],[131.9,7.44],[146.9,7.5],[161.9,7.6],[176.9,7.65],[191.9,7.74],[206.9,7.82],[221.9,7.89],[236.9,7.98],[251.9,7.95],[266.9,7.89],[281.9,7.69],[296.9,7.52],[311.9,7.13],[326.9,6.91],[341.9,6.79],[356.9,6.76],[371.9,6.65],[386.9,6.57],[401.9,6.46],[416.9,6.22],[431.9,5.95],[446.9,5.51],[461.9,5.01],[476.9,4.43],[491.9,3.75],[506.9,3.15],[521.9,2.28],[536.9,1.68],[551.9,1.21],[566.9,0.77],[581.9,0]];
-const deckY = (x) => interp(PROFILE, x);
 // The yard bents: [x at the deck's north edge, x at its south edge], the middle of a gap between two tracks (gen_data.py)
 const BENTS = [[-253.4,-257.1],[-229.8,-226.3],[-203.5,-200.0],[-189.5,-185.6],[-175.6,-172.2],[-159.9,-156.3],[-143.5,-140.0],[-127.9,-124.4],[-113.1,-109.5],[-97.9,-94.3],[-80.7,-77.5],[-65.6,-62.4]];
+// v4, the true height over the yards: the film's yard is flat (tracks at y = 0.15) but the real one is 1.6-2.4 m below y = 0,
+// so over the yards the deck is raised by (0.15 - the real ground under it): [x, raise], the LiDAR DTM under the deck at
+// each bent and gap (measure_v4.py, measure-v4.csv). The raise eases in from Canal St's junction (x -361.6, none) to bent 2
+// and out from bent 11 to the bascule's west pier (x -39.4, none), so Canal St, the bascule and everything east are as measured.
+const YARD_RAISE = [[-255.2,2.51],[-241.7,2.45],[-228.1,2.35],[-214.9,2.29],[-201.8,2.32],[-194.7,2.31],[-187.6,2.3],[-180.7,2.28],[-173.9,2.26],[-166,2.17],[-158.1,2.14],[-149.9,2.17],[-141.8,2.1],[-133.9,2.06],[-126.2,2.04],[-118.7,1.98],[-111.3,1.91],[-103.7,1.87],[-96.1,1.86],[-87.6,1.83],[-79.1,1.78],[-71.5,1.75],[-64,1.74],[-51.7,1.74],[-39.4,1.66]];
+const RAISE_IN = [-361.6, -228.1], RAISE_OUT = [-79.1, -39.4];
+const smooth = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
+const yardRaise = (x) => x <= RAISE_IN[0] || x >= RAISE_OUT[1] ? 0 : interp(YARD_RAISE, x) * smooth(RAISE_IN[0], RAISE_IN[1], x) * (1 - smooth(RAISE_OUT[0], RAISE_OUT[1], x));
+const deckY = (x) => interp(PROFILE, x) + yardRaise(x);
+const SOFFIT = 1.65, CAP_SOFFIT = 1.95;   // the girders' underside and the bent caps' below the deck top (assumed: slab 0.45, girders 1.2, caps 1.5)
 
 const XW = -408.1, XE = 581.9, X_ABUT_W = -268, X_PIER_W0 = -39.4, X_PIER_W1 = -26, X_PIER_E0 = 27, X_PIER_E1 = 46;
 const X_B2 = 68.4, X_WELLS0 = 93.3, X_WELLS1 = 118.1, X_RI0 = 251.2, X_RI1 = 286, X_RI_PIER = 275.5, CANAL = -372.6;
@@ -114,7 +136,7 @@ const RC_DECK = 8.4, RC_LINE = [[117.3, -20.55], [250.0, -22.8]];       // Roose
 const rcZ = (x) => lerp(RC_LINE[0][1], RC_LINE[1][1], (x - RC_LINE[0][0]) / (RC_LINE[1][0] - RC_LINE[0][0]));
 const HOUSES = [[X(-87.63510), Z(41.867155)], [X(-87.63432), Z(41.867485)]];   // south-west, north-east
 const STATIONS = [...new Set([...PROFILE.map((p) => p[0]), ...SPANS.flatMap((s) => [s[0], s[1]]), CANAL - 11, CANAL + 11, ...LUMBER, ...CLARK_N, ...CLARK_S,
-  X_RI_PIER, -13, 13.5].map((v) => +v.toFixed(1)))].filter((x) => x >= XW && x <= XE).sort((a, b) => a - b);
+  X_RI_PIER, -13, 13.5, ...RAISE_IN, ...RAISE_OUT, -330, -300, -270, -71.5, -64, -56, -51.7, -45].map((v) => +v.toFixed(1)))].filter((x) => x >= XW && x <= XE).sort((a, b) => a - b);
 const st = (x0, x1) => STATIONS.filter((x) => x >= x0 - 0.01 && x <= x1 + 0.01);
 // Clark St's upper level, [z, y] going away from Roosevelt Rd (LiDAR)
 const CLARK_S_BLOCK = [[38.3, 6.4], [61.6, 6.1], [86.1, 5.8], [109.4, 5.5], [140.5, 5.0]];
@@ -152,9 +174,13 @@ export function rooseveltRoadBridgeBuildingFootprints(origin = ROOSEVELT_ROAD_BR
 export function rooseveltRoadDeck(origin = FILM_ORIGIN) { const [ox, oz] = offset(origin); return STATIONS.map((x) => [x + ox, zc(x) + oz, deckY(x)]); }
 // The deck's half width at x (local metres round the bridge's centre) and the structure there
 export function rooseveltRoadSpanAt(x) { const s = SPANS.find((q) => x >= q[0] && x <= q[1]); return s ? { kind: s[2], half: s[3] } : null; }
-// Every line of supports across Roosevelt Rd, west to east: { kind, a: [x, z] (north end), b: [x, z] (south end) } round origin
+// Every line of supports across Roosevelt Rd, west to east: { kind, a: [x, z] (north end), b: [x, z] (south end), top, soffit }
+// round origin; top is the deck's top there, soffit the underside of what spans it (a bent's cap, else the girders)
 export function rooseveltRoadBents(origin = FILM_ORIGIN) {
-  const [ox, oz] = offset(origin), line = (kind, xn, xs, h) => ({ kind, a: [xn + ox, zc(xn) - h + oz], b: [xs + ox, zc(xs) + h + oz] });
+  const [ox, oz] = offset(origin), line = (kind, xn, xs, h) => {
+    const top = deckY((xn + xs) / 2);
+    return { kind, a: [xn + ox, zc(xn) - h + oz], b: [xs + ox, zc(xs) + h + oz], top: +top.toFixed(2), soffit: +(top - (kind === "bent" ? CAP_SOFFIT : SOFFIT)).toFixed(2) };
+  };
   return [line("abutment", X_ABUT_W, X_ABUT_W, 15), ...BENTS.map(([n, s]) => line("bent", n, s, 14.2)), line("pier", X_PIER_W0, X_PIER_W0, 14.8), line("pier", X_PIER_W1, X_PIER_W1, 14.8),
     line("pier", X_PIER_E0, X_PIER_E0, 14.8), line("abutment", X_PIER_E1, X_PIER_E1, 16.5), line("abutment", X_B2, X_B2, 16.5), line("abutment", X_WELLS0, X_WELLS0, 16.5),
     line("abutment", X_WELLS1, X_WELLS1, 16.5), line("abutment", X_RI0, X_RI0, 16.5), line("bent", X_RI_PIER, X_RI_PIER, 15.7), line("abutment", X_RI1, X_RI1, 16.5)];
@@ -228,7 +254,7 @@ export function buildRooseveltRoadBridge({ THREE, origin = FILM_ORIGIN, waterY =
     if (kind === "pier") ribbon(stone, ew(xs, -w, w, deckY, () => WB), { top: false, lower: 0.03 });
     if (kind === "viaduct" || kind === "bridge") {
       ribbon(slab, ew(xs, -w, w, deckY, (x) => deckY(x) - 0.45), { top: false, bottom: true, lower: 0.03 });
-      ribbon(girder, ew(xs, -w + 0.9, w - 0.9, (x) => deckY(x) - 0.45, (x) => deckY(x) - 1.65), { top: false, bottom: true });
+      ribbon(girder, ew(xs, -w + 0.9, w - 0.9, (x) => deckY(x) - 0.45, (x) => deckY(x) - SOFFIT), { top: false, bottom: true });
     }
     if (kind === "bascule") {
       ribbon(steel, ew(xs, -w, w, deckY, (x) => deckY(x) - 0.4), { top: false, bottom: true, lower: 0.03 });

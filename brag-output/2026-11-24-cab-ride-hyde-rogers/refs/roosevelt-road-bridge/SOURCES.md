@@ -2,6 +2,10 @@
 
 Nothing outside MODELING.md's allowed list was used (no Google Maps, YoChicago, Mapillary or Nearmap).
 
+v4 (2026-12-08): only the 2022 Cook County LiDAR (ISGS `IL_Cook_DSM_2022` and `IL_Cook_DTM_2022` image services, sampled
+by `measure_v4.py` into `measure-v4.csv`): the deck top, the ground under the deck and the yard beside it at each bent
+and gap. Nearmap and the Cook County ArcGIS imagery (allowed for this task) were not used: the LiDAR answered the question.
+
 ## Photos (Wikimedia Commons, saved at 1600 px)
 
 | File | Title and URL | Author | License | Date | Shows | Taken from it |

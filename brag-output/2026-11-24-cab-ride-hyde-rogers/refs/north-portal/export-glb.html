@@ -1,0 +1,39 @@
+<!doctype html><html><body style="margin:0"><canvas id="c" width="1400" height="788"></canvas>
+<script type="module">
+// Exports the north portal (with its ground apron and stand-ins) as a GLB, renders a preview, and loads the GLB back to
+// count it. Driven by refs/north-portal/export-glb.mjs.
+import * as THREE from "../../assets/vendor/three.module.js";
+import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
+import { buildNorthPortal, NORTH_PORTAL_CENTRE } from "../../assets/north-portal.js";
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+const count = (root) => {
+  let tris = 0; const mats = new Set();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const n = o.geometry.index ? o.geometry.index.count / 3 : o.geometry.attributes.position.count / 3;
+    tris += n * (o.isInstancedMesh ? o.count : 1);
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats.add(m.name || m.uuid));
+  });
+  return { triangles: Math.round(tris), materials: mats.size };
+};
+window.exportModel = async () => {
+  const obj = buildNorthPortal({ THREE, origin: NORTH_PORTAL_CENTRE, apron: true });
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
+  scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(300, 500, 300); scene.add(sun);
+  scene.add(obj);
+  const cam = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 5000); cam.position.set(105, 48, 35); cam.lookAt(25, -4, 28);
+  renderer.render(scene, cam);
+  const png = renderer.domElement.toDataURL("image/png");
+  const built = count(obj);
+  const glb = await new GLTFExporter().parseAsync(obj, { binary: true, maxTextureSize: 1024 });
+  const back = await new GLTFLoader().parseAsync(glb, "");
+  const loaded = count(back.scene);
+  let s = ""; const bytes = new Uint8Array(glb); for (let i = 0; i < bytes.length; i += 0x8000) s += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  const box = new THREE.Box3().setFromObject(obj);
+  return { png, glb: btoa(s), built, loaded, bbox: [box.min.toArray().map((v) => +v.toFixed(2)), box.max.toArray().map((v) => +v.toFixed(2))], centre: NORTH_PORTAL_CENTRE };
+};
+window.ready = true;
+</script></body></html>
