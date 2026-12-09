@@ -12,14 +12,14 @@ renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.A
 let built = null;
 // module: path from the project root ("assets/soldier-field.js"); fn: its builder; centre: the name of its exported
 // [lon, lat] to build round (or null for the module's default origin); opts: more options for the builder
-window.build = async (module, fn, centre, opts) => {
+window.build = async (module, fn, centre, opts, groundY = -0.05) => {
   const mod = await import(`../${module}?t=${Date.now()}`);
   const obj = await mod[fn]({ THREE, ...(centre ? { origin: mod[centre] } : {}), ...opts });
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
   scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5));
   const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(300, 500, 300); scene.add(sun);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: 0x9a9c98 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
+  ground.rotation.x = -Math.PI / 2; ground.position.y = groundY; scene.add(ground);   // (model-views.mjs --ground)
   scene.add(obj);
   const box = new THREE.Box3().setFromObject(obj);
   built = { scene, obj };

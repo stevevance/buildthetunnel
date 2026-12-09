@@ -1574,6 +1574,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     return ribbon((i) => { const d = d0 + (i / n) * (d1 - d0); return [at(d, sideA, upA).p, at(d, sideB, upB).p]; }, n, mat);
   };
   const dummy = new THREE.Object3D();
+  // posts and columns that reach the floor, so the waiting crowd can keep clear of them ({ x, z, r }; and signs clear of them; tools/scene-lint.mjs
+  // found people standing inside columns, Steven 2026-12-08)
+  const COLUMNS = [];
   const setInst = (mesh, i, p, tan, roll = 0) => {
     dummy.position.copy(p); dummy.lookAt(p.clone().add(tan));
     if (roll) dummy.rotateOnWorldAxis(tan, -roll);                // lean with the banked track
@@ -1643,6 +1646,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     spans.forEach((s, i) => {
       setInst(posts, i * 2, cor.pt(s, PL, 4.1), cor.dirAt(s));
       setInst(posts, i * 2 + 1, cor.pt(s, PR, 4.1), cor.dirAt(s));
+      for (const l of [PL, PR]) { const q = cor.pt(s, l, 0); COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }
       setInst(beams, i, cor.pt(s, (PL + PR) / 2, 7.9), cor.dirAt(s));
     });
     scene.add(posts, beams);
@@ -1860,6 +1864,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const along = new THREE.Vector3(tx, 0, tz), V3 = (a) => new THREE.Vector3(...a);
     ports.forEach(([s, L, R], i) => {
       setInst(posts, i * 2, V3(P3(s, L, TOP + 4.1)), along); setInst(posts, i * 2 + 1, V3(P3(s, R, TOP + 4.1)), along);
+      for (const l of [L, R]) { const q = V3(P3(s, l, 0)); COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }
       dummy.scale.set(R - L + 0.4, 1, 1); setInst(beams, i, V3(P3(s, (L + R) / 2, TOP + 7.9)), along); dummy.scale.set(1, 1, 1);
     });
     scene.add(posts, beams);
@@ -2247,6 +2252,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       place(fBeams, i, d, 0, h + LIFT);
       [-1, 1].forEach((sg, k) => {
         upright(fPosts, i * 2 + k, d, sg * POST, Math.min(ground, h + LIFT - 0.01), h + LIFT);
+        { const q = at(d, sg * POST).p; COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }   // (for the signs and the crowd)
         upright(fDrops, i * 2 + k, d, railAt(k, d), h + 0.02, h + LIFT);
       });
     });
@@ -3091,7 +3097,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       board(nameTex, 3.0, 0.75, d, sg * 7.0, 4.6, "train");
       // (in a hall: from an arm off the wall below the gallery)
       const top = S.hall ? 5.6 : CEIL;
-      for (const lat of [5.8, 8.2]) { const q = at(d, sg * lat, (4.95 + top) / 2), m = new THREE.Mesh(new THREE.BoxGeometry(0.04, top - 4.95, 0.04), handrail); m.position.copy(q.p); scene.add(m); }
+      for (const lat of [5.8, 8.2]) { const q = at(d, sg * lat, (4.975 + top) / 2), m = new THREE.Mesh(new THREE.BoxGeometry(0.04, top - 4.975, 0.04), handrail); m.position.copy(q.p); scene.add(m); }   // (from its top edge, not into it)
       if (S.hall) along(d - 0.03, d + 0.03, sg * 5.75, top, sg * PLAT_OUT, top, handrail, 1);
     }
 
@@ -3189,6 +3195,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const post = (d, side, lo, hi, w = 0.2, mat = steel) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, hi - lo, w), mat), q = at(d, side, (lo + hi) / 2);
       m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m);
+      if (lo < 2 && hi - lo > 1.5) COLUMNS.push({ x: q.p.x, z: q.p.z, r: w * 0.71 });
     };
     const sign = (tex, w, h, d, side, up, face, back) => {       // face: "train" (toward arriving trains) or "track"
       const q = at(d, side, up);
@@ -3196,6 +3203,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       m.position.copy(q.p);
       m.lookAt(face === "train" ? q.p.clone().sub(q.tan) : q.p.clone().addScaledVector(q.right, side > 0 ? -1 : 1));
       scene.add(m);
+    };
+    // whether a column (COLUMNS: posts, the wires' portal posts) stands within `gap` of the line across from (d, la) to
+    // (d, lb), or up to `front` metres before it: where a sign hung there would be cut or hidden by it
+    const columnAt = (d, la, lb, gap = 0.3, front = 0) => {
+      const a = at(d, la).p, b = at(d, lb).p, ux = b.x - a.x, uz = b.z - a.z, L2 = ux * ux + uz * uz, t = at(d, 0).tan;
+      return COLUMNS.some((c) => { for (let f = 0; f <= front + 1e-6; f += 0.2) {
+        const px = c.x + t.x * f, pz = c.z + t.z * f, k = Math.max(0, Math.min(1, ((px - a.x) * ux + (pz - a.z) * uz) / L2));
+        if (Math.hypot(px - a.x - ux * k, pz - a.z - uz * k) < gap + c.r) return true; } return false; });
     };
     const nameTex = stationName(S), exitRight = exitSign(S, false, stair.down), exitLeft = exitSign(S, true, stair.down);
     // stair.down: the stair goes down instead, from an opening in the platform to a pedestrian tunnel under the tracks at stair.top
@@ -3262,14 +3277,21 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       for (const f of [() => CAN0, CE]) ribbon((i) => [at(f(sg * (i ? OUT + 0.3 : 4.2)), sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0) - 0.2).p, at(f(sg * (i ? OUT + 0.3 : 4.2)), sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0)).p], 1, roofMat);
       for (let d = CAN0 + 1; d <= CE(sg * (OUT - 0.45)) - 1.5; d += 8.5) post(d, sg * (OUT - 0.45), PLAT_UP, ROOF - 0.28);
       // station names: along the back of each platform, and one hung across it for arriving trains
-      for (let d = F + 8; d < Math.min(T - 6, stairFoot - 3); d += 15) {
+      // (each clear of the canopy's columns, which stand 0.33 m in front of it: one that would be hidden behind a column
+      // moves to the middle of the bay; and none under the mezzanine; its posts 2 cm behind it, not in its plane: all
+      // found by tools/scene-lint.mjs, 2026-12-08)
+      const cols = []; for (let c = CAN0 + 1; c <= CE(sg * (OUT - 0.45)) - 1.5; c += 8.5) cols.push(c);
+      for (let d0 = F + 8; d0 < Math.min(T - 6, stairFoot - 3, stair.mezz ? M0 - 2 : Infinity); d0 += 15) {
+        const hit = cols.find((c) => Math.abs(c - d0) < 1.75), d = hit === undefined ? d0 : hit + (d0 > hit ? 4.25 : -4.25);
+        if (d >= Math.min(T - 6, stairFoot - 3, stair.mezz ? M0 - 2 : Infinity) || d < F + 2) continue;
         sign(nameTex, 2.9, 0.72, d, sg * (OUT - 0.12), 2.75, "track");
-        for (const e of [-1.2, 1.2]) post(d + e, sg * (OUT - 0.08), PLAT_UP + 1.1, 2.75, 0.08);
+        for (const e of [-1.2, 1.2]) post(d + e, sg * (OUT - 0.06), PLAT_UP + 1.1, 2.75, 0.08);
       }
       {                                                           // one hung across the platform for arriving trains: under the canopy, over its back half, on rods from the roof
-        const d = sg > 0 ? CAN0 + 4 : CAN1 - 4;
+        let d = sg > 0 ? CAN0 + 4 : CAN1 - 4;
+        for (let k = 0; k < 8 && columnAt(d, sg * 5.4, sg * 8.6); k++) d += sg > 0 ? 1 : -1;   // (clear of the wires' portal posts: one ran through it at Division/Elston)
         sign(nameTex, 3.0, 0.75, d, sg * 7.0, 3.75, "train");
-        for (const lat of [5.8, 8.2]) post(d, sg * lat, 4.1, ROOF - 0.05 - 0.3 * (lat - 4.2) / (OUT + 0.3 - 4.2), 0.04);
+        for (const lat of [5.8, 8.2]) post(d, sg * lat, 3.75 + 0.375, ROOF - 0.05 - 0.3 * (lat - 4.2) / (OUT + 0.3 - 4.2), 0.04);   // (from its top edge)
       }
       // the stair: up beside the back of the platform to a landing level with the street above
       const top = Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH, land = stair.mezz ? top + 0.05 : Math.max(reach(sg * IN), reach(sg * OUT)) + 1.0;   // (the mezzanine's floor is the landing)
@@ -3330,7 +3352,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // a contrasting strip along each step's nosing, 5 cm on the tread and down its face (Steven, 2026-12-08: "make a little
       // contrasting strip on the edge of the stairs")
       const nose = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN - 0.04, 0.035, 0.055), noseMat, STEPS);
-      for (let i = 0; i < STEPS; i++) place(nose, i, EX0 + (rise > 0 ? i : i + 1) * going + (rise > 0 ? 0.026 : -0.026), sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise + Math.abs(rise) / 2 - 0.0165);
+      for (let i = 0; i < STEPS; i++) place(nose, i, EX0 + (rise > 0 ? i : i + 1) * going + (rise > 0 ? 0.0215 : -0.0215), sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise + Math.abs(rise) / 2 - 0.0115);   // (6 mm proud of the tread and the riser, or they flicker)
       scene.add(nose);
       ribbon((i) => { const d = EX0 + 0.8 + i * (top - EX0 - 0.8); return [at(d, sg * IN, yAt(d) - 0.4).p, at(d, sg * OUT, yAt(d) - 0.4).p]; }, 1, conc);   // soffit
       ribbon((i) => { const d = top + i * (land - top); return [at(d, sg * IN, TOP).p, at(d, sg * OUT, TOP).p]; }, 1, paving);                              // landing
@@ -3357,8 +3379,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // exit sign", Steven, 2026-12-08)
       // (centred between its two posts and hung just off their faces, so neither post cuts into its ends: the last letter
       // of "Chicago/Halsted" was inside the outer post, Steven 2026-12-08)
-      sign(sg > 0 ? exitRight : exitLeft, 3.0, 0.75, EX0 - 1.27, sg * ((IN - 0.75 + OUT - 0.12) / 2), 3.75, "train", nameTex);
-      for (const lat of [IN - 0.75, OUT - 0.12]) post(EX0 - 1.2, sg * lat, PLAT_UP, 4.15, 0.1);
+      // (the frame moves up to the stair, 0.25 m at a time, while a column stands within 0.6 m in front of the sign: a portal
+      // post hid part of it at Chicago/Halsted, tools/scene-lint.mjs 2026-12-08)
+      let xd = EX0 - 1.2;
+      for (let k = 0; k < 3 && columnAt(xd - 0.07, sg * (IN - 0.75), sg * (OUT - 0.12), 0.1, 0.6); k++) xd += 0.25;
+      sign(sg > 0 ? exitRight : exitLeft, 3.0, 0.75, xd - 0.07, sg * ((IN - 0.75 + OUT - 0.12) / 2), 3.55, "train", nameTex);   // (low enough to clear the canopy's end)
+      for (const lat of [IN - 0.75, OUT - 0.12]) post(xd, sg * lat, PLAT_UP, 4.15, 0.1);
     }
     // stair.mezz (Steven, 2026-12-08, for review): a mezzanine at street level, built out from the viaduct over the
     // platforms and tracks, with the station house and an indoor waiting room on it. Both elevators rise from the
@@ -3623,8 +3649,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         for (const l of [0.25, 0.55, 0.85]) block(K1 - 0.6, K1 - 0.4, l, 0.16, Y + 1.12, Y + 1.2, pastry);
         for (const [dd, l] of [[0.55, 0.2], [0.65, 0.35], [0.5, 0.42]]) block(K0 + dd, K0 + dd + 0.09, l, 0.09, Y + 1.06, Y + 1.17, cup);
         for (const l of [-0.8, 0, 0.8]) {                                                         // pendant lamps
-          post(K0 + 0.9, l, Y + 2.2, Y + CORE_H + 0.2, 0.02, fin);
-          block(K0 + 0.75, K0 + 1.05, l, 0.3, Y + 2.0, Y + 2.2, lamp);
+          post(K0 + 0.5, l, Y + 2.2, Y + CORE_H + 0.2, 0.02, fin);                             // (behind the menu, not through it)
+          block(K0 + 0.35, K0 + 0.65, l, 0.3, Y + 2.0, Y + 2.2, lamp);
         }
         const menu = textTexture(1024, 384, (c) => {
           c.fillStyle = "#1d2a2e"; c.fillRect(0, 0, 1024, 384); c.fillStyle = "#15a3bb"; c.fillRect(0, 0, 1024, 14);
@@ -3665,7 +3691,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         });
         const m = twoSided(pyl, 1.1, 0.86, pyl); m.position.copy(q); m.lookAt(q.clone().add(n)); scene.add(m);
         const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.96, 0.12), fin); box.position.copy(q); box.lookAt(q.clone().add(n)); box.scale.set(1, 1, 0.9); scene.add(box);
-        m.children.forEach((c, k) => { c.position.z = k ? -0.065 : 0.065; });
+        m.children.forEach((c, k) => { c.position.z = k ? -0.075 : 0.075; });   // (2 cm proud of the box)
         post(d, l, Y, Y + 1.6, 0.14, fin);
       }
       // benches in rows, and planters by the glass
@@ -3750,6 +3776,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const post = (d, side, y0, y1, w = 0.2, mat = steel) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, w), mat), q = at(d, side, (y0 + y1) / 2);
       m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m);
+      if (y0 < 2 && y1 - y0 > 1.5) COLUMNS.push({ x: q.p.x, z: q.p.z, r: w * 0.71 });
     };
     const sign = (tex, w, h, d, side, up, toward, back) => {             // toward: a lateral to face, or "train" (arriving trains)
       const q = at(d, side, up), m = twoSided(tex, w, h, back);
@@ -3780,7 +3807,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m);
       }
       const wallTex = stationName(S), toward = (d) => bk(d) - BACK * 10, onWall = (d) => bk(d) - BACK * (Math.abs(bk(d) - (SOUTH.latL + 1.2)) < 1 ? 0.5 : 0.06);
-      for (let d = F + 8; d < T - 3; d += 18) sign(wallTex, 2.9, 0.72, d, onWall(d), 2.75, toward(d));
+      for (let d = F + 8; d < T - 3; d += 18) if (!stair.dest || Math.abs(d - (T - 5)) > 3.4) sign(wallTex, 2.9, 0.72, d, onWall(d), 2.75, toward(d));   // (none behind the end board: they overlapped)
       if (stair.dest) {
         const board = textTexture(1024, 256, (c) => {
           c.fillStyle = "#1d3c78"; c.fillRect(0, 0, 1024, 256);
@@ -4134,7 +4161,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const strip = (d) => { const [lo, hi] = S.island.edges(d); return (Math.abs(hi - lo) - 2.6) / 2 - 0.35; };
       // the room each kind of waiting passenger takes (a radius, m): nobody stands closer than the sum of two
       const ROOM = { standing: 0.42, family: 0.95, couple: 0.75, traveller: 0.65, bike: 1.0, stroller: 0.85, wheelchair: 0.75 };
-      const crowded = (kind, pos) => peopleSpots.some((o) => o.station === si && o.pos.distanceTo(pos) < (ROOM[kind] ?? 0.6) + (ROOM[o.kind] ?? 0.6));
+      const crowded = (kind, pos) => peopleSpots.some((o) => o.station === si && o.pos.distanceTo(pos) < (ROOM[kind] ?? 0.6) + (ROOM[o.kind] ?? 0.6))
+        || COLUMNS.some((c) => Math.hypot(c.x - pos.x, c.z - pos.z) < (ROOM[kind] ?? 0.6) * 0.75 + c.r);   // (and of posts and columns)
       // someone waiting at d, x metres back from the edge of platform sg
       const wait = (g, kind, d, sg, x, yaw, face) => {
         if (besideStair(d)) { if (WHEELS.includes(kind)) d = SPAN[0] - 1 - 2.5 * WHEELS.indexOf(kind); else x = Math.min(x, strip(d)); }
@@ -5654,6 +5682,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       () => { const d = (CLY.d + BRIDGE.d0) / 2; previewCam.fov = 50; previewCam.position.copy(at(d - 200, 90).p.setY(55)); previewCam.lookAt(at(d, 0).p.setY(3)); },
       ...[0, 1, 2, 3].map((n) => () => close("standing", n))][i % 19]();
     previewCam.updateProjectionMatrix();
+    sky.position.set(previewCam.position.x, 0, previewCam.position.z);   // (the dome round this camera too, as drawScene does)
     renderer.render(scene, previewCam);
     ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
   }
@@ -5662,6 +5691,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   function view(d, lat, y, d2, lat2, y2) {
     preview(6, 0);                                                // (daylight, the train hidden)
     previewCam.fov = 55; previewCam.position.copy(at(d, lat).p.setY(y)); previewCam.lookAt(at(d2, lat2).p.setY(y2));
+    // the sky dome centred on this camera: it was left wherever the last shot put it, kilometres off, so the camera saw the
+    // far side of the 7 km dome from outside it, a pale streak down the sky (Steven, 2026-12-08: "a break or seam in the sky")
+    sky.position.set(previewCam.position.x, 0, previewCam.position.z);
     previewCam.updateProjectionMatrix(); renderer.render(scene, previewCam); ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
   }
   const KXo = 111320 * Math.cos(city.origin[1] * Math.PI / 180), KYo = 111070;
@@ -5736,7 +5768,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     };
   }
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
-  const debug = { THREE, scene, peopleSpots, at, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
+  const debug = { THREE, scene, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
   return { debug, render, preview, view, cube, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train

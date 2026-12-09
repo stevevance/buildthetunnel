@@ -15,8 +15,14 @@
  * THE WATER: the river is really 3.53 m below y = 0 (175.87 m NAVD88, LiDAR). The map has no terrain and draws the river
  * flat at y = 0, so by default (waterY: 0) the piers and fenders start at y = 0 and nothing goes below it; the decks
  * and towers keep their true heights above grade, so the bridge looks 3.5 m shallower over the water than it is.
- * waterY: -3.53 draws the true river level (for a GLB or a scene with real water). previewWater: true adds a blue
- * sheet at waterY across the channel, for stills only.
+ * waterY: -3.53 (LAKE_SHORE_DRIVE_BRIDGE_RIVER_Y) draws the true river level (for a GLB or a scene with real water).
+ * previewWater: true (v3, 2026-12-04) adds the water round the river mouth as OpenStreetMap draws it, at waterY, for
+ * stills and the GLB, never the map: the Chicago River (relation 13730103, with the inlet round DuSable Park and the
+ * channel under the drive to Ogden Slip), DuSable Harbor, Ogden Slip and Lake Michigan, clipped to WATER_BOX (940 x
+ * 780 m round the bridge); the land between them at grade (y -0.05, just under the neighbouring models' own ground);
+ * concrete bank walls from the water up to the land; and a skirt round the box's edge, so it reads as a cut-out block.
+ * The rings are made by refs/lake-shore-drive-bridge/water-ref.py. A still made with it needs model-views.mjs's plain
+ * ground lowered under the skirt (--ground -8), or the ground hides the water.
  *
  * MEASURED
  *   - Plan: OSM. The bascule ways (upper deck 377866951/377866952, lower deck 377866949/377866950) run between the
@@ -79,10 +85,12 @@
  *
  * Sources: refs/lake-shore-drive-bridge/SOURCES.md. Counts (waterY 0, no preview water): 21,740 triangles (1,430
  * instanced boxes among them), 14 materials, 27 meshes (v1: 7,676 / 12 / 17); group.userData.counts gives them for any
- * build, group.userData.plan the deck plans the site ring (SITE_REF) was made from.
+ * build, group.userData.plan the deck plans the site ring (SITE_REF) was made from. The v3 preview water (previewWater:
+ * true) adds 538 triangles and 2 materials (water, land): 22,278 / 16 / 29 with waterY -3.53.
  */
 
 export const LAKE_SHORE_DRIVE_BRIDGE_CENTRE = [-87.614086, 41.888424];
+export const LAKE_SHORE_DRIVE_BRIDGE_RIVER_Y = -3.53;   // the river below y = 0 (175.87 m NAVD88, 2022 LiDAR)
 
 const REF = [-87.6141, 41.8885];          // the OSM rings below are in metres about this point
 const C = [1.2, 8.5];                     // the centre, in REF metres
@@ -100,6 +108,13 @@ const HOUSES_LL = [
   [[-87.6143566, 41.8880653], [-87.6142954, 41.8880664], [-87.6142826, 41.8880583], [-87.6142802, 41.8880004], [-87.6142932, 41.8879911], [-87.6143221, 41.8879901], [-87.6143505, 41.8879901], [-87.6143649, 41.8879966], [-87.6143672, 41.8880563], [-87.6143566, 41.8880653]],
   [[-87.6137878, 41.8880052], [-87.6138012, 41.8879972], [-87.6138279, 41.8879966], [-87.6138399, 41.887997], [-87.6138573, 41.8879965], [-87.6138713, 41.8880061], [-87.6138738, 41.888064], [-87.6138595, 41.8880729], [-87.6138414, 41.8880732], [-87.6138261, 41.8880736], [-87.6137986, 41.8880741], [-87.6137896, 41.8880684], [-87.6137878, 41.8880052]],
 ];
+
+// v3 preview water and land (REF metres, made by refs/lake-shore-drive-bridge/water-ref.py from OSM; see the header).
+// Each ring has its water (or land) on the left of every edge; together they tile WATER_BOX [x0, z0, x1, z1].
+// water: 4 parts, 133 points; land: 2 parts, 135 points; box (-420, -380, 520, 400)
+const WATER_BOX = [-420, -380, 520, 400];
+const WATER_REF = [{"outer":[[-275.4,-208.8],[-276.5,-212.0],[-269.3,-214.4],[-269.5,-223.6],[-26.4,-228.8],[-26.0,-212.1],[43.9,-213.9],[43.7,-230.9],[216.6,-237.3],[221.4,-150.8],[233.9,-97.5],[232.5,-97.5],[232.7,-86.6],[284.6,-86.9],[515.4,-84.0],[518.7,-81.5],[520.0,-20.8],[520.0,22.0],[339.6,47.0],[337.3,48.1],[336.2,49.7],[335.6,52.0],[335.1,61.1],[308.7,60.4],[242.2,60.7],[242.4,70.0],[310.0,69.6],[310.0,122.6],[324.5,122.8],[324.4,125.2],[328.7,125.2],[328.8,122.9],[335.5,122.9],[335.4,137.6],[151.6,137.3],[151.6,132.1],[148.9,132.1],[148.9,130.7],[147.4,130.7],[147.4,132.0],[144.3,132.0],[144.3,130.7],[142.8,130.7],[142.8,132.0],[139.8,132.0],[139.8,130.6],[138.1,130.6],[138.1,132.0],[135.2,132.0],[135.2,130.6],[133.5,130.6],[133.5,131.9],[130.8,131.9],[130.8,130.5],[129.0,130.5],[129.0,131.9],[126.3,131.9],[126.3,130.4],[124.2,130.4],[124.2,131.8],[122.0,131.8],[122.0,127.5],[111.4,127.6],[111.7,61.9],[44.9,62.3],[27.3,45.8],[24.0,45.8],[23.9,41.3],[-17.3,42.1],[-21.3,46.5],[-24.2,46.7],[-52.3,64.0],[-88.9,64.8],[-111.5,64.1],[-138.0,62.4],[-260.0,54.3],[-317.7,51.0],[-338.5,49.3],[-420.0,35.9],[-420.0,-30.5],[-295.4,-18.1],[-258.0,-26.0],[-249.3,-26.8],[-212.5,-35.5],[-194.4,-40.2],[-145.8,-50.8],[-137.2,-52.3],[-127.8,-53.2],[-100.7,-54.1],[-89.8,-53.8],[-68.4,-51.7],[-68.3,-53.4],[-54.9,-50.7],[-19.5,-24.3],[22.2,-25.1],[22.1,-30.4],[25.0,-30.3],[40.1,-45.7],[129.4,-65.6],[124.6,-186.3],[117.4,-192.3],[114.8,-193.3],[-106.4,-189.5],[-179.0,-189.4],[-244.2,-187.9],[-268.6,-186.6],[-269.1,-196.5],[-276.1,-198.7],[-275.3,-202.1]],"holes":[]},{"outer":[[435.7,-281.4],[520.0,-283.1],[520.0,-104.9],[379.9,-106.7],[375.8,-280.1]],"holes":[]},{"outer":[[347.2,146.7],[368.0,146.6],[380.3,53.6],[520.0,34.2],[520.0,400.0],[340.4,400.0],[341.3,387.9],[341.8,367.6],[343.9,162.3],[344.1,155.1],[347.1,152.0]],"holes":[]},{"outer":[[326.3,332.9],[325.7,400.0],[110.9,400.0],[111.4,149.0],[121.7,149.0],[121.8,146.0],[329.4,146.4],[327.3,227.4]],"holes":[]}];
+const LAND_REF = [{"outer":[[520.0,-380.0],[520.0,-283.1],[435.7,-281.4],[375.8,-280.1],[379.9,-106.7],[520.0,-104.9],[520.0,-20.8],[518.7,-81.5],[515.4,-84.0],[284.6,-86.9],[232.7,-86.6],[232.5,-97.5],[233.9,-97.5],[221.4,-150.8],[216.6,-237.3],[43.7,-230.9],[43.9,-213.9],[-26.0,-212.1],[-26.4,-228.8],[-269.5,-223.6],[-269.3,-214.4],[-276.5,-212.0],[-275.4,-208.8],[-275.3,-202.1],[-276.1,-198.7],[-269.1,-196.5],[-268.6,-186.6],[-244.2,-187.9],[-179.0,-189.4],[-106.4,-189.5],[114.8,-193.3],[117.4,-192.3],[124.6,-186.3],[129.4,-65.6],[40.1,-45.7],[25.0,-30.3],[22.1,-30.4],[22.2,-25.1],[-19.5,-24.3],[-54.9,-50.7],[-68.3,-53.4],[-68.4,-51.7],[-89.8,-53.8],[-100.7,-54.1],[-127.8,-53.2],[-137.2,-52.3],[-145.8,-50.8],[-194.4,-40.2],[-212.5,-35.5],[-249.3,-26.8],[-258.0,-26.0],[-295.4,-18.1],[-420.0,-30.5],[-420.0,-380.0]],"holes":[]},{"outer":[[520.0,22.0],[520.0,34.2],[380.3,53.6],[368.0,146.6],[347.2,146.7],[347.1,152.0],[344.1,155.1],[343.9,162.3],[341.8,367.6],[341.3,387.9],[340.4,400.0],[325.7,400.0],[326.3,332.9],[327.3,227.4],[329.4,146.4],[121.8,146.0],[121.7,149.0],[111.4,149.0],[110.9,400.0],[-420.0,400.0],[-420.0,35.9],[-338.5,49.3],[-317.7,51.0],[-260.0,54.3],[-138.0,62.4],[-111.5,64.1],[-88.9,64.8],[-52.3,64.0],[-24.2,46.7],[-21.3,46.5],[-17.3,42.1],[23.9,41.3],[24.0,45.8],[27.3,45.8],[44.9,62.3],[111.7,61.9],[111.4,127.6],[122.0,127.5],[122.0,131.8],[124.2,131.8],[124.2,130.4],[126.3,130.4],[126.3,131.9],[129.0,131.9],[129.0,130.5],[130.8,130.5],[130.8,131.9],[133.5,131.9],[133.5,130.6],[135.2,130.6],[135.2,132.0],[138.1,132.0],[138.1,130.6],[139.8,130.6],[139.8,132.0],[142.8,132.0],[142.8,130.7],[144.3,130.7],[144.3,132.0],[147.4,132.0],[147.4,130.7],[148.9,130.7],[148.9,132.1],[151.6,132.1],[151.6,137.3],[335.4,137.6],[335.5,122.9],[328.8,122.9],[328.7,125.2],[324.4,125.2],[324.5,122.8],[310.0,122.6],[310.0,69.6],[242.4,70.0],[242.2,60.7],[308.7,60.4],[335.1,61.1],[335.6,52.0],[336.2,49.7],[337.3,48.1],[339.6,47.0]],"holes":[]}];
 
 // ---- dimensions (bridge frame; see the header for measured vs assumed) ----
 const UP = 12.0, UP_S = 11.4;             // upper deck top: span and north approach; south end
@@ -121,7 +136,7 @@ const LOOKS = {
   stone: [0xc9bda2, 0.9], window: [0x454c53, 0.6], steel: [0x5c3029, 0.7], underside: [0x4a3530, 0.8],
   asphalt: [0x4b4c4e, 0.95], concrete: [0xaaa69d, 0.9], marking: [0xe6e4dc, 0.8], rail: [0x3d4044, 0.6],
   timber: [0x5b4a3b, 0.95], fender: [0xd9b22c, 0.7], pole: [0x8b8f93, 0.6], lamp: [0xf1eee2, 0.5], water: [0x55788c, 0.6],
-  girder: [0x5a5e62, 0.7], flyrail: [0xc3c7ca, 0.5],
+  girder: [0x5a5e62, 0.7], flyrail: [0xc3c7ca, 0.5], land: [0x9a9c98, 1.0],
 };
 
 // the outline of the bridge itself (bridge frame)
@@ -609,8 +624,44 @@ export function buildLakeShoreDriveBridge({ THREE, origin = LAKE_SHORE_DRIVE_BRI
     vbox("concrete", x, z, 0, yc - 0.4, 0.9, 0.9, Math.atan2(dx, dz));
   }
 
-  // ---------- preview water ----------
-  if (previewWater) box("water", -140, 140, W0 + 0.12, W0 + 0.14, -FACE, FACE);
+  /*
+   * ---------- preview water (v3): OSM's water at waterY, the land between at grade, bank walls (REF metres) ----------
+   * For stills and the GLB, not the map. WATER_REF and LAND_REF tile WATER_BOX. Bank walls rise from the water to the
+   * land, set 5 cm back (toward the land) so they hide inside the piers' river faces; a skirt runs round the box's edge
+   * from SKIRT up to whichever surface meets it there.
+   */
+  if (previewWater) {
+    const LAND_Y = -0.05, SKIRT = W0 - 4.5, tris = { water: [], land: [], concrete: [] };
+    // both ends of the edge pq on the same side of WATER_BOX
+    const onBox = (p, q) => [0, 2].some((k) => Math.abs(p[0] - WATER_BOX[k]) < 0.05 && Math.abs(q[0] - WATER_BOX[k]) < 0.05)
+      || [1, 3].some((k) => Math.abs(p[1] - WATER_BOX[k]) < 0.05 && Math.abs(q[1] - WATER_BOX[k]) < 0.05);
+    // a flat region ({ outer, holes } of [x, z]) at height y, each triangle wound to face up
+    const flat = (list, { outer, holes }, y) => {
+      const V = (r) => r.map(([x, z]) => new THREE.Vector2(x, z)), all = [outer, ...holes].flat();
+      for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(V(outer), holes.map(V))) {
+        const [A, Bp, Cp] = [all[i], all[j], all[k]];
+        const up = (Bp[1] - A[1]) * (Cp[0] - A[0]) - (Bp[0] - A[0]) * (Cp[1] - A[1]) > 0;
+        for (const P of up ? [A, Bp, Cp] : [A, Cp, Bp]) list.push(P[0], y, P[1]);
+      }
+    };
+    // a wall along the edge pq from y0 to y1, facing the edge's left (faceLeft) or right, moved `back` metres to its right
+    const wall = (p, q, y0, y1, faceLeft, back = 0) => {
+      const dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1, ox = (dz / l) * back, oz = (-dx / l) * back;
+      const a = [p[0] + ox, y0, p[1] + oz], b = [q[0] + ox, y0, q[1] + oz], c = [q[0] + ox, y1, q[1] + oz], d = [p[0] + ox, y1, p[1] + oz];
+      for (const P of faceLeft ? [a, b, c, a, c, d] : [a, c, b, a, d, c]) tris.concrete.push(...P);
+    };
+    // each ring's edges: the water's are banks (facing the water, on their left) or, on the box's edge, skirt; the land's
+    // only skirt
+    const edges = (rings, fn) => { for (const r of rings) for (const ring of [r.outer, ...r.holes]) ring.forEach((p, i) => fn(p, ring[(i + 1) % ring.length])); };
+    edges(WATER_REF, (p, q) => (onBox(p, q) ? wall(p, q, SKIRT, W0, false) : wall(p, q, W0, LAND_Y, true, 0.05)));
+    edges(LAND_REF, (p, q) => { if (onBox(p, q)) wall(p, q, SKIRT, LAND_Y, false); });
+    WATER_REF.forEach((r) => flat(tris.water, r, W0));
+    LAND_REF.forEach((r) => flat(tris.land, r, LAND_Y));
+    for (const [m, arr] of Object.entries(tris)) {
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(arr, 3));
+      (parts2[m] ||= []).push(g);
+    }
+  }
 
   // ---------- assemble ----------
   const inner = new THREE.Group(); inner.name = "lake-shore-drive-bridge-frame";

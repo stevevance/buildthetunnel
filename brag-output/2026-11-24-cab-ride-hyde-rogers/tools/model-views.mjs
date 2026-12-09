@@ -7,6 +7,7 @@
  *   module    path from the project root, e.g. assets/soldier-field.js
  *   builder   its exported builder, called as builder({ THREE, origin, ...opts }), e.g. buildSoldierField
  *   --centre  the module's exported [lon, lat] to build round, so the model sits near (0, 0, 0)
+ *   --ground  the plain ground's height (default -0.05); lower it for a model that draws water below grade
  *   view      name=cx,cy,cz@lx,ly,lz[@fov]   camera at (cx, cy, cz) looking at (lx, ly, lz), local metres (x east,
  *             y up, z south); or name=frame:dx,dy,dz   from that direction, framed on the model's bounding box
  *
@@ -25,7 +26,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const args = process.argv.slice(2);
 const take = (flag) => { const i = args.indexOf(flag); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
-const centre = take("--centre"), opts = JSON.parse(take("--opts") || "{}");
+const centre = take("--centre"), opts = JSON.parse(take("--opts") || "{}"), groundY = +(take("--ground") ?? -0.05);
 const [outDir, module, fn, ...views] = args;
 if (!views.length) { console.error("usage: node tools/model-views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ..."); process.exit(1); }
 fs.mkdirSync(outDir, { recursive: true });
@@ -45,7 +46,7 @@ page.on("console", (m) => { if (m.type() === "error") console.error("console:", 
 try {
   await page.goto(`http://127.0.0.1:${server.address().port}/tools/model-views.html`, { waitUntil: "load" });
   await page.waitForFunction(() => window.ready, { timeout: 60000 });
-  const box = await page.evaluate((m, f, c, o) => window.build(m, f, c, o), module, fn, centre, opts);
+  const box = await page.evaluate((m, f, c, o, gy) => window.build(m, f, c, o, gy), module, fn, centre, opts, groundY);
   console.log("bounding box", JSON.stringify(box));
   for (const spec of views) {
     const [name, rest] = spec.split("=");
