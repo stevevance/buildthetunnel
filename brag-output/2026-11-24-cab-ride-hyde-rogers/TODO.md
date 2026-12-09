@@ -132,6 +132,15 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 |---|---|---|
 | 1 | "there is a weird beige wall here ... at mccormick place station" (Steven, 2026-12-06, v13 at 1:27, screenshot: a flat beige wall closing the station's far end across both tracks, under the lit ceiling). | Done (2026-12-06): the Grand Concourse's lower walls in `assets/mccormick-place.js` (ground to its floor, open only over the Metra tracks) stood across the CrossTowner's station; they're now drawn only with `base` (the film passes `base: false`). Checked in stills at 84, 86.5, 87.5 and 89 s: the platforms run through as in v12. In the v13 1080 render. |
 
+## For the next render (notes passed on 2026-12-09)
+
+| # | Change | Status |
+|---|--------|--------|
+| 1 | Some South Side stations still dwell 60 s; tighten them to 30 s. | Open |
+| 2 | Clybourn announces transfers to the X2 and X3, the routes that branch off onto the UP-NW. | Open |
+| 3 | Howard/Clark announces connections to the Red, Purple and Yellow lines. | Open |
+| 4 | If possible, remove the overhead catenary north of Division/Elston. Current thinking: CrossTowners run under wire on the Metra Electric and through the tunnel, but on battery on the UP-N and UP-NW. | Open |
+
 ## Later
 
 - Done: a second train, the CrossTowner double-decker (`assets/kiss-train/`, from `assets/Caltrain-KISS-project.zip`),
