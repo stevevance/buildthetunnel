@@ -137,6 +137,14 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 - Done: a second train, the CrossTowner double-decker (`assets/kiss-train/`, from `assets/Caltrain-KISS-project.zip`),
   four cars, redesigned; it is the train seen on the UP North, the Metra Electric and in the tunnel (see NOTES).
 - Done: Bally's Chicago replaced with the model in `assets/Ballys-Chicago-Project.zip` (`assets/ballys-resort/`).
+- Fix the flicker (z-fighting) that `tools/scene-lint.mjs --only flicker --confirm-flicker` confirms (2026-12-08: 146 of
+  371 overlapping pairs showed it in pictures, about 9 minutes to run). Biggest first: two textured surfaces over about
+  1,800 m² at Randolph/Clinton and Rogers Park; McCormick Place's lit ceiling panels against the ceiling (about 560 m²);
+  a 100 m² overlap at Chicago/Halsted; stair treads against their concrete frames at several stations. Re-run the check
+  after each fix. Caveat: hiding an object for the comparison pictures also hides its shadow, so a few may be false
+  alarms; check each in a still before changing it.
+- The scene checker's smaller leftovers (2026-12-08): the Division/Elston name signs flagged as flush (11, not seen in
+  stills) and edge contacts on the Taylor/Clinton and Division/Elston hung signs (3).
 
 ## Modeling wishlist
 
