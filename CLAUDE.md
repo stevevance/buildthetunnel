@@ -2,14 +2,15 @@
 
 ## Live site
 
-The site is hosted on GitHub Pages with the custom domain `tunnel.stevevance.net`
-(the `CNAME` file at the repo root; DNS is a CNAME record at DreamHost pointing to
-`stevevance.github.io`):
+The site is hosted on GitHub Pages with the custom domain `explore.buildthetunnelchicago.org`
+(the `CNAME` file at the repo root). Scott owns `buildthetunnelchicago.org`; its DNS is at
+WordPress.com, where an `explore` CNAME record points to `stevevance.github.io`:
 
-- **Base URL:** https://tunnel.stevevance.net/
-- **Trip planner:** https://tunnel.stevevance.net/planner/
+- **Base URL:** https://explore.buildthetunnelchicago.org/
+- **Trip planner:** https://explore.buildthetunnelchicago.org/planner/
 
-The old address, https://stevevance.github.io/buildthetunnel/, redirects to it.
+The old addresses redirect to it: https://tunnel.stevevance.net/ (a DreamHost redirect,
+since 2026-12-09) and https://stevevance.github.io/buildthetunnel/.
 Do **not** use `buildthetunnel.com` — that domain is not configured for this site.
 
 ## Deploys
@@ -54,7 +55,7 @@ copy. Add `--json | jq '.[0].results'` to get clean result rows.
 
 ## Cab ride page (cabride/)
 
-https://tunnel.stevevance.net/cabride/ plays the whole Woodlawn to Rogers Park cab ride
+https://explore.buildthetunnelchicago.org/cabride/ plays the whole Woodlawn to Rogers Park cab ride
 (`brag-output/2026-11-24-cab-ride-hyde-rogers/`, rendered with `--web`) with the story cards, a chapter list, a
 MapLibre map that follows the train, and captions beside the video; at the top of the hero shot over Chicago/Halsted
 the video pauses into a 360° view (Photo Sphere Viewer, tiled cube maps in `cabride/pano/`) with hotspots from

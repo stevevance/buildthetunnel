@@ -20,7 +20,7 @@ const ROOT = path.join(__dirname, "..");
 const DATA = path.join(ROOT, "planner", "data");
 const SLICE = "0800";
 const TOP_N = 4;
-const SITE = "https://tunnel.stevevance.net/";
+const SITE = "https://explore.buildthetunnelchicago.org/";
 
 /* ---- popularity, from D1 ------------------------------------------------- */
 // A station pair counts as predefined if it was ever planned from a predefined
@@ -519,7 +519,7 @@ ${routes.map((r, i) => routeCard(r, i + 1)).join("\n\n")}
   </footer>
 </main>
 <!-- Cloudflare Web Analytics -->
-<script type="module" src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "998e0617479743128964a1b458776630"}'></script>
+<script type="module" src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d751782bcb407ba21711f40e685b08"}'></script>
 <!-- End Cloudflare Web Analytics -->
 </body></html>
 `;

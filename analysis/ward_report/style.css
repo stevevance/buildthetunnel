@@ -12,7 +12,7 @@
   size: letter;
   margin: 0.5in 0.6in 0.6in 0.6in;
   @bottom-left {
-    content: "Prepared by Build the Tunnel, tunnel.stevevance.net";
+    content: "Prepared by Build the Tunnel, explore.buildthetunnelchicago.org";
     font: 7.5pt "Helvetica Neue", Helvetica, Arial, sans-serif; color: #74726c;
   }
   @bottom-right {

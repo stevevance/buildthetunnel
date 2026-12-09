@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tunnel.stevevance.net/sitemap.xml
+Sitemap: https://explore.buildthetunnelchicago.org/sitemap.xml

@@ -1,4 +1,4 @@
-// Settings for the cab ride page (tunnel.stevevance.net/cabride/).
+// Settings for the cab ride page (explore.buildthetunnelchicago.org/cabride/).
 
 // Where the video comes from: R2, through the buildthetunnel-media Worker (media-worker/), which answers Range requests
 // so the video streams and seeks. That holds on a local server too, so testing shows what visitors get. Add ?local to
@@ -28,7 +28,7 @@ export function videoSource() {
 // Play stats (app.js stat()): small events to the planner's Worker (worker/, POST /play), kept in D1's cabride_events.
 // Only the live site sends them to the live Worker; a local server sends them to `wrangler dev` (port 8787), for
 // testing, and anywhere else (the ngrok tunnel) sends none, so tests stay out of the live numbers.
-export const STATS_URL = location.hostname === "tunnel.stevevance.net" ? "https://buildthetunnel-planner.buildthetunnel.workers.dev/play"
+export const STATS_URL = location.hostname === "explore.buildthetunnelchicago.org" ? "https://buildthetunnel-planner.buildthetunnel.workers.dev/play"
   : /^(localhost|127\.0\.0\.1)$/.test(location.hostname) ? "http://127.0.0.1:8787/play" : null;
 
 // The map: OpenFreeMap's vector tiles (no key), and how close it follows the train.

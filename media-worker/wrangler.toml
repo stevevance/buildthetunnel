@@ -1,4 +1,4 @@
-# Serves the cab ride page's videos (tunnel.stevevance.net/cabride/) from R2. Deploy from this folder: npx wrangler deploy
+# Serves the cab ride page's videos (explore.buildthetunnelchicago.org/cabride/) from R2. Deploy from this folder: npx wrangler deploy
 name = "buildthetunnel-media"
 main = "src/index.js"
 compatibility_date = "2026-11-01"

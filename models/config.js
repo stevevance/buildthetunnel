@@ -1,4 +1,4 @@
-// Settings for the models gallery (tunnel.stevevance.net/models/).
+// Settings for the models gallery (explore.buildthetunnelchicago.org/models/).
 
 // Where the GLB files come from: R2 (bucket cabride-media, under models/), through the buildthetunnel-media Worker
 // (media-worker/), as the cab ride page's video does. They're too big for git (about 90 MB together). Add ?local to the

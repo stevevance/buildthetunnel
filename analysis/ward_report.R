@@ -575,9 +575,9 @@ method <- paste0(
   '<li>The scenario adds CrossTowner to today\'s service; it does not cut or restructure existing Metra, CTA or Pace service. The planner\'s matrix also includes the Red Line Extension, which is under construction.</li>',
   '<li>No fares, crowding or reliability. Medians hide a rider\'s worst and best days. Jobs are 2023 Illinois counts of jobs covered by unemployment insurance.</li>',
   '<li>Block-group centers stand in for every home in the block group, so a resident\'s own walk can be shorter or longer.</li></ul>',
-  '<p><strong>Sources.</strong> U.S. Census Bureau 2020 block-group population centers; City of Chicago 2023 ward boundaries; CTA, Metra and Pace GTFS; the CrossTowner scenario GTFS; LEHD LODES 2023; OpenStreetMap. Full method: tunnel.stevevance.net/methodology.html and analysis/METHODOLOGY.md in the project\'s repository.</p>'
+  '<p><strong>Sources.</strong> U.S. Census Bureau 2020 block-group population centers; City of Chicago 2023 ward boundaries; CTA, Metra and Pace GTFS; the CrossTowner scenario GTFS; LEHD LODES 2023; OpenStreetMap. Full method: explore.buildthetunnelchicago.org/methodology.html and analysis/METHODOLOGY.md in the project\'s repository.</p>'
 )
-credit <- sprintf("CrossTowner is Star:Line Chicago's regional rail plan; the routes and stations modeled here follow Scott's skeletons for it. Prepared by Build the Tunnel, tunnel.stevevance.net. Draft generated %s by analysis/ward_report.R.",
+credit <- sprintf("CrossTowner is Star:Line Chicago's regional rail plan; the routes and stations modeled here follow Scott's skeletons for it. Prepared by Build the Tunnel, explore.buildthetunnelchicago.org. Draft generated %s by analysis/ward_report.R.",
                   long_date(Sys.Date()))
 
 fill <- list(

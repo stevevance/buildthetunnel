@@ -2,7 +2,7 @@
 #
 # Only the files listed under "Assemble the public site" are published. The
 # rest of the repo (CLAUDE.md, README.md, analysis/, docs/, newsletter/,
-# worker/, ...) stays in the repo but is not served at tunnel.stevevance.net.
+# worker/, ...) stays in the repo but is not served at explore.buildthetunnelchicago.org.
 # To publish a new top-level file or folder, add it to that list.
 name: Deploy site to GitHub Pages
 
