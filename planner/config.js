@@ -84,6 +84,12 @@ window.PLANNER_CONFIG = {
       blurb: "Evanston to a show at the Salt Shed in one seat, a short walk from CrossTowner's new Division/Elston stop.",
       from: { label: "Main St. (Evanston)", lat: 42.0333, lon: -87.68 },
       to:   { label: "The Salt Shed, 1357 N Elston Ave", lat: 41.906708, lon: -87.659242 }   /* OSM way 210307434's centroid */
+    },
+    {
+      title: "Elmwood Park to Chicago State University",
+      blurb: "West suburbs to campus: the X3 runs from Union Station straight to CSU's 95th St. stop, no buses down the South Side.",
+      from: { label: "Elmwood Park - Conti Cir", lat: 41.9265, lon: -87.8201 },
+      to:   { label: "Chicago State University (95th St.)", lat: 41.7219, lon: -87.6039 }
     }
   ],
 

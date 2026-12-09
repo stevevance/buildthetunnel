@@ -109,7 +109,10 @@
   // station that actually serves them, so the trip routes. Matched on the result
   // label; returns a possibly-rewritten {lat,lon,label}. O'Hare is handled
   // separately (see OHARE below) — it needs a per-terminal choice, not a snap.
-  var GEOCODE_SNAP = [];
+  var GEOCODE_SNAP = [
+    // The campus centroid is ~0.6 mi from the 95th St. stop, past the walk cap.
+    { test: /chicago state univ/i, lat: 41.721509, lon: -87.60393, label: "Chicago State University (95th St.)" }
+  ];
   function snapGeocode(ep) {
     if (!ep || !ep.label) return ep;
     for (var i = 0; i < GEOCODE_SNAP.length; i++) {
