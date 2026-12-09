@@ -33,6 +33,7 @@ PAGE = os.path.join(ROOT, "cabride")
 # label circle's edge (on the platform, not on the floor at its feet).
 VIEWS = {
     "hero": {"dir": "pano/chicago-halsted-hero", "reach": 6000, "near": 3000, "label": 4500, "yaw_step": 3, "pitch_step": 2, "pitch_from": -86},
+    "erie": {"dir": "pano/chicago-halsted-erie", "reach": 2500, "near": 1200, "label": 1800, "yaw_step": 4, "pitch_step": 1, "pitch_from": -80},
     "platform": {"dir": "pano/chicago-halsted-platform", "reach": 700, "near": 300, "label": 450, "yaw_step": 5, "pitch_step": 0.5, "pitch_from": -20},
 }
 

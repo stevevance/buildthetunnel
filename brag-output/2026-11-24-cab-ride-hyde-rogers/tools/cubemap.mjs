@@ -8,6 +8,8 @@
  *
  *   --at camera     from the shot's own camera (the default): the paused frame and the 360 view then match exactly
  *   --at d,side,up  from `side` metres right of the line `d` metres along it, `up` metres above the track bed (as at())
+ *   --at ll:lon,lat,up  from a point on the map, `up` metres above the ground
+ *   --face lon,lat,y  open the view facing that point (`y` metres above the ground) instead of the way the shot looks
  *   --targets       a JSON list of places, [{ id, name, lon, lat, y }] (y: metres above the ground to point at), for
  *                   which meta.json gets each one's yaw and pitch from the camera (degrees; yaw clockwise from north)
  *   --tiles n       each face as an n x n grid of tiles (tiles/<size>/<face>_<col>_<row>.jpg) plus a small whole face
@@ -39,7 +41,9 @@ if (!outDir || outDir.startsWith("--") || !Number.isFinite(t) || !Number.isFinit
   console.error("usage: node tools/cubemap.mjs <out-dir> --t <s> --shot <i> [--at camera | --at d,side,up] [--size 2048] [--targets file.json]");
   process.exit(1);
 }
-const pos = atArg === "camera" ? null : atArg.split(",").map(Number);
+const pos = atArg === "camera" ? null : atArg.startsWith("ll:") ? (([lon, lat, up]) => ({ lon, lat, up }))(atArg.slice(3).split(",").map(Number))
+  : atArg.split(",").map(Number);
+const faceArg = arg("face", null), face = faceArg ? faceArg.split(",").map(Number) : null;
 fs.mkdirSync(outDir, { recursive: true });
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png",
@@ -52,12 +56,12 @@ const server = http.createServer((req, res) => {
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 0,
-  args: ["--ignore-gpu-blocklist", ...(process.platform === "darwin" ? ["--use-angle=metal"] : [])] });
+  args: ["--ignore-gpu-blocklist", ...(process.platform === "darwin" ? ["--use-angle=metal"] : []), ...(process.env.CHROME_ARGS || "").split(" ").filter(Boolean)] });
 let failed = false;
 try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => { console.error("page error:", e.message); failed = true; });
-  await page.goto(`http://127.0.0.1:${server.address().port}/index.html?size=1280x720&web`, { waitUntil: "load" });
+  await page.goto(`http://127.0.0.1:${server.address().port}/index.html?size=1280x720&web${process.env.PARAMS ? "&" + process.env.PARAMS : ""}`, { waitUntil: "load" });
   await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
   const save = (name, url) => { fs.writeFileSync(path.join(outDir, name), Buffer.from(url.split(",")[1], "base64")); console.log(path.join(outDir, name)); };
   const FACES = ["front", "right", "back", "left", "top", "bottom"];
@@ -94,6 +98,10 @@ try {
 
   // each target's direction from the camera, in local metres (x east, z south), as the film projects lon/lat
   const [lon0, lat0] = r.at.lonlat, KX = 111320 * Math.cos(lat0 * Math.PI / 180), KY = 111070;
+  if (face) {                                     // open facing --face rather than the way the shot looks
+    const dx = (face[0] - lon0) * KX, dz = (lat0 - face[1]) * KY;
+    r.look = { ...r.look, yaw: +((Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360).toFixed(1), pitch: +(Math.atan2((face[2] ?? 0) - r.at.y, Math.hypot(dx, dz)) * 180 / Math.PI).toFixed(1) };
+  }
   const targets = targetsFile ? JSON.parse(fs.readFileSync(targetsFile, "utf8")).map((p) => {
     const dx = (p.lon - lon0) * KX, dz = (lat0 - p.lat) * KY, dist = Math.hypot(dx, dz);
     return { ...p, yaw: +((Math.atan2(dx, -dz) * 180 / Math.PI + 360) % 360).toFixed(2), pitch: +(Math.atan2((p.y ?? 0) - r.at.y, dist) * 180 / Math.PI).toFixed(2), dist: Math.round(dist) };

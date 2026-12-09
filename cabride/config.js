@@ -14,7 +14,7 @@ const NARROW = "(max-width: 899.98px), (max-height: 540px)";
 
 // The 360 views' images (the small whole faces in base/ and the tiles) are on R2 too, under a version that changes with
 // every render (so no cache serves an old one); each view's meta.json stays here with the page.
-export const PANO_VERSION = "v5";
+export const PANO_VERSION = "v6";
 export function panoImages(dir) {
   return new URLSearchParams(location.search).has("local") ? dir : `${MEDIA_BASE}pano/${PANO_VERSION}/${dir.replace(/^pano\//, "")}`;
 }
@@ -36,10 +36,11 @@ export const MAP_STYLE = "https://tiles.openfreemap.org/styles/positron";
 export const FOLLOW_ZOOM = { cab: 15, air: 13.5 }; // in the cab; in a shot from outside (air > 0.5)
 
 // The 360 views. top: the highest the top edge of the view may go, in degrees above the horizon.
-// cone: how far the view cone on the map reaches, in meters.
+// cone: how far the view cone on the map reaches, in meters. go: the button that switches to it.
 export const PANOS = {
-  hero: { dir: "pano/chicago-halsted-hero/", label: "380 m above Chicago/Halsted", top: 25, cone: 4000 },
-  platform: { dir: "pano/chicago-halsted-platform/", label: "On the Chicago/Halsted platform", top: 35, cone: 450 },
+  hero: { dir: "pano/chicago-halsted-hero/", label: "380 m above Chicago/Halsted", top: 25, cone: 4000, go: "Back up above" },
+  erie: { dir: "pano/chicago-halsted-erie/", label: "120 m above Halsted and Erie", top: 30, cone: 1500, go: "Over Halsted & Erie" },
+  platform: { dir: "pano/chicago-halsted-platform/", label: "On the Chicago/Halsted platform", top: 35, cone: 450, go: "Down to the platform" },
 };
 // Phones and tablets (a touch screen as the main pointer) load only the 360 views' smallest tiles: the 4096 and 8192 px
 // levels can be too much for a mobile browser's memory. They're told the page is best on a desktop.

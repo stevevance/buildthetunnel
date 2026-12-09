@@ -6,6 +6,9 @@
 # The times and the platform's position come from the film itself (tools/stills.mjs info:), so they follow its timing:
 #   hero:     from the hero shot's own camera at the page's pause, a quarter second before the top of its pull-up
 #             (app.js PAUSE_AT, film.hero.pullTo - 0.25; 222.11 s on 2026-11-28), 380 m up
+#   erie:     120 m above Halsted and Erie (Steven, 2026-12-08: "another camera spot ... above the halsted/erie
+#             intersection. this way the user can better see the station and the portal"), at the hero's time, facing
+#             between the station and the north portal
 #   platform: on the platform beside the middle of the train's last car (7.3 m left of the line, eye height), 0.7 s after
 #             the train stops at Chicago/Halsted, as v9's was (2026-11-28: d 15393, 209.56 s)
 # Run from the film's folder: tools/web-panos.sh  (about 5 minutes on the Mac)
@@ -20,10 +23,14 @@ read -r HERO_T PLAT_T PLAT_D <<< "$(node -e '
   if (!s || !a) throw new Error("no " + ch + " in the film");
   console.log((i.pullTo - 0.25).toFixed(2), (a.t + 0.7).toFixed(2), Math.round(s.stop + tr.nose - tr.length + tr.cars.at(-1) / 2));' "$info")"
 echo "hero at $HERO_T s; platform at $PLAT_T s, d $PLAT_D"
-for view in hero platform; do
+for view in hero erie platform; do
   out="$PAGE/pano/chicago-halsted-$view"
   rm -rf "$out"
-  if [ "$view" = hero ]; then args=(--t "$HERO_T" --shot 2); else args=(--t "$PLAT_T" --shot 2 --at "$PLAT_D,-7.3,2.7"); fi   # (on the west platform: the X1 keeps left)
+  case $view in
+    hero) args=(--t "$HERO_T" --shot 2) ;;
+    erie) args=(--t "$HERO_T" --shot 2 --at ll:-87.64767,41.8939,120 --face -87.6462,41.8948,0) ;;
+    platform) args=(--t "$PLAT_T" --shot 2 --at "$PLAT_D,-7.3,2.7") ;;   # (on the west platform: the X1 keeps left)
+  esac   # (on the west platform: the X1 keeps left)
   for level in "2048 2" "4096 4" "8192 8"; do
     read -r size tiles <<< "$level"
     node tools/cubemap.mjs "$out" "${args[@]}" --size "$size" --tiles "$tiles" --ss 2 --targets "$PAGE/data/places.json" | grep -E "tiles in"

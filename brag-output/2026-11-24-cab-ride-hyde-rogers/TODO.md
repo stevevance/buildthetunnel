@@ -208,7 +208,9 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
   the CREATE rail projects (Forest Hill Flyover `forest-hill-flyover.js`, 71st St GS19 `gs19-71st-street.js`, Rock Island
   Connection `rock-island-connection.js`, Archer Ave GS9 `archer-gs9.js`), 400 Lake Shore (`lake-shore-400.js`), DuSable
   Park (`dusable-park.js`), the Lake Shore Drive bridge (`lake-shore-drive-bridge.js`), the Chicago Fire stadium at The 78
-  (`fire-stadium-78.js`; in the film since the river shot), the Griffin MSI (`griffin-msi.js`) and its South Portico (`griffin-msi-south-entrance.js`).
+  (`fire-stadium-78.js`; in the film since the river shot), the Griffin MSI (`griffin-msi.js`) and its South Portico (`griffin-msi-south-entrance.js`),
+  and Hub32 with the Kedzie Green Line station (`hub32-kedzie.js`, v3, 2026-12-08; Steven: "the hub/kedzie model is good";
+  sent to the models session for the Development Map; not in the film yet, only the 360 view would see it).
 - 4160-4162 S Lake Park Ave (`lake-park-4160.js`, v2 facade): modeled 2026-12-02, standalone; not in the gallery (Steven,
   2026-12-04).
 - RLE 103rd (2026-12-04, from the RLE 360 modeling session): the stationhouse moved 3.9 m east, out of S Eggleston Ave, and

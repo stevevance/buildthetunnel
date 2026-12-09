@@ -88,11 +88,13 @@ a { color: var(--crcl-dark); }
 .psv:focus-visible { outline: 3px solid var(--gain); outline-offset: -3px; }
 .pano-bar { position: absolute; top: 10px; left: 10px; right: 10px; z-index: 20; display: flex; flex-wrap: wrap; gap: 6px; pointer-events: none; }
 .pano-bar > * { pointer-events: auto; }
+.pano-views { display: contents; }
 .pano-btn {
   background: rgba(8, 14, 18, .78); color: #fff; border: 1px solid rgba(255, 255, 255, .4);
   font-weight: 600; backdrop-filter: blur(4px);
 }
 .pano-btn:hover, .pano-btn:focus { background: rgba(8, 14, 18, .94); color: #fff; border-color: #fff; }
+.pano-btn .btn-icon { vertical-align: -2px; margin-right: .35em; }
 .pano-btn-primary { background: var(--crcl); border-color: rgba(255, 255, 255, .6); }
 .pano-btn-primary:hover, .pano-btn-primary:focus { background: var(--crcl-dark); }
 .pano-loading {

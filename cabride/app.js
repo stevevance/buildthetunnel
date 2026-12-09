@@ -27,13 +27,13 @@ new ResizeObserver(() => document.documentElement.style.setProperty("--hdr", `${
 /* ---------- data ---------- */
 let film, story, track, route, places, chapters, META, mapStyle;
 try {
-  let hero, platform;
-  [film, story, track, route, places, hero, platform, mapStyle, chapters] = await Promise.all([
+  let hero, erie, platform;
+  [film, story, track, route, places, hero, erie, platform, mapStyle, chapters] = await Promise.all([
     getJSON("data/film.json"), getJSON("data/story.json"), getJSON("data/track.json"), getJSON("data/route.geojson"),
-    getJSON("data/places.json"), getJSON(PANOS.hero.dir + "meta.json"), getJSON(PANOS.platform.dir + "meta.json"),
+    getJSON("data/places.json"), getJSON(PANOS.hero.dir + "meta.json"), getJSON(PANOS.erie.dir + "meta.json"), getJSON(PANOS.platform.dir + "meta.json"),
     getJSON(MAP_STYLE), getJSON("data/chapters.json").then((d) => d.chapters, () => []),   // (the list works without them)
   ]);
-  META = { hero, platform };
+  META = { hero, erie, platform };
 } catch (err) {
   $("cards-empty").textContent = "Sorry, the ride's data didn't load. Try reloading the page.";
   throw err;
@@ -70,7 +70,7 @@ const S = {
   lastPlayT: null,  // film time at the previous tick during play, to catch the crossing of PAUSE_AT
   mode: "video",    // "video" or "pano"
   follow: true,     // the map follows the train
-  pano: null,       // which 360 view is loaded: "hero" or "platform"
+  pano: null,       // which 360 view is loaded: "hero", "erie" or "platform"
   place: null,      // the chosen place's id
 };
 
@@ -517,6 +517,7 @@ map.on("load", () => {
   map.addLayer({ id: "pano-at", type: "circle", source: "cone", filter: ["==", ["geometry-type"], "Point"],
     paint: { "circle-radius": 5.5, "circle-color": "#ffffff", "circle-stroke-color": "#0b7285", "circle-stroke-width": 3 } });
   mapReady = true;
+  if (S.mode === "pano" && S.pano) { drawCone(); fitMapToPano(); }   // (a permalink opened the 360 view before the map was ready)
   // on a phone the full credit line would cover a fifth of the map strip: start it folded behind its (i) button
   if (narrow.matches) map.getContainer().querySelector(".maplibregl-ctrl-attrib")?.classList.remove("maplibregl-compact-show");
 });
@@ -716,7 +717,7 @@ function setHotspots(key) {
     li.append(b);
     list.append(li);
   }
-  $("hotspots-h").textContent = key === "hero" ? "What you can see from up here" : "What you can reach from the platform";
+  $("hotspots-h").textContent = key === "platform" ? "What you can reach from the platform" : "What you can see from up here";
   markPlaces();
 }
 
@@ -819,16 +820,32 @@ async function showPano(key, { animate = false } = {}) {
     });
     if (ok === false) return;
     S.pano = key;
+    setHash(HASH[key]);
     rangePlugin.setVerticalRange([-Math.PI / 2, rad(PANOS[key].top)]);
     setHotspots(key);
   }
-  $("pano-switch").textContent = key === "hero" ? "Down to the platform" : "Back up above";
+  // a button for each of the other views
+  $("pano-views").replaceChildren(...Object.keys(PANOS).filter((k) => k !== key).map((k) => {
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "btn btn-sm pano-btn"; b.textContent = PANOS[k].go;
+    b.addEventListener("click", () => {
+      if (k !== "hero") stat(k, null, { once: true });
+      if (viewer && S.mode === "pano") showPano(k, { animate: true });
+    });
+    return b;
+  }));
   drawCone();
   fitMapToPano();
 }
 
-async function open360() {
-  if (S.mode === "pano") return;
+// Each view has a permalink: #360 (the hero), #360-erie, #360-platform. The address follows the view shown, and the page
+// opens straight into the view its address names.
+const HASH = { hero: "#360", erie: "#360-erie", platform: "#360-platform" };
+const viewOfHash = (h) => Object.keys(HASH).find((k) => HASH[k] === h) || null;
+const setHash = (h) => history.replaceState(null, "", location.pathname + location.search + h);
+
+async function open360(key = "hero") {
+  if (S.mode === "pano") return showPano(key, { animate: true });
   S.mode = "pano";
   hideEnd();
   if (!video.paused) video.pause();
@@ -841,7 +858,7 @@ async function open360() {
   try {
     await ensureViewer();
     if (S.mode !== "pano") return;
-    await showPano("hero");
+    await showPano(key);
   } catch (err) {
     loading.textContent = "Sorry, the 360° view didn't load.";
     setTimeout(() => { loading.hidden = true; loading.textContent = "Loading the 360° view…"; close360({ play: false }); }, 2500);
@@ -854,14 +871,15 @@ async function open360() {
   $("hotspots").hidden = false;
   $("wards-switch").hidden = false;
   $("psv").focus({ preventScroll: true });
-  // fetch the platform's faces now, so the switch is quick
+  // fetch the other views' faces now, so a switch is quick
   // (with CORS, as the viewer will ask for them: a copy cached without it can't be used for a texture)
-  for (const src of Object.values(facePaths("platform"))) { const im = new Image(); im.crossOrigin = "anonymous"; im.src = src; }
+  for (const k of ["erie", "platform"]) for (const src of Object.values(facePaths(k))) { const im = new Image(); im.crossOrigin = "anonymous"; im.src = src; }
 }
 
 function close360({ play = true } = {}) {
   if (S.mode !== "pano") return;
   S.mode = "video";
+  setHash("");
   stage.classList.remove("is-pano");
   video.removeAttribute("inert");
   $("hotspots").hidden = true;
@@ -889,10 +907,6 @@ $("pano-back").addEventListener("click", () => {
   close360({ play: !atEnd });
   if (atEnd) showEnd();
 });
-$("pano-switch").addEventListener("click", () => {
-  if (S.pano === "hero") stat("platform", null, { once: true });
-  if (viewer && S.mode === "pano") showPano(S.pano === "hero" ? "platform" : "hero", { animate: true });
-});
 $("open360").addEventListener("click", () => {
   stat("jump360", "button");
   hideEnd();
@@ -901,6 +915,24 @@ $("open360").addEventListener("click", () => {
   open360();
 });
 $("open360").addEventListener("pointerenter", () => ensureViewer(), { once: true });
+// the view's permalink, to the clipboard
+$("pano-link").addEventListener("click", async () => {
+  const b = $("pano-link-label"), url = location.origin + location.pathname + HASH[S.pano || "hero"];
+  try { await navigator.clipboard.writeText(url); b.textContent = "Link copied"; }
+  catch { b.textContent = url; }
+  setTimeout(() => { b.textContent = "Copy link"; }, 2000);
+});
+// open the view an address names: on loading the page, or when the address changes
+function openFromHash() {
+  const key = viewOfHash(location.hash);
+  if (!key) return;
+  stat("jump360", "link");
+  hideEnd();
+  video.pause();
+  if (S.mode !== "pano") seekFilm(PAUSE_AT);
+  open360(key);
+}
+addEventListener("hashchange", openFromHash);
 
 // the view cone on the map: from the panorama's spot, the current yaw, as wide as the current field of view
 function conePolygon([lon0, lat0], yaw, hfov, meters) {
@@ -947,3 +979,4 @@ $("replay").addEventListener("click", () => {
 });
 
 updateStory(clipStart);
+openFromHash();

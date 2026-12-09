@@ -64,6 +64,7 @@ import { buildStation63rd, station63rdSite } from "./station-63rd.js";
 import { buildWoodlawnCentral, woodlawnCentralSite, WOODLAWN_CENTRAL_CENTRE } from "./woodlawn-central.js";
 import { buildLowLine, lowLineSite } from "./low-line.js";
 import { buildOhioFeeder, ohioFeederSite } from "./ohio-feeder.js";
+import { buildNorthPortal, northPortalSite } from "./north-portal.js";
 import { buildProject1901, project1901Site } from "./project-1901.js";
 import { buildDamenGreenLine, damenGreenLineSite } from "./damen-green-line.js";
 import { buildMalcolmXCollege, malcolmXCollegeSite } from "./malcolm-x-college.js";
@@ -82,7 +83,9 @@ import { buildMccormickPlace, mccormickPlaceSite } from "./mccormick-place.js";
 import { buildUnionStationChicago, unionStationChicagoSite } from "./union-station-chicago.js";
 import { buildMccormickSquare, mccormickSquareSite } from "./mccormick-square.js";
 import { buildOgilvie500WestMadison, ogilvie500WestMadisonSite } from "./ogilvie-500-west-madison.js";
+import { buildOgilvieEmbankment, ogilvieEmbankmentSite } from "./ogilvie-embankment.js";
 import { buildHowardClarkArea, howardClarkAreaSite } from "./howard-clark-area.js";
+import { buildChicagoHalstedArea, chicagoHalstedAreaSite } from "./chicago-halsted-area.js";
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -297,6 +300,7 @@ export function buildPlan(THREE, city, curves = CURVES) {
 // (tunnel.stevevance.net/cabride/), which shows them beside the video.
 export function createCabRide(THREE, city, out, width, height, mini = null, logos = null, captions = null, humans = null, art = null, opts = {}) {
   const WEB = !!opts.web, CARDS = opts.cards ?? !WEB, MINIMAP = opts.minimap ?? !WEB, CAPTIONS = opts.captions ?? !WEB;
+  const MEZZ = opts.mezz ?? true;                                   // Chicago/Halsted's mezzanine and station house (openStation's stair.mezz; Steven, 2026-12-08: "It is ready to go into the scene"); false brings back the elevator towers
   // Lake Michigan out to the horizon: the map tiles' water stops at the edges of the areas they cover, which left a
   // straight edge in the lake with bare ground beyond. One more piece of water, OSM's shore (assets/lake.js) closed
   // LAKE_OUT metres out in the lake; where it overlaps the tiles' water the two are the same colour at the same level.
@@ -371,12 +375,16 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const pdLL = (lon, lat) => planD({ x: (lon - city.origin[0]) * 111320 * Math.cos(city.origin[1] * Math.PI / 180), z: (city.origin[1] - lat) * 111070 });
   const E47 = pdLL(-87.591333, 41.80974), ECH = pdLL(-87.647364, 41.895754), EDIV = pdLL(-87.660335, 41.903426), ECLY = pdLL(...CLYBOURN);
   const EMB_ME = 5.3, EMB_DIV = 4.4, EMB_NORTH = 5.0;
+  // Where the UP's fill north from Ogilvie (assets/ogilvie-embankment.js) ends, near Fry and Sangamon: its bed is 5.73 m up
+  // there (2022 LiDAR), so north of Chicago/Halsted the line climbs to meet it at a steady grade (about 1.7%), then eases
+  // down to Division/Elston's 4.4 m (Steven, 2026-12-08: raise the film's fill rather than ramp the module's end down)
+  const OGE = pdLL(-87.65228, 41.89778), EMB_OGE = 5.73;
   const ESAG0 = ECLY + 30, ESAG1 = ECLY + 580, ESAGM = (ESAG0 + ESAG1) / 2, EMB_SAG = 2.0;   // (the platforms end 24 m past ECLY; the Deering Bridge starts 591 m past)
   // 0 to 1 at a steady grade, easing in and out over the first and last quarter (its steepest: 4/3 of the average)
   const graded = (x) => { x = Math.min(Math.max(x, 0), 1); return x < 0.25 ? 8 / 3 * x * x : x > 0.75 ? 1 - 8 / 3 * (1 - x) ** 2 : 4 / 3 * (x - 0.125); };
   const EMB = (d) => d < (E47 + ECH) / 2
     ? EMB_ME * (1 - smooth((d - (E47 + 150)) / 750))
-    : EMB_DIV * smooth((d - (ECH + 130)) / (EDIV - 120 - (ECH + 130))) + (EMB_NORTH - EMB_DIV) * smooth((d - (EDIV + 300)) / (ECLY - 150 - (EDIV + 300)))
+    : EMB_OGE * graded((d - (ECH + 130)) / (OGE - (ECH + 130))) + (EMB_DIV - EMB_OGE) * smooth((d - OGE) / (EDIV - 120 - OGE)) + (EMB_NORTH - EMB_DIV) * smooth((d - (EDIV + 300)) / (ECLY - 150 - (EDIV + 300)))
       - EMB_SAG * (graded((d - ESAG0) / (ESAGM - ESAG0)) - graded((d - ESAGM) / (ESAG1 - ESAGM)));
   const profile = (d) => -DEPTH * smooth((d - RAMP1) / RAMP_LEN) * (1 - smooth((d - RAMP2) / RAMP_LEN))
     - DEEP * smooth((d - DEEP0 + DEEP_RUN) / DEEP_RUN) * (1 - smooth((d - DEEP1) / DEEP_RUN)) + EMB(d);
@@ -420,7 +428,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       for (let i = 0; i < n; i++) { let sum = 0; for (let j = -W; j <= W; j++) sum += a[Math.min(Math.max(i + j, 0), n - 1)]; o[i] = sum / (2 * W + 1); }
       a = o;
     }
-    return a.map((v) => Math.max(-BANK_MAX, Math.min(BANK_MAX, v * BANK_GAIN)));
+    // none through Chicago/Halsted (GTFS position, as CH below): its platforms, stairs and mezzanine are level, so the
+    // mezzanine meets Halsted's sidewalk flush all along (canted, it stood 10 cm proud of it at one end and 12 cm short at the
+    // other: Steven, 2026-12-08 "stop putting a step here!"); the cant runs out over 60 m each side
+    const chx = (-87.647364 - city.origin[0]) * 111320 * Math.cos(city.origin[1] * Math.PI / 180), chz = (city.origin[1] - 41.895754) * 111070;
+    let ci = 0, best = Infinity;
+    for (let i = 0; i < n; i++) { const q = path.getPointAt(Math.min((i * BANK_STEP) / LENGTH, 1)), e = (q.x - chx) ** 2 + (q.z - chz) ** 2; if (e < best) { best = e; ci = i; } }
+    const flat = (i) => { const x = Math.abs(i - ci) * BANK_STEP; return x < 150 ? 0 : x > 210 ? 1 : 0.5 - 0.5 * Math.cos(Math.PI * (x - 150) / 60); };
+    return a.map((v, i) => Math.max(-BANK_MAX, Math.min(BANK_MAX, v * BANK_GAIN)) * flat(i));
   })();
   function bankAt(d) {
     const f = Math.min(Math.max(d / BANK_STEP, 0), bankTable.length - 1.001), i = Math.floor(f);
@@ -992,6 +1007,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         }
         pos.push(ax - nx, y, az - nz, ax + nx, y, az + nz, bx + nx, y, bz + nz,
                  ax - nx, y, az - nz, bx + nx, y, bz + nz, bx - nx, y, bz - nz);
+        // a round joint at the street's ends and wherever it bends more than 20 degrees: running on by 0.4 of the width
+        // leaves a notch where two streets meet square (Steven, 2026-12-08: "the road corner here is bad", at Erie east of
+        // Halsted); a disc of the street's width closes any corner
+        const cap = (cx, cz) => { const r = rd.w / 2; for (let k = 0; k < 8; k++) { const a0 = k * Math.PI / 4, a1 = a0 + Math.PI / 4;
+          pos.push(cx, y, cz, cx + r * Math.cos(a0), y, cz + r * Math.sin(a0), cx + r * Math.cos(a1), y, cz + r * Math.sin(a1)); } };
+        if (i === 0) cap(x0, z0);
+        if (i + 5 >= rd.p.length) cap(x1, z1);
+        else {
+          const x2 = rd.p[i + 4], z2 = rd.p[i + 5], l2 = Math.hypot(x2 - x1, z2 - z1);
+          if (l2 > 0 && ((x1 - x0) * (x2 - x1) + (z1 - z0) * (z2 - z1)) / (len * l2) < Math.cos(Math.PI / 9)) cap(x1, z1);
+        }
         if (rd.b) for (const k of [-1, 1]) {                // a bridge: its girders' faces, down toward the water
           const px = ax + k * nx, pz = az + k * nz, qx = bx + k * nx, qz = bz + k * nz;
           sides.push(px, -1.1, pz, qx, -1.1, qz, qx, y, qz, px, -1.1, pz, qx, y, qz, px, y, pz);
@@ -1303,6 +1329,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const NEW_CITY = newCitySite(city.origin);                        // (and NewCity, Halsted and Clybourn: assets/new-city.js)
     const CHI_BLUE = [...chicagoBlueEntranceSite(city.origin), ...blueLineKiosksSite(city.origin)];   // (and the Blue Line's entrance kiosks at Chicago and Grand: assets/chicago-blue-entrance.js)
     const OHIO_FEEDER = ohioFeederSite(city.origin);                  // (and the Ohio St feeder ramp: assets/ohio-feeder.js)
+    const NORTH_PORTAL = northPortalSite(city.origin);                // (and the north portal's ramp, cover and fence: assets/north-portal.js)
+    const OGILVIE_EMB = ogilvieEmbankmentSite(city.origin);           // (and the UP's fill north from Ogilvie: assets/ogilvie-embankment.js)
     const LOW_LINE_SITE = lowLineSite(city.origin);                   // (and the Low Line's track, Kinzie St to the north portal: assets/low-line.js)
     const PROJECT_1901 = project1901Site(city.origin);                // (and the United Center with the 1901 Project's Music Hall and West Garage: assets/project-1901.js)
     const DAMEN_GREEN_LINE = damenGreenLineSite(city.origin);         // (and the CTA's Damen station on the Green Line: assets/damen-green-line.js)
@@ -1324,6 +1352,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const MCC_SQUARE = mccormickSquareSite(city.origin);             // (and Wintrust Arena, the Marriott Marquis, the Hyatt: assets/mccormick-square.js)
     const OGILVIE = ogilvie500WestMadisonSite(city.origin);          // (and Ogilvie and 500 W Madison: assets/ogilvie-500-west-madison.js)
     const HOWARD_AREA = howardClarkAreaSite(city.origin);            // (and the buildings round Howard/Clark, one ring each: assets/howard-clark-area.js)
+    const CH_AREA = chicagoHalstedAreaSite(city.origin);             // (and the buildings round Chicago/Halsted, WaterSaver's among them: assets/chicago-halsted-area.js)
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
@@ -1355,6 +1384,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (NEW_CITY.some((r) => inside(cx, cz, r))) return;              // (and NewCity)
       if (CHI_BLUE.some((r) => inside(cx, cz, r))) return;              // (and the Blue Line entrance kiosks)
       if (OHIO_FEEDER.some((r) => inside(cx, cz, r))) return;           // (and whatever stands under the Ohio St feeder)
+      if (NORTH_PORTAL.some((r) => inside(cx, cz, r))) return;          // (and the north portal's site)
+      if (OGILVIE_EMB.some((r) => inside(cx, cz, r))) return;           // (and the Ogilvie embankment's fill)
       if (LOW_LINE_SITE.some((r) => inside(cx, cz, r))) return;         // (and the Low Line)
       if (PROJECT_1901.some((r) => inside(cx, cz, r))) return;          // (and the United Center, and the two construction sites west of it)
       if (DAMEN_GREEN_LINE.some((r) => inside(cx, cz, r))) return;      // (and OpenStreetMap's boxes for the Damen station's house, canopies and lifts)
@@ -1376,6 +1407,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (MCC_SQUARE.some((r) => inside(cx, cz, r))) return;
       if (OGILVIE.some((r) => inside(cx, cz, r))) return;
       if (HOWARD_AREA.some((r) => inside(cx, cz, r))) return;
+      if (CH_AREA.some((r) => inside(cx, cz, r))) return;
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
       if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
@@ -1448,6 +1480,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildChicagoBlueEntrance({ THREE, origin: city.origin }));    // (assets/chicago-blue-entrance.js)
     scene.add(buildBlueLineKiosks({ THREE, origin: city.origin }));         // (the same: the other four at Chicago and Grand)
     scene.add(buildOhioFeeder({ THREE, origin: city.origin }));             // (assets/ohio-feeder.js)
+    scene.add(buildNorthPortal({ THREE, origin: city.origin }));            // (assets/north-portal.js, v2: the north ramp, headwall and portal)
     scene.add(buildLowLine({ THREE, origin: city.origin }));                // (assets/low-line.js: the Low Line, Kinzie St to the north portal)
     // (assets/fire-stadium-78.js: the Chicago Fire's stadium at The 78, under construction as it stood in December 2026
     // (Steven, 2026-12-04); seen from above in the river shot, SHOTS[5])
@@ -1465,7 +1498,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildUnionStationChicago({ THREE, origin: city.origin }));    // (assets/union-station-chicago.js: the headhouse, the concourse building, the south canopies)
     scene.add(buildMccormickSquare({ THREE, origin: city.origin }));        // (assets/mccormick-square.js: Wintrust Arena and the two hotels)
     scene.add(buildOgilvie500WestMadison({ THREE, origin: city.origin }));  // (assets/ogilvie-500-west-madison.js: the tower, the atrium, the train shed)
+    scene.add(buildOgilvieEmbankment({ THREE, origin: city.origin }));      // (assets/ogilvie-embankment.js: the UP's fill north from Ogilvie, its bridges and tracks)
     scene.add(buildHowardClarkArea({ THREE, origin: city.origin, film: true }));   // (assets/howard-clark-area.js: the buildings round the station)
+    scene.add(buildChicagoHalstedArea({ THREE, origin: city.origin, film: true, skip: ogilvieEmbankmentSite(city.origin) })); // (assets/chicago-halsted-area.js: 157 buildings round Chicago/Halsted, none on the Ogilvie embankment)
     scene.add(buildProject1901({ THREE, origin: city.origin }));            // (assets/project-1901.js: the United Center, the Music Hall and the West Garage)
     scene.add(buildDamenGreenLine({ THREE, origin: city.origin }));         // (assets/damen-green-line.js: the Damen station and 332 m of the Lake St elevated)
     scene.add(buildMalcolmXCollege({ THREE, origin: city.origin }));        // (assets/malcolm-x-college.js: the college, its tower and its garage)
@@ -1638,7 +1673,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // is its own two tracks.
   const UPNW_END = Math.min(CLY.d + 320, BRIDGE.d0 - 10);          // (it has its own bridge over the river, further west)
   const upnwAway = (s) => 30 * smooth((JOIN_D + s - CLY.platTo) / 300);
-  surfaceTracks(curvedCorridor(JOIN_D, UPNW_END, -15, 10), [(s) => -10.5 - upnwAway(s), (s) => -14.5 - upnwAway(s)], false);
+  // (south of where the UP's fill from Ogilvie ends, OGE, that module draws the UP's tracks)
+  const UPNW_FROM = Math.max(JOIN_D, OGE);
+  surfaceTracks(curvedCorridor(UPNW_FROM, UPNW_END, -15, 10), [(s) => -10.5 - upnwAway(UPNW_FROM - JOIN_D + s), (s) => -14.5 - upnwAway(UPNW_FROM - JOIN_D + s)], false);
 
   /* ---- south of where our alignment begins (in the opening's area: city.rails), the Metra Electric runs on: its four
           tracks from OpenStreetMap, under the wires, and east of them one of CN's (OSM has two: there is one, Steven,
@@ -1903,7 +1940,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     // the UP Northwest's two tracks on their own fill beside ours, as they curve away west after Clybourn
     const nw = (d) => -12.5 - upnwAway(d - JOIN_D);
-    fill(Math.max(JOIN_D, span(NORTH_A)[0]), UPNW_END, (d) => nw(d) - 3.5, (d) => Math.min(nw(d) + 3.5, -10.2), (d) => nw(d) - 3.5, (d) => Math.min(nw(d) + 3.5, -10.2));
+    fill(Math.max(JOIN_D, OGE, span(NORTH_A)[0]), UPNW_END, (d) => nw(d) - 3.5, (d) => Math.min(nw(d) + 3.5, -10.2), (d) => nw(d) - 3.5, (d) => Math.min(nw(d) + 3.5, -10.2));
   }
 
   /* ---- the bridges over the Metra Electric (OVERS): the footbridges' concrete decks rise from each end to OVER_DECK over
@@ -2072,7 +2109,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const MODEL_SITES = [...soldierFieldSite(city.origin), ...halstedPointeSite(city.origin), ...foundryParkSite(city.origin),
       ...willisTowerSite(city.origin), ...prairieMaterialSite(city.origin), ...targetDivisionSite(city.origin), ...solsticeSite(city.origin),
       ...northMichigan875Site(city.origin), ...elizabeth410Site(city.origin),
-      ...marcey1840Site(city.origin), ...saltShedSite(city.origin), ...northAveYardSite(city.origin), ...newCitySite(city.origin), ...lowLineSite(city.origin), ...ohioFeederSite(city.origin), ...project1901Site(city.origin), ...damenGreenLineSite(city.origin), ...malcolmXCollegeSite(city.origin), ...howardClarkSite(city.origin)];
+      ...marcey1840Site(city.origin), ...saltShedSite(city.origin), ...northAveYardSite(city.origin), ...newCitySite(city.origin), ...lowLineSite(city.origin), ...ohioFeederSite(city.origin), ...northPortalSite(city.origin), ...project1901Site(city.origin), ...damenGreenLineSite(city.origin), ...malcolmXCollegeSite(city.origin), ...howardClarkSite(city.origin)];
     MODEL_SITES.push(...fifthThirdArenaSite(city.origin));                 // (assets/fifth-third-arena.js: the arena and its lots)
     MODEL_SITES.push(...station63rdSite(city.origin));                     // (assets/station-63rd.js: the embankment's top at 63rd St)
     MODEL_SITES.push(...woodlawnCentralSite(city.origin));                 // (assets/woodlawn-central.js: its ten sub areas)
@@ -2091,7 +2128,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...unionStationChicagoSite(city.origin));             // (assets/union-station-chicago.js)
     MODEL_SITES.push(...mccormickSquareSite(city.origin));                 // (assets/mccormick-square.js)
     MODEL_SITES.push(...ogilvie500WestMadisonSite(city.origin));           // (assets/ogilvie-500-west-madison.js)
+    MODEL_SITES.push(...ogilvieEmbankmentSite(city.origin));               // (assets/ogilvie-embankment.js)
     MODEL_SITES.push(...howardClarkAreaSite(city.origin));                 // (assets/howard-clark-area.js: its buildings)
+    MODEL_SITES.push(...chicagoHalstedAreaSite(city.origin));              // (assets/chicago-halsted-area.js: its buildings)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;
@@ -2324,7 +2363,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     // the station's stairs come up through Halsted's east parapet onto its sidewalk (see openStation): gaps there
     for (const sg of [1, -1]) {
-      const ss = [STAIR_IN, PLAT_OUT].map((lat) => { let d = CH.d; while (d < LENGTH - 5 && at(d, sg * lat).p.x > VIA_X(at(d, sg * lat).p.z) + HALF) d += 0.25; const p = at(d, sg * lat).p; return H.sOf(p.x, p.z); });
+      // (3.95: the elevator's bridge beside the stair widens the opening)
+      const ss = (MEZZ ? [0, PLAT_OUT + 0.5] : [3.95, STAIR_IN, PLAT_OUT]).map((lat) => { let d = CH.d; while (d < LENGTH - 5 && at(d, sg * lat).p.x > VIA_X(at(d, sg * lat).p.z) + HALF) d += 0.25; const p = at(d, sg * lat).p; return H.sOf(p.x, p.z); });
       H.gaps[1].push([Math.min(...ss) - 0.7, Math.max(...ss) + 0.7]);
     }
     for (const st of [H, C]) st.breaks = [st.lo, st.hi, st.on, st.off, ...[HALF, HALF - PAR_W, st.other.curb].flatMap((k) => [st.cc - k, st.cc + k]), ...st.gaps[1].flat(), ...(st.bank || [])];
@@ -2445,6 +2485,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         for (const r of minus([[st.on, st.off]], edgeCut)) strip(bandMat, st, r, sg * HALF, -SLAB, sg * HALF, CURB, 6, 0, (SLAB + CURB) / BAND);
         let par = minus([[st.on, st.off]], parCut);
         for (const g of st.gaps[sg]) par = minus(par, g);
+        // where the parapet is left out (the station's way in), the sidewalk runs on over its footing to the deck's edge (it
+        // was left open, a dark sliver at the mezzanine's edge: Steven, 2026-12-08)
+        for (const g of st.gaps[sg]) for (const r of minus([g], parCut)) strip(walkMat, st, r, sg * (HALF - PAR_W), CURB, sg * HALF, CURB, 1.5);
         for (const r of par) {
           strip(bandMat, st, r, sg * HALF, CURB, sg * HALF, CURB + PAR_H, 6, (SLAB + CURB) / BAND, 1);
           strip(concrete, st, r, sg * HALF, CURB + PAR_H, sg * (HALF - PAR_W), CURB + PAR_H);
@@ -2751,7 +2794,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
 
   /* ---- the ramps' retaining walls and the two portals ---- */
   const concrete = new THREE.MeshStandardMaterial({ color: 0xa3a69f, roughness: 0.95, side: THREE.DoubleSide });
-  for (const [d0, d1] of [TRENCH1, TRENCH2]) for (const side of [-TRENCH, TRENCH]) {
+  for (const [d0, d1] of [TRENCH1]) for (const side of [-TRENCH, TRENCH]) {   // (TRENCH2's walls: assets/north-portal.js)
     const n = Math.ceil((d1 - d0) / 3);
     ribbon((i) => {
       const lo = at(d0 + (i / n) * (d1 - d0), side, -0.15).p, hi = lo.clone(); hi.y = 1.0;   // rises to a parapet above the ground
@@ -2771,7 +2814,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const m = new THREE.Mesh(g, mat);
     m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m);
   };
-  for (const [d, out1] of [[PORTAL, -0.1], [PORTAL2, 0.1]]) {
+  for (const [d, out1] of [[PORTAL, -0.1]]) {                     // (PORTAL2's headwall and ring: assets/north-portal.js)
     boreWall(d, TRENCH, -1.3, 40, concrete, 1.0);
     const lip = new THREE.Mesh(new THREE.TorusGeometry(R + 0.12, 0.26, 8, 56),
       new THREE.MeshStandardMaterial({ color: 0x4b4f4d, roughness: 0.9 }));
@@ -2834,6 +2877,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const g = new THREE.Group(), geo = new THREE.PlaneGeometry(w, h), far = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: back }));
     far.rotation.y = Math.PI;
     g.add(new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: tex })), far);
+    g.userData.sign = { w, h };                                    // (for tools/scene-lint.mjs)
     return g;
   };
   /* ---- stations: a box with a platform each side, signs, and an exit ---- */
@@ -3140,7 +3184,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const openStation = (S, stair) => {
     const F = S.platFrom, T = S.platTo, OUT = PLAT_OUT, IN = 6.1;
     const std = (color, rough = 0.95) => new THREE.MeshStandardMaterial({ color, roughness: rough, side: THREE.DoubleSide });
-    const conc = std(0xb4b7b0), paving = std(0x9da19c), face = std(0x3a3d3f), roofMat = new THREE.MeshStandardMaterial({ color: 0xc3c9cb, roughness: 0.8, side: THREE.DoubleSide, emissive: 0xc3c9cb, emissiveIntensity: 0.35 }), stepConc = std(0xa6aaa5);
+    const conc = std(0xb4b7b0), paving = std(0x9da19c), face = std(0x3a3d3f), roofMat = new THREE.MeshStandardMaterial({ color: 0xc3c9cb, roughness: 0.8, side: THREE.DoubleSide, emissive: 0xc3c9cb, emissiveIntensity: 0.35 }), stepConc = std(0xa6aaa5), noseMat = std(0x2a2d2f, 0.7);
     // an upright post from `lo` to `hi` above the rail
     const post = (d, side, lo, hi, w = 0.2, mat = steel) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, hi - lo, w), mat), q = at(d, side, (lo + hi) / 2);
@@ -3158,25 +3202,65 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const { reach } = stair, RUN = 15, STEPS = 40, TOP = stair.top + 0.02, rise = (TOP - PLAT_UP) / STEPS, going = RUN / STEPS;
     const stairFoot = Math.min(...[IN, OUT].map((lat) => reach(lat)), ...[IN, OUT].map((lat) => reach(-lat))) - 0.6 - RUN;
     // the canopies: over the middle of the train to just past the cab, or to just short of the stairs
-    const CAN0 = S.d - 36, CAN1 = Math.min(S.stop + 13, stairFoot - 1.5), ROOF = 4.45;
+    // stair.mezz: the house's street end parallel to Halsted (whose viaduct crosses the line on a skew), as near the stairs'
+    // openings as clears them by 1.5 m; the house HLEN long along the line, the mezzanine 0.8 m past its far end
+    // board-formed concrete: 0.3 m boards, each its own tone, their seams, and rows of form-tie holes; 2.4 m to a tile
+    const formTex = textTexture(512, 512, (c) => {
+      const R = (k) => { const x = Math.sin(k * 57.3 + 1.7) * 43758.5; return x - Math.floor(x); };
+      for (let k = 0; k < 8; k++) {
+        const t = 0.8 + R(k) * 0.24;                                       // (darker and warmer than the car park behind it, so it reads: Steven, 2026-12-08)
+        c.fillStyle = `rgb(${Math.round(150 * t)},${Math.round(142 * t)},${Math.round(130 * t)})`; c.fillRect(0, k * 64, 512, 64);
+        for (let g = 0; g < 60; g++) { c.fillStyle = `rgba(${R(k * 50 + g) < 0.5 ? "60,56,50" : "220,214,200"},0.14)`; c.fillRect(R(k * 70 + g) * 512, k * 64 + R(k * 90 + g) * 60, 20 + R(g + k) * 90, 2 + R(g * 3 + k) * 3); }
+        c.fillStyle = "rgba(40,36,32,0.75)"; c.fillRect(0, k * 64, 512, 3);
+        c.fillStyle = "rgba(235,230,218,0.35)"; c.fillRect(0, k * 64 + 3, 512, 1);
+      }
+      c.fillStyle = "rgba(30,28,25,0.8)";
+      for (const y of [96, 352]) for (let x = 32; x < 512; x += 128) { c.beginPath(); c.arc(x, y, 5, 0, Math.PI * 2); c.fill(); }
+      c.fillStyle = "rgba(40,36,32,0.6)"; for (let x = 0; x < 512; x += 256) c.fillRect(x, 0, 2, 512);   // panel joints, every 1.2 m
+    });
+    formTex.wrapS = formTex.wrapT = THREE.RepeatWrapping;
+    const boardConc = new THREE.MeshStandardMaterial({ map: formTex, roughness: 0.95, side: THREE.DoubleSide }), coping = std(0xd9d6cc);
+    // with a mezzanine, the stairs stop 4 m short of the viaduct's edge, so you come up onto the mezzanine and walk out to
+    // Halsted from there, not straight onto the sidewalk (Steven, 2026-12-08: "they are encroaching on the sidewalk")
+    const SPUSH = stair.mezz ? 4 : 0;
+    const MW = OUT + 0.5, mzTop = (sg) => Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH, mzEx0 = (sg) => mzTop(sg) - RUN;
+    const MK = stair.mezz ? Math.max(...[1, -1].flatMap((sg) => [IN, MW].map((l) => reach(sg * l) - mzEx0(sg) + 1.5))) : 0;
+    const HLEN = 12.5, H1f = (lat) => reach(lat) - MK, M0f = (lat) => H1f(lat) - HLEN - 0.8;
+    const M0 = stair.mezz ? Math.min(M0f(MW), M0f(-MW)) : 0;       // (its nearest point, for the canopies)
+    const CAN0 = S.d - 36, CAN1 = Math.min(S.stop + 13, stairFoot - 1.5 - (stair.lift ? 7.5 : 0), stair.mezz ? M0 - 0.5 : Infinity), ROOF = 4.45;   // (short of the elevators' towers, or of the mezzanine)
     S.exits = {}; S.stairRun = RUN; S.exitTop = TOP;
     for (const sg of [1, -1]) {
       if (!stair.down) along(F, T, sg * PLAT_IN, PLAT_UP, sg * OUT, PLAT_UP, paving);           // platform
       else {                                                       // the platform, round the stair's opening
-        const e0 = Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - RUN, e1 = e0 + RUN;
+        const e0 = Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH - RUN, e1 = e0 + RUN;
         along(F, T, sg * PLAT_IN, PLAT_UP, sg * IN, PLAT_UP, paving);
         along(F, e0, sg * IN, PLAT_UP, sg * OUT, PLAT_UP, paving); along(e1, T, sg * IN, PLAT_UP, sg * OUT, PLAT_UP, paving);
       }
       along(F, T, sg * PLAT_IN, -0.12, sg * PLAT_IN, PLAT_UP, face);                          // its face to the track
-      along(F, T, sg * OUT, -0.12, sg * OUT, PLAT_UP + 1.15, conc);                           // its back, and a parapet
+      {                                                           // its back, and a parapet: board-formed concrete (Steven: "add texture to this wall")
+        const pos = [], uv = [], N = Math.ceil((T - F) / 3), y0 = -0.12, y1 = PLAT_UP + 1.15;
+        for (let i = 0; i < N; i++) {
+          const da = F + (T - F) * i / N, db = F + (T - F) * (i + 1) / N, q = [at(da, sg * OUT, y0).p, at(db, sg * OUT, y0).p, at(db, sg * OUT, y1).p, at(da, sg * OUT, y1).p];
+          const u = [[da, y0], [db, y0], [db, y1], [da, y1]];
+          for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(q[k].x, q[k].y, q[k].z); uv.push(u[k][0] / 2.4, u[k][1] / 2.4); }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
+        scene.add(new THREE.Mesh(g, boardConc));
+        along(F, T, sg * (OUT - 0.12), y1, sg * (OUT + 0.18), y1, coping);
+        along(F, T, sg * (OUT - 0.12), y1 - 0.08, sg * (OUT - 0.12), y1, coping);
+      }
       along(F, T, sg * (PLAT_IN + 0.08), PLAT_UP + 0.012, sg * (PLAT_IN + 0.68), PLAT_UP + 0.012, yellow);   // tactile edge
       along(F, T, sg * (OUT - 0.03), PLAT_UP + 0.85, sg * (OUT - 0.03), PLAT_UP + 1.1, teal); // CrossTowner-teal band
       for (const d of [F, T]) ribbon((i) => [at(d, sg * (i ? OUT : PLAT_IN), -0.12).p, at(d, sg * (i ? OUT : PLAT_IN), PLAT_UP).p], 1, conc);
       // canopy: a roof sloping to the back, a teal fascia, and a row of posts
-      along(CAN0, CAN1, sg * 4.2, ROOF, sg * (OUT + 0.3), ROOF - 0.3, roofMat);
-      along(CAN0, CAN1, sg * 4.2, ROOF - 0.22, sg * 4.2, ROOF + 0.02, teal);
-      for (const d of [CAN0, CAN1]) ribbon((i) => [at(d, sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0) - 0.2).p, at(d, sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0)).p], 1, roofMat);
-      for (let d = CAN0 + 1; d <= CAN1 - 0.5; d += 8.5) post(d, sg * (OUT - 0.45), PLAT_UP, ROOF - 0.28);
+      // (with a mezzanine, each canopy runs on 0.5 m under it, its end parallel to the mezzanine's edge: Steven, 2026-12-08)
+      const CE = (lat) => (stair.mezz ? M0f(lat) + 0.5 : CAN1), n = Math.ceil((CE(sg * 4.2) - CAN0) / 3);
+      const canAt = (lat, y) => (i) => at(CAN0 + (i / n) * (CE(lat) - CAN0), lat, y).p;
+      ribbon((i) => [canAt(sg * 4.2, ROOF)(i), canAt(sg * (OUT + 0.3), ROOF - 0.3)(i)], n, roofMat);
+      ribbon((i) => [canAt(sg * 4.2, ROOF - 0.22)(i), canAt(sg * 4.2, ROOF + 0.02)(i)], n, teal);
+      for (const f of [() => CAN0, CE]) ribbon((i) => [at(f(sg * (i ? OUT + 0.3 : 4.2)), sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0) - 0.2).p, at(f(sg * (i ? OUT + 0.3 : 4.2)), sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0)).p], 1, roofMat);
+      for (let d = CAN0 + 1; d <= CE(sg * (OUT - 0.45)) - 1.5; d += 8.5) post(d, sg * (OUT - 0.45), PLAT_UP, ROOF - 0.28);
       // station names: along the back of each platform, and one hung across it for arriving trains
       for (let d = F + 8; d < Math.min(T - 6, stairFoot - 3); d += 15) {
         sign(nameTex, 2.9, 0.72, d, sg * (OUT - 0.12), 2.75, "track");
@@ -3188,12 +3272,66 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         for (const lat of [5.8, 8.2]) post(d, sg * lat, 4.1, ROOF - 0.05 - 0.3 * (lat - 4.2) / (OUT + 0.3 - 4.2), 0.04);
       }
       // the stair: up beside the back of the platform to a landing level with the street above
-      const top = Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6, land = Math.max(reach(sg * IN), reach(sg * OUT)) + 1.0;
+      const top = Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH, land = stair.mezz ? top + 0.05 : Math.max(reach(sg * IN), reach(sg * OUT)) + 1.0;   // (the mezzanine's floor is the landing)
       const EX0 = top - RUN, yAt = (d) => PLAT_UP + Math.min(Math.max((d - EX0) / RUN, 0), 1) * (TOP - PLAT_UP);
       S.exits[sg] = EX0;
+      // stair.lift: an elevator at the foot of the stair, after Seattle's Judkins Park (its west entrance under Rainier Ave:
+      // a glazed elevator tower beside the stairs, up to the bridge's level) and Mercer Island (glass shafts in steel
+      // frames): a glazed tower on the platform's back lane just short of the stair, and from its top a glass-walled bridge
+      // beside the stair, over the platform's walkway (7 m clear), to a landing widened to take it on the sidewalk. Nothing
+      // stands on the viaduct (Steven, 2026-12-08: the first try's headhouses stood in Halsted's bike lane). Assumed.
+      if (stair.lift) {
+        // (4.5 m short of the stair's first step, so the way onto the stair stays open: you pass the tower on the walkway
+        // and turn into the stair; Steven, 2026-12-08: "the elevators are blocking the stairs at the platform")
+        const L1 = EX0 - 4.5, L0 = L1 - 2.4, mid = sg * (IN + OUT) / 2, hw = (OUT - IN) / 2 - 0.15, HEAD = 2.8;
+        const BI = 3.95;                                                   // the bridge, over the walkway between BI and IN
+        // it runs on until its own lane meets the viaduct (the deck crosses the line on a skew, so that can be metres past
+        // the stair's landing: "one elevator doesn't have a walkway to halsted")
+        const edgeB = Math.max(reach(sg * BI), reach(sg * IN)), landB = Math.max(land, edgeB + 1.0);
+        // a box from d0 to d1 along the line, centred `lat` out, `w` wide, from `y0` to `y1` above the rail
+        const block = (d0, d1, lat, w, y0, y1, mat) => {
+          const q = at((d0 + d1) / 2, lat, (y0 + y1) / 2), m = new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, d1 - d0), mat);
+          m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m); return m;
+        };
+        const liftSteel = std(0x3f4547, 0.6), doors = std(0xb8bcbe, 0.4), cab = std(0x2b3134, 0.9);
+        // the tower: glass between steel corner posts, a rail every 1.4 m, a roof with a teal fascia
+        block(L0, L1, mid, 2 * hw, PLAT_UP, TOP + HEAD, glass);
+        for (const d of [L0, L1]) for (const lat of [sg * (IN + 0.15), sg * (OUT - 0.15)]) block(d - 0.09, d + 0.09, lat, 0.18, PLAT_UP, TOP + HEAD, liftSteel);
+        for (let y = PLAT_UP + 1.4; y < TOP + HEAD; y += 1.4) for (const d of [L0, L1]) block(d - 0.05, d + 0.05, mid, 2 * hw, y - 0.05, y + 0.05, liftSteel);
+        block(L0 - 0.2, L1 + 0.2, mid, 2 * hw + 0.4, TOP + HEAD, TOP + HEAD + 0.18, liftSteel);
+        block(L0 - 0.22, L1 + 0.22, mid, 2 * hw + 0.44, TOP + HEAD - 0.26, TOP + HEAD - 0.02, teal);
+        block(L0 + 0.3, L1 - 0.3, mid, 2 * hw - 0.6, PLAT_UP, PLAT_UP + 2.3, cab);                          // the car, at the platform
+        // its doors toward the track, at the platform and at the bridge
+        for (const y of [PLAT_UP, TOP]) {
+          block(L0 + 0.45, L1 - 0.45, sg * (IN + 0.12), 0.08, y, y + 2.2, doors);
+          block(L0 + 0.3, L1 - 0.3, sg * (IN + 0.1), 0.14, y + 2.2, y + 2.45, liftSteel);
+        }
+        // the bridge: a deck at street level from the tower to the landing, glass sides with a handrail, a steel fascia
+        ribbon((i) => { const d = L0 + i * (landB - L0); return [at(d, sg * BI, TOP).p, at(d, sg * IN, TOP).p]; }, 1, paving);
+        ribbon((i) => { const d = L0 + i * (landB - L0); return [at(d, sg * BI, TOP - 0.45).p, at(d, sg * IN, TOP - 0.45).p]; }, 1, conc);
+        ribbon((i) => { const d = L0 + i * (landB - L0); return [at(d, sg * BI, TOP - 0.45).p, at(d, sg * BI, TOP).p]; }, 1, liftSteel);
+        // glass both sides: on the track side to the viaduct's edge; on the stair side from the tower to the stair's top
+        for (const [lat, d0, d1] of [[BI, L0, reach(sg * BI)], [IN - 0.05, L1, top]]) {
+          ribbon((i) => { const d = d0 + i * (d1 - d0); return [at(d, sg * lat, TOP).p, at(d, sg * lat, TOP + 1.05).p]; }, 1, glass);
+          ribbon((i) => { const d = d0 + i * (d1 - d0); return [at(d, sg * lat, TOP + 1.05).p, at(d, sg * lat, TOP + 1.12).p]; }, 1, handrail);
+        }
+        // signs: on the tower for arriving trains, and at the landing
+        const liftSign = textTexture(512, 160, (c) => {
+          c.fillStyle = "#0a7d3b"; c.fillRect(0, 0, 512, 160); c.fillStyle = "#fff"; c.textBaseline = "middle"; c.textAlign = "center";
+          c.font = "700 76px Helvetica, Arial, sans-serif"; c.fillText("Elevator", 256, 66);
+          fitFont(c, `to ${S.exitTo}`, 470, 34, "500 %px Helvetica, Arial, sans-serif"); c.fillText(`to ${S.exitTo}`, 256, 128);
+        });
+        sign(liftSign, 1.7, 0.53, L0 - 0.02, mid, PLAT_UP + 3.0, "train");
+        S.liftAt = [L0, L1];
+      }
       const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN, Math.abs(rise), going), stepConc, STEPS);
       for (let i = 0; i < STEPS; i++) place(steps, i, EX0 + (i + 0.5) * going, sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise);
       scene.add(steps);
+      // a contrasting strip along each step's nosing, 5 cm on the tread and down its face (Steven, 2026-12-08: "make a little
+      // contrasting strip on the edge of the stairs")
+      const nose = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN - 0.04, 0.035, 0.055), noseMat, STEPS);
+      for (let i = 0; i < STEPS; i++) place(nose, i, EX0 + (rise > 0 ? i : i + 1) * going + (rise > 0 ? 0.026 : -0.026), sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise + Math.abs(rise) / 2 - 0.0165);
+      scene.add(nose);
       ribbon((i) => { const d = EX0 + 0.8 + i * (top - EX0 - 0.8); return [at(d, sg * IN, yAt(d) - 0.4).p, at(d, sg * OUT, yAt(d) - 0.4).p]; }, 1, conc);   // soffit
       ribbon((i) => { const d = top + i * (land - top); return [at(d, sg * IN, TOP).p, at(d, sg * OUT, TOP).p]; }, 1, paving);                              // landing
       ribbon((i) => { const d = top + i * (land - top); return [at(d, sg * IN, TOP - 0.4).p, at(d, sg * OUT, TOP - 0.4).p]; }, 1, conc);
@@ -3215,8 +3353,383 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         along(dz, top, sg * (IN + 0.02), -0.06, sg * (OUT - 0.02), -0.06, dim);
       }
       // the way out, on a frame over the foot of the stair
-      sign(sg > 0 ? exitRight : exitLeft, 3.0, 0.75, EX0 - 1.2, sg * ((IN + OUT) / 2 - 0.2), 3.75, "train", sg > 0 ? exitLeft : exitRight);
+      // (its back, which you see coming down the stair, is the station's name: "people headed down stairs should not see an
+      // exit sign", Steven, 2026-12-08)
+      // (centred between its two posts and hung just off their faces, so neither post cuts into its ends: the last letter
+      // of "Chicago/Halsted" was inside the outer post, Steven 2026-12-08)
+      sign(sg > 0 ? exitRight : exitLeft, 3.0, 0.75, EX0 - 1.27, sg * ((IN - 0.75 + OUT - 0.12) / 2), 3.75, "train", nameTex);
       for (const lat of [IN - 0.75, OUT - 0.12]) post(EX0 - 1.2, sg * lat, PLAT_UP, 4.15, 0.1);
+    }
+    // stair.mezz (Steven, 2026-12-08, for review): a mezzanine at street level, built out from the viaduct over the
+    // platforms and tracks, with the station house and an indoor waiting room on it. Both elevators rise from the
+    // platforms into the house; the stairs stay where they are and come up through railed openings in its floor. The house
+    // and the mezzanine's far end are square to Halsted, not to the line ("align the station house with halsted so that more
+    // of it is closer to the stairs"): a parallelogram whose street end runs along both stairs' openings. All assumed.
+    if (stair.mezz) {
+      const W = MW, Y = TOP, SLAB = 0.35, GIRD = 1.2, HH = 3.8;
+      const topOf = mzTop, ex0Of = mzEx0;
+      const hd0f = (lat) => H1f(lat) - HLEN;                           // the house's far end, also parallel to Halsted
+      S.mezzPlan = { Y: +Y.toFixed(2), house: [-6, -3, 0, 3, 6].map((l) => [l, +hd0f(l).toFixed(2), +H1f(l).toFixed(2), +(reach(l) - 0.4).toFixed(2)]),
+        stairs: [1, -1].map((sg) => [sg, +ex0Of(sg).toFixed(2), +topOf(sg).toFixed(2)]), M0: [-W, 0, W].map((l) => [l, +M0f(l).toFixed(2)]) };   // (for tools)
+      const E = (lat) => reach(lat) + 0.6;                             // into the viaduct's edge
+      const mzSteel = std(0x3f4547, 0.6), doorsMat = std(0xb8bcbe, 0.4), carMat = std(0x2b3134, 0.9), floorMat = std(0xb9bcb6, 0.9);
+      const roofMat2 = std(0xd2d5d2, 0.8), bench = std(0x6e5a44, 0.8);
+      const lamp = new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffe3b0, emissiveIntensity: 0.9, side: THREE.DoubleSide });
+      // a piece of floor between laterals la and lb, from s0(lat) to s1(lat) along the line (each end may be skewed), at height y
+      const piece = (la, lb, s0, s1, y, mat, n = 6) => ribbon((i) => {
+        const da = s0(la) + i / n * (s1(la) - s0(la)), db = s0(lb) + i / n * (s1(lb) - s0(lb));
+        return [at(da, la, y).p, at(db, lb, y).p];
+      }, n, mat);
+      // a wall across the line along a skewed end, d = f(lat), from lat la to lb, y0 to y1
+      const across = (f, la, lb, y0, y1, mat) => ribbon((i) => { const l = la + i * (lb - la); return [at(f(l), l, y0).p, at(f(l), l, y1).p]; }, 1, mat);
+      const C = (v) => () => v;
+      // a box from d0 to d1 along the line, centred `lat` out, `w` wide, from `y0` to `y1` above the rail
+      const block = (d0, d1, lat, w, y0, y1, mat) => {
+        const q = at((d0 + d1) / 2, lat, (y0 + y1) / 2), m = new THREE.Mesh(new THREE.BoxGeometry(w, y1 - y0, d1 - d0), mat);
+        m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m); return m;
+      };
+      // its floor: large pale granite pavers, 1.2 by 0.6 m in running bond, each its own tone, with dark seams (Steven,
+      // 2026-12-08: "light colored and large granite pavers, enough to see the seams between them"); laid square to the line
+      const paverTex = textTexture(512, 512, (c) => {
+        const R = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5; return x - Math.floor(x); };
+        c.fillStyle = "#7d7f7c"; c.fillRect(0, 0, 512, 512);                                   // the seams
+        for (let r = 0; r < 4; r++) for (let k = -1; k < 2; k++) {                              // 4 rows of 0.6 m, 2 pavers of 1.2 m
+          const x0 = k * 256 + (r % 2) * 128, t = 0.93 + R(r * 7 + k) * 0.09;
+          c.fillStyle = `rgb(${Math.round(222 * t)},${Math.round(219 * t)},${Math.round(211 * t)})`; c.fillRect(x0 + 2, r * 128 + 2, 252, 124);
+          for (let g = 0; g < 70; g++) {                                                        // the granite's speckle
+            c.fillStyle = R(r * 300 + k * 90 + g) < 0.5 ? "rgba(90,88,84,0.35)" : "rgba(250,248,242,0.5)";
+            c.fillRect(x0 + 2 + R(g * 5 + r + k) * 250, r * 128 + 2 + R(g * 11 + r * 3 + k) * 122, 2, 2);
+          }
+        }
+      });
+      paverTex.wrapS = paverTex.wrapT = THREE.RepeatWrapping; paverTex.anisotropy = 8;
+      const paverMat = new THREE.MeshStandardMaterial({ map: paverTex, roughness: 0.75, side: THREE.DoubleSide });
+      const pave = (m) => {                                                                     // UVs in metres along and across the line
+        const o = at(H1f(0), 0, Y), t = o.tan.clone().setY(0).normalize(), pos = m.geometry.attributes.position, uv = [];
+        for (let i = 0; i < pos.count; i++) { const dx = pos.getX(i) - o.p.x, dz = pos.getZ(i) - o.p.z; uv.push((dx * t.x + dz * t.z) / 2.4, (dx * t.z - dz * t.x) / 2.4); }
+        m.geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
+      };
+      // the floor and its underside: whole between the stairs, and round each stair's opening
+      for (const [y, mat] of [[Y, paverMat], [Y - SLAB, conc]]) {
+        const pv = mat === paverMat ? pave : () => {};
+        pv(piece(-IN, IN, M0f, E, y, mat));
+        for (const sg of [1, -1]) {
+          pv(piece(sg * IN, sg * W, M0f, C(ex0Of(sg)), y, mat));                    // before the opening
+          pv(piece(sg * OUT, sg * W, C(ex0Of(sg)), C(topOf(sg)), y, mat));           // beside it
+          pv(piece(sg * IN, sg * W, C(topOf(sg)), E, y, mat));                       // after it, to the viaduct
+        }
+      }
+      across(M0f, -W, W, Y - GIRD, Y + 0.05, mzSteel);                                                       // its end girder
+      for (const sg of [1, -1]) {
+        ribbon((i) => { const d = M0f(sg * W) + i * (E(sg * W) - M0f(sg * W)); return [at(d, sg * W, Y - GIRD).p, at(d, sg * W, Y + 0.05).p]; }, 1, mzSteel);   // edge girder
+        // the opening's guard: glass on three sides, a handrail
+        for (const [d0, d1, l0, l1] of [[ex0Of(sg), topOf(sg), IN, IN], [ex0Of(sg), topOf(sg), OUT, OUT], [ex0Of(sg), ex0Of(sg), IN, OUT]]) {
+          ribbon((i) => [at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y).p, at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.05).p], 1, glass);
+          ribbon((i) => [at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.05).p, at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.12).p], 1, handrail);
+        }
+        // a glass railing along the open edge, from the house to the viaduct
+        const r0 = H1f(sg * W), r1 = reach(sg * W);
+        ribbon((i) => { const d = r0 + i * (r1 - r0); return [at(d, sg * W, Y).p, at(d, sg * W, Y + 1.1).p]; }, 1, glass);
+        ribbon((i) => { const d = r0 + i * (r1 - r0); return [at(d, sg * W, Y + 1.1).p, at(d, sg * W, Y + 1.17).p]; }, 1, handrail);
+        // columns on the platform's back lane, clear of the stair and the elevator
+        const cl = sg * (OUT - 0.35);
+        for (const d of [M0f(cl) + 0.5, M0f(cl) + 8.5, topOf(sg) + 1.5]) post(d, cl, PLAT_UP, Y - GIRD, 0.45, mzSteel);
+        // the elevator: a glazed shaft on the platform's back lane, from the platform into the house, near its far end
+        const L0 = Math.max(hd0f(sg * IN), hd0f(sg * OUT)) + 0.7, L1 = L0 + 2.4, mid = sg * (IN + OUT) / 2, hw = (OUT - IN) / 2 - 0.15;
+        block(L0, L1, mid, 2 * hw, PLAT_UP, Y + 2.7, glass);
+        for (const d of [L0, L1]) for (const lat of [sg * (IN + 0.15), sg * (OUT - 0.15)]) block(d - 0.08, d + 0.08, lat, 0.16, PLAT_UP, Y + 2.7, mzSteel);
+        for (let y = PLAT_UP + 1.4; y < Y + 2.7; y += 1.4) for (const d of [L0, L1]) block(d - 0.05, d + 0.05, mid, 2 * hw, y - 0.05, y + 0.05, mzSteel);
+        block(L0 + 0.3, L1 - 0.3, mid, 2 * hw - 0.6, PLAT_UP, PLAT_UP + 2.3, carMat);
+        for (const y of [PLAT_UP, Y]) {
+          block(L0 + 0.45, L1 - 0.45, sg * (IN + 0.12), 0.08, y, y + 2.2, doorsMat);                       // doors toward the track, and into the house
+          block(L0 + 0.3, L1 - 0.3, sg * (IN + 0.1), 0.14, y + 2.2, y + 2.45, mzSteel);
+        }
+        const liftSign = textTexture(512, 160, (c) => {
+          c.fillStyle = "#0a7d3b"; c.fillRect(0, 0, 512, 160); c.fillStyle = "#fff"; c.textBaseline = "middle"; c.textAlign = "center";
+          c.font = "700 76px Helvetica, Arial, sans-serif"; c.fillText("Elevator", 256, 66);
+          fitFont(c, "to the station and street", 470, 34, "500 %px Helvetica, Arial, sans-serif"); c.fillText("to the station and street", 256, 128);
+        });
+        sign(liftSign, 1.7, 0.53, L0 - 0.3, sg * (IN - 0.4), PLAT_UP + 2.75, "train");
+        (S.mezzLifts ||= {})[sg] = [+L0.toFixed(2), +L1.toFixed(2), +mid.toFixed(2)];   // (for tools: where each elevator stands)
+      }
+      // The station house ("make it the nicest station house metra has ever seen"): one roof that rises toward Halsted, from
+      // a low eave at the back to a tall glass front facing the street, and runs on past it as a canopy over the stairs'
+      // openings to the viaduct's edge, so you walk from the sidewalk to the doors under cover. Under it, inside and out, a
+      // ceiling of warm wood slats with lit strips. Walls: a brick base, glass above between slim steel fins. Inside: a
+      // waiting room with rows of wood benches, planters, arrival boards, a customer service kiosk, and an art wall on the
+      // core between the elevators (after the CTA's Arts in Transit). All assumed.
+      const hW = W - 0.3, HB = 5.4, HF = 5.4, CORE_H = 3.6, LD = 0.85, CANT = (lat) => reach(lat) - 0.4;   // the roof's height (flat), the core's, the lattice's depth; the canopy's end
+      const u = (d, lat) => Math.min(Math.max((d - hd0f(lat)) / HLEN, 0), 1);
+      const roofY = (d, lat) => Y + HB + (HF - HB) * u(d, lat);                 // over the house it rises; past the front it stays level
+      const brick = std(0x9c5a40, 0.95), fin = std(0x2f3437, 0.5), granite = std(0x5d5f60, 0.7);
+      // (the wood glows a little: the film lights from above, and an unlit soffit reads black)
+      const wood = new THREE.MeshStandardMaterial({ color: 0xd8b07e, roughness: 0.8, emissive: 0x9a7048, emissiveIntensity: 0.45, side: THREE.DoubleSide });
+      const leafMat = std(0x4f7d3a, 0.9), board = new THREE.MeshBasicMaterial({ color: 0x14181b, side: THREE.DoubleSide });
+      // a surface between laterals la and lb, from s0(lat) to s1(lat) along the line, at height yf(d, lat)
+      const sheet = (la, lb, s0, s1, yf, mat, n = 10, dy = 0) => ribbon((i) => {
+        const da = s0(la) + i / n * (s1(la) - s0(la)), db = s0(lb) + i / n * (s1(lb) - s0(lb));
+        return [at(da, la, yf(da, la) + dy).p, at(db, lb, yf(db, lb) + dy).p];
+      }, n, mat);
+      const R0 = (l) => hd0f(l) - 0.9, R1 = (l) => Math.max(CANT(l), H1f(l) + 2), RW = W + 0.15;
+      // the roof, after Ede-Wageningen's (Steven: "make it look like the mass timber roof of ede-wageningen in Netherlands";
+      // refs/chicago-halsted-station/ede-wageningen/): flat, over the house and the canopy alike, its soffit a deep lattice
+      // of pale glulam beams in three directions at 60 degrees (laid square to Halsted), forming triangles and stars; a wide
+      // edge of light grey standing-seam metal sloping outward, with the CrossTowner's teal line along its foot; dark steel
+      // girders along its sides on dark steel columns. Sizes assumed.
+      const ROOF = Y + HF, metal = std(0xb7bcbe, 0.55), seamMat = std(0x9ea4a7, 0.5);
+      // its top: timber too, so it reads as a wooden roof from above (Steven: "I thought it was supposed to have a wooden looking roof")
+      {
+        // timber planks along Halsted (north-south), grain and seams, 4 m to a tile of the texture, on a mesh with texture
+        // coordinates taken from the ground plan
+        const tex = textTexture(512, 512, (c) => {
+          const R = (k) => { const x = Math.sin(k * 91.7 + 3.1) * 43758.5; return x - Math.floor(x); };
+          for (let k = 0; k < 8; k++) {                                  // eight planks across, each its own tone
+            const t = 0.86 + R(k) * 0.22;
+            c.fillStyle = `rgb(${Math.round(214 * t)},${Math.round(172 * t)},${Math.round(118 * t)})`; c.fillRect(k * 64, 0, 64, 512);
+            c.strokeStyle = "rgba(120,80,40,0.25)"; c.lineWidth = 1;
+            for (let g = 0; g < 7; g++) { const x = k * 64 + 6 + R(k * 10 + g) * 52; c.beginPath(); c.moveTo(x, 0); c.bezierCurveTo(x + 6, 170, x - 6, 340, x + 3, 512); c.stroke(); }
+            c.fillStyle = "rgba(70,45,25,0.55)"; c.fillRect(k * 64, 0, 2, 512);       // the seam
+            const j = Math.floor(R(k + 40) * 512); c.fillRect(k * 64, j, 64, 2);         // a butt joint
+          }
+        });
+        tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+        const pos = [], uv = [], N = 16, y = ROOF + 0.4;
+        const P = (i, j) => { const l = -RW + (2 * RW) * j / N, d = R0(l) + (R1(l) - R0(l)) * i / N; return at(d, l, y).p; };
+        for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) {
+          const q = [P(i, j), P(i + 1, j), P(i + 1, j + 1), P(i, j + 1)];
+          for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(q[k].x, q[k].y, q[k].z); uv.push(q[k].x / 4, q[k].z / 4); }
+        }
+        const g = new THREE.BufferGeometry();
+        g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
+        scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: tex, roughness: 0.85, side: THREE.DoubleSide })));
+      }
+      sheet(-RW, RW, R0, R1, () => ROOF, wood);                                                               // the deck's underside, wood
+      // the edge: a sloping band of metal on all four sides, from the lattice's foot up and out to the roof's top
+      const outD = (f, sgn) => (l) => f(l) + sgn * 0.45;
+      for (const sg of [1, -1]) {
+        const l = sg * RW, n = 12;
+        ribbon((i) => { const d = R0(l) + i / n * (R1(l) - R0(l)); return [at(d, l, ROOF - LD - 0.15).p, at(d, sg * (RW + 0.45), ROOF + 0.85).p]; }, n, metal);
+        ribbon((i) => { const d = R0(l) + i / n * (R1(l) - R0(l)); return [at(d, l, ROOF - LD - 0.15).p, at(d, l, ROOF - LD - 0.05).p]; }, n, teal);
+        for (let d = R0(l) + 0.5; d < R1(l); d += 0.55) ribbon((i) => [at(d, sg * (RW + i * 0.45 + 0.01), ROOF - LD - 0.15 + i * (LD + 1.0)).p, at(d + 0.05, sg * (RW + i * 0.45 + 0.01), ROOF - LD - 0.15 + i * (LD + 1.0)).p], 1, seamMat);
+      }
+      for (const [f, sgn] of [[R0, -1], [R1, 1]]) {
+        ribbon((i) => { const l = -RW + i * 2 * RW; return [at(f(l), l, ROOF - LD - 0.15).p, at(outD(f, sgn)(l), l * (RW + 0.45) / RW, ROOF + 0.85).p]; }, 1, metal);
+        ribbon((i) => { const l = -RW + i * 2 * RW; return [at(f(l), l, ROOF - LD - 0.15).p, at(f(l), l, ROOF - LD - 0.05).p]; }, 1, teal);
+      }
+      // the lattice: three families of glulam beams at 60 degrees, clipped to the roof's outline, instanced
+      {
+        const corner = (f, l) => { const p = at(f(l), l).p; return new THREE.Vector2(p.x, p.z); };
+        // (inside an edge beam 0.3 m in from the roof's edge, which closes the beams' ends)
+        const EI = 0.3, Ri0 = (l) => R0(l) + EI, Ri1 = (l) => R1(l) - EI, RWi = RW - EI;
+        const poly = [corner(Ri0, -RWi), corner(Ri0, RWi), corner(Ri1, RWi), corner(Ri1, -RWi)];
+        for (const lat of [-RWi, RWi]) ribbon((i) => { const d = Ri0(lat) + i / 8 * (Ri1(lat) - Ri0(lat)); return [at(d, lat, ROOF - LD - 0.05).p, at(d, lat, ROOF).p]; }, 8, wood);
+        for (const f of [Ri0, Ri1]) ribbon((i) => { const l = -RWi + i * 2 * RWi; return [at(f(l), l, ROOF - LD - 0.05).p, at(f(l), l, ROOF).p]; }, 1, wood);
+        const cen = poly.reduce((s, p) => s.add(p), new THREE.Vector2()).multiplyScalar(0.25);
+        const ax = poly[1].clone().sub(poly[0]).normalize(), SP = 2.6, BW = 0.18;   // along Halsted; the lines' spacing; beam width
+        const segs = [];
+        for (const ang of [0, Math.PI / 3, 2 * Math.PI / 3]) {
+          const v = ax.clone().rotateAround(new THREE.Vector2(), ang), nv = new THREE.Vector2(-v.y, v.x);
+          for (let k = -18; k <= 18; k++) {
+            const o = cen.clone().addScaledVector(nv, k * SP);
+            // clip the line o + t v to the convex outline
+            let t0 = -Infinity, t1 = Infinity, ok = true;
+            for (let e = 0; e < 4 && ok; e++) {
+              const a = poly[e], b = poly[(e + 1) % 4], en = new THREE.Vector2(b.y - a.y, -(b.x - a.x));   // an edge's normal
+              const inward = cen.clone().sub(a).dot(en) > 0 ? 1 : -1, num = o.clone().sub(a).dot(en) * inward, den = v.dot(en) * inward;
+              if (Math.abs(den) < 1e-9) { if (num < 0) ok = false; continue; }
+              const t = -num / den;
+              if (den > 0) t0 = Math.max(t0, t); else t1 = Math.min(t1, t);
+            }
+            if (ok && t1 - t0 > 0.5) segs.push([o.clone().addScaledVector(v, t0), o.clone().addScaledVector(v, t1)]);
+          }
+        }
+        const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), wood, segs.length), mtx = new THREE.Matrix4(), qt = new THREE.Quaternion();
+        segs.forEach(([a, b], k) => {
+          const mid = a.clone().add(b).multiplyScalar(0.5), len = a.distanceTo(b);
+          qt.setFromAxisAngle(new THREE.Vector3(0, 1, 0), Math.atan2(b.x - a.x, b.y - a.y));
+          mtx.compose(new THREE.Vector3(mid.x, ROOF - LD / 2, mid.y), qt, new THREE.Vector3(BW, LD, len));
+          beams.setMatrixAt(k, mtx);
+        });
+        scene.add(beams);
+      }
+      // the girders along the roof's sides, dark steel, under the lattice
+      for (const sg of [1, -1]) {
+        const l = sg * (W - 0.25);
+        ribbon((i) => { const d = R0(l) + i / 8 * (R1(l) - R0(l)); return [at(d, l, ROOF - LD - 0.7).p, at(d, l, ROOF - LD).p]; }, 8, fin);
+      }
+      // the canopy's columns, slender steel, along the mezzanine's edges past the house (clear of the stairs' openings)
+      for (const sg of [1, -1]) {
+        const l = sg * (W - 0.25);
+        for (let d = H1f(l) + 4; d < CANT(l) - 1.5; d += 6) post(d, l, Y, roofY(d, l) - LD - 0.7, 0.36, fin);
+      }
+      // the walls: a brick base, glass above between steel fins; the sides' tops follow the roof
+      const DOORS = [[-3.6, -1.2], [1.2, 3.6]], inDoor = (l) => DOORS.some(([a, b]) => l > a - 0.05 && l < b + 0.05);
+      for (const lat of [-hW, hW]) {
+        ribbon((i) => { const d = hd0f(lat) + i * HLEN; return [at(d, lat, Y).p, at(d, lat, Y + 0.9).p]; }, 1, brick);
+        ribbon((i) => { const d = hd0f(lat) + i / 8 * HLEN; return [at(d, lat, Y + 0.9).p, at(d, lat, roofY(d, lat)).p]; }, 8, glass);
+        for (let k = 0; k <= 10; k++) { const d = hd0f(lat) + k * HLEN / 10; post(d, lat, Y, roofY(d, lat), 0.1, fin); }
+      }
+      across(hd0f, -hW, hW, Y, Y + 0.9, brick); across(hd0f, -hW, hW, Y + 0.9, Y + HB, glass);                  // back wall
+      across(H1f, -hW, hW, Y + 2.65, Y + HF, glass);                                                              // the tall front, over the doors
+      for (const [a, b] of [[-hW, -3.6], [-1.2, 1.2], [3.6, hW]]) across(H1f, a, b, Y, Y + 2.65, glass);               // and beside them
+      for (const f of [hd0f, H1f]) for (let k = 0; k <= 16; k++) { const l = -hW + k * hW / 8; post(f(l), l, f === H1f && inDoor(l) ? Y + 2.65 : Y, f === H1f ? Y + HF : Y + HB, 0.1, fin); }
+      across((l) => H1f(l), -hW, hW, Y + 2.95, Y + 3.05, fin);                                                    // its transom
+      // the doors: pairs of glass leaves in slim steel frames, propped open, swung out flat toward Halsted on hinges at the
+      // pair's outer jambs (Steven, 2026-12-08: "prop the doors open")
+      for (const [a, b] of DOORS) {
+        for (const l of [a, b]) post(H1f(l) + 0.04, l, Y, Y + 2.65, 0.07, fin);
+        across((l) => H1f(l) + 0.04, a, b, Y + 2.58, Y + 2.68, fin);
+        for (const h of [a + 0.07, b - 0.07]) {
+          const d0 = H1f(h) + 0.08, d1 = d0 + (b - a) / 2 - 0.08;
+          block(d0, d1, h, 0.02, Y + 0.08, Y + 2.52, glass);
+          for (const [y0, y1] of [[Y + 0.02, Y + 0.1], [Y + 2.5, Y + 2.58]]) block(d0, d1, h, 0.05, y0, y1, fin);   // rails
+          block(d1 - 0.06, d1, h, 0.05, Y + 0.02, Y + 2.58, fin);                                                   // the free stile
+          block(d0 + 0.25, d1 - 0.2, h, 0.12, Y + 1.0, Y + 1.05, doorsMat);                                         // push bar
+        }
+      }
+      // the core between the elevators, with the art wall facing the waiting room
+      const coreA = -2.8, coreB = 2.8, c0 = (l) => hd0f(l) + 0.3, c1 = (l) => hd0f(l) + 3.2;
+      piece(coreA, coreB, c0, c1, Y + CORE_H, wood);
+      for (const [l, mat] of [[coreA, wood], [coreB, wood]]) ribbon((i) => { const d = c0(l) + i * (c1(l) - c0(l)); return [at(d, l, Y).p, at(d, l, Y + CORE_H).p]; }, 1, mat);
+      const mural = textTexture(1024, 512, (c) => {                                                               // an abstract mural (assumed art)
+        c.fillStyle = "#f3ecdf"; c.fillRect(0, 0, 1024, 512);
+        const cols = ["#15a3bb", "#e8a33d", "#c4472f", "#2f5d8a", "#7ab34a", "#f2d04a"];
+        for (let k = 0; k < 26; k++) {
+          const x = (k * 197) % 1024, y = (k * 131) % 512, r = 40 + (k * 53) % 120;
+          c.fillStyle = cols[k % cols.length]; c.globalAlpha = 0.85;
+          if (k % 3) { c.beginPath(); c.arc(x, y, r, 0, Math.PI * 2); c.fill(); } else c.fillRect(x - r, y - r / 3, 2 * r, r / 1.5);
+        }
+        c.globalAlpha = 1; c.fillStyle = "#1f2a30"; c.font = "600 30px Helvetica, Arial, sans-serif"; c.fillText("Chicago/Halsted", 40, 480);
+      });
+      {
+        const a = at(c1(coreA) + 0.02, coreA, Y + 0.3).p, b = at(c1(coreB) + 0.02, coreB, Y + 0.3).p, q = a.clone().add(b).multiplyScalar(0.5);
+        const n = new THREE.Vector3().crossVectors(b.clone().sub(a), new THREE.Vector3(0, 1, 0)).normalize();
+        const m = new THREE.Mesh(new THREE.PlaneGeometry(a.distanceTo(b), CORE_H - 0.5), new THREE.MeshBasicMaterial({ map: mural, side: THREE.DoubleSide }));
+        if (n.dot(at(c1(0), 0).tan) < 0) n.negate();                   // (facing the front, into the waiting room)
+        m.position.copy(q).add(new THREE.Vector3(0, (CORE_H - 0.5) / 2 - 0.05, 0)); m.lookAt(m.position.clone().add(n)); scene.add(m);
+      }
+      // a coffee counter (Steven: "make it into a coffee counter"): wood with a teal band and a pale stone top, an espresso
+      // machine, a glass pastry case, cups, pendant lamps, and a menu hung over it, facing the doors
+      {
+        const K0 = H1f(0) - 6.2, K1 = H1f(0) - 4.4, stone = std(0xe4e0d6, 0.4), steel = new THREE.MeshStandardMaterial({ color: 0xcfd3d6, roughness: 0.3, metalness: 0.7 });
+        const cup = std(0xf4f1ea, 0.5), pastry = std(0xc98d4a, 0.8);
+        block(K0, K1, 0, 2.6, Y, Y + 1.0, wood);
+        block(K0 - 0.02, K1 + 0.02, 0, 2.64, Y + 0.85, Y + 1.0, teal);
+        block(K0 - 0.08, K1 + 0.08, 0, 2.8, Y + 1.0, Y + 1.06, stone);
+        block(K0 + 0.35, K0 + 0.95, -0.7, 0.75, Y + 1.06, Y + 1.5, steel);                       // the espresso machine, its back to the art wall
+        block(K0 + 0.95, K0 + 0.98, -0.7, 0.6, Y + 1.12, Y + 1.42, std(0x23282b, 0.5));
+        for (const l of [-0.95, -0.45]) block(K0 + 1.0, K0 + 1.08, l, 0.06, Y + 1.12, Y + 1.25, steel);   // its group heads
+        block(K1 - 0.75, K1 - 0.1, 0.55, 1.0, Y + 1.06, Y + 1.48, glass);                          // the pastry case
+        for (const l of [0.25, 0.55, 0.85]) block(K1 - 0.6, K1 - 0.4, l, 0.16, Y + 1.12, Y + 1.2, pastry);
+        for (const [dd, l] of [[0.55, 0.2], [0.65, 0.35], [0.5, 0.42]]) block(K0 + dd, K0 + dd + 0.09, l, 0.09, Y + 1.06, Y + 1.17, cup);
+        for (const l of [-0.8, 0, 0.8]) {                                                         // pendant lamps
+          post(K0 + 0.9, l, Y + 2.2, Y + CORE_H + 0.2, 0.02, fin);
+          block(K0 + 0.75, K0 + 1.05, l, 0.3, Y + 2.0, Y + 2.2, lamp);
+        }
+        const menu = textTexture(1024, 384, (c) => {
+          c.fillStyle = "#1d2a2e"; c.fillRect(0, 0, 1024, 384); c.fillStyle = "#15a3bb"; c.fillRect(0, 0, 1024, 14);
+          c.fillStyle = "#f3ecdf"; c.textBaseline = "middle"; c.font = "700 84px Helvetica, Arial, sans-serif"; c.fillText("Coffee", 48, 104);
+          c.font = "500 40px Helvetica, Arial, sans-serif";
+          [["Drip", "2.50"], ["Latte", "4.25"], ["Cold brew", "4.00"], ["Pastries", "3.50"]].forEach(([w, pr], k) => {
+            const x = 48 + (k % 2) * 480, y = 222 + Math.floor(k / 2) * 76; c.textAlign = "left"; c.fillText(w, x, y); c.textAlign = "right"; c.fillText(pr, x + 420, y); });
+        });
+        const q = at((K0 + K1) / 2, 0, Y + 2.75).p, m = twoSided(menu, 2.2, 0.82, menu), tn = at((K0 + K1) / 2, 0).tan;
+        m.position.copy(q); m.lookAt(q.clone().add(tn)); scene.add(m);
+        for (const l of [-0.9, 0.9]) post((K0 + K1) / 2, l, Y + 3.16, Y + CORE_H + 0.2, 0.02, fin);
+      }
+      const boardTex = textTexture(1024, 256, (c) => {
+        c.fillStyle = "#101418"; c.fillRect(0, 0, 1024, 256); c.font = "600 54px Helvetica, Arial, sans-serif"; c.textBaseline = "middle";
+        c.fillStyle = "#ffb43a"; c.fillText("X1  South Chicago", 40, 70); c.fillText("X1  Highland Park", 40, 186);
+        c.textAlign = "right"; c.fillText("2 min", 984, 70); c.fillText("5 min", 984, 186);
+      });
+      // the arrival boards, hung inside the front and parallel to it (it is square to Halsted, not to the line)
+      const frontN = (l) => { const a = at(H1f(l - 1), l - 1).p, b = at(H1f(l + 1), l + 1).p; return new THREE.Vector3().crossVectors(b.sub(a), new THREE.Vector3(0, 1, 0)).normalize(); };
+      const facing = (n, l) => (n.dot(at(H1f(l), l).tan) > 0 ? n.negate() : n);                 // (toward the waiting room)
+      for (const lat of [-4.6, 4.6]) {
+        const n = facing(frontN(lat), lat), q = at(H1f(lat), lat, Y + 3.4).p.addScaledVector(n, 1.6), m = twoSided(boardTex, 2.6, 0.65, boardTex);
+        m.position.copy(q); m.lookAt(q.clone().add(n)); scene.add(m);
+        for (const e of [-1.0, 1.0]) { const r = q.clone().addScaledVector(new THREE.Vector3().crossVectors(n, new THREE.Vector3(0, 1, 0)), e); const t = new THREE.Mesh(new THREE.BoxGeometry(0.03, CORE_H + 0.3 - 3.72, 0.03), fin); t.position.set(r.x, Y + (3.72 + CORE_H + 0.3) / 2, r.z); scene.add(t); }
+      }
+      // and outside, under the canopy, a stanchion with the next trains, square to the tracks, one face toward Halsted and one
+      // toward the doors (Steven, 2026-12-08: "turn the pid to face the same direction as the tracks")
+      // (on the centre line, between the two door pairs' paths, Steven 2026-12-08; the times are the scenario GTFS's next
+      // four departures here after 8:01 AM: X1, X1, X3, X4, a train every 3 to 5 minutes)
+      {
+        const l = 0, d = H1f(l) + 5.5, n = at(d, l).tan.clone().setY(0).normalize(), q = at(d, l, Y + 2.05).p;
+        const pyl = textTexture(512, 400, (c) => {
+          c.fillStyle = "#101418"; c.fillRect(0, 0, 512, 400); c.fillStyle = "#15a3bb"; c.fillRect(0, 0, 512, 72);
+          c.fillStyle = "#fff"; c.font = "700 40px Helvetica, Arial, sans-serif"; c.textBaseline = "middle"; c.fillText("Trains", 28, 38);
+          c.font = "600 34px Helvetica, Arial, sans-serif"; c.fillStyle = "#ffb43a";
+          [["X1 South Chicago", "2 min"], ["X1 Highland Park", "5 min"], ["X3 Harvey", "10 min"], ["X4 Winnetka", "13 min"]].forEach(([w, t], k) => {
+            const y = 120 + k * 72; c.textAlign = "left"; c.fillText(w, 28, y); c.textAlign = "right"; c.fillText(t, 484, y); });
+        });
+        const m = twoSided(pyl, 1.1, 0.86, pyl); m.position.copy(q); m.lookAt(q.clone().add(n)); scene.add(m);
+        const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.96, 0.12), fin); box.position.copy(q); box.lookAt(q.clone().add(n)); box.scale.set(1, 1, 0.9); scene.add(box);
+        m.children.forEach((c, k) => { c.position.z = k ? -0.065 : 0.065; });
+        post(d, l, Y, Y + 1.6, 0.14, fin);
+      }
+      // benches in rows, and planters by the glass
+      for (const lat of [-6.2, -3.6, 3.6, 6.2]) for (const k of [0, 1]) {
+        const d0 = hd0f(lat) + 4.4 + k * 3.4;
+        block(d0, d0 + 2.6, lat, 0.55, Y + 0.42, Y + 0.48, wood); block(d0 + 0.2, d0 + 2.4, lat, 0.4, Y, Y + 0.42, fin);
+      }
+      // planters on the mezzanine (Steven: "there should be planters on the mezzanine, too"): long ones on the walkway's side
+      // of each stair opening's guard and a pair flanking the doors (the ones by the landings removed: Steven, 2026-12-08); granite
+      // boxes of low planting and grasses
+      // (refined, Steven 2026-12-08: "refine the planter boxes and landscaping"): a granite box with a thin cap proud of its
+      // sides and a shadow reveal at its foot; dark mulch sunk 8 cm below the rim; in it, low clipped boxwood, clumps of
+      // ornamental grass (feather reed grass, tan heads) and purple salvia spikes
+      const planter = (d0, d1, lat, w, H = 0.6) => {
+        if (d1 - d0 < 1.2) return;
+        block(d0 + 0.04, d1 - 0.04, lat, w - 0.08, Y, Y + 0.06, reveal);                       // the reveal at its foot
+        block(d0, d1, lat, w, Y + 0.06, Y + H - 0.05, granite);
+        for (const e of [-1, 1]) {                                                              // the cap: a rim, proud of the sides
+          block(d0 - 0.03, d1 + 0.03, lat + e * (w / 2 - 0.035), 0.13, Y + H - 0.05, Y + H, capStone);
+          block(e < 0 ? d0 - 0.03 : d1 - 0.07, e < 0 ? d0 + 0.07 : d1 + 0.03, lat, w + 0.06, Y + H - 0.05, Y + H, capStone);
+        }
+        block(d0 + 0.07, d1 - 0.07, lat, w - 0.14, Y + H - 0.045, Y + H - 0.04, mulch);          // the mulch, just below the rim
+        const R = (k) => { const x = Math.sin(k * 12.9898 + d0 * 78.233 + lat * 3.7) * 43758.5; return x - Math.floor(x); };
+        let k = 0;
+        for (let d = d0 + 0.35; d < d1 - 0.3; d += 0.42, k++) {
+          const side = lat + (w / 2 - 0.25) * (R(k) * 2 - 1) * 0.8, kind = k % 4;
+          if (kind === 0 || kind === 2) {                                                        // boxwood: a clipped mound
+            const r = 0.22 + 0.08 * R(k + 40), m = new THREE.Mesh(shrubGeo, shrubs[k % 3]), q = at(d, side, Y + H - 0.04 + r * 0.5);
+            m.scale.set(r, r * 0.75, r); m.position.copy(q.p); m.rotation.y = R(k + 9) * 6; scene.add(m);
+          } else if (kind === 1) {                                                               // grass: a fountain of blades, tan heads
+            const q = at(d, side, Y + H - 0.04).p;
+            for (let b = 0; b < 9; b++) {
+              const a = b / 9 * Math.PI * 2 + R(k * 9 + b), tilt = 0.12 + 0.18 * R(k * 7 + b), h = 0.55 + 0.25 * R(k * 3 + b);
+              const m = new THREE.Mesh(bladeGeo, b % 3 ? grassMat : grassHead);
+              m.scale.set(1, h, 1); m.position.copy(q); m.rotation.set(Math.cos(a) * tilt, 0, Math.sin(a) * tilt); m.translateY(h / 2); scene.add(m);
+            }
+          } else {                                                                              // salvia: a low clump with purple spikes
+            const q = at(d, side, Y + H - 0.04 + 0.06);
+            const m = new THREE.Mesh(shrubGeo, shrubs[1]); m.scale.set(0.18, 0.11, 0.18); m.position.copy(q.p); scene.add(m);
+            for (let b = 0; b < 6; b++) {
+              const s = new THREE.Mesh(spikeGeo, salvia), a = b / 6 * Math.PI * 2;
+              s.position.copy(q.p).add(new THREE.Vector3(Math.cos(a) * 0.09, 0.14 + 0.04 * R(b + k), Math.sin(a) * 0.09)); scene.add(s);
+            }
+          }
+        }
+      };
+      const shrubGeo = new THREE.IcosahedronGeometry(1, 3), shrubs = [std(0x3f6b34, 0.9), std(0x587f3e, 0.9), std(0x2f5a32, 0.9)];
+      const bladeGeo = new THREE.ConeGeometry(0.035, 1, 4), spikeGeo = new THREE.ConeGeometry(0.018, 0.2, 5);
+      const grassMat = std(0x8a9a55, 0.9), grassHead = std(0xc9b47e, 0.9), salvia = std(0x8a6cc0, 0.8);
+      const capStone = std(0x8d8f8e, 0.55), reveal = std(0x1c1e1f, 0.9), mulch = std(0x3a2c22, 1.0);
+      for (const lat of [-(hW - 0.6), hW - 0.6]) for (const k of [0.25, 0.55]) {                // in the waiting room, by the glass
+        const d = hd0f(lat) + k * HLEN;
+        planter(d - 0.9, d + 0.9, lat, 0.8);
+      }
+      for (const sg of [1, -1]) {
+        planter(Math.max(ex0Of(sg), H1f(sg * (IN - 0.6)) + 0.8) + 0.4, topOf(sg) - 0.4, sg * (IN - 0.6), 0.9);   // along the opening
+        planter(H1f(sg * 4.6) + 0.8, H1f(sg * 4.6) + 2.4, sg * 4.6, 1.6);                                     // flanking the doors
+      }
+      // the name in big letters along the canopy's front edge, facing Halsted, standing just proud of its sloping metal edge
+      {
+        const y = Y + HF - 0.05, f = (l) => R1(l) + 0.62, a = at(f(-5), -5, y).p, b = at(f(5), 5, y).p, q = a.clone().add(b).multiplyScalar(0.5);
+        const n = new THREE.Vector3().crossVectors(b.clone().sub(a), new THREE.Vector3(0, 1, 0)).normalize();
+        const m = twoSided(nameTex, 5.6, 1.4, nameTex); m.position.copy(q); m.lookAt(q.clone().add(n)); scene.add(m);
+      }
     }
   };
   /* ---- the Metra Electric's island platforms (S.island): between two tracks, edges(d) -> [lo, hi] metres from the line,
@@ -3421,7 +3934,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // 18th's: up onto the East 18th St footbridge, which crosses just past the north end of the island
   islandStation(M18, M18.island.edges, { top: BRIDGE_DECK, reach: (side) => bridgeCross(side) - BRIDGE_W / 2 });
   // Chicago/Halsted's: where a line `side` metres from the centreline passes under the Halsted St viaduct's east edge
-  openStation(CH, { top: VIA_DECK, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > VIA_X(at(d, side).p.z) + VIA_HALF) d += 0.25; return d; } });
+  openStation(CH, { top: VIA_DECK + (MEZZ ? 0.135 : 0), lift: !MEZZ, mezz: MEZZ, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > VIA_X(at(d, side).p.z) + VIA_HALF) d += 0.25; return d; } });
   // Clybourn's: stairs down from each platform to a pedestrian tunnel under the tracks (assumed)
   openStation(CLY, { top: -3.6, down: true, reach: () => CLY.bridge });
   // (and the new stops on the UP North, all assumed, likewise)
@@ -3619,9 +4132,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const SPAN = S.island && S.stairLat ? [S.exits[1] - 1.5, S.exits[1] + S.stairRun + 1] : null, WHEELS = ["wheelchair", "stroller", "bike"];
       const besideStair = (d) => SPAN && d > SPAN[0] && d < SPAN[1];
       const strip = (d) => { const [lo, hi] = S.island.edges(d); return (Math.abs(hi - lo) - 2.6) / 2 - 0.35; };
+      // the room each kind of waiting passenger takes (a radius, m): nobody stands closer than the sum of two
+      const ROOM = { standing: 0.42, family: 0.95, couple: 0.75, traveller: 0.65, bike: 1.0, stroller: 0.85, wheelchair: 0.75 };
+      const crowded = (kind, pos) => peopleSpots.some((o) => o.station === si && o.pos.distanceTo(pos) < (ROOM[kind] ?? 0.6) + (ROOM[o.kind] ?? 0.6));
       // someone waiting at d, x metres back from the edge of platform sg
       const wait = (g, kind, d, sg, x, yaw, face) => {
         if (besideStair(d)) { if (WHEELS.includes(kind)) d = SPAN[0] - 1 - 2.5 * WHEELS.indexOf(kind); else x = Math.min(x, strip(d)); }
+        for (let k = 0; k < 30 && crowded(kind, at(d, platAt(S, sg, x, d), PLAT_UP).p); k++) d -= 0.5;   // (Steven, 2026-12-08: no two bodies in one place)
         stand(g, kind, si, d, platAt(S, sg, x, d), yaw, face, PLAT_UP, true, sg);
       };
       // Everyone waits behind where the cab stops, along the train: nobody at the far end of the platform, past it.
@@ -3644,7 +4161,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         if (d > EX0 - 1.5 && d < EX0 + RUN + 2 && x > 1.65) x = 1.2 + hash(k + 0.31) * 0.5;
         if (besideStair(d)) x = Math.min(x, strip(d));
         const pos = at(d, platAt(S, sg, x, d), PLAT_UP).p;
-        if (peopleSpots.some((o) => o.station === si && o.pos.distanceTo(pos) < (kind === "standing" ? 1.5 : 2.2))) continue;
+        if (crowded(kind, pos) || peopleSpots.some((o) => o.station === si && o.pos.distanceTo(pos) < (kind === "standing" ? 1.5 : 2.2))) continue;
         const f = hash(k + 0.41), face = f < 0.6 ? "track" : f < 0.85 ? "behind" : "ahead", yaw = (hash(k + 0.51) - 0.5) * 1.1;
         const g = kind === "family" ? family(k) : kind === "traveller" ? traveller(k) : kind === "couple" ? couple(k)
           : kind === "kid" ? family(k + 50) : crowd(k);
@@ -5108,7 +5625,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // close on the wheelchair user, the stroller, the bike, a family, a traveller and a couple, then
   // each platform from the track, then the way out (tools/stills.mjs p<i>@<station>); 15 to 18: close on four of
   // the crowd, one at a time.
-  const previewCam = new THREE.PerspectiveCamera(42, width / height, 0.1, 2000);
+  const previewCam = new THREE.PerspectiveCamera(42, width / height, 0.1, 10000);   // (far enough for the skyline: the Willis Tower is 2 km from Chicago/Halsted)
   scene.add(previewCam);
   function preview(i, station = 0) {
     const S = ALL[station], spots = peopleSpots.filter((o) => o.station === station);
@@ -5151,7 +5668,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const toLonLat = (p) => [+(city.origin[0] + p.x / KXo).toFixed(6), +(city.origin[1] - p.z / KYo).toFixed(6)];
   const bearingOf = (v) => +((Math.atan2(v.x, -v.z) * 180 / Math.PI + 360) % 360).toFixed(1);   // degrees clockwise from north
   // The web page's 360 view (tools/cubemap.mjs): the scene as the film has it at t in outside shot `shot` (the train seen
-  // from outside, the cab hidden), from `pos` ([d, side, up], as for at(); or null, the shot's own camera), as six square
+  // from outside, the cab hidden), from `pos` ([d, side, up], as for at(); { lon, lat, up }, a point on the map `up` metres
+  // above the ground; or null, the shot's own camera), as six square
   // 90-degree views with the front to the north. The faces are JPEG data URLs named as Photo Sphere Viewer's cubemap
   // adapter names them; `look` is the shot's own view (bearing and pitch in degrees, and its fov), to open the 360 view on.
   // With `tiles` (n), each face comes as an n x n grid instead (tiles[face][row][col], row 0 at the top), plus a small
@@ -5171,7 +5689,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     cubeShot = () => {
       const dir = airCam.getWorldDirection(new THREE.Vector3());
       out.look = { yaw: bearingOf(dir), pitch: +(Math.asin(dir.y) * 180 / Math.PI).toFixed(1), fov: airCam.fov };
-      const p = pos ? at(...pos).p : airCam.position.clone();
+      const p = !pos ? airCam.position.clone() : Array.isArray(pos) ? at(...pos).p
+        : new THREE.Vector3((pos.lon - city.origin[0]) * KXo, pos.up, (city.origin[1] - pos.lat) * KYo);
       out.at = { lonlat: toLonLat(p), y: +p.y.toFixed(1), x: +p.x.toFixed(1), z: +p.z.toFixed(1) };
       renderer.setSize(ts * ss, ts * ss, false);
       sky.position.set(p.x, 0, p.z);
@@ -5216,7 +5735,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       hero: { pullFrom: +PULL_FROM.toFixed(2), pullTo: +PULL_TO.toFixed(2), end: +HERO_END.toFixed(2) },
     };
   }
-  return { render, preview, view, cube, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
+  // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
+  const debug = { THREE, scene, peopleSpots, at, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
+  return { debug, render, preview, view, cube, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
     spots: Object.fromEntries([["lakeside", [-87.612514, 41.852671]], ["addison", BROWN_ADDISON[0][0]]].map(([k, [lon, lat]]) => {

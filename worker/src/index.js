@@ -210,7 +210,7 @@ async function handleTrack(request, env, cors) {
 /* ---- cab ride play events ---------------------------------------------- */
 // The cab ride page (cabride/app.js) sends these with navigator.sendBeacon, as text/plain so there's no preflight; the
 // browser ignores the reply. Only the allowed origins' events are kept, and only known events.
-const PLAY_EVENTS = new Set(["play", "progress", "arrive360", "jump360", "continue", "end", "replay", "chapter", "stop", "platform", "wards"]);
+const PLAY_EVENTS = new Set(["play", "progress", "arrive360", "jump360", "continue", "end", "replay", "chapter", "stop", "platform", "erie", "wards"]);
 async function handlePlay(request, env, cors) {
   const allowed = (env.ALLOWED_ORIGINS || "").split(",").map((s) => s.trim());
   if (allowed.indexOf(request.headers.get("Origin") || "") === -1) return new Response(null, { status: 204, headers: cors });

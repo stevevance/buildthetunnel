@@ -171,6 +171,10 @@ Check views: `tools/stills.mjs <dir> p9@<stop>` / `p10@` (from the street under 
 `v17841.5,30,1.2,17896.4,0,1.5` / `v17951.4,-30,1.2,17896.4,0,1.5` (down the dip from the east / west) and
 `v17836.4,70,45,17936.4,0,3.2` / `v17836.4,-70,45,17936.4,0,3.2` (from above).
 
+Scene check: `node tools/scene-lint.mjs [--station <name>] [--shots <dir>] [--json]` finds signs cut into or hidden by a
+structure, people in each other, in a structure or off the floor, and small steps between walking surfaces (thresholds in its
+header; about 1.5 min; exits 1 when it finds anything). It reads `window.__cabRide.debug` (end of `createCabRide`).
+
 ## Shareable modules
 
 The train's exterior and Bally's Chicago are their own modules, like the Deering Bridge: `assets/crosstowner-train.js`
@@ -1375,6 +1379,12 @@ shows it.
 - DuSable's pedestrian bridge (BRIDGE_N, assumed 6.5 m) ends over open water; the flyover branch's south edge is at
   DuSable-local (17.0, -120.5), deck +3.0 m: move BRIDGE_N to about -120 and its end height to 3.0.
 - 21,740 tris (1,430 instanced), 14 mats; files with a -v2 suffix in the Desktop folder.
+- v3 (2026-12-04, Steven: water below grade and in the right place): previewWater now draws OSM's water round the mouth
+  (river rel 13730103 with DuSable's inlet and the channel to Ogden Slip, DuSable Harbor, Ogden Slip, Lake Michigan;
+  refs/lake-shore-drive-bridge/water-ref.py writes WATER_REF/LAND_REF) at waterY, land at -0.05, concrete bank walls,
+  a skirt round the 940 x 780 m box. combined.js uses LAKE_SHORE_DRIVE_BRIDGE_RIVER_Y (-3.53). model-views.mjs has a
+  new --ground flag (stills: --ground -8); export-glb.mjs takes previewWater as a 4th argument. Map default unchanged
+  (waterY 0, no preview water); the Chicago Cityscape dev-map copy is still v1. 22,278 tris, 16 mats; -v3 files.
 
 ## Griffin Museum of Science and Industry (griffin-msi.js; dev map, standalone; 2026-12-03, tier L)
 
@@ -1400,6 +1410,7 @@ shows it.
   from OSM; levels from the 2022 LiDAR. The columns, glass wall, terrace layout and elevator are assumed (no renderings
   read). 3,880 triangles, 8 materials, 8 meshes. Stills: `previews/griffin-msi-south-entrance/`. GLB exported 2026-12-04 (models gallery).
   The porch, columns and glass wall sit inside the OSM footprint, so the basemap's museum box may hide them on the map.
+
 
 ## The river shot: under the South Branch, from above (2026-12-04; for v13)
 
@@ -1671,3 +1682,12 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
   blank (t = 228 and 233 black, 231.5 white), so the film frame wasn't checked.
 - Next sources: a newer NAIP (2023 or later) or a working CookOrtho2025 for the stage. For the sign, a photo needs
   Steven's OK (news photos go in `private/`).
+
+### Chicago Ave and Halsted St viaducts, standalone for the Development Map (`assets/chicago-halsted-viaducts.js`), 2026-12-07
+- Pulled out of cab-ride.js's inline viaducts and rebuilt on its own data. The film is unchanged and keeps its own copy (no hook).
+- Heights come from the 2022 LiDAR, with grade 180.5 m NAVD88 as y = 0. The deck is +6.2 at the intersection; the film assumed 8.4.
+  Every ramp reaches y = 0. Widths come from LiDAR and OSM (Chicago 27.6 m, Halsted 22-30 m); the film used 16 m.
+- Lanes follow CDOT: Halsted has 5 lanes plus raised bike lanes south of Chicago and 6 lanes north. Chicago has 6 lanes with red bus lanes.
+- Huron, Superior and Green climb on fill to meet the ramps (LiDAR), so they have short side ramps. Piers keep 3 m off the rail spur.
+- The Chicago Ave river bridge is at grade, as in the film. CDOT's new one is a tied arch, which is not modelled.
+- 22,580 triangles, 21 materials, 67 instanced lights. GLB, sidecar and stills are in `~/Desktop/model-previews-2026-11-26/chicago-halsted-viaducts/`.

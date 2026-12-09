@@ -14,7 +14,7 @@ import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
-const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
+const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";   // (CHROME / CHROME_ARGS: as tools/direct-render.mjs, for a Linux droplet)
 const [outDir, ...times] = process.argv.slice(2);
 fs.mkdirSync(outDir, { recursive: true });
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
@@ -25,7 +25,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 0, args: ["--ignore-gpu-blocklist", "--use-angle=metal"] });
+const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 0, args: (process.env.CHROME_ARGS || "--ignore-gpu-blocklist --use-angle=metal").split(" ").filter(Boolean) });
 const page = await browser.newPage();
 page.on("pageerror", (e) => console.error("page error:", e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/index.html${process.env.PARAMS ? "?" + process.env.PARAMS : ""}`, { waitUntil: "load" });

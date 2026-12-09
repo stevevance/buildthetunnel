@@ -130,6 +130,13 @@ Scene notes:
 - Surface stops (18th, Chicago/Halsted, Division/Elston, Clybourn) are open-air
   (`openStation`). Positions come from the CrossTowner GTFS.
 
+## Music for videos (ccMixter)
+
+Soundtracks come from ccMixter, CC BY only, kept in `~/Music/CCmixter/` with a line each in its `CREDITS.txt`.
+
+**Never download or suggest "Playground" by gurdonark** (https://ccmixter.org/files/gurdonark/17242): Steven listened
+and rejected it as very bad (2026-12-08).
+
 ## Local testing over HTTPS (ngrok)
 
 The planner can be tested over a trusted-cert HTTPS URL via ngrok. The

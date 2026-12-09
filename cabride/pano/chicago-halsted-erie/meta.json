@@ -1,0 +1,244 @@
+{
+ "t": 231.65,
+ "shot": 2,
+ "levels": [
+  {
+   "faceSize": 2048,
+   "nbTiles": 2
+  },
+  {
+   "faceSize": 4096,
+   "nbTiles": 4
+  },
+  {
+   "faceSize": 8192,
+   "nbTiles": 8
+  }
+ ],
+ "base": 1024,
+ "at": {
+  "lonlat": [
+   -87.64767,
+   41.8939
+  ],
+  "y": 120,
+  "x": -2288.7,
+  "z": -3324.5
+ },
+ "look": {
+  "yaw": 50.6,
+  "pitch": -37.3,
+  "fov": 40
+ },
+ "front": "north",
+ "targets": [
+  {
+   "id": "willis",
+   "name": "Willis Tower",
+   "kind": "landmark",
+   "lon": -87.6359,
+   "lat": 41.8789,
+   "y": 300,
+   "text": "The Willis (Sears) Tower: 110 stories, 1,451 ft to its roof. Union Station, two stops back, is two blocks west of it.",
+   "draft": true,
+   "yaw": 149.65,
+   "pitch": 5.33,
+   "dist": 1931
+  },
+  {
+   "id": "ballys",
+   "name": "Bally's Chicago",
+   "kind": "destination",
+   "lon": -87.6448,
+   "lat": 41.8953,
+   "y": 25,
+   "text": "Bally's Chicago, the city's casino resort, a short walk east along Chicago Ave.",
+   "walk": "About a 4-minute walk east along Chicago Ave (300 m)",
+   "draft": true,
+   "source": "Walk: OpenStreetMap's streets from the top of the station's stairs at 2.75 mph, with the Chicago Ave and Halsted St viaducts rebuilt",
+   "yaw": 56.82,
+   "pitch": -18.49,
+   "dist": 284
+  },
+  {
+   "id": "halsted-pointe",
+   "name": "Halsted Pointe",
+   "kind": "destination",
+   "lon": -87.64677,
+   "lat": 41.89899,
+   "y": 90,
+   "text": "Onni Group's riverfront neighborhood at the south tip of Goose Island: homes in five towers, a hotel, a riverwalk and a beach. The first tower opens in 2028.",
+   "walk": "About a 5-minute walk north on Halsted St (340 m)",
+   "draft": true,
+   "source": "Walk: OpenStreetMap's streets from the top of the station's stairs at 2.75 mph, with the Chicago Ave and Halsted St viaducts rebuilt",
+   "yaw": 7.51,
+   "pitch": -3.01,
+   "dist": 570
+  },
+  {
+   "id": "prairie",
+   "name": "Prairie Material",
+   "kind": "job",
+   "lon": -87.6492485,
+   "lat": 41.8974148,
+   "y": 15,
+   "text": "Prairie Material's Yard 32, a ready-mix concrete plant on the North Branch: sand and gravel come up the river by barge, and trucks carry the concrete to job sites. A 2025 job posting for CDL truck drivers listed this yard.",
+   "walk": "About a 4-minute walk to the gate at the north end of Peoria St (280 m)",
+   "draft": true,
+   "source": "Prairie Materials (prairie.com); a Votorantim Cimentos job posting, February 2025. Walk: OpenStreetMap's streets from the top of the station's stairs at 2.75 mph, with the Chicago Ave and Halsted St viaducts rebuilt",
+   "yaw": 341.48,
+   "pitch": -14.31,
+   "dist": 412
+  },
+  {
+   "id": "elizabeth-410",
+   "name": "410 N Elizabeth",
+   "kind": "destination",
+   "lon": -87.659319,
+   "lat": 41.88923,
+   "y": 30,
+   "views": [
+    "hero",
+    "erie"
+   ],
+   "text": "The first of two towers at 400 N Elizabeth, by Tree Street Group and Mark Goodman & Associates: 33 stories and 383 apartments over a five-level podium. It's about 500 m from CrossTowner's proposed Ashland/Ogden station on the X5 and X6, and 1.2 km southwest of Chicago/Halsted. Building began in July 2026; this view shows it at level 7.",
+   "link": {
+    "href": "https://www.chicagocityscape.com/blog/410-n-elizabeth-geothermal",
+    "text": "Why this developer is heating and cooling a 33-story apartment building with the ground (Chicago Cityscape)"
+   },
+   "draft": true,
+   "source": "The City's planned development ordinance (PD 1528, May 2024); Chicago YIMBY's construction reports, November 2026; the station from Star:Line Chicago's CrossTowner map and synthetic schedule",
+   "yaw": 241.75,
+   "pitch": -4.7,
+   "dist": 1096
+  },
+  {
+   "id": "foundry-park",
+   "name": "Foundry Park",
+   "kind": "destination",
+   "lon": -87.66286,
+   "lat": 41.91741,
+   "y": 110,
+   "views": [
+    "hero",
+    "erie"
+   ],
+   "text": "JDL Development and Kayne Anderson's neighborhood on the old A. Finkl & Sons steel works, on the North Branch at Cortland St, about 450 m east of the X1's Clybourn stop. Its first phase, a hotel, two apartment buildings and a 39-story tower, broke ground in October 2026.",
+   "draft": true,
+   "source": "The City's Plan Commission deck for Foundry Park (the amendment of PD 1439, January 2026); Chicago YIMBY",
+   "yaw": 334.26,
+   "pitch": -0.2,
+   "dist": 2899
+  },
+  {
+   "id": "salt-shed",
+   "name": "The Salt Shed",
+   "kind": "destination",
+   "lon": -87.659204,
+   "lat": 41.90618,
+   "y": 15,
+   "views": [
+    "hero",
+    "erie"
+   ],
+   "text": "The old Morton Salt shed (1929-30), a Chicago Landmark with MORTON SALT painted across its roof, now a music venue with an outdoor stage, the Fairgrounds. A short walk from the X1's next stop, Division/Elston.",
+   "draft": true,
+   "source": "The City's landmark designation report for the Morton Salt Company Warehouse Complex (2021); WBEZ, June 2024",
+   "yaw": 324.98,
+   "pitch": -3.61,
+   "dist": 1665
+  },
+  {
+   "id": "bus-8",
+   "name": "#8 Halsted bus",
+   "kind": "bus",
+   "lon": -87.647606,
+   "lat": 41.896724,
+   "y": 8,
+   "text": "CTA's #8 Halsted: north to Lincoln Park and Lakeview, south through Pilsen and Bridgeport. It stops at the corner of Chicago Ave, a few steps from the station's stairs.",
+   "every": "Every 6 minutes around 8 AM on weekdays, and all night",
+   "draft": true,
+   "source": "CTA's weekday schedule (GTFS) for spring 2025, before the Chicago Ave and Halsted St viaducts closed for rebuilding",
+   "stops": [
+    {
+     "id": "5941",
+     "name": "Halsted & Chicago (northbound)",
+     "lon": -87.647606,
+     "lat": 41.896724
+    },
+    {
+     "id": "15347",
+     "name": "Halsted & Chicago (southbound)",
+     "lon": -87.647853,
+     "lat": 41.896104
+    }
+   ],
+   "walk": "Under a minute's walk from the station's stairs",
+   "yaw": 0.97,
+   "pitch": -19.65,
+   "dist": 314
+  },
+  {
+   "id": "bus-66",
+   "name": "#66 Chicago bus",
+   "kind": "bus",
+   "lon": -87.647269,
+   "lat": 41.896297,
+   "y": 8,
+   "text": "CTA's #66 Chicago: east to Streeterville and Navy Pier, west to Austin. It stops at the corner of Halsted St.",
+   "every": "Every 4 to 8 minutes around 8 AM on weekdays, and all night",
+   "draft": true,
+   "source": "CTA's weekday schedule (GTFS) for spring 2025, before the Chicago Ave and Halsted St viaducts closed for rebuilding",
+   "stops": [
+    {
+     "id": "565",
+     "name": "Chicago & Halsted (eastbound)",
+     "lon": -87.647269,
+     "lat": 41.896297
+    },
+    {
+     "id": "613",
+     "name": "Chicago & Halsted (westbound)",
+     "lon": -87.648183,
+     "lat": 41.896518
+    }
+   ],
+   "walk": "Under a minute's walk from the station's stairs",
+   "yaw": 7.11,
+   "pitch": -22.66,
+   "dist": 268
+  },
+  {
+   "id": "division-elston",
+   "name": "Division/Elston",
+   "kind": "station",
+   "lon": -87.660303,
+   "lat": 41.903372,
+   "y": 6,
+   "views": [
+    "hero",
+    "erie"
+   ],
+   "text": "The X1's next stop, at Division St and Elston Ave, about 1.4 km up the line.",
+   "yaw": 315.14,
+   "pitch": -4.39,
+   "dist": 1484
+  },
+  {
+   "id": "clybourn",
+   "name": "Clybourn",
+   "kind": "station",
+   "lon": -87.668029,
+   "lat": 41.917074,
+   "y": 6,
+   "views": [
+    "hero",
+    "erie"
+   ],
+   "text": "Metra's Clybourn station, the stop after Division/Elston, where the X1 runs on the UP North's tracks. Transfer to Union Pacific Northwest trains.",
+   "yaw": 326.76,
+   "pitch": -2.12,
+   "dist": 3078
+  }
+ ]
+}

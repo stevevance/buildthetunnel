@@ -1,0 +1,3931 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-07T08:46:15Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 210306948,
+  "bounds": {
+    "minlat": 41.9001713,
+    "minlon": -87.6441603,
+    "maxlat": 41.9002709,
+    "maxlon": -87.6440035
+  },
+  "geometry": [
+    { "lat": 41.9002168, "lon": -87.6441603 },
+    { "lat": 41.9002709, "lon": -87.6440423 },
+    { "lat": 41.9002254, "lon": -87.6440035 },
+    { "lat": 41.9001713, "lon": -87.6441238 },
+    { "lat": 41.9002168, "lon": -87.6441603 }
+  ],
+  "tags": {
+    "addr:housenumber": "1000",
+    "addr:street": "North Crosby Street",
+    "addr:street:name": "Crosby",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884700"
+  }
+},
+{
+  "type": "way",
+  "id": 210306951,
+  "bounds": {
+    "minlat": 41.9000395,
+    "minlon": -87.6450057,
+    "maxlat": 41.9001540,
+    "maxlon": -87.6448770
+  },
+  "geometry": [
+    { "lat": 41.9000640, "lon": -87.6448770 },
+    { "lat": 41.9000395, "lon": -87.6449285 },
+    { "lat": 41.9001296, "lon": -87.6450057 },
+    { "lat": 41.9001540, "lon": -87.6449542 },
+    { "lat": 41.9000640, "lon": -87.6448770 }
+  ],
+  "tags": {
+    "addr:housenumber": "1001",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884677"
+  }
+},
+{
+  "type": "way",
+  "id": 210306955,
+  "bounds": {
+    "minlat": 41.9000640,
+    "minlon": -87.6449542,
+    "maxlat": 41.9001771,
+    "maxlon": -87.6448289
+  },
+  "geometry": [
+    { "lat": 41.9000860, "lon": -87.6448289 },
+    { "lat": 41.9000640, "lon": -87.6448770 },
+    { "lat": 41.9001540, "lon": -87.6449542 },
+    { "lat": 41.9001771, "lon": -87.6449072 },
+    { "lat": 41.9000860, "lon": -87.6448289 }
+  ],
+  "tags": {
+    "addr:housenumber": "1003",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884678"
+  }
+},
+{
+  "type": "way",
+  "id": 210306956,
+  "bounds": {
+    "minlat": 41.8996079,
+    "minlon": -87.6456351,
+    "maxlat": 41.8996937,
+    "maxlon": -87.6454746
+  },
+  "geometry": [
+    { "lat": 41.8996560, "lon": -87.6456351 },
+    { "lat": 41.8996937, "lon": -87.6454987 },
+    { "lat": 41.8996460, "lon": -87.6454746 },
+    { "lat": 41.8996079, "lon": -87.6456102 },
+    { "lat": 41.8996560, "lon": -87.6456351 }
+  ],
+  "tags": {
+    "addr:housenumber": "1003",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876200"
+  }
+},
+{
+  "type": "way",
+  "id": 210306958,
+  "bounds": {
+    "minlat": 41.8998069,
+    "minlon": -87.6452502,
+    "maxlat": 41.8999073,
+    "maxlon": -87.6451028
+  },
+  "geometry": [
+    { "lat": 41.8998557, "lon": -87.6452502 },
+    { "lat": 41.8999073, "lon": -87.6451421 },
+    { "lat": 41.8998589, "lon": -87.6451028 },
+    { "lat": 41.8998069, "lon": -87.6452128 },
+    { "lat": 41.8998557, "lon": -87.6452502 }
+  ],
+  "tags": {
+    "addr:housenumber": "1004",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876191"
+  }
+},
+{
+  "type": "way",
+  "id": 210306959,
+  "bounds": {
+    "minlat": 41.9000860,
+    "minlon": -87.6449072,
+    "maxlat": 41.9002020,
+    "maxlon": -87.6447663
+  },
+  "geometry": [
+    { "lat": 41.9001141, "lon": -87.6447663 },
+    { "lat": 41.9000860, "lon": -87.6448289 },
+    { "lat": 41.9001771, "lon": -87.6449072 },
+    { "lat": 41.9001855, "lon": -87.6448920 },
+    { "lat": 41.9001806, "lon": -87.6448876 },
+    { "lat": 41.9002020, "lon": -87.6448437 },
+    { "lat": 41.9001141, "lon": -87.6447663 }
+  ],
+  "tags": {
+    "addr:housenumber": "1005",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884679"
+  }
+},
+{
+  "type": "way",
+  "id": 210306960,
+  "bounds": {
+    "minlat": 41.8996560,
+    "minlon": -87.6456599,
+    "maxlat": 41.8997407,
+    "maxlon": -87.6454987
+  },
+  "geometry": [
+    { "lat": 41.8997039, "lon": -87.6456599 },
+    { "lat": 41.8997407, "lon": -87.6455225 },
+    { "lat": 41.8996937, "lon": -87.6454987 },
+    { "lat": 41.8996560, "lon": -87.6456351 },
+    { "lat": 41.8997039, "lon": -87.6456599 }
+  ],
+  "tags": {
+    "addr:housenumber": "1005",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876199"
+  }
+},
+{
+  "type": "way",
+  "id": 210306963,
+  "bounds": {
+    "minlat": 41.8998557,
+    "minlon": -87.6452837,
+    "maxlat": 41.8999485,
+    "maxlon": -87.6451421
+  },
+  "geometry": [
+    { "lat": 41.8998993, "lon": -87.6452837 },
+    { "lat": 41.8999485, "lon": -87.6451755 },
+    { "lat": 41.8999073, "lon": -87.6451421 },
+    { "lat": 41.8998557, "lon": -87.6452502 },
+    { "lat": 41.8998993, "lon": -87.6452837 }
+  ],
+  "tags": {
+    "addr:housenumber": "1006",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876192"
+  }
+},
+{
+  "type": "way",
+  "id": 210306965,
+  "bounds": {
+    "minlat": 41.9001141,
+    "minlon": -87.6448438,
+    "maxlat": 41.9002289,
+    "maxlon": -87.6447177
+  },
+  "geometry": [
+    { "lat": 41.9001384, "lon": -87.6447177 },
+    { "lat": 41.9001141, "lon": -87.6447663 },
+    { "lat": 41.9002020, "lon": -87.6448437 },
+    { "lat": 41.9002013, "lon": -87.6448396 },
+    { "lat": 41.9002062, "lon": -87.6448438 },
+    { "lat": 41.9002289, "lon": -87.6447966 },
+    { "lat": 41.9001384, "lon": -87.6447177 }
+  ],
+  "tags": {
+    "addr:housenumber": "1007",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884680"
+  }
+},
+{
+  "type": "way",
+  "id": 210306966,
+  "bounds": {
+    "minlat": 41.8997039,
+    "minlon": -87.6456836,
+    "maxlat": 41.8997890,
+    "maxlon": -87.6455225
+  },
+  "geometry": [
+    { "lat": 41.8997498, "lon": -87.6456836 },
+    { "lat": 41.8997890, "lon": -87.6455469 },
+    { "lat": 41.8997407, "lon": -87.6455225 },
+    { "lat": 41.8997039, "lon": -87.6456599 },
+    { "lat": 41.8997498, "lon": -87.6456836 }
+  ],
+  "tags": {
+    "addr:housenumber": "1007",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876197"
+  }
+},
+{
+  "type": "way",
+  "id": 210306968,
+  "bounds": {
+    "minlat": 41.8998993,
+    "minlon": -87.6453180,
+    "maxlat": 41.8999941,
+    "maxlon": -87.6451755
+  },
+  "geometry": [
+    { "lat": 41.8999439, "lon": -87.6453180 },
+    { "lat": 41.8999941, "lon": -87.6452126 },
+    { "lat": 41.8999485, "lon": -87.6451755 },
+    { "lat": 41.8998993, "lon": -87.6452837 },
+    { "lat": 41.8999439, "lon": -87.6453180 }
+  ],
+  "tags": {
+    "addr:housenumber": "1008",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876187"
+  }
+},
+{
+  "type": "way",
+  "id": 210306970,
+  "bounds": {
+    "minlat": 41.9001384,
+    "minlon": -87.6447966,
+    "maxlat": 41.9002598,
+    "maxlon": -87.6446548
+  },
+  "geometry": [
+    { "lat": 41.9002578, "lon": -87.6447321 },
+    { "lat": 41.9001681, "lon": -87.6446548 },
+    { "lat": 41.9001384, "lon": -87.6447177 },
+    { "lat": 41.9002289, "lon": -87.6447966 },
+    { "lat": 41.9002598, "lon": -87.6447338 },
+    { "lat": 41.9002578, "lon": -87.6447321 }
+  ],
+  "tags": {
+    "addr:housenumber": "1009",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884681"
+  }
+},
+{
+  "type": "way",
+  "id": 210306971,
+  "bounds": {
+    "minlat": 41.8997498,
+    "minlon": -87.6457082,
+    "maxlat": 41.8998350,
+    "maxlon": -87.6455469
+  },
+  "geometry": [
+    { "lat": 41.8997973, "lon": -87.6457082 },
+    { "lat": 41.8998350, "lon": -87.6455702 },
+    { "lat": 41.8997890, "lon": -87.6455469 },
+    { "lat": 41.8997498, "lon": -87.6456836 },
+    { "lat": 41.8997973, "lon": -87.6457082 }
+  ],
+  "tags": {
+    "addr:housenumber": "1009",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876201"
+  }
+},
+{
+  "type": "way",
+  "id": 210306974,
+  "bounds": {
+    "minlat": 41.8999439,
+    "minlon": -87.6453625,
+    "maxlat": 41.9000481,
+    "maxlon": -87.6452126
+  },
+  "geometry": [
+    { "lat": 41.9000020, "lon": -87.6453625 },
+    { "lat": 41.9000481, "lon": -87.6452570 },
+    { "lat": 41.9000393, "lon": -87.6452493 },
+    { "lat": 41.8999941, "lon": -87.6452126 },
+    { "lat": 41.8999439, "lon": -87.6453180 },
+    { "lat": 41.8999792, "lon": -87.6453450 },
+    { "lat": 41.9000020, "lon": -87.6453625 }
+  ],
+  "tags": {
+    "addr:housenumber": "1010",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876190"
+  }
+},
+{
+  "type": "way",
+  "id": 210306978,
+  "bounds": {
+    "minlat": 41.9001681,
+    "minlon": -87.6447321,
+    "maxlat": 41.9002825,
+    "maxlon": -87.6446030
+  },
+  "geometry": [
+    { "lat": 41.9001916, "lon": -87.6446030 },
+    { "lat": 41.9001681, "lon": -87.6446548 },
+    { "lat": 41.9002578, "lon": -87.6447321 },
+    { "lat": 41.9002825, "lon": -87.6446788 },
+    { "lat": 41.9001916, "lon": -87.6446030 }
+  ],
+  "tags": {
+    "addr:housenumber": "1011",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884682"
+  }
+},
+{
+  "type": "way",
+  "id": 210306979,
+  "bounds": {
+    "minlat": 41.8997973,
+    "minlon": -87.6457353,
+    "maxlat": 41.8998898,
+    "maxlon": -87.6455702
+  },
+  "geometry": [
+    { "lat": 41.8998496, "lon": -87.6457353 },
+    { "lat": 41.8998898, "lon": -87.6455978 },
+    { "lat": 41.8998350, "lon": -87.6455702 },
+    { "lat": 41.8997973, "lon": -87.6457082 },
+    { "lat": 41.8998496, "lon": -87.6457353 }
+  ],
+  "tags": {
+    "addr:housenumber": "1011",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876198"
+  }
+},
+{
+  "type": "way",
+  "id": 210306981,
+  "bounds": {
+    "minlat": 41.9000020,
+    "minlon": -87.6454013,
+    "maxlat": 41.9000975,
+    "maxlon": -87.6452570
+  },
+  "geometry": [
+    { "lat": 41.9000481, "lon": -87.6454013 },
+    { "lat": 41.9000975, "lon": -87.6452960 },
+    { "lat": 41.9000630, "lon": -87.6452699 },
+    { "lat": 41.9000481, "lon": -87.6452570 },
+    { "lat": 41.9000020, "lon": -87.6453625 },
+    { "lat": 41.9000044, "lon": -87.6453644 },
+    { "lat": 41.9000481, "lon": -87.6454013 }
+  ],
+  "tags": {
+    "addr:housenumber": "1012",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876189"
+  }
+},
+{
+  "type": "way",
+  "id": 210306984,
+  "bounds": {
+    "minlat": 41.9001916,
+    "minlon": -87.6446788,
+    "maxlat": 41.9003100,
+    "maxlon": -87.6445522
+  },
+  "geometry": [
+    { "lat": 41.9002153, "lon": -87.6445522 },
+    { "lat": 41.9001916, "lon": -87.6446030 },
+    { "lat": 41.9002825, "lon": -87.6446788 },
+    { "lat": 41.9002836, "lon": -87.6446736 },
+    { "lat": 41.9002902, "lon": -87.6446735 },
+    { "lat": 41.9003100, "lon": -87.6446301 },
+    { "lat": 41.9002153, "lon": -87.6445522 }
+  ],
+  "tags": {
+    "addr:housenumber": "1013",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884683"
+  }
+},
+{
+  "type": "way",
+  "id": 210306985,
+  "bounds": {
+    "minlat": 41.8998496,
+    "minlon": -87.6457643,
+    "maxlat": 41.8999423,
+    "maxlon": -87.6455978
+  },
+  "geometry": [
+    { "lat": 41.8999057, "lon": -87.6457643 },
+    { "lat": 41.8999423, "lon": -87.6456244 },
+    { "lat": 41.8998898, "lon": -87.6455978 },
+    { "lat": 41.8998496, "lon": -87.6457353 },
+    { "lat": 41.8999057, "lon": -87.6457643 }
+  ],
+  "tags": {
+    "addr:housenumber": "1013",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876196"
+  }
+},
+{
+  "type": "way",
+  "id": 210306987,
+  "bounds": {
+    "minlat": 41.9000481,
+    "minlon": -87.6454422,
+    "maxlat": 41.9001487,
+    "maxlon": -87.6452960
+  },
+  "geometry": [
+    { "lat": 41.9000966, "lon": -87.6454422 },
+    { "lat": 41.9001487, "lon": -87.6453347 },
+    { "lat": 41.9000975, "lon": -87.6452960 },
+    { "lat": 41.9000481, "lon": -87.6454013 },
+    { "lat": 41.9000966, "lon": -87.6454422 }
+  ],
+  "tags": {
+    "addr:housenumber": "1014",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876188"
+  }
+},
+{
+  "type": "way",
+  "id": 210306990,
+  "bounds": {
+    "minlat": 41.8999057,
+    "minlon": -87.6457925,
+    "maxlat": 41.8999989,
+    "maxlon": -87.6456244
+  },
+  "geometry": [
+    { "lat": 41.8999601, "lon": -87.6457925 },
+    { "lat": 41.8999989, "lon": -87.6456530 },
+    { "lat": 41.8999423, "lon": -87.6456244 },
+    { "lat": 41.8999057, "lon": -87.6457643 },
+    { "lat": 41.8999601, "lon": -87.6457925 }
+  ],
+  "tags": {
+    "addr:housenumber": "1015",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876195"
+  }
+},
+{
+  "type": "way",
+  "id": 210306993,
+  "bounds": {
+    "minlat": 41.9000582,
+    "minlon": -87.6456293,
+    "maxlat": 41.9002146,
+    "maxlon": -87.6453347
+  },
+  "geometry": [
+    { "lat": 41.9001487, "lon": -87.6453347 },
+    { "lat": 41.9000966, "lon": -87.6454422 },
+    { "lat": 41.9001125, "lon": -87.6454525 },
+    { "lat": 41.9000582, "lon": -87.6455924 },
+    { "lat": 41.9001141, "lon": -87.6456293 },
+    { "lat": 41.9001619, "lon": -87.6454989 },
+    { "lat": 41.9002146, "lon": -87.6453869 },
+    { "lat": 41.9001487, "lon": -87.6453347 }
+  ],
+  "tags": {
+    "addr:housenumber": "1016",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876193"
+  }
+},
+{
+  "type": "way",
+  "id": 210306996,
+  "bounds": {
+    "minlat": 41.8999601,
+    "minlon": -87.6458327,
+    "maxlat": 41.9001141,
+    "maxlon": -87.6455924
+  },
+  "geometry": [
+    { "lat": 41.8999989, "lon": -87.6456530 },
+    { "lat": 41.8999601, "lon": -87.6457925 },
+    { "lat": 41.9000364, "lon": -87.6458258 },
+    { "lat": 41.9000523, "lon": -87.6458327 },
+    { "lat": 41.9000881, "lon": -87.6457026 },
+    { "lat": 41.9001141, "lon": -87.6456293 },
+    { "lat": 41.9000582, "lon": -87.6455924 },
+    { "lat": 41.9000374, "lon": -87.6456744 },
+    { "lat": 41.8999989, "lon": -87.6456530 }
+  ],
+  "tags": {
+    "addr:housenumber": "1017",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876194"
+  }
+},
+{
+  "type": "way",
+  "id": 210307009,
+  "bounds": {
+    "minlat": 41.9001734,
+    "minlon": -87.6459060,
+    "maxlat": 41.9002822,
+    "maxlon": -87.6457418
+  },
+  "geometry": [
+    { "lat": 41.9002382, "lon": -87.6459060 },
+    { "lat": 41.9002822, "lon": -87.6457844 },
+    { "lat": 41.9002171, "lon": -87.6457418 },
+    { "lat": 41.9001734, "lon": -87.6458641 },
+    { "lat": 41.9002382, "lon": -87.6459060 }
+  ],
+  "tags": {
+    "addr:housenumber": "1025",
+    "addr:street": "North River Walk",
+    "addr:street:name": "River Walk",
+    "addr:street:prefix": "North",
+    "building": "yes",
+    "chicago:building_id": "876168"
+  }
+},
+{
+  "type": "way",
+  "id": 210307773,
+  "bounds": {
+    "minlat": 41.8965869,
+    "minlon": -87.6455879,
+    "maxlat": 41.8997840,
+    "maxlon": -87.6432465
+  },
+  "geometry": [
+    { "lat": 41.8995100, "lon": -87.6455879 },
+    { "lat": 41.8995588, "lon": -87.6454807 },
+    { "lat": 41.8995686, "lon": -87.6454858 },
+    { "lat": 41.8997167, "lon": -87.6451697 },
+    { "lat": 41.8997077, "lon": -87.6451622 },
+    { "lat": 41.8997840, "lon": -87.6450061 },
+    { "lat": 41.8996717, "lon": -87.6449152 },
+    { "lat": 41.8996626, "lon": -87.6449354 },
+    { "lat": 41.8993864, "lon": -87.6447055 },
+    { "lat": 41.8993986, "lon": -87.6446815 },
+    { "lat": 41.8984628, "lon": -87.6439041 },
+    { "lat": 41.8977253, "lon": -87.6432933 },
+    { "lat": 41.8968959, "lon": -87.6432583 },
+    { "lat": 41.8965987, "lon": -87.6432465 },
+    { "lat": 41.8965897, "lon": -87.6436669 },
+    { "lat": 41.8965874, "lon": -87.6437755 },
+    { "lat": 41.8965869, "lon": -87.6437880 },
+    { "lat": 41.8966512, "lon": -87.6438013 },
+    { "lat": 41.8967646, "lon": -87.6438247 },
+    { "lat": 41.8972086, "lon": -87.6439394 },
+    { "lat": 41.8974399, "lon": -87.6441613 },
+    { "lat": 41.8978194, "lon": -87.6445168 },
+    { "lat": 41.8980721, "lon": -87.6447441 },
+    { "lat": 41.8981195, "lon": -87.6447858 },
+    { "lat": 41.8985438, "lon": -87.6451209 },
+    { "lat": 41.8986864, "lon": -87.6452335 },
+    { "lat": 41.8990386, "lon": -87.6454439 },
+    { "lat": 41.8990411, "lon": -87.6454379 },
+    { "lat": 41.8990709, "lon": -87.6453773 },
+    { "lat": 41.8991319, "lon": -87.6454272 },
+    { "lat": 41.8991444, "lon": -87.6454020 },
+    { "lat": 41.8993863, "lon": -87.6455236 },
+    { "lat": 41.8993957, "lon": -87.6455037 },
+    { "lat": 41.8994182, "lon": -87.6455207 },
+    { "lat": 41.8994116, "lon": -87.6455395 },
+    { "lat": 41.8995100, "lon": -87.6455879 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housename": "Montgomery Ward Catalog House",
+    "addr:housenumber": "600",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:levels": "8",
+    "chicago:building_id": "838072",
+    "layer": "1",
+    "name": "600 West",
+    "ref:nrhp": "78001125",
+    "wikidata": "Q6905828",
+    "wikipedia": "en:Montgomery Ward Company Complex"
+  }
+},
+{
+  "type": "way",
+  "id": 210307822,
+  "bounds": {
+    "minlat": 41.9001138,
+    "minlon": -87.6444059,
+    "maxlat": 41.9002470,
+    "maxlon": -87.6442493
+  },
+  "geometry": [
+    { "lat": 41.9001138, "lon": -87.6443230 },
+    { "lat": 41.9001972, "lon": -87.6443929 },
+    { "lat": 41.9002128, "lon": -87.6444059 },
+    { "lat": 41.9002470, "lon": -87.6443322 },
+    { "lat": 41.9001480, "lon": -87.6442493 },
+    { "lat": 41.9001138, "lon": -87.6443230 }
+  ],
+  "tags": {
+    "addr:housenumber": "632",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884690"
+  }
+},
+{
+  "type": "way",
+  "id": 210307823,
+  "bounds": {
+    "minlat": 41.9000930,
+    "minlon": -87.6444381,
+    "maxlat": 41.9001972,
+    "maxlon": -87.6443230
+  },
+  "geometry": [
+    { "lat": 41.9000930, "lon": -87.6443684 },
+    { "lat": 41.9001762, "lon": -87.6444381 },
+    { "lat": 41.9001972, "lon": -87.6443929 },
+    { "lat": 41.9001138, "lon": -87.6443230 },
+    { "lat": 41.9000930, "lon": -87.6443684 }
+  ],
+  "tags": {
+    "addr:housenumber": "634",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884691"
+  }
+},
+{
+  "type": "way",
+  "id": 210307824,
+  "bounds": {
+    "minlat": 41.9000640,
+    "minlon": -87.6445010,
+    "maxlat": 41.9001762,
+    "maxlon": -87.6443684
+  },
+  "geometry": [
+    { "lat": 41.9000640, "lon": -87.6444312 },
+    { "lat": 41.9001468, "lon": -87.6445010 },
+    { "lat": 41.9001762, "lon": -87.6444381 },
+    { "lat": 41.9000930, "lon": -87.6443684 },
+    { "lat": 41.9000640, "lon": -87.6444312 }
+  ],
+  "tags": {
+    "addr:housenumber": "636",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884692"
+  }
+},
+{
+  "type": "way",
+  "id": 210307826,
+  "bounds": {
+    "minlat": 41.9000418,
+    "minlon": -87.6445493,
+    "maxlat": 41.9001468,
+    "maxlon": -87.6444312
+  },
+  "geometry": [
+    { "lat": 41.9000418, "lon": -87.6444793 },
+    { "lat": 41.9000833, "lon": -87.6445146 },
+    { "lat": 41.9001241, "lon": -87.6445493 },
+    { "lat": 41.9001468, "lon": -87.6445010 },
+    { "lat": 41.9000640, "lon": -87.6444312 },
+    { "lat": 41.9000418, "lon": -87.6444793 }
+  ],
+  "tags": {
+    "addr:housenumber": "638",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884693"
+  }
+},
+{
+  "type": "way",
+  "id": 210307827,
+  "bounds": {
+    "minlat": 41.9000162,
+    "minlon": -87.6446035,
+    "maxlat": 41.9001241,
+    "maxlon": -87.6444793
+  },
+  "geometry": [
+    { "lat": 41.9000162, "lon": -87.6445339 },
+    { "lat": 41.9000983, "lon": -87.6446035 },
+    { "lat": 41.9001241, "lon": -87.6445493 },
+    { "lat": 41.9000833, "lon": -87.6445146 },
+    { "lat": 41.9000418, "lon": -87.6444793 },
+    { "lat": 41.9000162, "lon": -87.6445339 }
+  ],
+  "tags": {
+    "addr:housenumber": "640",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884694"
+  }
+},
+{
+  "type": "way",
+  "id": 210307829,
+  "bounds": {
+    "minlat": 41.8995991,
+    "minlon": -87.6446255,
+    "maxlat": 41.8998171,
+    "maxlon": -87.6442509
+  },
+  "geometry": [
+    { "lat": 41.8996786, "lon": -87.6446255 },
+    { "lat": 41.8998171, "lon": -87.6443148 },
+    { "lat": 41.8997377, "lon": -87.6442509 },
+    { "lat": 41.8997178, "lon": -87.6442954 },
+    { "lat": 41.8996151, "lon": -87.6445256 },
+    { "lat": 41.8995991, "lon": -87.6445615 },
+    { "lat": 41.8996786, "lon": -87.6446255 }
+  ],
+  "tags": {
+    "addr:housenumber": "641-649",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "822793"
+  }
+},
+{
+  "type": "way",
+  "id": 210307830,
+  "bounds": {
+    "minlat": 41.8999884,
+    "minlon": -87.6446628,
+    "maxlat": 41.9000983,
+    "maxlon": -87.6445339
+  },
+  "geometry": [
+    { "lat": 41.8999884, "lon": -87.6445933 },
+    { "lat": 41.9000704, "lon": -87.6446628 },
+    { "lat": 41.9000983, "lon": -87.6446035 },
+    { "lat": 41.9000162, "lon": -87.6445339 },
+    { "lat": 41.8999884, "lon": -87.6445933 }
+  ],
+  "tags": {
+    "addr:housenumber": "642",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884695"
+  }
+},
+{
+  "type": "way",
+  "id": 210307832,
+  "bounds": {
+    "minlat": 41.8999636,
+    "minlon": -87.6447160,
+    "maxlat": 41.9000704,
+    "maxlon": -87.6445933
+  },
+  "geometry": [
+    { "lat": 41.8999636, "lon": -87.6446465 },
+    { "lat": 41.9000452, "lon": -87.6447160 },
+    { "lat": 41.9000704, "lon": -87.6446628 },
+    { "lat": 41.8999884, "lon": -87.6445933 },
+    { "lat": 41.8999636, "lon": -87.6446465 }
+  ],
+  "tags": {
+    "addr:housenumber": "644",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884696"
+  }
+},
+{
+  "type": "way",
+  "id": 210307835,
+  "bounds": {
+    "minlat": 41.8999404,
+    "minlon": -87.6447652,
+    "maxlat": 41.9000452,
+    "maxlon": -87.6446465
+  },
+  "geometry": [
+    { "lat": 41.8999404, "lon": -87.6446961 },
+    { "lat": 41.9000218, "lon": -87.6447652 },
+    { "lat": 41.9000452, "lon": -87.6447160 },
+    { "lat": 41.8999636, "lon": -87.6446465 },
+    { "lat": 41.8999404, "lon": -87.6446961 }
+  ],
+  "tags": {
+    "addr:housenumber": "646",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884697"
+  }
+},
+{
+  "type": "way",
+  "id": 210307836,
+  "bounds": {
+    "minlat": 41.8999148,
+    "minlon": -87.6448197,
+    "maxlat": 41.9000218,
+    "maxlon": -87.6446961
+  },
+  "geometry": [
+    { "lat": 41.8999148, "lon": -87.6447511 },
+    { "lat": 41.8999960, "lon": -87.6448197 },
+    { "lat": 41.9000218, "lon": -87.6447652 },
+    { "lat": 41.8999404, "lon": -87.6446961 },
+    { "lat": 41.8999148, "lon": -87.6447511 }
+  ],
+  "tags": {
+    "addr:housenumber": "648",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "884698"
+  }
+},
+{
+  "type": "way",
+  "id": 210307842,
+  "bounds": {
+    "minlat": 41.8998879,
+    "minlon": -87.6448765,
+    "maxlat": 41.8999960,
+    "maxlon": -87.6447511
+  },
+  "geometry": [
+    { "lat": 41.8999148, "lon": -87.6447511 },
+    { "lat": 41.8998879, "lon": -87.6448089 },
+    { "lat": 41.8999693, "lon": -87.6448765 },
+    { "lat": 41.8999960, "lon": -87.6448197 },
+    { "lat": 41.8999148, "lon": -87.6447511 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "650",
+    "addr:postcode": "60610",
+    "addr:state": "IL",
+    "addr:street": "West Oak Street",
+    "addr:street:name": "Oak",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "house",
+    "building:levels": "4",
+    "chicago:building_id": "884699"
+  }
+},
+{
+  "type": "way",
+  "id": 210307848,
+  "bounds": {
+    "minlat": 41.8939012,
+    "minlon": -87.6492795,
+    "maxlat": 41.8939619,
+    "maxlon": -87.6489909
+  },
+  "geometry": [
+    { "lat": 41.8939576, "lon": -87.6492795 },
+    { "lat": 41.8939619, "lon": -87.6489926 },
+    { "lat": 41.8939052, "lon": -87.6489909 },
+    { "lat": 41.8939012, "lon": -87.6492779 },
+    { "lat": 41.8939576, "lon": -87.6492795 }
+  ],
+  "tags": {
+    "addr:housenumber": "656",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876263"
+  }
+},
+{
+  "type": "way",
+  "id": 210307852,
+  "bounds": {
+    "minlat": 41.8939008,
+    "minlon": -87.6499527,
+    "maxlat": 41.8939892,
+    "maxlon": -87.6496868
+  },
+  "geometry": [
+    { "lat": 41.8939848, "lon": -87.6499527 },
+    { "lat": 41.8939892, "lon": -87.6496868 },
+    { "lat": 41.8939604, "lon": -87.6496889 },
+    { "lat": 41.8939605, "lon": -87.6497014 },
+    { "lat": 41.8939084, "lon": -87.6497020 },
+    { "lat": 41.8939008, "lon": -87.6499492 },
+    { "lat": 41.8939848, "lon": -87.6499527 }
+  ],
+  "tags": {
+    "addr:housenumber": "657-669",
+    "addr:street": "North Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "836126"
+  }
+},
+{
+  "type": "way",
+  "id": 210307853,
+  "bounds": {
+    "minlat": 41.8939576,
+    "minlon": -87.6492810,
+    "maxlat": 41.8940126,
+    "maxlon": -87.6489926
+  },
+  "geometry": [
+    { "lat": 41.8940085, "lon": -87.6492810 },
+    { "lat": 41.8940126, "lon": -87.6489941 },
+    { "lat": 41.8939619, "lon": -87.6489926 },
+    { "lat": 41.8939576, "lon": -87.6492795 },
+    { "lat": 41.8940085, "lon": -87.6492810 }
+  ],
+  "tags": {
+    "addr:housenumber": "658",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876264"
+  }
+},
+{
+  "type": "way",
+  "id": 210307857,
+  "bounds": {
+    "minlat": 41.8940085,
+    "minlon": -87.6492825,
+    "maxlat": 41.8940644,
+    "maxlon": -87.6489941
+  },
+  "geometry": [
+    { "lat": 41.8940604, "lon": -87.6492825 },
+    { "lat": 41.8940644, "lon": -87.6489956 },
+    { "lat": 41.8940126, "lon": -87.6489941 },
+    { "lat": 41.8940085, "lon": -87.6492810 },
+    { "lat": 41.8940604, "lon": -87.6492825 }
+  ],
+  "tags": {
+    "addr:housenumber": "660",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876265"
+  }
+},
+{
+  "type": "way",
+  "id": 210307869,
+  "bounds": {
+    "minlat": 41.8940604,
+    "minlon": -87.6492840,
+    "maxlat": 41.8941163,
+    "maxlon": -87.6489956
+  },
+  "geometry": [
+    { "lat": 41.8941120, "lon": -87.6492840 },
+    { "lat": 41.8941163, "lon": -87.6489971 },
+    { "lat": 41.8940644, "lon": -87.6489956 },
+    { "lat": 41.8940604, "lon": -87.6492825 },
+    { "lat": 41.8941120, "lon": -87.6492840 }
+  ],
+  "tags": {
+    "addr:housenumber": "662",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876266"
+  }
+},
+{
+  "type": "way",
+  "id": 210307878,
+  "bounds": {
+    "minlat": 41.8941120,
+    "minlon": -87.6492859,
+    "maxlat": 41.8941797,
+    "maxlon": -87.6489971
+  },
+  "geometry": [
+    { "lat": 41.8941163, "lon": -87.6489971 },
+    { "lat": 41.8941120, "lon": -87.6492840 },
+    { "lat": 41.8941757, "lon": -87.6492859 },
+    { "lat": 41.8941797, "lon": -87.6489990 },
+    { "lat": 41.8941163, "lon": -87.6489971 }
+  ],
+  "tags": {
+    "addr:housenumber": "664",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876267"
+  }
+},
+{
+  "type": "way",
+  "id": 210307903,
+  "bounds": {
+    "minlat": 41.8943135,
+    "minlon": -87.6499950,
+    "maxlat": 41.8944342,
+    "maxlon": -87.6497034
+  },
+  "geometry": [
+    { "lat": 41.8944296, "lon": -87.6499950 },
+    { "lat": 41.8944342, "lon": -87.6497107 },
+    { "lat": 41.8943195, "lon": -87.6497034 },
+    { "lat": 41.8943135, "lon": -87.6499918 },
+    { "lat": 41.8944296, "lon": -87.6499950 }
+  ],
+  "tags": {
+    "addr:housenumber": "673-675",
+    "addr:street": "North Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "836125"
+  }
+},
+{
+  "type": "way",
+  "id": 210307906,
+  "bounds": {
+    "minlat": 41.8944513,
+    "minlon": -87.6499986,
+    "maxlat": 41.8945637,
+    "maxlon": -87.6497010
+  },
+  "geometry": [
+    { "lat": 41.8945635, "lon": -87.6499986 },
+    { "lat": 41.8945637, "lon": -87.6497011 },
+    { "lat": 41.8944515, "lon": -87.6497010 },
+    { "lat": 41.8944513, "lon": -87.6499985 },
+    { "lat": 41.8945635, "lon": -87.6499986 }
+  ],
+  "tags": {
+    "addr:housenumber": "677-681",
+    "addr:street": "North Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "836124"
+  }
+},
+{
+  "type": "way",
+  "id": 210307914,
+  "bounds": {
+    "minlat": 41.8941856,
+    "minlon": -87.6495376,
+    "maxlat": 41.8946480,
+    "maxlon": -87.6490025
+  },
+  "geometry": [
+    { "lat": 41.8941856, "lon": -87.6495242 },
+    { "lat": 41.8946439, "lon": -87.6495376 },
+    { "lat": 41.8946480, "lon": -87.6492952 },
+    { "lat": 41.8943694, "lon": -87.6492853 },
+    { "lat": 41.8943746, "lon": -87.6490098 },
+    { "lat": 41.8941948, "lon": -87.6490025 },
+    { "lat": 41.8941856, "lon": -87.6495242 }
+  ],
+  "tags": {
+    "addr:housenumber": "680",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "6",
+    "chicago:building_id": "342085"
+  }
+},
+{
+  "type": "way",
+  "id": 210307922,
+  "bounds": {
+    "minlat": 41.8946956,
+    "minlon": -87.6487874,
+    "maxlat": 41.8950044,
+    "maxlon": -87.6478456
+  },
+  "geometry": [
+    { "lat": 41.8946956, "lon": -87.6487786 },
+    { "lat": 41.8949965, "lon": -87.6487874 },
+    { "lat": 41.8950044, "lon": -87.6478534 },
+    { "lat": 41.8947985, "lon": -87.6478483 },
+    { "lat": 41.8947080, "lon": -87.6478456 },
+    { "lat": 41.8946969, "lon": -87.6486795 },
+    { "lat": 41.8946956, "lon": -87.6487786 }
+  ],
+  "tags": {
+    "addr:housenumber": "681-695",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "341433"
+  }
+},
+{
+  "type": "way",
+  "id": 210307931,
+  "bounds": {
+    "minlat": 41.8951687,
+    "minlon": -87.6491839,
+    "maxlat": 41.8954423,
+    "maxlon": -87.6490251
+  },
+  "geometry": [
+    { "lat": 41.8951687, "lon": -87.6491758 },
+    { "lat": 41.8954390, "lon": -87.6491839 },
+    { "lat": 41.8954423, "lon": -87.6490314 },
+    { "lat": 41.8951719, "lon": -87.6490251 },
+    { "lat": 41.8951687, "lon": -87.6491758 }
+  ],
+  "tags": {
+    "addr:housenumber": "700",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "5",
+    "chicago:building_id": "340682"
+  }
+},
+{
+  "type": "way",
+  "id": 210307935,
+  "bounds": {
+    "minlat": 41.8952591,
+    "minlon": -87.6482306,
+    "maxlat": 41.8954641,
+    "maxlon": -87.6478543
+  },
+  "geometry": [
+    { "lat": 41.8952591, "lon": -87.6482235 },
+    { "lat": 41.8954553, "lon": -87.6482306 },
+    { "lat": 41.8954641, "lon": -87.6478632 },
+    { "lat": 41.8952678, "lon": -87.6478543 },
+    { "lat": 41.8952591, "lon": -87.6482235 }
+  ],
+  "tags": {
+    "addr:housenumber": "700-702",
+    "addr:street": "North Halsted Street",
+    "addr:street:name": "Halsted",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "340637"
+  }
+},
+{
+  "type": "way",
+  "id": 210307936,
+  "bounds": {
+    "minlat": 41.8965329,
+    "minlon": -87.6474207,
+    "maxlat": 41.8973517,
+    "maxlon": -87.6458138
+  },
+  "geometry": [
+    { "lat": 41.8973418, "lon": -87.6474207 },
+    { "lat": 41.8973517, "lon": -87.6473138 },
+    { "lat": 41.8972846, "lon": -87.6473100 },
+    { "lat": 41.8972920, "lon": -87.6468510 },
+    { "lat": 41.8972695, "lon": -87.6468491 },
+    { "lat": 41.8971907, "lon": -87.6468424 },
+    { "lat": 41.8972070, "lon": -87.6458346 },
+    { "lat": 41.8965661, "lon": -87.6458138 },
+    { "lat": 41.8965651, "lon": -87.6459121 },
+    { "lat": 41.8965514, "lon": -87.6459109 },
+    { "lat": 41.8965353, "lon": -87.6468010 },
+    { "lat": 41.8965331, "lon": -87.6470091 },
+    { "lat": 41.8965329, "lon": -87.6470242 },
+    { "lat": 41.8965474, "lon": -87.6470228 },
+    { "lat": 41.8965458, "lon": -87.6471382 },
+    { "lat": 41.8965441, "lon": -87.6472536 },
+    { "lat": 41.8965997, "lon": -87.6472571 },
+    { "lat": 41.8965983, "lon": -87.6472915 },
+    { "lat": 41.8973418, "lon": -87.6474207 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "700-756",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "industrial",
+    "chicago:building_id": "836101",
+    "name": "Chicago Tribune Freedom Center North"
+  }
+},
+{
+  "type": "way",
+  "id": 210308025,
+  "bounds": {
+    "minlat": 41.8959950,
+    "minlon": -87.6496527,
+    "maxlat": 41.8962686,
+    "maxlon": -87.6490475
+  },
+  "geometry": [
+    { "lat": 41.8959950, "lon": -87.6492294 },
+    { "lat": 41.8960842, "lon": -87.6492321 },
+    { "lat": 41.8960785, "lon": -87.6496472 },
+    { "lat": 41.8962578, "lon": -87.6496527 },
+    { "lat": 41.8962686, "lon": -87.6490558 },
+    { "lat": 41.8959981, "lon": -87.6490475 },
+    { "lat": 41.8959950, "lon": -87.6492294 }
+  ],
+  "tags": {
+    "addr:housenumber": "730",
+    "addr:street": "North Green Street",
+    "addr:street:name": "Green",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "6",
+    "chicago:building_id": "338965"
+  }
+},
+{
+  "type": "way",
+  "id": 210308034,
+  "bounds": {
+    "minlat": 41.8956446,
+    "minlon": -87.6482334,
+    "maxlat": 41.8960137,
+    "maxlon": -87.6478667
+  },
+  "geometry": [
+    { "lat": 41.8959698, "lon": -87.6482141 },
+    { "lat": 41.8959732, "lon": -87.6481501 },
+    { "lat": 41.8959680, "lon": -87.6481498 },
+    { "lat": 41.8959290, "lon": -87.6481208 },
+    { "lat": 41.8960137, "lon": -87.6478776 },
+    { "lat": 41.8959334, "lon": -87.6478760 },
+    { "lat": 41.8956507, "lon": -87.6478667 },
+    { "lat": 41.8956446, "lon": -87.6482249 },
+    { "lat": 41.8958821, "lon": -87.6482334 },
+    { "lat": 41.8958817, "lon": -87.6481746 },
+    { "lat": 41.8959188, "lon": -87.6481761 },
+    { "lat": 41.8959698, "lon": -87.6482141 }
+  ],
+  "tags": {
+    "addr:housenumber": "734",
+    "addr:street": "North Halsted Street",
+    "addr:street:name": "Halsted",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "7",
+    "chicago:building_id": "868761"
+  }
+},
+{
+  "type": "way",
+  "id": 210308129,
+  "bounds": {
+    "minlat": 41.8966271,
+    "minlon": -87.6503066,
+    "maxlat": 41.8967704,
+    "maxlon": -87.6499406
+  },
+  "geometry": [
+    { "lat": 41.8966271, "lon": -87.6503025 },
+    { "lat": 41.8967643, "lon": -87.6503066 },
+    { "lat": 41.8967704, "lon": -87.6499447 },
+    { "lat": 41.8966345, "lon": -87.6499406 },
+    { "lat": 41.8966271, "lon": -87.6503025 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "806",
+    "addr:postcode": "60642",
+    "addr:state": "IL",
+    "addr:street": "North Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "337735",
+    "name": "Hollie Himmelman",
+    "office": "estate_agent",
+    "opening_hours": "Mo-Su 08:00-19:00",
+    "phone": "+1-312-576-8373",
+    "website": "https://holliehimmelman.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 210308132,
+  "bounds": {
+    "minlat": 41.8956316,
+    "minlon": -87.6488043,
+    "maxlat": 41.8959153,
+    "maxlon": -87.6482708
+  },
+  "geometry": [
+    { "lat": 41.8956316, "lon": -87.6487925 },
+    { "lat": 41.8959033, "lon": -87.6488043 },
+    { "lat": 41.8959153, "lon": -87.6482808 },
+    { "lat": 41.8956435, "lon": -87.6482708 },
+    { "lat": 41.8956316, "lon": -87.6487925 }
+  ],
+  "tags": {
+    "addr:housenumber": "810-824",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "339732"
+  }
+},
+{
+  "type": "way",
+  "id": 210308134,
+  "bounds": {
+    "minlat": 41.8952840,
+    "minlon": -87.6483536,
+    "maxlat": 41.8954671,
+    "maxlon": -87.6482765
+  },
+  "geometry": [
+    { "lat": 41.8952840, "lon": -87.6483536 },
+    { "lat": 41.8954660, "lon": -87.6483536 },
+    { "lat": 41.8954671, "lon": -87.6482767 },
+    { "lat": 41.8952846, "lon": -87.6482765 },
+    { "lat": 41.8952840, "lon": -87.6483536 }
+  ],
+  "tags": {
+    "addr:housenumber": "811",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "878673"
+  }
+},
+{
+  "type": "way",
+  "id": 210308143,
+  "bounds": {
+    "minlat": 41.8952834,
+    "minlon": -87.6484452,
+    "maxlat": 41.8954660,
+    "maxlon": -87.6483536
+  },
+  "geometry": [
+    { "lat": 41.8952840, "lon": -87.6483536 },
+    { "lat": 41.8952834, "lon": -87.6484409 },
+    { "lat": 41.8954647, "lon": -87.6484452 },
+    { "lat": 41.8954660, "lon": -87.6483536 },
+    { "lat": 41.8952840, "lon": -87.6483536 }
+  ],
+  "tags": {
+    "addr:housenumber": "815",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "878674"
+  }
+},
+{
+  "type": "way",
+  "id": 210308146,
+  "bounds": {
+    "minlat": 41.8934780,
+    "minlon": -87.6487436,
+    "maxlat": 41.8938514,
+    "maxlon": -87.6484078
+  },
+  "geometry": [
+    { "lat": 41.8938514, "lon": -87.6484225 },
+    { "lat": 41.8938086, "lon": -87.6484211 },
+    { "lat": 41.8937294, "lon": -87.6484184 },
+    { "lat": 41.8937290, "lon": -87.6484375 },
+    { "lat": 41.8935719, "lon": -87.6484300 },
+    { "lat": 41.8935718, "lon": -87.6484090 },
+    { "lat": 41.8934821, "lon": -87.6484078 },
+    { "lat": 41.8934780, "lon": -87.6487322 },
+    { "lat": 41.8938068, "lon": -87.6487436 },
+    { "lat": 41.8938077, "lon": -87.6486749 },
+    { "lat": 41.8938479, "lon": -87.6486772 },
+    { "lat": 41.8938514, "lon": -87.6484225 }
+  ],
+  "tags": {
+    "addr:housenumber": "816-824",
+    "addr:street": "West Erie Street",
+    "addr:street:name": "Erie",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "4",
+    "chicago:building_id": "820922"
+  }
+},
+{
+  "type": "way",
+  "id": 210308150,
+  "bounds": {
+    "minlat": 41.8952827,
+    "minlon": -87.6485286,
+    "maxlat": 41.8954647,
+    "maxlon": -87.6484409
+  },
+  "geometry": [
+    { "lat": 41.8952834, "lon": -87.6484409 },
+    { "lat": 41.8952827, "lon": -87.6485284 },
+    { "lat": 41.8954635, "lon": -87.6485286 },
+    { "lat": 41.8954647, "lon": -87.6484452 },
+    { "lat": 41.8952834, "lon": -87.6484409 }
+  ],
+  "tags": {
+    "addr:housenumber": "817",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "878672"
+  }
+},
+{
+  "type": "way",
+  "id": 210308156,
+  "bounds": {
+    "minlat": 41.8952808,
+    "minlon": -87.6487885,
+    "maxlat": 41.8954635,
+    "maxlon": -87.6485284
+  },
+  "geometry": [
+    { "lat": 41.8952827, "lon": -87.6485284 },
+    { "lat": 41.8952808, "lon": -87.6487885 },
+    { "lat": 41.8954597, "lon": -87.6487866 },
+    { "lat": 41.8954635, "lon": -87.6485286 },
+    { "lat": 41.8952827, "lon": -87.6485284 }
+  ],
+  "tags": {
+    "addr:housenumber": "819-823",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "878671"
+  }
+},
+{
+  "type": "way",
+  "id": 210308162,
+  "bounds": {
+    "minlat": 41.8967765,
+    "minlon": -87.6507088,
+    "maxlat": 41.8974555,
+    "maxlon": -87.6499620
+  },
+  "geometry": [
+    { "lat": 41.8967765, "lon": -87.6505066 },
+    { "lat": 41.8969014, "lon": -87.6505126 },
+    { "lat": 41.8968955, "lon": -87.6506798 },
+    { "lat": 41.8974555, "lon": -87.6507088 },
+    { "lat": 41.8973463, "lon": -87.6503444 },
+    { "lat": 41.8971720, "lon": -87.6503353 },
+    { "lat": 41.8971836, "lon": -87.6499697 },
+    { "lat": 41.8970436, "lon": -87.6499620 },
+    { "lat": 41.8970321, "lon": -87.6503404 },
+    { "lat": 41.8967823, "lon": -87.6503284 },
+    { "lat": 41.8967765, "lon": -87.6505066 }
+  ],
+  "tags": {
+    "addr:housenumber": "821-831",
+    "addr:street": "North Lessing Street",
+    "addr:street:name": "Lessing",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "335931"
+  }
+},
+{
+  "type": "way",
+  "id": 210308171,
+  "bounds": {
+    "minlat": 41.8959616,
+    "minlon": -87.6488109,
+    "maxlat": 41.8962839,
+    "maxlon": -87.6481501
+  },
+  "geometry": [
+    { "lat": 41.8959732, "lon": -87.6481501 },
+    { "lat": 41.8959698, "lon": -87.6482141 },
+    { "lat": 41.8959616, "lon": -87.6486935 },
+    { "lat": 41.8961167, "lon": -87.6486973 },
+    { "lat": 41.8961146, "lon": -87.6488039 },
+    { "lat": 41.8962534, "lon": -87.6488091 },
+    { "lat": 41.8962729, "lon": -87.6488109 },
+    { "lat": 41.8962839, "lon": -87.6481588 },
+    { "lat": 41.8959732, "lon": -87.6481501 }
+  ],
+  "tags": {
+    "addr:housenumber": "825",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "7",
+    "chicago:building_id": "868762"
+  }
+},
+{
+  "type": "way",
+  "id": 210308183,
+  "bounds": {
+    "minlat": 41.8956273,
+    "minlon": -87.6493064,
+    "maxlat": 41.8959034,
+    "maxlon": -87.6490368
+  },
+  "geometry": [
+    { "lat": 41.8956273, "lon": -87.6493010 },
+    { "lat": 41.8958983, "lon": -87.6493064 },
+    { "lat": 41.8959034, "lon": -87.6490467 },
+    { "lat": 41.8956330, "lon": -87.6490368 },
+    { "lat": 41.8956273, "lon": -87.6493010 }
+  ],
+  "tags": {
+    "addr:housenumber": "832",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "878668"
+  }
+},
+{
+  "type": "way",
+  "id": 210308190,
+  "bounds": {
+    "minlat": 41.8938975,
+    "minlon": -87.6495399,
+    "maxlat": 41.8939576,
+    "maxlon": -87.6492779
+  },
+  "geometry": [
+    { "lat": 41.8939534, "lon": -87.6495399 },
+    { "lat": 41.8939576, "lon": -87.6492795 },
+    { "lat": 41.8939012, "lon": -87.6492779 },
+    { "lat": 41.8938975, "lon": -87.6495383 },
+    { "lat": 41.8939534, "lon": -87.6495399 }
+  ],
+  "tags": {
+    "addr:housenumber": "836",
+    "addr:street": "West Ancona Street",
+    "addr:street:name": "Ancona",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876258"
+  }
+},
+{
+  "type": "way",
+  "id": 210308196,
+  "bounds": {
+    "minlat": 41.8939534,
+    "minlon": -87.6495414,
+    "maxlat": 41.8940085,
+    "maxlon": -87.6492795
+  },
+  "geometry": [
+    { "lat": 41.8940053, "lon": -87.6495414 },
+    { "lat": 41.8940085, "lon": -87.6492810 },
+    { "lat": 41.8939576, "lon": -87.6492795 },
+    { "lat": 41.8939534, "lon": -87.6495399 },
+    { "lat": 41.8940053, "lon": -87.6495414 }
+  ],
+  "tags": {
+    "addr:housenumber": "838",
+    "addr:street": "West Ancona Street",
+    "addr:street:name": "Ancona",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876259"
+  }
+},
+{
+  "type": "way",
+  "id": 210308200,
+  "bounds": {
+    "minlat": 41.8940053,
+    "minlon": -87.6495429,
+    "maxlat": 41.8940604,
+    "maxlon": -87.6492810
+  },
+  "geometry": [
+    { "lat": 41.8940561, "lon": -87.6495429 },
+    { "lat": 41.8940604, "lon": -87.6492825 },
+    { "lat": 41.8940085, "lon": -87.6492810 },
+    { "lat": 41.8940053, "lon": -87.6495414 },
+    { "lat": 41.8940561, "lon": -87.6495429 }
+  ],
+  "tags": {
+    "addr:housenumber": "840",
+    "addr:street": "West Ancona Street",
+    "addr:street:name": "Ancona",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876260"
+  }
+},
+{
+  "type": "way",
+  "id": 210308205,
+  "bounds": {
+    "minlat": 41.8940561,
+    "minlon": -87.6495444,
+    "maxlat": 41.8941120,
+    "maxlon": -87.6492825
+  },
+  "geometry": [
+    { "lat": 41.8941067, "lon": -87.6495444 },
+    { "lat": 41.8941120, "lon": -87.6492840 },
+    { "lat": 41.8940604, "lon": -87.6492825 },
+    { "lat": 41.8940561, "lon": -87.6495429 },
+    { "lat": 41.8941067, "lon": -87.6495444 }
+  ],
+  "tags": {
+    "addr:housenumber": "842",
+    "addr:street": "West Ancona Street",
+    "addr:street:name": "Ancona",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876261"
+  }
+},
+{
+  "type": "way",
+  "id": 210308209,
+  "bounds": {
+    "minlat": 41.8941067,
+    "minlon": -87.6495464,
+    "maxlat": 41.8941757,
+    "maxlon": -87.6492840
+  },
+  "geometry": [
+    { "lat": 41.8941120, "lon": -87.6492840 },
+    { "lat": 41.8941067, "lon": -87.6495444 },
+    { "lat": 41.8941720, "lon": -87.6495464 },
+    { "lat": 41.8941757, "lon": -87.6492859 },
+    { "lat": 41.8941120, "lon": -87.6492840 }
+  ],
+  "tags": {
+    "addr:housenumber": "844",
+    "addr:street": "West Ancona Street",
+    "addr:street:name": "Ancona",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876262"
+  }
+},
+{
+  "type": "way",
+  "id": 210308213,
+  "bounds": {
+    "minlat": 41.8956180,
+    "minlon": -87.6497466,
+    "maxlat": 41.8958983,
+    "maxlon": -87.6493010
+  },
+  "geometry": [
+    { "lat": 41.8956273, "lon": -87.6493010 },
+    { "lat": 41.8956180, "lon": -87.6497366 },
+    { "lat": 41.8958897, "lon": -87.6497466 },
+    { "lat": 41.8958983, "lon": -87.6493064 },
+    { "lat": 41.8956273, "lon": -87.6493010 }
+  ],
+  "tags": {
+    "addr:housenumber": "846",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "878669"
+  }
+},
+{
+  "type": "way",
+  "id": 210308253,
+  "bounds": {
+    "minlat": 41.8935031,
+    "minlon": -87.6497795,
+    "maxlat": 41.8937553,
+    "maxlon": -87.6495924
+  },
+  "geometry": [
+    { "lat": 41.8937527, "lon": -87.6497795 },
+    { "lat": 41.8937553, "lon": -87.6496046 },
+    { "lat": 41.8935046, "lon": -87.6495924 },
+    { "lat": 41.8935050, "lon": -87.6496618 },
+    { "lat": 41.8935377, "lon": -87.6496615 },
+    { "lat": 41.8935379, "lon": -87.6496971 },
+    { "lat": 41.8935038, "lon": -87.6496974 },
+    { "lat": 41.8935031, "lon": -87.6497647 },
+    { "lat": 41.8937527, "lon": -87.6497795 }
+  ],
+  "tags": {
+    "addr:housenumber": "850",
+    "addr:street": "West Erie Street",
+    "addr:street:name": "Erie",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "4",
+    "chicago:building_id": "820919"
+  }
+},
+{
+  "type": "way",
+  "id": 210308283,
+  "bounds": {
+    "minlat": 41.8935091,
+    "minlon": -87.6500053,
+    "maxlat": 41.8936884,
+    "maxlon": -87.6498168
+  },
+  "geometry": [
+    { "lat": 41.8935091, "lon": -87.6499776 },
+    { "lat": 41.8935310, "lon": -87.6499774 },
+    { "lat": 41.8935312, "lon": -87.6500013 },
+    { "lat": 41.8935696, "lon": -87.6500009 },
+    { "lat": 41.8935694, "lon": -87.6499733 },
+    { "lat": 41.8936037, "lon": -87.6499748 },
+    { "lat": 41.8936039, "lon": -87.6500042 },
+    { "lat": 41.8936670, "lon": -87.6500053 },
+    { "lat": 41.8936669, "lon": -87.6499796 },
+    { "lat": 41.8936861, "lon": -87.6499794 },
+    { "lat": 41.8936858, "lon": -87.6499298 },
+    { "lat": 41.8936556, "lon": -87.6499283 },
+    { "lat": 41.8936568, "lon": -87.6499008 },
+    { "lat": 41.8936884, "lon": -87.6499023 },
+    { "lat": 41.8936881, "lon": -87.6498490 },
+    { "lat": 41.8936716, "lon": -87.6498474 },
+    { "lat": 41.8936714, "lon": -87.6498180 },
+    { "lat": 41.8936069, "lon": -87.6498168 },
+    { "lat": 41.8936071, "lon": -87.6498480 },
+    { "lat": 41.8935742, "lon": -87.6498484 },
+    { "lat": 41.8935740, "lon": -87.6498172 },
+    { "lat": 41.8935301, "lon": -87.6498176 },
+    { "lat": 41.8935302, "lon": -87.6498434 },
+    { "lat": 41.8935110, "lon": -87.6498436 },
+    { "lat": 41.8935091, "lon": -87.6499776 }
+  ],
+  "tags": {
+    "addr:housenumber": "856-858",
+    "addr:street": "West Erie Street",
+    "addr:street:name": "Erie",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "343901"
+  }
+},
+{
+  "type": "way",
+  "id": 210308330,
+  "bounds": {
+    "minlat": 41.8997605,
+    "minlon": -87.6485061,
+    "maxlat": 41.9000733,
+    "maxlon": -87.6480600
+  },
+  "geometry": [
+    { "lat": 41.8997641, "lon": -87.6480600 },
+    { "lat": 41.8997605, "lon": -87.6483760 },
+    { "lat": 41.8999229, "lon": -87.6485061 },
+    { "lat": 41.9000733, "lon": -87.6481838 },
+    { "lat": 41.8999313, "lon": -87.6480659 },
+    { "lat": 41.8997641, "lon": -87.6480600 }
+  ],
+  "tags": {
+    "addr:housenumber": "900-920",
+    "addr:street": "North Halsted Street",
+    "addr:street:name": "Halsted",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "861382"
+  }
+},
+{
+  "type": "way",
+  "id": 210308335,
+  "bounds": {
+    "minlat": 41.8987683,
+    "minlon": -87.6443174,
+    "maxlat": 41.8994523,
+    "maxlon": -87.6436166
+  },
+  "geometry": [
+    { "lat": 41.8993625, "lon": -87.6443174 },
+    { "lat": 41.8994050, "lon": -87.6442255 },
+    { "lat": 41.8993846, "lon": -87.6442154 },
+    { "lat": 41.8994523, "lon": -87.6441063 },
+    { "lat": 41.8994372, "lon": -87.6440962 },
+    { "lat": 41.8994469, "lon": -87.6440726 },
+    { "lat": 41.8989030, "lon": -87.6436198 },
+    { "lat": 41.8988864, "lon": -87.6436590 },
+    { "lat": 41.8988360, "lon": -87.6436166 },
+    { "lat": 41.8987999, "lon": -87.6436946 },
+    { "lat": 41.8987683, "lon": -87.6437667 },
+    { "lat": 41.8988170, "lon": -87.6438063 },
+    { "lat": 41.8988002, "lon": -87.6438435 },
+    { "lat": 41.8993625, "lon": -87.6443174 }
+  ],
+  "tags": {
+    "addr:housenumber": "903-933",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "822794"
+  }
+},
+{
+  "type": "way",
+  "id": 210308436,
+  "bounds": {
+    "minlat": 41.8993949,
+    "minlon": -87.6445256,
+    "maxlat": 41.8997178,
+    "maxlon": -87.6441293
+  },
+  "geometry": [
+    { "lat": 41.8996151, "lon": -87.6445256 },
+    { "lat": 41.8997178, "lon": -87.6442954 },
+    { "lat": 41.8994932, "lon": -87.6441293 },
+    { "lat": 41.8993949, "lon": -87.6443595 },
+    { "lat": 41.8996151, "lon": -87.6445256 }
+  ],
+  "tags": {
+    "addr:housenumber": "937-945",
+    "addr:street": "North Kingsbury Street",
+    "addr:street:name": "Kingsbury",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "822795"
+  }
+},
+{
+  "type": "way",
+  "id": 210308544,
+  "bounds": {
+    "minlat": 41.8951468,
+    "minlon": -87.6510322,
+    "maxlat": 41.8954352,
+    "maxlon": -87.6499338
+  },
+  "geometry": [
+    { "lat": 41.8951585, "lon": -87.6499338 },
+    { "lat": 41.8951468, "lon": -87.6506105 },
+    { "lat": 41.8952527, "lon": -87.6506139 },
+    { "lat": 41.8952455, "lon": -87.6510269 },
+    { "lat": 41.8954164, "lon": -87.6510322 },
+    { "lat": 41.8954352, "lon": -87.6499424 },
+    { "lat": 41.8951585, "lon": -87.6499338 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "900",
+    "addr:postcode": "60642",
+    "addr:state": "IL",
+    "addr:street": "West Huron Street",
+    "addr:street:name": "Huron",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "apartments",
+    "building:levels": "14",
+    "chicago:building_id": "886028",
+    "name": "The Mondial"
+  }
+},
+{
+  "type": "way",
+  "id": 210308547,
+  "bounds": {
+    "minlat": 41.9001235,
+    "minlon": -87.6468625,
+    "maxlat": 41.9005453,
+    "maxlon": -87.6464752
+  },
+  "geometry": [
+    { "lat": 41.9001235, "lon": -87.6465590 },
+    { "lat": 41.9001729, "lon": -87.6465851 },
+    { "lat": 41.9001701, "lon": -87.6466042 },
+    { "lat": 41.9002206, "lon": -87.6466305 },
+    { "lat": 41.9002158, "lon": -87.6466497 },
+    { "lat": 41.9003668, "lon": -87.6467290 },
+    { "lat": 41.9004969, "lon": -87.6468625 },
+    { "lat": 41.9005453, "lon": -87.6467758 },
+    { "lat": 41.9004148, "lon": -87.6466391 },
+    { "lat": 41.9001464, "lon": -87.6464752 },
+    { "lat": 41.9001235, "lon": -87.6465590 }
+  ],
+  "tags": {
+    "building": "garages",
+    "chicago:building_id": "327846"
+  }
+},
+{
+  "type": "way",
+  "id": 210308551,
+  "bounds": {
+    "minlat": 41.8984243,
+    "minlon": -87.6494748,
+    "maxlat": 41.8992016,
+    "maxlon": -87.6485380
+  },
+  "geometry": [
+    { "lat": 41.8984243, "lon": -87.6488840 },
+    { "lat": 41.8984878, "lon": -87.6490001 },
+    { "lat": 41.8985342, "lon": -87.6490849 },
+    { "lat": 41.8986297, "lon": -87.6492597 },
+    { "lat": 41.8986458, "lon": -87.6492433 },
+    { "lat": 41.8986705, "lon": -87.6492209 },
+    { "lat": 41.8986804, "lon": -87.6492119 },
+    { "lat": 41.8988141, "lon": -87.6494748 },
+    { "lat": 41.8988541, "lon": -87.6494400 },
+    { "lat": 41.8992016, "lon": -87.6491333 },
+    { "lat": 41.8991342, "lon": -87.6489985 },
+    { "lat": 41.8991082, "lon": -87.6489490 },
+    { "lat": 41.8990834, "lon": -87.6488965 },
+    { "lat": 41.8990716, "lon": -87.6488715 },
+    { "lat": 41.8990639, "lon": -87.6488552 },
+    { "lat": 41.8991859, "lon": -87.6487343 },
+    { "lat": 41.8990833, "lon": -87.6485380 },
+    { "lat": 41.8987858, "lon": -87.6488195 },
+    { "lat": 41.8987228, "lon": -87.6486960 },
+    { "lat": 41.8986459, "lon": -87.6486755 },
+    { "lat": 41.8984243, "lon": -87.6488840 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "900",
+    "addr:postcode": "60642",
+    "addr:state": "IL",
+    "addr:street": "North North Branch Street",
+    "building": "commercial",
+    "building:levels": "8",
+    "chicago:building_id": "330723"
+  }
+},
+{
+  "type": "way",
+  "id": 210308553,
+  "bounds": {
+    "minlat": 41.8996801,
+    "minlon": -87.6442054,
+    "maxlat": 41.9000633,
+    "maxlon": -87.6436451
+  },
+  "geometry": [
+    { "lat": 41.8998972, "lon": -87.6442054 },
+    { "lat": 41.8999381, "lon": -87.6441131 },
+    { "lat": 41.8999293, "lon": -87.6441055 },
+    { "lat": 41.8999393, "lon": -87.6440900 },
+    { "lat": 41.8999219, "lon": -87.6440769 },
+    { "lat": 41.8999360, "lon": -87.6440404 },
+    { "lat": 41.8999288, "lon": -87.6440346 },
+    { "lat": 41.8999402, "lon": -87.6440117 },
+    { "lat": 41.8999474, "lon": -87.6440175 },
+    { "lat": 41.8999826, "lon": -87.6439404 },
+    { "lat": 41.8999740, "lon": -87.6439327 },
+    { "lat": 41.8999882, "lon": -87.6439117 },
+    { "lat": 41.8999967, "lon": -87.6439193 },
+    { "lat": 41.9000306, "lon": -87.6438425 },
+    { "lat": 41.9000422, "lon": -87.6438497 },
+    { "lat": 41.9000633, "lon": -87.6437999 },
+    { "lat": 41.8998779, "lon": -87.6436451 },
+    { "lat": 41.8998540, "lon": -87.6436912 },
+    { "lat": 41.8998654, "lon": -87.6437043 },
+    { "lat": 41.8997554, "lon": -87.6439373 },
+    { "lat": 41.8997366, "lon": -87.6439221 },
+    { "lat": 41.8997312, "lon": -87.6439335 },
+    { "lat": 41.8997210, "lon": -87.6439318 },
+    { "lat": 41.8996801, "lon": -87.6440222 },
+    { "lat": 41.8998972, "lon": -87.6442054 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "623-631",
+    "addr:postcode": "60610",
+    "addr:state": "IL",
+    "addr:street": "West Oak Street",
+    "building": "yes",
+    "chicago:building_id": "836103"
+  }
+},
+{
+  "type": "way",
+  "id": 210308562,
+  "bounds": {
+    "minlat": 41.8937138,
+    "minlon": -87.6500208,
+    "maxlat": 41.8937771,
+    "maxlon": -87.6498138
+  },
+  "geometry": [
+    { "lat": 41.8937138, "lon": -87.6500177 },
+    { "lat": 41.8937714, "lon": -87.6500208 },
+    { "lat": 41.8937771, "lon": -87.6498168 },
+    { "lat": 41.8937194, "lon": -87.6498138 },
+    { "lat": 41.8937138, "lon": -87.6500177 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "343702",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 210308565,
+  "bounds": {
+    "minlat": 41.8941774,
+    "minlon": -87.6499540,
+    "maxlat": 41.8942930,
+    "maxlon": -87.6497123
+  },
+  "geometry": [
+    { "lat": 41.8942930, "lon": -87.6499528 },
+    { "lat": 41.8942924, "lon": -87.6497133 },
+    { "lat": 41.8941785, "lon": -87.6497123 },
+    { "lat": 41.8941774, "lon": -87.6499540 },
+    { "lat": 41.8942930, "lon": -87.6499528 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "820920"
+  }
+},
+{
+  "type": "way",
+  "id": 210308573,
+  "bounds": {
+    "minlat": 41.8969840,
+    "minlon": -87.6488056,
+    "maxlat": 41.8972887,
+    "maxlon": -87.6481872
+  },
+  "geometry": [
+    { "lat": 41.8969840, "lon": -87.6482620 },
+    { "lat": 41.8971588, "lon": -87.6488056 },
+    { "lat": 41.8972887, "lon": -87.6487307 },
+    { "lat": 41.8971139, "lon": -87.6481872 },
+    { "lat": 41.8969840, "lon": -87.6482620 }
+  ],
+  "tags": {
+    "building": "industrial",
+    "chicago:building_id": "336355"
+  }
+},
+{
+  "type": "way",
+  "id": 210308583,
+  "bounds": {
+    "minlat": 41.9000894,
+    "minlon": -87.6470435,
+    "maxlat": 41.9002693,
+    "maxlon": -87.6467910
+  },
+  "geometry": [
+    { "lat": 41.9000894, "lon": -87.6468485 },
+    { "lat": 41.9002249, "lon": -87.6470435 },
+    { "lat": 41.9002693, "lon": -87.6469851 },
+    { "lat": 41.9001338, "lon": -87.6467910 },
+    { "lat": 41.9000894, "lon": -87.6468485 }
+  ],
+  "tags": {
+    "building": "garages",
+    "chicago:building_id": "328585"
+  }
+},
+{
+  "type": "way",
+  "id": 210308637,
+  "bounds": {
+    "minlat": 41.8981515,
+    "minlon": -87.6502097,
+    "maxlat": 41.8983546,
+    "maxlon": -87.6499419
+  },
+  "geometry": [
+    { "lat": 41.8981515, "lon": -87.6500732 },
+    { "lat": 41.8982676, "lon": -87.6502097 },
+    { "lat": 41.8983546, "lon": -87.6500784 },
+    { "lat": 41.8982386, "lon": -87.6499419 },
+    { "lat": 41.8981515, "lon": -87.6500732 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "333516"
+  }
+},
+{
+  "type": "way",
+  "id": 210308730,
+  "bounds": {
+    "minlat": 41.8977275,
+    "minlon": -87.6476973,
+    "maxlat": 41.8977759,
+    "maxlon": -87.6476387
+  },
+  "geometry": [
+    { "lat": 41.8977356, "lon": -87.6476957 },
+    { "lat": 41.8977682, "lon": -87.6476973 },
+    { "lat": 41.8977753, "lon": -87.6476870 },
+    { "lat": 41.8977759, "lon": -87.6476467 },
+    { "lat": 41.8977693, "lon": -87.6476388 },
+    { "lat": 41.8977342, "lon": -87.6476387 },
+    { "lat": 41.8977275, "lon": -87.6476473 },
+    { "lat": 41.8977283, "lon": -87.6476852 },
+    { "lat": 41.8977356, "lon": -87.6476957 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "335157",
+    "name": "Bridge House"
+  }
+},
+{
+  "type": "way",
+  "id": 210308735,
+  "bounds": {
+    "minlat": 41.9001796,
+    "minlon": -87.6490938,
+    "maxlat": 41.9006132,
+    "maxlon": -87.6484864
+  },
+  "geometry": [
+    { "lat": 41.9003594, "lon": -87.6484864 },
+    { "lat": 41.9001796, "lon": -87.6488865 },
+    { "lat": 41.9004330, "lon": -87.6490938 },
+    { "lat": 41.9006132, "lon": -87.6487007 },
+    { "lat": 41.9003594, "lon": -87.6484864 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "861370"
+  }
+},
+{
+  "type": "way",
+  "id": 210308815,
+  "bounds": {
+    "minlat": 41.8999755,
+    "minlon": -87.6468463,
+    "maxlat": 41.9000581,
+    "maxlon": -87.6464372
+  },
+  "geometry": [
+    { "lat": 41.8999755, "lon": -87.6468432 },
+    { "lat": 41.9000331, "lon": -87.6468463 },
+    { "lat": 41.9000389, "lon": -87.6466662 },
+    { "lat": 41.9000513, "lon": -87.6466679 },
+    { "lat": 41.9000581, "lon": -87.6464420 },
+    { "lat": 41.8999895, "lon": -87.6464372 },
+    { "lat": 41.8999755, "lon": -87.6468432 }
+  ],
+  "tags": {
+    "building": "garages",
+    "chicago:building_id": "329100"
+  }
+},
+{
+  "type": "way",
+  "id": 210308819,
+  "bounds": {
+    "minlat": 41.8974334,
+    "minlon": -87.6491281,
+    "maxlat": 41.8976563,
+    "maxlon": -87.6488942
+  },
+  "geometry": [
+    { "lat": 41.8974334, "lon": -87.6490690 },
+    { "lat": 41.8974870, "lon": -87.6490831 },
+    { "lat": 41.8974830, "lon": -87.6491070 },
+    { "lat": 41.8975682, "lon": -87.6491281 },
+    { "lat": 41.8975709, "lon": -87.6491116 },
+    { "lat": 41.8976300, "lon": -87.6491275 },
+    { "lat": 41.8976563, "lon": -87.6489454 },
+    { "lat": 41.8974930, "lon": -87.6489032 },
+    { "lat": 41.8974584, "lon": -87.6488942 },
+    { "lat": 41.8974334, "lon": -87.6490690 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "835",
+    "addr:postcode": "60642",
+    "addr:state": "IL",
+    "addr:street": "North Peoria Street",
+    "building": "industrial",
+    "chicago:building_id": "335413"
+  }
+},
+{
+  "type": "way",
+  "id": 210308824,
+  "bounds": {
+    "minlat": 41.8940199,
+    "minlon": -87.6499534,
+    "maxlat": 41.8941263,
+    "maxlon": -87.6496996
+  },
+  "geometry": [
+    { "lat": 41.8941245, "lon": -87.6499534 },
+    { "lat": 41.8941263, "lon": -87.6497004 },
+    { "lat": 41.8940859, "lon": -87.6497008 },
+    { "lat": 41.8940861, "lon": -87.6497339 },
+    { "lat": 41.8940606, "lon": -87.6497341 },
+    { "lat": 41.8940604, "lon": -87.6496996 },
+    { "lat": 41.8940201, "lon": -87.6497000 },
+    { "lat": 41.8940199, "lon": -87.6499524 },
+    { "lat": 41.8941245, "lon": -87.6499534 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "820921"
+  }
+},
+{
+  "type": "way",
+  "id": 382710108,
+  "bounds": {
+    "minlat": 41.8982448,
+    "minlon": -87.6558202,
+    "maxlat": 41.9104500,
+    "maxlon": -87.6449889
+  },
+  "geometry": [
+    { "lat": 41.9060464, "lon": -87.6512197 },
+    { "lat": 41.9060497, "lon": -87.6512139 },
+    { "lat": 41.9060551, "lon": -87.6512044 },
+    { "lat": 41.9057722, "lon": -87.6509663 },
+    { "lat": 41.9057284, "lon": -87.6509294 },
+    { "lat": 41.9056520, "lon": -87.6508651 },
+    { "lat": 41.9055856, "lon": -87.6508104 },
+    { "lat": 41.9055693, "lon": -87.6507690 },
+    { "lat": 41.9054413, "lon": -87.6504692 },
+    { "lat": 41.9053784, "lon": -87.6504166 },
+    { "lat": 41.9053170, "lon": -87.6503894 },
+    { "lat": 41.9052435, "lon": -87.6503253 },
+    { "lat": 41.9051889, "lon": -87.6502582 },
+    { "lat": 41.9038738, "lon": -87.6491568 },
+    { "lat": 41.9037636, "lon": -87.6490580 },
+    { "lat": 41.9037488, "lon": -87.6490932 },
+    { "lat": 41.9037288, "lon": -87.6491090 },
+    { "lat": 41.9037010, "lon": -87.6491153 },
+    { "lat": 41.9036999, "lon": -87.6492427 },
+    { "lat": 41.9037131, "lon": -87.6492432 },
+    { "lat": 41.9037126, "lon": -87.6492667 },
+    { "lat": 41.9035226, "lon": -87.6492563 },
+    { "lat": 41.9035230, "lon": -87.6492342 },
+    { "lat": 41.9035521, "lon": -87.6492348 },
+    { "lat": 41.9035531, "lon": -87.6491531 },
+    { "lat": 41.9035448, "lon": -87.6491500 },
+    { "lat": 41.9035461, "lon": -87.6491051 },
+    { "lat": 41.9035290, "lon": -87.6491059 },
+    { "lat": 41.9035100, "lon": -87.6490928 },
+    { "lat": 41.9034925, "lon": -87.6490630 },
+    { "lat": 41.9032260, "lon": -87.6489147 },
+    { "lat": 41.9027031, "lon": -87.6484435 },
+    { "lat": 41.9026774, "lon": -87.6484809 },
+    { "lat": 41.9026257, "lon": -87.6484309 },
+    { "lat": 41.9026049, "lon": -87.6484108 },
+    { "lat": 41.9024694, "lon": -87.6481581 },
+    { "lat": 41.9022077, "lon": -87.6481497 },
+    { "lat": 41.9022080, "lon": -87.6481350 },
+    { "lat": 41.9022106, "lon": -87.6480118 },
+    { "lat": 41.9022133, "lon": -87.6478858 },
+    { "lat": 41.9022137, "lon": -87.6478650 },
+    { "lat": 41.9020387, "lon": -87.6477344 },
+    { "lat": 41.9017579, "lon": -87.6474668 },
+    { "lat": 41.9014227, "lon": -87.6471585 },
+    { "lat": 41.9013638, "lon": -87.6470996 },
+    { "lat": 41.9013588, "lon": -87.6471083 },
+    { "lat": 41.9013345, "lon": -87.6470855 },
+    { "lat": 41.9013398, "lon": -87.6470750 },
+    { "lat": 41.9008915, "lon": -87.6466233 },
+    { "lat": 41.9006354, "lon": -87.6463439 },
+    { "lat": 41.9003329, "lon": -87.6461322 },
+    { "lat": 41.9000794, "lon": -87.6460021 },
+    { "lat": 41.9000189, "lon": -87.6459723 },
+    { "lat": 41.8995356, "lon": -87.6457260 },
+    { "lat": 41.8990440, "lon": -87.6454674 },
+    { "lat": 41.8986845, "lon": -87.6452536 },
+    { "lat": 41.8986779, "lon": -87.6452484 },
+    { "lat": 41.8986536, "lon": -87.6452292 },
+    { "lat": 41.8986307, "lon": -87.6452112 },
+    { "lat": 41.8983483, "lon": -87.6449889 },
+    { "lat": 41.8982934, "lon": -87.6452329 },
+    { "lat": 41.8982448, "lon": -87.6454309 },
+    { "lat": 41.8983854, "lon": -87.6455055 },
+    { "lat": 41.8999845, "lon": -87.6463763 },
+    { "lat": 41.9000917, "lon": -87.6464418 },
+    { "lat": 41.9001464, "lon": -87.6464752 },
+    { "lat": 41.9004148, "lon": -87.6466391 },
+    { "lat": 41.9005974, "lon": -87.6467506 },
+    { "lat": 41.9009316, "lon": -87.6470976 },
+    { "lat": 41.9014613, "lon": -87.6476474 },
+    { "lat": 41.9015829, "lon": -87.6477766 },
+    { "lat": 41.9016016, "lon": -87.6477773 },
+    { "lat": 41.9016204, "lon": -87.6477780 },
+    { "lat": 41.9016663, "lon": -87.6478466 },
+    { "lat": 41.9017703, "lon": -87.6478482 },
+    { "lat": 41.9017699, "lon": -87.6478670 },
+    { "lat": 41.9017673, "lon": -87.6479932 },
+    { "lat": 41.9017648, "lon": -87.6481123 },
+    { "lat": 41.9017644, "lon": -87.6481330 },
+    { "lat": 41.9018099, "lon": -87.6481895 },
+    { "lat": 41.9030742, "lon": -87.6494512 },
+    { "lat": 41.9034624, "lon": -87.6498483 },
+    { "lat": 41.9035439, "lon": -87.6498508 },
+    { "lat": 41.9035449, "lon": -87.6497789 },
+    { "lat": 41.9035346, "lon": -87.6497788 },
+    { "lat": 41.9035356, "lon": -87.6497443 },
+    { "lat": 41.9037022, "lon": -87.6497529 },
+    { "lat": 41.9037021, "lon": -87.6497821 },
+    { "lat": 41.9036911, "lon": -87.6497814 },
+    { "lat": 41.9036899, "lon": -87.6498598 },
+    { "lat": 41.9037460, "lon": -87.6498564 },
+    { "lat": 41.9038462, "lon": -87.6499002 },
+    { "lat": 41.9040228, "lon": -87.6501257 },
+    { "lat": 41.9042452, "lon": -87.6502848 },
+    { "lat": 41.9044177, "lon": -87.6504605 },
+    { "lat": 41.9045272, "lon": -87.6506851 },
+    { "lat": 41.9046303, "lon": -87.6508208 },
+    { "lat": 41.9049457, "lon": -87.6510631 },
+    { "lat": 41.9050513, "lon": -87.6511235 },
+    { "lat": 41.9052083, "lon": -87.6511596 },
+    { "lat": 41.9053701, "lon": -87.6512469 },
+    { "lat": 41.9055085, "lon": -87.6513546 },
+    { "lat": 41.9056731, "lon": -87.6515063 },
+    { "lat": 41.9059102, "lon": -87.6517345 },
+    { "lat": 41.9062995, "lon": -87.6520645 },
+    { "lat": 41.9064331, "lon": -87.6521528 },
+    { "lat": 41.9078439, "lon": -87.6533353 },
+    { "lat": 41.9079794, "lon": -87.6534411 },
+    { "lat": 41.9083423, "lon": -87.6537145 },
+    { "lat": 41.9089104, "lon": -87.6541863 },
+    { "lat": 41.9092562, "lon": -87.6545461 },
+    { "lat": 41.9096794, "lon": -87.6548853 },
+    { "lat": 41.9098381, "lon": -87.6550338 },
+    { "lat": 41.9099189, "lon": -87.6551352 },
+    { "lat": 41.9099987, "lon": -87.6552264 },
+    { "lat": 41.9100851, "lon": -87.6554701 },
+    { "lat": 41.9100850, "lon": -87.6555578 },
+    { "lat": 41.9100836, "lon": -87.6556398 },
+    { "lat": 41.9100762, "lon": -87.6556604 },
+    { "lat": 41.9100645, "lon": -87.6556926 },
+    { "lat": 41.9100440, "lon": -87.6557495 },
+    { "lat": 41.9100396, "lon": -87.6557614 },
+    { "lat": 41.9100302, "lon": -87.6557871 },
+    { "lat": 41.9102479, "lon": -87.6558050 },
+    { "lat": 41.9104500, "lon": -87.6558202 },
+    { "lat": 41.9104356, "lon": -87.6556431 },
+    { "lat": 41.9104310, "lon": -87.6555681 },
+    { "lat": 41.9104256, "lon": -87.6554810 },
+    { "lat": 41.9104198, "lon": -87.6554032 },
+    { "lat": 41.9103452, "lon": -87.6547688 },
+    { "lat": 41.9101154, "lon": -87.6545855 },
+    { "lat": 41.9100976, "lon": -87.6545713 },
+    { "lat": 41.9097192, "lon": -87.6542695 },
+    { "lat": 41.9097017, "lon": -87.6542562 },
+    { "lat": 41.9094859, "lon": -87.6540834 },
+    { "lat": 41.9094345, "lon": -87.6540425 },
+    { "lat": 41.9094059, "lon": -87.6540198 },
+    { "lat": 41.9093788, "lon": -87.6539978 },
+    { "lat": 41.9093289, "lon": -87.6539573 },
+    { "lat": 41.9092249, "lon": -87.6538729 },
+    { "lat": 41.9090735, "lon": -87.6537432 },
+    { "lat": 41.9090056, "lon": -87.6536851 },
+    { "lat": 41.9088713, "lon": -87.6535701 },
+    { "lat": 41.9088549, "lon": -87.6535561 },
+    { "lat": 41.9087970, "lon": -87.6535065 },
+    { "lat": 41.9086782, "lon": -87.6534047 },
+    { "lat": 41.9086459, "lon": -87.6533771 },
+    { "lat": 41.9085355, "lon": -87.6532826 },
+    { "lat": 41.9083983, "lon": -87.6531638 },
+    { "lat": 41.9083772, "lon": -87.6531470 },
+    { "lat": 41.9082759, "lon": -87.6530603 },
+    { "lat": 41.9082197, "lon": -87.6530122 },
+    { "lat": 41.9080871, "lon": -87.6528987 },
+    { "lat": 41.9080295, "lon": -87.6528493 },
+    { "lat": 41.9080106, "lon": -87.6528331 },
+    { "lat": 41.9079749, "lon": -87.6528026 },
+    { "lat": 41.9079070, "lon": -87.6527444 },
+    { "lat": 41.9078836, "lon": -87.6527244 },
+    { "lat": 41.9078125, "lon": -87.6526635 },
+    { "lat": 41.9077296, "lon": -87.6525951 },
+    { "lat": 41.9075890, "lon": -87.6524760 },
+    { "lat": 41.9072800, "lon": -87.6522114 },
+    { "lat": 41.9068797, "lon": -87.6518960 },
+    { "lat": 41.9067980, "lon": -87.6518300 },
+    { "lat": 41.9066263, "lon": -87.6516909 },
+    { "lat": 41.9066096, "lon": -87.6516773 },
+    { "lat": 41.9065893, "lon": -87.6516604 },
+    { "lat": 41.9065856, "lon": -87.6516687 },
+    { "lat": 41.9064089, "lon": -87.6515213 },
+    { "lat": 41.9063471, "lon": -87.6514719 },
+    { "lat": 41.9060464, "lon": -87.6512197 }
+  ],
+  "tags": {
+    "name": "North Branch Canal",
+    "natural": "water",
+    "water": "canal",
+    "wikidata": "Q33208433"
+  }
+},
+{
+  "type": "way",
+  "id": 411481909,
+  "bounds": {
+    "minlat": 41.8935142,
+    "minlon": -87.6495657,
+    "maxlat": 41.8937065,
+    "maxlon": -87.6494861
+  },
+  "geometry": [
+    { "lat": 41.8937039, "lon": -87.6495657 },
+    { "lat": 41.8935142, "lon": -87.6495568 },
+    { "lat": 41.8935155, "lon": -87.6494861 },
+    { "lat": 41.8937065, "lon": -87.6494931 },
+    { "lat": 41.8937039, "lon": -87.6495657 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 411481910,
+  "bounds": {
+    "minlat": 41.8935168,
+    "minlon": -87.6494737,
+    "maxlat": 41.8937091,
+    "maxlon": -87.6493940
+  },
+  "geometry": [
+    { "lat": 41.8937091, "lon": -87.6494737 },
+    { "lat": 41.8935168, "lon": -87.6494666 },
+    { "lat": 41.8935181, "lon": -87.6493940 },
+    { "lat": 41.8937091, "lon": -87.6494029 },
+    { "lat": 41.8937091, "lon": -87.6494737 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 411481912,
+  "bounds": {
+    "minlat": 41.8935195,
+    "minlon": -87.6493852,
+    "maxlat": 41.8937105,
+    "maxlon": -87.6493144
+  },
+  "geometry": [
+    { "lat": 41.8937091, "lon": -87.6493852 },
+    { "lat": 41.8935195, "lon": -87.6493781 },
+    { "lat": 41.8935208, "lon": -87.6493144 },
+    { "lat": 41.8937105, "lon": -87.6493179 },
+    { "lat": 41.8937091, "lon": -87.6493852 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 545337815,
+  "bounds": {
+    "minlat": 41.8945923,
+    "minlon": -87.6499967,
+    "maxlat": 41.8947048,
+    "maxlon": -87.6496991
+  },
+  "geometry": [
+    { "lat": 41.8947046, "lon": -87.6499967 },
+    { "lat": 41.8947048, "lon": -87.6496992 },
+    { "lat": 41.8945925, "lon": -87.6496991 },
+    { "lat": 41.8945923, "lon": -87.6499965 },
+    { "lat": 41.8947046, "lon": -87.6499967 }
+  ],
+  "tags": {
+    "addr:housenumber": "677-681",
+    "addr:street": "North Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "836124"
+  }
+},
+{
+  "type": "way",
+  "id": 545337816,
+  "bounds": {
+    "minlat": 41.8947293,
+    "minlon": -87.6499931,
+    "maxlat": 41.8948418,
+    "maxlon": -87.6496955
+  },
+  "geometry": [
+    { "lat": 41.8948416, "lon": -87.6499931 },
+    { "lat": 41.8948418, "lon": -87.6496957 },
+    { "lat": 41.8947295, "lon": -87.6496955 },
+    { "lat": 41.8947293, "lon": -87.6499930 },
+    { "lat": 41.8948416, "lon": -87.6499931 }
+  ],
+  "tags": {
+    "addr:housenumber": "677-681",
+    "addr:street": "North Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "836124"
+  }
+},
+{
+  "type": "way",
+  "id": 545337817,
+  "bounds": {
+    "minlat": 41.8948584,
+    "minlon": -87.6500038,
+    "maxlat": 41.8949709,
+    "maxlon": -87.6497061
+  },
+  "geometry": [
+    { "lat": 41.8949706, "lon": -87.6500038 },
+    { "lat": 41.8949709, "lon": -87.6497063 },
+    { "lat": 41.8948586, "lon": -87.6497061 },
+    { "lat": 41.8948584, "lon": -87.6500036 },
+    { "lat": 41.8949706, "lon": -87.6500038 }
+  ],
+  "tags": {
+    "addr:housenumber": "677-681",
+    "addr:street": "North Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "836124"
+  }
+},
+{
+  "type": "way",
+  "id": 545337819,
+  "bounds": {
+    "minlat": 41.8939147,
+    "minlon": -87.6496387,
+    "maxlat": 41.8943147,
+    "maxlon": -87.6495643
+  },
+  "geometry": [
+    { "lat": 41.8939147, "lon": -87.6495663 },
+    { "lat": 41.8939149, "lon": -87.6496387 },
+    { "lat": 41.8943147, "lon": -87.6496367 },
+    { "lat": 41.8943145, "lon": -87.6495643 },
+    { "lat": 41.8939147, "lon": -87.6495663 }
+  ],
+  "tags": {
+    "building": "garage"
+  }
+},
+{
+  "type": "way",
+  "id": 545337820,
+  "bounds": {
+    "minlat": 41.8943582,
+    "minlon": -87.6496332,
+    "maxlat": 41.8944778,
+    "maxlon": -87.6495558
+  },
+  "geometry": [
+    { "lat": 41.8944772, "lon": -87.6496332 },
+    { "lat": 41.8944778, "lon": -87.6495574 },
+    { "lat": 41.8943588, "lon": -87.6495558 },
+    { "lat": 41.8943582, "lon": -87.6496317 },
+    { "lat": 41.8944772, "lon": -87.6496332 }
+  ],
+  "tags": {
+    "building": "garage"
+  }
+},
+{
+  "type": "way",
+  "id": 545337821,
+  "bounds": {
+    "minlat": 41.8945122,
+    "minlon": -87.6496322,
+    "maxlat": 41.8946792,
+    "maxlon": -87.6495532
+  },
+  "geometry": [
+    { "lat": 41.8945122, "lon": -87.6496279 },
+    { "lat": 41.8945133, "lon": -87.6495532 },
+    { "lat": 41.8946792, "lon": -87.6495576 },
+    { "lat": 41.8946781, "lon": -87.6496322 },
+    { "lat": 41.8945122, "lon": -87.6496279 }
+  ],
+  "tags": {
+    "building": "garage"
+  }
+},
+{
+  "type": "way",
+  "id": 545337822,
+  "bounds": {
+    "minlat": 41.8947700,
+    "minlon": -87.6496295,
+    "maxlat": 41.8948360,
+    "maxlon": -87.6494637
+  },
+  "geometry": [
+    { "lat": 41.8947700, "lon": -87.6496272 },
+    { "lat": 41.8947735, "lon": -87.6494637 },
+    { "lat": 41.8948360, "lon": -87.6494661 },
+    { "lat": 41.8948326, "lon": -87.6496295 },
+    { "lat": 41.8947700, "lon": -87.6496272 }
+  ],
+  "tags": {
+    "building": "garage"
+  }
+},
+{
+  "type": "way",
+  "id": 545337823,
+  "bounds": {
+    "minlat": 41.8949125,
+    "minlon": -87.6496295,
+    "maxlat": 41.8949716,
+    "maxlon": -87.6494941
+  },
+  "geometry": [
+    { "lat": 41.8949125, "lon": -87.6496295 },
+    { "lat": 41.8949125, "lon": -87.6494941 },
+    { "lat": 41.8949716, "lon": -87.6494941 },
+    { "lat": 41.8949716, "lon": -87.6496295 },
+    { "lat": 41.8949125, "lon": -87.6496295 }
+  ],
+  "tags": {
+    "building": "garage"
+  }
+},
+{
+  "type": "way",
+  "id": 565855833,
+  "bounds": {
+    "minlat": 41.8934921,
+    "minlon": -87.6493045,
+    "maxlat": 41.8936650,
+    "maxlon": -87.6491454
+  },
+  "geometry": [
+    { "lat": 41.8936635, "lon": -87.6493045 },
+    { "lat": 41.8936650, "lon": -87.6491491 },
+    { "lat": 41.8934941, "lon": -87.6491454 },
+    { "lat": 41.8934921, "lon": -87.6493019 },
+    { "lat": 41.8936635, "lon": -87.6493045 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 565855834,
+  "bounds": {
+    "minlat": 41.8934941,
+    "minlon": -87.6491491,
+    "maxlat": 41.8936668,
+    "maxlon": -87.6489883
+  },
+  "geometry": [
+    { "lat": 41.8936650, "lon": -87.6491491 },
+    { "lat": 41.8936668, "lon": -87.6489920 },
+    { "lat": 41.8934960, "lon": -87.6489883 },
+    { "lat": 41.8934941, "lon": -87.6491454 },
+    { "lat": 41.8936650, "lon": -87.6491491 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 565855835,
+  "bounds": {
+    "minlat": 41.8937734,
+    "minlon": -87.6492456,
+    "maxlat": 41.8938512,
+    "maxlon": -87.6490142
+  },
+  "geometry": [
+    { "lat": 41.8938512, "lon": -87.6490160 },
+    { "lat": 41.8937763, "lon": -87.6490142 },
+    { "lat": 41.8937734, "lon": -87.6492439 },
+    { "lat": 41.8938483, "lon": -87.6492456 },
+    { "lat": 41.8938512, "lon": -87.6490160 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 990135814,
+  "bounds": {
+    "minlat": 41.8930945,
+    "minlon": -87.6479464,
+    "maxlat": 41.8936632,
+    "maxlon": -87.6474361
+  },
+  "geometry": [
+    { "lat": 41.8936632, "lon": -87.6478234 },
+    { "lat": 41.8934501, "lon": -87.6476112 },
+    { "lat": 41.8932744, "lon": -87.6474361 },
+    { "lat": 41.8932735, "lon": -87.6475007 },
+    { "lat": 41.8932731, "lon": -87.6475388 },
+    { "lat": 41.8932728, "lon": -87.6475617 },
+    { "lat": 41.8932727, "lon": -87.6475687 },
+    { "lat": 41.8932213, "lon": -87.6475663 },
+    { "lat": 41.8932062, "lon": -87.6475656 },
+    { "lat": 41.8931436, "lon": -87.6475628 },
+    { "lat": 41.8930945, "lon": -87.6475606 },
+    { "lat": 41.8934437, "lon": -87.6479000 },
+    { "lat": 41.8934915, "lon": -87.6479464 },
+    { "lat": 41.8934915, "lon": -87.6479103 },
+    { "lat": 41.8934914, "lon": -87.6478466 },
+    { "lat": 41.8934913, "lon": -87.6478217 },
+    { "lat": 41.8935072, "lon": -87.6478219 },
+    { "lat": 41.8935329, "lon": -87.6478221 },
+    { "lat": 41.8935902, "lon": -87.6478227 },
+    { "lat": 41.8936014, "lon": -87.6478228 },
+    { "lat": 41.8936632, "lon": -87.6478234 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 990135822,
+  "bounds": {
+    "minlat": 41.8943056,
+    "minlon": -87.6490278,
+    "maxlat": 41.8948601,
+    "maxlon": -87.6487686
+  },
+  "geometry": [
+    { "lat": 41.8948601, "lon": -87.6490278 },
+    { "lat": 41.8946480, "lon": -87.6488191 },
+    { "lat": 41.8946029, "lon": -87.6487747 },
+    { "lat": 41.8945567, "lon": -87.6487727 },
+    { "lat": 41.8945341, "lon": -87.6487733 },
+    { "lat": 41.8944841, "lon": -87.6487723 },
+    { "lat": 41.8944455, "lon": -87.6487715 },
+    { "lat": 41.8944206, "lon": -87.6487709 },
+    { "lat": 41.8943525, "lon": -87.6487696 },
+    { "lat": 41.8943056, "lon": -87.6487686 },
+    { "lat": 41.8944920, "lon": -87.6489536 },
+    { "lat": 41.8945545, "lon": -87.6490156 },
+    { "lat": 41.8946030, "lon": -87.6490175 },
+    { "lat": 41.8946657, "lon": -87.6490200 },
+    { "lat": 41.8946793, "lon": -87.6490206 },
+    { "lat": 41.8947368, "lon": -87.6490228 },
+    { "lat": 41.8947611, "lon": -87.6490238 },
+    { "lat": 41.8948065, "lon": -87.6490256 },
+    { "lat": 41.8948601, "lon": -87.6490278 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 990135824,
+  "bounds": {
+    "minlat": 41.8949850,
+    "minlon": -87.6496206,
+    "maxlat": 41.8951753,
+    "maxlon": -87.6491568
+  },
+  "geometry": [
+    { "lat": 41.8951734, "lon": -87.6496206 },
+    { "lat": 41.8951292, "lon": -87.6495780 },
+    { "lat": 41.8950291, "lon": -87.6494815 },
+    { "lat": 41.8949850, "lon": -87.6494390 },
+    { "lat": 41.8949857, "lon": -87.6493956 },
+    { "lat": 41.8949867, "lon": -87.6493319 },
+    { "lat": 41.8949877, "lon": -87.6492708 },
+    { "lat": 41.8949888, "lon": -87.6492071 },
+    { "lat": 41.8949896, "lon": -87.6491568 },
+    { "lat": 41.8951289, "lon": -87.6492971 },
+    { "lat": 41.8951753, "lon": -87.6493439 },
+    { "lat": 41.8951750, "lon": -87.6493920 },
+    { "lat": 41.8951746, "lon": -87.6494548 },
+    { "lat": 41.8951741, "lon": -87.6495195 },
+    { "lat": 41.8951737, "lon": -87.6495849 },
+    { "lat": 41.8951734, "lon": -87.6496206 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 990135826,
+  "bounds": {
+    "minlat": 41.8953852,
+    "minlon": -87.6500675,
+    "maxlat": 41.8956227,
+    "maxlon": -87.6496010
+  },
+  "geometry": [
+    { "lat": 41.8956182, "lon": -87.6500675 },
+    { "lat": 41.8955814, "lon": -87.6500312 },
+    { "lat": 41.8954759, "lon": -87.6499272 },
+    { "lat": 41.8953852, "lon": -87.6498378 },
+    { "lat": 41.8954312, "lon": -87.6498407 },
+    { "lat": 41.8954363, "lon": -87.6498410 },
+    { "lat": 41.8954371, "lon": -87.6498055 },
+    { "lat": 41.8954377, "lon": -87.6497814 },
+    { "lat": 41.8954390, "lon": -87.6497243 },
+    { "lat": 41.8954392, "lon": -87.6497170 },
+    { "lat": 41.8954406, "lon": -87.6496553 },
+    { "lat": 41.8954419, "lon": -87.6496010 },
+    { "lat": 41.8954837, "lon": -87.6496449 },
+    { "lat": 41.8955841, "lon": -87.6497505 },
+    { "lat": 41.8956227, "lon": -87.6497911 },
+    { "lat": 41.8956220, "lon": -87.6498377 },
+    { "lat": 41.8956209, "lon": -87.6499001 },
+    { "lat": 41.8956205, "lon": -87.6499276 },
+    { "lat": 41.8956199, "lon": -87.6499625 },
+    { "lat": 41.8956192, "lon": -87.6500080 },
+    { "lat": 41.8956189, "lon": -87.6500268 },
+    { "lat": 41.8956182, "lon": -87.6500675 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1181066440,
+  "bounds": {
+    "minlat": 41.8996355,
+    "minlon": -87.6506828,
+    "maxlat": 41.9001836,
+    "maxlon": -87.6499670
+  },
+  "geometry": [
+    { "lat": 41.8999401, "lon": -87.6506828 },
+    { "lat": 41.9001836, "lon": -87.6504532 },
+    { "lat": 41.9000678, "lon": -87.6502301 },
+    { "lat": 41.8999632, "lon": -87.6501137 },
+    { "lat": 41.8998408, "lon": -87.6500242 },
+    { "lat": 41.8997812, "lon": -87.6499670 },
+    { "lat": 41.8996355, "lon": -87.6501029 },
+    { "lat": 41.8999401, "lon": -87.6506828 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1265027446,
+  "bounds": {
+    "minlat": 41.8982092,
+    "minlon": -87.6480055,
+    "maxlat": 41.8989397,
+    "maxlon": -87.6479620
+  },
+  "geometry": [
+    { "lat": 41.8989397, "lon": -87.6480055 },
+    { "lat": 41.8985416, "lon": -87.6479803 },
+    { "lat": 41.8983545, "lon": -87.6479684 },
+    { "lat": 41.8983128, "lon": -87.6479665 },
+    { "lat": 41.8983122, "lon": -87.6479871 },
+    { "lat": 41.8983075, "lon": -87.6479870 },
+    { "lat": 41.8982925, "lon": -87.6479867 },
+    { "lat": 41.8982417, "lon": -87.6479857 },
+    { "lat": 41.8982138, "lon": -87.6479840 },
+    { "lat": 41.8982099, "lon": -87.6479838 },
+    { "lat": 41.8982092, "lon": -87.6479620 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1265027447,
+  "bounds": {
+    "minlat": 41.8982123,
+    "minlon": -87.6477261,
+    "maxlat": 41.8983594,
+    "maxlon": -87.6476967
+  },
+  "geometry": [
+    { "lat": 41.8982123, "lon": -87.6477206 },
+    { "lat": 41.8982127, "lon": -87.6476967 },
+    { "lat": 41.8982527, "lon": -87.6476987 },
+    { "lat": 41.8983288, "lon": -87.6477013 },
+    { "lat": 41.8983288, "lon": -87.6477260 },
+    { "lat": 41.8983594, "lon": -87.6477261 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1265027448,
+  "bounds": {
+    "minlat": 41.8983594,
+    "minlon": -87.6477882,
+    "maxlat": 41.8998598,
+    "maxlon": -87.6477261
+  },
+  "geometry": [
+    { "lat": 41.8983594, "lon": -87.6477261 },
+    { "lat": 41.8987184, "lon": -87.6477411 },
+    { "lat": 41.8990057, "lon": -87.6477531 },
+    { "lat": 41.8998598, "lon": -87.6477882 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1265027457,
+  "bounds": {
+    "minlat": 41.8976224,
+    "minlon": -87.6479672,
+    "maxlat": 41.8977702,
+    "maxlon": -87.6479376
+  },
+  "geometry": [
+    { "lat": 41.8977702, "lon": -87.6479437 },
+    { "lat": 41.8977701, "lon": -87.6479563 },
+    { "lat": 41.8977700, "lon": -87.6479672 },
+    { "lat": 41.8976509, "lon": -87.6479607 },
+    { "lat": 41.8976515, "lon": -87.6479376 },
+    { "lat": 41.8976224, "lon": -87.6479384 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1265027458,
+  "bounds": {
+    "minlat": 41.8976284,
+    "minlon": -87.6477019,
+    "maxlat": 41.8977759,
+    "maxlon": -87.6476372
+  },
+  "geometry": [
+    { "lat": 41.8976284, "lon": -87.6476982 },
+    { "lat": 41.8976727, "lon": -87.6477019 },
+    { "lat": 41.8976750, "lon": -87.6476372 },
+    { "lat": 41.8977342, "lon": -87.6476387 },
+    { "lat": 41.8977693, "lon": -87.6476388 },
+    { "lat": 41.8977759, "lon": -87.6476467 },
+    { "lat": 41.8977753, "lon": -87.6476870 },
+    { "lat": 41.8977751, "lon": -87.6476976 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1265027459,
+  "bounds": {
+    "minlat": 41.8977632,
+    "minlon": -87.6479624,
+    "maxlat": 41.8982194,
+    "maxlon": -87.6476973
+  },
+  "geometry": [
+    { "lat": 41.8982123, "lon": -87.6477206 },
+    { "lat": 41.8982194, "lon": -87.6477209 },
+    { "lat": 41.8982190, "lon": -87.6477393 },
+    { "lat": 41.8982171, "lon": -87.6478432 },
+    { "lat": 41.8982151, "lon": -87.6479485 },
+    { "lat": 41.8982148, "lon": -87.6479624 },
+    { "lat": 41.8982092, "lon": -87.6479620 },
+    { "lat": 41.8977702, "lon": -87.6479437 },
+    { "lat": 41.8977632, "lon": -87.6479426 },
+    { "lat": 41.8977635, "lon": -87.6479284 },
+    { "lat": 41.8977657, "lon": -87.6478216 },
+    { "lat": 41.8977678, "lon": -87.6477186 },
+    { "lat": 41.8977682, "lon": -87.6476973 },
+    { "lat": 41.8977751, "lon": -87.6476976 },
+    { "lat": 41.8982123, "lon": -87.6477206 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "Halsted Street North Branch Bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1274493253,
+  "bounds": {
+    "minlat": 41.8937060,
+    "minlon": -87.6476051,
+    "maxlat": 41.8957402,
+    "maxlon": -87.6475673
+  },
+  "geometry": [
+    { "lat": 41.8937060, "lon": -87.6475743 },
+    { "lat": 41.8939176, "lon": -87.6475806 },
+    { "lat": 41.8947447, "lon": -87.6476051 },
+    { "lat": 41.8951703, "lon": -87.6475823 },
+    { "lat": 41.8954511, "lon": -87.6475673 },
+    { "lat": 41.8955342, "lon": -87.6475698 },
+    { "lat": 41.8957402, "lon": -87.6475759 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1274493254,
+  "bounds": {
+    "minlat": 41.8964939,
+    "minlon": -87.6489705,
+    "maxlat": 41.8965424,
+    "maxlon": -87.6483893
+  },
+  "geometry": [
+    { "lat": 41.8965424, "lon": -87.6483893 },
+    { "lat": 41.8965367, "lon": -87.6485005 },
+    { "lat": 41.8964939, "lon": -87.6489705 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316012487,
+  "bounds": {
+    "minlat": 41.8935435,
+    "minlon": -87.6441451,
+    "maxlat": 41.8937297,
+    "maxlon": -87.6439418
+  },
+  "geometry": [
+    { "lat": 41.8935435, "lon": -87.6440696 },
+    { "lat": 41.8935808, "lon": -87.6439418 },
+    { "lat": 41.8937297, "lon": -87.6440221 },
+    { "lat": 41.8936943, "lon": -87.6441451 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316043705,
+  "bounds": {
+    "minlat": 41.8963484,
+    "minlon": -87.6445797,
+    "maxlat": 41.8963744,
+    "maxlon": -87.6445134
+  },
+  "geometry": [
+    { "lat": 41.8963744, "lon": -87.6445141 },
+    { "lat": 41.8963494, "lon": -87.6445134 },
+    { "lat": 41.8963485, "lon": -87.6445722 },
+    { "lat": 41.8963484, "lon": -87.6445790 },
+    { "lat": 41.8963733, "lon": -87.6445797 },
+    { "lat": 41.8963742, "lon": -87.6445259 },
+    { "lat": 41.8963744, "lon": -87.6445141 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Bridge House"
+  }
+},
+{
+  "type": "way",
+  "id": 1316043709,
+  "bounds": {
+    "minlat": 41.8965424,
+    "minlon": -87.6457511,
+    "maxlat": 41.8973717,
+    "maxlon": -87.6449196
+  },
+  "geometry": [
+    { "lat": 41.8965569, "lon": -87.6449196 },
+    { "lat": 41.8965543, "lon": -87.6450636 },
+    { "lat": 41.8965424, "lon": -87.6457220 },
+    { "lat": 41.8965668, "lon": -87.6457229 },
+    { "lat": 41.8973717, "lon": -87.6457511 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316043710,
+  "bounds": {
+    "minlat": 41.8965335,
+    "minlon": -87.6449196,
+    "maxlat": 41.8965588,
+    "maxlon": -87.6445301
+  },
+  "geometry": [
+    { "lat": 41.8965335, "lon": -87.6445301 },
+    { "lat": 41.8965484, "lon": -87.6445306 },
+    { "lat": 41.8965558, "lon": -87.6445307 },
+    { "lat": 41.8965538, "lon": -87.6447445 },
+    { "lat": 41.8965588, "lon": -87.6447444 },
+    { "lat": 41.8965577, "lon": -87.6448476 },
+    { "lat": 41.8965569, "lon": -87.6449196 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316043711,
+  "bounds": {
+    "minlat": 41.8965341,
+    "minlon": -87.6445306,
+    "maxlat": 41.8965484,
+    "maxlon": -87.6445030
+  },
+  "geometry": [
+    { "lat": 41.8965341, "lon": -87.6445030 },
+    { "lat": 41.8965428, "lon": -87.6445031 },
+    { "lat": 41.8965477, "lon": -87.6445090 },
+    { "lat": 41.8965484, "lon": -87.6445306 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316043712,
+  "bounds": {
+    "minlat": 41.8963494,
+    "minlon": -87.6445134,
+    "maxlat": 41.8963856,
+    "maxlon": -87.6444985
+  },
+  "geometry": [
+    { "lat": 41.8963494, "lon": -87.6445134 },
+    { "lat": 41.8963533, "lon": -87.6445036 },
+    { "lat": 41.8963601, "lon": -87.6444985 },
+    { "lat": 41.8963856, "lon": -87.6444995 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316043713,
+  "bounds": {
+    "minlat": 41.8963199,
+    "minlon": -87.6460146,
+    "maxlat": 41.8963855,
+    "maxlon": -87.6445134
+  },
+  "geometry": [
+    { "lat": 41.8963199, "lon": -87.6460146 },
+    { "lat": 41.8963455, "lon": -87.6447399 },
+    { "lat": 41.8963484, "lon": -87.6445790 },
+    { "lat": 41.8963485, "lon": -87.6445722 },
+    { "lat": 41.8963494, "lon": -87.6445134 },
+    { "lat": 41.8963744, "lon": -87.6445141 },
+    { "lat": 41.8963742, "lon": -87.6445259 },
+    { "lat": 41.8963855, "lon": -87.6445260 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316242988,
+  "bounds": {
+    "minlat": 41.8965278,
+    "minlon": -87.6472536,
+    "maxlat": 41.8965441,
+    "maxlon": -87.6472524
+  },
+  "geometry": [
+    { "lat": 41.8965441, "lon": -87.6472536 },
+    { "lat": 41.8965278, "lon": -87.6472524 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316242995,
+  "bounds": {
+    "minlat": 41.8986142,
+    "minlon": -87.6452883,
+    "maxlat": 41.8986779,
+    "maxlon": -87.6452112
+  },
+  "geometry": [
+    { "lat": 41.8986779, "lon": -87.6452484 },
+    { "lat": 41.8986719, "lon": -87.6452630 },
+    { "lat": 41.8986616, "lon": -87.6452883 },
+    { "lat": 41.8986496, "lon": -87.6452869 },
+    { "lat": 41.8986364, "lon": -87.6452819 },
+    { "lat": 41.8986275, "lon": -87.6452729 },
+    { "lat": 41.8986192, "lon": -87.6452638 },
+    { "lat": 41.8986142, "lon": -87.6452521 },
+    { "lat": 41.8986307, "lon": -87.6452112 },
+    { "lat": 41.8986536, "lon": -87.6452292 },
+    { "lat": 41.8986779, "lon": -87.6452484 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1316243002,
+  "bounds": {
+    "minlat": 41.9000454,
+    "minlon": -87.6460298,
+    "maxlat": 41.9000794,
+    "maxlon": -87.6459888
+  },
+  "geometry": [
+    { "lat": 41.9000794, "lon": -87.6460021 },
+    { "lat": 41.9000732, "lon": -87.6460216 },
+    { "lat": 41.9000719, "lon": -87.6460298 },
+    { "lat": 41.9000454, "lon": -87.6460154 },
+    { "lat": 41.9000532, "lon": -87.6459888 },
+    { "lat": 41.9000673, "lon": -87.6459959 },
+    { "lat": 41.9000794, "lon": -87.6460021 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1316243009,
+  "bounds": {
+    "minlat": 41.9000677,
+    "minlon": -87.6474665,
+    "maxlat": 41.9002483,
+    "maxlon": -87.6470228
+  },
+  "geometry": [
+    { "lat": 41.9000677, "lon": -87.6474665 },
+    { "lat": 41.9000769, "lon": -87.6474349 },
+    { "lat": 41.9000975, "lon": -87.6474095 },
+    { "lat": 41.9001182, "lon": -87.6474025 },
+    { "lat": 41.9002420, "lon": -87.6474087 },
+    { "lat": 41.9002439, "lon": -87.6473324 },
+    { "lat": 41.9002456, "lon": -87.6472632 },
+    { "lat": 41.9002471, "lon": -87.6472053 },
+    { "lat": 41.9002475, "lon": -87.6471891 },
+    { "lat": 41.9002483, "lon": -87.6471553 },
+    { "lat": 41.9001165, "lon": -87.6471460 },
+    { "lat": 41.9000941, "lon": -87.6471329 },
+    { "lat": 41.9000815, "lon": -87.6471145 },
+    { "lat": 41.9000723, "lon": -87.6470806 },
+    { "lat": 41.9000729, "lon": -87.6470228 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1316243010,
+  "bounds": {
+    "minlat": 41.9001818,
+    "minlon": -87.6472632,
+    "maxlat": 41.9002456,
+    "maxlon": -87.6472593
+  },
+  "geometry": [
+    { "lat": 41.9001818, "lon": -87.6472593 },
+    { "lat": 41.9002456, "lon": -87.6472632 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317297043,
+  "bounds": {
+    "minlat": 41.8987851,
+    "minlon": -87.6495929,
+    "maxlat": 41.8988982,
+    "maxlon": -87.6494479
+  },
+  "geometry": [
+    { "lat": 41.8987851, "lon": -87.6495144 },
+    { "lat": 41.8988592, "lon": -87.6494479 },
+    { "lat": 41.8988982, "lon": -87.6495263 },
+    { "lat": 41.8988241, "lon": -87.6495929 },
+    { "lat": 41.8987851, "lon": -87.6495144 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1317297046,
+  "bounds": {
+    "minlat": 41.8986458,
+    "minlon": -87.6493377,
+    "maxlat": 41.8987004,
+    "maxlon": -87.6492433
+  },
+  "geometry": [
+    { "lat": 41.8987004, "lon": -87.6493377 },
+    { "lat": 41.8986689, "lon": -87.6492825 },
+    { "lat": 41.8986458, "lon": -87.6492433 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317297047,
+  "bounds": {
+    "minlat": 41.8986657,
+    "minlon": -87.6493269,
+    "maxlat": 41.8987115,
+    "maxlon": -87.6492451
+  },
+  "geometry": [
+    { "lat": 41.8987115, "lon": -87.6493269 },
+    { "lat": 41.8986657, "lon": -87.6492451 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317297048,
+  "bounds": {
+    "minlat": 41.8986705,
+    "minlon": -87.6492553,
+    "maxlat": 41.8986892,
+    "maxlon": -87.6492209
+  },
+  "geometry": [
+    { "lat": 41.8986892, "lon": -87.6492553 },
+    { "lat": 41.8986705, "lon": -87.6492209 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317297049,
+  "bounds": {
+    "minlat": 41.8987117,
+    "minlon": -87.6494816,
+    "maxlat": 41.8988065,
+    "maxlon": -87.6492969
+  },
+  "geometry": [
+    { "lat": 41.8988065, "lon": -87.6494816 },
+    { "lat": 41.8987351, "lon": -87.6493425 },
+    { "lat": 41.8987219, "lon": -87.6493168 },
+    { "lat": 41.8987117, "lon": -87.6492969 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317297055,
+  "bounds": {
+    "minlat": 41.8983886,
+    "minlon": -87.6488840,
+    "maxlat": 41.8985536,
+    "maxlon": -87.6486665
+  },
+  "geometry": [
+    { "lat": 41.8984243, "lon": -87.6488840 },
+    { "lat": 41.8984068, "lon": -87.6488506 },
+    { "lat": 41.8983886, "lon": -87.6488160 },
+    { "lat": 41.8984404, "lon": -87.6487691 },
+    { "lat": 41.8985536, "lon": -87.6486665 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317315815,
+  "bounds": {
+    "minlat": 41.8990716,
+    "minlon": -87.6488715,
+    "maxlat": 41.8991630,
+    "maxlon": -87.6487857
+  },
+  "geometry": [
+    { "lat": 41.8991630, "lon": -87.6487857 },
+    { "lat": 41.8990716, "lon": -87.6488715 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317315816,
+  "bounds": {
+    "minlat": 41.8991082,
+    "minlon": -87.6489490,
+    "maxlat": 41.8991993,
+    "maxlon": -87.6488671
+  },
+  "geometry": [
+    { "lat": 41.8991993, "lon": -87.6488671 },
+    { "lat": 41.8991082, "lon": -87.6489490 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317315837,
+  "bounds": {
+    "minlat": 41.8967080,
+    "minlon": -87.6482220,
+    "maxlat": 41.8968216,
+    "maxlon": -87.6480714
+  },
+  "geometry": [
+    { "lat": 41.8968216, "lon": -87.6481708 },
+    { "lat": 41.8967976, "lon": -87.6481056 },
+    { "lat": 41.8967850, "lon": -87.6480714 },
+    { "lat": 41.8967080, "lon": -87.6481226 },
+    { "lat": 41.8967446, "lon": -87.6482220 },
+    { "lat": 41.8967649, "lon": -87.6482086 },
+    { "lat": 41.8967960, "lon": -87.6481878 },
+    { "lat": 41.8968216, "lon": -87.6481708 }
+  ],
+  "tags": {
+    "building": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1317315842,
+  "bounds": {
+    "minlat": 41.8969249,
+    "minlon": -87.6481015,
+    "maxlat": 41.8970218,
+    "maxlon": -87.6480017
+  },
+  "geometry": [
+    { "lat": 41.8970218, "lon": -87.6480735 },
+    { "lat": 41.8969383, "lon": -87.6481015 },
+    { "lat": 41.8969249, "lon": -87.6480298 },
+    { "lat": 41.8970084, "lon": -87.6480017 },
+    { "lat": 41.8970218, "lon": -87.6480735 }
+  ],
+  "tags": {
+    "building": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 1317315843,
+  "bounds": {
+    "minlat": 41.8978807,
+    "minlon": -87.6502589,
+    "maxlat": 41.8982126,
+    "maxlon": -87.6495489
+  },
+  "geometry": [
+    { "lat": 41.8978807, "lon": -87.6495947 },
+    { "lat": 41.8979376, "lon": -87.6495652 },
+    { "lat": 41.8979916, "lon": -87.6495489 },
+    { "lat": 41.8980521, "lon": -87.6496639 },
+    { "lat": 41.8980850, "lon": -87.6497189 },
+    { "lat": 41.8981272, "lon": -87.6497896 },
+    { "lat": 41.8982126, "lon": -87.6499130 },
+    { "lat": 41.8979628, "lon": -87.6502589 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317315845,
+  "bounds": {
+    "minlat": 41.8976952,
+    "minlon": -87.6499701,
+    "maxlat": 41.8980850,
+    "maxlon": -87.6497189
+  },
+  "geometry": [
+    { "lat": 41.8976952, "lon": -87.6499701 },
+    { "lat": 41.8979152, "lon": -87.6497648 },
+    { "lat": 41.8979375, "lon": -87.6498126 },
+    { "lat": 41.8980850, "lon": -87.6497189 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1317315846,
+  "bounds": {
+    "minlat": 41.8977584,
+    "minlon": -87.6499736,
+    "maxlat": 41.8979375,
+    "maxlon": -87.6498126
+  },
+  "geometry": [
+    { "lat": 41.8979375, "lon": -87.6498126 },
+    { "lat": 41.8978298, "lon": -87.6499095 },
+    { "lat": 41.8977584, "lon": -87.6499736 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1376001305,
+  "bounds": {
+    "minlat": 41.8934942,
+    "minlon": -87.6475701,
+    "maxlat": 41.8936059,
+    "maxlon": -87.6460066
+  },
+  "geometry": [
+    { "lat": 41.8935067, "lon": -87.6460066 },
+    { "lat": 41.8934942, "lon": -87.6468481 },
+    { "lat": 41.8935079, "lon": -87.6468481 },
+    { "lat": 41.8934960, "lon": -87.6475655 },
+    { "lat": 41.8936059, "lon": -87.6475701 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1376001307,
+  "bounds": {
+    "minlat": 41.8959334,
+    "minlon": -87.6478791,
+    "maxlat": 41.8960885,
+    "maxlon": -87.6478760
+  },
+  "geometry": [
+    { "lat": 41.8960885, "lon": -87.6478791 },
+    { "lat": 41.8960137, "lon": -87.6478776 },
+    { "lat": 41.8959334, "lon": -87.6478760 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1421778817,
+  "bounds": {
+    "minlat": 41.8962971,
+    "minlon": -87.6467924,
+    "maxlat": 41.8963184,
+    "maxlon": -87.6462224
+  },
+  "geometry": [
+    { "lat": 41.8962971, "lon": -87.6467924 },
+    { "lat": 41.8963156, "lon": -87.6465794 },
+    { "lat": 41.8963184, "lon": -87.6462224 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1447816619,
+  "bounds": {
+    "minlat": 41.8934982,
+    "minlon": -87.6460068,
+    "maxlat": 41.8963117,
+    "maxlon": -87.6442847
+  },
+  "geometry": [
+    { "lat": 41.8940278, "lon": -87.6446806 },
+    { "lat": 41.8937953, "lon": -87.6444710 },
+    { "lat": 41.8935668, "lon": -87.6442847 },
+    { "lat": 41.8935928, "lon": -87.6443773 },
+    { "lat": 41.8934982, "lon": -87.6445954 },
+    { "lat": 41.8935026, "lon": -87.6447786 },
+    { "lat": 41.8937890, "lon": -87.6450720 },
+    { "lat": 41.8944503, "lon": -87.6457493 },
+    { "lat": 41.8946282, "lon": -87.6459508 },
+    { "lat": 41.8949156, "lon": -87.6459970 },
+    { "lat": 41.8962245, "lon": -87.6460068 },
+    { "lat": 41.8962789, "lon": -87.6459850 },
+    { "lat": 41.8963054, "lon": -87.6459306 },
+    { "lat": 41.8963117, "lon": -87.6451146 },
+    { "lat": 41.8963023, "lon": -87.6450718 },
+    { "lat": 41.8962798, "lon": -87.6450365 },
+    { "lat": 41.8959931, "lon": -87.6447306 },
+    { "lat": 41.8959637, "lon": -87.6447162 },
+    { "lat": 41.8940278, "lon": -87.6446806 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "651-735",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "construction",
+    "construction": "casino",
+    "name": "Bally's Chicago Casino"
+  }
+},
+{
+  "type": "way",
+  "id": 1495232682,
+  "bounds": {
+    "minlat": 41.8935668,
+    "minlon": -87.6450720,
+    "maxlat": 41.8938819,
+    "maxlon": -87.6442847
+  },
+  "geometry": [
+    { "lat": 41.8937890, "lon": -87.6450720 },
+    { "lat": 41.8938819, "lon": -87.6447681 },
+    { "lat": 41.8937953, "lon": -87.6444710 },
+    { "lat": 41.8935668, "lon": -87.6442847 },
+    { "lat": 41.8935928, "lon": -87.6443773 },
+    { "lat": 41.8937890, "lon": -87.6450720 }
+  ],
+  "tags": {
+    "building": "construction",
+    "construction": "hotel",
+    "name": "Bally's Chicago Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1545753232,
+  "bounds": {
+    "minlat": 41.8962839,
+    "minlon": -87.6481588,
+    "maxlat": 41.8962852,
+    "maxlon": -87.6480934
+  },
+  "geometry": [
+    { "lat": 41.8962839, "lon": -87.6481588 },
+    { "lat": 41.8962852, "lon": -87.6480934 }
+  ],
+  "tags": {
+    "barrier": "retaining_wall"
+  }
+},
+{
+  "type": "way",
+  "id": 1561094811,
+  "bounds": {
+    "minlat": 41.8989793,
+    "minlon": -87.6477326,
+    "maxlat": 41.8998825,
+    "maxlon": -87.6469809
+  },
+  "geometry": [
+    { "lat": 41.8998644, "lon": -87.6477326 },
+    { "lat": 41.8989793, "lon": -87.6476920 },
+    { "lat": 41.8989974, "lon": -87.6469809 },
+    { "lat": 41.8998825, "lon": -87.6470217 },
+    { "lat": 41.8998644, "lon": -87.6477326 }
+  ],
+  "tags": {
+    "building": "construction",
+    "check_date": "2026-09-21",
+    "name": "931 N Halsted Street"
+  }
+}
+
+  ]
+}
+

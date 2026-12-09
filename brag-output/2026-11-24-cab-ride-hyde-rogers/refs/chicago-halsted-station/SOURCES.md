@@ -1,0 +1,48 @@
+# Chicago/Halsted station: the elevators (2026-12-08)
+
+Steven: "update the design of the chicago/halsted station to add elevators in a good way. find other stations in the
+country that are designed like this, for inspiration. I think seattle could be good."
+
+The station's two side platforms run on under the Halsted St viaduct, each with a stair up to its sidewalk (openStation
+in assets/cab-ride.js). The precedent is Sound Transit's stations under or between road bridges, reached from the bridge:
+
+| Station | What it shows | Taken for the model |
+|---|---|---|
+| Judkins Park (2 Line, I-90 median, opened 2026), west entrance at Rainier Ave | a glazed elevator tower standing under the overpass beside the stairs and escalators, up to an entrance at the bridge's level | the layout: the shaft in line with the stair, under the bridge, coming up beside the stair's top |
+| Mercer Island (2 Line, I-90 median) | glazed entrance pavilions on the lids over the freeway, glass elevator shafts | the glass shaft with steel corner posts and rails, the small glass headhouse with a deep roof |
+| Shoreline South/148th | side platforms with glass shelters and steel posts | the steel frame's color and weight |
+| North Temple Bridge (Salt Lake City, TRAX/FrontRunner) | an elevator and escalator from the platforms up to a road bridge | the elevator's place beside the stair |
+
+Photos (Wikimedia Commons; licences and authors in commons/commons.json): commons/*.jpg.
+
+Built (all assumed): one elevator per platform, on the platform's back lane just past the stair's landing, 2.3 m along the
+line and the stair's width across; glazed between steel corner posts with a rail every 1.4 m; the car waiting at the
+platform with stainless doors toward the track; through the deck to a 2.8 m glass headhouse on the sidewalk with a teal
+fascia, doors on the street side, and green "Elevator / to Chicago/Halsted trains" signs on the street and on the platform.
+
+v2 (same day; Steven: "those elevator headhouses are not gonna work there", they stood in Halsted's bike lane): each
+elevator is now a glazed tower on the platform's back lane at the foot of its stair, with a glass-walled bridge at street
+level beside the stair, over the platform walkway, to the stair's landing (widened); the viaduct's parapet opening is
+widened to match. Nothing stands on the viaduct.
+
+## The mezzanine and station house (2026-12-08, in the film; replaces the elevator towers)
+
+Steven: "there should be a mezzanine built projecting from halsted over the platform. both elevators are tied to that,
+where there's a station house and indoor waiting room. the stairs remain where they are and come up through holes in the
+mezzanine deck"; then "align the station house with halsted", "make it the nicest station house metra has ever seen",
+planters on the mezzanine, and "make it look like the mass timber roof of ede-wageningen in Netherlands" (abstract art,
+CrossTowner teal). openStation's stair.mezz in assets/cab-ride.js; ?nomezz brings back the towers. Review sheets v1-v4 on
+the Desktop (model-previews-2026-11-26/chicago-halsted-station/mezzanine-review/).
+
+- The mezzanine: a deck at street level built out from the Halsted viaduct over both platforms and tracks, meeting the
+  viaduct along its skew; steel edge girders, columns only on the platforms' back lanes; railed openings for the stairs.
+- The house: square to Halsted, its street end 1.5 m short of both stair openings, 12.5 m deep along the line; brick base,
+  glass between steel fins; inside, wood benches, planters, two arrival boards, a customer service kiosk, fare machines,
+  and an abstract art wall on the core between the elevators (placeholder art).
+- The roof, after Ede-Wageningen (photos in ede-wageningen/, Wikimedia Commons, CC BY-SA 4.0 and CC BY 4.0): flat, 5.4 m
+  over the mezzanine, over the house and on as a canopy to Halsted; a glulam lattice 0.85 m deep in three directions at
+  60 degrees, square to Halsted, closed by an edge beam; a sloping light grey standing-seam edge with a teal line; dark
+  steel girders and columns.
+- The elevators: one per platform, glazed shafts on the back lanes up into the house, about 10 m from the stairs' feet.
+- Planters: granite boxes of shrubs along the stair openings, flanking the doors, and by the stairs' landings.
+All sizes and finishes assumed.

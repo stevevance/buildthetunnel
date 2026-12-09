@@ -53,7 +53,8 @@
   "lat": 41.88923,
   "y": 30,
   "views": [
-   "hero"
+   "hero",
+   "erie"
   ],
   "text": "The first of two towers at 400 N Elizabeth, by Tree Street Group and Mark Goodman & Associates: 33 stories and 383 apartments over a five-level podium. It's about 500 m from CrossTowner's proposed Ashland/Ogden station on the X5 and X6, and 1.2 km southwest of Chicago/Halsted. Building began in July 2026; this view shows it at level 7.",
   "link": {
@@ -71,7 +72,8 @@
   "lat": 41.91741,
   "y": 110,
   "views": [
-   "hero"
+   "hero",
+   "erie"
   ],
   "text": "JDL Development and Kayne Anderson's neighborhood on the old A. Finkl & Sons steel works, on the North Branch at Cortland St, about 450 m east of the X1's Clybourn stop. Its first phase, a hotel, two apartment buildings and a 39-story tower, broke ground in October 2026.",
   "draft": true,
@@ -85,7 +87,8 @@
   "lat": 41.90618,
   "y": 15,
   "views": [
-   "hero"
+   "hero",
+   "erie"
   ],
   "text": "The old Morton Salt shed (1929-30), a Chicago Landmark with MORTON SALT painted across its roof, now a music venue with an outdoor stage, the Fairgrounds. A short walk from the X1's next stop, Division/Elston.",
   "draft": true,
@@ -153,7 +156,8 @@
   "lat": 41.903372,
   "y": 6,
   "views": [
-   "hero"
+   "hero",
+   "erie"
   ],
   "text": "The X1's next stop, at Division St and Elston Ave, about 1.4 km up the line."
  },
@@ -165,7 +169,8 @@
   "lat": 41.917074,
   "y": 6,
   "views": [
-   "hero"
+   "hero",
+   "erie"
   ],
   "text": "Metra's Clybourn station, the stop after Division/Elston, where the X1 runs on the UP North's tracks. Transfer to Union Pacific Northwest trains."
  }
