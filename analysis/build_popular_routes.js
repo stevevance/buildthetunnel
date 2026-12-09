@@ -514,7 +514,7 @@ ${routes.map((r, i) => routeCard(r, i + 1)).join("\n\n")}
   <footer class="text-secondary small mt-5 pt-3 border-top">
     <p>Made by Steven Vance, using the
     <a href="https://buildthetunnelchicago.org/" target="_blank" rel="noopener">Star:Line Chicago CrossTowner</a>
-    map and synthetic schedule. This site is otherwise unaffiliated with Star:Line Chicago.
+    map and synthetic schedule.
     Water on the maps is from the City of Chicago. The planner logs only the stations a trip uses and an anonymous visitor ID, never addresses.</p>
   </footer>
 </main>
