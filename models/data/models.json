@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-08",
+  "generated": "2026-12-10",
   "models": [
     {
       "slug": "howard-clark",
@@ -247,6 +247,57 @@
       "triangles": 1876,
       "materials": 21,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, 2024–26)"
+    },
+    {
+      "slug": "chicago-halsted-station",
+      "name": "Chicago/Halsted",
+      "kind": "stations",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "Under the Halsted St viaduct, just south of Chicago Ave",
+      "line": "The CrossTowner's proposed X1 stop: two side platforms and a mezzanine at street level with the station house on it, under a mass-timber roof. No plans exist, so the design is assumed.",
+      "stills": [
+        {
+          "src": "img/chicago-halsted-station/01-aerial.jpg",
+          "thumb": "img/chicago-halsted-station/01-aerial-t.jpg",
+          "caption": "Aerial, with an X1 at the platform",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-halsted-station/02-from-halsted.jpg",
+          "thumb": "img/chicago-halsted-station/02-from-halsted-t.jpg",
+          "caption": "From Halsted St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-halsted-station/03-halsted-sidewalk.jpg",
+          "thumb": "img/chicago-halsted-station/03-halsted-sidewalk-t.jpg",
+          "caption": "Along Halsted's east sidewalk",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-halsted-station/04-platform.jpg",
+          "thumb": "img/chicago-halsted-station/04-platform-t.jpg",
+          "caption": "On the platform",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-halsted-station/05-south-end.jpg",
+          "thumb": "img/chicago-halsted-station/05-south-end-t.jpg",
+          "caption": "From the platforms' south end",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "chicago-halsted-station.glb",
+      "glbBytes": 1846536,
+      "triangles": 24364,
+      "materials": 37,
+      "sources": "OSM; Cook County LiDAR (2022); CrossTowner GTFS; Ede-Wageningen station (roof reference)"
     },
     {
       "slug": "rle-103rd",
@@ -2073,6 +2124,43 @@
       "triangles": 12597,
       "materials": 21,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos"
+    },
+    {
+      "slug": "chicago-halsted-viaducts",
+      "name": "Halsted St and Chicago Ave viaducts",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Halsted St and Chicago Ave where they cross on one deck over the rail spur, and the Chicago Ave bridge over the North Branch",
+      "line": "The two streets meeting on one deck over the railroad, as the cab ride draws them: one lane each way and raised bike lanes on Halsted, red bus lanes on Chicago, steel spans on concrete piers, a #8 bus at its stop.",
+      "stills": [
+        {
+          "src": "img/chicago-halsted-viaducts/01-aerial.jpg",
+          "thumb": "img/chicago-halsted-viaducts/01-aerial-t.jpg",
+          "caption": "Aerial",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-halsted-viaducts/02-chicago-and-halsted.jpg",
+          "thumb": "img/chicago-halsted-viaducts/02-chicago-and-halsted-t.jpg",
+          "caption": "Chicago and Halsted, from the north",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/chicago-halsted-viaducts/03-under-chicago-ave.jpg",
+          "thumb": "img/chicago-halsted-viaducts/03-under-chicago-ave-t.jpg",
+          "caption": "Under Chicago Ave",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "chicago-halsted-viaducts.glb",
+      "glbBytes": 1599784,
+      "triangles": 14622,
+      "materials": 34,
+      "sources": "OSM; Cook County LiDAR (2022); CTA bus stops"
     },
     {
       "slug": "roosevelt-yards",

@@ -1691,3 +1691,11 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 - Huron, Superior and Green climb on fill to meet the ramps (LiDAR), so they have short side ramps. Piers keep 3 m off the rail spur.
 - The Chicago Ave river bridge is at grade, as in the film. CDOT's new one is a tied arch, which is not modelled.
 - 22,580 triangles, 21 materials, 67 instanced lights. GLB, sidecar and stills are in `~/Desktop/model-previews-2026-11-26/chicago-halsted-viaducts/`.
+
+### Chicago/Halsted station, standalone for the Development Map (`assets/chicago-halsted-station.js`), 2026-12-10
+- Pulled out of openStation's `stair.mezz` (commit 77f7a35). The film is unchanged and keeps its own copy (no hook).
+- The line comes from the film's alignment, read with `refs/chicago-halsted-station/standalone-probe.mjs`.
+- Steven, 2026-12-10, called the LiDAR-measured viaduct module "overbuilt and inaccurate" and chose the film's. So `assets/chicago-halsted-viaducts.js` is now the film's inline viaduct, ported (the measured one is in commit 77f7a35). It keeps the old exports, and its `stationOpening` (on by default) leaves out Halsted's east parapet at the mezzanine. The station is back on the film's datum: the mezzanine 8.55 m up, 1.2 m girders, 40 steps over 15 m.
+- `train: true` stands a CrossTowner X1 (`assets/crosstowner-train.js`, imported) at the northbound platform. `parapet: false` swaps the platforms' 1.15 m back walls for glass railings.
+- Left out: people, the departure boards' text, the area buildings, the portal and trench.
+- Station: 24,364 triangles, 37 materials (48,752 and 55 with the train). Viaducts: 14,622 triangles, 34 materials. The GLBs and stills are `standalone-v2-*` in `~/Desktop/model-previews-2026-11-26/chicago-halsted-station/` and `film-*` in `.../chicago-halsted-viaducts/`.

@@ -46,3 +46,7 @@ the Desktop (model-previews-2026-11-26/chicago-halsted-station/mezzanine-review/
 - The elevators: one per platform, glazed shafts on the back lanes up into the house, about 10 m from the stairs' feet.
 - Planters: granite boxes of shrubs along the stair openings, flanking the doors, and by the stairs' landings.
 All sizes and finishes assumed.
+
+Standalone module (2026-12-10): `standalone-probe.mjs` reads the film's alignment into `standalone-probe.json` (the film's
+own data, from the CrossTowner GTFS and OSM). Halsted's edge and heights are copied from `assets/chicago-halsted-viaducts.js`
+(OSM, 2022 Cook County LiDAR). The OSM building check used Overpass (© OpenStreetMap contributors, ODbL). No new images.

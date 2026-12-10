@@ -154,6 +154,9 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
   alarms; check each in a still before changing it.
 - The scene checker's smaller leftovers (2026-12-08): the Division/Elston name signs flagged as flush (11, not seen in
   stills) and edge contacts on the Taylor/Clinton and Division/Elston hung signs (3).
+- Redraw Chicago/Halsted with an island platform instead of the two side platforms (Steven, 2026-12-10). A big job: the
+  station house, the mezzanine, the elevators and the stairs all need redesigning around it, in the film
+  (`openStation`'s `stair.mezz` in `assets/cab-ride.js`) and in the standalone `assets/chicago-halsted-station.js`.
 
 ## Modeling wishlist
 
@@ -228,6 +231,8 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
   (`fire-stadium-78.js`; in the film since the river shot), the Griffin MSI (`griffin-msi.js`) and its South Portico (`griffin-msi-south-entrance.js`),
   and Hub32 with the Kedzie Green Line station (`hub32-kedzie.js`, v3, 2026-12-08; Steven: "the hub/kedzie model is good";
   sent to the models session for the Development Map; not in the film yet, only the 360 view would see it).
+  Added 2026-12-10: the Chicago/Halsted station (`chicago-halsted-station.js`, the map version of the film's station at
+  the real viaduct's height) and the Halsted St and Chicago Ave viaducts (`chicago-halsted-viaducts.js`).
 - 4160-4162 S Lake Park Ave (`lake-park-4160.js`, v2 facade): modeled 2026-12-02, standalone; not in the gallery (Steven,
   2026-12-04).
 - RLE 103rd (2026-12-04, from the RLE 360 modeling session): the stationhouse moved 3.9 m east, out of S Eggleston Ave, and
