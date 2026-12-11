@@ -1,0 +1,330 @@
+<title>Arlington Heights to Union Station</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: one reading column; the comparison first, then the line map, then the two station ends side by side. */
+:root {
+  --bg: #f6f8f8;
+  --paper: #ffffff;
+  --ink: #14232a;
+  --muted: #5a6b72;
+  --rule: #d6e0e3;
+  --teal: #0b7285;        /* CrossTowner, the planner's own color */
+  --teal-soft: rgba(11,114,133,.16);
+  --metra: #6b7a86;       /* today's Metra */
+  --drive: #c8591f;       /* driving at rush hour */
+  --land: #eef2f2;
+  --city: #e2e9ea;
+  --water: #cfe3ec;
+  --street: #c9d3d6;
+  --rail: #b3bec3;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", Arial, sans-serif;
+  --body: "Public Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0f171a; --paper: #152126; --ink: #e5eef0; --muted: #98abb2; --rule: #2a3a40;
+  --teal: #3fb6c9; --teal-soft: rgba(63,182,201,.2); --metra: #9aa9b3; --drive: #f08a4b;
+  --land: #131e22; --city: #1b292e; --water: #1d3440; --street: #34464d; --rail: #44575e; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0f171a; --paper: #152126; --ink: #e5eef0; --muted: #98abb2; --rule: #2a3a40;
+  --teal: #3fb6c9; --teal-soft: rgba(63,182,201,.2); --metra: #9aa9b3; --drive: #f08a4b;
+  --land: #131e22; --city: #1b292e; --water: #1d3440; --street: #34464d; --rail: #44575e; color-scheme: dark; }
+
+body { background: var(--bg); color: var(--ink); font-family: var(--body); font-size: 16px; line-height: 1.55; }
+.page { max-width: 920px; margin: 0 auto; padding-block: 28px 56px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+  display: grid; gap: 40px; }
+.eyebrow { font-family: var(--display); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--teal); font-size: 15px; }
+h1 { font-family: var(--display); font-weight: 700; font-size: clamp(36px, 7vw, 60px); line-height: 1; margin: 6px 0 14px; text-wrap: balance; }
+h2 { font-family: var(--display); font-weight: 600; font-size: 28px; line-height: 1.1; margin: 0 0 10px; text-wrap: balance; }
+p { margin: 0 0 12px; max-width: 66ch; }
+.lede { font-size: 19px; color: var(--ink); }
+.muted { color: var(--muted); }
+.num { font-variant-numeric: tabular-nums; }
+
+/* comparison */
+.compare { display: grid; gap: 14px; }
+.row { display: grid; grid-template-columns: minmax(120px, 210px) 1fr; gap: 14px; align-items: center; }
+.row .label { font-weight: 600; font-size: 15px; line-height: 1.25; }
+.row .label small { display: block; font-weight: 400; color: var(--muted); font-size: 13px; }
+.track { position: relative; height: 34px; }
+.bar { position: absolute; top: 0; bottom: 0; left: 0; display: flex; }
+.seg { box-sizing: border-box; height: 100%; display: flex; align-items: center; justify-content: flex-end; padding-right: 8px; color: #fff; font-weight: 700; font-size: 15px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.seg.walk { justify-content: center; padding: 0; color: var(--ink); font-weight: 600; font-size: 13px;
+  background: repeating-linear-gradient(135deg, var(--teal-soft) 0 6px, transparent 6px 11px); border: 1.5px dashed var(--teal); border-right: 0; }
+.seg.walk.metra { background: repeating-linear-gradient(135deg, rgba(107,122,134,.18) 0 6px, transparent 6px 11px); border-color: var(--metra); }
+.seg.x3 { background: var(--teal); }
+.seg.metra { background: var(--metra); }
+.seg.drive { background: var(--drive); }
+.seg.park { background: repeating-linear-gradient(135deg, var(--drive) 0 4px, transparent 4px 7px); border: 1.5px solid var(--drive); border-left: 0; }
+.total { position: absolute; top: 50%; transform: translateY(-50%); padding-left: 14px; font-family: var(--display); font-weight: 700; font-size: 24px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.axis { position: relative; height: 18px; border-top: 1px solid var(--rule); }
+.axis span { position: absolute; top: 2px; transform: translateX(-50%); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.axis span:first-child { transform: none; }
+.callout { border-left: 4px solid var(--teal); padding: 10px 0 10px 16px; font-size: 17px; }
+.callout strong { color: var(--teal); }
+
+/* maps */
+figure { margin: 0; }
+.map { position: relative; background: var(--land); border: 1px solid var(--rule); border-radius: 6px; overflow: hidden; }
+.map svg { display: block; width: 100%; height: auto; }
+.map .lbl { position: absolute; transform: translate(8px, -50%); font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; text-shadow: 0 0 3px var(--land), 0 0 3px var(--land), 0 0 2px var(--land); pointer-events: none; }
+.map .lbl.left { transform: translate(calc(-100% - 8px), -50%); }
+.map .lbl.big { font-size: 15px; font-weight: 700; }
+.map .lbl.minor { font-weight: 500; color: var(--muted); font-size: 11.5px; }
+.map .scale { position: absolute; left: 12px; bottom: 10px; font-size: 11.5px; color: var(--muted); }
+.map .scale i { display: block; height: 5px; border: 1.5px solid var(--muted); border-top: 0; margin-bottom: 2px; }
+figcaption { font-size: 13.5px; color: var(--muted); margin-top: 8px; }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 20px; font-size: 13.5px; margin-top: 10px; }
+.legend span { display: inline-flex; align-items: center; gap: 8px; }
+.sw { width: 26px; height: 0; border-top: 4px solid; display: inline-block; }
+.sw.x3 { border-color: var(--teal); }
+.sw.metra { border-color: var(--metra); border-top-width: 3px; }
+.sw.drive { border-color: var(--drive); border-top-style: dashed; border-top-width: 3px; }
+.sw.walk { border-color: var(--teal); border-top-width: 8px; opacity: .45; }
+
+/* the two station ends: one grid, row by row, so the maps sit in the same row */
+.ends { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; row-gap: 0; align-items: start; }
+.ends > * { min-width: 0; }
+.ends > p { font-size: 15px; }
+@media (max-width: 720px) { .ends { grid-template-columns: 1fr; } .ends > .a { order: 1; } .ends > .b { order: 2; } .ends > h2.b { margin-top: 32px; } }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 0; margin: 14px 0 4px; border-top: 1px solid var(--rule); }
+.stats.two { grid-template-columns: repeat(2, 1fr); }
+.stat { padding: 10px 10px 0 0; }
+.stat + .stat { padding-left: 12px; border-left: 1px solid var(--rule); }
+.stat b { display: block; font-family: var(--display); font-weight: 700; font-size: 34px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat b.teal { color: var(--teal); }
+.stat span { font-size: 13px; color: var(--muted); line-height: 1.35; display: block; margin-top: 4px; }
+
+.method { display: grid; gap: 22px; border-top: 1px solid var(--rule); padding-top: 28px; }
+.method h3 { font-family: var(--display); font-weight: 600; font-size: 21px; margin: 0 0 6px; }
+.method p, .method li { font-size: 15px; }
+.method ul { margin: 0; padding-left: 20px; max-width: 66ch; }
+.method li { margin-bottom: 6px; }
+code { font-size: 13.5px; background: var(--paper); border: 1px solid var(--rule); border-radius: 4px; padding: 1px 5px; }
+.stats.two .stat:nth-child(odd) { border-left: 0; padding-left: 0; }
+.stats.two .stat:nth-child(n+3) { border-top: 1px solid var(--rule); margin-top: 10px; }
+@media (max-width: 520px) { .row { grid-template-columns: 1fr; gap: 4px; } .total { font-size: 19px; } }
+</style>
+
+<main class="page">
+  <header>
+    <div class="eyebrow">CrossTowner X3 · weekday 8 AM</div>
+    <h1>Arlington Heights to the Sears Tower</h1>
+    <p class="lede">The X3 would carry riders from Arlington Heights station to Union Station in one seat, a 6-minute walk from the Sears Tower. At 8 AM the trip to the tower takes <strong class="num">58</strong> minutes. That is 15 minutes faster than today's Metra trip and 19 minutes faster than driving and parking. From a one-story house on South Dunton Avenue, a 10-minute walk from the station, the X3 still arrives 9 minutes ahead of the car.</p>
+  </header>
+
+  <section aria-labelledby="h-compare">
+    <h2 id="h-compare">Minutes from Arlington Heights to the Sears Tower</h2>
+    <div class="compare" id="compare"></div>
+    <p class="callout" style="margin-top:18px">From the house on South Dunton Avenue, the trip planner walks you <strong>10 minutes</strong> to the station, and the X3 trip is <strong class="num">68</strong> minutes. Today's Metra trip from the same house is 83. Driving from the house and parking takes <strong class="num">77</strong> minutes by Mapbox's estimate and <strong class="num">83</strong> by Google Maps'.</p>
+  </section>
+
+  <section aria-labelledby="h-route">
+    <h2 id="h-route">One seat instead of the Kennedy</h2>
+    <p>Today the Metra Northwest line ends at Ogilvie, and riders walk about 10 minutes to the Sears Tower. The X3 continues past Ogilvie to Union Station, 6 minutes from the tower on foot. At 8 AM, Mapbox expects the 26.4-mile drive from the house, on the Jane Addams Tollway, the Kennedy Expressway and Lower Wacker Drive, to take 74 minutes.</p>
+    <figure>
+      <div class="map" id="overview"></div>
+      <div class="legend">
+        <span><i class="sw x3"></i>X3 (CrossTowner), 43 min ride</span>
+        <span><i class="sw metra"></i>Metra Northwest line today</span>
+        <span><i class="sw drive"></i>Drive at 8 AM</span>
+      </div>
+      <figcaption>Gray lines are other CTA and Metra lines. Dots are the X3's 17 stops between the two stations. The drive ends at the Sears Tower's Lower Wacker Drive entrance.</figcaption>
+    </figure>
+  </section>
+
+  <!-- one grid, filled row by row (headings, text, maps, stats), so the two maps share a row and line up;
+       on a phone, `order` stacks each side's four pieces together -->
+  <section class="ends">
+    <h2 class="a">Who lives within a 10-minute walk</h2>
+    <h2 class="b">Where they work</h2>
+    <p class="a muted">Streets reachable on foot from Arlington Heights station in 10 minutes at the planner's walking speed of 2.75 mph. About half the homes around the station are in buildings with one to four units.</p>
+    <p class="b muted">Streets within a 10-minute walk of Union Station. The Sears Tower is a 6-minute walk east, across the river.</p>
+    <figure class="a">
+      <div class="map" id="ahmap"></div>
+    </figure>
+    <figure class="b">
+      <div class="map" id="usmap"></div>
+    </figure>
+    <div class="stats two a">
+      <div class="stat"><b class="num">4,164</b><span>residents (2020 Census)</span></div>
+      <div class="stat"><b class="num">2,077</b><span>of them hold jobs</span></div>
+      <div class="stat"><b class="num">~750</b><span>workers live in houses, two-flats and three- or four-flats (estimate)</span></div>
+      <div class="stat"><b class="num teal">73</b><span>work within a 10-minute walk of Union Station, which takes in the Sears Tower</span></div>
+    </div>
+    <div class="stats two b">
+      <div class="stat"><b class="num">191,151</b><span>jobs within a 10-minute walk of Union Station</span></div>
+      <div class="stat"><b class="num">1,169</b><span>Arlington Heights residents work there, counting the whole village</span></div>
+    </div>
+  </section>
+
+  <section class="method" aria-labelledby="h-method">
+    <h2 id="h-method">How we got these numbers</h2>
+    <div>
+      <h3>Driving time</h3>
+      <p>We asked the <a href="https://docs.mapbox.com/api/navigation/directions/">Mapbox Directions API</a> for a car trip from the house on South Dunton Avenue to 233 S. Wacker Drive using its <code>driving-traffic</code> profile, departing at 8:00 AM on Tuesday, January 12, 2027. For a future departure, Mapbox predicts the travel time from historical traffic for that day and time, so 74 minutes is a typical weekday rush hour, not one day's live traffic. The route runs 26.4 miles: Arlington Heights Road to the Jane Addams Tollway, the Kennedy, then Lower Wacker Drive. We added 3 minutes to park. The same drive from the station itself also takes 74 minutes.</p>
+      <p>We checked the same trip in Google Maps, departing at the same time. Google estimates 80 minutes and says the drive typically takes 65 to 120 minutes depending on the route. With parking, that is 83 minutes.</p>
+      <p>This trip is one of 450 station pairs we priced with Mapbox. In a random sample of 150 pairs at least 3 miles apart, a CrossTowner trip typically took about 1.45 times as long as driving. Arlington Heights to downtown is one of the few where the train wins clearly.</p>
+    </div>
+    <div>
+      <h3>Transit time</h3>
+      <p>Transit times come from the Build the Tunnel trip planner, which runs every station-to-station trip through R5, a transit routing engine, on schedules for a weekday 8 AM. Each figure is the median trip for departures between 8:00 and 8:30, including the wait for a train. Today's trip uses Metra's current schedule. The X3 trip uses the proposed CrossTowner schedule, a train every 15 minutes. Both times include the walk from the train to the Sears Tower: 10 minutes from Ogilvie today, 6 minutes from Union Station on the X3. From the house, we entered its location in the trip planner, which routes the 10-minute walk to Arlington Heights station on its street network and adds it to each trip.</p>
+    </div>
+    <div>
+      <h3>Walking, residents and commuters</h3>
+      <ul>
+        <li>The walking area follows OpenStreetMap streets and paths from the station, at 4.43 km/h (2.75 mph), the speed the trip planner uses. A 10-minute walk reaches about 740 meters (under half a mile).</li>
+        <li>Residents are the 2020 Census population of every block whose center lies within that walk.</li>
+        <li>Workers and commuters come from the Census Bureau's LEHD Origin-Destination Employment Statistics (LODES) for 2023, which links where people live to where they work. A commuter counts here if they live within the 10-minute walk and their job is within a 10-minute walk of Union Station. LODES places homes by a statistical model to protect privacy, so small counts are approximate.</li>
+        <li>The house is a real one-story single-family home (Cook County Assessor class 203) on the 200 block of South Dunton Avenue, chosen because the planner's walk from it to the station is 9.9 minutes, the edge of the 10-minute walk.</li>
+        <li>LODES does not record what kind of building a worker lives in. To estimate how many live in buildings with one to four units, we took the share of homes in those buildings from the American Community Survey 2019–2023 (table B25024, units in structure) for the six block groups around the station, about 50%, and applied it to each block's workers. That gives about 740 workers in houses and two-flats and about 770 counting three- and four-flats, which the survey reports together. The block groups reach past the 10-minute walk, so the estimate is rough.</li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<script>
+/*__DATA__*/
+</script>
+<script>
+(function () {
+  var D = window.MAPDATA;
+  var NS = "http://www.w3.org/2000/svg";
+
+  // ---- comparison bars (drawn to one scale; room past 100 min for the total labels) ----
+  var MAX = 112;
+  var rows = [
+    { label: "Drive at 8 AM, then park", note: "from the house on S. Dunton Ave., 26.4 mi", segs: [["drive", 74], ["park", 3]], total: 77 },
+    { label: "Metra today", note: "from the station, walk 10 min from Ogilvie", segs: [["metra", 73]], total: 73 },
+    { label: "X3", note: "from the station, walk 6 min from Union Station", segs: [["x3", 58]], total: 58 },
+    { label: "X3 from the house", note: "after a 10-minute walk to the station", segs: [["walk", 10], ["x3", 58]], total: 68 }
+  ];
+  var cmp = document.getElementById("compare");
+  rows.forEach(function (r) {
+    var row = document.createElement("div"); row.className = "row";
+    row.innerHTML = '<div class="label">' + r.label + '<small>' + r.note + '</small></div><div class="track"><div class="bar"></div><div class="total"></div></div>';
+    var bar = row.querySelector(".bar");
+    r.segs.forEach(function (s) {
+      var seg = document.createElement("div");
+      seg.className = "seg " + s[0];
+      seg.style.width = (s[1] / MAX * 100) + "%";
+      seg.textContent = s[0] === "walk" ? "walk " + s[1] : "";
+      if (s[0] === "park") seg.title = "3 minutes to park";
+      bar.appendChild(seg);
+    });
+    // the bar container spans the whole track so segment widths are shares of 100 minutes
+    bar.style.right = "0";
+    var tot = row.querySelector(".total");
+    tot.style.left = (r.total / MAX * 100) + "%";
+    tot.textContent = r.total + " min";
+    var kind = r.segs[0][0] === "walk" ? r.segs[1][0] : r.segs[0][0];
+    tot.style.color = kind === "drive" ? "var(--drive)" : kind === "metra" ? "var(--metra)" : "var(--teal)";
+    cmp.appendChild(row);
+  });
+  // axis as one more grid row, so its ticks share the bars' track
+  var axRow = document.createElement("div"); axRow.className = "row"; axRow.setAttribute("aria-hidden", "true");
+  axRow.innerHTML = '<div class="label"></div><div class="axis"></div>';
+  var axis = axRow.querySelector(".axis");
+  for (var m = 0; m <= 100; m += 20) {
+    var t = document.createElement("span"); t.style.left = (m / MAX * 100) + "%"; t.textContent = m === 100 ? "100 min" : m; axis.appendChild(t);
+  }
+  cmp.appendChild(axRow);
+
+  // ---- maps ----
+  function dec(a) { var pts = [[a[0], a[1]]]; for (var i = 2; i < a.length; i += 2) { var p = pts[pts.length - 1]; pts.push([p[0] + a[i], p[1] + a[i + 1]]); } return pts; }
+  function makeMap(el, box, width) {
+    var lat0 = (box[1] + box[3]) / 2, kx = 111320 * Math.cos(lat0 * Math.PI / 180), ky = 110574;
+    var wM = (box[2] - box[0]) * kx, hM = (box[3] - box[1]) * ky, s = width / wM, h = hM * s;
+    var P = function (p) { return [((p[0] / 1e5 - box[0]) * kx * s), ((box[3] - p[1] / 1e5) * ky * s)]; };
+    var svg = document.createElementNS(NS, "svg");
+    svg.setAttribute("viewBox", "0 0 " + width + " " + h.toFixed(0));
+    svg.setAttribute("role", "img");
+    el.appendChild(svg);
+    return { svg: svg, P: P, W: width, H: h, mPerUnit: 1 / s, el: el };
+  }
+  function path(map, lines, style, closed) {
+    var d = "";
+    lines.forEach(function (a) {
+      var pts = dec(a);
+      pts.forEach(function (p, i) { var q = map.P(p); d += (i ? "L" : "M") + q[0].toFixed(1) + " " + q[1].toFixed(1); });
+      if (closed) d += "Z";
+    });
+    var e = document.createElementNS(NS, "path");
+    e.setAttribute("d", d);
+    apply(e, style);
+    map.svg.appendChild(e);
+    return e;
+  }
+  // colors go through style so the theme's CSS variables resolve; the rest are plain attributes
+  function apply(e, style) {
+    for (var k in style) {
+      if (k === "fill" || k === "stroke") e.style.setProperty(k, style[k]);
+      else e.setAttribute(k, style[k]);
+    }
+  }
+  function dot(map, pt, r, fill, stroke, sw) {
+    var q = map.P(pt), c = document.createElementNS(NS, "circle");
+    c.setAttribute("cx", q[0].toFixed(1)); c.setAttribute("cy", q[1].toFixed(1)); c.setAttribute("r", r);
+    apply(c, { fill: fill, stroke: stroke || "none", "stroke-width": sw || 0 });
+    map.svg.appendChild(c);
+  }
+  function label(map, pt, text, cls) {
+    var q = map.P(pt), l = document.createElement("div");
+    l.className = "lbl " + (cls || "");
+    l.style.left = (q[0] / map.W * 100) + "%"; l.style.top = (q[1] / map.H * 100) + "%";
+    l.textContent = text; map.el.appendChild(l);
+  }
+  function scale(map, miles) {
+    var px = miles * 1609.34 / map.mPerUnit / map.W * 100, s = document.createElement("div");
+    s.className = "scale"; s.innerHTML = '<i style="width:' + px.toFixed(1) + '%"></i>' + miles + (miles === 1 ? " mile" : " miles");
+    s.style.width = "100%"; s.querySelector("i").style.width = px.toFixed(1) + "%";
+    map.el.appendChild(s);
+  }
+  var css = function (v) { return "var(" + v + ")"; };
+  var thin = { "vector-effect": "non-scaling-stroke", fill: "none", "stroke-linecap": "round", "stroke-linejoin": "round" };
+  function st(extra) { var o = {}; for (var k in thin) o[k] = thin[k]; for (var j in extra) o[j] = extra[j]; return o; }
+
+  // overview
+  var ov = makeMap(document.getElementById("overview"), [-88.02, 41.855, -87.585, 42.105], 1000);
+  ov.svg.setAttribute("aria-label", "Map of the X3 route, the Metra Northwest line and the driving route from Arlington Heights to Union Station");
+  path(ov, D.city, { fill: css("--city"), stroke: css("--city"), "stroke-width": 1.2, "vector-effect": "non-scaling-stroke" }, true);
+  path(ov, D.rail, st({ stroke: css("--rail"), "stroke-width": 1.2 }));
+  path(ov, D.upnw, st({ stroke: css("--metra"), "stroke-width": 3 }));
+  path(ov, [D.drive], st({ stroke: css("--drive"), "stroke-width": 3, "stroke-dasharray": "7 5" }));
+  path(ov, D.x3, st({ stroke: css("--teal"), "stroke-width": 5 }));
+  D.stops.forEach(function (s) { var big = s[0] === "Arlington Heights" || s[0] === "Union Station"; dot(ov, [s[1], s[2]], big ? 7 : 3.4, big ? css("--teal") : css("--paper"), css("--teal"), big ? 0 : 2); });
+  label(ov, D.ahStation, "Arlington Heights", "big");
+  label(ov, D.usStation, "Union Station", "big left");
+  label(ov, D.otc, "Ogilvie (Metra today)", "minor");
+  dot(ov, D.sears, 5, css("--drive"), css("--paper"), 2);
+  label(ov, [D.sears[0], D.sears[1] - 900], "Sears Tower", "minor");
+  [["Des Plaines"], ["Park Ridge"], ["Jefferson Park"], ["Clybourn"]].forEach(function (n) {
+    var s = D.stops.filter(function (x) { return x[0] === n[0]; })[0]; if (s) label(ov, [s[1], s[2]], n[0], "minor");
+  });
+  label(ov, [-87.665 * 1e5, 41.995 * 1e5].map(Math.round), "CHICAGO", "minor");
+  scale(ov, 5);
+
+  // the two station ends: street network, the walk area as a soft band, reached streets on top
+  function endMap(id, box, streets, walk, station, name, mi, bandM, labelCls) {
+    var m = makeMap(document.getElementById(id), box, 600);
+    path(m, streets, st({ stroke: css("--street"), "stroke-width": 1 }));
+    path(m, walk, { fill: "none", stroke: css("--teal-soft"), "stroke-width": (bandM / m.mPerUnit).toFixed(1), "stroke-linecap": "round", "stroke-linejoin": "round" });
+    path(m, walk, st({ stroke: css("--teal"), "stroke-width": 1.6 }));
+    dot(m, station, 7, css("--paper"), css("--ink"), 3);
+    label(m, station, name, labelCls || "big");
+    scale(m, mi);
+    return m;
+  }
+  var ah = endMap("ahmap", D.ahBox, D.ahStreets, D.ahWalk, D.ahStation, "Arlington Heights station", 0.25, 50);
+  ah.svg.setAttribute("aria-label", "Streets within a 10-minute walk of Arlington Heights station, with the house on South Dunton Avenue marked");
+  dot(ah, D.house, 6, css("--drive"), css("--paper"), 2.5);
+  label(ah, D.house, "House on S. Dunton Ave.", "");
+  var us = endMap("usmap", D.usBox, D.usStreets, D.usWalk, D.usStation, "Union Station", 0.25, 50, "big left");
+  us.svg.setAttribute("aria-label", "Streets within a 10-minute walk of Union Station, with the Sears Tower marked");
+  dot(us, D.sears, 7, css("--drive"), css("--paper"), 3);
+  label(us, D.sears, "Sears Tower", "big");
+})();
+</script>

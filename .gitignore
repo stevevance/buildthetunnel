@@ -86,3 +86,5 @@ models/glb/
 analysis/vs_driving/work/
 # LODES downloads (Census LEHD), re-fetched by analysis/vs_driving/commuters.mjs
 analysis/data/lodes/
+# built artifact page (analysis/arlington_heights_x3/build.mjs)
+analysis/arlington_heights_x3/arlington-heights-x3.html
