@@ -479,6 +479,10 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
     in the film or exported to GLB yet. 16 materials, 17 draw calls, about 4,500 triangles (estimated, not counted). Stills: `~/Desktop/model-previews-2026-11-26/fifth-third-arena/`.
     References: `refs/fifth-third-arena/SOURCES.md` (no open photos exist; the rest is in `private/`).
 - `node tools/model-views.mjs <out-dir> <module> <builder> [--centre NAME] <views>` draws any of these modules alone.
+- `node tools/map-view.mjs <spec.json> <out.png> [--raw]` draws the whole scene from a web map's camera (MapLibre's
+  `#map=` hash), with the CrossTowner line, a station's circle and labels on top: a "real" version of a Chicago
+  Cityscape Development Map view. Specs in `tools/map-views/`; the first, `foundry-park-crosstowner.json` (2026-12-10),
+  is Foundry Park Phase 1 with Clybourn. It needs `renderer` in `createCabRide`'s `debug`.
 - RLE parts kit v3 (`assets/rle-kit.js`, 2026-11-28): lighter and closer to CTA's renderings, for all four RLE stations.
   Each station drops from about 560,000 to 145,000-215,000 triangles and from about 200 to 55-64 materials. How: people.js
   gets a THREE with fewer round segments (about 1,600 triangles a person; `rleKit({ peopleDetail: "full" })` undoes
@@ -1699,3 +1703,16 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 - `train: true` stands a CrossTowner X1 (`assets/crosstowner-train.js`, imported) at the northbound platform. `parapet: false` swaps the platforms' 1.15 m back walls for glass railings.
 - Left out: people, the departure boards' text, the area buildings, the portal and trench.
 - Station: 24,364 triangles, 37 materials (48,752 and 55 with the train). Viaducts: 14,622 triangles, 34 materials. The GLBs and stills are `standalone-v2-*` in `~/Desktop/model-previews-2026-11-26/chicago-halsted-station/` and `film-*` in `.../chicago-halsted-viaducts/`.
+
+### Cortland Street bridge (`assets/cortland-street-bridge.js`), 2026-12-10
+- The 1902 trunnion bascule over the North Branch, drawn lowered, at about -87.66428, 41.91696 (OSM way 705792408). Hooked into the film beside Foundry Park; `cortlandStreetBridgeSite` clears the city layer's box at the north-east corner, which was the tender's house, and the model draws it instead.
+- From OSM (37.4 x 18.6 m span), the 2022 LiDAR (deck level with the street; water 6.9 m down; trusses at +-5.9 m, 6.4 m tall at the trunnions, ~1.6 m mid-river) and Commons photos (curved racks, lattice, portals). The tender's house's walls, roof and windows, the piers and floor system are assumed.
+- In the film the piers go down to the river at -2.44 (`waterY`); the GLB uses the measured -6.9.
+- 4,064 triangles, 8 materials. Stills, GLB and sidecar in `~/Desktop/model-previews-2026-11-26/cortland-street-bridge/`. Sources: `refs/cortland-street-bridge/SOURCES.md`.
+
+### Clybourn station house, the UP-NW embankment and the viaducts (`assets/clybourn-station-house.js`), 2026-12-10
+- Steven: "make a new station house at clybourn" and "both of the railroad viaducts ... so I can see both of the embankments". A design (no renderings): brick-and-glass lobby on Ashland's side of the fill (its street face follows Ashland's west sidewalk), a brick elevator tower bridging to the east platform, a stair inside the glass, an entrance canopy, a plaza with a bike shelter, trees, benches and lights; CrossTowner "Clybourn" signs. A glass elevator on the west platform down to the film's tunnel (CLY.bridge); a lit portal and a stair/elevator tower up to the UP-NW.
+- The UP-NW now leaves the film's line at `UPNW_END = CLY.d - 240` (was CLY.d + 320 on an assumed curve): the module draws it on OSM's line (two main tracks, 4.6 m apart) on its own fill out past Webster, bed from the 2022 LiDAR (station 183.73 m = the film's 5.0), with two low platforms and green-roofed glass shelters where OSM has today's.
+- Viaducts at every street under either embankment (the film's GAPS on the UP-N; Cortland/Ashland, Armitage, Webster on the UP-NW): painted fascia girders with stiffeners and railings, stringers, bridge seats, bents of columns at the curbs (and Ashland's median). Options: `viaducts`, `upnw`, `house`, `platforms`, `signs`.
+- `clybournStationHouseSite` clears the city layer's shelter boxes (OSM building=roof, e.g. city-wide i 34966) and anything on the UP-NW's fill. The city layer's flat UP-NW rails still lie under the new fill and show under its bridges.
+- 75,174 triangles, 24 materials. Data: `assets/clybourn-station-house/data.js` (refs/clybourn-station-house/make-data.py). Stills, GLB and sidecar in `~/Desktop/model-previews-2026-11-26/clybourn-station-house/`. Sources: `refs/clybourn-station-house/SOURCES.md`.

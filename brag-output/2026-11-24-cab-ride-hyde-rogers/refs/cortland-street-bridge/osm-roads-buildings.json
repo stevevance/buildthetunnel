@@ -1,0 +1,792 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-10T21:36:19Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 24088678,
+  "bounds": {
+    "minlat": 41.9171685,
+    "minlon": -87.6631177,
+    "maxlat": 41.9189801,
+    "maxlon": -87.6630725
+  },
+  "geometry": [
+    { "lat": 41.9171685, "lon": -87.6630725 },
+    { "lat": 41.9171892, "lon": -87.6630726 },
+    { "lat": 41.9177964, "lon": -87.6630746 },
+    { "lat": 41.9182448, "lon": -87.6630912 },
+    { "lat": 41.9185839, "lon": -87.6631007 },
+    { "lat": 41.9186481, "lon": -87.6631025 },
+    { "lat": 41.9186562, "lon": -87.6631027 },
+    { "lat": 41.9187264, "lon": -87.6631061 },
+    { "lat": 41.9189801, "lon": -87.6631177 }
+  ],
+  "tags": {
+    "access": "no",
+    "highway": "service",
+    "name": "North Southport Avenue",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Southport",
+    "tiger:name_direction_prefix": "N",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60613",
+    "tiger:zip_right": "60613"
+  }
+},
+{
+  "type": "way",
+  "id": 24105340,
+  "bounds": {
+    "minlat": 41.9170674,
+    "minlon": -87.6630654,
+    "maxlat": 41.9171136,
+    "maxlon": -87.6600261
+  },
+  "geometry": [
+    { "lat": 41.9171136, "lon": -87.6600261 },
+    { "lat": 41.9171090, "lon": -87.6604186 },
+    { "lat": 41.9170835, "lon": -87.6622389 },
+    { "lat": 41.9170702, "lon": -87.6628781 },
+    { "lat": 41.9170688, "lon": -87.6629393 },
+    { "lat": 41.9170674, "lon": -87.6630654 }
+  ],
+  "tags": {
+    "check_date": "2026-04-12",
+    "cycleway:left": "share_busway",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "secondary",
+    "lit": "yes",
+    "name": "West Cortland Street",
+    "opening_date": "2027-09-01",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 59197727,
+  "bounds": {
+    "minlat": 41.9155084,
+    "minlon": -87.6638254,
+    "maxlat": 41.9155904,
+    "maxlon": -87.6636416
+  },
+  "geometry": [
+    { "lat": 41.9155084, "lon": -87.6638254 },
+    { "lat": 41.9155904, "lon": -87.6636416 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "highway": "proposed",
+    "layer": "1",
+    "name": "Bloomingdale Line",
+    "old_railway_operator": "Milwaukee",
+    "operator": "Chicago Terminal Railroad",
+    "proposed": "cycleway",
+    "railway": "disused",
+    "website": "https://www.chicago.gov/content/dam/city/depts/zlup/Planning_and_Policy/Agendas/cpc_materials/01_2026/2026-01-12_Foundry_Park_CPC_PD_PowerPoint.pdf"
+  }
+},
+{
+  "type": "way",
+  "id": 59199823,
+  "bounds": {
+    "minlat": 41.9158363,
+    "minlon": -87.6630748,
+    "maxlat": 41.9166679,
+    "maxlon": -87.6590092
+  },
+  "geometry": [
+    { "lat": 41.9163556, "lon": -87.6590092 },
+    { "lat": 41.9163945, "lon": -87.6590890 },
+    { "lat": 41.9164544, "lon": -87.6592473 },
+    { "lat": 41.9165103, "lon": -87.6594163 },
+    { "lat": 41.9165602, "lon": -87.6596080 },
+    { "lat": 41.9166041, "lon": -87.6598025 },
+    { "lat": 41.9166350, "lon": -87.6600023 },
+    { "lat": 41.9166550, "lon": -87.6601941 },
+    { "lat": 41.9166669, "lon": -87.6603778 },
+    { "lat": 41.9166679, "lon": -87.6605777 },
+    { "lat": 41.9166590, "lon": -87.6607185 },
+    { "lat": 41.9166450, "lon": -87.6608593 },
+    { "lat": 41.9166240, "lon": -87.6610149 },
+    { "lat": 41.9165801, "lon": -87.6612361 },
+    { "lat": 41.9165242, "lon": -87.6614293 },
+    { "lat": 41.9164514, "lon": -87.6616224 },
+    { "lat": 41.9163676, "lon": -87.6618396 },
+    { "lat": 41.9162279, "lon": -87.6621575 },
+    { "lat": 41.9159431, "lon": -87.6628125 },
+    { "lat": 41.9158363, "lon": -87.6630748 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highway": "proposed",
+    "name": "Bloomingdale Line",
+    "old_railway_operator": "Milwaukee",
+    "operator": "Chicago Terminal Railroad",
+    "proposed": "cycleway",
+    "railway": "disused",
+    "website": "https://www.chicago.gov/content/dam/city/depts/zlup/Planning_and_Policy/Agendas/cpc_materials/01_2026/2026-01-12_Foundry_Park_CPC_PD_PowerPoint.pdf"
+  }
+},
+{
+  "type": "way",
+  "id": 59202342,
+  "bounds": {
+    "minlat": 41.9166792,
+    "minlon": -87.6605405,
+    "maxlat": 41.9174857,
+    "maxlon": -87.6594027
+  },
+  "geometry": [
+    { "lat": 41.9174857, "lon": -87.6605405 },
+    { "lat": 41.9171897, "lon": -87.6601359 },
+    { "lat": 41.9171136, "lon": -87.6600261 },
+    { "lat": 41.9170371, "lon": -87.6599191 },
+    { "lat": 41.9167965, "lon": -87.6595697 },
+    { "lat": 41.9166792, "lon": -87.6594027 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highway": "unclassified",
+    "name": "North Kingsbury Street",
+    "old_railway_operator": "Milwaukee",
+    "operator": "Chicago Terminal Railroad",
+    "railway": "disused",
+    "railway_name": "C&E Line",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 230778381,
+  "bounds": {
+    "minlat": 41.9170593,
+    "minlon": -87.6636468,
+    "maxlat": 41.9170674,
+    "maxlon": -87.6630654
+  },
+  "geometry": [
+    { "lat": 41.9170674, "lon": -87.6630654 },
+    { "lat": 41.9170663, "lon": -87.6631075 },
+    { "lat": 41.9170647, "lon": -87.6631722 },
+    { "lat": 41.9170593, "lon": -87.6636468 }
+  ],
+  "tags": {
+    "bicycle": "permissive",
+    "check_date": "2026-04-12",
+    "construction": "yes",
+    "cycleway": "lane",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "cycleway:buffer": "no",
+    "foot": "permissive",
+    "highway": "secondary",
+    "lit": "yes",
+    "motor_vehicle": "no",
+    "name": "West Cortland Street",
+    "opening_date": "2027-09-01",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 946696338,
+  "bounds": {
+    "minlat": 41.9140276,
+    "minlon": -87.6644213,
+    "maxlat": 41.9189632,
+    "maxlon": -87.6615335
+  },
+  "geometry": [
+    { "lat": 41.9140276, "lon": -87.6615335 },
+    { "lat": 41.9147290, "lon": -87.6620531 },
+    { "lat": 41.9152081, "lon": -87.6622643 },
+    { "lat": 41.9159878, "lon": -87.6624454 },
+    { "lat": 41.9170702, "lon": -87.6628781 },
+    { "lat": 41.9189632, "lon": -87.6644213 }
+  ],
+  "tags": {
+    "highway": "proposed",
+    "source": "Lincoln Yards Master Plan"
+  }
+},
+{
+  "type": "way",
+  "id": 1013537663,
+  "bounds": {
+    "minlat": 41.9155904,
+    "minlon": -87.6636416,
+    "maxlat": 41.9158363,
+    "maxlon": -87.6630748
+  },
+  "geometry": [
+    { "lat": 41.9155904, "lon": -87.6636416 },
+    { "lat": 41.9157873, "lon": -87.6631879 },
+    { "lat": 41.9158363, "lon": -87.6630748 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "bridge:movable": "swing",
+    "electrified": "no",
+    "gauge": "1435",
+    "highway": "proposed",
+    "layer": "1",
+    "name": "Bloomingdale Line",
+    "old_railway_operator": "Milwaukee",
+    "operator": "Chicago Terminal Railroad",
+    "proposed": "cycleway",
+    "railway": "disused",
+    "website": "https://www.chicago.gov/content/dam/city/depts/zlup/Planning_and_Policy/Agendas/cpc_materials/01_2026/2026-01-12_Foundry_Park_CPC_PD_PowerPoint.pdf"
+  }
+},
+{
+  "type": "way",
+  "id": 1086132589,
+  "bounds": {
+    "minlat": 41.9171897,
+    "minlon": -87.6600224,
+    "maxlat": 41.9171954,
+    "maxlon": -87.6596734
+  },
+  "geometry": [
+    { "lat": 41.9171897, "lon": -87.6600224 },
+    { "lat": 41.9171900, "lon": -87.6600016 },
+    { "lat": 41.9171904, "lon": -87.6599778 },
+    { "lat": 41.9171954, "lon": -87.6596734 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1086132590,
+  "bounds": {
+    "minlat": 41.9171859,
+    "minlon": -87.6603446,
+    "maxlat": 41.9171897,
+    "maxlon": -87.6600224
+  },
+  "geometry": [
+    { "lat": 41.9171859, "lon": -87.6603446 },
+    { "lat": 41.9171897, "lon": -87.6601359 },
+    { "lat": 41.9171897, "lon": -87.6600224 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:markings": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1086132591,
+  "bounds": {
+    "minlat": 41.9171411,
+    "minlon": -87.6630711,
+    "maxlat": 41.9177625,
+    "maxlon": -87.6603446
+  },
+  "geometry": [
+    { "lat": 41.9177625, "lon": -87.6610618 },
+    { "lat": 41.9174043, "lon": -87.6605688 },
+    { "lat": 41.9173641, "lon": -87.6605418 },
+    { "lat": 41.9172306, "lon": -87.6603470 },
+    { "lat": 41.9171859, "lon": -87.6603446 },
+    { "lat": 41.9171548, "lon": -87.6622414 },
+    { "lat": 41.9171429, "lon": -87.6629423 },
+    { "lat": 41.9171411, "lon": -87.6630711 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1086132642,
+  "bounds": {
+    "minlat": 41.9170093,
+    "minlon": -87.6631781,
+    "maxlat": 41.9171392,
+    "maxlon": -87.6631640
+  },
+  "geometry": [
+    { "lat": 41.9170093, "lon": -87.6631781 },
+    { "lat": 41.9170647, "lon": -87.6631722 },
+    { "lat": 41.9171392, "lon": -87.6631640 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1086132643,
+  "bounds": {
+    "minlat": 41.9169460,
+    "minlon": -87.6640387,
+    "maxlat": 41.9170093,
+    "maxlon": -87.6631781
+  },
+  "geometry": [
+    { "lat": 41.9169460, "lon": -87.6640387 },
+    { "lat": 41.9169878, "lon": -87.6638613 },
+    { "lat": 41.9169696, "lon": -87.6637956 },
+    { "lat": 41.9169653, "lon": -87.6637536 },
+    { "lat": 41.9169668, "lon": -87.6636434 },
+    { "lat": 41.9169723, "lon": -87.6636082 },
+    { "lat": 41.9169977, "lon": -87.6635480 },
+    { "lat": 41.9170033, "lon": -87.6635257 },
+    { "lat": 41.9170093, "lon": -87.6631781 }
+  ],
+  "tags": {
+    "access": "no",
+    "construction": "yes",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1087084398,
+  "bounds": {
+    "minlat": 41.9169803,
+    "minlon": -87.6631781,
+    "maxlat": 41.9170507,
+    "maxlon": -87.6590882
+  },
+  "geometry": [
+    { "lat": 41.9170505, "lon": -87.6590882 },
+    { "lat": 41.9170507, "lon": -87.6591081 },
+    { "lat": 41.9170385, "lon": -87.6598345 },
+    { "lat": 41.9170371, "lon": -87.6599191 },
+    { "lat": 41.9169983, "lon": -87.6622360 },
+    { "lat": 41.9169840, "lon": -87.6629350 },
+    { "lat": 41.9169813, "lon": -87.6631239 },
+    { "lat": 41.9169803, "lon": -87.6631768 },
+    { "lat": 41.9170093, "lon": -87.6631781 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1087084399,
+  "bounds": {
+    "minlat": 41.9169840,
+    "minlon": -87.6629423,
+    "maxlat": 41.9171429,
+    "maxlon": -87.6629350
+  },
+  "geometry": [
+    { "lat": 41.9169840, "lon": -87.6629350 },
+    { "lat": 41.9170688, "lon": -87.6629393 },
+    { "lat": 41.9171429, "lon": -87.6629423 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1243580862,
+  "bounds": {
+    "minlat": 41.9154939,
+    "minlon": -87.6638408,
+    "maxlat": 41.9156089,
+    "maxlon": -87.6636293
+  },
+  "geometry": [
+    { "lat": 41.9155748, "lon": -87.6636293 },
+    { "lat": 41.9155000, "lon": -87.6637996 },
+    { "lat": 41.9154939, "lon": -87.6638138 },
+    { "lat": 41.9155084, "lon": -87.6638254 },
+    { "lat": 41.9155276, "lon": -87.6638408 },
+    { "lat": 41.9156089, "lon": -87.6636564 },
+    { "lat": 41.9156017, "lon": -87.6636507 },
+    { "lat": 41.9155904, "lon": -87.6636416 },
+    { "lat": 41.9155818, "lon": -87.6636349 },
+    { "lat": 41.9155748, "lon": -87.6636293 }
+  ],
+  "tags": {
+    "layer": "1",
+    "man_made": "bridge"
+  }
+},
+{
+  "type": "way",
+  "id": 1243580864,
+  "bounds": {
+    "minlat": 41.9155764,
+    "minlon": -87.6636524,
+    "maxlat": 41.9158511,
+    "maxlon": -87.6630662
+  },
+  "geometry": [
+    { "lat": 41.9156106, "lon": -87.6636524 },
+    { "lat": 41.9156017, "lon": -87.6636507 },
+    { "lat": 41.9155904, "lon": -87.6636416 },
+    { "lat": 41.9155818, "lon": -87.6636349 },
+    { "lat": 41.9155764, "lon": -87.6636252 },
+    { "lat": 41.9158168, "lon": -87.6630662 },
+    { "lat": 41.9158302, "lon": -87.6630711 },
+    { "lat": 41.9158363, "lon": -87.6630748 },
+    { "lat": 41.9158429, "lon": -87.6630813 },
+    { "lat": 41.9158511, "lon": -87.6630939 },
+    { "lat": 41.9157392, "lon": -87.6633543 },
+    { "lat": 41.9157506, "lon": -87.6633647 },
+    { "lat": 41.9157442, "lon": -87.6633799 },
+    { "lat": 41.9157218, "lon": -87.6634278 },
+    { "lat": 41.9157115, "lon": -87.6634191 },
+    { "lat": 41.9156106, "lon": -87.6636524 }
+  ],
+  "tags": {
+    "bridge": "movable",
+    "layer": "1",
+    "man_made": "bridge",
+    "name": "Milwaukee Road Bloomingdale Line Railroad Bridge",
+    "ref": "Z-6"
+  }
+},
+{
+  "type": "way",
+  "id": 1243580865,
+  "bounds": {
+    "minlat": 41.9158829,
+    "minlon": -87.6630673,
+    "maxlat": 41.9159238,
+    "maxlon": -87.6630062
+  },
+  "geometry": [
+    { "lat": 41.9159054, "lon": -87.6630673 },
+    { "lat": 41.9158829, "lon": -87.6630503 },
+    { "lat": 41.9159014, "lon": -87.6630062 },
+    { "lat": 41.9159238, "lon": -87.6630232 },
+    { "lat": 41.9159054, "lon": -87.6630673 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Bridge House"
+  }
+},
+{
+  "type": "way",
+  "id": 1243580868,
+  "bounds": {
+    "minlat": 41.9157115,
+    "minlon": -87.6634278,
+    "maxlat": 41.9157442,
+    "maxlon": -87.6633712
+  },
+  "geometry": [
+    { "lat": 41.9157442, "lon": -87.6633799 },
+    { "lat": 41.9157339, "lon": -87.6633712 },
+    { "lat": 41.9157115, "lon": -87.6634191 },
+    { "lat": 41.9157218, "lon": -87.6634278 },
+    { "lat": 41.9157442, "lon": -87.6633799 }
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Bridge House"
+  }
+},
+{
+  "type": "way",
+  "id": 1315569906,
+  "bounds": {
+    "minlat": 41.9107718,
+    "minlon": -87.6635028,
+    "maxlat": 41.9161370,
+    "maxlon": -87.6568073
+  },
+  "geometry": [
+    { "lat": 41.9156640, "lon": -87.6635028 },
+    { "lat": 41.9155749, "lon": -87.6633212 },
+    { "lat": 41.9155307, "lon": -87.6629800 },
+    { "lat": 41.9155478, "lon": -87.6627154 },
+    { "lat": 41.9158390, "lon": -87.6620525 },
+    { "lat": 41.9161182, "lon": -87.6614301 },
+    { "lat": 41.9161370, "lon": -87.6611389 },
+    { "lat": 41.9160180, "lon": -87.6608348 },
+    { "lat": 41.9157432, "lon": -87.6603273 },
+    { "lat": 41.9151553, "lon": -87.6592966 },
+    { "lat": 41.9145175, "lon": -87.6584705 },
+    { "lat": 41.9140458, "lon": -87.6580940 },
+    { "lat": 41.9136112, "lon": -87.6578463 },
+    { "lat": 41.9127778, "lon": -87.6576076 },
+    { "lat": 41.9110009, "lon": -87.6568124 },
+    { "lat": 41.9107718, "lon": -87.6568073 }
+  ],
+  "tags": {
+    "boat": "yes",
+    "canoe": "yes",
+    "deep_draft": "no",
+    "name": "North Branch Chicago River",
+    "ship": "yes",
+    "source:deep_draft": "National Transportation Atlas Database 2011",
+    "tidal": "no",
+    "waterway": "river",
+    "wikidata": "Q643284",
+    "wikipedia": "en:Chicago River"
+  }
+},
+{
+  "type": "way",
+  "id": 1315569908,
+  "bounds": {
+    "minlat": 41.9156640,
+    "minlon": -87.6743950,
+    "maxlat": 41.9250503,
+    "maxlon": -87.6635028
+  },
+  "geometry": [
+    { "lat": 41.9250503, "lon": -87.6743950 },
+    { "lat": 41.9248860, "lon": -87.6743899 },
+    { "lat": 41.9245873, "lon": -87.6743673 },
+    { "lat": 41.9244262, "lon": -87.6743045 },
+    { "lat": 41.9234728, "lon": -87.6731177 },
+    { "lat": 41.9228239, "lon": -87.6722337 },
+    { "lat": 41.9226359, "lon": -87.6718329 },
+    { "lat": 41.9224318, "lon": -87.6706623 },
+    { "lat": 41.9223993, "lon": -87.6696701 },
+    { "lat": 41.9222620, "lon": -87.6690234 },
+    { "lat": 41.9220873, "lon": -87.6683074 },
+    { "lat": 41.9219160, "lon": -87.6680712 },
+    { "lat": 41.9213592, "lon": -87.6677600 },
+    { "lat": 41.9207037, "lon": -87.6672830 },
+    { "lat": 41.9201630, "lon": -87.6666153 },
+    { "lat": 41.9188489, "lon": -87.6656264 },
+    { "lat": 41.9183746, "lon": -87.6651890 },
+    { "lat": 41.9177884, "lon": -87.6645614 },
+    { "lat": 41.9173107, "lon": -87.6643992 },
+    { "lat": 41.9165734, "lon": -87.6641593 },
+    { "lat": 41.9159622, "lon": -87.6639460 },
+    { "lat": 41.9158263, "lon": -87.6638357 },
+    { "lat": 41.9156640, "lon": -87.6635028 }
+  ],
+  "tags": {
+    "boat": "yes",
+    "canoe": "yes",
+    "deep_draft": "no",
+    "name": "North Branch Chicago River",
+    "ship": "yes",
+    "source:deep_draft": "National Transportation Atlas Database 2011",
+    "tidal": "no",
+    "waterway": "river",
+    "wikidata": "Q643284",
+    "wikipedia": "en:Chicago River"
+  }
+},
+{
+  "type": "way",
+  "id": 1434067725,
+  "bounds": {
+    "minlat": 41.9171136,
+    "minlon": -87.6600261,
+    "maxlat": 41.9171210,
+    "maxlon": -87.6591078
+  },
+  "geometry": [
+    { "lat": 41.9171210, "lon": -87.6591078 },
+    { "lat": 41.9171194, "lon": -87.6594920 },
+    { "lat": 41.9171177, "lon": -87.6599219 },
+    { "lat": 41.9171136, "lon": -87.6600261 }
+  ],
+  "tags": {
+    "cycleway:left": "share_busway",
+    "cycleway:right": "lane",
+    "cycleway:right:buffer": "no",
+    "highway": "secondary",
+    "lit": "yes",
+    "name": "West Cortland Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1510422395,
+  "bounds": {
+    "minlat": 41.9170827,
+    "minlon": -87.6640947,
+    "maxlat": 41.9171411,
+    "maxlon": -87.6630711
+  },
+  "geometry": [
+    { "lat": 41.9171411, "lon": -87.6630711 },
+    { "lat": 41.9171407, "lon": -87.6630896 },
+    { "lat": 41.9171392, "lon": -87.6631640 },
+    { "lat": 41.9171275, "lon": -87.6638999 },
+    { "lat": 41.9170827, "lon": -87.6640947 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "foot": "designated",
+    "highway": "cycleway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1510422397,
+  "bounds": {
+    "minlat": 41.9170674,
+    "minlon": -87.6630725,
+    "maxlat": 41.9171685,
+    "maxlon": -87.6630654
+  },
+  "geometry": [
+    { "lat": 41.9170674, "lon": -87.6630654 },
+    { "lat": 41.9171411, "lon": -87.6630711 },
+    { "lat": 41.9171685, "lon": -87.6630725 }
+  ],
+  "tags": {
+    "highway": "service",
+    "name": "North Southport Avenue",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Southport",
+    "tiger:name_direction_prefix": "N",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60613",
+    "tiger:zip_right": "60613"
+  }
+},
+{
+  "type": "way",
+  "id": 1527331338,
+  "bounds": {
+    "minlat": 41.9153751,
+    "minlon": -87.6641322,
+    "maxlat": 41.9155084,
+    "maxlon": -87.6638254
+  },
+  "geometry": [
+    { "lat": 41.9153751, "lon": -87.6641322 },
+    { "lat": 41.9154733, "lon": -87.6639043 },
+    { "lat": 41.9155084, "lon": -87.6638254 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "highway": "proposed",
+    "name": "Bloomingdale Line",
+    "old_railway_operator": "Milwaukee",
+    "operator": "Chicago Terminal Railroad",
+    "proposed": "cycleway",
+    "railway": "disused",
+    "website": "https://www.chicago.gov/content/dam/city/depts/zlup/Planning_and_Policy/Agendas/cpc_materials/01_2026/2026-01-12_Foundry_Park_CPC_PD_PowerPoint.pdf"
+  }
+},
+{
+  "type": "way",
+  "id": 1571113872,
+  "bounds": {
+    "minlat": 41.9170349,
+    "minlon": -87.6640753,
+    "maxlat": 41.9170789,
+    "maxlon": -87.6636468
+  },
+  "geometry": [
+    { "lat": 41.9170593, "lon": -87.6636468 },
+    { "lat": 41.9170789, "lon": -87.6637697 },
+    { "lat": 41.9170754, "lon": -87.6638705 },
+    { "lat": 41.9170713, "lon": -87.6639159 },
+    { "lat": 41.9170663, "lon": -87.6639377 },
+    { "lat": 41.9170349, "lon": -87.6640753 }
+  ],
+  "tags": {
+    "bicycle": "permissive",
+    "check_date": "2026-04-12",
+    "construction": "yes",
+    "cycleway": "lane",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "cycleway:buffer": "no",
+    "foot": "permissive",
+    "highway": "secondary",
+    "lit": "yes",
+    "motor_vehicle": "no",
+    "name": "West Cortland Street",
+    "oneway": "yes",
+    "opening_date": "2027-09-01",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1571113874,
+  "bounds": {
+    "minlat": 41.9169913,
+    "minlon": -87.6640572,
+    "maxlat": 41.9170593,
+    "maxlon": -87.6636468
+  },
+  "geometry": [
+    { "lat": 41.9169913, "lon": -87.6640572 },
+    { "lat": 41.9170312, "lon": -87.6638780 },
+    { "lat": 41.9170368, "lon": -87.6637738 },
+    { "lat": 41.9170593, "lon": -87.6636468 }
+  ],
+  "tags": {
+    "bicycle": "permissive",
+    "check_date": "2026-04-12",
+    "construction": "yes",
+    "cycleway": "lane",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "cycleway:buffer": "no",
+    "foot": "permissive",
+    "highway": "secondary",
+    "lit": "yes",
+    "motor_vehicle": "no",
+    "name": "West Cortland Street",
+    "oneway": "yes",
+    "opening_date": "2027-09-01",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+}
+
+  ]
+}
+

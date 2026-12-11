@@ -1,0 +1,13 @@
+{
+  "hash": "16.89/41.91735/-87.66341/-120.5/60",
+  "size": "1903x1531",
+  "cssHeight": 766,
+  "foundryPhases": [1],
+  "trunk": ["Division/Elston", -300, "Clybourn", 1500],
+  "localLines": [{ "module": "/assets/clybourn-station-house/data.js", "key": "DATA.nw" }],
+  "station": { "name": "Clybourn", "ll": [-87.668152, 41.917096], "label": ["Clybourn", "(existing Metra; future CrossTowner stop)"] },
+  "lineLabel": { "x": 0.35, "label": ["Metra UP-N/UP-NW tracks:", "proposed CrossTowner X1-X4"] },
+  "color": "#6a1b9a",
+  "lineWidth": 7,
+  "lineOnTop": true
+}

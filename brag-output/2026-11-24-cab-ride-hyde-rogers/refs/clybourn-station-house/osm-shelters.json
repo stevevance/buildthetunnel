@@ -1,0 +1,257 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-10T21:45:36Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 1000388122,
+  "bounds": {
+    "minlat": 41.9170283,
+    "minlon": -87.6685584,
+    "maxlat": 41.9171604,
+    "maxlon": -87.6684287
+  },
+  "geometry": [
+    { "lat": 41.9171604, "lon": -87.6685345 },
+    { "lat": 41.9171199, "lon": -87.6684989 },
+    { "lat": 41.9170399, "lon": -87.6684287 },
+    { "lat": 41.9170283, "lon": -87.6684527 },
+    { "lat": 41.9171089, "lon": -87.6685235 },
+    { "lat": 41.9171488, "lon": -87.6685584 },
+    { "lat": 41.9171604, "lon": -87.6685345 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1000388125,
+  "bounds": {
+    "minlat": 41.9171229,
+    "minlon": -87.6680137,
+    "maxlat": 41.9171824,
+    "maxlon": -87.6679594
+  },
+  "geometry": [
+    { "lat": 41.9171824, "lon": -87.6679880 },
+    { "lat": 41.9171745, "lon": -87.6680137 },
+    { "lat": 41.9171229, "lon": -87.6679851 },
+    { "lat": 41.9171308, "lon": -87.6679594 },
+    { "lat": 41.9171824, "lon": -87.6679880 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1000388126,
+  "bounds": {
+    "minlat": 41.9169966,
+    "minlon": -87.6681381,
+    "maxlat": 41.9170967,
+    "maxlon": -87.6680589
+  },
+  "geometry": [
+    { "lat": 41.9170967, "lon": -87.6681105 },
+    { "lat": 41.9170052, "lon": -87.6680589 },
+    { "lat": 41.9169966, "lon": -87.6680864 },
+    { "lat": 41.9170881, "lon": -87.6681381 },
+    { "lat": 41.9170967, "lon": -87.6681105 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1000388127,
+  "bounds": {
+    "minlat": 41.9169575,
+    "minlon": -87.6682850,
+    "maxlat": 41.9170543,
+    "maxlon": -87.6681944
+  },
+  "geometry": [
+    { "lat": 41.9170543, "lon": -87.6682628 },
+    { "lat": 41.9169675, "lon": -87.6681944 },
+    { "lat": 41.9169575, "lon": -87.6682166 },
+    { "lat": 41.9170433, "lon": -87.6682850 },
+    { "lat": 41.9170543, "lon": -87.6682628 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1000388128,
+  "bounds": {
+    "minlat": 41.9174444,
+    "minlon": -87.6685075,
+    "maxlat": 41.9175440,
+    "maxlon": -87.6684236
+  },
+  "geometry": [
+    { "lat": 41.9175440, "lon": -87.6684836 },
+    { "lat": 41.9175395, "lon": -87.6684806 },
+    { "lat": 41.9174531, "lon": -87.6684236 },
+    { "lat": 41.9174444, "lon": -87.6684474 },
+    { "lat": 41.9175353, "lon": -87.6685075 },
+    { "lat": 41.9175440, "lon": -87.6684836 }
+  ],
+  "tags": {
+    "amenity": "bicycle_parking",
+    "bicycle_parking": "rack",
+    "building": "roof",
+    "covered": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1017222051,
+  "bounds": {
+    "minlat": 41.9172410,
+    "minlon": -87.6682609,
+    "maxlat": 41.9173438,
+    "maxlon": -87.6681850
+  },
+  "geometry": [
+    { "lat": 41.9173438, "lon": -87.6682335 },
+    { "lat": 41.9172488, "lon": -87.6681850 },
+    { "lat": 41.9172410, "lon": -87.6682124 },
+    { "lat": 41.9173361, "lon": -87.6682609 },
+    { "lat": 41.9173438, "lon": -87.6682335 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1329482278,
+  "bounds": {
+    "minlat": 41.9173491,
+    "minlon": -87.6680953,
+    "maxlat": 41.9173895,
+    "maxlon": -87.6680585
+  },
+  "geometry": [
+    { "lat": 41.9173841, "lon": -87.6680953 },
+    { "lat": 41.9173491, "lon": -87.6680778 },
+    { "lat": 41.9173539, "lon": -87.6680585 },
+    { "lat": 41.9173895, "lon": -87.6680760 },
+    { "lat": 41.9173841, "lon": -87.6680953 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1329482282,
+  "bounds": {
+    "minlat": 41.9168953,
+    "minlon": -87.6680590,
+    "maxlat": 41.9169357,
+    "maxlon": -87.6680204
+  },
+  "geometry": [
+    { "lat": 41.9169297, "lon": -87.6680590 },
+    { "lat": 41.9168953, "lon": -87.6680394 },
+    { "lat": 41.9169008, "lon": -87.6680204 },
+    { "lat": 41.9169357, "lon": -87.6680401 },
+    { "lat": 41.9169297, "lon": -87.6680590 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1329482283,
+  "bounds": {
+    "minlat": 41.9168635,
+    "minlon": -87.6681434,
+    "maxlat": 41.9169037,
+    "maxlon": -87.6681011
+  },
+  "geometry": [
+    { "lat": 41.9168962, "lon": -87.6681434 },
+    { "lat": 41.9168635, "lon": -87.6681193 },
+    { "lat": 41.9168704, "lon": -87.6681011 },
+    { "lat": 41.9169037, "lon": -87.6681255 },
+    { "lat": 41.9168962, "lon": -87.6681434 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1329482284,
+  "bounds": {
+    "minlat": 41.9169007,
+    "minlon": -87.6681718,
+    "maxlat": 41.9169408,
+    "maxlon": -87.6681294
+  },
+  "geometry": [
+    { "lat": 41.9169333, "lon": -87.6681718 },
+    { "lat": 41.9169007, "lon": -87.6681476 },
+    { "lat": 41.9169075, "lon": -87.6681294 },
+    { "lat": 41.9169408, "lon": -87.6681538 },
+    { "lat": 41.9169333, "lon": -87.6681718 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "shelter_type": "public_transport"
+  }
+}
+
+  ]
+}
+

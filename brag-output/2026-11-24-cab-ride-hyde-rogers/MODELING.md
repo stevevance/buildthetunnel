@@ -257,6 +257,8 @@ Context tokens and wall time per run, as the runs reported them. "Rule" is the c
 | 2026-12-04 | River City v2 (Wells St side from photos and Goldberg's elevation) | 20 / 200k | 19.0 | 39 | 233k | +17% |
 | 2026-12-04 | Rock Island tracks and a Metra train (river shot) | 20 / 200k | 16.6 | 24 | 204k | +2% |
 | 2026-12-04 | RLE 103rd v4 (stationhouse from the January 2026 plan; elevators and escalators with it) | 30 / 300k (L) | 18.2 | 30 | 235k | under |
+| 2026-12-10 | Cortland Street bridge (for the Foundry Park map view) | 20 / 200k | 12.4 | 46 | 173k | under |
+| 2026-12-10 | Clybourn station house, UP-NW embankment, viaducts under both lines | 30 / 300k (L) | 21.7 | 77 | 253k | under (calls at 96%) |
 
 What these runs really cost, from their transcripts (`tools/agent-cost.py`, at Opus 5.5 API rates):
 

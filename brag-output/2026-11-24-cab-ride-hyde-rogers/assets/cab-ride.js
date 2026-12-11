@@ -86,6 +86,8 @@ import { buildOgilvie500WestMadison, ogilvie500WestMadisonSite } from "./ogilvie
 import { buildOgilvieEmbankment, ogilvieEmbankmentSite } from "./ogilvie-embankment.js";
 import { buildHowardClarkArea, howardClarkAreaSite } from "./howard-clark-area.js";
 import { buildChicagoHalstedArea, chicagoHalstedAreaSite } from "./chicago-halsted-area.js";
+import { buildCortlandStreetBridge, cortlandStreetBridgeSite } from "./cortland-street-bridge.js";
+import { buildClybournStationHouse, clybournStationHouseSite } from "./clybourn-station-house.js";
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -1353,6 +1355,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const OGILVIE = ogilvie500WestMadisonSite(city.origin);          // (and Ogilvie and 500 W Madison: assets/ogilvie-500-west-madison.js)
     const HOWARD_AREA = howardClarkAreaSite(city.origin);            // (and the buildings round Howard/Clark, one ring each: assets/howard-clark-area.js)
     const CH_AREA = chicagoHalstedAreaSite(city.origin);             // (and the buildings round Chicago/Halsted, WaterSaver's among them: assets/chicago-halsted-area.js)
+    const CORTLAND_BRIDGE = cortlandStreetBridgeSite(city.origin);   // (and the Cortland St bridge's tender house: assets/cortland-street-bridge.js)
+    const CLYBOURN_HOUSE = clybournStationHouseSite(city.origin);     // (and Clybourn's platform shelters and the UP-NW's fill: assets/clybourn-station-house.js)
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
@@ -1408,6 +1412,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (OGILVIE.some((r) => inside(cx, cz, r))) return;
       if (HOWARD_AREA.some((r) => inside(cx, cz, r))) return;
       if (CH_AREA.some((r) => inside(cx, cz, r))) return;
+      if (CORTLAND_BRIDGE.some((r) => inside(cx, cz, r))) return;
+      if (CLYBOURN_HOUSE.some((r) => inside(cx, cz, r))) return;
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
       if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
@@ -1465,6 +1471,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildMuseumPark({ THREE, origin: city.origin }));             // (assets/museum-park.js)
     scene.add(buildHalstedPointe({ THREE, origin: city.origin }));          // (assets/halsted-pointe.js)
     scene.add(buildFoundryPark({ THREE, origin: city.origin }));            // (assets/foundry-park.js)
+    scene.add(buildCortlandStreetBridge({ THREE, origin: city.origin }));   // (assets/cortland-street-bridge.js: lowered, over the river at -2.44)
+    scene.add(buildClybournStationHouse({ THREE, origin: city.origin }));   // (assets/clybourn-station-house.js: the station house, the UP-NW past UPNW_END, the viaducts)
     scene.add(buildSoldierField({ THREE, origin: city.origin }));           // (assets/soldier-field.js)
     scene.add(buildWillisTower({ THREE, origin: city.origin }));            // (assets/willis-tower.js)
     scene.add(buildTargetDivision({ THREE, origin: city.origin }));         // (assets/target-division.js)
@@ -1675,7 +1683,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // ...and beside it to the west, the UP Northwest's two tracks, until they curve away north-west at Clybourn (in OSM they
   // are 4 m apart, right beside the UP North's; here moved out past the platforms, assumed). North of Clybourn the UP North
   // is its own two tracks.
-  const UPNW_END = Math.min(CLY.d + 320, BRIDGE.d0 - 10);          // (it has its own bridge over the river, further west)
+  // (from here assets/clybourn-station-house.js draws it on its real line, OSM's, with its fill, platforms and bridges: it
+  // leaves the UP North's side 240 m before Clybourn; Steven, 2026-12-10, "so I can see both of the embankments")
+  const UPNW_END = CLY.d - 240;                                    // (= that module's DATA.D0)
   const upnwAway = (s) => 30 * smooth((JOIN_D + s - CLY.platTo) / 300);
   // (south of where the UP's fill from Ogilvie ends, OGE, that module draws the UP's tracks)
   const UPNW_FROM = Math.max(JOIN_D, OGE);
@@ -2136,6 +2146,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...ogilvieEmbankmentSite(city.origin));               // (assets/ogilvie-embankment.js)
     MODEL_SITES.push(...howardClarkAreaSite(city.origin));                 // (assets/howard-clark-area.js: its buildings)
     MODEL_SITES.push(...chicagoHalstedAreaSite(city.origin));              // (assets/chicago-halsted-area.js: its buildings)
+    MODEL_SITES.push(...cortlandStreetBridgeSite(city.origin));            // (assets/cortland-street-bridge.js: none on the deck)
+    MODEL_SITES.push(...clybournStationHouseSite(city.origin));            // (assets/clybourn-station-house.js: none on the fill or the plaza)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;
@@ -5768,7 +5780,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     };
   }
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
-  const debug = { THREE, scene, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
+  const debug = { THREE, scene, renderer, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
   return { debug, render, preview, view, cube, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
