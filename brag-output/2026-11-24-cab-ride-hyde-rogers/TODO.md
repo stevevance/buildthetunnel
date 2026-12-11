@@ -250,6 +250,24 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
   two low service buildings north of it; the three freestanding towers removed, so the south side is exit-only. Gallery:
   rle-103rd-v4.glb and four new stills. Not settled: the plan's piers and deck width differ from the model's (not changed);
   where the elevators and escalators sit inside (the plan has no interior). Awaiting Steven's review.
+- Division/Orleans Brown Line station and tower (`assets/division-orleans.js`, v3, 2026-12-10; our design, no plan
+  exists): a new station where the el crosses Division, a 30-story tower on the Near North library's lot with the CTA
+  station house (and a coffee shop), the tenants' lobby and a library branch on its ground floor, platform end caps, stairs
+  and elevators at Division, a podium roof deck; the el from Chicago to Sedgwick, both stations drawn simply. In the film
+  for the hero 360 view only; in the gallery (division-orleans-v3.glb). Orbit videos: `v2-orbit-1080.mp4`,
+  `v3-orbit-720.mp4` on the Desktop. The buildings round it and the Jewel-Osco at 424 W Division:
+  `assets/division-orleans-area.js` (in the film, not the gallery). To do:
+  - Auxiliary stairs at the platforms' north end, to Scott St (Steven, 2026-12-10). Scott St dead-ends at the el's east
+    side 1.5 m south of the platforms' north end (41.90505), on CTA land (parcel 17-04-220-060): the east platform gets a
+    stair to Scott's dead end with high-barrier turnstiles and a Ventra reader, like CTA's unstaffed auxiliary entrances.
+    West platform: tight, the stair would land in the alley under the el's west edge, about 7 m from the 1241-1249 N
+    Orleans apartments, joining the footpath west to Orleans Ct and Sedgwick; ask Steven if it's an entrance or exit-only.
+  - Where the station house goes: Planned Development 136 (SO2019-5519, 2019, Onni's Atrium Village) has Onni grant the
+    CTA a permanent 30 x 100 ft "Future Transit Station" easement at Atrium Village's north-west corner (south side of
+    Division, against the el), recorded before Onni's Part II approval (Statement 18; map on p. 17, saved in
+    `refs/division-orleans/pd136-cta-easement-map.png`). The model puts the house north of Division in the tower; Steven
+    to choose: move it onto the easement, keep it, or both. Not checked: whether the easement was ever recorded.
+  - Re-render the 1080p orbit once the above are settled.
 
 ## Open questions (2026-11-27)
 

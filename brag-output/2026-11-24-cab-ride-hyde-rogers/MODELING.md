@@ -259,6 +259,10 @@ Context tokens and wall time per run, as the runs reported them. "Rule" is the c
 | 2026-12-04 | RLE 103rd v4 (stationhouse from the January 2026 plan; elevators and escalators with it) | 30 / 300k (L) | 18.2 | 30 | 235k | under |
 | 2026-12-10 | Cortland Street bridge (for the Foundry Park map view) | 20 / 200k | 12.4 | 46 | 173k | under |
 | 2026-12-10 | Clybourn station house, UP-NW embankment, viaducts under both lines | 30 / 300k (L) | 21.7 | 77 | 253k | under (calls at 96%) |
+| 2026-12-10 | Division/Orleans Brown Line station and tower (v1; 360 view and Dev Map) | 30 / 300k (L) | 20.4 | 51 | 231k | under |
+| 2026-12-10 | Division/Orleans v2 (end caps, stairs and elevators at Division, roof deck) | 20 / 200k | 10.3 | 32 | 181k | under |
+| 2026-12-10 | Division/Orleans v3 (el extended Chicago to Sedgwick, both stations) | 20 / 200k | 12.6 | 34 | 186k | under |
+| 2026-12-10 | Division/Orleans area (244 buildings within 300 m, Jewel-Osco center and lots) | 30 / 300k (L) | 16.2 | 64 | 230k | under |
 
 What these runs really cost, from their transcripts (`tools/agent-cost.py`, at Opus 5.5 API rates):
 

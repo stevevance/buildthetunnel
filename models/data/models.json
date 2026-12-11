@@ -60,6 +60,71 @@
       "sources": "OSM; Cook County LiDAR (2022); CrossTowner GTFS"
     },
     {
+      "slug": "division-orleans",
+      "name": "Division/Orleans (Brown Line)",
+      "kind": "stations",
+      "film": "hp",
+      "status": "Proposed",
+      "where": "On the Brown Line el at Division St and Orleans St, on the Near North Branch library's lot",
+      "line": "A new Brown Line station where the el crosses Division St, with a 30-story apartment tower on the library's lot: a CTA station house with a coffee shop, the tenants' lobby and a new library branch on its ground floor, and a roof deck on the podium. The el runs from Chicago to Sedgwick. No plans exist, so the design is assumed.",
+      "stills": [
+        {
+          "src": "img/division-orleans/01-in-context.jpg",
+          "thumb": "img/division-orleans/01-in-context-t.jpg",
+          "caption": "In the film's city, from the south-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/division-orleans/02-aerial.jpg",
+          "thumb": "img/division-orleans/02-aerial-t.jpg",
+          "caption": "Aerial, the tower and both platforms",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/division-orleans/03-three-doors.jpg",
+          "thumb": "img/division-orleans/03-three-doors-t.jpg",
+          "caption": "The station house, tenants' and library doors on Division St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/division-orleans/04-west-stair.jpg",
+          "thumb": "img/division-orleans/04-west-stair-t.jpg",
+          "caption": "The west platform's stair and elevator at Division",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/division-orleans/05-platform.jpg",
+          "thumb": "img/division-orleans/05-platform-t.jpg",
+          "caption": "On the platform",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/division-orleans/06-roof-deck.jpg",
+          "thumb": "img/division-orleans/06-roof-deck-t.jpg",
+          "caption": "The podium's roof deck",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/division-orleans/08-sedgwick.jpg",
+          "thumb": "img/division-orleans/08-sedgwick-t.jpg",
+          "caption": "Sedgwick station, at the north end",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "division-orleans-v3.glb",
+      "glbBytes": 5791368,
+      "triangles": 134576,
+      "materials": 58,
+      "sources": "OSM; Cook County LiDAR (2022); Cook County parcels; USDA NAIP"
+    },
+    {
       "slug": "station-63rd",
       "name": "63rd St station",
       "kind": "stations",
