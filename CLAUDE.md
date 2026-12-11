@@ -74,6 +74,12 @@ wrangler r2 object put cabride-media/cabride-v1-1080.mp4 --file <path> --content
 
 `cabride/media/` holds local copies for offline testing (gitignored; add `?local` to the page's address).
 
+## Faster-than-driving page (driving.html)
+
+https://explore.buildthetunnelchicago.org/driving.html ranks the CrossTowner trips that beat driving + 3 minutes
+of parking at 8 AM, with LODES commuters for each. It is generated: rerun the pipeline in `analysis/vs_driving/`
+(steps in its `README.md`; Mapbox token in `.env`), then `node analysis/build_vs_driving.js`. Don't edit the HTML by hand.
+
 ## South Shore Line (planner graft)
 
 The NICTD South Shore Line (Indiana → South Bend, plus the new Monon/Munster

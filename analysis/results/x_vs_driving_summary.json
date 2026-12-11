@@ -1,0 +1,13 @@
+{
+  "depart": "2027-01-12T08:00",
+  "park_min": 3,
+  "eligible": 81125,
+  "checked": 1149,
+  "beat": 831,
+  "beat10": 510,
+  "beat15": 372,
+  "sample": 150,
+  "sample_beat": 21,
+  "sample_median_ratio": 1.47,
+  "flagged": 5
+}

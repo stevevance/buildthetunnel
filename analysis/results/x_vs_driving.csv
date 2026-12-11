@@ -1,0 +1,1150 @@
+origin,destination,o,d,olat,olon,dlat,dlon,miles,today_min,crosstowner_min,routes,drive_min,drive_park_min,drive_mi,saved_min,commuters,random_sample,detour_flag
+Gladstone Park,Chicago/Halsted (Bally's),gladstone-park-1bbd,chicago-halsted-bally-s-1b9c,41.9797,-87.7781,41.8958,-87.6474,8.9,52,27,X3,71.4,74.4,10.5,47.4,23,0,0
+Gladstone Park,Clinton (Green/Pink),gladstone-park-1bbd,clinton-green-pink-1b76,41.9797,-87.7781,41.8857,-87.6418,9.5,48,32,X3,72.7,75.7,11.5,43.7,230,0,0
+Gladstone Park,Chicago Union Station,gladstone-park-1bbd,chicago-union-station-1bfc,41.9797,-87.7781,41.8789,-87.6389,10.0,49,32,X3,70.4,73.4,11.8,41.4,489,0,0
+Norwood Park,Chicago/Halsted (Bally's),norwood-park-1c33,chicago-halsted-bally-s-1b9c,41.9917,-87.7989,41.8958,-87.6474,10.2,56,29,X3,67.2,70.2,10.9,41.2,4,0,0
+Edison Park,Chicago/Halsted (Bally's),edison-park-1b15,chicago-halsted-bally-s-1b9c,42.0022,-87.8175,41.8958,-87.6474,11.4,58,31,X3,68.2,71.2,12.8,40.2,3,0,0
+Gladstone Park,Roosevelt,gladstone-park-1bbd,roosevelt-1b21,41.9797,-87.7781,41.8674,-87.627,11.0,56,36,X3,72.8,75.8,13.1,39.8,24,0,0
+Park Ridge,Chicago/Halsted (Bally's),park-ridge-1af7,chicago-halsted-bally-s-1b9c,42.0103,-87.8317,41.8958,-87.6474,12.3,60,33,X3,68.5,71.5,14.1,38.5,5,0,0
+Wilmette,Chicago/Halsted (Bally's),wilmette-1b29,chicago-halsted-bally-s-1b9c,42.0772,-87.7092,41.8958,-87.6474,12.9,61,36,X1,70.5,73.5,19.2,37.5,6,0,0
+Dee Road,Chicago/Halsted (Bally's),dee-road-1b14,chicago-halsted-bally-s-1b9c,42.0242,-87.8561,41.8958,-87.6474,13.9,64,36,X3,70.4,73.4,15.6,37.4,1,0,0
+Kenilworth,Chicago/Halsted (Bally's),kenilworth-1b67,chicago-halsted-bally-s-1b9c,42.0864,-87.7167,41.8958,-87.6474,13.6,72,36,X1,70.3,73.3,19.0,37.3,6,0,0
+Norwood Park,Chicago Union Station,norwood-park-1c33,chicago-union-station-1bfc,41.9917,-87.7989,41.8789,-87.6389,11.3,51,34,X3,68.1,71.1,12.1,37.1,368,0,0
+Gladstone Park,Taylor/Clinton,gladstone-park-1bbd,taylor-clinton-1b7c,41.9797,-87.7781,41.8698,-87.6408,10.4,57,34,X3,68.0,71.0,12.4,37.0,11,0,0
+Norwood Park,Clinton (Green/Pink),norwood-park-1c33,clinton-green-pink-1b76,41.9917,-87.7989,41.8857,-87.6418,10.9,51,34,X3,67.9,70.9,11.8,36.9,148,0,0
+Edison Park,Chicago Union Station,edison-park-1b15,chicago-union-station-1bfc,42.0022,-87.8175,41.8789,-87.6389,12.5,53,36,X3,69.7,72.7,14.0,36.7,447,0,0
+Edison Park,Roosevelt,edison-park-1b15,roosevelt-1b21,42.0022,-87.8175,41.8674,-87.627,13.5,63,40,X3,73.1,76.1,15.4,36.1,7,0,0
+Norwood Park,Roosevelt,norwood-park-1c33,roosevelt-1b21,41.9917,-87.7989,41.8674,-87.627,12.3,60,38,X3,71.1,74.1,13.5,36.1,8,0,0
+Edison Park,Clinton (Green/Pink),edison-park-1b15,clinton-green-pink-1b76,42.0022,-87.8175,41.8857,-87.6418,12.1,53,36,X3,68.9,71.9,13.7,35.9,214,0,0
+Norwood Park,Taylor/Clinton,norwood-park-1c33,taylor-clinton-1b7c,41.9917,-87.7989,41.8698,-87.6408,11.7,62,36,X3,68.5,71.5,12.7,35.5,10,0,0
+Norwood Park,Clark/Lake,norwood-park-1c33,clark-lake-1b69,41.9917,-87.7989,41.8857,-87.6309,11.3,50,40,X3|G,72.3,75.3,12.2,35.3,1159,0,0
+Norwood Park,Division/Elston,norwood-park-1c33,division-elston-1aee,41.9917,-87.7989,41.9034,-87.6603,9.4,51,28,X3,59.8,62.8,9.8,34.8,17,0,0
+Park Ridge,Chicago Union Station,park-ridge-1af7,chicago-union-station-1bfc,42.0103,-87.8317,41.8789,-87.6389,13.4,53,38,X3,69.7,72.7,15.3,34.7,337,0,0
+Indian Hill,Chicago/Halsted (Bally's),indian-hill-1b61,chicago-halsted-bally-s-1b9c,42.0944,-87.7239,41.8958,-87.6474,14.2,74,38,X1,69.7,72.7,20.6,34.7,1,0,0
+Edison Park,Taylor/Clinton,edison-park-1b15,taylor-clinton-1b7c,42.0022,-87.8175,41.8698,-87.6408,12.9,63,38,X3,69.5,72.5,14.7,34.5,8,0,0
+Park Ridge,Clinton (Green/Pink),park-ridge-1af7,clinton-green-pink-1b76,42.0103,-87.8317,41.8857,-87.6418,13.0,53,38,X3,69.2,72.2,15.0,34.2,170,0,0
+Wilmette,Clybourn,wilmette-1b29,clybourn-1b80,42.0772,-87.7092,41.9169,-87.6681,11.2,33,29,X1,60.2,63.2,17.2,34.2,1,0,0
+Edison Park,Division/Elston,edison-park-1b15,division-elston-1aee,42.0022,-87.8175,41.9034,-87.6603,10.6,52,30,X3,61.0,64.0,11.9,34.0,24,0,0
+Dee Road,Clinton (Green/Pink),dee-road-1b14,clinton-green-pink-1b76,42.0242,-87.8561,41.8857,-87.6418,14.6,56,40,X3,70.9,73.9,16.8,33.9,104,0,0
+Norwood Park,Washington/Wabash,norwood-park-1c33,washington-wabash-1b16,41.9917,-87.7989,41.8832,-87.6262,11.6,54,42,X3|G,72.8,75.8,12.5,33.8,1786,0,0
+Dee Road,Chicago Union Station,dee-road-1b14,chicago-union-station-1bfc,42.0242,-87.8561,41.8789,-87.6389,15.0,56,40,X3,70.7,73.7,16.9,33.7,246,0,0
+Des Plaines,Chicago/Halsted (Bally's),des-plaines-1bba,chicago-halsted-bally-s-1b9c,42.0408,-87.8867,41.8958,-87.6474,15.9,60,40,X3,70.7,73.7,18.6,33.7,3,0,0
+Edison Park,Clark/Lake,edison-park-1b15,clark-lake-1b69,42.0022,-87.8175,41.8857,-87.6309,12.5,52,42,X3|G,72.7,75.7,14.2,33.7,1096,0,0
+Park Ridge,Roosevelt,park-ridge-1af7,roosevelt-1b21,42.0103,-87.8317,41.8674,-87.627,14.4,64,42,X3,72.6,75.6,16.7,33.6,5,0,0
+Park Ridge,Taylor/Clinton,park-ridge-1af7,taylor-clinton-1b7c,42.0103,-87.8317,41.8698,-87.6408,13.8,64,40,X3,70.5,73.5,15.9,33.5,1,0,0
+Norwood Park,Millennium Station,norwood-park-1c33,millennium-station-1adf,41.9917,-87.7989,41.8842,-87.6231,11.7,59,46,X3|60,76.4,79.4,12.6,33.4,1073,0,0
+Norwood Park,Washington,norwood-park-1c33,washington-1b63,41.9917,-87.7989,41.8832,-87.6294,11.5,52,42,X3|J14,72.3,75.3,12.6,33.3,1965,0,0
+Park Ridge,Division/Elston,park-ridge-1af7,division-elston-1aee,42.0103,-87.8317,41.9034,-87.6603,11.5,54,32,X3,62.1,65.1,13.0,33.1,12,0,0
+Wilmette,Division/Elston,wilmette-1b29,division-elston-1aee,42.0772,-87.7092,41.9034,-87.6603,12.2,53,34,X1,64.1,67.1,18.1,33.1,16,0,0
+Cumberland (UP-NW),Chicago/Halsted (Bally's),cumberland-up-nw-1ad5,chicago-halsted-bally-s-1b9c,42.0525,-87.9122,41.8958,-87.6474,17.4,64,42,X3,72.0,75.0,20.1,33.0,4,0,0
+Edison Park,Washington/Wabash,edison-park-1b15,washington-wabash-1b16,42.0022,-87.8175,41.8832,-87.6262,12.8,56,44,X3|G,73.9,76.9,14.4,32.9,1610,0,0
+Dee Road,Taylor/Clinton,dee-road-1b14,taylor-clinton-1b7c,42.0242,-87.8561,41.8698,-87.6408,15.4,67,42,X3,71.9,74.9,17.5,32.9,2,0,0
+Dee Road,Division/Elston,dee-road-1b14,division-elston-1aee,42.0242,-87.8561,41.9034,-87.6603,13.1,57,34,X3,63.9,66.9,14.5,32.9,7,0,0
+Edison Park,Clybourn,edison-park-1b15,clybourn-1b80,42.0022,-87.8175,41.9169,-87.6681,9.7,34,26,X3,55.9,58.9,10.9,32.9,14,0,0
+Winnetka,Chicago/Halsted (Bally's),winnetka-1b26,chicago-halsted-bally-s-1b9c,42.1053,-87.7328,41.8958,-87.6474,15.1,65,40,X1,69.6,72.6,20.3,32.6,4,0,0
+Dee Road,Roosevelt,dee-road-1b14,roosevelt-1b21,42.0242,-87.8561,41.8674,-87.627,16.0,68,44,X3,73.5,76.5,18.4,32.5,0,0,0
+Norwood Park,Monroe (Red),norwood-park-1c33,monroe-red-1b86,41.9917,-87.7989,41.8807,-87.6277,11.7,55,43,X3|Red,72.5,75.5,12.4,32.5,1869,0,0
+Norwood Park,Quincy,norwood-park-1c33,quincy-1b83,41.9917,-87.7989,41.8787,-87.6337,11.5,56,41,X3,70.3,73.3,12.3,32.3,1364,0,0
+Montrose (Blue),Grand (Blue),montrose-blue-1b8c,grand-blue-1b7a,41.9609,-87.7429,41.8912,-87.6476,6.9,27,27,X2,56.2,59.2,7.5,32.2,85,0,0
+Edison Park,Washington,edison-park-1b15,washington-1b63,42.0022,-87.8175,41.8832,-87.6294,12.7,54,44,X3|J14,73.0,76.0,14.5,32.0,1838,0,0
+Kenilworth,Division/Elston,kenilworth-1b67,division-elston-1aee,42.0864,-87.7167,41.9034,-87.6603,12.9,64,34,X1,62.9,65.9,17.9,31.9,10,0,0
+Kenilworth,Clinton (Green/Pink),kenilworth-1b67,clinton-green-pink-1b76,42.0864,-87.7167,41.8857,-87.6418,14.3,61,41,X1,69.8,72.8,19.9,31.8,229,0,0
+Norwood Park,Washington/Wells,norwood-park-1c33,washington-wells-1b74,41.9917,-87.7989,41.8827,-87.6338,11.3,53,42,X3|60,70.8,73.8,12.0,31.8,1932,0,0
+Kenilworth,Clybourn,kenilworth-1b67,clybourn-1b80,42.0864,-87.7167,41.9169,-87.6681,11.9,43,30,X1,58.8,61.8,16.9,31.8,1,0,0
+Kenilworth,Chicago Union Station,kenilworth-1b67,chicago-union-station-1bfc,42.0864,-87.7167,41.8789,-87.6389,14.8,61,41,X1,69.7,72.7,20.2,31.7,488,0,0
+Edison Park,Monroe (Red),edison-park-1b15,monroe-red-1b86,42.0022,-87.8175,41.8807,-87.6277,12.9,57,45,X3|Red,73.6,76.6,14.4,31.6,1747,0,0
+Norwood Park,Lake (Subway),norwood-park-1c33,lake-subway-1bb5,41.9917,-87.7989,41.8848,-87.6278,11.5,55,44,X3|G,72.6,75.6,12.4,31.6,1870,0,0
+Mt. Prospect,Chicago/Halsted (Bally's),mt-prospect-1b0c,chicago-halsted-bally-s-1b9c,42.0631,-87.9361,41.8958,-87.6474,18.8,69,44,X3,72.5,75.5,21.6,31.5,1,0,0
+Jefferson Park Transit Center,Chicago OTC,jefferson-park-transit-center-1b3d,chicago-otc-1b12,41.9702,-87.7616,41.8822,-87.6406,8.7,40,36,Blue|X1,64.5,67.5,9.5,31.5,580,0,0
+Norwood Park,Jackson (Blue),norwood-park-1c33,jackson-blue-1b6c,41.9917,-87.7989,41.8782,-87.6293,11.7,54,42,X3|7,70.4,73.4,13.1,31.4,1792,0,0
+Irving Park,Chicago/Halsted (Bally's),irving-park-1ba4,chicago-halsted-bally-s-1b9c,41.9525,-87.7297,41.8958,-87.6474,5.8,37,22,X2,50.3,53.3,6.4,31.3,51,0,0
+Edison Park,Quincy,edison-park-1b15,quincy-1b83,42.0022,-87.8175,41.8787,-87.6337,12.7,58,43,X3,71.0,74.0,14.2,31.0,1325,0,0
+Edison Park,LaSalle,edison-park-1b15,lasalle-1b4c,42.0022,-87.8175,41.8756,-87.6317,12.9,57,45,X3|Blue,73.0,76.0,14.9,31.0,836,0,0
+Norwood Park,Jackson (Red),norwood-park-1c33,jackson-red-1b7e,41.9917,-87.7989,41.8782,-87.6276,11.8,56,43,X3|Red,70.9,73.9,13.2,30.9,1532,0,0
+Dee Road,Clark/Lake,dee-road-1b14,clark-lake-1b69,42.0242,-87.8561,41.8857,-87.6309,15.0,58,46,X3|G,73.8,76.8,17.2,30.8,282,0,0
+Edison Park,Jackson (Blue),edison-park-1b15,jackson-blue-1b6c,42.0022,-87.8175,41.8782,-87.6293,12.9,56,44,X3|7,71.8,74.8,15.0,30.8,1640,0,0
+Norwood Park,Adams/Wabash,norwood-park-1c33,adams-wabash-1b2a,41.9917,-87.7989,41.8795,-87.626,11.8,56,44,X3|G,71.8,74.8,12.7,30.8,1486,0,0
+Edison Park,Grand (Blue),edison-park-1b15,grand-blue-1b7a,42.0022,-87.8175,41.8912,-87.6476,11.6,50,40,X3,67.8,70.8,13.0,30.8,33,0,0
+Arlington Park,Chicago/Halsted (Bally's),arlington-park-1ade,chicago-halsted-bally-s-1b9c,42.0953,-88.0092,41.8958,-87.6474,23.2,80,51,X2,78.7,81.7,28.9,30.7,0,0,0
+Mayfair,Clinton (Green/Pink),mayfair-1bcc,clinton-green-pink-1b76,41.9597,-87.7458,41.8857,-87.6418,7.4,42,31,MD-N|X4,58.7,61.7,8.4,30.7,294,0,0
+Park Ridge,Clark/Lake,park-ridge-1af7,clark-lake-1b69,42.0103,-87.8317,41.8857,-87.6309,13.4,54,44,X3|G,71.6,74.6,15.4,30.6,502,0,0
+Jefferson Park Transit Center,Chicago Union Station,jefferson-park-transit-center-1b3d,chicago-union-station-1bfc,41.9702,-87.7616,41.8789,-87.6389,8.9,42,34,Blue|X1,61.6,64.6,9.6,30.6,595,0,0
+Montrose (Blue),Lake (Subway),montrose-blue-1b8c,lake-subway-1bb5,41.9609,-87.7429,41.8848,-87.6278,7.9,35,35,X2|56,62.6,65.6,8.7,30.6,1679,0,0
+Norwood Park,Harrison,norwood-park-1c33,harrison-1b48,41.9917,-87.7989,41.874,-87.6275,12.0,61,42,X3|Red,69.5,72.5,13.0,30.5,113,0,0
+Norwood Park,LaSalle,norwood-park-1c33,lasalle-1b4c,41.9917,-87.7989,41.8756,-87.6317,11.7,55,43,X3|Blue,70.5,73.5,13.0,30.5,904,0,0
+Edison Park,Lake (Subway),edison-park-1b15,lake-subway-1bb5,42.0022,-87.8175,41.8848,-87.6278,12.7,57,46,X3|G,73.3,76.3,14.3,30.3,1719,0,0
+Montrose (Blue),Chicago OTC,montrose-blue-1b8c,chicago-otc-1b12,41.9609,-87.7429,41.8822,-87.6406,7.6,42,33,X2,60.3,63.3,8.4,30.3,605,0,0
+Edison Park,Adams/Wabash,edison-park-1b15,adams-wabash-1b2a,42.0022,-87.8175,41.8795,-87.626,13.0,58,46,X3|G,73.2,76.2,14.6,30.2,1334,0,0
+Edison Park,Harrison,edison-park-1b15,harrison-1b48,42.0022,-87.8175,41.874,-87.6275,13.2,63,44,X3|Red,71.2,74.2,14.9,30.2,115,0,0
+Edison Park,Jackson (Red),edison-park-1b15,jackson-red-1b7e,42.0022,-87.8175,41.8782,-87.6276,13.0,58,45,X3|Red,72.1,75.1,15.1,30.1,1410,0,0
+Indian Hill,Chicago Union Station,indian-hill-1b61,chicago-union-station-1bfc,42.0944,-87.7239,41.8789,-87.6389,15.4,63,43,X1,70.0,73.0,21.9,30.0,323,0,0
+Norwood Park,Monroe (Blue),norwood-park-1c33,monroe-blue-1b74,41.9917,-87.7989,41.8807,-87.6294,11.6,53,44,X3|Red,71.0,74.0,13.1,30.0,1924,0,0
+Kenilworth,Taylor/Clinton,kenilworth-1b67,taylor-clinton-1b7c,42.0864,-87.7167,41.8698,-87.6408,15.4,73,43,X1,69.9,72.9,20.8,29.9,4,0,0
+Montrose (Blue),Clinton (Green/Pink),montrose-blue-1b8c,clinton-green-pink-1b76,41.9609,-87.7429,41.8857,-87.6418,7.3,38,31,X2,57.9,60.9,8.2,29.9,296,0,0
+Indian Hill,Clinton (Green/Pink),indian-hill-1b61,clinton-green-pink-1b76,42.0944,-87.7239,41.8857,-87.6418,15.0,63,43,X1,69.8,72.8,21.6,29.8,140,0,0
+Indian Hill,Division/Elston,indian-hill-1b61,division-elston-1aee,42.0944,-87.7239,41.9034,-87.6603,13.5,66,36,X1,62.8,65.8,19.5,29.8,8,0,0
+Norwood Park,LaSalle Street,norwood-park-1c33,lasalle-street-1b03,41.9917,-87.7989,41.8764,-87.6322,11.7,57,44,X3|7,70.8,73.8,13.1,29.8,997,0,0
+Indian Hill,Clybourn,indian-hill-1b61,clybourn-1b80,42.0944,-87.7239,41.9169,-87.6681,12.5,45,32,X1,58.8,61.8,18.6,29.8,2,0,0
+Cumberland (UP-NW),Chicago Union Station,cumberland-up-nw-1ad5,chicago-union-station-1bfc,42.0525,-87.9122,41.8789,-87.6389,18.5,57,46,X3,72.4,75.4,21.4,29.4,108,0,0
+Edison Park,Washington/Wells,edison-park-1b15,washington-wells-1b74,42.0022,-87.8175,41.8827,-87.6338,12.5,54,44,X3|60,70.4,73.4,13.9,29.4,1849,0,0
+Des Plaines,Chicago Union Station,des-plaines-1bba,chicago-union-station-1bfc,42.0408,-87.8867,41.8789,-87.6389,16.9,51,45,X3,71.3,74.3,19.8,29.3,307,0,0
+Park Ridge,Washington,park-ridge-1af7,washington-1b63,42.0103,-87.8317,41.8832,-87.6294,13.6,55,46,X3|J14,72.3,75.3,15.8,29.3,734,0,0
+Edison Park,Monroe (Blue),edison-park-1b15,monroe-blue-1b74,42.0022,-87.8175,41.8807,-87.6294,12.8,55,46,X3|Red,72.2,75.2,15.1,29.2,1808,0,0
+Dee Road,Washington,dee-road-1b14,washington-1b63,42.0242,-87.8561,41.8832,-87.6294,15.2,58,48,X3|J14,74.1,77.1,17.5,29.1,408,0,0
+Cumberland (UP-NW),Roosevelt,cumberland-up-nw-1ad5,roosevelt-1b21,42.0525,-87.9122,41.8674,-87.627,19.4,69,50,X3,76.1,79.1,22.7,29.1,6,0,0
+Des Plaines,Roosevelt,des-plaines-1bba,roosevelt-1b21,42.0408,-87.8867,41.8674,-87.627,17.9,62,49,X3,75.0,78.0,21.2,29.0,9,0,0
+Des Plaines,Clinton (Green/Pink),des-plaines-1bba,clinton-green-pink-1b76,42.0408,-87.8867,41.8857,-87.6418,16.5,51,45,X3,70.9,73.9,19.5,28.9,138,0,0
+Park Ridge,Quincy,park-ridge-1af7,quincy-1b83,42.0103,-87.8317,41.8787,-87.6337,13.6,59,45,X3,70.9,73.9,15.5,28.9,558,0,0
+Montrose (Blue),Chicago Union Station,montrose-blue-1b8c,chicago-union-station-1bfc,41.9609,-87.7429,41.8789,-87.6389,7.8,43,31,X2,56.8,59.8,8.5,28.8,654,0,0
+Park Ridge,Grand (Blue),park-ridge-1af7,grand-blue-1b7a,42.0103,-87.8317,41.8912,-87.6476,12.5,52,42,X3,67.8,70.8,14.3,28.8,22,0,0
+Cumberland (UP-NW),Clinton (Green/Pink),cumberland-up-nw-1ad5,clinton-green-pink-1b76,42.0525,-87.9122,41.8857,-87.6418,18.1,57,46,X3,71.7,74.7,21.0,28.7,60,0,0
+Montrose (Blue),Adams/Wabash,montrose-blue-1b8c,adams-wabash-1b2a,41.9609,-87.7429,41.8795,-87.626,8.2,37,37,X2|G,62.7,65.7,9.0,28.7,1243,0,0
+Dee Road,Grand (Blue),dee-road-1b14,grand-blue-1b7a,42.0242,-87.8561,41.8912,-87.6476,14.1,56,44,X3,69.7,72.7,15.8,28.7,11,0,0
+Indian Hill,Taylor/Clinton,indian-hill-1b61,taylor-clinton-1b7c,42.0944,-87.7239,41.8698,-87.6408,16.0,74,45,X1,70.5,73.5,22.5,28.5,1,0,0
+Montrose (Blue),Jackson (Blue),montrose-blue-1b8c,jackson-blue-1b6c,41.9609,-87.7429,41.8782,-87.6293,8.2,33,33,X2|1,58.5,61.5,9.4,28.5,1526,0,0
+Central St.,Division/Elston,central-st-1b64,division-elston-1aee,42.0642,-87.6981,41.9034,-87.6603,11.2,54,30,X4,55.5,58.5,12.9,28.5,16,0,0
+Des Plaines,Division/Elston,des-plaines-1bba,division-elston-1aee,42.0408,-87.8867,41.9034,-87.6603,15.0,53,38,X3,63.4,66.4,17.5,28.4,10,0,0
+Norwood Park,Clinton (Blue),norwood-park-1c33,clinton-blue-1ae3,41.9917,-87.7989,41.8755,-87.641,11.4,53,40,X3,65.4,68.4,12.2,28.4,142,0,0
+Central St.,Chicago/Halsted (Bally's),central-st-1b64,chicago-halsted-bally-s-1b9c,42.0642,-87.6981,41.8958,-87.6474,11.9,66,32,X4,57.3,60.3,14.9,28.3,3,0,0
+Dee Road,Jackson (Blue),dee-road-1b14,jackson-blue-1b6c,42.0242,-87.8561,41.8782,-87.6293,15.4,61,48,X3|7,73.3,76.3,18.0,28.3,291,0,0
+Cumberland (UP-NW),Division/Elston,cumberland-up-nw-1ad5,division-elston-1aee,42.0525,-87.9122,41.9034,-87.6603,16.6,57,40,X3,65.3,68.3,19.0,28.3,6,0,0
+Arlington Heights,Chicago/Halsted (Bally's),arlington-heights-1b8c,chicago-halsted-bally-s-1b9c,42.0842,-87.9836,41.8958,-87.6474,21.6,77,48,X3,73.1,76.1,24.8,28.1,1,0,0
+Park Ridge,Jackson (Blue),park-ridge-1af7,jackson-blue-1b6c,42.0103,-87.8317,41.8782,-87.6293,13.8,58,46,X3|7,71.1,74.1,16.3,28.1,585,0,0
+Norwood Park,Harold Washington Library-State/Van Buren,norwood-park-1c33,harold-washington-library-state-van-buren-1b72,41.9917,-87.7989,41.8769,-87.6282,11.8,57,45,X3|Red,70.1,73.1,13.1,28.1,935,0,0
+Dee Road,Quincy,dee-road-1b14,quincy-1b83,42.0242,-87.8561,41.8787,-87.6337,15.2,61,48,X3,73.0,76.0,17.1,28.0,338,0,0
+Mt. Prospect,Division/Elston,mt-prospect-1b0c,division-elston-1aee,42.0631,-87.9361,41.9034,-87.6603,18.0,60,42,X3,67.0,70.0,20.5,28.0,11,0,0
+Kenilworth,Morgan (Green/Pink),kenilworth-1b67,morgan-green-pink-1b1c,42.0864,-87.7167,41.8856,-87.6521,14.2,67,45,X1|G,70.0,73.0,19.8,28.0,30,0,0
+Irving Park,Chicago Union Station,irving-park-1ba4,chicago-union-station-1bfc,41.9525,-87.7297,41.8789,-87.6389,6.9,42,27,X2,51.8,54.8,7.7,27.8,913,0,0
+Cumberland (UP-NW),18th St.,cumberland-up-nw-1ad5,18th-st-1b2c,42.0525,-87.9122,41.8583,-87.6181,20.2,89,52,X3,76.7,79.7,25.7,27.7,0,0,0
+Winnetka,Chicago Union Station,winnetka-1b26,chicago-union-station-1bfc,42.1053,-87.7328,41.8789,-87.6389,16.3,56,45,X1,69.6,72.6,21.6,27.6,372,0,0
+Winnetka,Division/Elston,winnetka-1b26,division-elston-1aee,42.1053,-87.7328,41.9034,-87.6603,14.4,58,38,X1,62.6,65.6,19.2,27.6,9,0,0
+Edison Park,Harold Washington Library-State/Van Buren,edison-park-1b15,harold-washington-library-state-van-buren-1b72,42.0022,-87.8175,41.8769,-87.6282,13.0,59,47,X3|Red,71.6,74.6,15.0,27.6,893,0,0
+Winnetka,Clybourn,winnetka-1b26,clybourn-1b80,42.1053,-87.7328,41.9169,-87.6681,13.4,38,34,X1,58.6,61.6,18.2,27.6,4,0,0
+Winnetka,Clinton (Green/Pink),winnetka-1b26,clinton-green-pink-1b76,42.1053,-87.7328,41.8857,-87.6418,15.8,56,45,X1,69.5,72.5,21.3,27.5,158,0,0
+Des Plaines,Clark/Lake,des-plaines-1bba,clark-lake-1b69,42.0408,-87.8867,41.8857,-87.6309,17.0,54,51,X3|G,75.5,78.5,19.9,27.5,338,0,0
+Dee Road,Washington/Wells,dee-road-1b14,washington-wells-1b74,42.0242,-87.8561,41.8827,-87.6338,15.0,58,48,X3|60,72.5,75.5,16.8,27.5,419,0,0
+Irving Park,Chicago OTC,irving-park-1ba4,chicago-otc-1b12,41.9525,-87.7297,41.8822,-87.6406,6.7,35,29,X2,53.5,56.5,7.6,27.5,838,0,0
+Edison Park,LaSalle Street,edison-park-1b15,lasalle-street-1b03,42.0022,-87.8175,41.8764,-87.6322,12.9,59,46,X3|7,70.4,73.4,15.0,27.4,952,0,0
+Park Ridge,Washington/Wells,park-ridge-1af7,washington-wells-1b74,42.0103,-87.8317,41.8827,-87.6338,13.5,55,46,X3|60,70.2,73.2,15.2,27.2,769,0,0
+Park Ridge,LaSalle,park-ridge-1af7,lasalle-1b4c,42.0103,-87.8317,41.8756,-87.6317,13.9,59,47,X3|Blue,71.2,74.2,16.2,27.2,317,0,0
+Irving Park,Clinton (Green/Pink),irving-park-1ba4,clinton-green-pink-1b76,41.9525,-87.7297,41.8857,-87.6418,6.5,38,27,X2,51.2,54.2,7.3,27.2,419,0,0
+Dee Road,Harrison,dee-road-1b14,harrison-1b48,42.0242,-87.8561,41.874,-87.6275,15.7,66,48,X3|Red,72.1,75.1,17.7,27.1,52,0,0
+Montrose (Blue),Washington/Wells,montrose-blue-1b8c,washington-wells-1b74,41.9609,-87.7429,41.8827,-87.6338,7.8,37,36,X2,60.1,63.1,8.4,27.1,1779,0,0
+Montrose (Blue),Jackson (Red),montrose-blue-1b8c,jackson-red-1b7e,41.9609,-87.7429,41.8782,-87.6276,8.2,35,35,X2|1,59.0,62.0,9.5,27.0,1338,0,0
+Mt. Prospect,Clinton (Green/Pink),mt-prospect-1b0c,clinton-green-pink-1b76,42.0631,-87.9361,41.8857,-87.6418,19.5,63,49,X3,72.9,75.9,22.5,26.9,79,0,0
+Cumberland (UP-NW),Taylor/Clinton,cumberland-up-nw-1ad5,taylor-clinton-1b7c,42.0525,-87.9122,41.8698,-87.6408,18.8,68,48,X3,71.9,74.9,22.0,26.9,1,0,0
+Mt. Prospect,Roosevelt,mt-prospect-1b0c,roosevelt-1b21,42.0631,-87.9361,41.8674,-87.627,20.9,74,53,X3,76.9,79.9,24.2,26.9,2,0,0
+Dee Road,LaSalle,dee-road-1b14,lasalle-1b4c,42.0242,-87.8561,41.8756,-87.6317,15.4,62,49,X3|Blue,72.9,75.9,17.7,26.9,185,0,0
+Kenilworth,Grand (Blue),kenilworth-1b67,grand-blue-1b7a,42.0864,-87.7167,41.8912,-87.6476,13.9,65,45,X1,68.9,71.9,19.2,26.9,25,0,0
+Dee Road,Clinton (Blue),dee-road-1b14,clinton-blue-1ae3,42.0242,-87.8561,41.8755,-87.641,15.1,59,46,X3,69.8,72.8,17.0,26.8,80,0,0
+Park Ridge,Clinton (Blue),park-ridge-1af7,clinton-blue-1ae3,42.0103,-87.8317,41.8755,-87.641,13.5,56,44,X3,67.8,70.8,15.4,26.8,96,0,0
+Rosemont (Blue),Clinton (Green/Pink),rosemont-blue-1bc0,clinton-green-pink-1b76,41.9835,-87.8594,41.8857,-87.6418,13.1,46,44,Blue|X3,67.8,70.8,15.4,26.8,7,0,0
+Des Plaines,Taylor/Clinton,des-plaines-1bba,taylor-clinton-1b7c,42.0408,-87.8867,41.8698,-87.6408,17.3,60,47,X3,70.7,73.7,20.4,26.7,5,0,0
+Park Ridge,Monroe (Blue),park-ridge-1af7,monroe-blue-1b74,42.0103,-87.8317,41.8807,-87.6294,13.7,57,48,X3|Red,71.7,74.7,16.3,26.7,710,0,0
+Dee Road,LaSalle Street,dee-road-1b14,lasalle-street-1b03,42.0242,-87.8561,41.8764,-87.6322,15.4,63,50,X3|7,73.7,76.7,18.0,26.7,243,0,0
+Evanston (Davis St.),Chicago/Halsted (Bally's),evanston-davis-st-1b81,chicago-halsted-bally-s-1b9c,42.0481,-87.6847,41.8958,-87.6474,10.6,55,31,X4,54.6,57.6,13.8,26.6,7,0,0
+Montrose (Blue),LaSalle,montrose-blue-1b8c,lasalle-1b4c,41.9609,-87.7429,41.8756,-87.6317,8.2,35,35,X2|Blue,58.6,61.6,9.3,26.6,870,0,0
+Montrose (Blue),LaSalle Street,montrose-blue-1b8c,lasalle-street-1b03,41.9609,-87.7429,41.8764,-87.6322,8.1,37,36,X2|1,59.6,62.6,9.4,26.6,1010,0,0
+Mt. Prospect,Chicago Union Station,mt-prospect-1b0c,chicago-union-station-1bfc,42.0631,-87.9361,41.8789,-87.6389,19.9,63,49,X3,72.4,75.4,22.8,26.4,145,0,0
+Winnetka,Taylor/Clinton,winnetka-1b26,taylor-clinton-1b7c,42.1053,-87.7328,41.8698,-87.6408,16.9,66,47,X1,70.3,73.3,22.2,26.3,2,0,0
+Edison Park,Clinton (Blue),edison-park-1b15,clinton-blue-1ae3,42.0022,-87.8175,41.8755,-87.641,12.6,55,42,X3,65.3,68.3,14.2,26.3,157,0,0
+Park Ridge,LaSalle Street,park-ridge-1af7,lasalle-street-1b03,42.0103,-87.8317,41.8764,-87.6322,13.8,60,48,X3|7,71.3,74.3,16.3,26.3,389,0,0
+Indian Hill,Morgan (Green/Pink),indian-hill-1b61,morgan-green-pink-1b1c,42.0944,-87.7239,41.8856,-87.6521,14.8,68,46,X1|G,69.3,72.3,21.4,26.3,21,0,0
+Mt. Prospect,18th St.,mt-prospect-1b0c,18th-st-1b2c,42.0631,-87.9361,41.8583,-87.6181,21.6,95,55,X3,78.2,81.2,27.1,26.2,1,0,0
+Irving Park,Roosevelt,irving-park-1ba4,roosevelt-1b21,41.9525,-87.7297,41.8674,-87.627,7.9,42,31,X2,54.2,57.2,9.0,26.2,44,0,0
+Cumberland (UP-NW),Clark/Lake,cumberland-up-nw-1ad5,clark-lake-1b69,42.0525,-87.9122,41.8857,-87.6309,18.5,58,52,X3|G,74.8,77.8,21.5,25.8,156,0,0
+Wilmette,Clinton (Blue),wilmette-1b29,clinton-blue-1ae3,42.0772,-87.7092,41.8755,-87.641,14.3,52,47,X1,69.5,72.5,20.6,25.5,144,0,0
+Arlington Park,Chicago Union Station,arlington-park-1ade,chicago-union-station-1bfc,42.0953,-88.0092,41.8789,-87.6389,24.2,73,56,X2,78.4,81.4,30.2,25.4,61,0,0
+Des Plaines,Washington/Wabash,des-plaines-1bba,washington-wabash-1b16,42.0408,-87.8867,41.8832,-87.6262,17.3,55,53,X3|G,75.4,78.4,20.2,25.4,332,0,0
+Arlington Heights,Division/Elston,arlington-heights-1b8c,division-elston-1aee,42.0842,-87.9836,41.9034,-87.6603,20.8,68,46,X3,68.4,71.4,23.7,25.4,8,0,0
+Montrose (Blue),Harold Washington Library-State/Van Buren,montrose-blue-1b8c,harold-washington-library-state-van-buren-1b72,41.9609,-87.7429,41.8769,-87.6282,8.3,36,36,X2|Org,58.3,61.3,9.4,25.3,941,0,0
+Des Plaines,Washington,des-plaines-1bba,washington-1b63,42.0408,-87.8867,41.8832,-87.6294,17.1,53,53,X3|J14,75.2,78.2,20.3,25.2,486,0,0
+Arlington Park,Clybourn,arlington-park-1ade,clybourn-1b80,42.0953,-88.0092,41.9169,-87.6681,21.4,55,46,X2,68.2,71.2,26.8,25.2,1,0,0
+Cumberland (UP-NW),Washington/Wabash,cumberland-up-nw-1ad5,washington-wabash-1b16,42.0525,-87.9122,41.8832,-87.6262,18.8,62,54,X3|G,76.1,79.1,21.7,25.1,163,0,0
+Hubbard Woods,Chicago/Halsted (Bally's),hubbard-woods-1b2c,chicago-halsted-bally-s-1b9c,42.1181,-87.7436,41.8958,-87.6474,16.1,78,48,UP-N|X4,70.1,73.1,20.4,25.1,10,0,0
+Central St.,Chicago Union Station,central-st-1b64,chicago-union-station-1bfc,42.0642,-87.6981,41.8789,-87.6389,13.1,52,37,X4,59.0,62.0,16.1,25.0,462,0,0
+Mt. Prospect,Taylor/Clinton,mt-prospect-1b0c,taylor-clinton-1b7c,42.0631,-87.9361,41.8698,-87.6408,20.2,74,51,X3,72.9,75.9,23.5,24.9,2,0,0
+Des Plaines,Jackson (Red),des-plaines-1bba,jackson-red-1b7e,42.0408,-87.8867,41.8782,-87.6276,17.4,58,53,X3|Red,74.9,77.9,20.9,24.9,332,0,0
+Edison Park,18th St.,edison-park-1b15,18th-st-1b2c,42.0022,-87.8175,41.8583,-87.6181,14.3,84,42,X3,63.9,66.9,18.3,24.9,2,0,0
+Dee Road,18th St.,dee-road-1b14,18th-st-1b2c,42.0242,-87.8561,41.8583,-87.6181,16.8,89,46,X3,67.8,70.8,21.1,24.8,0,0,0
+Winnetka,Morgan (Green/Pink),winnetka-1b26,morgan-green-pink-1b1c,42.1053,-87.7328,41.8856,-87.6521,15.7,62,48,X1|G,69.8,72.8,21.1,24.8,20,0,0
+Wilmette,Chicago Union Station,wilmette-1b29,chicago-union-station-1bfc,42.0772,-87.7092,41.8789,-87.6389,14.1,51,41,X1,62.7,65.7,17.2,24.7,521,0,0
+Cumberland (UP-NW),Washington,cumberland-up-nw-1ad5,washington-1b63,42.0525,-87.9122,41.8832,-87.6294,18.7,59,54,X3|J14,75.6,78.6,21.8,24.6,215,0,0
+Des Plaines,Monroe (Red),des-plaines-1bba,monroe-red-1b86,42.0408,-87.8867,41.8807,-87.6277,17.3,57,53,X3|Red,74.6,77.6,20.1,24.6,408,0,0
+Arlington Park,Division/Elston,arlington-park-1ade,division-elston-1aee,42.0953,-88.0092,41.9034,-87.6603,22.3,72,50,X2,71.6,74.6,27.8,24.6,1,0,0
+Dee Road,Harold Washington Library-State/Van Buren,dee-road-1b14,harold-washington-library-state-van-buren-1b72,42.0242,-87.8561,41.8769,-87.6282,15.5,63,51,X3|Red,72.6,75.6,17.8,24.6,183,0,0
+Kenilworth,Clinton (Blue),kenilworth-1b67,clinton-blue-1ae3,42.0864,-87.7167,41.8755,-87.641,15.0,64,47,X1,68.5,71.5,20.3,24.5,129,0,0
+Cumberland (UP-NW),Monroe (Red),cumberland-up-nw-1ad5,monroe-red-1b86,42.0525,-87.9122,41.8807,-87.6277,18.8,62,54,X3|Red,75.4,78.4,21.7,24.4,180,0,0
+Des Plaines,Quincy,des-plaines-1bba,quincy-1b83,42.0408,-87.8867,41.8787,-87.6337,17.2,57,52,X3,73.4,76.4,20.0,24.4,456,0,0
+Cumberland (Blue),Chicago Union Station,cumberland-blue-1b46,chicago-union-station-1bfc,41.9842,-87.838,41.8789,-87.6389,12.6,49,46,Blue|X3,67.2,70.2,13.8,24.2,259,0,0
+Cumberland (UP-NW),Jackson (Red),cumberland-up-nw-1ad5,jackson-red-1b7e,42.0525,-87.9122,41.8782,-87.6276,18.9,62,54,X3|Red,75.1,78.1,22.4,24.1,139,0,0
+Des Plaines,Jackson (Blue),des-plaines-1bba,jackson-blue-1b6c,42.0408,-87.8867,41.8782,-87.6293,17.4,56,53,X3|7,74.1,77.1,20.8,24.1,381,0,0
+Des Plaines,Monroe (Blue),des-plaines-1bba,monroe-blue-1b74,42.0408,-87.8867,41.8807,-87.6294,17.2,55,54,X3|Red,75.0,78.0,20.8,24.0,480,0,0
+Des Plaines,Grand (Blue),des-plaines-1bba,grand-blue-1b7a,42.0408,-87.8867,41.8912,-87.6476,16.1,52,49,X3,70.0,73.0,18.8,24.0,19,0,0
+Irving Park,Taylor/Clinton,irving-park-1ba4,taylor-clinton-1b7c,41.9525,-87.7297,41.8698,-87.6408,7.3,46,29,X2,50.0,53.0,8.3,24.0,16,0,0
+Arlington Heights,Clinton (Green/Pink),arlington-heights-1b8c,clinton-green-pink-1b76,42.0842,-87.9836,41.8857,-87.6418,22.3,70,53,X3,73.9,76.9,25.7,23.9,74,0,0
+Des Plaines,Washington/Wells,des-plaines-1bba,washington-wells-1b74,42.0408,-87.8867,41.8827,-87.6338,17.0,52,52,X3|60,72.8,75.8,19.7,23.8,513,0,0
+Cumberland (UP-NW),Grand (Blue),cumberland-up-nw-1ad5,grand-blue-1b7a,42.0525,-87.9122,41.8912,-87.6476,17.6,56,50,X3,70.8,73.8,20.3,23.8,17,0,0
+Arlington Heights,Chicago Union Station,arlington-heights-1b8c,chicago-union-station-1bfc,42.0842,-87.9836,41.8789,-87.6389,22.7,70,53,X3,73.7,76.7,26.0,23.7,197,0,0
+Cumberland (UP-NW),Jackson (Blue),cumberland-up-nw-1ad5,jackson-blue-1b6c,42.0525,-87.9122,41.8782,-87.6293,18.9,61,54,X3|7,74.5,77.5,22.3,23.5,153,0,0
+Evanston (Davis St.),Chicago Union Station,evanston-davis-st-1b81,chicago-union-station-1bfc,42.0481,-87.6847,41.8789,-87.6389,11.9,44,36,X4,56.4,59.4,15.0,23.4,459,0,0
+Cumberland (UP-NW),LaSalle,cumberland-up-nw-1ad5,lasalle-1b4c,42.0525,-87.9122,41.8756,-87.6317,18.9,62,55,X3|Blue,75.4,78.4,22.2,23.4,86,0,0
+Des Plaines,Harrison,des-plaines-1bba,harrison-1b48,42.0408,-87.8867,41.874,-87.6275,17.6,63,53,X3|Red,73.4,76.4,20.7,23.4,105,0,0
+Des Plaines,LaSalle,des-plaines-1bba,lasalle-1b4c,42.0408,-87.8867,41.8756,-87.6317,17.4,58,54,X3|Blue,74.3,77.3,20.7,23.3,253,0,0
+Arlington Heights,18th St.,arlington-heights-1b8c,18th-st-1b2c,42.0842,-87.9836,41.8583,-87.6181,24.4,102,59,X3,79.3,82.3,30.3,23.3,1,0,0
+Arlington Heights,Roosevelt,arlington-heights-1b8c,roosevelt-1b21,42.0842,-87.9836,41.8674,-87.627,23.7,83,57,X3,77.2,80.2,27.4,23.2,0,0,0
+Main St.,Chicago/Halsted (Bally's),main-st-1ac0,chicago-halsted-bally-s-1b9c,42.0333,-87.68,41.8958,-87.6474,9.6,55,28,X4,48.2,51.2,10.2,23.2,6,0,0
+Cumberland (UP-NW),Washington/Wells,cumberland-up-nw-1ad5,washington-wells-1b74,42.0525,-87.9122,41.8827,-87.6338,18.5,59,54,X3|60,74.0,77.0,21.3,23.0,212,0,0
+Cumberland (UP-NW),Adams/Wabash,cumberland-up-nw-1ad5,adams-wabash-1b2a,42.0525,-87.9122,41.8795,-87.626,19.0,65,56,X3|G,76.0,79.0,21.9,23.0,123,0,0
+Howard/Clark,Chicago/Halsted (Bally's),howard-clark-1b2e,chicago-halsted-bally-s-1b9c,42.0192,-87.677,41.8958,-87.6474,8.6,,26,X4,46.0,49.0,9.3,23.0,26,0,0
+Cumberland (UP-NW),Harrison,cumberland-up-nw-1ad5,harrison-1b48,42.0525,-87.9122,41.874,-87.6275,19.1,67,54,X3|Red,73.9,76.9,22.2,22.9,33,0,0
+Arlington Heights,Taylor/Clinton,arlington-heights-1b8c,taylor-clinton-1b7c,42.0842,-87.9836,41.8698,-87.6408,23.0,80,55,X3,74.8,77.8,26.7,22.8,4,0,0
+Cumberland (UP-NW),Lake (Subway),cumberland-up-nw-1ad5,lake-subway-1bb5,42.0525,-87.9122,41.8848,-87.6278,18.7,62,56,X3|G,75.8,78.8,21.6,22.8,197,0,0
+Des Plaines,Adams/Wabash,des-plaines-1bba,adams-wabash-1b2a,42.0408,-87.8867,41.8795,-87.626,17.4,58,55,X3|G,74.8,77.8,20.4,22.8,268,0,0
+Des Plaines,Lake (Subway),des-plaines-1bba,lake-subway-1bb5,42.0408,-87.8867,41.8848,-87.6278,17.1,56,55,X3|G,74.8,77.8,20.1,22.8,424,0,0
+Norwood Park,18th St.,norwood-park-1c33,18th-st-1b2c,41.9917,-87.7989,41.8583,-87.6181,13.1,81,40,X3,59.8,62.8,16.4,22.8,1,0,0
+Rosemont (Blue),Chicago Union Station,rosemont-blue-1bc0,chicago-union-station-1bfc,41.9835,-87.8594,41.8789,-87.6389,13.5,52,48,Blue|X3,67.8,70.8,15.7,22.8,9,0,0
+Cumberland (UP-NW),Quincy,cumberland-up-nw-1ad5,quincy-1b83,42.0525,-87.9122,41.8787,-87.6337,18.7,62,54,X3,73.7,76.7,21.6,22.7,172,0,0
+Cumberland (UP-NW),Millennium Station,cumberland-up-nw-1ad5,millennium-station-1adf,42.0525,-87.9122,41.8842,-87.6231,18.9,63,58,X3|60,77.7,80.7,21.8,22.7,131,0,0
+Park Ridge,18th St.,park-ridge-1af7,18th-st-1b2c,42.0103,-87.8317,41.8583,-87.6181,15.2,86,44,X3,63.7,66.7,19.6,22.7,1,0,0
+Glencoe,Chicago/Halsted (Bally's),glencoe-1b50,chicago-halsted-bally-s-1b9c,42.1356,-87.7581,41.8958,-87.6474,17.4,71,50,UP-N|X4,69.5,72.5,22.7,22.5,2,0,0
+Mt. Prospect,Monroe (Red),mt-prospect-1b0c,monroe-red-1b86,42.0631,-87.9361,41.8807,-87.6277,20.3,68,57,X3|Red,76.4,79.4,23.2,22.4,226,0,0
+Indian Hill,Clinton (Blue),indian-hill-1b61,clinton-blue-1ae3,42.0944,-87.7239,41.8755,-87.641,15.6,66,49,X1,68.4,71.4,22.0,22.4,93,0,0
+Central St.,Taylor/Clinton,central-st-1b64,taylor-clinton-1b7c,42.0642,-87.6981,41.8698,-87.6408,13.7,62,39,X4,58.3,61.3,16.3,22.3,7,0,0
+Cumberland (UP-NW),Monroe (Blue),cumberland-up-nw-1ad5,monroe-blue-1b74,42.0525,-87.9122,41.8807,-87.6294,18.8,60,56,X3|Red,75.2,78.2,22.4,22.2,196,0,0
+Mt. Prospect,Quincy,mt-prospect-1b0c,quincy-1b83,42.0631,-87.9361,41.8787,-87.6337,20.1,68,56,X3,75.2,78.2,23.0,22.2,210,0,0
+Des Plaines,Millennium Station,des-plaines-1bba,millennium-station-1adf,42.0408,-87.8867,41.8842,-87.6231,17.3,57,57,X3|60,76.1,79.1,20.3,22.1,260,0,0
+Des Plaines,Harold Washington Library-State/Van Buren,des-plaines-1bba,harold-washington-library-state-van-buren-1b72,42.0408,-87.8867,41.8769,-87.6282,17.5,59,55,X3|Red,74.0,77.0,20.8,22.0,251,0,0
+Western Springs,Chicago Union Station,western-springs-1aed,chicago-union-station-1bfc,41.8089,-87.9011,41.8789,-87.6389,14.4,45,42,X5,60.9,63.9,18.1,21.9,476,0,0
+Mt. Prospect,Washington,mt-prospect-1b0c,washington-1b63,42.0631,-87.9361,41.8832,-87.6294,20.1,65,58,X3|J14,76.9,79.9,23.3,21.9,270,0,0
+Wilmette,Taylor/Clinton,wilmette-1b29,taylor-clinton-1b7c,42.0772,-87.7092,41.8698,-87.6408,14.7,61,43,X1,61.9,64.9,17.4,21.9,4,0,0
+Arlington Park,Western/Logan,arlington-park-1ade,western-logan-1c00,42.0953,-88.0092,41.9287,-87.6878,20.1,78,44,X2,62.9,65.9,25.7,21.9,0,0,0
+Dee Road,Washington/Wabash,dee-road-1b14,washington-wabash-1b16,42.0242,-87.8561,41.8832,-87.6262,15.3,61,48,X3|G,66.8,69.8,19.8,21.8,268,0,0
+Mt. Prospect,Jackson (Red),mt-prospect-1b0c,jackson-red-1b7e,42.0631,-87.9361,41.8782,-87.6276,20.4,68,57,X3|Red,75.8,78.8,23.9,21.8,178,0,0
+Park Ridge,Harrison,park-ridge-1af7,harrison-1b48,42.0103,-87.8317,41.874,-87.6275,14.1,64,46,X3|Red,64.8,67.8,18.8,21.8,93,0,0
+Highwood,Chicago/Halsted (Bally's),highwood-1ad1,chicago-halsted-bally-s-1b9c,42.2033,-87.8106,41.8958,-87.6474,22.7,82,59,UP-N|X1,77.7,80.7,26.9,21.7,3,0,0
+Central St.,Clinton (Green/Pink),central-st-1b64,clinton-green-pink-1b76,42.0642,-87.6981,41.8857,-87.6418,12.6,52,37,X4,55.6,58.6,14.6,21.6,198,0,0
+Central St.,Clybourn,central-st-1b64,clybourn-1b80,42.0642,-87.6981,41.9169,-87.6681,10.2,34,26,X4,44.6,47.6,10.7,21.6,5,0,0
+Mt. Prospect,Grand (Blue),mt-prospect-1b0c,grand-blue-1b7a,42.0631,-87.9361,41.8912,-87.6476,19.0,61,53,X3,71.6,74.6,21.8,21.6,5,0,0
+Mt. Prospect,Clark/Lake,mt-prospect-1b0c,clark-lake-1b69,42.0631,-87.9361,41.8857,-87.6309,19.9,63,58,X3|G,76.4,79.4,23.0,21.4,198,0,0
+Mt. Prospect,Jackson (Blue),mt-prospect-1b0c,jackson-blue-1b6c,42.0631,-87.9361,41.8782,-87.6293,20.3,66,57,X3|7,75.3,78.3,23.8,21.3,199,0,0
+Wilmette,Clinton (Green/Pink),wilmette-1b29,clinton-green-pink-1b76,42.0772,-87.7092,41.8857,-87.6418,13.6,51,41,X1,59.3,62.3,15.7,21.3,228,0,0
+Cumberland (UP-NW),Harold Washington Library-State/Van Buren,cumberland-up-nw-1ad5,harold-washington-library-state-van-buren-1b72,42.0525,-87.9122,41.8769,-87.6282,19.0,64,56,X3|Red,74.3,77.3,22.3,21.3,101,0,0
+Evanston (Davis St.),Clybourn,evanston-davis-st-1b81,clybourn-1b80,42.0481,-87.6847,41.9169,-87.6681,9.1,26,24,X4,42.3,45.3,9.4,21.3,6,0,0
+Irving Park,Jackson (Blue),irving-park-1ba4,jackson-blue-1b6c,41.9525,-87.7297,41.8782,-87.6293,7.3,35,34,X2|1,52.3,55.3,8.6,21.3,1822,0,0
+Mt. Prospect,Morgan (Green/Pink),mt-prospect-1b0c,morgan-green-pink-1b1c,42.0631,-87.9361,41.8856,-87.6521,19.1,65,54,X3|G,72.3,75.3,22.4,21.3,12,0,0
+Mt. Prospect,Washington/Wabash,mt-prospect-1b0c,washington-wabash-1b16,42.0631,-87.9361,41.8832,-87.6262,20.2,68,59,X3|G,77.1,80.1,23.2,21.1,195,0,0
+Dee Road,Monroe (Red),dee-road-1b14,monroe-red-1b86,42.0242,-87.8561,41.8807,-87.6277,15.4,61,49,X3|Red,67.0,70.0,20.0,21.0,328,0,0
+Main St.,Chicago Union Station,main-st-1ac0,chicago-union-station-1bfc,42.0333,-87.68,41.8789,-87.6389,10.8,46,33,X4,50.9,53.9,13.5,20.9,683,0,0
+Arlington Park,Chicago OTC,arlington-park-1ade,chicago-otc-1b12,42.0953,-88.0092,41.8822,-87.6406,24.0,66,58,X2,75.9,78.9,35.6,20.9,55,0,0
+Dee Road,Jackson (Red),dee-road-1b14,jackson-red-1b7e,42.0242,-87.8561,41.8782,-87.6276,15.5,63,49,X3|Red,66.9,69.9,20.1,20.9,250,0,0
+Melrose Park,Chicago Union Station,melrose-park-1b85,chicago-union-station-1bfc,41.8903,-87.8556,41.8789,-87.6389,11.2,55,38,X6,55.9,58.9,13.3,20.9,144,0,0
+Des Plaines,LaSalle Street,des-plaines-1bba,lasalle-street-1b03,42.0408,-87.8867,41.8764,-87.6322,17.3,59,55,X3|7,72.9,75.9,20.8,20.9,337,0,0
+Hubbard Woods,Clinton (Green/Pink),hubbard-woods-1b2c,clinton-green-pink-1b76,42.1181,-87.7436,41.8857,-87.6418,16.8,68,53,UP-N|X4,70.9,73.9,21.4,20.9,120,0,0
+Evanston (Davis St.),Taylor/Clinton,evanston-davis-st-1b81,taylor-clinton-1b7c,42.0481,-87.6847,41.8698,-87.6408,12.5,56,38,X4,55.8,58.8,15.3,20.8,4,0,0
+Winnetka,Washington/Wells,winnetka-1b26,washington-wells-1b74,42.1053,-87.7328,41.8827,-87.6338,16.1,58,53,X1|60,70.8,73.8,21.5,20.8,595,0,0
+Arlington Park,18th St.,arlington-park-1ade,18th-st-1b2c,42.0953,-88.0092,41.8583,-87.6181,25.9,106,62,X2,79.8,82.8,37.3,20.8,0,0,0
+Howard/Clark,Chicago Union Station,howard-clark-1b2e,chicago-union-station-1bfc,42.0192,-87.677,41.8789,-87.6389,9.8,,31,X4,48.7,51.7,12.6,20.7,856,0,0
+Mt. Prospect,Harrison,mt-prospect-1b0c,harrison-1b48,42.0631,-87.9361,41.874,-87.6275,20.5,73,57,X3|Red,74.7,77.7,23.7,20.7,46,0,0
+Cumberland (UP-NW),LaSalle Street,cumberland-up-nw-1ad5,lasalle-street-1b03,42.0525,-87.9122,41.8764,-87.6322,18.8,64,56,X3|7,73.7,76.7,22.3,20.7,119,0,0
+Evanston (Davis St.),Division/Elston,evanston-davis-st-1b81,division-elston-1aee,42.0481,-87.6847,41.9034,-87.6603,10.0,48,30,X4,47.7,50.7,10.5,20.7,22,0,0
+Rogers Park,Chicago/Halsted (Bally's),rogers-park-1b79,chicago-halsted-bally-s-1b9c,42.0094,-87.6756,41.8958,-87.6474,7.9,53,26,X4,43.6,46.6,8.7,20.6,48,0,0
+Cumberland (UP-NW),Clinton (Blue),cumberland-up-nw-1ad5,clinton-blue-1ae3,42.0525,-87.9122,41.8755,-87.641,18.5,60,52,X3,69.5,72.5,21.5,20.5,48,0,0
+Dee Road,Adams/Wabash,dee-road-1b14,adams-wabash-1b2a,42.0242,-87.8561,41.8795,-87.626,15.5,64,50,X3|G,67.4,70.4,20.0,20.4,217,0,0
+Mt. Prospect,LaSalle,mt-prospect-1b0c,lasalle-1b4c,42.0631,-87.9361,41.8756,-87.6317,20.3,68,58,X3|Blue,75.4,78.4,23.7,20.4,115,0,0
+Elmwood Park - Conti Cir,Chicago Union Station,elmwood-park-conti-cir-1ad3,chicago-union-station-1bfc,41.9265,-87.8201,41.8789,-87.6389,9.9,,37,X5|NCS,54.4,57.4,11.5,20.4,306,0,0
+Des Plaines,18th St.,des-plaines-1bba,18th-st-1b2c,42.0408,-87.8867,41.8583,-87.6181,18.7,69,51,X3,68.4,71.4,24.1,20.4,0,0,0
+Evanston (Davis St.),Clinton (Green/Pink),evanston-davis-st-1b81,clinton-green-pink-1b76,42.0481,-87.6847,41.8857,-87.6418,11.4,44,36,X4,53.3,56.3,13.5,20.3,224,0,0
+Des Plaines,Clinton (Blue),des-plaines-1bba,clinton-blue-1ae3,42.0408,-87.8867,41.8755,-87.641,17.0,52,51,X3,68.3,71.3,19.9,20.3,133,0,0
+Arlington Heights,Western/Logan,arlington-heights-1b8c,western-logan-1c00,42.0842,-87.9836,41.9287,-87.6878,18.6,73,41,X3,58.3,61.3,21.5,20.3,2,0,0
+Kenilworth,Chicago OTC,kenilworth-1b67,chicago-otc-1b12,42.0864,-87.7167,41.8822,-87.6406,14.6,54,42,X1,59.2,62.2,17.4,20.2,472,0,0
+Indian Hill,Chicago OTC,indian-hill-1b61,chicago-otc-1b12,42.0944,-87.7239,41.8822,-87.6406,15.2,56,44,X1,61.2,64.2,18.1,20.2,285,0,0
+Hubbard Woods,Chicago Union Station,hubbard-woods-1b2c,chicago-union-station-1bfc,42.1181,-87.7436,41.8789,-87.6389,17.3,68,53,UP-N|X4,70.2,73.2,21.7,20.2,285,0,0
+Winnetka,Clinton (Blue),winnetka-1b26,clinton-blue-1ae3,42.1053,-87.7328,41.8755,-87.641,16.5,58,51,X1,68.2,71.2,21.7,20.2,98,0,0
+Howard/Clark,Division/Elston,howard-clark-1b2e,division-elston-1aee,42.0192,-87.677,41.9034,-87.6603,8.0,,24,X4,41.2,44.2,8.3,20.2,65,0,0
+Mt. Prospect,Western/Logan,mt-prospect-1b0c,western-logan-1c00,42.0631,-87.9361,41.9287,-87.6878,15.8,63,37,X3,54.2,57.2,18.3,20.2,6,0,0
+Central St.,Chicago OTC,central-st-1b64,chicago-otc-1b12,42.0642,-87.6981,41.8822,-87.6406,12.9,45,37,X4,54.0,57.0,15.7,20.0,431,0,0
+Dee Road,Monroe (Blue),dee-road-1b14,monroe-blue-1b74,42.0242,-87.8561,41.8807,-87.6294,15.3,59,50,X3|Red,67.0,70.0,20.2,20.0,376,0,0
+Mt. Prospect,Washington/Wells,mt-prospect-1b0c,washington-wells-1b74,42.0631,-87.9361,41.8827,-87.6338,19.9,64,57,X3|60,74.0,77.0,22.7,20.0,258,0,0
+Mt. Prospect,Adams/Wabash,mt-prospect-1b0c,adams-wabash-1b2a,42.0631,-87.9361,41.8795,-87.626,20.4,71,60,X3|G,77.0,80.0,23.4,20.0,163,0,0
+Central St.,Morgan (Green/Pink),central-st-1b64,morgan-green-pink-1b1c,42.0642,-87.6981,41.8856,-87.6521,12.5,58,41,X4|G,58.0,61.0,15.1,20.0,22,0,0
+Arlington Heights,Monroe (Red),arlington-heights-1b8c,monroe-red-1b86,42.0842,-87.9836,41.8807,-87.6277,23.1,76,61,X3|Red,77.9,80.9,36.2,19.9,245,0,0
+Mt. Prospect,Monroe (Blue),mt-prospect-1b0c,monroe-blue-1b74,42.0631,-87.9361,41.8807,-87.6294,20.2,66,59,X3|Red,75.9,78.9,23.9,19.9,244,0,0
+Arlington Park,Roosevelt,arlington-park-1ade,roosevelt-1b21,42.0953,-88.0092,41.8674,-87.627,25.2,86,60,X2,76.9,79.9,36.0,19.9,0,0,0
+Arlington Park,Clinton (Green/Pink),arlington-park-1ade,clinton-green-pink-1b76,42.0953,-88.0092,41.8857,-87.6418,23.8,73,56,X2,72.8,75.8,35.6,19.8,17,0,0
+Mt. Prospect,Lake (Subway),mt-prospect-1b0c,lake-subway-1bb5,42.0631,-87.9361,41.8848,-87.6278,20.1,68,60,X3|G,76.8,79.8,23.1,19.8,234,0,0
+Melrose Park,Chicago OTC,melrose-park-1b85,chicago-otc-1b12,41.8903,-87.8556,41.8822,-87.6406,11.1,48,40,X6,56.8,59.8,13.4,19.8,144,0,0
+Main St.,Division/Elston,main-st-1ac0,division-elston-1aee,42.0333,-87.68,41.9034,-87.6603,9.0,47,26,X4,42.8,45.8,9.2,19.8,22,0,0
+Park Ridge,Washington/Wabash,park-ridge-1af7,washington-wabash-1b16,42.0103,-87.8317,41.8832,-87.6262,13.7,58,46,X3|G,62.6,65.6,18.2,19.6,556,0,0
+Dee Road,Lake (Subway),dee-road-1b14,lake-subway-1bb5,42.0242,-87.8561,41.8848,-87.6278,15.2,61,50,X3|G,66.6,69.6,19.7,19.6,325,0,0
+Mt. Prospect,LaSalle Street,mt-prospect-1b0c,lasalle-street-1b03,42.0631,-87.9361,41.8764,-87.6322,20.3,70,58,X3|7,74.5,77.5,23.8,19.5,156,0,0
+Mars,Chicago Union Station,mars-1b8c,chicago-union-station-1bfc,41.9192,-87.7944,41.8789,-87.6389,8.5,44,34,X5,50.5,53.5,10.0,19.5,241,0,0
+Highlands,Chicago Union Station,highlands-1b33,chicago-union-station-1bfc,41.805,-87.9183,41.8789,-87.6389,15.3,48,44,X5,60.4,63.4,18.7,19.4,176,0,0
+Hollywood,Chicago Union Station,hollywood-1b77,chicago-union-station-1bfc,41.8244,-87.8339,41.8789,-87.6389,10.7,48,38,X5,54.4,57.4,14.2,19.4,136,0,0
+Arlington Park,Clark/Lake,arlington-park-1ade,clark-lake-1b69,42.0953,-88.0092,41.8857,-87.6309,24.3,75,66,X2|Pink,82.4,85.4,30.3,19.4,56,0,0
+Arlington Heights,Washington,arlington-heights-1b8c,washington-1b63,42.0842,-87.9836,41.8832,-87.6294,22.9,72,61,X3|J14,77.3,80.3,26.5,19.3,298,0,0
+Mt. Prospect,Harold Washington Library-State/Van Buren,mt-prospect-1b0c,harold-washington-library-state-van-buren-1b72,42.0631,-87.9361,41.8769,-87.6282,20.4,70,59,X3|Red,75.2,78.2,23.8,19.2,132,0,0
+Park Ridge,Jackson (Red),park-ridge-1af7,jackson-red-1b7e,42.0103,-87.8317,41.8782,-87.6276,13.9,59,47,X3|Red,63.0,66.0,18.6,19.0,512,0,0
+Mt. Prospect,Clinton (Blue),mt-prospect-1b0c,clinton-blue-1ae3,42.0631,-87.9361,41.8755,-87.641,20.0,66,55,X3,71.0,74.0,23.0,19.0,59,0,0
+Arlington Park,Grand (Blue),arlington-park-1ade,grand-blue-1b7a,42.0953,-88.0092,41.8912,-87.6476,23.3,72,60,X2|9|Blue,76.0,79.0,29.2,19.0,0,0,0
+Cumberland (UP-NW),Western/Logan,cumberland-up-nw-1ad5,western-logan-1c00,42.0525,-87.9122,41.9287,-87.6878,14.4,60,34,X3,50.0,53.0,16.8,19.0,3,0,0
+Cumberland (UP-NW),Merchandise Mart (Brown/Purple),cumberland-up-nw-1ad5,merchandise-mart-brown-purple-1b7d,42.0525,-87.9122,41.889,-87.6339,18.2,65,58,X3,74.0,77.0,21.1,19.0,88,0,0
+Park Ridge,Monroe (Red),park-ridge-1af7,monroe-red-1b86,42.0103,-87.8317,41.8807,-87.6277,13.8,58,47,X3|Red,62.9,65.9,18.4,18.9,656,0,0
+Arlington Heights,Grand (Blue),arlington-heights-1b8c,grand-blue-1b7a,42.0842,-87.9836,41.8912,-87.6476,21.8,69,57,X3,72.9,75.9,25.0,18.9,3,1,0
+Galewood,Chicago Union Station,galewood-1bc9,chicago-union-station-1bfc,41.9164,-87.7858,41.8789,-87.6389,8.0,42,33,X5,48.9,51.9,9.3,18.9,254,0,0
+Main St.,Clybourn,main-st-1ac0,clybourn-1b80,42.0333,-87.68,41.9169,-87.6681,8.0,28,21,X4,36.9,39.9,8.1,18.9,10,0,0
+Hinsdale,Chicago Union Station,hinsdale-1b67,chicago-union-station-1bfc,41.8028,-87.9283,41.8789,-87.6389,15.8,50,46,X5,61.8,64.8,20.5,18.8,205,0,0
+Arlington Heights,Quincy,arlington-heights-1b8c,quincy-1b83,42.0842,-87.9836,41.8787,-87.6337,22.9,75,60,X3,75.7,78.7,26.3,18.7,258,0,0
+Mt. Prospect,Millennium Station,mt-prospect-1b0c,millennium-station-1adf,42.0631,-87.9361,41.8842,-87.6231,20.3,69,63,X3|60,78.7,81.7,23.3,18.7,176,0,0
+Evanston (Davis St.),Chicago OTC,evanston-davis-st-1b81,chicago-otc-1b12,42.0481,-87.6847,41.8822,-87.6406,11.6,37,35,X4,50.6,53.6,14.7,18.6,454,0,0
+Peterson/Ridge,Chicago/Halsted (Bally's),peterson-ridge-1b23,chicago-halsted-bally-s-1b9c,41.9911,-87.675,41.8958,-87.6474,6.7,48,22,X4,37.6,40.6,9.6,18.6,40,0,0
+Park Ridge,Harold Washington Library-State/Van Buren,park-ridge-1af7,harold-washington-library-state-van-buren-1b72,42.0103,-87.8317,41.8769,-87.6282,13.9,60,49,X3|Red,64.6,67.6,18.7,18.6,328,0,0
+Belmont/Kedzie,Chicago Union Station,belmont-kedzie-1b51,chicago-union-station-1bfc,41.9396,-87.7073,41.8789,-87.6389,5.5,,24,X2,39.6,42.6,6.6,18.6,1305,0,0
+Grand/Harlem,Chicago Union Station,grand-harlem-1b75,chicago-union-station-1bfc,41.9236,-87.8077,41.8789,-87.6389,9.2,,38,X5,53.6,56.6,10.7,18.6,378,0,0
+Arlington Heights,Jackson (Red),arlington-heights-1b8c,jackson-red-1b7e,42.0842,-87.9836,41.8782,-87.6276,23.2,76,61,X3|Red,76.5,79.5,27.1,18.5,193,0,0
+Park Ridge,Adams/Wabash,park-ridge-1af7,adams-wabash-1b2a,42.0103,-87.8317,41.8795,-87.626,13.9,60,48,X3|G,63.5,66.5,18.5,18.5,462,0,0
+Rogers Park,Chicago Union Station,rogers-park-1b79,chicago-union-station-1bfc,42.0094,-87.6756,41.8789,-87.6389,9.2,41,31,X4,46.4,49.4,12.0,18.4,1058,0,0
+Main St.,Taylor/Clinton,main-st-1ac0,taylor-clinton-1b7c,42.0333,-87.68,41.8698,-87.6408,11.4,56,35,X4,50.4,53.4,13.8,18.4,11,0,0
+Howard/Clark,Taylor/Clinton,howard-clark-1b2e,taylor-clinton-1b7c,42.0192,-87.677,41.8698,-87.6408,10.4,,33,X4,48.3,51.3,12.9,18.3,11,0,0
+Highland Park,Chicago/Halsted (Bally's),highland-park-1bb1,chicago-halsted-bally-s-1b9c,42.1833,-87.7975,41.8958,-87.6474,21.2,76,56,X1,71.3,74.3,25.7,18.3,0,0,0
+Arlington Heights,Morgan (Green/Pink),arlington-heights-1b8c,morgan-green-pink-1b1c,42.0842,-87.9836,41.8856,-87.6521,21.9,72,58,X3|G,73.3,76.3,25.6,18.3,7,0,0
+Palatine,Clybourn,palatine-1ad9,clybourn-1b80,42.1131,-88.0483,41.9169,-87.6681,23.8,57,53,X2,68.3,71.3,26.8,18.3,2,0,0
+Arlington Park,Taylor/Clinton,arlington-park-1ade,taylor-clinton-1b7c,42.0953,-88.0092,41.8698,-87.6408,24.5,84,58,X2,73.1,76.1,35.3,18.1,0,0,0
+Palatine,Chicago/Halsted (Bally's),palatine-1ad9,chicago-halsted-bally-s-1b9c,42.1131,-88.0483,41.8958,-87.6474,25.5,83,61,X2,76.1,79.1,28.9,18.1,3,0,0
+Arlington Heights,Jackson (Blue),arlington-heights-1b8c,jackson-blue-1b6c,42.0842,-87.9836,41.8782,-87.6293,23.1,74,61,X3|7,76.0,79.0,27.0,18.0,220,0,0
+Glencoe,Clinton (Green/Pink),glencoe-1b50,clinton-green-pink-1b76,42.1356,-87.7581,41.8857,-87.6418,18.2,61,55,UP-N|X4,70.0,73.0,23.7,18.0,92,0,0
+Howard,Chicago/Halsted (Bally's),howard-1b6c,chicago-halsted-bally-s-1b9c,42.0191,-87.6729,41.8958,-87.6474,8.6,52,31,X4,46.0,49.0,9.2,18.0,28,0,0
+Arlington Heights,Washington/Wabash,arlington-heights-1b8c,washington-wabash-1b16,42.0842,-87.9836,41.8832,-87.6262,23.0,75,63,X3|G,77.9,80.9,26.4,17.9,190,0,0
+Glencoe,Chicago Union Station,glencoe-1b50,chicago-union-station-1bfc,42.1356,-87.7581,41.8789,-87.6389,18.7,61,55,UP-N|X4,69.9,72.9,24.0,17.9,199,0,0
+Main St.,Clinton (Green/Pink),main-st-1ac0,clinton-green-pink-1b76,42.0333,-87.68,41.8857,-87.6418,10.3,46,33,X4,47.7,50.7,13.0,17.7,336,0,0
+Stone Ave.,Chicago Union Station,stone-ave-1b87,chicago-union-station-1bfc,41.8142,-87.8783,41.8789,-87.6389,13.1,42,39,X5,53.5,56.5,16.2,17.5,611,0,0
+Arlington Heights,LaSalle Street,arlington-heights-1b8c,lasalle-street-1b03,42.0842,-87.9836,41.8764,-87.6322,23.1,78,62,X3|7,76.4,79.4,27.0,17.4,190,0,0
+Park Ridge,Lake (Subway),park-ridge-1af7,lake-subway-1bb5,42.0103,-87.8317,41.8848,-87.6278,13.6,58,48,X3|G,62.4,65.4,18.2,17.4,646,0,0
+Arlington Heights,Clark/Lake,arlington-heights-1b8c,clark-lake-1b69,42.0842,-87.9836,41.8857,-87.6309,22.7,71,63,X3|G,77.3,80.3,26.2,17.3,199,0,0
+Cumberland (UP-NW),Van Buren St.,cumberland-up-nw-1ad5,van-buren-st-1b17,42.0525,-87.9122,41.8769,-87.6231,19.2,70,60,X3|Red,74.3,77.3,22.5,17.3,57,0,0
+Arlington Heights,Harrison,arlington-heights-1b8c,harrison-1b48,42.0842,-87.9836,41.874,-87.6275,23.4,81,61,X3|Red,75.2,78.2,26.9,17.2,46,0,0
+Central St.,Clinton (Blue),central-st-1b64,clinton-blue-1ae3,42.0642,-87.6981,41.8755,-87.641,13.3,54,43,X4,57.2,60.2,15.8,17.2,142,0,0
+Fox River Grove,Chicago/Halsted (Bally's),fox-river-grove-1b59,chicago-halsted-bally-s-1b9c,42.1978,-88.2194,41.8958,-87.6474,36.1,94,76,UP-NW|X4,90.2,93.2,41.7,17.2,1,0,0
+LaGrange Road,Chicago Union Station,lagrange-road-1b2e,chicago-union-station-1bfc,41.8158,-87.8711,41.8789,-87.6389,12.7,40,37,X5,51.1,54.1,15.7,17.1,565,0,0
+Howard/Clark,Clinton (Green/Pink),howard-clark-1b2e,clinton-green-pink-1b76,42.0192,-87.677,41.8857,-87.6418,9.4,,31,X4,45.1,48.1,12.1,17.1,422,0,0
+Arlington Heights,LaSalle,arlington-heights-1b8c,lasalle-1b4c,42.0842,-87.9836,41.8756,-87.6317,23.1,76,62,X3|Blue,76.1,79.1,26.9,17.1,158,0,0
+Arlington Heights,Washington/Wells,arlington-heights-1b8c,washington-wells-1b74,42.0842,-87.9836,41.8827,-87.6338,22.7,71,61,X3|60,75.0,78.0,26.0,17.0,310,0,0
+Kenilworth,Roosevelt,kenilworth-1b67,roosevelt-1b21,42.0864,-87.7167,41.8674,-87.627,15.7,66,45,X1,59.0,62.0,17.6,17.0,4,0,0
+Indian Hill,Roosevelt,indian-hill-1b61,roosevelt-1b21,42.0944,-87.7239,41.8674,-87.627,16.4,68,47,X1,60.9,63.9,18.3,16.9,3,0,0
+Winnetka,Roosevelt,winnetka-1b26,roosevelt-1b21,42.1053,-87.7328,41.8674,-87.627,17.2,65,49,X1,62.8,65.8,19.1,16.8,6,0,0
+Oak Park,Clark/Lake,oak-park-1afc,clark-lake-1b69,41.8869,-87.8011,41.8857,-87.6309,8.8,39,38,X6|Pink,51.8,54.8,11.0,16.8,1169,0,0
+Mt. Prospect,Merchandise Mart (Brown/Purple),mt-prospect-1b0c,merchandise-mart-brown-purple-1b7d,42.0631,-87.9361,41.889,-87.6339,19.7,71,60,X3,73.8,76.8,22.6,16.8,97,0,0
+Oak Park,Clinton (Green/Pink),oak-park-1afc,clinton-green-pink-1b76,41.8869,-87.8011,41.8857,-87.6418,8.2,36,34,X6|Pink,47.8,50.8,10.4,16.8,459,0,0
+Montrose (Blue),Monroe (Red),montrose-blue-1b8c,monroe-red-1b86,41.9609,-87.7429,41.8807,-87.6277,8.1,34,34,X2|Red,47.7,50.7,11.6,16.7,1674,0,0
+South Boulevard,Chicago Union Station,south-boulevard-1b82,chicago-union-station-1bfc,42.0276,-87.6783,41.8789,-87.6389,10.4,49,39,X1,52.7,55.7,13.4,16.7,751,0,0
+Arlington Heights,Millennium Station,arlington-heights-1b8c,millennium-station-1adf,42.0842,-87.9836,41.8842,-87.6231,23.1,77,66,X3|60,79.7,82.7,26.5,16.7,146,0,0
+Arlington Park,Washington,arlington-park-1ade,washington-1b63,42.0953,-88.0092,41.8832,-87.6294,24.4,75,64,X2|9|Blue,77.6,80.6,35.9,16.6,85,0,0
+Arlington Heights,Monroe (Blue),arlington-heights-1b8c,monroe-blue-1b74,42.0842,-87.9836,41.8807,-87.6294,23.0,74,63,X3|Red,76.6,79.6,27.1,16.6,273,0,0
+Arlington Heights,Adams/Wabash,arlington-heights-1b8c,adams-wabash-1b2a,42.0842,-87.9836,41.8795,-87.626,23.2,79,64,X3|G,77.6,80.6,26.6,16.6,166,0,0
+Arlington Heights,Lake (Subway),arlington-heights-1b8c,lake-subway-1bb5,42.0842,-87.9836,41.8848,-87.6278,22.9,75,64,X3|G,77.6,80.6,26.3,16.6,248,0,0
+Rogers Park,Taylor/Clinton,rogers-park-1b79,taylor-clinton-1b7c,42.0094,-87.6756,41.8698,-87.6408,9.8,52,32,X4,45.6,48.6,12.3,16.6,15,0,0
+Oak Park,Washington/Wabash,oak-park-1afc,washington-wabash-1b16,41.8869,-87.8011,41.8832,-87.6262,9.0,41,40,X6|Pink,53.6,56.6,10.9,16.6,1239,0,0
+Braeside,Clinton (Green/Pink),braeside-1b58,clinton-green-pink-1b76,42.1528,-87.7725,41.8857,-87.6418,19.6,74,58,UP-N|X4,71.6,74.6,24.1,16.6,39,0,0
+River Forest,Chicago Union Station,river-forest-1b44,chicago-union-station-1bfc,41.8869,-87.825,41.8789,-87.6389,9.6,48,34,X6,47.5,50.5,11.4,16.5,273,0,0
+Arlington Heights,Clinton (Blue),arlington-heights-1b8c,clinton-blue-1ae3,42.0842,-87.9836,41.8755,-87.641,22.8,73,59,X3,72.5,75.5,26.2,16.5,71,0,0
+Gladstone Park,Brainerd,gladstone-park-1bbd,brainerd-1bab,41.9797,-87.7781,41.7322,-87.6589,18.1,89,68,X3|X6,81.5,84.5,23.6,16.5,0,1,0
+Western Springs,Chicago OTC,western-springs-1aed,chicago-otc-1b12,41.8089,-87.9011,41.8822,-87.6406,14.4,52,48,X5,61.2,64.2,18.2,16.2,447,0,0
+Main St.,Chicago OTC,main-st-1ac0,chicago-otc-1b12,42.0333,-87.68,41.8822,-87.6406,10.6,39,33,X4,46.1,49.1,13.1,16.1,643,0,0
+Arlington Park,Quincy,arlington-park-1ade,quincy-1b83,42.0953,-88.0092,41.8787,-87.6337,24.4,79,63,X2,76.1,79.1,35.8,16.1,81,0,0
+Central St.,Grand (Blue),central-st-1b64,grand-blue-1b7a,42.0642,-87.6981,41.8912,-87.6476,12.2,57,41,X4,54.1,57.1,14.5,16.1,19,0,0
+Fort Sheridan,Chicago/Halsted (Bally's),fort-sheridan-1b2a,chicago-halsted-bally-s-1b9c,42.2175,-87.8208,41.8958,-87.6474,23.8,84,61,UP-N|X1,74.0,77.0,28.1,16.0,2,0,0
+Central St.,Roosevelt,central-st-1b64,roosevelt-1b21,42.0642,-87.6981,41.8674,-87.627,14.0,59,41,X4,53.9,56.9,15.8,15.9,13,0,0
+Dee Road,Millennium Station,dee-road-1b14,millennium-station-1adf,42.0242,-87.8561,41.8842,-87.6231,15.4,62,52,X3|60,64.9,67.9,19.5,15.9,213,0,0
+Arlington Heights,Harold Washington Library-State/Van Buren,arlington-heights-1b8c,harold-washington-library-state-van-buren-1b72,42.0842,-87.9836,41.8769,-87.6282,23.2,78,63,X3|Red,75.8,78.8,27.0,15.8,138,0,0
+Oak Park,Chicago Union Station,oak-park-1afc,chicago-union-station-1bfc,41.8869,-87.8011,41.8789,-87.6389,8.4,37,31,X6,43.8,46.8,9.9,15.8,918,0,0
+Harlem/Lake,Chicago Union Station,harlem-lake-1b23,chicago-union-station-1bfc,41.8868,-87.8032,41.8789,-87.6389,8.5,41,32,X6,44.8,47.8,9.9,15.8,932,0,0
+Howard,Chicago Union Station,howard-1b6c,chicago-union-station-1bfc,42.0191,-87.6729,41.8789,-87.6389,9.8,47,36,X4,48.8,51.8,12.5,15.8,885,0,0
+Central (Purple),Chicago Union Station,central-purple-1b6b,chicago-union-station-1bfc,42.064,-87.6856,41.8789,-87.6389,12.9,55,47,201|X1,59.8,62.8,16.0,15.8,295,0,0
+Maywood,Chicago Union Station,maywood-1bc1,chicago-union-station-1bfc,41.8883,-87.8386,41.8789,-87.6389,10.3,52,36,X6,48.7,51.7,12.3,15.7,126,0,0
+Wilmette,Roosevelt,wilmette-1b29,roosevelt-1b21,42.0772,-87.7092,41.8674,-87.627,15.0,59,45,X1,57.7,60.7,16.9,15.7,7,0,0
+Arlington Park,Monroe (Red),arlington-park-1ade,monroe-red-1b86,42.0953,-88.0092,41.8807,-87.6277,24.6,79,65,X2|9|Blue,77.6,80.6,35.9,15.6,81,0,0
+Montrose (Blue),Washington/Wabash,montrose-blue-1b8c,washington-wabash-1b16,41.9609,-87.7429,41.8832,-87.6262,8.0,35,34,X2|Pink,46.5,49.5,11.4,15.5,1497,0,0
+Dempster,Chicago Union Station,dempster-1b44,chicago-union-station-1bfc,42.0417,-87.6816,41.8789,-87.6389,11.4,50,42,P|X1,54.3,57.3,14.3,15.3,655,0,0
+Braeside,Chicago Union Station,braeside-1b58,chicago-union-station-1bfc,42.1528,-87.7725,41.8789,-87.6389,20.0,74,59,UP-N|X4,71.3,74.3,24.4,15.3,83,0,0
+Evanston (Davis St.),Clinton (Blue),evanston-davis-st-1b81,clinton-blue-1ae3,42.0481,-87.6847,41.8755,-87.641,12.1,47,42,X4,54.2,57.2,14.7,15.2,160,0,0
+Arlington Park,Washington/Wabash,arlington-park-1ade,washington-wabash-1b16,42.0953,-88.0092,41.8832,-87.6262,24.5,78,66,X2|Pink,78.1,81.1,36.2,15.1,58,0,0
+Arlington Park,Washington/Wells,arlington-park-1ade,washington-wells-1b74,42.0953,-88.0092,41.8827,-87.6338,24.3,75,64,X2|56,76.0,79.0,35.8,15.0,98,0,0
+Palatine,Chicago OTC,palatine-1ad9,chicago-otc-1b12,42.1131,-88.0483,41.8822,-87.6406,26.3,69,65,X2,77.0,80.0,35.6,15.0,125,0,0
+Mt. Prospect,Van Buren St.,mt-prospect-1b0c,van-buren-st-1b17,42.0631,-87.9361,41.8769,-87.6231,20.6,75,63,X3|Red,75.0,78.0,24.0,15.0,70,0,0
+Hanson Park,Chicago Union Station,hanson-park-1be1,chicago-union-station-1bfc,41.9167,-87.7669,41.8789,-87.6389,7.1,40,31,X5,42.9,45.9,8.2,14.9,279,0,0
+Bellwood,Chicago Union Station,bellwood-1b7f,chicago-union-station-1bfc,41.8914,-87.8825,41.8789,-87.6389,12.6,58,42,X6,53.7,56.7,15.3,14.7,95,0,0
+Rogers Park,Clinton (Green/Pink),rogers-park-1b79,clinton-green-pink-1b76,42.0094,-87.6756,41.8857,-87.6418,8.7,41,31,X4,42.7,45.7,11.5,14.7,495,0,0
+Peterson/Ridge,Chicago Union Station,peterson-ridge-1b23,chicago-union-station-1bfc,41.9911,-87.675,41.8789,-87.6389,7.9,36,27,X4,38.6,41.6,10.8,14.6,1029,0,0
+Arlington Park,Lake (Subway),arlington-park-1ade,lake-subway-1bb5,42.0953,-88.0092,41.8848,-87.6278,24.4,79,67,X2|Pink,78.6,81.6,36.1,14.6,65,0,0
+Belmont (Blue),Division/Elston,belmont-blue-1af1,division-elston-1aee,41.9391,-87.7123,41.9034,-87.6603,3.6,22,21,X2,32.6,35.6,3.8,14.6,121,1,0
+Lavergne,Halsted Street,lavergne-1b69,halsted-street-1b2c,41.8356,-87.7833,41.8603,-87.6472,7.2,29,25,X5,36.5,39.5,8.3,14.5,19,0,0
+Indian Hill,Quincy,indian-hill-1b61,quincy-1b83,42.0944,-87.7239,41.8787,-87.6337,15.5,68,50,X1,61.4,64.4,18.0,14.4,416,0,0
+Arlington Park,Adams/Wabash,arlington-park-1ade,adams-wabash-1b2a,42.0953,-88.0092,41.8795,-87.626,24.7,83,67,X2|G,78.4,81.4,36.0,14.4,48,0,0
+Highland Park,Chicago Union Station,highland-park-1bb1,chicago-union-station-1bfc,42.1833,-87.7975,41.8789,-87.6389,22.5,67,61,X1,72.4,75.4,27.0,14.4,151,0,0
+Kenilworth,Quincy,kenilworth-1b67,quincy-1b83,42.0864,-87.7167,41.8787,-87.6337,14.9,66,48,X1,59.3,62.3,17.3,14.3,644,0,0
+Arlington Heights,Merchandise Mart (Brown/Purple),arlington-heights-1b8c,merchandise-mart-brown-purple-1b7d,42.0842,-87.9836,41.889,-87.6339,22.5,77,64,X3,75.2,78.2,25.8,14.2,116,0,0
+Arlington Heights,Belmont/Kedzie,arlington-heights-1b8c,belmont-kedzie-1b51,42.0842,-87.9836,41.9396,-87.7073,17.4,67,39,X3,50.2,53.2,20.5,14.2,1,0,0
+Winnetka,Quincy,winnetka-1b26,quincy-1b83,42.1053,-87.7328,41.8787,-87.6337,16.4,61,52,X1,63.1,66.1,18.8,14.1,497,0,0
+Western Springs,Quincy,western-springs-1aed,quincy-1b83,41.8089,-87.9011,41.8787,-87.6337,14.6,52,49,X5,60.1,63.1,18.4,14.1,616,0,0
+Ravenswood,Chicago Union Station,ravenswood-1b7d,chicago-union-station-1bfc,41.9683,-87.6744,41.8789,-87.6389,6.4,34,26,X4,37.1,40.1,9.7,14.1,2155,0,0
+Highland Park,Clinton (Green/Pink),highland-park-1bb1,clinton-green-pink-1b76,42.1833,-87.7975,41.8857,-87.6418,22.0,67,61,X1,72.1,75.1,26.6,14.1,69,0,0
+Cary,Chicago Union Station,cary-1aef,chicago-union-station-1bfc,42.2089,-88.2414,41.8789,-87.6389,38.5,89,84,UP-NW|X4,95.1,98.1,44.4,14.1,65,0,0
+Howard/Clark,Chicago OTC,howard-clark-1b2e,chicago-otc-1b12,42.0192,-87.677,41.8822,-87.6406,9.6,,33,X4,44.0,47.0,12.2,14.0,806,0,0
+Glen Ellyn,Chicago Union Station,glen-ellyn-1b6d,chicago-union-station-1bfc,41.8767,-88.0647,41.8789,-87.6389,22.0,64,59,UP-W|X6,69.9,72.9,27.3,13.9,203,0,0
+LaGrange Road,Chicago OTC,lagrange-road-1b2e,chicago-otc-1b12,41.8158,-87.8711,41.8822,-87.6406,12.7,46,43,X5,53.9,56.9,14.6,13.9,521,0,0
+Park Ridge,Millennium Station,park-ridge-1af7,millennium-station-1adf,42.0103,-87.8317,41.8842,-87.6231,13.8,61,50,X3|60,60.9,63.9,18.0,13.9,398,0,0
+Harlem Ave.,Chicago Union Station,harlem-ave-1b22,chicago-union-station-1bfc,41.8314,-87.8019,41.8789,-87.6389,9.0,42,34,X5,44.8,47.8,10.7,13.8,374,0,0
+Highwood,Clinton (Green/Pink),highwood-1ad1,clinton-green-pink-1b76,42.2033,-87.8106,41.8857,-87.6418,23.5,73,64,UP-N|X1,74.8,77.8,27.8,13.8,53,0,0
+Rogers Park,Chicago OTC,rogers-park-1b79,chicago-otc-1b12,42.0094,-87.6756,41.8822,-87.6406,8.9,34,31,X4,41.7,44.7,11.6,13.7,970,0,0
+Berwyn (BNSF),Chicago Union Station,berwyn-bnsf-1b78,chicago-union-station-1bfc,41.8331,-87.7936,41.8789,-87.6389,8.6,40,32,X5,42.7,45.7,10.3,13.7,413,0,0
+Ravinia,Chicago Union Station,ravinia-1b75,chicago-union-station-1bfc,42.165,-87.7828,41.8789,-87.6389,21.0,77,62,UP-N|X4,72.7,75.7,25.7,13.7,143,0,0
+Arlington Park,Jackson (Red),arlington-park-1ade,jackson-red-1b7e,42.0953,-88.0092,41.8782,-87.6276,24.7,80,65,X2|Red,75.6,78.6,35.7,13.6,56,0,0
+Arlington Park,LaSalle Street,arlington-park-1ade,lasalle-street-1b03,42.0953,-88.0092,41.8764,-87.6322,24.6,81,65,X2|151,75.6,78.6,35.6,13.6,61,0,0
+South Boulevard,Clinton (Green/Pink),south-boulevard-1b82,clinton-green-pink-1b76,42.0276,-87.6783,41.8857,-87.6418,9.9,48,39,X1,49.6,52.6,12.9,13.6,377,0,0
+Edison Park,Millennium Station,edison-park-1b15,millennium-station-1adf,42.0022,-87.8175,41.8842,-87.6231,12.9,60,48,X3|60,58.5,61.5,16.9,13.5,1025,0,0
+Lavergne,Chicago Union Station,lavergne-1b69,chicago-union-station-1bfc,41.8356,-87.7833,41.8789,-87.6389,8.0,38,30,X5,40.3,43.3,10.0,13.3,376,0,0
+Evanston (Davis St.),Roosevelt,evanston-davis-st-1b81,roosevelt-1b21,42.0481,-87.6847,41.8674,-87.627,12.8,49,40,X4,50.3,53.3,14.8,13.3,18,0,0
+Howard,Taylor/Clinton,howard-1b6c,taylor-clinton-1b7c,42.0191,-87.6729,41.8698,-87.6408,10.4,54,38,X4,48.3,51.3,12.8,13.3,11,0,0
+Central St.,Quincy,central-st-1b64,quincy-1b83,42.0642,-87.6981,41.8787,-87.6337,13.2,57,44,X4,54.2,57.2,15.5,13.2,649,0,0
+Wilmette,Quincy,wilmette-1b29,quincy-1b83,42.0772,-87.7092,41.8787,-87.6337,14.2,56,48,X1,58.2,61.2,16.6,13.2,720,0,0
+Howard/Clark,Clinton (Blue),howard-clark-1b2e,clinton-blue-1ae3,42.0192,-87.677,41.8755,-87.641,10.0,,37,X4,47.2,50.2,12.3,13.2,311,0,0
+Highwood,Chicago Union Station,highwood-1ad1,chicago-union-station-1bfc,42.2033,-87.8106,41.8789,-87.6389,24.0,73,64,UP-N|X1,74.1,77.1,28.1,13.1,119,0,0
+Melrose Park,Quincy,melrose-park-1b85,quincy-1b83,41.8903,-87.8556,41.8787,-87.6337,11.5,60,45,X6,55.1,58.1,13.6,13.1,249,0,0
+Main St.,Clinton (Blue),main-st-1ac0,clinton-blue-1ae3,42.0333,-87.68,41.8755,-87.641,11.0,47,39,X4,49.0,52.0,13.3,13.0,228,0,0
+Arlington Park,Jackson (Blue),arlington-park-1ade,jackson-blue-1b6c,42.0953,-88.0092,41.8782,-87.6293,24.6,78,65,X2|9|Blue,74.9,77.9,35.6,12.9,65,0,0
+Arlington Park,Harrison,arlington-park-1ade,harrison-1b48,42.0953,-88.0092,41.874,-87.6275,24.9,84,64,X2|Red,73.9,76.9,35.6,12.9,11,0,0
+Palatine,Chicago Union Station,palatine-1ad9,chicago-union-station-1bfc,42.1131,-88.0483,41.8789,-87.6389,26.6,76,66,X2,75.9,78.9,35.5,12.9,131,0,0
+Highlands,Chicago OTC,highlands-1b33,chicago-otc-1b12,41.805,-87.9183,41.8822,-87.6406,15.3,54,51,X5,60.9,63.9,18.8,12.9,164,0,0
+Gladstone Park,111th Street,gladstone-park-1bbd,111th-street-1b3d,41.9797,-87.7781,41.6924,-87.6327,21.1,135,72,X3|Red|RLE,81.9,84.9,25.1,12.9,0,1,0
+Bellwood,Chicago OTC,bellwood-1b7f,chicago-otc-1b12,41.8914,-87.8825,41.8822,-87.6406,12.5,51,44,X6,53.8,56.8,15.4,12.8,82,0,0
+Arlington Park,Monroe (Blue),arlington-park-1ade,monroe-blue-1b74,42.0953,-88.0092,41.8807,-87.6294,24.5,77,66,X2|9|Blue,75.7,78.7,35.7,12.7,87,0,0
+Melrose Park,Washington,melrose-park-1b85,washington-1b63,41.8903,-87.8556,41.8832,-87.6294,11.7,56,48,X6|Blue,57.6,60.6,13.7,12.6,331,0,0
+Arlington Heights,Van Buren St.,arlington-heights-1b8c,van-buren-st-1b17,42.0842,-87.9836,41.8769,-87.6231,23.4,83,67,X3|Red,76.6,79.6,27.2,12.6,71,0,0
+Peterson/Ridge,Taylor/Clinton,peterson-ridge-1b23,taylor-clinton-1b7c,41.9911,-87.675,41.8698,-87.6408,8.5,47,29,X4,38.5,41.5,11.0,12.5,19,0,0
+Kenilworth,18th St.,kenilworth-1b67,18th-st-1b2c,42.0864,-87.7167,41.8583,-87.6181,16.5,87,47,X1,56.5,59.5,17.9,12.5,0,0,0
+Morton Grove,Morgan (Green/Pink),morton-grove-1b3f,morgan-green-pink-1b1c,42.035,-87.7853,41.8856,-87.6521,12.4,58,58,MD-N|X2|G,67.4,70.4,15.7,12.4,5,1,0
+Main St.,Roosevelt,main-st-1ac0,roosevelt-1b21,42.0333,-87.68,41.8674,-87.627,11.7,46,37,X4,46.3,49.3,13.3,12.3,24,0,0
+Kenilworth,Washington/Wells,kenilworth-1b67,washington-wells-1b74,42.0864,-87.7167,41.8827,-87.6338,14.6,63,49,X1|60,58.2,61.2,16.2,12.2,795,0,0
+Howard/Clark,Roosevelt,howard-clark-1b2e,roosevelt-1b21,42.0192,-87.677,41.8674,-87.627,10.7,,35,X4,44.2,47.2,12.4,12.2,60,0,0
+Howard,Clinton (Green/Pink),howard-1b6c,clinton-green-pink-1b76,42.0191,-87.6729,41.8857,-87.6418,9.3,46,36,X4,45.2,48.2,12.0,12.2,431,0,0
+Hinsdale,Chicago OTC,hinsdale-1b67,chicago-otc-1b12,41.8028,-87.9283,41.8822,-87.6406,15.8,56,53,X5,62.2,65.2,20.6,12.2,192,0,0
+Central St.,Washington/Wells,central-st-1b64,washington-wells-1b74,42.0642,-87.6981,41.8827,-87.6338,12.9,54,44,X4,53.1,56.1,14.4,12.1,775,0,0
+Kenilworth,Jackson (Blue),kenilworth-1b67,jackson-blue-1b6c,42.0864,-87.7167,41.8782,-87.6293,15.0,69,50,X1|126,59.1,62.1,17.3,12.1,534,0,0
+Arlington Park,LaSalle,arlington-park-1ade,lasalle-1b4c,42.0953,-88.0092,41.8756,-87.6317,24.6,80,65,X2|Blue,74.1,77.1,35.6,12.1,44,0,0
+Indian Hill,Jackson (Blue),indian-hill-1b61,jackson-blue-1b6c,42.0944,-87.7239,41.8782,-87.6293,15.6,71,52,X1|126,61.1,64.1,17.9,12.1,343,0,0
+Indian Hill,Washington/Wells,indian-hill-1b61,washington-wells-1b74,42.0944,-87.7239,41.8827,-87.6338,15.3,65,51,X1|60,60.1,63.1,16.8,12.1,509,0,0
+Peterson/Ridge,Clinton (Green/Pink),peterson-ridge-1b23,clinton-green-pink-1b76,41.9911,-87.675,41.8857,-87.6418,7.4,36,27,X4,36.0,39.0,10.2,12.0,436,0,0
+Wilmette,Washington/Wells,wilmette-1b29,washington-wells-1b74,42.0772,-87.7092,41.8827,-87.6338,13.9,53,48,X1|60,57.0,60.0,15.5,12.0,871,0,0
+Irving Park,Monroe (Red),irving-park-1ba4,monroe-red-1b86,41.9525,-87.7297,41.8807,-87.6277,7.2,36,35,X2|Red,44.0,47.0,10.7,12.0,2031,0,0
+Central (Purple),Clark/Lake,central-purple-1b6b,clark-lake-1b69,42.064,-87.6856,41.8857,-87.6309,12.6,45,45,201|X1|G,53.9,56.9,14.1,11.9,329,0,0
+95th St. - Beverly Hills,Chicago Union Station,95th-st-beverly-hills-1b3d,chicago-union-station-1bfc,41.7214,-87.6672,41.8789,-87.6389,10.9,54,40,X6,48.9,51.9,15.2,11.9,346,0,0
+LaGrange Road,Clinton (Green/Pink),lagrange-road-1b2e,clinton-green-pink-1b76,41.8158,-87.8711,41.8857,-87.6418,12.8,53,44,X5|X2,52.9,55.9,17.0,11.9,258,0,0
+Central St.,18th St.,central-st-1b64,18th-st-1b2c,42.0642,-87.6981,41.8583,-87.6181,14.7,81,43,X4,51.8,54.8,16.2,11.8,1,0,0
+Arlington Park,Millennium Station,arlington-park-1ade,millennium-station-1adf,42.0953,-88.0092,41.8842,-87.6231,24.6,80,70,X2|Pink,78.8,81.8,36.3,11.8,39,0,0
+Indian Hill,Washington,indian-hill-1b61,washington-1b63,42.0944,-87.7239,41.8832,-87.6294,15.3,66,52,X1|60,60.7,63.7,17.9,11.7,458,0,0
+Kenilworth,Clark/Lake,kenilworth-1b67,clark-lake-1b69,42.0864,-87.7167,41.8857,-87.6309,14.5,66,49,X1|G,57.7,60.7,16.0,11.7,530,0,0
+Indian Hill,Clark/Lake,indian-hill-1b61,clark-lake-1b69,42.0944,-87.7239,41.8857,-87.6309,15.1,68,51,X1|G,59.7,62.7,16.6,11.7,347,0,0
+Brainerd,Chicago Union Station,brainerd-1bab,chicago-union-station-1bfc,41.7322,-87.6589,41.8789,-87.6389,10.1,48,35,X6,43.6,46.6,13.2,11.6,293,0,0
+Winnetka,Clark/Lake,winnetka-1b26,clark-lake-1b69,42.1053,-87.7328,41.8857,-87.6309,16.0,60,53,X1|G,61.6,64.6,17.5,11.6,407,0,0
+Indian Hill,Harrison,indian-hill-1b61,harrison-1b48,42.0944,-87.7239,41.874,-87.6275,15.9,72,51,X1|Red,59.6,62.6,17.8,11.6,74,0,0
+Winnetka,Harrison,winnetka-1b26,harrison-1b48,42.1053,-87.7328,41.874,-87.6275,16.8,66,53,X1|Red,61.6,64.6,18.7,11.6,90,0,0
+91st St. - Beverly Hills,Chicago Union Station,91st-st-beverly-hills-1b52,chicago-union-station-1bfc,41.7281,-87.6672,41.8789,-87.6389,10.5,53,39,X6,47.6,50.6,12.8,11.6,335,0,0
+Irving Park,Adams/Wabash,irving-park-1ba4,adams-wabash-1b2a,41.9525,-87.7297,41.8795,-87.626,7.3,39,36,X2|G,44.6,47.6,10.7,11.6,1456,0,0
+Kenilworth,Washington,kenilworth-1b67,washington-1b63,42.0864,-87.7167,41.8832,-87.6294,14.7,64,50,X1|60,58.5,61.5,17.3,11.5,725,0,0
+Kenilworth,Harrison,kenilworth-1b67,harrison-1b48,42.0864,-87.7167,41.874,-87.6275,15.3,70,49,X1|Red,57.5,60.5,17.1,11.5,89,0,0
+Stone Ave.,Chicago OTC,stone-ave-1b87,chicago-otc-1b12,41.8142,-87.8783,41.8822,-87.6406,13.1,48,45,X5,53.5,56.5,16.3,11.5,573,0,0
+Melrose Park,Jackson (Blue),melrose-park-1b85,jackson-blue-1b6c,41.8903,-87.8556,41.8782,-87.6293,11.7,62,47,X6|7,55.5,58.5,13.4,11.5,254,0,0
+South Boulevard,Chicago OTC,south-boulevard-1b82,chicago-otc-1b12,42.0276,-87.6783,41.8822,-87.6406,10.2,47,40,X1,48.5,51.5,13.0,11.5,697,0,0
+Wilmette,Washington,wilmette-1b29,washington-1b63,42.0772,-87.7092,41.8832,-87.6294,14.0,54,49,X1|60,57.4,60.4,16.6,11.4,802,0,0
+Winnetka,Washington,winnetka-1b26,washington-1b63,42.1053,-87.7328,41.8832,-87.6294,16.2,59,54,X1|60,62.4,65.4,18.8,11.4,569,0,0
+Fort Sheridan,Clinton (Green/Pink),fort-sheridan-1b2a,clinton-green-pink-1b76,42.2175,-87.8208,41.8857,-87.6418,24.6,75,66,UP-N|X1,74.4,77.4,29.1,11.4,35,0,0
+Fox River Grove,Clinton (Green/Pink),fox-river-grove-1b59,clinton-green-pink-1b76,42.1978,-88.2194,41.8857,-87.6418,36.7,86,81,UP-NW|X4,89.4,92.4,42.6,11.4,17,0,0
+Congress Park,Central St.,congress-park-1bc5,central-st-1b64,41.8189,-87.8575,42.0642,-87.6981,18.8,103,70,BNSF|X1,78.3,81.3,29.7,11.3,1,1,0
+Fort Sheridan,Chicago Union Station,fort-sheridan-1b2a,chicago-union-station-1bfc,42.2175,-87.8208,41.8789,-87.6389,25.1,75,66,UP-N|X1,74.2,77.2,29.4,11.2,88,0,0
+Melrose Park,Jackson (Red),melrose-park-1b85,jackson-red-1b7e,41.8903,-87.8556,41.8782,-87.6276,11.8,64,48,X6|7,56.2,59.2,13.5,11.2,232,0,0
+Highlands,Quincy,highlands-1b33,quincy-1b83,41.805,-87.9183,41.8787,-87.6337,15.5,55,52,X5,60.1,63.1,19.0,11.1,227,0,0
+Irving Park,Washington/Wabash,irving-park-1ba4,washington-wabash-1b16,41.9525,-87.7297,41.8832,-87.6262,7.2,37,35,X2|Pink,43.0,46.0,10.4,11.0,1808,0,0
+Stone Ave.,Clinton (Green/Pink),stone-ave-1b87,clinton-green-pink-1b76,41.8142,-87.8783,41.8857,-87.6418,13.2,55,46,X5|X2,54.0,57.0,15.6,11.0,270,0,0
+Central St.,Jackson (Blue),central-st-1b64,jackson-blue-1b6c,42.0642,-87.6981,41.8782,-87.6293,13.3,60,46,X4|7,53.9,56.9,15.5,10.9,594,0,0
+Indian Hill,LaSalle Street,indian-hill-1b61,lasalle-street-1b03,42.0944,-87.7239,41.8764,-87.6322,15.7,71,53,X1,60.9,63.9,18.0,10.9,314,0,0
+Foster,Chicago Union Station,foster-1b56,chicago-union-station-1bfc,42.0542,-87.6836,41.8789,-87.6389,12.3,52,46,P|X1,53.9,56.9,15.5,10.9,379,0,0
+Evanston (Davis St.),Washington/Wells,evanston-davis-st-1b81,washington-wells-1b74,42.0481,-87.6847,41.8827,-87.6338,11.7,43,42,X4,49.8,52.8,13.4,10.8,772,0,0
+Arlington Park,Harold Washington Library-State/Van Buren,arlington-park-1ade,harold-washington-library-state-van-buren-1b72,42.0953,-88.0092,41.8769,-87.6282,24.7,81,67,X2|9|Blue,74.8,77.8,35.6,10.8,33,0,0
+Kenilworth,LaSalle Street,kenilworth-1b67,lasalle-street-1b03,42.0864,-87.7167,41.8764,-87.6322,15.1,69,51,X1,58.8,61.8,17.3,10.8,466,0,0
+Fox River Grove,Chicago Union Station,fox-river-grove-1b59,chicago-union-station-1bfc,42.1978,-88.2194,41.8789,-87.6389,37.1,86,82,UP-NW|X4,89.8,92.8,42.9,10.8,33,0,0
+Irving Park,Lake (Subway),irving-park-1ba4,lake-subway-1bb5,41.9525,-87.7297,41.8848,-87.6278,7.0,36,35,X2|56,42.8,45.8,10.4,10.8,2052,0,0
+Wilmette,Jackson (Blue),wilmette-1b29,jackson-blue-1b6c,42.0772,-87.7092,41.8782,-87.6293,14.3,58,50,X1|126,57.7,60.7,16.6,10.7,613,0,0
+Winnetka,Jackson (Blue),winnetka-1b26,jackson-blue-1b6c,42.1053,-87.7328,41.8782,-87.6293,16.5,62,55,X1|126,62.7,65.7,18.8,10.7,411,0,0
+Western Springs,Monroe (Red),western-springs-1aed,monroe-red-1b86,41.8089,-87.9011,41.8807,-87.6277,14.9,59,54,X5|X3|Red,61.7,64.7,18.5,10.7,541,0,0
+Palatine,Clark/Lake,palatine-1ad9,clark-lake-1b69,42.1131,-88.0483,41.8857,-87.6309,26.6,77,71,X2|Pink,78.7,81.7,36.2,10.7,126,0,0
+Congress Park,Harrison,congress-park-1bc5,harrison-1b48,41.8189,-87.8575,41.874,-87.6275,12.5,51,45,BNSF|X4|Red,52.7,55.7,14.4,10.7,132,0,0
+Hinsdale,Quincy,hinsdale-1b67,quincy-1b83,41.8028,-87.9283,41.8787,-87.6337,16.1,57,54,X5,61.7,64.7,20.8,10.7,263,0,0
+Winnetka,LaSalle Street,winnetka-1b26,lasalle-street-1b03,42.1053,-87.7328,41.8764,-87.6322,16.6,63,55,X1,62.7,65.7,18.8,10.7,364,0,0
+Ravenswood,Clinton (Green/Pink),ravenswood-1b7d,clinton-green-pink-1b76,41.9683,-87.6744,41.8857,-87.6418,5.9,34,26,X4,33.7,36.7,9.2,10.7,1013,0,0
+Palatine,Clinton (Green/Pink),palatine-1ad9,clinton-green-pink-1b76,42.1131,-88.0483,41.8857,-87.6418,26.2,76,66,X2,73.6,76.6,35.6,10.6,58,0,0
+Rogers Park,Clinton (Blue),rogers-park-1b79,clinton-blue-1ae3,42.0094,-87.6756,41.8755,-87.641,9.4,44,37,X4,44.6,47.6,11.7,10.6,389,0,0
+LaGrange Road,Quincy,lagrange-road-1b2e,quincy-1b83,41.8158,-87.8711,41.8787,-87.6337,13.0,47,44,X5,51.5,54.5,14.6,10.5,790,0,0
+Wilmette,Clark/Lake,wilmette-1b29,clark-lake-1b69,42.0772,-87.7092,41.8857,-87.6309,13.8,55,49,X1|G,56.5,59.5,15.3,10.5,594,0,0
+Evanston (Davis St.),Merchandise Mart (Brown/Purple),evanston-davis-st-1b81,merchandise-mart-brown-purple-1b7d,42.0481,-87.6847,41.889,-87.6339,11.2,41,41,X4|G|Brn,48.5,51.5,12.9,10.5,337,0,0
+Indian Hill,LaSalle,indian-hill-1b61,lasalle-1b4c,42.0944,-87.7239,41.8756,-87.6317,15.8,70,52,X1|Blue,59.5,62.5,17.9,10.5,227,0,0
+River Forest,Jackson (Blue),river-forest-1b44,jackson-blue-1b6c,41.8869,-87.825,41.8782,-87.6293,10.1,56,43,X6|7,50.5,53.5,11.3,10.5,358,0,0
+Western Springs,Clinton (Blue),western-springs-1aed,clinton-blue-1ae3,41.8089,-87.9011,41.8755,-87.641,14.2,52,48,X5,55.5,58.5,17.9,10.5,163,0,0
+Central St.,Washington,central-st-1b64,washington-1b63,42.0642,-87.6981,41.8832,-87.6294,12.9,55,46,X4|G,53.4,56.4,15.5,10.4,759,0,0
+Evanston (Davis St.),Clark/Lake,evanston-davis-st-1b81,clark-lake-1b69,42.0481,-87.6847,41.8857,-87.6309,11.5,44,41,X4|G,48.4,51.4,13.2,10.4,581,0,0
+Central St.,Clark/Lake,central-st-1b64,clark-lake-1b69,42.0642,-87.6981,41.8857,-87.6309,12.7,55,45,X4|G,52.4,55.4,14.2,10.4,544,0,0
+Kenilworth,LaSalle,kenilworth-1b67,lasalle-1b4c,42.0864,-87.7167,41.8756,-87.6317,15.1,68,50,X1|Blue,57.4,60.4,17.2,10.4,323,0,0
+Winnetka,LaSalle,winnetka-1b26,lasalle-1b4c,42.1053,-87.7328,41.8756,-87.6317,16.6,61,54,X1|Blue,61.4,64.4,18.7,10.4,268,0,0
+Western Springs,Jackson (Red),western-springs-1aed,jackson-red-1b7e,41.8089,-87.9011,41.8782,-87.6276,14.9,58,53,X5|X3|Red,60.4,63.4,18.3,10.4,401,0,0
+River Forest,Quincy,river-forest-1b44,quincy-1b83,41.8869,-87.825,41.8787,-87.6337,9.9,53,41,X6,48.3,51.3,11.7,10.3,405,0,0
+Maywood,Jackson (Blue),maywood-1bc1,jackson-blue-1b6c,41.8883,-87.8386,41.8782,-87.6293,10.8,60,45,X6|7,52.3,55.3,12.2,10.3,253,0,0
+Central St.,Harrison,central-st-1b64,harrison-1b48,42.0642,-87.6981,41.874,-87.6275,13.6,61,45,X4|Red,52.2,55.2,15.4,10.2,166,0,0
+Arlington Park,Clinton (Blue),arlington-park-1ade,clinton-blue-1ae3,42.0953,-88.0092,41.8755,-87.641,24.3,77,62,X2,69.2,72.2,34.8,10.2,17,0,0
+Wilmette,Harrison,wilmette-1b29,harrison-1b48,42.0772,-87.7092,41.874,-87.6275,14.6,61,49,X1|Red,56.2,59.2,16.5,10.2,125,0,0
+Congress Park,Clinton (Green/Pink),congress-park-1bc5,clinton-green-pink-1b76,41.8189,-87.8575,41.8857,-87.6418,12.0,50,42,BNSF|X1,49.2,52.2,14.1,10.2,155,0,0
+River Forest,Jackson (Red),river-forest-1b44,jackson-red-1b7e,41.8869,-87.825,41.8782,-87.6276,10.2,56,44,X6|7,51.2,54.2,11.4,10.2,322,0,0
+95th St. - Beverly Hills,Monroe (Red),95th-st-beverly-hills-1b3d,monroe-red-1b86,41.7214,-87.6672,41.8807,-87.6277,11.1,46,42,X6|Red,49.1,52.1,15.6,10.1,1569,0,0
+Indian Hill,Jackson (Red),indian-hill-1b61,jackson-red-1b7e,42.0944,-87.7239,41.8782,-87.6276,15.7,72,52,X1|Red,59.1,62.1,17.7,10.1,305,0,0
+Evanston (Davis St.),Quincy,evanston-davis-st-1b81,quincy-1b83,42.0481,-87.6847,41.8787,-87.6337,11.9,47,43,X4,50.1,53.1,14.5,10.1,660,0,0
+Winnetka,Jackson (Red),winnetka-1b26,jackson-red-1b7e,42.1053,-87.7328,41.8782,-87.6276,16.5,64,54,X1|Red,61.1,64.1,18.5,10.1,361,0,0
+Central (Purple),Washington/Wells,central-purple-1b6b,washington-wells-1b74,42.064,-87.6856,41.8827,-87.6338,12.7,48,47,201|X1|60,54.1,57.1,14.3,10.1,469,0,0
+Kenilworth,Jackson (Red),kenilworth-1b67,jackson-red-1b7e,42.0864,-87.7167,41.8782,-87.6276,15.0,70,50,X1|Red,57.0,60.0,17.0,10.0,475,0,0
+Lake Bluff,Chicago Union Station,lake-bluff-1bc8,chicago-union-station-1bfc,42.2797,-87.8467,41.8789,-87.6389,29.6,83,74,UP-N|X1,81.0,84.0,34.6,10.0,118,0,0
+Brainerd,Monroe (Red),brainerd-1bab,monroe-red-1b86,41.7322,-87.6589,41.8807,-87.6277,10.3,42,37,X6|Red,43.9,46.9,13.6,9.9,1445,0,0
+Western Springs,Jackson (Blue),western-springs-1aed,jackson-blue-1b6c,41.8089,-87.9011,41.8782,-87.6293,14.8,57,53,X5|7,59.9,62.9,18.2,9.9,463,0,0
+Central St.,LaSalle Street,central-st-1b64,lasalle-street-1b03,42.0642,-87.6981,41.8764,-87.6322,13.3,60,47,X4|7,53.8,56.8,15.5,9.8,494,0,0
+Howard,Chicago OTC,howard-1b6c,chicago-otc-1b12,42.0191,-87.6729,41.8822,-87.6406,9.6,46,38,X4,44.8,47.8,12.1,9.8,838,0,0
+Riverside,Chicago Union Station,riverside-1ab0,chicago-union-station-1bfc,41.8272,-87.82,41.8789,-87.6389,10.0,45,37,X5,43.7,46.7,13.2,9.7,225,0,0
+Rogers Park,Roosevelt,rogers-park-1b79,roosevelt-1b21,42.0094,-87.6756,41.8674,-87.627,10.1,51,35,X4,41.6,44.6,11.8,9.6,68,0,0
+Western Springs,Monroe (Blue),western-springs-1aed,monroe-blue-1b74,41.8089,-87.9011,41.8807,-87.6294,14.9,58,54,X5|X3|Red,60.6,63.6,18.3,9.6,610,0,0
+Wilmette,LaSalle Street,wilmette-1b29,lasalle-street-1b03,42.0772,-87.7092,41.8764,-87.6322,14.4,58,51,X1,57.6,60.6,16.6,9.6,534,0,0
+Central St.,LaSalle,central-st-1b64,lasalle-1b4c,42.0642,-87.6981,41.8756,-87.6317,13.4,59,46,X4|Blue,52.5,55.5,15.4,9.5,379,0,0
+Maywood,Quincy,maywood-1bc1,quincy-1b83,41.8883,-87.8386,41.8787,-87.6337,10.6,57,43,X6,49.5,52.5,12.7,9.5,240,0,0
+Western Springs,Harrison,western-springs-1aed,harrison-1b48,41.8089,-87.9011,41.874,-87.6275,14.8,59,52,X5|X3|Red,58.4,61.4,18.7,9.4,113,0,0
+Indian Hill,Monroe (Red),indian-hill-1b61,monroe-red-1b86,42.0944,-87.7239,41.8807,-87.6277,15.5,71,52,X1|Red,58.3,61.3,17.5,9.3,384,0,0
+Lake Forest (UP-N),Chicago Union Station,lake-forest-up-n-1ba5,chicago-union-station-1bfc,42.2525,-87.8397,41.8789,-87.6389,27.7,80,71,UP-N|X1,77.3,80.3,31.9,9.3,105,0,0
+Winnetka,Monroe (Red),winnetka-1b26,monroe-red-1b86,42.1053,-87.7328,41.8807,-87.6277,16.4,64,54,X1|Red,60.2,63.2,18.3,9.2,488,0,0
+Stone Ave.,Quincy,stone-ave-1b87,quincy-1b83,41.8142,-87.8783,41.8787,-87.6337,13.4,49,46,X5,52.2,55.2,16.5,9.2,837,0,0
+Howard/Clark,Washington/Wells,howard-clark-1b2e,washington-wells-1b74,42.0192,-87.677,41.8827,-87.6338,9.6,,39,X4,45.2,48.2,10.9,9.2,2037,0,0
+Howard,Roosevelt,howard-1b6c,roosevelt-1b21,42.0191,-87.6729,41.8674,-87.627,10.7,42,38,X4,44.2,47.2,12.3,9.2,66,0,0
+Kenilworth,Monroe (Red),kenilworth-1b67,monroe-red-1b86,42.0864,-87.7167,41.8807,-87.6277,14.9,69,50,X1|Red,56.1,59.1,16.8,9.1,609,0,0
+Congress Park,Monroe (Red),congress-park-1bc5,monroe-red-1b86,41.8189,-87.8575,41.8807,-87.6277,12.6,51,46,BNSF|X4|Red,52.1,55.1,14.1,9.1,584,0,0
+Wilmette,LaSalle,wilmette-1b29,lasalle-1b4c,42.0772,-87.7092,41.8756,-87.6317,14.4,56,50,X1|Blue,56.1,59.1,16.5,9.1,388,0,0
+Oak Park,Quincy,oak-park-1afc,quincy-1b83,41.8869,-87.8011,41.8787,-87.6337,8.7,42,37,X6,43.1,46.1,10.2,9.1,1411,0,0
+Brainerd,Grand (Red),brainerd-1bab,grand-red-1b30,41.7322,-87.6589,41.8917,-87.628,11.1,46,41,X6|Red,47.1,50.1,14.4,9.1,220,0,0
+Dempster,Chicago OTC,dempster-1b44,chicago-otc-1b12,42.0417,-87.6816,41.8822,-87.6406,11.2,47,42,P|X1,48.1,51.1,14.1,9.1,633,0,0
+Central (Purple),Quincy,central-purple-1b6b,quincy-1b83,42.064,-87.6856,41.8787,-87.6337,13.0,50,49,201|X1,55.1,58.1,15.5,9.1,394,0,0
+Wilmette,Cermak-McCormick Place,wilmette-1b29,cermak-mccormick-place-1b20,42.0772,-87.7092,41.8531,-87.6264,16.0,69,53,X1|Red,59.1,62.1,18.9,9.1,4,1,0
+Harlem/Lake,Quincy,harlem-lake-1b23,quincy-1b83,41.8868,-87.8032,41.8787,-87.6337,8.8,45,38,X6,44.0,47.0,10.3,9.0,1445,0,0
+Downers Grove,Taylor/Clinton,downers-grove-1b48,taylor-clinton-1b7c,41.7953,-88.0097,41.8698,-87.6408,19.7,62,57,BNSF|X1,63.0,66.0,23.4,9.0,2,0,0
+Central St.,Jackson (Red),central-st-1b64,jackson-red-1b7e,42.0642,-87.6981,41.8782,-87.6276,13.3,60,46,X4|Red,51.9,54.9,15.2,8.9,536,0,0
+Main St.,Quincy,main-st-1ac0,quincy-1b83,42.0333,-87.68,41.8787,-87.6337,10.9,45,40,X4,45.9,48.9,13.0,8.9,1035,0,0
+Howard/Clark,Quincy,howard-clark-1b2e,quincy-1b83,42.0192,-87.677,41.8787,-87.6337,9.9,,38,X4,43.9,46.9,12.1,8.9,1697,0,0
+Wilmette,Jackson (Red),wilmette-1b29,jackson-red-1b7e,42.0772,-87.7092,41.8782,-87.6276,14.3,59,50,X1|Red,55.8,58.8,16.3,8.8,548,0,0
+LaGrange Road,Taylor/Clinton,lagrange-road-1b2e,taylor-clinton-1b7c,41.8158,-87.8711,41.8698,-87.6408,12.4,48,42,X5|X3,47.7,50.7,14.9,8.7,9,0,0
+Gresham,Chicago Union Station,gresham-1b67,chicago-union-station-1bfc,41.7364,-87.6447,41.8789,-87.6389,9.8,46,33,X6,38.6,41.6,11.9,8.6,243,0,0
+91st St. - Beverly Hills,Monroe (Red),91st-st-beverly-hills-1b52,monroe-red-1b86,41.7281,-87.6672,41.8807,-87.6277,10.7,46,41,X6|Red,46.6,49.6,13.2,8.6,1546,0,0
+Main St.,Clark/Lake,main-st-1ac0,clark-lake-1b69,42.0333,-87.68,41.8857,-87.6309,10.5,42,39,X4|G,44.6,47.6,11.7,8.6,873,0,0
+Central St.,Harold Washington Library-State/Van Buren,central-st-1b64,harold-washington-library-state-van-buren-1b72,42.0642,-87.6981,41.8769,-87.6282,13.4,62,47,X4|7,52.6,55.6,15.3,8.6,375,0,0
+Kenilworth,Harold Washington Library-State/Van Buren,kenilworth-1b67,harold-washington-library-state-van-buren-1b72,42.0864,-87.7167,41.8769,-87.6282,15.1,72,52,X1|Org,57.6,60.6,17.1,8.6,297,0,0
+Indian Hill,Harold Washington Library-State/Van Buren,indian-hill-1b61,harold-washington-library-state-van-buren-1b72,42.0944,-87.7239,41.8769,-87.6282,15.7,74,54,X1|Org,59.6,62.6,17.8,8.6,207,0,0
+Stone Ave.,Taylor/Clinton,stone-ave-1b87,taylor-clinton-1b7c,41.8142,-87.8783,41.8698,-87.6408,12.8,50,44,X5|X3,49.6,52.6,15.4,8.6,5,0,0
+Western Springs,Washington,western-springs-1aed,washington-1b63,41.8089,-87.9011,41.8832,-87.6294,14.9,59,56,X5|Blue,61.6,64.6,18.5,8.6,642,0,0
+Central (Purple),Lake (Subway),central-purple-1b6b,lake-subway-1bb5,42.064,-87.6856,41.8848,-87.6278,12.7,46,46,201|X1|G,51.5,54.5,14.8,8.5,372,0,0
+91st St. - Beverly Hills,Lake (Subway),91st-st-beverly-hills-1b52,lake-subway-1bb5,41.7281,-87.6672,41.8848,-87.6278,11.0,49,44,X6|Red,49.5,52.5,16.0,8.5,1510,0,0
+Central (Purple),Washington,central-purple-1b6b,washington-1b63,42.064,-87.6856,41.8832,-87.6294,12.8,50,49,201|X1|60,54.5,57.5,15.4,8.5,458,0,0
+Highlands,Monroe (Red),highlands-1b33,monroe-red-1b86,41.805,-87.9183,41.8807,-87.6277,15.9,61,56,X5|X3|Red,61.5,64.5,19.1,8.5,219,0,0
+91st St. - Beverly Hills,Adams/Wabash,91st-st-beverly-hills-1b52,adams-wabash-1b2a,41.7281,-87.6672,41.8795,-87.626,10.6,49,44,X6|Red,49.5,52.5,16.0,8.5,1245,0,0
+Winnetka,Harold Washington Library-State/Van Buren,winnetka-1b26,harold-washington-library-state-van-buren-1b72,42.1053,-87.7328,41.8769,-87.6282,16.6,66,56,X1|Org,61.5,64.5,18.6,8.5,246,0,0
+Evanston (Davis St.),Jackson (Blue),evanston-davis-st-1b81,jackson-blue-1b6c,42.0481,-87.6847,41.8782,-87.6293,12.0,48,45,X4|7,50.4,53.4,14.5,8.4,602,0,0
+Indian Hill,Monroe (Blue),indian-hill-1b61,monroe-blue-1b74,42.0944,-87.7239,41.8807,-87.6294,15.5,70,54,X1|Blue,59.4,62.4,17.7,8.4,435,0,0
+Winnetka,Monroe (Blue),winnetka-1b26,monroe-blue-1b74,42.1053,-87.7328,41.8807,-87.6294,16.3,62,56,X1|Blue,61.4,64.4,18.6,8.4,541,0,0
+91st St. - Beverly Hills,Quincy,91st-st-beverly-hills-1b52,quincy-1b83,41.7281,-87.6672,41.8787,-87.6337,10.5,47,43,X6,48.4,51.4,13.2,8.4,1240,0,0
+Melrose Park,35th-Bronzeville-IIT,melrose-park-1b85,35th-bronzeville-iit-1b65,41.8903,-87.8556,41.8317,-87.6258,12.5,75,52,X6,57.4,60.4,16.1,8.4,2,1,0
+Evanston (Davis St.),Washington,evanston-davis-st-1b81,washington-1b63,42.0481,-87.6847,41.8832,-87.6294,11.7,46,44,X4|G,49.3,52.3,14.5,8.3,806,0,0
+LaGrange Road,Monroe (Red),lagrange-road-1b2e,monroe-red-1b86,41.8158,-87.8711,41.8807,-87.6277,13.3,53,49,X5|X3|Red,54.3,57.3,14.7,8.3,757,0,0
+Kenilworth,Monroe (Blue),kenilworth-1b67,monroe-blue-1b74,42.0864,-87.7167,41.8807,-87.6294,14.8,68,52,X1|Blue,57.3,60.3,17.1,8.3,709,0,0
+99th St. - Beverly Hills,Chicago Union Station,99th-st-beverly-hills-1b82,chicago-union-station-1bfc,41.7136,-87.6675,41.8789,-87.6389,11.5,56,42,X6,47.3,50.3,14.9,8.3,346,0,0
+Palatine,Washington/Wabash,palatine-1ad9,washington-wabash-1b16,42.1131,-88.0483,41.8832,-87.6262,26.9,81,74,X2|Pink,79.3,82.3,36.1,8.3,116,0,0
+Gresham,Monroe (Red),gresham-1b67,monroe-red-1b86,41.7364,-87.6447,41.8807,-87.6277,10.0,39,34,X6|Red,39.2,42.2,12.3,8.2,1311,0,0
+Central St.,Monroe (Red),central-st-1b64,monroe-red-1b86,42.0642,-87.6981,41.8807,-87.6277,13.1,59,46,X4|Red,51.1,54.1,15.0,8.1,659,0,0
+Gresham,Grand (Red),gresham-1b67,grand-red-1b30,41.7364,-87.6447,41.8917,-87.628,10.7,43,38,X6|Red,43.1,46.1,13.1,8.1,192,0,0
+Howard/Clark,Clark/Lake,howard-clark-1b2e,clark-lake-1b69,42.0192,-87.677,41.8857,-87.6309,9.5,,38,X4|G,43.1,46.1,10.7,8.1,1438,0,0
+Central St.,Monroe (Blue),central-st-1b64,monroe-blue-1b74,42.0642,-87.6981,41.8807,-87.6294,13.1,59,47,X4|Red,52.0,55.0,15.3,8.0,728,0,0
+Palatine,Washington,palatine-1ad9,washington-1b63,42.1131,-88.0483,41.8832,-87.6294,26.8,78,73,X2|9|Blue,78.0,81.0,35.9,8.0,192,0,0
+Rogers Park,Washington/Wells,rogers-park-1b79,washington-wells-1b74,42.0094,-87.6756,41.8827,-87.6338,9.0,42,38,X4,43.0,46.0,10.3,8.0,2551,0,0
+Congress Park,Taylor/Clinton,congress-park-1bc5,taylor-clinton-1b7c,41.8189,-87.8575,41.8698,-87.6408,11.7,46,40,BNSF|X4,45.0,48.0,14.2,8.0,8,0,0
+Stone Ave.,Clinton (Blue),stone-ave-1b87,clinton-blue-1ae3,41.8142,-87.8783,41.8755,-87.641,12.9,49,45,X5,50.0,53.0,15.9,8.0,213,0,0
+Brainerd,Jackson (Red),brainerd-1bab,jackson-red-1b7e,41.7322,-87.6589,41.8782,-87.6276,10.2,42,37,X6|Red,41.9,44.9,12.3,7.9,1201,0,0
+Wilmette,Monroe (Red),wilmette-1b29,monroe-red-1b86,42.0772,-87.7092,41.8807,-87.6277,14.1,59,50,X1|Red,54.9,57.9,16.1,7.9,688,0,0
+Kenilworth,Washington/Wabash,kenilworth-1b67,washington-wabash-1b16,42.0864,-87.7167,41.8832,-87.6262,14.7,66,51,X1|G,55.9,58.9,16.6,7.9,432,0,0
+95th St. - Beverly Hills,Jackson (Red),95th-st-beverly-hills-1b3d,jackson-red-1b7e,41.7214,-87.6672,41.8782,-87.6276,11.0,46,42,X6|Red,46.9,49.9,14.3,7.9,1335,0,0
+Indian Hill,Washington/Wabash,indian-hill-1b61,washington-wabash-1b16,42.0944,-87.7239,41.8832,-87.6262,15.4,68,53,X1|G,57.9,60.9,17.3,7.9,272,0,0
+Winnetka,Washington/Wabash,winnetka-1b26,washington-wabash-1b16,42.1053,-87.7328,41.8832,-87.6262,16.2,62,55,X1|G,59.9,62.9,18.1,7.9,364,0,0
+Central (Purple),Jackson (Blue),central-purple-1b6b,jackson-blue-1b6c,42.064,-87.6856,41.8782,-87.6293,13.1,51,50,201|X1|126,54.9,57.9,15.4,7.9,344,0,0
+Bellwood,Quincy,bellwood-1b7f,quincy-1b83,41.8914,-87.8825,41.8787,-87.6337,12.9,63,49,X6,53.9,56.9,15.6,7.9,162,0,0
+Congress Park,Jackson (Red),congress-park-1bc5,jackson-red-1b7e,41.8189,-87.8575,41.8782,-87.6276,12.5,50,46,BNSF|X4|Red,50.8,53.8,13.9,7.8,469,0,0
+Evanston (Davis St.),Harrison,evanston-davis-st-1b81,harrison-1b48,42.0481,-87.6847,41.874,-87.6275,12.3,49,44,X4|Red,48.8,51.8,14.4,7.8,163,0,0
+95th St. - Beverly Hills,Lake (Subway),95th-st-beverly-hills-1b3d,lake-subway-1bb5,41.7214,-87.6672,41.8848,-87.6278,11.4,49,45,X6|Red,49.8,52.8,15.7,7.8,1492,0,0
+95th St. - Beverly Hills,Adams/Wabash,95th-st-beverly-hills-1b3d,adams-wabash-1b2a,41.7214,-87.6672,41.8795,-87.626,11.1,49,45,X6|Red,49.8,52.8,15.7,7.8,1270,0,0
+Oak Park,Adams/Wabash,oak-park-1afc,adams-wabash-1b2a,41.8869,-87.8011,41.8795,-87.626,9.0,43,41,X6|7,45.8,48.8,10.3,7.8,1038,0,0
+Brainerd,Lake (Subway),brainerd-1bab,lake-subway-1bb5,41.7322,-87.6589,41.8848,-87.6278,10.6,45,40,X6|Red,44.7,47.7,13.8,7.7,1422,0,0
+Central (Purple),Washington/Wabash,central-purple-1b6b,washington-wabash-1b16,42.064,-87.6856,41.8832,-87.6262,12.8,48,47,201|X1|G,51.7,54.7,14.8,7.7,291,0,0
+College Ave,Chicago Union Station,college-ave-1b06,chicago-union-station-1bfc,41.8683,-88.0903,41.8789,-87.6389,23.3,68,65,UP-W|X6,69.7,72.7,28.1,7.7,261,0,0
+Gresham,Quincy,gresham-1b67,quincy-1b83,41.7364,-87.6447,41.8787,-87.6337,9.8,40,36,X6,40.6,43.6,12.3,7.6,1026,0,0
+Brainerd,Adams/Wabash,brainerd-1bab,adams-wabash-1b2a,41.7322,-87.6589,41.8795,-87.626,10.3,45,40,X6|Red,44.6,47.6,13.7,7.6,1175,0,0
+Brainerd,Quincy,brainerd-1bab,quincy-1b83,41.7322,-87.6589,41.8787,-87.6337,10.1,43,39,X6,43.6,46.6,13.6,7.6,1139,0,0
+Peterson/Ridge,Clinton (Blue),peterson-ridge-1b23,clinton-blue-1ae3,41.9911,-87.675,41.8755,-87.641,8.1,39,33,X4,37.6,40.6,11.3,7.6,406,0,0
+Howard/Clark,Jackson (Blue),howard-clark-1b2e,jackson-blue-1b6c,42.0192,-87.677,41.8782,-87.6293,10.0,,39,X4|7,43.5,46.5,12.0,7.5,1875,0,0
+Hinsdale,Monroe (Red),hinsdale-1b67,monroe-red-1b86,41.8028,-87.9283,41.8807,-87.6277,16.4,63,58,X5|X3|Red,62.5,65.5,19.5,7.5,232,0,0
+Main St.,18th St.,main-st-1ac0,18th-st-1b2c,42.0333,-87.68,41.8583,-87.6181,12.4,66,39,X4,43.5,46.5,13.6,7.5,6,0,0
+Hinsdale,Jackson (Blue),hinsdale-1b67,jackson-blue-1b6c,41.8028,-87.9283,41.8782,-87.6293,16.3,61,57,X5|7,61.5,64.5,20.6,7.5,206,0,0
+Central (Purple),Harrison,central-purple-1b6b,harrison-1b48,42.064,-87.6856,41.874,-87.6275,13.4,50,49,201|X1|Red,53.5,56.5,15.3,7.5,93,0,0
+Central (Purple),Monroe (Blue),central-purple-1b6b,monroe-blue-1b74,42.064,-87.6856,41.8807,-87.6294,12.9,50,49,201|X1|Blue,53.4,56.4,15.2,7.4,435,0,0
+Howard/Clark,18th St.,howard-clark-1b2e,18th-st-1b2c,42.0192,-87.677,41.8583,-87.6181,11.5,,37,X4,41.4,44.4,12.7,7.4,9,0,0
+Palatine,Washington/Wells,palatine-1ad9,washington-wells-1b74,42.1131,-88.0483,41.8827,-87.6338,26.6,77,72,X2|56,76.3,79.3,35.8,7.3,187,0,0
+LaGrange Road,Lake (Subway),lagrange-road-1b2e,lake-subway-1bb5,41.8158,-87.8711,41.8848,-87.6278,13.4,56,51,X5|X3|Red,55.3,58.3,14.9,7.3,765,0,0
+LaGrange Road,Washington/Wells,lagrange-road-1b2e,washington-wells-1b74,41.8158,-87.8711,41.8827,-87.6338,13.1,51,48,X5,52.2,55.2,14.6,7.2,932,0,0
+Wilmette,Harold Washington Library-State/Van Buren,wilmette-1b29,harold-washington-library-state-van-buren-1b72,42.0772,-87.7092,41.8769,-87.6282,14.4,61,52,X1|Org,56.2,59.2,16.4,7.2,352,0,0
+Gresham,Chicago (Red),gresham-1b67,chicago-red-1b6e,41.7364,-87.6447,41.8967,-87.6282,11.1,45,40,X6|Red,44.2,47.2,13.4,7.2,124,0,0
+Central (Purple),Monroe (Red),central-purple-1b6b,monroe-red-1b86,42.064,-87.6856,41.8807,-87.6277,12.9,48,48,201|X1|Red,52.1,55.1,15.0,7.1,396,0,0
+Wilmette,Monroe (Blue),wilmette-1b29,monroe-blue-1b74,42.0772,-87.7092,41.8807,-87.6294,14.1,57,52,X1|Blue,56.1,59.1,16.4,7.1,787,0,0
+Evanston (Davis St.),LaSalle,evanston-davis-st-1b81,lasalle-1b4c,42.0481,-87.6847,41.8756,-87.6317,12.2,49,45,X4|Blue,49.1,52.1,14.4,7.1,359,0,0
+Highlands,Jackson (Blue),highlands-1b33,jackson-blue-1b6c,41.805,-87.9183,41.8782,-87.6293,15.7,59,55,X5|7,59.1,62.1,19.3,7.1,197,0,0
+Congress Park,Lake (Subway),congress-park-1bc5,lake-subway-1bb5,41.8189,-87.8575,41.8848,-87.6278,12.7,54,49,BNSF|X4|Red,53.0,56.0,14.2,7.0,580,0,0
+Main St.,Washington,main-st-1ac0,washington-1b63,42.0333,-87.68,41.8832,-87.6294,10.6,44,41,X4|G,44.9,47.9,13.0,6.9,1279,0,0
+Brainerd,Harrison,brainerd-1bab,harrison-1b48,41.7322,-87.6589,41.874,-87.6275,9.9,41,36,X6|Red,39.9,42.9,12.1,6.9,223,0,0
+Evanston (Davis St.),Jackson (Red),evanston-davis-st-1b81,jackson-red-1b7e,42.0481,-87.6847,41.8782,-87.6276,12.0,48,44,X4|Red,47.9,50.9,14.2,6.9,548,0,0
+91st St. - Beverly Hills,Jackson (Red),91st-st-beverly-hills-1b52,jackson-red-1b7e,41.7281,-87.6672,41.8782,-87.6276,10.5,46,41,X6|Red,44.9,47.9,12.0,6.9,1289,0,0
+Central (Purple),Jackson (Red),central-purple-1b6b,jackson-red-1b7e,42.064,-87.6856,41.8782,-87.6276,13.1,49,49,201|X1|Red,52.9,55.9,15.1,6.9,311,0,0
+Oak Park,Jackson (Blue),oak-park-1afc,jackson-blue-1b6c,41.8869,-87.8011,41.8782,-87.6293,8.9,44,39,X6|7,42.9,45.9,10.0,6.9,1311,0,0
+LaGrange Road,Adams/Wabash,lagrange-road-1b2e,adams-wabash-1b2a,41.8158,-87.8711,41.8795,-87.626,13.4,54,51,X5|Brn,54.9,57.9,14.8,6.9,506,0,0
+Harlem/Lake,Jackson (Blue),harlem-lake-1b23,jackson-blue-1b6c,41.8868,-87.8032,41.8782,-87.6293,9.0,43,40,X6|7,43.9,46.9,10.0,6.9,1342,0,0
+Lavergne,Quincy,lavergne-1b69,quincy-1b83,41.8356,-87.7833,41.8787,-87.6337,8.3,45,37,X5,40.9,43.9,10.5,6.9,615,0,0
+107th St. - Beverly Hills,Chicago Union Station,107th-st-beverly-hills-1b2e,chicago-union-station-1bfc,41.6989,-87.67,41.8789,-87.6389,12.5,60,46,X6,49.9,52.9,16.3,6.9,326,0,0
+Central St.,Washington/Wabash,central-st-1b64,washington-wabash-1b16,42.0642,-87.6981,41.8832,-87.6262,13.0,57,47,X4|G,50.8,53.8,14.8,6.8,492,0,0
+Main St.,Washington/Wells,main-st-1ac0,washington-wells-1b74,42.0333,-87.68,41.8827,-87.6338,10.6,43,40,X4,43.8,46.8,12.1,6.8,1172,0,0
+95th St. - Beverly Hills,Harrison,95th-st-beverly-hills-1b3d,harrison-1b48,41.7214,-87.6672,41.874,-87.6275,10.7,45,41,X6|Red,44.8,47.8,14.1,6.8,207,0,0
+Indian Hill,Adams/Wabash,indian-hill-1b61,adams-wabash-1b2a,42.0944,-87.7239,41.8795,-87.626,15.6,72,55,X1|G,58.8,61.8,17.5,6.8,237,0,0
+Evanston (Davis St.),LaSalle Street,evanston-davis-st-1b81,lasalle-street-1b03,42.0481,-87.6847,41.8764,-87.6322,12.1,49,46,X4|7,49.8,52.8,14.5,6.8,492,0,0
+Mayfair,Mt. Prospect,mayfair-1bcc,mt-prospect-1b0c,41.9597,-87.7458,42.0631,-87.9361,12.1,63,33,X3,36.8,39.8,15.0,6.8,4,1,0
+Evanston (Davis St.),Monroe (Red),evanston-davis-st-1b81,monroe-red-1b86,42.0481,-87.6847,41.8807,-87.6277,11.9,46,44,X4|Red,47.7,50.7,14.0,6.7,681,0,0
+Central St.,Adams/Wabash,central-st-1b64,adams-wabash-1b2a,42.0642,-87.6981,41.8795,-87.626,13.2,59,48,X4|G,51.7,54.7,15.1,6.7,448,0,0
+Stone Ave.,Monroe (Red),stone-ave-1b87,monroe-red-1b86,41.8142,-87.8783,41.8807,-87.6277,13.7,55,51,X5|X3|Red,54.7,57.7,16.6,6.7,790,0,0
+Kenilworth,Lake (Subway),kenilworth-1b67,lake-subway-1bb5,42.0864,-87.7167,41.8848,-87.6278,14.6,68,52,X1|G,55.7,58.7,16.6,6.7,585,0,0
+Kenilworth,Adams/Wabash,kenilworth-1b67,adams-wabash-1b2a,42.0864,-87.7167,41.8795,-87.626,15.0,70,53,X1|G,56.7,59.7,16.8,6.7,355,0,0
+Indian Hill,Lake (Subway),indian-hill-1b61,lake-subway-1bb5,42.0944,-87.7239,41.8848,-87.6278,15.2,70,54,X1|G,57.7,60.7,17.3,6.7,378,0,0
+Winnetka,Lake (Subway),winnetka-1b26,lake-subway-1bb5,42.1053,-87.7328,41.8848,-87.6278,16.1,63,56,X1|G,59.7,62.7,18.1,6.7,472,0,0
+Winnetka,Adams/Wabash,winnetka-1b26,adams-wabash-1b2a,42.1053,-87.7328,41.8795,-87.626,16.5,65,57,X1|G,60.7,63.7,18.4,6.7,291,0,0
+Main St.,Jackson (Blue),main-st-1ac0,jackson-blue-1b6c,42.0333,-87.68,41.8782,-87.6293,11.0,46,42,X4|7,45.6,48.6,13.0,6.6,976,0,0
+Wilmette,Washington/Wabash,wilmette-1b29,washington-wabash-1b16,42.0772,-87.7092,41.8832,-87.6262,14.0,56,51,X1|G,54.6,57.6,15.9,6.6,486,0,0
+Central (Purple),Adams/Wabash,central-purple-1b6b,adams-wabash-1b2a,42.064,-87.6856,41.8795,-87.626,13.0,49,49,201|X1|G,52.6,55.6,15.0,6.6,266,0,0
+Oak Park,Monroe (Blue),oak-park-1afc,monroe-blue-1b74,41.8869,-87.8011,41.8807,-87.6294,8.9,43,40,X6|Blue,43.6,46.6,10.0,6.6,1591,0,0
+Highlands,Jackson (Red),highlands-1b33,jackson-red-1b7e,41.805,-87.9183,41.8782,-87.6276,15.8,60,56,X5|X3|Red,59.6,62.6,19.5,6.6,172,0,0
+91st St. - Beverly Hills,Washington/Wabash,91st-st-beverly-hills-1b52,washington-wabash-1b16,41.7281,-87.6672,41.8832,-87.6262,10.9,50,46,X6|Red,49.5,52.5,16.1,6.5,1450,0,0
+Central (Purple),Harold Washington Library-State/Van Buren,central-purple-1b6b,harold-washington-library-state-van-buren-1b72,42.064,-87.6856,41.8769,-87.6282,13.2,51,50,201|X1|Org,53.5,56.5,15.3,6.5,213,0,0
+Bellwood,Washington,bellwood-1b7f,washington-1b63,41.8914,-87.8825,41.8832,-87.6294,13.1,59,52,X6|Blue,55.5,58.5,15.7,6.5,213,0,0
+Peterson/Ridge,Roosevelt,peterson-ridge-1b23,roosevelt-1b21,41.9911,-87.675,41.8674,-87.627,8.9,46,31,X4,34.4,37.4,10.5,6.4,58,0,0
+Howard/Clark,LaSalle Street,howard-clark-1b2e,lasalle-street-1b03,42.0192,-87.677,41.8764,-87.6322,10.1,,40,X4|7,43.4,46.4,12.1,6.4,1310,0,0
+Oak Park,Jackson (Red),oak-park-1afc,jackson-red-1b7e,41.8869,-87.8011,41.8782,-87.6276,9.0,45,40,X6|7,43.4,46.4,10.1,6.4,1196,0,0
+Harlem/Lake,Jackson (Red),harlem-lake-1b23,jackson-red-1b7e,41.8868,-87.8032,41.8782,-87.6276,9.1,44,41,X6|7,44.4,47.4,10.1,6.4,1223,0,0
+Brainerd,Jackson (Blue),brainerd-1bab,jackson-blue-1b6c,41.7322,-87.6589,41.8782,-87.6293,10.1,42,38,X6|Red,41.3,44.3,12.3,6.3,1386,0,0
+99th St. - Beverly Hills,Monroe (Red),99th-st-beverly-hills-1b82,monroe-red-1b86,41.7136,-87.6675,41.8807,-87.6277,11.7,49,44,X6|Red,47.3,50.3,15.3,6.3,1540,0,0
+Evanston (Davis St.),Washington/Wabash,evanston-davis-st-1b81,washington-wabash-1b16,42.0481,-87.6847,41.8832,-87.6262,11.7,46,44,X4|G,47.3,50.3,13.8,6.3,572,0,0
+Rogers Park,Quincy,rogers-park-1b79,quincy-1b83,42.0094,-87.6756,41.8787,-87.6337,9.2,46,38,X4,41.3,44.3,11.5,6.3,2171,0,0
+95th St. - Beverly Hills,Quincy,95th-st-beverly-hills-1b3d,quincy-1b83,41.7214,-87.6672,41.8787,-87.6337,10.9,48,44,X6,47.3,50.3,15.5,6.3,1265,0,0
+Glen Ellyn,Quincy,glen-ellyn-1b6d,quincy-1b83,41.8767,-88.0647,41.8787,-87.6337,22.2,69,66,UP-W|X6,69.3,72.3,27.6,6.3,264,0,0
+Gresham,Lake (Subway),gresham-1b67,lake-subway-1bb5,41.7364,-87.6447,41.8848,-87.6278,10.2,42,37,X6|Red,40.2,43.2,12.5,6.2,1301,0,0
+Evanston (Davis St.),Adams/Wabash,evanston-davis-st-1b81,adams-wabash-1b2a,42.0481,-87.6847,41.8795,-87.626,12.0,48,45,X4|G,48.2,51.2,14.1,6.2,455,0,0
+95th St. - Beverly Hills,Monroe (Blue),95th-st-beverly-hills-1b3d,monroe-blue-1b74,41.7214,-87.6672,41.8807,-87.6294,11.1,48,44,X6|Red,47.2,50.2,14.4,6.2,1608,0,0
+Howard/Clark,Harrison,howard-clark-1b2e,harrison-1b48,42.0192,-87.677,41.874,-87.6275,10.3,,39,X4|Red,42.2,45.2,11.9,6.2,446,0,0
+Fairview Ave.,Monroe (Red),fairview-ave-1bc6,monroe-red-1b86,41.7953,-87.9936,41.8807,-87.6277,19.8,66,63,BNSF|X4|Red,66.2,69.2,23.6,6.2,212,0,0
+LaGrange Road,Washington,lagrange-road-1b2e,washington-1b63,41.8158,-87.8711,41.8832,-87.6294,13.3,54,51,X5|Blue,54.2,57.2,14.7,6.2,904,0,0
+95th St. - Beverly Hills,Washington/Wabash,95th-st-beverly-hills-1b3d,washington-wabash-1b16,41.7214,-87.6672,41.8832,-87.6262,11.3,50,47,X6|Red,50.2,53.2,15.9,6.2,1427,0,0
+95th/Dan Ryan,Chicago Union Station,95th-dan-ryan-1aee,chicago-union-station-1bfc,41.7224,-87.6243,41.8789,-87.6389,10.8,42,37,Red|X6,40.1,43.1,13.1,6.1,234,0,0
+Gresham,Harrison,gresham-1b67,harrison-1b48,41.7364,-87.6447,41.874,-87.6275,9.5,38,33,X6|Red,36.0,39.0,10.8,6.0,189,0,0
+Evanston (Davis St.),Lake (Subway),evanston-davis-st-1b81,lake-subway-1bb5,42.0481,-87.6847,41.8848,-87.6278,11.6,45,44,X4|G,47.0,50.0,13.8,6.0,700,0,0
+Evanston (Davis St.),Harold Washington Library-State/Van Buren,evanston-davis-st-1b81,harold-washington-library-state-van-buren-1b72,42.0481,-87.6847,41.8769,-87.6282,12.1,50,46,X4|7,49.0,52.0,14.3,6.0,390,0,0
+91st St. - Beverly Hills,Harrison,91st-st-beverly-hills-1b52,harrison-1b48,41.7281,-87.6672,41.874,-87.6275,10.2,45,40,X6|Red,43.0,46.0,12.2,6.0,211,0,0
+Brainerd,Roosevelt,brainerd-1bab,roosevelt-1b21,41.7322,-87.6589,41.8674,-87.627,9.4,40,36,X6|Red,39.0,42.0,11.8,6.0,23,0,0
+Gresham,Jackson (Red),gresham-1b67,jackson-red-1b7e,41.7364,-87.6447,41.8782,-87.6276,9.8,39,34,X6|Red,36.9,39.9,11.0,5.9,1107,0,0
+91st St. - Beverly Hills,Jackson (Blue),91st-st-beverly-hills-1b52,jackson-blue-1b6c,41.7281,-87.6672,41.8782,-87.6293,10.5,46,42,X6|Red,44.9,47.9,12.3,5.9,1497,0,0
+LaGrange Road,Clinton (Blue),lagrange-road-1b2e,clinton-blue-1ae3,41.8158,-87.8711,41.8755,-87.641,12.6,47,43,X5,45.9,48.9,14.9,5.9,191,0,0
+103rd St. - Beverly Hills,Chicago Union Station,103rd-st-beverly-hills-1bbb,chicago-union-station-1bfc,41.7061,-87.6689,41.8789,-87.6389,12.0,57,44,X6,46.9,49.9,15.1,5.9,354,0,0
+LaGrange Road,LaSalle Street,lagrange-road-1b2e,lasalle-street-1b03,41.8158,-87.8711,41.8764,-87.6322,13.0,51,48,X5,50.9,53.9,15.8,5.9,562,0,0
+Gresham,Adams/Wabash,gresham-1b67,adams-wabash-1b2a,41.7364,-87.6447,41.8795,-87.626,9.9,42,37,X6|Red,39.8,42.8,12.4,5.8,1071,0,0
+Brainerd,Monroe (Blue),brainerd-1bab,monroe-blue-1b74,41.7322,-87.6589,41.8807,-87.6294,10.3,43,39,X6|Red,41.8,44.8,12.4,5.8,1473,0,0
+Brainerd,Washington/Wabash,brainerd-1bab,washington-wabash-1b16,41.7322,-87.6589,41.8832,-87.6262,10.5,46,42,X6|Red,44.8,47.8,13.9,5.8,1378,0,0
+95th St. - Beverly Hills,Jackson (Blue),95th-st-beverly-hills-1b3d,jackson-blue-1b6c,41.7214,-87.6672,41.8782,-87.6293,11.0,47,44,X6|Red,46.8,49.8,14.3,5.8,1517,0,0
+Highlands,Monroe (Blue),highlands-1b33,monroe-blue-1b74,41.805,-87.9183,41.8807,-87.6294,15.8,60,57,X5|X3|Red,59.8,62.8,19.4,5.8,255,0,0
+Oak Park,Monroe (Red),oak-park-1afc,monroe-red-1b86,41.8869,-87.8011,41.8807,-87.6277,9.0,45,42,X6|7,44.8,47.8,10.2,5.8,1471,0,0
+51st/53rd St. (Hyde Park),Chicago Union Station,51st-53rd-st-hyde-park-1b85,chicago-union-station-1bfc,41.8,-87.5869,41.8789,-87.6389,6.0,37,21,X3,23.7,26.7,7.2,5.7,787,0,0
+51st/53rd St. (Hyde Park),Taylor/Clinton,51st-53rd-st-hyde-park-1b85,taylor-clinton-1b7c,41.8,-87.5869,41.8698,-87.6408,5.5,36,18,X3,20.7,23.7,6.7,5.7,18,0,0
+LaGrange Road,Jackson (Red),lagrange-road-1b2e,jackson-red-1b7e,41.8158,-87.8711,41.8782,-87.6276,13.3,52,48,X5|X3|Red,50.7,53.7,15.9,5.7,602,0,0
+Stone Ave.,Jackson (Red),stone-ave-1b87,jackson-red-1b7e,41.8142,-87.8783,41.8782,-87.6276,13.7,54,50,X5|X3|Red,52.7,55.7,16.4,5.7,607,0,0
+Stone Ave.,Washington/Wells,stone-ave-1b87,washington-wells-1b74,41.8142,-87.8783,41.8827,-87.6338,13.5,53,50,X5,52.7,55.7,16.5,5.7,983,0,0
+Berwyn (BNSF),Quincy,berwyn-bnsf-1b78,quincy-1b83,41.8331,-87.7936,41.8787,-87.6337,8.8,47,39,X5,41.7,44.7,10.6,5.7,663,0,0
+Central St.,Lake (Subway),central-st-1b64,lake-subway-1bb5,42.0642,-87.6981,41.8848,-87.6278,12.9,57,48,X4|G,50.6,53.6,14.8,5.6,630,0,0
+LaGrange Road,Harrison,lagrange-road-1b2e,harrison-1b48,41.8158,-87.8711,41.874,-87.6275,13.2,54,47,X5|X3|Red,49.6,52.6,15.7,5.6,161,0,0
+Main St.,LaSalle Street,main-st-1ac0,lasalle-street-1b03,42.0333,-87.68,41.8764,-87.6322,11.1,47,43,X4|7,45.6,48.6,13.0,5.6,778,0,0
+Stone Ave.,Adams/Wabash,stone-ave-1b87,adams-wabash-1b2a,41.8142,-87.8783,41.8795,-87.626,13.8,56,53,X5|Brn,55.6,58.6,16.7,5.6,500,0,0
+Wilmette,Adams/Wabash,wilmette-1b29,adams-wabash-1b2a,42.0772,-87.7092,41.8795,-87.626,14.2,60,53,X1|G,55.5,58.5,16.2,5.5,439,0,0
+Stone Ave.,Harrison,stone-ave-1b87,harrison-1b48,41.8142,-87.8783,41.874,-87.6275,13.6,56,49,X5|X3|Red,51.5,54.5,16.2,5.5,164,0,0
+Brainerd,Chicago OTC,brainerd-1bab,chicago-otc-1b12,41.7322,-87.6589,41.8822,-87.6406,10.3,53,41,X6,43.5,46.5,13.3,5.5,245,0,0
+95th/Dan Ryan,Taylor/Clinton,95th-dan-ryan-1aee,taylor-clinton-1b7c,41.7224,-87.6243,41.8698,-87.6408,10.2,42,34,Red|X4,36.4,39.4,12.3,5.4,10,0,0
+Kensington,Chicago Union Station,kensington-1afa,chicago-union-station-1bfc,41.6858,-87.6122,41.8789,-87.6389,13.3,56,45,ME|X4,47.4,50.4,17.6,5.4,117,0,0
+Howard/Clark,LaSalle,howard-clark-1b2e,lasalle-1b4c,42.0192,-87.677,41.8756,-87.6317,10.1,,40,X4|Blue,42.4,45.4,12.0,5.4,1081,0,0
+Wilmette,Lake (Subway),wilmette-1b29,lake-subway-1bb5,42.0772,-87.7092,41.8848,-87.6278,13.9,58,52,X1|G,54.4,57.4,15.9,5.4,646,0,0
+79th (Auburn Park),Chicago Union Station,79th-auburn-park-1b76,chicago-union-station-1bfc,41.7508,-87.6394,41.8789,-87.6389,8.8,,34,X6,36.3,39.3,11.1,5.3,206,0,0
+LaGrange Road,Jackson (Blue),lagrange-road-1b2e,jackson-blue-1b6c,41.8158,-87.8711,41.8782,-87.6293,13.2,51,48,X5|7,50.3,53.3,15.8,5.3,672,0,0
+55th - 56th - 57th St.,Chicago Union Station,55th-56th-57th-st-1ba4,chicago-union-station-1bfc,41.7933,-87.5875,41.8789,-87.6389,6.5,38,23,X3,25.2,28.2,8.2,5.2,627,0,0
+Brainerd,Harold Washington Library-State/Van Buren,brainerd-1bab,harold-washington-library-state-van-buren-1b72,41.7322,-87.6589,41.8769,-87.6282,10.1,43,39,X6|Red,41.1,44.1,12.2,5.1,963,0,0
+Evanston (Davis St.),Monroe (Blue),evanston-davis-st-1b81,monroe-blue-1b74,42.0481,-87.6847,41.8807,-87.6294,11.9,47,46,X4|Red,48.1,51.1,14.3,5.1,738,0,0
+Stone Ave.,Jackson (Blue),stone-ave-1b87,jackson-blue-1b6c,41.8142,-87.8783,41.8782,-87.6293,13.6,53,50,X5|7,52.1,55.1,16.3,5.1,691,0,0
+95th St. - Beverly Hills,Harold Washington Library-State/Van Buren,95th-st-beverly-hills-1b3d,harold-washington-library-state-van-buren-1b72,41.7214,-87.6672,41.8769,-87.6282,10.9,47,44,X6|Red,46.1,49.1,14.2,5.1,979,0,0
+Berwyn (BNSF),Monroe (Red),berwyn-bnsf-1b78,monroe-red-1b86,41.8331,-87.7936,41.8807,-87.6277,9.2,52,42,X5|X3|Red,44.1,47.1,10.7,5.1,729,0,0
+55th - 56th - 57th St.,Taylor/Clinton,55th-56th-57th-st-1ba4,taylor-clinton-1b7c,41.7933,-87.5875,41.8698,-87.6408,5.9,38,20,X3,22.0,25.0,7.7,5.0,15,0,0
+LaGrange Road,Monroe (Blue),lagrange-road-1b2e,monroe-blue-1b74,41.8158,-87.8711,41.8807,-87.6294,13.2,52,49,X5|X3|Red,50.9,53.9,15.8,4.9,864,0,0
+Rogers Park,Jackson (Blue),rogers-park-1b79,jackson-blue-1b6c,42.0094,-87.6756,41.8782,-87.6293,9.3,48,39,X4|7,40.9,43.9,11.4,4.9,2388,0,0
+Stone Ave.,Monroe (Blue),stone-ave-1b87,monroe-blue-1b74,41.8142,-87.8783,41.8807,-87.6294,13.6,54,51,X5|X3|Red,52.9,55.9,16.4,4.9,901,0,0
+LaGrange Road,LaSalle,lagrange-road-1b2e,lasalle-1b4c,41.8158,-87.8711,41.8756,-87.6317,13.0,50,48,X5|Blue,49.9,52.9,15.7,4.9,404,0,0
+91st St. - Beverly Hills,Monroe (Blue),91st-st-beverly-hills-1b52,monroe-blue-1b74,41.7281,-87.6672,41.8807,-87.6294,10.7,47,43,X6|Red,44.8,47.8,12.0,4.8,1591,0,0
+Howard/Clark,Washington,howard-clark-1b2e,washington-1b63,42.0192,-87.677,41.8832,-87.6294,9.7,,41,X4|G,42.8,45.8,12.0,4.8,2224,0,0
+Oakwood Blvd,Chicago Union Station,oakwood-blvd-1ad9,chicago-union-station-1bfc,41.8247,-87.6023,41.8789,-87.6389,4.2,,18,X2,19.8,22.8,5.4,4.8,384,0,0
+Congress Park,Roosevelt,congress-park-1bc5,roosevelt-1b21,41.8189,-87.8575,41.8674,-87.627,12.3,47,42,BNSF|X4,43.8,46.8,14.5,4.8,23,0,0
+Brainerd,Clark/Lake,brainerd-1bab,clark-lake-1b69,41.7322,-87.6589,41.8857,-87.6309,10.6,46,44,X6|Red,45.8,48.8,13.8,4.8,862,0,0
+79th,Chicago Union Station,79th-1ae0,chicago-union-station-1bfc,41.7504,-87.6251,41.8789,-87.6389,8.9,37,31,Red|X1,32.7,35.7,10.1,4.7,278,0,0
+Gresham,Roosevelt,gresham-1b67,roosevelt-1b21,41.7364,-87.6447,41.8674,-87.627,9.0,38,32,X6|Red,33.7,36.7,10.4,4.7,21,0,0
+Kostner,Foster,kostner-1b2f,foster-1b56,41.8538,-87.7333,42.0542,-87.6836,14.0,78,72,Pink|X4|P,73.7,76.7,19.1,4.7,5,1,0
+Ravinia Park,Fullerton,ravinia-park-1bc7,fullerton-1b6d,42.1581,-87.7769,41.9253,-87.6529,17.2,76,64,X1|Brn,65.7,68.7,22.5,4.7,4,1,0
+47th St. (Kenwood),Chicago Union Station,47th-st-kenwood-1b5f,chicago-union-station-1bfc,41.8097,-87.5914,41.8789,-87.6389,5.4,36,20,X3,21.6,24.6,6.6,4.6,647,0,0
+47th St. (Kenwood),Taylor/Clinton,47th-st-kenwood-1b5f,taylor-clinton-1b7c,41.8097,-87.5914,41.8698,-87.6408,4.9,39,17,X3,18.6,21.6,6.0,4.6,13,0,0
+63rd,Chicago Union Station,63rd-1ab8,chicago-union-station-1bfc,41.7805,-87.631,41.8789,-87.6389,6.8,33,28,Red|X3,29.6,32.6,8.1,4.6,129,0,0
+Palatine,Monroe (Blue),palatine-1ad9,monroe-blue-1b74,42.1131,-88.0483,41.8807,-87.6294,26.9,80,75,X2|9|Blue,76.6,79.6,35.7,4.6,182,0,0
+Main St.,Harrison,main-st-1ac0,harrison-1b48,42.0333,-87.68,41.874,-87.6275,11.3,47,41,X4|Red,42.5,45.5,13.1,4.5,282,0,0
+Rogers Park,Clark/Lake,rogers-park-1b79,clark-lake-1b69,42.0094,-87.6756,41.8857,-87.6309,8.8,46,39,X4|G,40.5,43.5,10.1,4.5,1782,0,0
+Indian Hill,Sheridan,indian-hill-1b61,sheridan-1b98,42.0944,-87.7239,41.9539,-87.6547,10.3,51,42,X1|152|Red,43.5,46.5,11.7,4.5,5,1,0
+Gresham,Washington/Wabash,gresham-1b67,washington-wabash-1b16,41.7364,-87.6447,41.8832,-87.6262,10.1,43,39,X6|Red,40.4,43.4,12.6,4.4,1261,0,0
+Howard/Clark,Jackson (Red),howard-clark-1b2e,jackson-red-1b7e,42.0192,-87.677,41.8782,-87.6276,10.0,,40,X4|Red,41.4,44.4,11.8,4.4,1722,0,0
+99th St. - Beverly Hills,Jackson (Red),99th-st-beverly-hills-1b82,jackson-red-1b7e,41.7136,-87.6675,41.8782,-87.6276,11.5,49,44,X6|Red,45.3,48.3,14.0,4.3,1289,0,0
+Gresham,Monroe (Blue),gresham-1b67,monroe-blue-1b74,41.7364,-87.6447,41.8807,-87.6294,10.0,40,36,X6|Red,37.2,40.2,11.1,4.2,1330,0,0
+Harlem Ave.,Monroe (Red),harlem-ave-1b22,monroe-red-1b86,41.8314,-87.8019,41.8807,-87.6277,9.6,54,44,X5|X3|Red,45.2,48.2,10.9,4.2,607,0,0
+63rd St.,Chicago Union Station,63rd-st-1b42,chicago-union-station-1bfc,41.7803,-87.5906,41.8789,-87.6389,7.2,49,27,X3,28.1,31.1,9.7,4.1,354,0,0
+63rd St.,Taylor/Clinton,63rd-st-1b42,taylor-clinton-1b7c,41.7803,-87.5906,41.8698,-87.6408,6.7,50,24,X3,25.1,28.1,9.1,4.1,17,0,0
+99th St. - Beverly Hills,Lake (Subway),99th-st-beverly-hills-1b82,lake-subway-1bb5,41.7136,-87.6675,41.8848,-87.6278,11.9,52,47,X6|Red,48.1,51.1,15.4,4.1,1479,0,0
+Stone Ave.,Washington,stone-ave-1b87,washington-1b63,41.8142,-87.8783,41.8832,-87.6294,13.7,56,53,X5|Blue,54.1,57.1,16.6,4.1,949,0,0
+Rogers Park,LaSalle Street,rogers-park-1b79,lasalle-street-1b03,42.0094,-87.6756,41.8764,-87.6322,9.4,49,40,X4|7,41.1,44.1,11.5,4.1,1695,0,0
+Howard/Clark,Monroe (Red),howard-clark-1b2e,monroe-red-1b86,42.0192,-87.677,41.8807,-87.6277,9.9,,40,X4|Red,41.0,44.0,11.6,4.0,2051,0,0
+Garfield (Red),Chicago Union Station,garfield-red-1af4,chicago-union-station-1bfc,41.7954,-87.6312,41.8789,-87.6389,5.7,32,26,Red|X3,27.0,30.0,7.0,4.0,204,0,0
+91st St. - Beverly Hills,Harold Washington Library-State/Van Buren,91st-st-beverly-hills-1b52,harold-washington-library-state-van-buren-1b72,41.7281,-87.6672,41.8769,-87.6282,10.4,47,43,X6|Red,44.0,47.0,12.1,4.0,966,0,0
+103rd St. - Beverly Hills,Monroe (Red),103rd-st-beverly-hills-1bbb,monroe-red-1b86,41.7061,-87.6689,41.8807,-87.6277,12.2,51,46,X6|Red,46.9,49.9,15.5,3.9,1495,0,0
+Howard/Clark,Adams/Wabash,howard-clark-1b2e,adams-wabash-1b2a,42.0192,-87.677,41.8795,-87.626,10.0,,41,X4|G,41.9,44.9,11.6,3.9,1567,0,0
+Howard/Clark,Harold Washington Library-State/Van Buren,howard-clark-1b2e,harold-washington-library-state-van-buren-1b72,42.0192,-87.677,41.8769,-87.6282,10.1,,41,X4|7,41.9,44.9,11.9,3.9,1323,0,0
+Brainerd,Clinton (Blue),brainerd-1bab,clinton-blue-1ae3,41.7322,-87.6589,41.8755,-87.641,9.9,42,38,X6,38.9,41.9,12.5,3.9,128,0,0
+LaGrange Road,Roosevelt,lagrange-road-1b2e,roosevelt-1b21,41.8158,-87.8711,41.8674,-87.627,13.1,50,45,X5|X3,45.9,48.9,15.2,3.9,16,0,0
+Howard/Clark,Washington/Wabash,howard-clark-1b2e,washington-wabash-1b16,42.0192,-87.677,41.8832,-87.6262,9.7,,40,X4|G,40.8,43.8,11.4,3.8,1828,0,0
+Howard/Clark,Lake (Subway),howard-clark-1b2e,lake-subway-1bb5,42.0192,-87.677,41.8848,-87.6278,9.6,,40,X4|G,40.8,43.8,11.4,3.8,2051,0,0
+Gresham,Clark/Lake,gresham-1b67,clark-lake-1b69,41.7364,-87.6447,41.8857,-87.6309,10.3,43,41,X6|Red,41.8,44.8,12.5,3.8,773,0,0
+Main St.,LaSalle,main-st-1ac0,lasalle-1b4c,42.0333,-87.68,41.8756,-87.6317,11.1,47,42,X4|Blue,42.8,45.8,13.1,3.8,602,0,0
+Glen Ellyn,Monroe (Blue),glen-ellyn-1b6d,monroe-blue-1b74,41.8767,-88.0647,41.8807,-87.6294,22.5,70,69,UP-W|X6|Blue,69.8,72.8,27.5,3.8,283,0,0
+95th St. - Beverly Hills,Washington,95th-st-beverly-hills-1b3d,washington-1b63,41.7214,-87.6672,41.8832,-87.6294,11.3,49,48,X6|Red,48.8,51.8,14.5,3.8,1606,0,0
+Gresham,Jackson (Blue),gresham-1b67,jackson-blue-1b6c,41.7364,-87.6447,41.8782,-87.6293,9.8,39,36,X6|Red,36.7,39.7,11.0,3.7,1261,0,0
+59th St. (U. of Chicago),Chicago Union Station,59th-st-u-of-chicago-1bce,chicago-union-station-1bfc,41.7881,-87.5886,41.8789,-87.6389,6.8,40,25,X3,25.7,28.7,8.6,3.7,487,0,0
+Lavergne,Monroe (Red),lavergne-1b69,monroe-red-1b86,41.8356,-87.7833,41.8807,-87.6277,8.6,50,40,X5|X3|Red,40.7,43.7,10.2,3.7,651,0,0
+99th St. - Beverly Hills,Adams/Wabash,99th-st-beverly-hills-1b82,adams-wabash-1b2a,41.7136,-87.6675,41.8795,-87.626,11.6,52,47,X6|Red,47.7,50.7,15.4,3.7,1218,0,0
+99th St. - Beverly Hills,Harrison,99th-st-beverly-hills-1b82,harrison-1b48,41.7136,-87.6675,41.874,-87.6275,11.2,48,43,X6|Red,43.7,46.7,13.8,3.7,186,0,0
+Rogers Park,Harrison,rogers-park-1b79,harrison-1b48,42.0094,-87.6756,41.874,-87.6275,9.6,51,39,X4|Red,39.7,42.7,11.3,3.7,545,0,0
+59th St. (U. of Chicago),Taylor/Clinton,59th-st-u-of-chicago-1bce,taylor-clinton-1b7c,41.7881,-87.5886,41.8698,-87.6408,6.2,39,22,X3,22.6,25.6,8.1,3.6,16,0,0
+Howard/Clark,Monroe (Blue),howard-clark-1b2e,monroe-blue-1b74,42.0192,-87.677,41.8807,-87.6294,9.8,,41,X4|Red,41.5,44.5,11.8,3.5,2135,0,0
+79th,Taylor/Clinton,79th-1ae0,taylor-clinton-1b7c,41.7504,-87.6251,41.8698,-87.6408,8.2,38,29,Red|X1,29.4,32.4,9.3,3.4,18,0,0
+Gresham,Chicago OTC,gresham-1b67,chicago-otc-1b12,41.7364,-87.6447,41.8822,-87.6406,10.0,50,38,X6,38.4,41.4,12.0,3.4,200,0,0
+99th St. - Beverly Hills,Jackson (Blue),99th-st-beverly-hills-1b82,jackson-blue-1b6c,41.7136,-87.6675,41.8782,-87.6293,11.5,49,45,X6|Red,45.3,48.3,14.0,3.3,1467,0,0
+Rogers Park,Washington,rogers-park-1b79,washington-1b63,42.0094,-87.6756,41.8832,-87.6294,9.0,44,40,X4|G,40.3,43.3,11.4,3.3,2860,0,0
+Brainerd,Washington/Wells,brainerd-1bab,washington-wells-1b74,41.7322,-87.6589,41.8827,-87.6338,10.4,44,43,X6|P,43.3,46.3,13.5,3.3,1411,0,0
+51st/53rd St. (Hyde Park),Chicago/Halsted (Bally's),51st-53rd-st-hyde-park-1b85,chicago-halsted-bally-s-1b9c,41.8,-87.5869,41.8958,-87.6474,7.3,48,26,X3,26.3,29.3,8.9,3.3,18,0,0
+Gresham,Harold Washington Library-State/Van Buren,gresham-1b67,harold-washington-library-state-van-buren-1b72,41.7364,-87.6447,41.8769,-87.6282,9.7,40,36,X6|Red,36.1,39.1,10.9,3.1,886,0,0
+Peterson/Ridge,Quincy,peterson-ridge-1b23,quincy-1b83,41.9911,-87.675,41.8787,-87.6337,8.0,41,34,X4,34.1,37.1,10.2,3.1,1979,0,0
+107th St. - Beverly Hills,Monroe (Red),107th-st-beverly-hills-1b2e,monroe-red-1b86,41.6989,-87.67,41.8807,-87.6277,12.7,54,49,X6|Red,49.1,52.1,16.7,3.1,1600,0,0
+Kensington,Taylor/Clinton,kensington-1afa,taylor-clinton-1b7c,41.6858,-87.6122,41.8698,-87.6408,12.7,55,43,ME|X4,43.1,46.1,16.1,3.1,3,0,0
+Harold Washington Library-State/Van Buren,Des Plaines,harold-washington-library-state-van-buren-1b72,des-plaines-1bba,41.8769,-87.6282,42.0408,-87.8867,17.5,67,54,29|X2,54.1,57.1,20.9,3.1,4,1,0
+Main St.,Lake (Subway),main-st-1ac0,lake-subway-1bb5,42.0333,-87.68,41.8848,-87.6278,10.6,43,41,X4|G,41.0,44.0,12.5,3.0,1104,0,0
+99th St. - Beverly Hills,Monroe (Blue),99th-st-beverly-hills-1b82,monroe-blue-1b74,41.7136,-87.6675,41.8807,-87.6294,11.6,50,46,X6|Red,46.0,49.0,14.0,3.0,1593,0,0
+LaGrange Road,Harold Washington Library-State/Van Buren,lagrange-road-1b2e,harold-washington-library-state-van-buren-1b72,41.8158,-87.8711,41.8769,-87.6282,13.2,54,50,X5|Brn,50.0,53.0,15.8,3.0,435,0,0
+Rogers Park,LaSalle,rogers-park-1b79,lasalle-1b4c,42.0094,-87.6756,41.8756,-87.6317,9.5,48,40,X4|Blue,40.0,43.0,11.4,3.0,1435,0,0
+67th,Chicago Union Station,67th-1b0d,chicago-union-station-1bfc,41.7733,-87.592,41.8789,-87.6389,7.7,,29,X1,28.9,31.9,10.0,2.9,403,0,0
+99th St. - Beverly Hills,Quincy,99th-st-beverly-hills-1b82,quincy-1b83,41.7136,-87.6675,41.8787,-87.6337,11.5,50,46,X6,45.9,48.9,15.2,2.9,1250,0,0
+Brainerd,Washington,brainerd-1bab,washington-1b63,41.7322,-87.6589,41.8832,-87.6294,10.5,44,43,X6|Red,42.8,45.8,12.6,2.8,1486,0,0
+67th,Taylor/Clinton,67th-1b0d,taylor-clinton-1b7c,41.7733,-87.592,41.8698,-87.6408,7.1,,26,X1,25.8,28.8,9.5,2.8,21,0,0
+63rd,Taylor/Clinton,63rd-1ab8,taylor-clinton-1b7c,41.7805,-87.631,41.8698,-87.6408,6.2,34,25,Red|X3,24.8,27.8,7.3,2.8,7,0,0
+55th - 56th - 57th St.,Chicago/Halsted (Bally's),55th-56th-57th-st-1ba4,chicago-halsted-bally-s-1b9c,41.7933,-87.5875,41.8958,-87.6474,7.7,50,28,X3,27.8,30.8,10.0,2.8,16,0,0
+Main St.,Jackson (Red),main-st-1ac0,jackson-red-1b7e,42.0333,-87.68,41.8782,-87.6276,11.0,46,42,X4|Red,41.7,44.7,12.9,2.7,899,0,0
+LaSalle,Cumberland (UP-NW),lasalle-1b4c,cumberland-up-nw-1ad5,41.8756,-87.6317,42.0525,-87.9122,18.9,69,55,X2,54.7,57.7,22.1,2.7,0,1,0
+55th - 56th - 57th St.,Roosevelt,55th-56th-57th-st-1ba4,roosevelt-1b21,41.7933,-87.5875,41.8674,-87.627,5.5,25,19,X3,18.5,21.5,6.8,2.5,53,0,0
+103rd St. - Beverly Hills,Jackson (Red),103rd-st-beverly-hills-1bbb,jackson-red-1b7e,41.7061,-87.6689,41.8782,-87.6276,12.0,51,46,X6|Red,45.5,48.5,14.2,2.5,1229,0,0
+Main St.,Monroe (Red),main-st-1ac0,monroe-red-1b86,42.0333,-87.68,41.8807,-87.6277,10.8,44,42,X4|Red,41.4,44.4,12.7,2.4,1124,0,0
+Main St.,Monroe (Blue),main-st-1ac0,monroe-blue-1b74,42.0333,-87.68,41.8807,-87.6294,10.8,45,43,X4|Red,42.4,45.4,13.0,2.4,1186,0,0
+51st,Irving Park,51st-1b21,irving-park-1ba4,41.8021,-87.6185,41.9525,-87.7297,11.8,62,49,G|X1|UP-NW,48.3,51.3,16.9,2.3,2,1,0
+Western (Brown),Morgan (Green/Pink),western-brown-1bc4,morgan-green-pink-1b1c,41.9662,-87.6885,41.8856,-87.6521,5.8,44,36,81|X4|G,35.3,38.3,6.9,2.3,243,1,0
+Main St.,Washington/Wabash,main-st-1ac0,washington-wabash-1b16,42.0333,-87.68,41.8832,-87.6262,10.7,44,42,X4|G,41.2,44.2,12.5,2.2,934,0,0
+87th,Chicago Union Station,87th-1b45,chicago-union-station-1bfc,41.7354,-87.6247,41.8789,-87.6389,9.9,41,36,87|X6,35.2,38.2,11.2,2.2,199,0,0
+Gresham,Washington/Wells,gresham-1b67,washington-wells-1b74,41.7364,-87.6447,41.8827,-87.6338,10.1,41,40,X6|P,39.2,42.2,12.2,2.2,1284,0,0
+47th St. (Kenwood),Roosevelt,47th-st-kenwood-1b5f,roosevelt-1b21,41.8097,-87.5914,41.8674,-87.627,4.4,25,16,X3,15.1,18.1,5.1,2.1,57,0,0
+Main St.,Harold Washington Library-State/Van Buren,main-st-1ac0,harold-washington-library-state-van-buren-1b72,42.0333,-87.68,41.8769,-87.6282,11.1,48,43,X4|7,42.1,45.1,13.0,2.1,704,0,0
+99th St. - Beverly Hills,Washington/Wabash,99th-st-beverly-hills-1b82,washington-wabash-1b16,41.7136,-87.6675,41.8832,-87.6262,11.8,53,49,X6|Red,48.1,51.1,15.5,2.1,1397,0,0
+Western (Orange),Chicago Union Station,western-orange-1b1f,chicago-union-station-1bfc,41.8045,-87.684,41.8789,-87.6389,5.6,34,30,Org|X1,29.1,32.1,7.9,2.1,217,1,0
+Main St.,Adams/Wabash,main-st-1ac0,adams-wabash-1b2a,42.0333,-87.68,41.8795,-87.626,10.9,46,43,X4|G,42.0,45.0,12.8,2.0,815,0,0
+Gresham,Clinton (Blue),gresham-1b67,clinton-blue-1ae3,41.7364,-87.6447,41.8755,-87.641,9.6,39,35,X6,34.0,37.0,11.2,2.0,108,0,0
+Rogers Park,Jackson (Red),rogers-park-1b79,jackson-red-1b7e,42.0094,-87.6756,41.8782,-87.6276,9.3,50,40,X4|Red,39.0,42.0,11.2,2.0,2190,0,0
+Pingree Road,51st/53rd St. (Hyde Park),pingree-road-1b34,51st-53rd-st-hyde-park-1b85,42.2342,-88.2981,41.8,-87.5869,47.3,127,105,UP-NW|X4,104.0,107.0,55.7,2.0,0,1,0
+Peterson/Ridge,Jackson (Blue),peterson-ridge-1b23,jackson-blue-1b6c,41.9911,-87.675,41.8782,-87.6293,8.1,43,35,X4|7,33.9,36.9,10.2,1.9,2041,0,0
+Peterson/Ridge,Clark/Lake,peterson-ridge-1b23,clark-lake-1b69,41.9911,-87.675,41.8857,-87.6309,7.6,41,35,X4|G,33.9,36.9,8.9,1.9,1629,0,0
+107th St. - Beverly Hills,Jackson (Red),107th-st-beverly-hills-1b2e,jackson-red-1b7e,41.6989,-87.67,41.8782,-87.6276,12.5,54,49,X6|Red,47.9,50.9,15.4,1.9,1316,0,0
+Rosemont (NCS),North/Ridgeway,rosemont-ncs-1bc3,north-ridgeway-1b74,41.9761,-87.8739,41.909,-87.7196,9.2,68,41,X5,39.9,42.9,11.7,1.9,0,1,0
+Rogers Park,Monroe (Red),rogers-park-1b79,monroe-red-1b86,42.0094,-87.6756,41.8807,-87.6277,9.2,48,40,X4|Red,38.7,41.7,11.0,1.7,2604,0,0
+99th St. - Beverly Hills,Harold Washington Library-State/Van Buren,99th-st-beverly-hills-1b82,harold-washington-library-state-van-buren-1b72,41.7136,-87.6675,41.8769,-87.6282,11.4,50,46,X6|Red,44.7,47.7,13.9,1.7,919,0,0
+63rd St.,Museum Campus/11th St.,63rd-st-1b42,museum-campus-11th-st-1b1b,41.7803,-87.5906,41.8686,-87.6214,6.3,31,24,X3|ME,22.6,25.6,8.7,1.6,27,0,0
+103rd St. - Beverly Hills,Lake (Subway),103rd-st-beverly-hills-1bbb,lake-subway-1bb5,41.7061,-87.6689,41.8848,-87.6278,12.5,54,49,X6|Red,47.6,50.6,15.6,1.6,1451,0,0
+Rogers Park,Harold Washington Library-State/Van Buren,rogers-park-1b79,harold-washington-library-state-van-buren-1b72,42.0094,-87.6756,41.8769,-87.6282,9.4,51,41,X4|7,39.5,42.5,11.3,1.5,1674,0,0
+Gresham,Washington,gresham-1b67,washington-1b63,41.7364,-87.6447,41.8832,-87.6294,10.1,41,40,X6|Red,38.4,41.4,11.3,1.4,1349,0,0
+87th St. (Woodruff),Chicago Union Station,87th-st-woodruff-1ad6,chicago-union-station-1bfc,41.7369,-87.6003,41.8789,-87.6389,10.0,55,40,X4,38.4,41.4,12.2,1.4,330,0,0
+103rd St. - Beverly Hills,Adams/Wabash,103rd-st-beverly-hills-1bbb,adams-wabash-1b2a,41.7061,-87.6689,41.8795,-87.626,12.1,54,49,X6|Red,47.4,50.4,15.6,1.4,1167,0,0
+51st/53rd St. (Hyde Park),Clinton (Green/Pink),51st-53rd-st-hyde-park-1b85,clinton-green-pink-1b76,41.8,-87.5869,41.8857,-87.6418,6.5,36,24,X3,22.3,25.3,8.2,1.3,358,0,0
+63rd St.,Roosevelt,63rd-st-1b42,roosevelt-1b21,41.7803,-87.5906,41.8674,-87.627,6.3,36,23,X3,21.3,24.3,8.2,1.3,41,0,0
+69th,Chicago Union Station,69th-1b75,chicago-union-station-1bfc,41.7684,-87.6257,41.8789,-87.6389,7.6,35,30,Red|X1,28.2,31.2,8.4,1.2,210,0,0
+103rd St. (Rosemoor),Chicago Union Station,103rd-st-rosemoor-1b20,chicago-union-station-1bfc,41.7069,-87.6072,41.8789,-87.6389,11.9,60,44,ME|X4,42.2,45.2,13.8,1.2,160,0,0
+Arlington Heights,Dee Road,arlington-heights-1b8c,dee-road-1b14,42.0842,-87.9836,42.0242,-87.8561,7.8,33,21,X3,19.2,22.2,7.9,1.2,3,1,0
+55th - 56th - 57th St.,Jackson (Red),55th-56th-57th-st-1ba4,jackson-red-1b7e,41.7933,-87.5875,41.8782,-87.6276,6.2,27,23,X3|Red,21.1,24.1,7.3,1.1,1495,0,0
+Rogers Park,Monroe (Blue),rogers-park-1b79,monroe-blue-1b74,42.0094,-87.6756,41.8807,-87.6294,9.2,47,41,X4|Red,39.1,42.1,11.2,1.1,2729,0,0
+69th,Taylor/Clinton,69th-1b75,taylor-clinton-1b7c,41.7684,-87.6257,41.8698,-87.6408,7.0,36,27,Red|X1,25.1,28.1,7.9,1.1,9,0,0
+59th St. (U. of Chicago),Roosevelt,59th-st-u-of-chicago-1bce,roosevelt-1b21,41.7881,-87.5886,41.8674,-87.627,5.8,27,21,X3,19.0,22.0,7.1,1.0,34,0,0
+103rd St. - Beverly Hills,Harrison,103rd-st-beverly-hills-1bbb,harrison-1b48,41.7061,-87.6689,41.874,-87.6275,11.7,50,45,X6|Red,43.0,46.0,14.0,1.0,169,0,0
+55th - 56th - 57th St.,Clinton (Green/Pink),55th-56th-57th-st-1ba4,clinton-green-pink-1b76,41.7933,-87.5875,41.8857,-87.6418,6.9,38,26,X3,23.9,26.9,9.3,0.9,288,0,0
+87th,Taylor/Clinton,87th-1b45,taylor-clinton-1b7c,41.7354,-87.6247,41.8698,-87.6408,9.3,41,33,Red|X4,30.9,33.9,10.4,0.9,11,0,0
+83rd St. (Avalon Park),Chicago Union Station,83rd-st-avalon-park-1bb7,chicago-union-station-1bfc,41.7442,-87.5986,41.8789,-87.6389,9.5,63,39,X4,36.9,39.9,13.4,0.9,349,0,0
+Peterson/Ridge,LaSalle Street,peterson-ridge-1b23,lasalle-street-1b03,41.9911,-87.675,41.8764,-87.6322,8.2,44,36,X4|7,33.8,36.8,10.2,0.8,1500,0,0
+Peterson/Ridge,Harrison,peterson-ridge-1b23,harrison-1b48,41.9911,-87.675,41.874,-87.6275,8.4,47,35,X4|Red,32.7,35.7,10.0,0.7,432,0,0
+Ivanhoe,Monroe (Blue),ivanhoe-1ac0,monroe-blue-1b74,41.6333,-87.6303,41.8807,-87.6294,17.0,73,58,X3|Red,55.6,58.6,20.4,0.6,356,0,0
+75th St. (Grand Crossing),Chicago Union Station,75th-st-grand-crossing-1ba8,chicago-union-station-1bfc,41.7589,-87.5953,41.8789,-87.6389,8.5,55,36,X4,33.6,36.6,12.2,0.6,316,0,0
+103rd St. - Beverly Hills,Monroe (Blue),103rd-st-beverly-hills-1bbb,monroe-blue-1b74,41.7061,-87.6689,41.8807,-87.6294,12.2,52,48,X6|Red,45.5,48.5,14.2,0.5,1559,0,0
+95th/Dan Ryan,Clinton (Green/Pink),95th-dan-ryan-1aee,clinton-green-pink-1b76,41.7224,-87.6243,41.8857,-87.6418,11.3,43,40,Red|X4,37.3,40.3,13.2,0.3,98,0,0
+51st/53rd St. (Hyde Park),Chicago OTC,51st-53rd-st-hyde-park-1b85,chicago-otc-1b12,41.8,-87.5869,41.8822,-87.6406,6.3,36,27,X3,24.3,27.3,7.2,0.3,707,0,0
+Division/Elston,Morse,division-elston-1aee,morse-1b95,41.9034,-87.6603,42.0084,-87.6659,7.2,,34,X1,31.3,34.3,9.9,0.3,9,1,0
+67th,Roosevelt,67th-1b0d,roosevelt-1b21,41.7733,-87.592,41.8674,-87.627,6.7,,25,X1,22.1,25.1,8.6,0.1,52,0,0
+Rogers Park,Adams/Wabash,rogers-park-1b79,adams-wabash-1b2a,42.0094,-87.6756,41.8795,-87.626,9.3,50,42,X4|G,39.1,42.1,11.0,0.1,2004,0,0
+55th - 56th - 57th St.,Monroe (Red),55th-56th-57th-st-1ba4,monroe-red-1b86,41.7933,-87.5875,41.8807,-87.6277,6.4,30,25,X3|Red,22.0,25.0,7.5,-0.0,1796,0,0
+147th St.,Jackson (Red),147th-st-1b12,jackson-red-1b7e,41.6228,-87.6361,41.8782,-87.6276,17.6,70,58,ME|X3|Red,54.9,57.9,21.8,-0.1,157,0,0
+Ivanhoe,Jackson (Blue),ivanhoe-1ac0,jackson-blue-1b6c,41.6333,-87.6303,41.8782,-87.6293,16.8,70,58,X3|Red,54.9,57.9,20.3,-0.1,318,0,0
+107th St. - Beverly Hills,Monroe (Blue),107th-st-beverly-hills-1b2e,monroe-blue-1b74,41.6989,-87.67,41.8807,-87.6294,12.7,55,51,X6|Red,47.9,50.9,15.5,-0.1,1653,0,0
+55th - 56th - 57th St.,Lake (Subway),55th-56th-57th-st-1ba4,lake-subway-1bb5,41.7933,-87.5875,41.8848,-87.6278,6.6,30,26,X3|Red,22.8,25.8,7.7,-0.2,1747,0,0
+55th - 56th - 57th St.,Jackson (Blue),55th-56th-57th-st-1ba4,jackson-blue-1b6c,41.7933,-87.5875,41.8782,-87.6293,6.2,29,25,X3|Red,21.8,24.8,7.4,-0.2,1643,0,0
+Oakwood Blvd,Jackson (Red),oakwood-blvd-1ad9,jackson-red-1b7e,41.8247,-87.6023,41.8782,-87.6276,3.9,,19,X2|Red,15.8,18.8,4.4,-0.2,1149,0,0
+55th - 56th - 57th St.,Chicago OTC,55th-56th-57th-st-1ba4,chicago-otc-1b12,41.7933,-87.5875,41.8822,-87.6406,6.7,38,29,X3,25.8,28.8,8.2,-0.2,560,0,0
+103rd St. - Beverly Hills,Jackson (Blue),103rd-st-beverly-hills-1bbb,jackson-blue-1b6c,41.7061,-87.6689,41.8782,-87.6293,12.0,51,48,X6|Red,44.8,47.8,14.2,-0.2,1421,0,0
+Morgan (Green/Pink),Peterson/Ridge,morgan-green-pink-1b1c,peterson-ridge-1b23,41.8856,-87.6521,41.9911,-87.675,7.3,45,32,Pink|X4,28.8,31.8,12.0,-0.2,6,1,0
+47th St. (Kenwood),Jackson (Red),47th-st-kenwood-1b5f,jackson-red-1b7e,41.8097,-87.5914,41.8782,-87.6276,5.1,26,21,X3|Red,17.7,20.7,5.6,-0.3,1667,0,0
+Oakwood Blvd,Monroe (Red),oakwood-blvd-1ad9,monroe-red-1b86,41.8247,-87.6023,41.8807,-87.6277,4.1,,20,X2|Red,16.7,19.7,4.6,-0.3,1367,0,0
+Peterson/Ridge,LaSalle,peterson-ridge-1b23,lasalle-1b4c,41.9911,-87.675,41.8756,-87.6317,8.2,43,36,X4|Blue,32.7,35.7,10.1,-0.3,1229,0,0
+Hanson Park,95th St. - Beverly Hills,hanson-park-1be1,95th-st-beverly-hills-1b3d,41.9167,-87.7669,41.7214,-87.6672,14.4,94,64,X5|X6,60.7,63.7,21.5,-0.3,2,1,0
+47th St. (Kenwood),Monroe (Red),47th-st-kenwood-1b5f,monroe-red-1b86,41.8097,-87.5914,41.8807,-87.6277,5.2,28,22,X3|Red,18.6,21.6,5.9,-0.4,2013,0,0
+63rd St.,Clinton (Green/Pink),63rd-st-1b42,clinton-green-pink-1b76,41.7803,-87.5906,41.8857,-87.6418,7.7,49,30,X3,26.6,29.6,10.7,-0.4,170,0,0
+Gresham,Millennium Station,gresham-1b67,millennium-station-1adf,41.7364,-87.6447,41.8842,-87.6231,10.2,48,42,X6|Red,38.6,41.6,12.4,-0.4,679,0,0
+59th St. (U. of Chicago),Jackson (Red),59th-st-u-of-chicago-1bce,jackson-red-1b7e,41.7881,-87.5886,41.8782,-87.6276,6.5,29,25,X3|Red,21.5,24.5,7.6,-0.5,1055,0,0
+47th St. (Kenwood),Jackson (Blue),47th-st-kenwood-1b5f,jackson-blue-1b6c,41.8097,-87.5914,41.8782,-87.6293,5.1,28,22,X3|Red,18.5,21.5,5.7,-0.5,1855,0,0
+Mars,Illinois Medical District,mars-1b8c,illinois-medical-district-1bc9,41.9192,-87.7944,41.8757,-87.6739,6.9,60,50,X5|49|Blue,46.5,49.5,9.6,-0.5,99,1,0
+55th - 56th - 57th St.,Washington/Wells,55th-56th-57th-st-1ba4,washington-wells-1b74,41.7933,-87.5875,41.8827,-87.6338,6.6,33,29,X3|Org,25.4,28.4,8.1,-0.6,1710,0,0
+Stony Island,Museum Campus/11th St.,stony-island-1bca,museum-campus-11th-st-1b1b,41.7661,-87.5869,41.8686,-87.6214,7.3,32,28,X1|ME,24.4,27.4,9.3,-0.6,22,0,0
+Gresham,Van Buren St.,gresham-1b67,van-buren-st-1b17,41.7364,-87.6447,41.8769,-87.6231,9.7,45,40,X6|Red,36.4,39.4,11.8,-0.6,670,0,0
+87th St. (Woodruff),Monroe (Red),87th-st-woodruff-1ad6,monroe-red-1b86,41.7369,-87.6003,41.8807,-87.6277,10.0,42,40,X4|Red,36.3,39.3,12.4,-0.7,1443,0,0
+55th - 56th - 57th St.,Grand (Red),55th-56th-57th-st-1ba4,grand-red-1b30,41.7933,-87.5875,41.8917,-87.628,7.1,34,29,X3|Red,25.3,28.3,8.3,-0.7,422,0,0
+59th St. (U. of Chicago),Clinton (Green/Pink),59th-st-u-of-chicago-1bce,clinton-green-pink-1b76,41.7881,-87.5886,41.8857,-87.6418,7.2,40,28,X3,24.2,27.2,9.6,-0.8,210,0,0
+47th St. (Kenwood),Clinton (Green/Pink),47th-st-kenwood-1b5f,clinton-green-pink-1b76,41.8097,-87.5914,41.8857,-87.6418,5.8,37,24,X3,20.2,23.2,7.6,-0.8,315,0,0
+67th,Museum Campus/11th St.,67th-1b0d,museum-campus-11th-st-1b1b,41.7733,-87.592,41.8686,-87.6214,6.7,,27,X1|ME,23.2,26.2,9.0,-0.8,32,0,0
+47th St. (Kenwood),Washington/Wells,47th-st-kenwood-1b5f,washington-wells-1b74,41.8097,-87.5914,41.8827,-87.6338,5.5,31,26,X3|Org,22.1,25.1,6.5,-0.9,1979,0,0
+59th St. (U. of Chicago),Van Buren St.,59th-st-u-of-chicago-1bce,van-buren-st-1b17,41.7881,-87.5886,41.8769,-87.6231,6.4,23,23,X3|Red,19.0,22.0,7.3,-1.0,577,0,0
+59th St. (U. of Chicago),Adams/Wabash,59th-st-u-of-chicago-1bce,adams-wabash-1b2a,41.7881,-87.5886,41.8795,-87.626,6.6,29,27,X3|Red,23.0,26.0,8.0,-1.0,989,0,0
+63rd St.,Jackson (Red),63rd-st-1b42,jackson-red-1b7e,41.7803,-87.5906,41.8782,-87.6276,7.0,37,28,X3|Red,24.0,27.0,8.7,-1.0,964,0,0
+Rogers Park,Washington/Wabash,rogers-park-1b79,washington-wabash-1b16,42.0094,-87.6756,41.8832,-87.6262,9.0,46,42,X4|G,38.0,41.0,10.8,-1.0,2394,0,0
+59th St. (U. of Chicago),Washington/Wells,59th-st-u-of-chicago-1bce,washington-wells-1b74,41.7881,-87.5886,41.8827,-87.6338,6.9,34,30,X3|Org,25.9,28.9,8.5,-1.1,1226,0,0
+63rd St.,Monroe (Red),63rd-st-1b42,monroe-red-1b86,41.7803,-87.5906,41.8807,-87.6277,7.2,38,29,X3|Red,24.8,27.8,8.9,-1.2,1124,0,0
+63rd St.,Jackson (Blue),63rd-st-1b42,jackson-blue-1b6c,41.7803,-87.5906,41.8782,-87.6293,7.0,39,29,X3|Red,24.8,27.8,8.8,-1.2,1071,0,0
+55th - 56th - 57th St.,Harrison,55th-56th-57th-st-1ba4,harrison-1b48,41.7933,-87.5875,41.874,-87.6275,5.9,28,23,X3|Red,18.8,21.8,7.0,-1.2,340,0,0
+95th St.,Jackson (Red),95th-st-1b40,jackson-red-1b7e,41.7219,-87.6039,41.8782,-87.6276,10.8,43,41,X4|ME,36.8,39.8,13.3,-1.2,817,0,0
+47th St. (Kenwood),Grand (Red),47th-st-kenwood-1b5f,grand-red-1b30,41.8097,-87.5914,41.8917,-87.628,5.9,33,26,X3|Red,21.8,24.8,6.6,-1.2,478,0,0
+55th - 56th - 57th St.,Monroe (Blue),55th-56th-57th-st-1ba4,monroe-blue-1b74,41.7933,-87.5875,41.8807,-87.6294,6.4,32,26,X3|Red,21.7,24.7,7.5,-1.3,1849,0,0
+95th St.,Monroe (Red),95th-st-1b40,monroe-red-1b86,41.7219,-87.6039,41.8807,-87.6277,11.0,43,42,X4|Red,37.7,40.7,13.5,-1.3,974,0,0
+59th St. (U. of Chicago),Millennium Station,59th-st-u-of-chicago-1bce,millennium-station-1adf,41.7881,-87.5886,41.8842,-87.6231,6.8,26,26,X3|Red,21.6,24.6,7.9,-1.4,750,0,0
+63rd St.,Adams/Wabash,63rd-st-1b42,adams-wabash-1b2a,41.7803,-87.5906,41.8795,-87.626,7.1,38,30,X3|Red,25.6,28.6,9.0,-1.4,914,0,0
+47th St. (Kenwood),Harrison,47th-st-kenwood-1b5f,harrison-1b48,41.8097,-87.5914,41.874,-87.6275,4.8,24,20,X3|Red,15.6,18.6,5.4,-1.4,306,0,0
+Peterson/Ridge,Jackson (Red),peterson-ridge-1b23,jackson-red-1b7e,41.9911,-87.675,41.8782,-87.6276,8.1,45,36,X4|Red,31.6,34.6,9.9,-1.4,1855,0,0
+Oakwood Blvd,Lake (Subway),oakwood-blvd-1ad9,lake-subway-1bb5,41.8247,-87.6023,41.8848,-87.6278,4.3,,22,X2|Red,17.6,20.6,4.8,-1.4,1384,0,0
+Oakwood Blvd,Jackson (Blue),oakwood-blvd-1ad9,jackson-blue-1b6c,41.8247,-87.6023,41.8782,-87.6293,3.9,,21,X2|850,16.5,19.5,4.5,-1.5,1278,0,0
+59th St. (U. of Chicago),Monroe (Red),59th-st-u-of-chicago-1bce,monroe-red-1b86,41.7881,-87.5886,41.8807,-87.6277,6.7,32,27,X3|Red,22.4,25.4,7.9,-1.6,1263,0,0
+47th St. (Kenwood),Lake (Subway),47th-st-kenwood-1b5f,lake-subway-1bb5,41.8097,-87.5914,41.8848,-87.6278,5.5,29,24,X3|Red,19.4,22.4,6.0,-1.6,2011,0,0
+Ivanhoe,Monroe (Red),ivanhoe-1ac0,monroe-red-1b86,41.6333,-87.6303,41.8807,-87.6277,17.0,71,56,X3|Red,51.4,54.4,21.4,-1.6,327,0,0
+55th - 56th - 57th St.,Quincy,55th-56th-57th-st-1ba4,quincy-1b83,41.7933,-87.5875,41.8787,-87.6337,6.3,32,28,X3|Org,23.4,26.4,7.7,-1.6,1458,0,0
+Oakwood Blvd,Adams/Wabash,oakwood-blvd-1ad9,adams-wabash-1b2a,41.8247,-87.6023,41.8795,-87.626,4.0,,22,X2|G,17.4,20.4,4.7,-1.6,1106,0,0
+Ashland-Ogden,Park Ridge,ashland-ogden-1bd0,park-ridge-1af7,41.8887,-87.6657,42.0103,-87.8317,12.0,,47,Pink|X2,42.4,45.4,14.6,-1.6,3,1,0
+59th St. (U. of Chicago),Washington/Wabash,59th-st-u-of-chicago-1bce,washington-wabash-1b16,41.7881,-87.5886,41.8832,-87.6262,6.8,31,28,X3|G,23.3,26.3,8.1,-1.7,1154,0,0
+147th St.,Monroe (Red),147th-st-1b12,monroe-red-1b86,41.6228,-87.6361,41.8807,-87.6277,17.7,72,58,ME|X3|Red,53.3,56.3,23.6,-1.7,182,0,0
+63rd St.,Washington/Wells,63rd-st-1b42,washington-wells-1b74,41.7803,-87.5906,41.8827,-87.6338,7.4,45,33,X3|Org,28.3,31.3,9.5,-1.7,1121,0,0
+59th St. (U. of Chicago),Chicago OTC,59th-st-u-of-chicago-1bce,chicago-otc-1b12,41.7881,-87.5886,41.8822,-87.6406,7.0,39,31,X3,26.3,29.3,8.5,-1.7,447,0,0
+59th St. (U. of Chicago),Lake (Subway),59th-st-u-of-chicago-1bce,lake-subway-1bb5,41.7881,-87.5886,41.8848,-87.6278,6.9,32,28,X3|Red,23.2,26.2,8.0,-1.8,1217,0,0
+59th St. (U. of Chicago),Jackson (Blue),59th-st-u-of-chicago-1bce,jackson-blue-1b6c,41.7881,-87.5886,41.8782,-87.6293,6.5,31,27,X3|Red,22.2,25.2,7.7,-1.8,1158,0,0
+87th St. (Woodruff),Monroe (Blue),87th-st-woodruff-1ad6,monroe-blue-1b74,41.7369,-87.6003,41.8807,-87.6294,10.0,44,41,X4|Red,36.2,39.2,12.3,-1.8,1463,0,0
+Peterson/Ridge,Monroe (Red),peterson-ridge-1b23,monroe-red-1b86,41.9911,-87.675,41.8807,-87.6277,8.0,43,36,X4|Red,31.2,34.2,9.7,-1.8,2272,0,0
+63rd St.,Grand (Red),63rd-st-1b42,grand-red-1b30,41.7803,-87.5906,41.8917,-87.628,7.9,42,33,X3|Red,28.2,31.2,9.7,-1.8,270,0,0
+South Shore,Museum Campus/11th St.,south-shore-1b97,museum-campus-11th-st-1b1b,41.7653,-87.5658,41.8686,-87.6214,7.7,30,29,X1|J14,24.1,27.1,9.3,-1.9,37,0,0
+67th,Clinton (Green/Pink),67th-1b0d,clinton-green-pink-1b76,41.7733,-87.592,41.8857,-87.6418,8.1,,32,X1,27.1,30.1,11.1,-1.9,197,0,0
+47th St. (Kenwood),Quincy,47th-st-kenwood-1b5f,quincy-1b83,41.8097,-87.5914,41.8787,-87.6337,5.2,30,25,X3|Org,20.1,23.1,6.1,-1.9,1642,0,0
+Peterson/Ridge,Harold Washington Library-State/Van Buren,peterson-ridge-1b23,harold-washington-library-state-van-buren-1b72,41.9911,-87.675,41.8769,-87.6282,8.2,46,37,X4|7,32.1,35.1,10.0,-1.9,1374,0,0
+63rd,Clinton (Green/Pink),63rd-1ab8,clinton-green-pink-1b76,41.7805,-87.631,41.8857,-87.6418,7.3,34,31,Red|X3,26.1,29.1,8.1,-1.9,65,0,0
+63rd St.,Harrison,63rd-st-1b42,harrison-1b48,41.7803,-87.5906,41.874,-87.6275,6.7,37,27,X3|Red,22.0,25.0,8.5,-2.0,201,0,0
+115th St. - Morgan Park,Monroe (Red),115th-st-morgan-park-1b57,monroe-red-1b86,41.685,-87.6717,41.8807,-87.6277,13.6,58,53,X6|Red,48.0,51.0,16.9,-2.0,1249,0,0
+55th - 56th - 57th St.,Clark/Lake,55th-56th-57th-st-1ba4,clark-lake-1b69,41.7933,-87.5875,41.8857,-87.6309,6.7,34,30,X3|Red|Blue,24.9,27.9,8.1,-2.1,1122,0,0
+55th - 56th - 57th St.,LaSalle Street,55th-56th-57th-st-1ba4,lasalle-street-1b03,41.7933,-87.5875,41.8764,-87.6322,6.2,31,27,X3|Org,21.9,24.9,7.4,-2.1,1147,0,0
+147th St.,Monroe (Blue),147th-st-1b12,monroe-blue-1b74,41.6228,-87.6361,41.8807,-87.6294,17.7,74,60,ME|X3|Red,54.9,57.9,21.9,-2.1,183,0,0
+Stony Island,Chicago Union Station,stony-island-1bca,chicago-union-station-1bfc,41.7661,-87.5869,41.8789,-87.6389,8.2,50,35,X1,29.9,32.9,10.4,-2.1,418,0,0
+63rd St.,Lake (Subway),63rd-st-1b42,lake-subway-1bb5,41.7803,-87.5906,41.8848,-87.6278,7.4,40,31,X3|Red,25.8,28.8,9.1,-2.2,1117,0,0
+95th St.,Harrison,95th-st-1b40,harrison-1b48,41.7219,-87.6039,41.874,-87.6275,10.5,42,40,X4|ME|2,34.8,37.8,13.0,-2.2,134,0,0
+67th,Monroe (Red),67th-1b0d,monroe-red-1b86,41.7733,-87.592,41.8807,-87.6277,7.6,,31,X1|Red,25.7,28.7,9.3,-2.3,1388,0,0
+67th,Jackson (Red),67th-1b0d,jackson-red-1b7e,41.7733,-87.592,41.8782,-87.6276,7.4,,30,X1|Red,24.7,27.7,9.1,-2.3,1182,0,0
+59th St. (U. of Chicago),Harold Washington Library-State/Van Buren,59th-st-u-of-chicago-1bce,harold-washington-library-state-van-buren-1b72,41.7881,-87.5886,41.8769,-87.6282,6.4,28,26,X3|Red,20.7,23.7,7.5,-2.3,817,0,0
+59th St. (U. of Chicago),Grand (Red),59th-st-u-of-chicago-1bce,grand-red-1b30,41.7881,-87.5886,41.8917,-87.628,7.4,36,31,X3|Red,25.7,28.7,8.6,-2.3,305,0,0
+Oakwood Blvd,Washington/Wabash,oakwood-blvd-1ad9,washington-wabash-1b16,41.8247,-87.6023,41.8832,-87.6262,4.2,,23,X2|G,17.7,20.7,4.9,-2.3,1292,0,0
+63rd St.,Monroe (Blue),63rd-st-1b42,monroe-blue-1b74,41.7803,-87.5906,41.8807,-87.6294,7.2,40,30,X3|Red,24.6,27.6,8.9,-2.4,1160,0,0
+95th St.,Jackson (Blue),95th-st-1b40,jackson-blue-1b6c,41.7219,-87.6039,41.8782,-87.6293,10.8,44,43,X4|ME,37.6,40.6,13.3,-2.4,921,0,0
+95th St.,Lake (Subway),95th-st-1b40,lake-subway-1bb5,41.7219,-87.6039,41.8848,-87.6278,11.3,46,44,X4|ME,38.5,41.5,13.6,-2.5,953,0,0
+Ivanhoe,Jackson (Red),ivanhoe-1ac0,jackson-red-1b7e,41.6333,-87.6303,41.8782,-87.6276,16.8,69,56,X3|Red,50.5,53.5,21.2,-2.5,281,0,0
+Oakwood Blvd,Monroe (Blue),oakwood-blvd-1ad9,monroe-blue-1b74,41.8247,-87.6023,41.8807,-87.6294,4.1,,22,X2|Red,16.5,19.5,4.6,-2.5,1395,0,0
+75th St. (Grand Crossing),Jackson (Red),75th-st-grand-crossing-1ba8,jackson-red-1b7e,41.7589,-87.5953,41.8782,-87.6276,8.4,43,34,X4|Red,28.4,31.4,10.3,-2.6,1030,0,0
+59th St. (U. of Chicago),Harrison,59th-st-u-of-chicago-1bce,harrison-1b48,41.7881,-87.5886,41.874,-87.6275,6.2,30,25,X3|Red,19.4,22.4,7.4,-2.6,236,0,0
+95th St.,Monroe (Blue),95th-st-1b40,monroe-blue-1b74,41.7219,-87.6039,41.8807,-87.6294,11.0,45,43,X4|Red,37.4,40.4,13.5,-2.6,988,0,0
+47th St. (Kenwood),LaSalle Street,47th-st-kenwood-1b5f,lasalle-street-1b03,41.8097,-87.5914,41.8764,-87.6322,5.0,29,24,X3|Org,18.4,21.4,5.7,-2.6,1291,0,0
+130th/Indiana,Jackson (Red),130th-indiana-1ba2,jackson-red-1b7e,41.6594,-87.6179,41.8782,-87.6276,15.0,,55,X3|Red,49.4,52.4,20.0,-2.6,197,0,0
+Evanston (Davis St.),Thorndale,evanston-davis-st-1b81,thorndale-1b4d,42.0481,-87.6847,41.9901,-87.6591,4.2,28,28,X4|Red,22.4,25.4,5.1,-2.6,6,1,0
+75th St. (Grand Crossing),Monroe (Red),75th-st-grand-crossing-1ba8,monroe-red-1b86,41.7589,-87.5953,41.8807,-87.6277,8.5,44,35,X4|Red,29.3,32.3,10.5,-2.7,1194,0,0
+47th St. (Kenwood),Monroe (Blue),47th-st-kenwood-1b5f,monroe-blue-1b74,41.8097,-87.5914,41.8807,-87.6294,5.3,29,24,X3|Red,18.3,21.3,5.8,-2.7,2061,0,0
+130th/Indiana,Monroe (Red),130th-indiana-1ba2,monroe-red-1b86,41.6594,-87.6179,41.8807,-87.6277,15.2,,56,X3|Red,50.3,53.3,20.2,-2.7,222,0,0
+63rd St.,Harold Washington Library-State/Van Buren,63rd-st-1b42,harold-washington-library-state-van-buren-1b72,41.7803,-87.5906,41.8769,-87.6282,6.9,38,29,X3|Red,23.2,26.2,8.6,-2.8,747,0,0
+59th St. (U. of Chicago),Monroe (Blue),59th-st-u-of-chicago-1bce,monroe-blue-1b74,41.7881,-87.5886,41.8807,-87.6294,6.7,34,28,X3|Red,22.1,25.1,7.8,-2.9,1305,0,0
+Howard,Braeside,howard-1b6c,braeside-1b58,42.0191,-87.6729,42.1528,-87.7725,10.5,61,45,X1,39.1,42.1,16.4,-2.9,0,1,0
+55th - 56th - 57th St.,Washington,55th-56th-57th-st-1ba4,washington-1b63,41.7933,-87.5875,41.8832,-87.6294,6.5,32,29,X3|Red|Blue,23.0,26.0,7.7,-3.0,1908,0,0
+67th,Washington/Wells,67th-1b0d,washington-wells-1b74,41.7733,-87.592,41.8827,-87.6338,7.8,,35,X1|Org,29.0,32.0,9.9,-3.0,1400,0,0
+67th,Grand (Red),67th-1b0d,grand-red-1b30,41.7733,-87.592,41.8917,-87.628,8.3,,35,X1|Red,29.0,32.0,10.1,-3.0,304,0,0
+63rd St.,Washington/Wabash,63rd-st-1b42,washington-wabash-1b16,41.7803,-87.5906,41.8832,-87.6262,7.3,41,32,X3|G,25.8,28.8,9.2,-3.2,1050,0,0
+Ivanhoe,Harrison,ivanhoe-1ac0,harrison-1b48,41.6333,-87.6303,41.874,-87.6275,16.5,71,55,X3|Red,48.8,51.8,20.9,-3.2,68,0,0
+67th,Harrison,67th-1b0d,harrison-1b48,41.7733,-87.592,41.874,-87.6275,7.2,,29,X1|Red,22.7,25.7,8.8,-3.3,214,0,0
+59th St. (U. of Chicago),Quincy,59th-st-u-of-chicago-1bce,quincy-1b83,41.7881,-87.5886,41.8787,-87.6337,6.6,33,30,X3|Org,23.7,26.7,8.1,-3.3,1037,0,0
+Oakwood Blvd,Washington,oakwood-blvd-1ad9,washington-1b63,41.8247,-87.6023,41.8832,-87.6294,4.3,,24,X2|G,17.7,20.7,4.8,-3.3,1459,0,0
+Bryn Mawr (ME),Adams/Wabash,bryn-mawr-me-1b9c,adams-wabash-1b2a,41.7661,-87.5767,41.8795,-87.626,8.2,33,33,X1|G,26.6,29.6,9.3,-3.4,1594,0,0
+67th,Jackson (Blue),67th-1b0d,jackson-blue-1b6c,41.7733,-87.592,41.8782,-87.6293,7.5,,32,X1|Red,25.6,28.6,9.1,-3.4,1304,0,0
+47th St. (Kenwood),Washington,47th-st-kenwood-1b5f,washington-1b63,41.8097,-87.5914,41.8832,-87.6294,5.4,31,26,X3|Red|Blue,19.6,22.6,6.0,-3.4,2167,0,0
+Peterson/Ridge,Adams/Wabash,peterson-ridge-1b23,adams-wabash-1b2a,41.9911,-87.675,41.8795,-87.626,8.1,45,38,X4|G,31.6,34.6,9.8,-3.4,1696,0,0
+63rd St.,Van Buren St.,63rd-st-1b42,van-buren-st-1b17,41.7803,-87.5906,41.8769,-87.6231,6.8,34,28,X3|Red,21.5,24.5,8.4,-3.5,527,0,0
+87th,Clinton (Green/Pink),87th-1b45,clinton-green-pink-1b76,41.7354,-87.6247,41.8857,-87.6418,10.4,42,39,Red|X4,32.5,35.5,11.2,-3.5,78,0,0
+67th,Monroe (Blue),67th-1b0d,monroe-blue-1b74,41.7733,-87.592,41.8807,-87.6294,7.6,,32,X1|Red,25.4,28.4,9.3,-3.6,1423,0,0
+67th,Lake (Subway),67th-1b0d,lake-subway-1bb5,41.7733,-87.592,41.8848,-87.6278,7.9,,33,X1|Red,26.4,29.4,9.4,-3.6,1381,0,0
+67th,Adams/Wabash,67th-1b0d,adams-wabash-1b2a,41.7733,-87.592,41.8795,-87.626,7.5,,33,X1|G,26.4,29.4,9.4,-3.6,1133,0,0
+95th St.,Adams/Wabash,95th-st-1b40,adams-wabash-1b2a,41.7219,-87.6039,41.8795,-87.626,10.9,46,45,X4|ME,38.4,41.4,13.6,-3.6,797,0,0
+Millennium Station,Kenilworth,millennium-station-1adf,kenilworth-1b67,41.8842,-87.6231,42.0864,-87.7167,14.7,66,55,ME|X1,48.4,51.4,16.6,-3.6,3,1,0
+83rd St. (Avalon Park),Monroe (Red),83rd-st-avalon-park-1bb7,monroe-red-1b86,41.7442,-87.5986,41.8807,-87.6277,9.5,51,39,X4|Red,32.3,35.3,11.7,-3.7,1541,0,0
+83rd St. (Avalon Park),Jackson (Red),83rd-st-avalon-park-1bb7,jackson-red-1b7e,41.7442,-87.5986,41.8782,-87.6276,9.3,50,38,X4|Red,31.3,34.3,11.5,-3.7,1325,0,0
+75th St. (Grand Crossing),Harrison,75th-st-grand-crossing-1ba8,harrison-1b48,41.7589,-87.5953,41.874,-87.6275,8.1,42,33,X4|Red,26.3,29.3,10.0,-3.7,194,0,0
+47th St. (Kenwood),Clark/Lake,47th-st-kenwood-1b5f,clark-lake-1b69,41.8097,-87.5914,41.8857,-87.6309,5.6,33,28,X3|Red|Blue,21.3,24.3,6.4,-3.7,1238,0,0
+59th St. (U. of Chicago),LaSalle Street,59th-st-u-of-chicago-1bce,lasalle-street-1b03,41.7881,-87.5886,41.8764,-87.6322,6.5,32,29,X3|Org,22.2,25.2,7.7,-3.8,795,0,0
+63rd St.,Quincy,63rd-st-1b42,quincy-1b83,41.7803,-87.5906,41.8787,-87.6337,7.1,44,33,X3|Org,26.2,29.2,9.1,-3.8,887,0,0
+75th St. (Grand Crossing),Monroe (Blue),75th-st-grand-crossing-1ba8,monroe-blue-1b74,41.7589,-87.5953,41.8807,-87.6294,8.6,46,36,X4|Red,29.1,32.1,10.5,-3.9,1215,0,0
+63rd St.,Millennium Station,63rd-st-1b42,millennium-station-1adf,41.7803,-87.5906,41.8842,-87.6231,7.3,38,31,X3|Red,24.1,27.1,9.0,-3.9,675,0,0
+59th St. (U. of Chicago),Clark/Lake,59th-st-u-of-chicago-1bce,clark-lake-1b69,41.7881,-87.5886,41.8857,-87.6309,7.1,36,32,X3|Red|Blue,25.1,28.1,8.5,-3.9,806,0,0
+91st St.,Jackson (Red),91st-st-1b2f,jackson-red-1b7e,41.7294,-87.6019,41.8782,-87.6276,10.3,47,44,X4|ME,37.1,40.1,12.7,-3.9,663,0,0
+75th St. (Grand Crossing),Jackson (Blue),75th-st-grand-crossing-1ba8,jackson-blue-1b6c,41.7589,-87.5953,41.8782,-87.6293,8.4,45,36,X4|Red,29.0,32.0,10.4,-4.0,1134,0,0
+91st St.,Monroe (Red),91st-st-1b2f,monroe-red-1b86,41.7294,-87.6019,41.8807,-87.6277,10.5,48,45,X4|Red,37.9,40.9,12.9,-4.1,795,0,0
+75th St. (Grand Crossing),Lake (Subway),75th-st-grand-crossing-1ba8,lake-subway-1bb5,41.7589,-87.5953,41.8848,-87.6278,8.8,46,37,X4|Red,29.8,32.8,10.7,-4.2,1183,0,0
+63rd St.,Washington,63rd-st-1b42,washington-1b63,41.7803,-87.5906,41.8832,-87.6294,7.3,43,33,X3|Red|Blue,25.7,28.7,9.1,-4.3,1200,0,0
+55th - 56th - 57th St.,LaSalle,55th-56th-57th-st-1ba4,lasalle-1b4c,41.7933,-87.5875,41.8756,-87.6317,6.1,31,28,X3|Org,20.7,23.7,7.3,-4.3,984,0,0
+63rd St.,LaSalle Street,63rd-st-1b42,lasalle-street-1b03,41.7803,-87.5906,41.8764,-87.6322,6.9,43,32,X3|Org,24.7,27.7,8.8,-4.3,676,0,0
+79th St. (Chatham),Monroe (Red),79th-st-chatham-1b7f,monroe-red-1b86,41.7508,-87.5972,41.8807,-87.6277,9.1,43,38,X4|Red,30.6,33.6,11.1,-4.4,1396,0,0
+95th St.,Washington,95th-st-1b40,washington-1b63,41.7219,-87.6039,41.8832,-87.6294,11.2,48,46,X4|ME,38.6,41.6,13.6,-4.4,1011,0,0
+Peterson/Ridge,Washington/Wabash,peterson-ridge-1b23,washington-wabash-1b16,41.9911,-87.675,41.8832,-87.6262,7.8,41,38,X4|G,30.6,33.6,9.5,-4.4,2034,0,0
+Clinton (Green/Pink),27th St.,clinton-green-pink-1b76,27th-st-1add,41.8857,-87.6418,41.8442,-87.6133,3.2,45,20,X1,12.6,15.6,5.9,-4.4,0,1,1
+Bryn Mawr (ME),Roosevelt,bryn-mawr-me-1b9c,roosevelt-1b21,41.7661,-87.5767,41.8674,-87.627,7.4,33,30,X1,22.5,25.5,8.4,-4.5,63,0,0
+59th St. (U. of Chicago),Washington,59th-st-u-of-chicago-1bce,washington-1b63,41.7881,-87.5886,41.8832,-87.6294,6.9,34,31,X3|Red|Blue,23.4,26.4,8.0,-4.6,1330,0,0
+95th St.,Washington/Wabash,95th-st-1b40,washington-wabash-1b16,41.7219,-87.6039,41.8832,-87.6262,11.1,48,46,X4|ME,38.4,41.4,13.8,-4.6,947,0,0
+63rd St.,Clark/Lake,63rd-st-1b42,clark-lake-1b69,41.7803,-87.5906,41.8857,-87.6309,7.5,44,35,X3|Red|Blue,27.4,30.4,9.5,-4.6,741,0,0
+83rd St. (Avalon Park),Harrison,83rd-st-avalon-park-1bb7,harrison-1b48,41.7442,-87.5986,41.874,-87.6275,9.0,50,37,X4|Red,29.3,32.3,11.2,-4.7,257,0,0
+67th,Quincy,67th-1b0d,quincy-1b83,41.7733,-87.592,41.8787,-87.6337,7.6,,35,X1|Org,27.3,30.3,9.5,-4.7,1053,0,0
+83rd St. (Avalon Park),Jackson (Blue),83rd-st-avalon-park-1bb7,jackson-blue-1b6c,41.7442,-87.5986,41.8782,-87.6293,9.3,52,40,X4|Red,32.2,35.2,11.5,-4.8,1453,0,0
+Riverdale,Monroe (Red),riverdale-1b12,monroe-red-1b86,41.6467,-87.6233,41.8807,-87.6277,16.1,67,56,X3|Red,48.1,51.1,20.1,-4.9,213,0,0
+Bryn Mawr (ME),Washington/Wabash,bryn-mawr-me-1b9c,washington-wabash-1b16,41.7661,-87.5767,41.8832,-87.6262,8.4,35,35,X1|G,27.0,30.0,9.4,-5.0,1820,0,0
+Bryn Mawr (ME),Jackson (Red),bryn-mawr-me-1b9c,jackson-red-1b7e,41.7661,-87.5767,41.8782,-87.6276,8.1,34,33,X1|Red,25.0,28.0,8.9,-5.0,1662,0,0
+83rd St. (Avalon Park),Monroe (Blue),83rd-st-avalon-park-1bb7,monroe-blue-1b74,41.7442,-87.5986,41.8807,-87.6294,9.5,53,40,X4|Red,32.0,35.0,11.7,-5.0,1567,0,0
+83rd St. (Avalon Park),Lake (Subway),83rd-st-avalon-park-1bb7,lake-subway-1bb5,41.7442,-87.5986,41.8848,-87.6278,9.8,53,41,X4|Red,33.0,36.0,11.8,-5.0,1509,0,0
+59th St. (U. of Chicago),LaSalle,59th-st-u-of-chicago-1bce,lasalle-1b4c,41.7881,-87.5886,41.8756,-87.6317,6.4,33,29,X3|Org,21.0,24.0,7.6,-5.0,681,0,0
+95th St.,Harold Washington Library-State/Van Buren,95th-st-1b40,harold-washington-library-state-van-buren-1b72,41.7219,-87.6039,41.8769,-87.6282,10.7,45,44,X4|ME,36.0,39.0,13.2,-5.0,639,0,0
+67th,Harold Washington Library-State/Van Buren,67th-1b0d,harold-washington-library-state-van-buren-1b72,41.7733,-87.592,41.8769,-87.6282,7.4,,32,X1|Org,23.9,26.9,9.0,-5.1,921,0,0
+Chicago (Red),55th - 56th - 57th St.,chicago-red-1b6e,55th-56th-57th-st-1ba4,41.8967,-87.6282,41.7933,-87.5875,7.4,38,28,Red|X3,19.9,22.9,9.0,-5.1,15,1,0
+67th,Washington,67th-1b0d,washington-1b63,41.7733,-87.592,41.8832,-87.6294,7.8,,35,X1|Red,26.7,29.7,9.5,-5.3,1473,0,0
+63rd St.,LaSalle,63rd-st-1b42,lasalle-1b4c,41.7803,-87.5906,41.8756,-87.6317,6.9,42,32,X3|Org,23.7,26.7,8.7,-5.3,615,0,0
+67th,Washington/Wabash,67th-1b0d,washington-wabash-1b16,41.7733,-87.592,41.8832,-87.6262,7.8,,35,X1|G,26.6,29.6,9.6,-5.4,1305,0,0
+67th,LaSalle Street,67th-1b0d,lasalle-street-1b03,41.7733,-87.592,41.8764,-87.6322,7.4,,34,X1|Org,25.6,28.6,9.2,-5.4,809,0,0
+75th St. (Grand Crossing),Adams/Wabash,75th-st-grand-crossing-1ba8,adams-wabash-1b2a,41.7589,-87.5953,41.8795,-87.626,8.4,46,38,X4|Red,29.5,32.5,10.6,-5.5,998,0,0
+67th,Clark/Lake,67th-1b0d,clark-lake-1b69,41.7733,-87.592,41.8857,-87.6309,8.0,,37,X1|Org,28.5,31.5,9.9,-5.5,915,0,0
+91st St.,Monroe (Blue),91st-st-1b2f,monroe-blue-1b74,41.7294,-87.6019,41.8807,-87.6294,10.5,50,46,X4|Red,37.5,40.5,12.9,-5.5,807,0,0
+Bryn Mawr (ME),Van Buren St.,bryn-mawr-me-1b9c,van-buren-st-1b17,41.7661,-87.5767,41.8769,-87.6231,8.0,31,31,X1|ME,22.4,25.4,8.6,-5.6,892,0,0
+Riverdale,Jackson (Red),riverdale-1b12,jackson-red-1b7e,41.6467,-87.6233,41.8782,-87.6276,15.9,66,56,X3|Red,47.4,50.4,19.9,-5.6,184,0,0
+Museum Campus/11th St.,Ravenswood,museum-campus-11th-st-1b1b,ravenswood-1b7d,41.8686,-87.6214,41.9683,-87.6744,7.4,54,39,X1,30.4,33.4,10.1,-5.6,22,1,0
+Stony Island,Adams/Wabash,stony-island-1bca,adams-wabash-1b2a,41.7661,-87.5869,41.8795,-87.626,8.0,40,36,X1|G,27.2,30.2,9.7,-5.8,1144,0,0
+75th St. (Grand Crossing),Washington,75th-st-grand-crossing-1ba8,washington-1b63,41.7589,-87.5953,41.8832,-87.6294,8.7,48,39,X4|Red|Blue,30.2,33.2,10.7,-5.8,1228,0,0
+Bryn Mawr (ME),Washington/Wells,bryn-mawr-me-1b9c,washington-wells-1b74,41.7661,-87.5767,41.8827,-87.6338,8.5,39,38,X1|Org,29.2,32.2,9.8,-5.8,1966,0,0
+Bryn Mawr (ME),Harrison,bryn-mawr-me-1b9c,harrison-1b48,41.7661,-87.5767,41.874,-87.6275,7.9,32,32,X1|Red,23.1,26.1,8.7,-5.9,317,0,0
+Stony Island,Millennium Station,stony-island-1bca,millennium-station-1adf,41.7661,-87.5869,41.8842,-87.6231,8.3,42,35,X1|ME,26.0,29.0,9.7,-6.0,795,0,0
+Bryn Mawr (ME),Monroe (Red),bryn-mawr-me-1b9c,monroe-red-1b86,41.7661,-87.5767,41.8807,-87.6277,8.3,35,35,X1|Red,25.9,28.9,9.2,-6.1,1959,0,0
+Stony Island,Van Buren St.,stony-island-1bca,van-buren-st-1b17,41.7661,-87.5869,41.8769,-87.6231,7.8,38,32,X1|ME,22.9,25.9,9.1,-6.1,653,0,0
+67th,Van Buren St.,67th-1b0d,van-buren-st-1b17,41.7733,-87.592,41.8769,-87.6231,7.3,,31,X1|ME,21.9,24.9,8.8,-6.1,639,0,0
+67th,Millennium Station,67th-1b0d,millennium-station-1adf,41.7733,-87.592,41.8842,-87.6231,7.8,,34,X1|ME,24.9,27.9,9.4,-6.1,828,0,0
+Bryn Mawr (ME),Jackson (Blue),bryn-mawr-me-1b9c,jackson-blue-1b6c,41.7661,-87.5767,41.8782,-87.6293,8.2,36,35,X1|Red,25.8,28.8,9.0,-6.2,1859,0,0
+83rd St. (Avalon Park),Adams/Wabash,83rd-st-avalon-park-1bb7,adams-wabash-1b2a,41.7442,-87.5986,41.8795,-87.626,9.4,53,42,X4|Red,32.8,35.8,11.8,-6.2,1265,0,0
+83rd St. (Avalon Park),Harold Washington Library-State/Van Buren,83rd-st-avalon-park-1bb7,harold-washington-library-state-van-buren-1b72,41.7442,-87.5986,41.8769,-87.6282,9.2,52,40,X4|Red,30.6,33.6,11.4,-6.4,1054,0,0
+75th St. (Grand Crossing),Harold Washington Library-State/Van Buren,75th-st-grand-crossing-1ba8,harold-washington-library-state-van-buren-1b72,41.7589,-87.5953,41.8769,-87.6282,8.3,46,37,X4|Red,27.5,30.5,10.2,-6.5,838,0,0
+79th St. (Chatham),Monroe (Blue),79th-st-chatham-1b7f,monroe-blue-1b74,41.7508,-87.5972,41.8807,-87.6294,9.1,44,40,X4|Red,30.4,33.4,11.1,-6.6,1423,0,0
+Bryn Mawr (ME),Harold Washington Library-State/Van Buren,bryn-mawr-me-1b9c,harold-washington-library-state-van-buren-1b72,41.7661,-87.5767,41.8769,-87.6282,8.1,34,34,X1|Org,24.3,27.3,8.8,-6.7,1346,0,0
+South Shore,Adams/Wabash,south-shore-1b97,adams-wabash-1b2a,41.7653,-87.5658,41.8795,-87.626,8.4,39,37,X1|G,27.3,30.3,9.7,-6.7,1439,0,0
+83rd St. (Avalon Park),Washington,83rd-st-avalon-park-1bb7,washington-1b63,41.7442,-87.5986,41.8832,-87.6294,9.7,56,43,X4|Red|Blue,33.3,36.3,11.9,-6.7,1589,0,0
+Bryn Mawr (ME),Millennium Station,bryn-mawr-me-1b9c,millennium-station-1adf,41.7661,-87.5767,41.8842,-87.6231,8.5,36,35,X1|ME,25.2,28.2,9.2,-6.8,1131,0,0
+75th St. (Grand Crossing),Washington/Wabash,75th-st-grand-crossing-1ba8,washington-wabash-1b16,41.7589,-87.5953,41.8832,-87.6262,8.7,47,40,X4|Red,30.1,33.1,10.8,-6.9,1122,0,0
+67th,Peterson/Ridge,67th-1b0d,peterson-ridge-1b23,41.7733,-87.592,41.9911,-87.675,15.6,,50,X1,40.1,43.1,18.0,-6.9,2,1,0
+83rd St. (Avalon Park),Kensington,83rd-st-avalon-park-1bb7,kensington-1afa,41.7442,-87.5986,41.6858,-87.6122,4.1,29,22,X3,12.0,15.0,5.5,-7.0,1,1,0
+Riverdale,Monroe (Blue),riverdale-1b12,monroe-blue-1b74,41.6467,-87.6233,41.8807,-87.6294,16.1,68,58,X3|Red,47.9,50.9,20.1,-7.1,219,0,0
+107th St. - Beverly Hills,Schiller Park - Irving Park Rd,107th-st-beverly-hills-1b2e,schiller-park-irving-park-rd-1bc4,41.6989,-87.67,41.9542,-87.8659,20.2,124,86,X6|X5,75.9,78.9,41.2,-7.1,0,1,1
+Franklin Pk,King Drive,franklin-pk-1b1b,king-drive-1b0c,41.9378,-87.86,41.7801,-87.6155,16.6,107,76,NCS|X3|G,65.9,68.9,23.2,-7.1,0,1,0
+Stony Island,Jackson (Red),stony-island-1bca,jackson-red-1b7e,41.7661,-87.5869,41.8782,-87.6276,8.0,39,36,X1|Red,25.8,28.8,9.4,-7.2,1187,0,0
+Bryn Mawr (ME),Clark/Lake,bryn-mawr-me-1b9c,clark-lake-1b69,41.7661,-87.5767,41.8857,-87.6309,8.7,40,39,X1|Org,28.8,31.8,9.8,-7.2,1272,0,0
+Bryn Mawr (ME),Monroe (Blue),bryn-mawr-me-1b9c,monroe-blue-1b74,41.7661,-87.5767,41.8807,-87.6294,8.3,37,36,X1|Red,25.7,28.7,9.1,-7.3,2024,0,0
+Bryn Mawr (ME),Lake (Subway),bryn-mawr-me-1b9c,lake-subway-1bb5,41.7661,-87.5767,41.8848,-87.6278,8.6,38,37,X1|Red,26.7,29.7,9.3,-7.3,1962,0,0
+Stony Island,Washington/Wabash,stony-island-1bca,washington-wabash-1b16,41.7661,-87.5869,41.8832,-87.6262,8.3,42,38,X1|G,27.6,30.6,9.9,-7.4,1309,0,0
+Stony Island,Monroe (Red),stony-island-1bca,monroe-red-1b86,41.7661,-87.5869,41.8807,-87.6277,8.2,40,38,X1|Red,27.0,30.0,9.6,-8.0,1393,0,0
+Taylor/Clinton,Des Plaines River Rd,taylor-clinton-1b7c,des-plaines-river-rd-1bb2,41.8698,-87.6408,41.9334,-87.8496,11.6,,52,X4|X5,40.8,43.8,15.5,-8.2,0,1,0
+South Shore,Jackson (Red),south-shore-1b97,jackson-red-1b7e,41.7653,-87.5658,41.8782,-87.6276,8.4,39,37,X1|Red,25.7,28.7,9.4,-8.3,1514,0,0
+Bryn Mawr (ME),LaSalle,bryn-mawr-me-1b9c,lasalle-1b4c,41.7661,-87.5767,41.8756,-87.6317,8.0,37,36,X1|Org,24.7,27.7,8.9,-8.3,1060,0,0
+Howard/Clark,Bryn Mawr (ME),howard-clark-1b2e,bryn-mawr-me-1b9c,42.0192,-87.677,41.7661,-87.5767,18.1,,64,X1,52.7,55.7,19.8,-8.3,1,1,0
+Stony Island,Lake (Subway),stony-island-1bca,lake-subway-1bb5,41.7661,-87.5869,41.8848,-87.6278,8.4,42,39,X1|Red,27.6,30.6,9.8,-8.4,1394,0,0
+Belmont/Kedzie,Harlem/Lake,belmont-kedzie-1b51,harlem-lake-1b23,41.9396,-87.7073,41.8868,-87.8032,6.1,,53,X2|G,41.6,44.6,9.5,-8.4,21,1,0
+51st/53rd St. (Hyde Park),Montrose (Brown),51st-53rd-st-hyde-park-1b85,montrose-brown-1b45,41.8,-87.5869,41.9618,-87.675,12.0,60,46,X1|Brn,34.6,37.6,13.8,-8.4,18,1,0
+Norwood Park,Western (Brown),norwood-park-1c33,western-brown-1bc4,41.9917,-87.7989,41.9662,-87.6885,6.0,50,43,X3|X1|Brn,31.6,34.6,6.6,-8.4,7,1,0
+South Shore,Washington/Wabash,south-shore-1b97,washington-wabash-1b16,41.7653,-87.5658,41.8832,-87.6262,8.7,41,39,X1|G,27.3,30.3,9.8,-8.7,1649,0,0
+Route 59,Central St.,route-59-1b68,central-st-1b64,41.7778,-88.2086,42.0642,-87.6981,32.9,128,103,BNSF|X4,91.0,94.0,42.5,-9.0,1,1,0
+South Shore,Harold Washington Library-State/Van Buren,south-shore-1b97,harold-washington-library-state-van-buren-1b72,41.7653,-87.5658,41.8769,-87.6282,8.3,38,37,X1|Org,24.9,27.9,9.2,-9.1,1235,0,0
+Halsted Street,Foster,halsted-street-1b2c,foster-1b56,41.8603,-87.6472,42.0542,-87.6836,13.5,62,60,X5|X1|P,47.8,50.8,16.7,-9.2,46,1,0
+South Shore,Van Buren St.,south-shore-1b97,van-buren-st-1b17,41.7653,-87.5658,41.8769,-87.6231,8.2,36,35,X1|ME,22.7,25.7,9.0,-9.3,801,0,0
+South Shore,Monroe (Red),south-shore-1b97,monroe-red-1b86,41.7653,-87.5658,41.8807,-87.6277,8.6,40,39,X1|Red,26.5,29.5,9.6,-9.5,1784,0,0
+South Shore,Jackson (Blue),south-shore-1b97,jackson-blue-1b6c,41.7653,-87.5658,41.8782,-87.6293,8.4,40,39,X1|Red,26.4,29.4,9.4,-9.6,1697,0,0
+South Shore,Lake (Subway),south-shore-1b97,lake-subway-1bb5,41.7653,-87.5658,41.8848,-87.6278,8.8,42,40,X1|Red,27.3,30.3,9.7,-9.7,1778,0,0
+Chicago/Halsted (Bally's),Midway,chicago-halsted-bally-s-1b9c,midway-1bda,41.8958,-87.6474,41.7866,-87.7379,8.8,,40,X1|Org,26.9,29.9,11.7,-10.1,0,1,0
+Museum Campus/11th St.,91st St.,museum-campus-11th-st-1b1b,91st-st-1b2f,41.8686,-87.6214,41.7294,-87.6019,9.6,38,37,ME|X4,23.7,26.7,12.2,-10.3,0,1,0
+Lisle,35th St. - Lou Jones,lisle-1b81,35th-st-lou-jones-1b2c,41.7978,-88.0719,41.8314,-87.6292,23.0,79,79,BNSF|X1|Red,65.7,68.7,33.7,-10.3,2,1,0
+South Shore,Millennium Station,south-shore-1b97,millennium-station-1adf,41.7653,-87.5658,41.8842,-87.6231,8.7,40,39,X1|ME,25.6,28.6,9.6,-10.4,1046,0,0
+119th (RLX),87th St. (Woodruff),119th-rlx-1b6d,87th-st-woodruff-1ad6,41.6789,-87.6137,41.7369,-87.6003,4.0,,31,X3,17.6,20.6,5.9,-10.4,13,1,0
+103rd St. - Beverly Hills,Franklin Pk,103rd-st-beverly-hills-1bbb,franklin-pk-1b1b,41.7061,-87.6689,41.9378,-87.86,18.7,113,81,X6|X5,67.5,70.5,30.3,-10.5,0,1,0
+South Shore,Monroe (Blue),south-shore-1b97,monroe-blue-1b74,41.7653,-87.5658,41.8807,-87.6294,8.6,42,40,X1|Red,26.2,29.2,9.5,-10.8,1844,0,0
+Prairie St.,99th St. - Beverly Hills,prairie-st-1b2a,99th-st-beverly-hills-1b82,41.6625,-87.675,41.7136,-87.6675,3.5,32,27,X6,13.2,16.2,4.0,-10.8,3,1,0
+59th St. (U. of Chicago),Ravinia,59th-st-u-of-chicago-1bce,ravinia-1b75,41.7881,-87.5886,42.165,-87.7828,27.8,129,83,X1,68.9,71.9,33.8,-11.1,0,1,0
+Chicago Union Station,Kimball,chicago-union-station-1bfc,kimball-1b1b,41.8789,-87.6389,41.9679,-87.7131,7.2,52,39,X4|Brn,24.8,27.8,8.0,-11.2,6,1,0
+Ravinia Park,Foster,ravinia-park-1bc7,foster-1b56,42.1581,-87.7769,42.0542,-87.6836,8.6,53,41,X1|UP-N|93,26.0,29.0,10.2,-12.0,17,1,0
+Healy,Howard,healy-1ba1,howard-1b6c,41.9247,-87.7278,42.0191,-87.6729,7.1,60,57,53|X3|X1,41.6,44.6,9.5,-12.4,9,1,0
+Belmont/Kedzie,Dempster-Skokie,belmont-kedzie-1b51,dempster-skokie-1b51,41.9396,-87.7073,42.039,-87.7519,7.2,,47,X2|X4|Y,31.5,34.5,9.4,-12.5,7,1,0
+Loyola,Western Ave (MD/NCS),loyola-1a9a,western-ave-md-ncs-1b9c,42.0011,-87.6611,41.8892,-87.6881,7.8,59,58,Red|X1|X5,41.6,44.6,14.1,-13.4,12,1,1
+Des Plaines River Rd,103rd St. - Beverly Hills,des-plaines-river-rd-1bb2,103rd-st-beverly-hills-1bbb,41.9334,-87.8496,41.7061,-87.6689,18.2,,79,X5|X6,62.6,65.6,36.3,-13.4,0,1,1
+Francisco,Cottage Grove,francisco-1afa,cottage-grove-1b4c,41.966,-87.7016,41.7803,-87.6059,13.7,71,68,Brn|X4|X4,51.5,54.5,18.5,-13.5,5,1,0
+Kostner,Arlington Park,kostner-1b2f,arlington-park-1ade,41.8538,-87.7333,42.0953,-88.0092,21.9,131,84,Pink|X2,67.4,70.4,30.5,-13.6,0,1,0
+Ashburn,Harlem (Blue - O'Hare Branch),ashburn-1b08,harlem-blue-o-hare-branch-1ba7,41.7417,-87.7125,41.9823,-87.8089,17.3,97,90,SWS|X3|Blue,73.1,76.1,32.3,-13.9,8,1,1
+Riverdale,Wellington (Brown/Purple),riverdale-1b12,wellington-brown-purple-1b12,41.6467,-87.6233,41.936,-87.6533,19.9,86,76,X3|Red|Brn,58.4,61.4,25.4,-14.6,3,1,0
+Kedzie (Green),Braeside,kedzie-green-1b14,braeside-1b58,41.8843,-87.7062,42.1528,-87.7725,18.8,117,77,G|X1,59.2,62.2,22.2,-14.8,0,1,0
+Racine (Blue),55th - 56th - 57th St.,racine-blue-1bd5,55th-56th-57th-st-1ba4,41.8759,-87.6595,41.7933,-87.5875,6.8,45,36,Blue|Red|X3,18.1,21.1,9.9,-14.9,8,1,0
+Jackson (Blue),Humboldt Park,jackson-blue-1b6c,humboldt-park-1b5a,41.8782,-87.6293,41.898,-87.7084,4.3,37,34,Blue|X5,15.8,18.8,5.9,-15.2,3,1,0
+Burr Oak,Howard/Clark,burr-oak-1bc4,howard-clark-1b2e,41.6622,-87.6689,42.0192,-87.677,24.5,104,93,X4,74.5,77.5,29.0,-15.5,1,1,0
+Ivanhoe,North/Ridgeway,ivanhoe-1ac0,north-ridgeway-1b74,41.6333,-87.6303,41.909,-87.7196,19.5,111,88,X3|X5,69.1,72.1,26.9,-15.9,1,1,0
+Ashland (Green/Pink),Dempster-Skokie,ashland-green-pink-1b50,dempster-skokie-1b51,41.8853,-87.667,42.039,-87.7519,11.4,66,59,G|X4|Y,40.0,43.0,14.3,-16.0,3,1,0
+130th Street,Montrose (Blue),130th-street-1b9c,montrose-blue-1b8c,41.6585,-87.5918,41.9609,-87.7429,22.2,,76,RLE|Red|X3,56.4,59.4,26.2,-16.6,0,1,0
+Ashland (Green/Pink),Northbrook,ashland-green-pink-1b50,northbrook-1baa,41.8853,-87.667,42.1269,-87.8278,18.6,77,77,X5|MD-N,56.9,59.9,22.6,-17.1,4,1,0
+35th/Archer,Berwyn (BNSF),35th-archer-1b64,berwyn-bnsf-1b78,41.8294,-87.6806,41.8331,-87.7936,5.8,50,43,49|X5,22.1,25.1,7.9,-17.9,4,1,0
+Grand/Cicero,Gladstone Park,grand-cicero-1b24,gladstone-park-1bbd,41.9144,-87.7461,41.9797,-87.7781,4.8,58,51,54|X3,29.7,32.7,5.4,-18.3,11,1,0
+Cermak-Chinatown,Stony Island,cermak-chinatown-1aaa,stony-island-1bca,41.8532,-87.631,41.7661,-87.5869,6.4,40,37,Red|X1,15.5,18.5,8.3,-18.5,2,1,0
+Oak Lawn Patriot,Damen (Green),oak-lawn-patriot-1ba8,damen-green-1bca,41.7194,-87.7486,41.885,-87.6769,12.0,80,80,SWS|X3|G,56.7,59.7,14.4,-20.3,7,1,0
+Harrison,Highlands,harrison-1b48,highlands-1b33,41.874,-87.6275,41.805,-87.9183,15.7,80,62,Blue|X5,38.7,41.7,19.5,-20.3,4,1,0
+Grand/Cicero,Hanover Park,grand-cicero-1b24,hanover-park-1b44,41.9144,-87.7461,41.9881,-88.1492,21.4,86,75,X5|MD-W,51.4,54.4,25.2,-20.6,0,1,0
+Belmont (Red/Brown/Purple),Hanson Park,belmont-red-brown-purple-1b6c,hanson-park-1be1,41.9398,-87.6534,41.9167,-87.7669,6.1,59,58,Brn|X5,34.3,37.3,7.4,-20.7,0,1,0
+Chicago/Halsted (Bally's),87th St.,chicago-halsted-bally-s-1b9c,87th-st-1b78,41.8958,-87.6474,41.7378,-87.5483,12.0,,49,X1,25.0,28.0,15.1,-21.0,1,1,0
+Tinley Park,59th/Perry,tinley-park-1bc0,59th-perry-1b4a,41.5758,-87.7828,41.787,-87.6283,16.6,66,60,RI|X6,35.8,38.8,20.4,-21.2,0,1,0
+115th St. - Morgan Park,King Drive,115th-st-morgan-park-1b57,king-drive-1b0c,41.685,-87.6717,41.7801,-87.6155,7.1,60,51,X6|29|63,26.7,29.7,9.0,-21.3,1,1,0
+Naperville,Bryn Mawr (ME),naperville-1b6b,bryn-mawr-me-1b9c,41.7797,-88.1456,41.7661,-87.5767,29.4,107,102,BNSF|X1,77.1,80.1,51.8,-21.9,0,1,0
+Stewart Ridge,Ashland (Green/Pink),stewart-ridge-1b30,ashland-green-pink-1b50,41.6744,-87.6317,41.8853,-87.667,14.6,78,76,119|X6,50.7,53.7,17.5,-22.3,16,1,0
+18th St.,Westmont,18th-st-1b2c,westmont-1bcc,41.8583,-87.6181,41.7956,-87.9764,19.0,115,69,X4|X5,43.1,46.1,21.0,-22.9,0,1,0
+Central St.,O'Hare,central-st-1b64,o-hare-1b3d,42.0642,-87.6981,41.9777,-87.9042,12.2,86,67,X4|X2|Blue,40.8,43.8,16.7,-23.2,0,1,0
+Harlem Ave.,95th St.,harlem-ave-1b22,95th-st-1b40,41.8314,-87.8019,41.7219,-87.6039,12.7,101,74,X5|X3,47.8,50.8,20.5,-23.2,2,1,0
+North/Ridgeway,103rd St. (Rosemoor),north-ridgeway-1b74,103rd-st-rosemoor-1b20,41.909,-87.7196,41.7069,-87.6072,15.1,,72,X5|X4,44.5,47.5,21.2,-24.5,2,1,0
+Blue Island,Arlington Park,blue-island-1ba1,arlington-park-1ade,41.6561,-87.6758,42.0953,-88.0092,34.7,131,108,X4|X2,79.8,82.8,42.9,-25.2,0,1,0
+Chicago/Halsted (Bally's),103rd Street,chicago-halsted-bally-s-1b9c,103rd-street-1af9,41.8958,-87.6474,41.7066,-87.6332,13.0,,50,X1|Red|RLE,21.6,24.6,14.1,-25.4,0,1,0
+Morse,Glen/N. Glenview,morse-1b95,glen-n-glenview-1b87,42.0084,-87.6659,42.0975,-87.8158,9.9,71,71,X1|423,42.2,45.2,14.1,-25.8,15,1,0
+Cumberland (UP-NW),Michigan (116th),cumberland-up-nw-1ad5,michigan-116th-1b06,42.0525,-87.9122,41.683,-87.6208,29.5,150,88,X3|Red|RLE,59.0,62.0,47.0,-26.0,0,1,0
+Kimball,119th St.,kimball-1b1b,119th-st-1b63,41.9679,-87.7131,41.6764,-87.6725,20.1,102,95,82|X6,65.7,68.7,24.1,-26.3,0,1,0
+Chicago/Halsted (Bally's),Round Lake,chicago-halsted-bally-s-1b9c,round-lake-1b0a,41.8958,-87.6474,42.3544,-88.0942,39.0,,109,X2|MD-N,79.5,82.5,49.0,-26.5,0,1,0
+Montrose (Brown),State St.,montrose-brown-1b45,state-st-1b42,41.9618,-87.675,41.6744,-87.6219,19.9,83,80,X4,50.2,53.2,25.4,-26.8,0,1,0
+Mont Clare,Kensington,mont-clare-1b16,kensington-1afa,41.9217,-87.8017,41.6858,-87.6122,18.9,107,96,MD-W|X4,65.0,68.0,25.7,-28.0,0,1,0
+Cumberland (UP-NW),Ridgeland,cumberland-up-nw-1ad5,ridgeland-1bb2,42.0525,-87.9122,41.8872,-87.7837,13.2,79,73,X3|G,41.3,44.3,23.2,-28.7,1,1,0
+Central (Purple),Mt. Prospect,central-purple-1b6b,mt-prospect-1b0c,42.064,-87.6856,42.0631,-87.9361,12.9,109,71,201|X1|X3,38.6,41.6,13.4,-29.4,2,1,0
+Stony Island,Hazel Crest,stony-island-1bca,hazel-crest-1baa,41.7661,-87.5869,41.5808,-87.6586,13.3,61,60,X1|ME,27.2,30.2,18.4,-29.8,0,1,0
+Grand/Cicero,103rd Street,grand-cicero-1b24,103rd-street-1af9,41.9144,-87.7461,41.7066,-87.6332,15.4,112,81,X5|X6|103,48.1,51.1,19.4,-29.9,0,1,0
+Oak Park (Green),Fairview Ave.,oak-park-green-1bc2,fairview-ave-1bc6,41.887,-87.7938,41.7953,-87.9936,12.1,74,68,311|X5,35.0,38.0,15.8,-30.0,0,1,0
+18th St.,119th (RLX),18th-st-1b2c,119th-rlx-1b6d,41.8583,-87.6181,41.6789,-87.6137,12.3,67,56,X4|Red|34,22.7,25.7,15.8,-30.3,0,1,0
+Robbins,Highland Park,robbins-1b76,highland-park-1bb1,41.6408,-87.6944,42.1833,-87.7975,37.7,132,127,RI|X1,92.8,95.8,51.9,-31.2,0,1,0
+Ashland/63rd,Lavergne,ashland-63rd-1bc7,lavergne-1b69,41.7789,-87.6638,41.8356,-87.7833,7.3,77,71,G|X3|X5,36.2,39.2,12.2,-31.8,1,1,0
+Cicero (Pink),99th St. - Beverly Hills,cicero-pink-1b4f,99th-st-beverly-hills-1b82,41.8518,-87.7453,41.7136,-87.6675,10.3,84,77,Pink|X9|95,41.6,44.6,13.5,-32.4,0,1,0
+Mundelein,Halsted (Green),mundelein-1bd0,halsted-green-1b5a,42.2669,-87.9981,41.7789,-87.6442,38.2,133,133,NCS|X3|Red,97.3,100.3,48.0,-32.7,0,1,0
+Robbins,Racine (ME),robbins-1b76,racine-me-1b5e,41.6408,-87.6944,41.6742,-87.6519,3.2,57,51,349|X4,14.7,17.7,5.2,-33.3,0,1,0
+Roosevelt,Prairie St.,roosevelt-1b21,prairie-st-1b2a,41.8674,-87.627,41.6625,-87.675,14.3,71,59,X4,21.9,24.9,16.4,-34.1,3,1,0
+119th (RLX),Morton Grove,119th-rlx-1b6d,morton-grove-1b3f,41.6789,-87.6137,42.035,-87.7853,26.0,,112,X3|250,73.2,76.2,28.9,-35.8,0,1,0
+Polk,107th St.,polk-1bb6,107th-st-1bcc,41.8716,-87.6695,41.6997,-87.6089,12.2,76,65,Pink|X4,25.2,28.2,17.1,-36.8,0,1,0
+Joliet,King Drive,joliet-1b80,king-drive-1b0c,41.5244,-88.0797,41.7801,-87.6155,29.7,104,98,RI|X6|59,57.7,60.7,38.1,-37.3,0,1,0
+Wrightwood,Hollywood,wrightwood-1b51,hollywood-1b77,41.7489,-87.7036,41.8244,-87.8339,8.5,105,78,SWS|X5,37.6,40.6,12.4,-37.4,0,1,0
+Ashland,Central Park,ashland-1b54,central-park-1b72,41.6694,-87.6606,41.8538,-87.7148,13.0,104,92,X4|Pink,51.4,54.4,19.9,-37.6,0,1,0
+Clarendon Hills,Grand/Harlem,clarendon-hills-1bbe,grand-harlem-1b75,41.7969,-87.9536,41.9236,-87.8077,11.5,106,79,X5|307,37.6,40.6,16.2,-38.4,0,1,0
+Glen Ellyn,91st St.,glen-ellyn-1b6d,91st-st-1b2f,41.8767,-88.0647,41.7294,-87.6019,25.9,121,108,UP-W|X3,65.9,68.9,45.6,-39.1,0,1,0
+Lawrence,Racine (ME),lawrence-1b9e,racine-me-1b5e,41.969,-87.6585,41.6742,-87.6519,20.3,92,87,81|X4,44.4,47.4,25.0,-39.6,0,1,0
+Berwyn (Red),Racine (ME),berwyn-red-1bbd,racine-me-1b5e,41.978,-87.6587,41.6742,-87.6519,20.9,94,89,Red|X4,45.9,48.9,25.5,-40.1,1,1,0
+Bryn Mawr (Red),Brookfield,bryn-mawr-red-1bd7,brookfield-1b16,41.9835,-87.6588,41.8219,-87.8431,14.6,106,95,Red|X2|X5,49.7,52.7,24.4,-42.3,0,1,0
+Conservatory-Central Park Drive,Oak Forest,conservatory-central-park-drive-1b7c,oak-forest-1b43,41.8849,-87.7165,41.6044,-87.7383,19.3,87,87,X6|RI,41.7,44.7,27.7,-42.3,0,1,0
+Worth,Kedzie (Brown),worth-1bd5,kedzie-brown-1b83,41.6914,-87.7958,41.966,-87.7088,19.4,126,124,SWS|X1|Brn,77.6,80.6,34.6,-43.4,0,1,0
+Vernon Hills,91st St.,vernon-hills-1b66,91st-st-1b2f,42.2156,-87.9644,41.7294,-87.6019,38.3,142,127,NCS|X3,79.6,82.6,65.1,-44.4,0,1,0
+College Ave,103rd St. (Rosemoor),college-ave-1b06,103rd-st-rosemoor-1b20,41.8683,-88.0903,41.7069,-87.6072,27.3,141,114,UP-W|X3|ME,65.5,68.5,47.2,-45.5,0,1,0
+Fairview Ave.,Dee Road,fairview-ave-1bc6,dee-road-1b14,41.7953,-87.9936,42.0242,-87.8561,17.3,121,98,BNSF|X2,49.1,52.1,20.8,-45.9,0,1,0
+Lavergne,Golf,lavergne-1b69,golf-1bed,41.8356,-87.7833,42.0583,-87.7969,15.3,116,115,X5|MD-N,65.7,68.7,16.9,-46.3,1,1,0
+91st St. - Beverly Hills,North Chicago,91st-st-beverly-hills-1b52,north-chicago-1bb8,41.7281,-87.6672,42.3286,-87.8369,42.2,165,155,X6|UP-N,103.7,106.7,59.5,-48.3,0,1,0
+79th (Auburn Park),Midlothian,79th-auburn-park-1b76,midlothian-1b14,41.7508,-87.6394,41.6264,-87.7117,9.3,,73,X6|RI,21.1,24.1,13.2,-48.9,0,1,0
+Cheltenham (79th St.),Brookfield,cheltenham-79th-st-1b0e,brookfield-1b16,41.7522,-87.5525,41.8219,-87.8431,15.7,106,95,X2|X5,42.1,45.1,22.1,-49.9,0,1,0
+Mont Clare,West Hinsdale,mont-clare-1b16,west-hinsdale-1baa,41.9217,-87.8017,41.7989,-87.9453,11.2,132,91,X5,38.0,41.0,16.9,-50.0,1,1,0
+South Boulevard,La Fox,south-boulevard-1b82,la-fox-1af2,42.0276,-87.6783,41.8867,-88.4122,39.1,140,134,X1|UP-W,80.8,83.8,55.1,-50.2,0,1,0
+Glen Ellyn,119th St.,glen-ellyn-1b6d,119th-st-1b63,41.8767,-88.0647,41.6764,-87.6725,24.5,156,106,UP-W|X6,50.8,53.8,33.3,-52.2,0,1,0
+Flossmoor,Rosemont (NCS),flossmoor-1b93,rosemont-ncs-1bc3,41.5431,-87.6786,41.9761,-87.8739,31.4,154,126,ME|X4|X5,70.8,73.8,39.2,-52.2,0,1,0
+211th St.,107th St. - Beverly Hills,211th-st-1b7d,107th-st-beverly-hills-1b2e,41.5061,-87.6983,41.6989,-87.67,13.3,89,84,ME|348|X6,28.2,31.2,17.7,-52.8,0,1,0
+Lake Forest (MD-N),Kenilworth,lake-forest-md-n-1b90,kenilworth-1b67,42.2236,-87.8747,42.0864,-87.7167,12.5,90,83,MD-N|423|X1,27.0,30.0,15.0,-53.0,0,1,0
+Worth,Oakton-Skokie,worth-1bd5,oakton-skokie-1b24,41.6914,-87.7958,42.0262,-87.7472,23.1,137,137,SWS|X1|Y,77.4,80.4,34.8,-56.6,3,1,0
+63rd,Wheeling,63rd-1ab8,wheeling-1b39,41.7805,-87.631,42.1364,-87.9272,28.8,,140,Red|X3|234,80.1,83.1,36.8,-56.9,1,1,0
+South Shore,Fort Sheridan,south-shore-1b97,fort-sheridan-1b2a,41.7653,-87.5658,42.2175,-87.8208,33.7,137,135,X1|UP-N,74.8,77.8,39.4,-57.2,0,1,0
+87th St. (Woodruff),Prairie Crossing (NCS),87th-st-woodruff-1ad6,prairie-crossing-ncs-1ab6,41.7369,-87.6003,42.3181,-88.0172,45.4,163,163,X3|MD-N,98.9,101.9,55.9,-61.1,0,1,0
+Schiller Park,130th/Indiana,schiller-park-1b7a,130th-indiana-1ba2,41.9628,-87.8706,41.6594,-87.6179,24.6,129,116,NCS|X3,50.4,53.4,41.4,-62.6,0,1,0
+Itasca,95th/Dan Ryan,itasca-1aa8,95th-dan-ryan-1aee,41.9714,-88.0142,41.7224,-87.6243,26.4,128,128,MD-W|X2|Red,61.2,64.2,47.4,-63.8,0,1,0
+91st St.,Chicago Ridge,91st-st-1b2f,chicago-ridge-1b08,41.7294,-87.6019,41.7033,-87.7803,9.4,101,101,X4|Org|384,33.9,36.9,10.5,-64.1,0,1,0
+Waukegan,State St.,waukegan-1b4c,state-st-1b42,42.3606,-87.8283,41.6744,-87.6219,48.3,158,152,UP-N|X3|34,84.1,87.1,72.0,-64.9,0,1,0
+Oak Forest,Hinsdale,oak-forest-1b43,hinsdale-1b67,41.6044,-87.7383,41.8028,-87.9283,16.8,117,112,RI|X5,43.4,46.4,21.8,-65.6,1,1,0
+Bellwood,Ashland,bellwood-1b7f,ashland-1b54,41.8914,-87.8825,41.6694,-87.6606,19.1,166,110,X6|8A|X4,41.2,44.2,32.1,-65.8,0,1,0
+Wood Dale,Main St.,wood-dale-1b8d,main-st-1ac0,41.9625,-87.9753,42.0333,-87.68,16.0,128,127,MD-W|X1,56.3,59.3,21.1,-67.7,1,1,0
+Highlands,Bensenville,highlands-1b33,bensenville-1bb6,41.805,-87.9183,41.9569,-87.9419,10.5,109,102,X5|332,29.6,32.6,12.5,-69.4,0,1,0
+LaGrange Road,Deerfield,lagrange-road-1b2e,deerfield-1ad3,41.8158,-87.8711,42.1681,-87.85,24.2,133,131,X5|X1|471,58.5,61.5,30.0,-69.5,0,1,0
+Cumberland (UP-NW),University Park,cumberland-up-nw-1ad5,university-park-1b19,42.0525,-87.9122,41.4594,-87.7233,41.9,144,135,X3|ME,61.6,64.6,53.6,-70.4,0,1,0
+Halsted Street,Prairie Crossing (NCS),halsted-street-1b2c,prairie-crossing-ncs-1ab6,41.8603,-87.6472,42.3181,-88.0172,36.8,149,149,X5|MD-N,75.5,78.5,46.2,-70.5,0,1,0
+West Pullman,Downers Grove,west-pullman-1aef,downers-grove-1b48,41.6742,-87.6422,41.7953,-88.0097,20.7,136,131,X4|X5,50.7,53.7,29.1,-77.3,2,1,0
+Arlington Park,Winfield,arlington-park-1ade,winfield-1b55,42.0953,-88.0092,41.87,-88.1569,17.3,,125,X2|UP-W,42.6,45.6,24.4,-79.4,0,1,0
+103rd Street,Route 59,103rd-street-1af9,route-59-1b68,41.7066,-87.6332,41.7778,-88.2086,30.1,,149,106|X4|BNSF,65.5,68.5,48.9,-80.5,0,1,0
+Southport,Orland Park 179th,southport-1b74,orland-park-179th-1b30,41.9437,-87.6636,41.5639,-87.9025,28.9,148,148,X4|SWS,63.1,66.1,39.8,-81.9,0,1,0
+Hollywood,Barrington,hollywood-1b77,barrington-1b0e,41.8244,-87.8339,42.1528,-88.1319,27.3,157,152,X5|UP-NW,63.8,66.8,36.4,-85.2,0,1,0
+Cumberland (UP-NW),Naperville,cumberland-up-nw-1ad5,naperville-1b6b,42.0525,-87.9122,41.7797,-88.1456,22.3,148,148,X3|BNSF,45.7,48.7,31.7,-99.3,0,1,0
+Lake Forest (MD-N),211th St.,lake-forest-md-n-1b90,211th-st-1b7d,42.2236,-87.8747,41.5061,-87.6983,50.1,175,175,MD-N|X1|ME,69.1,72.1,63.3,-102.9,0,1,0

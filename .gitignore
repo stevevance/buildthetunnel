@@ -78,3 +78,11 @@ planner/data/walk/
 
 # the models gallery's GLB files live on R2 (models/glb holds local copies for testing; ?local loads them)
 models/glb/
+
+# local secrets (API keys); never commit
+.env
+
+# faster-than-driving pipeline: intermediate files and the Mapbox response cache (analysis/vs_driving/)
+analysis/vs_driving/work/
+# LODES downloads (Census LEHD), re-fetched by analysis/vs_driving/commuters.mjs
+analysis/data/lodes/
