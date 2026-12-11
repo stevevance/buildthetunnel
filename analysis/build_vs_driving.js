@@ -87,8 +87,8 @@ function mapSvg() {
   const n = {};
   WINS.forEach((r) => { n[r.o] = (n[r.o] || 0) + 1; n[r.d] = (n[r.d] || 0) + 1; });
   const ids = Object.keys(n);
-  // frame the stations in 3+ wins; a few outliers fall off the edge
-  const pts = ids.filter((id) => n[id] >= 3).map((id) => proj(STATIONS[id].lon, STATIONS[id].lat));
+  // frame every station in a 10+ minute win, so the smaller South Side ones show too
+  const pts = ids.map((id) => proj(STATIONS[id].lon, STATIONS[id].lat));
   const pad = 2.5, x0 = Math.min(...pts.map((p) => p[0])) - pad, x1 = Math.max(...pts.map((p) => p[0])) + pad;
   const y0 = Math.min(...pts.map((p) => p[1])) - pad, y1 = Math.max(...pts.map((p) => p[1])) + pad;
   const w = x1 - x0, h = y1 - y0, u = w / 100;
