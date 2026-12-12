@@ -1479,7 +1479,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildFoundryPark({ THREE, origin: city.origin }));            // (assets/foundry-park.js)
     scene.add(buildCortlandStreetBridge({ THREE, origin: city.origin }));   // (assets/cortland-street-bridge.js: lowered, over the river at -2.44)
     scene.add(buildClybournStationHouse({ THREE, origin: city.origin }));   // (assets/clybourn-station-house.js: the station house, the UP-NW past UPNW_END, the viaducts)
-    scene.add(buildDivisionOrleans({ THREE, origin: city.origin }));        // (assets/division-orleans.js: a Brown Line station and tower, our design; seen in the hero 360 view)
+    scene.add(buildDivisionOrleans({ THREE, origin: city.origin, walkthrough: new URLSearchParams(location.search).has("walkthrough") }));   // (assets/division-orleans.js: a Brown Line station and tower, our design; seen in the hero 360 view; ?walkthrough adds the people of its walkthrough video, brag-output/2026-12-11-division-orleans)
     scene.add(buildDivisionOrleansArea({ THREE, origin: city.origin, film: true }));   // (assets/division-orleans-area.js: the buildings round it, Onni's towers, the Jewel-Osco and its lot)
     scene.add(buildSoldierField({ THREE, origin: city.origin }));           // (assets/soldier-field.js)
     scene.add(buildWillisTower({ THREE, origin: city.origin }));            // (assets/willis-tower.js)

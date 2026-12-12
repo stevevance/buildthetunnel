@@ -129,7 +129,39 @@
 // z) and carries the measured height; girders, rails and platforms are bars extruded along it (one quad a side per
 // vertex of the centre line simplified to 4 cm) and the bents instanced, which made the Division stretch lighter too.
 // Ties: one per track every 0.6 m on the Division stretch (as v2), one across both tracks every 1.2 m beyond it.
-// Counts: 134,576 triangles (50,968 of them the six riders), 58 materials (9 of them sign textures); userData.counts.
+// v4 (2026-12-11, for the walkthrough video, brag-output/2026-12-11-division-orleans): fixes seen at eye level. The station
+// house's Division St doorway open (its glass ran across it) and its west wall open where the passage meets it; the
+// Ventra machines moved from behind the coffee bar to the east wall north of it, with screens; a café table and a person
+// moved out of the doorway; the U stair's inner guards on both lanes; lit ceilings (the station house, with light panels,
+// and the passage) and a lit platform-canopy soffit, since the film's sky light leaves faces turned down black.
+// v5 (2026-12-11, Steven's review of the walkthrough): the passage 1.4 m nearer Division St and 0.6 m wider (z -12.0..-16.6);
+// a hall at its west end, the stair rising from its north side 4.8 m from the elevator (now in its south-west corner,
+// door east), no divider (v4's stair foot was 1.5 m from the elevator, too tight for two-way traffic); one upper landing
+// for the stair, the elevator and the platform. The blade sign redrawn after CTA's (lit, the name top to bottom, the
+// line bars, the access symbol); the fare gates (readers, turnstile arms, lamps, the wide gate's leaf and post), the
+// Ventra machines (header, lit screen, slots, tray) and the coffee bar (slatted counter, teal band, pastry case,
+// register, back bar with espresso machine, grinders, brewer, shelves, pendants) refined, its menu Chicago/Halsted's.
+// v6 (2026-12-11, Steven's review of v2): the gates' readers tilted toward riders coming in (east), not away; the Division
+// canopy's posts at the platform's outer edge; the west stair's railings open steel pickets, not glass; the west
+// elevator's doors (brushed steel, below and above), a lit sign over each and a call button beside each.
+// v7 (2026-12-11): checked with tools/scene-lint.mjs, which now reads this model's own check area (root.userData.lintArea:
+// the box, floor seeds and people); its signs are groups marked userData.sign. Fixed from its findings: people sunk 10-15
+// cm into the floors (they stand on them now), one over the track, one in a parked car; two platform signs hung into
+// the windbreaks' roofs; faces flush with what they're on (the blade sign, the Ventra machines, the window menu); and
+// flicker where floors overlapped flush (the upper landing and the east bridge on the platforms), the stair's rails
+// through its treads, its soffits flush with them, posts through the mid landing, a canopy post inside the elevator's,
+// the ground floor's walls (which also stood 25 cm off the floor) and slab, sidewalks over curbs. The walkthrough's
+// people are here now, behind the `walkthrough` option (cab-ride.js turns it on with ?walkthrough).
+// v8 (2026-12-12, Steven's review): the platforms 28 m further south (z +15..-111), across Division St, with a U stair off
+// each one's south end down to Division's south side (the east one on PD 136's CTA easement), each with a high-barrier
+// turnstile and Ventra reader at its foot (an unstaffed auxiliary entrance; no elevator: the north house is the accessible
+// entrance); the tactile edge blue and at the platform's edge (v1-v7 yellow, behind a granite band); a wall under each
+// platform's track-side edge, between the track and the platform; the library beside the station house, behind glass
+// with doors between them, its street entrance at its west end, the tenants' lobby moved to the east end (v1-v7: station,
+// lobby, library); the landscaping: street trees with forked trunks and lobed crowns (two species) in planted pits with
+// hoop edges, corten planters at the CTA's and library's doors, beds beside the south stairs. Checked with scene-lint.
+// v9 (2026-12-12): a maintenance walkway of steel grating between the tracks, the whole length drawn.
+// Counts (v3; v4-v9 add a few thousand boxes): 134,576 triangles (50,968 of them the six riders), 58 materials (9 of them sign textures); userData.counts.
 // With elSouth and elNorth off: 108,654 and 55. (v1: 129,610 and 50; v2: 134,962 and 55.)
 import { peopleKit } from "./people.js";
 
@@ -149,11 +181,12 @@ const LOT = [[-87.6363453, 41.9039181], [-87.6369275, 41.9039091], [-87.6369403,
 
 const Z_S = 88.9, Z_N = -244.2;                 // the el's ends (41.9030, 41.9060) in the site frame
 const TOR = 5.6, PLAT = 6.7, PW = 3.7, PIN = 3.55;  // top of rail; platform top; platform width; its track edge off the centre line
-const P_S = -13, P_N = -139;                    // the platforms' south and north ends (z)
+const P_S = 15, P_N = -111;                     // the platforms' south and north ends (z) (v8: 28 m further south, across Division St, to stairs on its south side; v1-v7 -13 and -139)
 const GF = 6.7, PF = 3.6, NPOD = 3, TF = 3.1, NT = 26;   // first floor; podium floors above it; tower floor; tower floors
 const LX0 = -11.4, LX1 = 36.2, LZ0 = -11.9, LZ1 = -56.6; // the podium (the lot, less a hair at the shared walls)
 const TX0 = 5.5, TX1 = 35.5, TZ0 = -17, TZ1 = -41;       // the tower's plate
-const PASS = [-13.4, -17.4];                    // the passage under the el (z), along the lot's south edge, between the bents at -9 and -24
+const PASS = [-12.0, -16.6];                    // the passage under the el (z), along the lot's south edge, between the bents at -9 and -24 (v5: 1.4 m nearer Division and 0.6 m wider; v2-v4 -13.4..-17.4)
+const SST = 7.2;                                // (v8) the south stairs' reach south of the platforms' south ends
 const BRIDGE = [-13.8, -17.8];                  // the bridge to the east platform (z), at its south end
 
 function local(origin) {
@@ -231,8 +264,9 @@ export function divisionOrleansSite(origin = FILM_ORIGIN, { elSouth = true, elNo
   const lot = LOT.map((p) => L(...p)).flat();
   const s0 = elSouth ? 0 : sZS, s1 = elNorth ? LEN : sZN;
   const div = (s) => s >= sZS - 1 && s <= sZN + 1, st = (z) => z <= P_S + 1 && z >= P_N - 1;
-  const he = (p) => (div(p.s) ? (st(p.z) ? PIN + PW + 0.4 : 4.2) : inStation(p.s) ? PIN + PW + 1.2 : 4.4);
-  const hw = (p) => (div(p.s) ? (p.z <= P_S + 1 && p.z >= -28 ? PIN + PW + 5.8 : st(p.z) ? PIN + PW + 0.6 : 4.2)   // (the west stair, at the south end)
+  const sst = (z) => z <= P_S + SST + 1 && z >= P_S - 2;   // (v8) the south stairs, either side
+  const he = (p) => (div(p.s) ? (sst(p.z) ? PIN + PW + 2.6 : st(p.z) ? PIN + PW + 0.4 : 4.2) : inStation(p.s) ? PIN + PW + 1.2 : 4.4);
+  const hw = (p) => (div(p.s) ? (p.z <= -11 && p.z >= -28 ? PIN + PW + 5.8 : sst(p.z) ? PIN + PW + 2.6 : st(p.z) ? PIN + PW + 0.6 : 4.2)   // (the west stair and hall)
     : inStation(p.s) ? PIN + PW + 1.2 : 4.4);
   const east = [], west = [];
   const pts = CL.filter((p, i) => p.s >= s0 && p.s <= s1 && (i % 8 === 0 || i === CL.length - 1));
@@ -244,7 +278,7 @@ export function divisionOrleansSite(origin = FILM_ORIGIN, { elSouth = true, elNo
   return [[...lot, lot[0], lot[1]], el];
 }
 
-export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = true, tower = true, el = true, elSouth = true, elNorth = true, trees = true, street = true }) {
+export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = true, tower = true, el = true, elSouth = true, elNorth = true, trees = true, street = true, walkthrough = false }) {
   const root = new THREE.Group();
   root.name = "division-orleans";
   const [ox, oz] = local(origin)(...DIVISION_ORLEANS_CENTRE);
@@ -274,6 +308,22 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     const n = Math.max(1, Math.ceil((s1 - s0) / step));
     for (let k = 0; k < n; k++) { const a = at(s0 + (s1 - s0) * k / n, off), b = at(s0 + (s1 - s0) * (k + 1) / n, off); span(m, a.x, a.z, b.x, b.z, y0, y1, w); }
   };
+  // a railing of open steel pickets (v6): a handrail at 1.05 m, a bottom rail at 0.25 m, posts every 1.5 m and pickets 0.12 m
+  // apart, from [x, z, y] to [x, z, y] (y: the stair's pitch line or the landing's floor)
+  const picket = ([ax, az, ay], [bx, bz, by]) => {
+    const PICK = mat("stair-railing", 0x33383c, { roughness: 0.5, metalness: 0.3 });
+    const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 0.12)), every = Math.round(1.5 / (L / n));
+    for (const h of [0.25, 1.05]) {
+      if (Math.abs(by - ay) < 1e-3) span(PICK, ax, az, bx, bz, ay + h - 0.025, ay + h + 0.025, 0.05);
+      else { const d = Math.hypot(L, by - ay), q = [(bx - ax) / L, (bz - az) / L];
+        // (a sloped rail: along the run, tilted up by its pitch; Euler YXZ: turned to the run, then tilted about its local z)
+        box(PICK, (ax + bx) / 2, (ay + by) / 2 + h, (az + bz) / 2, d, 0.05, 0.05, Math.atan2(-q[1], q[0]), 0, Math.atan2(by - ay, L)); }
+    }
+    for (let k = 0; k <= n; k++) {
+      const f = k / n, post = k % every === 0 || k === n;
+      box(PICK, ax + (bx - ax) * f, ay + (by - ay) * f + 0.575, az + (bz - az) * f, post ? 0.06 : 0.02, 0.95, post ? 0.06 : 0.02);
+    }
+  };
   const inst = [];   // [geometry, material, matrices]
   const instanced = (geo, m, mats) => { if (mats.length) inst.push([geo, m, mats]); };
   const mtx = (x, y, z, ry = 0, sx = 1, sy = 1, sz = 1) => { tmp.position.set(x, y, z); tmp.rotation.set(0, ry, 0); tmp.scale.set(sx, sy, sz); tmp.updateMatrix(); return tmp.matrix.clone(); };
@@ -285,9 +335,12 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 4;
     return new THREE.MeshStandardMaterial({ map: tex, roughness: 0.7, metalness: 0 });
   };
+  const lit = (m, k = 0.6) => { m.emissive = new THREE.Color(0xffffff); m.emissiveMap = m.map; m.emissiveIntensity = k; return m; };   // (v5) a sign lit from within
   const font = (x, px, w = "bold") => { x.font = `${w} ${Math.round(px)}px Helvetica, Arial, sans-serif`; };
   const signs = [];   // [material, w, h, x, y, z, ry]
-  const plane = (m, w, h, x, y, z, ry) => { const p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); p.position.set(x, y, z); p.rotation.y = ry; root.add(p); };
+  // (v7: each sign a group marked userData.sign = { w, h } round its face, a plane facing the group's +z, so the film's
+  // tools/scene-lint.mjs checks it)
+  const plane = (m, w, h, x, y, z, ry) => { const g = new THREE.Group(), p = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); g.position.set(x, y, z); g.rotation.y = ry; g.userData.sign = { w, h }; g.add(p); root.add(g); };
 
   const STEEL = mat("el-steel", 0x3d4246);              // the el's structure, CTA's dark gray
   const CONC = mat("concrete", 0xb8b4ab, { roughness: 0.9 });
@@ -379,6 +432,16 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
       extrude(RAIL, sLo, sHi, t + tr, 5.45, 5.55, 0.08); extrude(COVER, sLo, sHi, t + tr, 5.62, 5.65, 0.25);
     }
     instanced(tieGeo, TIE, ties); instanced(wideGeo, TIE, wide);
+    // (v9, Steven 2026-12-12: "decking between the two tracks, because sometimes employees have to walk here for
+    // maintenance") a walkway of galvanized steel grating down the middle, between the third rails' covers (0.84 m wide, on
+    // the ties, 5.40-5.47 m), on a steel stringer each side where the Division stretch's ties stop short of the middle;
+    // cross bars every 0.6 m to read as grating
+    const GRATE = mat("walkway-grating", 0x8c8f8f, { roughness: 0.7, metalness: 0.35 });
+    extrude(GRATE, sLo, sHi, 0, 5.40, 5.47, 0.84, true);
+    for (const o of [-0.38, 0.38]) extrude(STEEL, Math.max(sZS, sLo), Math.min(sZN, sHi), o, 5.27, 5.40, 0.08, true);
+    const bars = [];
+    for (let s = sLo + 0.3; s < sHi; s += 0.6) { const p = at(s); bars.push(mtx(p.x, 5.475 + p.y - TOR, p.z, Math.atan2(-p.tz, p.tx) + Math.PI / 2)); }
+    instanced(trim(new THREE.BoxGeometry(0.84, 0.012, 0.03), [2, 4, 5]), mat("walkway-bar", 0x6f7272, { roughness: 0.6, metalness: 0.4 }), bars);
 
     // v3: the Chicago and Sedgwick stations, as rebuilt in the Brown Line Capacity Expansion (2006-09), kept lighter
     // than Division: side platforms outside the deck on their own columns, CTA's concrete deck with a granite edge and
@@ -396,8 +459,8 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     const sideStation = (sA, sB, cA, cB, signM) => {
       for (const side of [-1, 1]) {
         extrude(PLATE, sA, sB, side * (PIN + PW / 2), PLAT - 0.35, PLAT, PW, true);
-        extrude(GRANITE, sA, sB, side * (PIN + 0.15), PLAT, PLAT + 0.02, 0.3);
-        extrude(TACT, sA, sB, side * (PIN + 0.6), PLAT, PLAT + 0.015, 0.6);
+        extrude(mat("tactile-blue", 0x1f5fae, { roughness: 0.8 }), sA, sB, side * (PIN + 0.3), PLAT, PLAT + 0.015, 0.6);   // (v8: blue, at the edge)
+        extrude(mat("fascia", 0x55504a, { roughness: 0.7 }), sA, sB, side * (PIN + 0.05), 4.9, PLAT - 0.35, 0.1);   // (v8) the wall under the edge
         extrude(MESH, sA, sB, side * (PIN + PW - 0.05), PLAT, PLAT + 1.1, 0.04);
         extrude(RAILM, sA, sB, side * (PIN + PW - 0.05), PLAT + 1.1, PLAT + 1.16, 0.07);
         extrude(ROOF, cA, cB, side * (PIN + PW / 2 + 0.3), PLAT + 3.0, PLAT + 3.2, PW + 0.6, true);
@@ -442,13 +505,15 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
 
   // ---------------------------------------------------------------- the station: platforms
   const P = peopleKit({ THREE }), crowd = [];
-  const person = (g, x, z, ry, y = 0) => { g.position.set(x, y, z); g.rotation.y = ry; crowd.push(g); };
+  const lintPeople = [];   // (v7) where each person stands and what kind (for the linter's radii), in the site's frame
+  const floorY = (x, z) => (z > LZ0 ? 0.15 : x > LX0 ? 0.1 : 0.12);   // (v7) street level: the sidewalks, the ground floor, the passage and hall
+  const person = (g, x, z, ry, y = null, kind = "standing") => { y ??= floorY(x, z); g.position.set(x, y, z); g.rotation.y = ry; crowd.push(g); lintPeople.push({ position: [x, y, z], kind, radius: { wheelchair: 0.6, stroller: 0.7 }[kind] ?? 0.3 }); };
   if (station) {
     const sS = sAtZ(P_S), sN = sAtZ(P_N);
     const PLATE = mat("platform", 0xa9a59d, { roughness: 0.9 }), GRANITE = mat("granite-edge", 0x8b8885, { roughness: 0.7 });
-    const TACT = mat("tactile", 0xe4b521, { roughness: 0.8 }), FASCIA = mat("fascia", 0x55504a, { roughness: 0.7 });
+    const TACT = mat("tactile", 0xe4b521, { roughness: 0.8 }), FASCIA = mat("fascia", 0x55504a, { roughness: 0.7 }), TACTB = mat("tactile-blue", 0x1f5fae, { roughness: 0.8 });
     const MESH = glass("guard-mesh", 0x2f3336, 0.55), RAILM = mat("rail-steel", 0x6e7377, { roughness: 0.5, metalness: 0.2 });
-    const ROOF = mat("canopy-roof", 0x4d5357, { roughness: 0.6, metalness: 0.15 }), SOFFIT = mat("canopy-soffit", 0xd9d6cf, { roughness: 0.7 });
+    const ROOF = mat("canopy-roof", 0x4d5357, { roughness: 0.6, metalness: 0.15 }), SOFFIT = mat("canopy-soffit", 0xd9d6cf, { roughness: 0.7, emissive: 0xd9d6cf, emissiveIntensity: 0.3 });   // (v4: lit, as the viaducts' soffits are; the sky light leaves faces turned down black)
     const WB = glass("windbreak-glass", 0xc9dde3, 0.35), WOOD = mat("wood", 0x9a6b43, { roughness: 0.75 });
     const BROWN = mat("brown-line", 0x62361b, { roughness: 0.6 });
     const nameSign = sign(3.0, 0.5, (x, W, H) => {
@@ -467,17 +532,17 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     for (const side of [1, -1]) {
       const o0 = side * PIN, o1 = side * (PIN + PW), om = (o0 + o1) / 2;
       along(PLATE, sS, sN, om, PLAT - 0.3, PLAT, PW);
-      along(GRANITE, sS, sN, side * (PIN + 0.3), PLAT, PLAT + 0.01, 0.6);
-      along(TACT, sS, sN, side * (PIN + 0.9), PLAT, PLAT + 0.012, 0.6);
-      along(FASCIA, sS, sN, o1, PLAT - 0.9, PLAT - 0.25, 0.12);
+      along(TACTB, sS, sN, side * (PIN + 0.3), PLAT, PLAT + 0.012, 0.6);   // (v8: blue, at the edge; v1-v7 yellow, behind a granite band)
+      along(FASCIA, sS, sN, side * (PIN + 0.05), 4.95, PLAT - 0.33, 0.1);   // (v8) the wall between the track and the platform, under its edge
+      along(FASCIA, sS, sN, o1, PLAT - 0.9, PLAT - 0.31, 0.12);   // (v7: below the slab's edge, which it overlapped)
       along(STEEL, sS, sN, side * (PIN + PW - 0.4), PLAT - 0.9, PLAT - 0.3, 0.35);   // the outer stringer
       for (const s of bents) if (s >= sS - 1 && s <= sN + 1) {
-        const p = at(s, side * (PIN + PW - 0.4)); box(STEEL, p.x, (PLAT - 0.6) / 2, p.z, 0.4, PLAT - 0.6, 0.4, Math.atan2(-p.tz, p.tx));
-        box(CONC, p.x, 0.15, p.z, 0.9, 0.3, 0.9);
+        const p = at(s, side * (PIN + PW - 0.4)); box(STEEL, p.x, (PLAT - 0.3) / 2, p.z, 0.4, PLAT - 0.9, 0.4, Math.atan2(-p.tz, p.tx));   // (v7: on its footing, not down through it)
+        box(CONC, p.x, 0.19, p.z, 0.9, 0.22, 0.9);   // (v8: its underside off the ground's and the sidewalk's)
         const a = at(s, side * 3.3), b = at(s, side * (PIN + PW - 0.2)); span(STEEL, a.x, a.z, b.x, b.z, PLAT - 0.95, PLAT - 0.3, 0.3);
       }
       // the guardrail along the outer edge, with gaps for the west stair and elevator and the east bridge
-      const gaps = side > 0 ? [[BRIDGE[1] - 0.2, BRIDGE[0] + 0.2]] : [[-19.4, P_S - 0.25]];   // west: the elevator's door and the stair's top landing
+      const gaps = side > 0 ? [[BRIDGE[1] - 0.2, BRIDGE[0] + 0.2]] : [[-21.6, -12.2]];   // west: the stair and elevator's upper landing (v5)
       const runs = [[sS, sN]];
       for (const [z1, z0] of gaps) { const r = runs.pop(), a = sAtZ(z0), b = sAtZ(z1); runs.push([r[0], a], [b, r[1]]); }
       for (const [a, b] of runs) {
@@ -485,10 +550,10 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
         along(RAILM, a, b, side * (PIN + PW - 0.1), PLAT + 1.05, PLAT + 1.1, 0.06, 6);
         for (let s = a; s <= b; s += 1.6) { const p = at(s, side * (PIN + PW - 0.1)); posts.push(mtx(p.x, PLAT + 0.55, p.z)); }
       }
-      // the canopy over the platform's south 60 m: posts at its back, a roof rising toward the track
-      const cS = sAtZ(-16), cN = sAtZ(-76);
+      // the canopy over the platform's south 60 m: posts at its outer edge, a roof rising toward the track
+      const cS = sAtZ(12), cN = sAtZ(-58);   // (v8: z +12..-58, over Division and the north access; v1-v7 -16..-76)
       for (let s = cS; s <= cN + 0.1; s += 6) {
-        const p = at(s, side * (PIN + PW - 0.7)); box(STEEL, p.x, PLAT + 1.65, p.z, 0.25, 3.3, 0.25);
+        const p = at(s, side * (PIN + PW - 0.12)); box(STEEL, p.x, PLAT + 1.65, p.z, 0.25, 3.3, 0.25);   // (v6: at the outer edge, by the guardrail; v1-v5 0.7 m in)
         const a = at(s, side * (PIN + 0.4)), b = at(s, side * (PIN + PW + 0.2)); span(STEEL, a.x, a.z, b.x, b.z, PLAT + 3.05, PLAT + 3.3, 0.18);
       }
       const tilt = side * 0.06;
@@ -496,11 +561,11 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
         const a = at(cS + (cN - cS) * k / 15, side * (PIN + PW / 2 - 0.1)), b = at(cS + (cN - cS) * (k + 1) / 15, side * (PIN + PW / 2 - 0.1));
         const L = Math.hypot(b.x - a.x, b.z - a.z), ry = Math.atan2(-(b.z - a.z), b.x - a.x);
         box(ROOF, (a.x + b.x) / 2, PLAT + 3.45, (a.z + b.z) / 2, L, 0.12, PW + 0.8, ry, tilt);
-        box(SOFFIT, (a.x + b.x) / 2, PLAT + 3.37, (a.z + b.z) / 2, L, 0.04, PW + 0.6, ry, tilt);
+        box(SOFFIT, (a.x + b.x) / 2, PLAT + 3.37, (a.z + b.z) / 2, L - 0.03, 0.04, PW + 0.6, ry, tilt);
       }
       along(ROOF, cS, cN, side * (PIN + 0.05), PLAT + 3.3, PLAT + 3.75, 0.1);   // the fascia toward the track
       // "Division" signs hung under the canopy, both faces, every 18 m; and on the windbreaks
-      for (let s = cS + 6; s < cN; s += 18) {
+      for (const s of [3, -22, -50].map(sAtZ)) {   // (v7: clear of the windbreaks; v1-v6 hung one into one's roof at z -40)
         const p = at(s, side * (PIN + PW / 2)), ry = Math.atan2(-p.tz, p.tx);
         box(STEEL, p.x, PLAT + 2.95, p.z, 3.1, 0.05, 0.05, ry);
         signs.push([nameSign, 3.0, 0.5, p.x + p.rx * 0.03, PLAT + 2.6, p.z + p.rz * 0.03, ry]);
@@ -522,6 +587,10 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
       // and its sign; and a finished fascia across the slab's end (a granite cap, the dark panel, the brown band)
       for (const [s, dir] of [[sS, 1], [sN, -1]]) {        // dir: +1 when the platform lies north of this end
         const bAt = (t, d = 0.1) => at(s + dir * d, side * (PIN + 0.05 + (PW - 0.1) * t));
+        if (dir > 0) {                                         // (v8) the south end: no barrier, the stair down; only the fascia
+          const f0 = at(s - 0.06, side * (PIN - 0.02)), f1 = at(s - 0.06, side * (PIN + PW + 0.08));
+          span(FASCIA, f0.x, f0.z, f1.x, f1.z, PLAT - 0.9, PLAT - 0.31, 0.12); continue;
+        }
         const a = bAt(0), b = bAt(1), g0 = bAt(0.36), g1 = bAt(0.66);
         span(MESH, a.x, a.z, g0.x, g0.z, PLAT + 0.15, PLAT + 2.35, 0.03); span(MESH, g1.x, g1.z, b.x, b.z, PLAT + 0.15, PLAT + 2.35, 0.03);
         span(MESH, g0.x, g0.z, g1.x, g1.z, PLAT + 0.15, PLAT + 2.2, 0.03);                                    // the gate leaf
@@ -547,60 +616,163 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     }
     instanced(postGeo, RAILM, posts);
 
+    // ------------------------------------------------------------ v8: the south stairs, to Division St's south side
+    // (Steven, 2026-12-12: "change where the platform is centered so that the platform is also accessible from stairs on
+    // the south side of Division Street"; "just across Division", "stairs both sides, aux entrance".) Off each platform's
+    // south end (z +15, 7 m past Division's south curb), a U stair: lane 1 carries on south from the platform (offsets
+    // 4.8..7.0 from the centre line), down to a landing; lane 2, outside the platform's line (7.25..9.45), comes back north
+    // down to a paved pad behind the sidewalk, where a high-barrier turnstile (CTA's unstaffed auxiliary entrance: a
+    // full-height rotogate with a Ventra reader) lets riders in and out; picket railings, a canopy over each stair. The east
+    // one stands on PD 136's CTA easement at Atrium Village's north-west corner; the west one beside the L, partly outside
+    // the CTA's right of way (ASSUMED, as for the north-west stair). No elevator: the north entrance is the accessible one.
+    {
+      const STEP2 = mat("stair-tread", 0x8d8a85, { roughness: 0.8 }), PAVE2 = mat("sidewalk", 0xc4c0b6, { roughness: 0.95 });
+      const RF = mat("canopy-roof", 0x4d5357, { roughness: 0.6, metalness: 0.15 }), SF = SOFFIT, DK = mat("fixture-dark", 0x25282b, { roughness: 0.6, metalness: 0.2 });
+      const GATE2 = mat("fare-gate", 0xa7adb1, { roughness: 0.35, metalness: 0.55 }), RD = mat("ventra-reader", 0x5fc1e8, { roughness: 0.5, emissive: 0x5fc1e8, emissiveIntensity: 0.9 });
+      const sS = sAtZ(P_S), run = 0.28, n = 19, G = 0.15, ML = 3.35, r1 = (PLAT - ML) / n, r2 = (ML - G) / n, L = (n - 1) * run, LW = 1.8;
+      const auxSign = lit(sign(1.6, 0.5, (x, W, H) => {
+        x.fillStyle = "#1c1f22"; x.fillRect(0, 0, W, H); x.fillStyle = "#00a1de"; x.beginPath(); x.arc(H * 0.5, H * 0.5, H * 0.34, 0, 7); x.fill();
+        x.fillStyle = "#fff"; font(x, H * 0.26); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("cta", H * 0.5, H * 0.52);
+        x.textAlign = "left"; font(x, H * 0.34); x.fillText("Division", H * 1.0, H * 0.36); font(x, H * 0.17, "normal"); x.fillStyle = "#d8dde0"; x.fillText("Entrance · Ventra card or contactless", H * 1.0, H * 0.74);
+      }), 0.5);
+      const treads = [];
+      for (const side of [1, -1]) {
+        const o1 = [4.8, 7.0], o2 = [7.25, 9.45], m1 = side * (o1[0] + o1[1]) / 2, m2 = side * (o2[0] + o2[1]) / 2, w = 2.2;
+        const tread = (s, off, y, h) => { const F = at(s, off); treads.push(mtx(F.x, y, F.z, Math.atan2(-F.tz, F.tx), run, h, w)); };
+        for (let k = 0; k < n - 1; k++) tread(sS - run * (k + 0.5), m1, PLAT - r1 * (k + 1) - r1 / 2 + r1 / 2 - 0.1, 0.2);   // lane 1, down south (each tread 0.2 thick)
+        for (let j = 0; j < n - 1; j++) tread(sS - run * (j + 0.5), m2, G + r2 * (j + 1) - 0.1, 0.2);                          // lane 2, down north to the pad
+        { const F = at(sS - L - LW / 2, side * 7.125); box(STEP2, F.x, ML - 0.1, F.z, LW, 0.2, 4.65, Math.atan2(-F.tz, F.tx)); }   // the landing
+        // soffits under the flights, and posts under the landing's outer corners
+        for (const [off, y0, y1] of [[m1, ML, PLAT], [m2, G, ML]]) {
+          const F = at(sS - L / 2, off), ang = Math.atan2(y1 - y0, L) * (off === m1 ? 1 : -1);
+          box(STEEL, F.x, (y0 + y1) / 2 - 0.25, F.z, Math.hypot(L, y1 - y0), 0.2, w - 0.04, Math.atan2(-F.tz, F.tx), 0, ang);
+        }
+        for (const off of [side * 4.9, side * 9.35]) { const F = at(sS - L - LW + 0.15, off); box(STEEL, F.x, (ML - 0.2) / 2, F.z, 0.2, ML - 0.2, 0.2); }
+        // railings: both sides of each flight, the landing's south edge, across the platform's end beside the stair
+        const P3 = (s2, off, y) => { const F = at(s2, side * off); return [F.x, F.z, y]; };
+        picket(P3(sS, 4.76, PLAT - r1), P3(sS - L, 4.76, ML)); picket(P3(sS, 7.04, PLAT - r1), P3(sS - L, 7.04, ML));
+        picket(P3(sS - L, 7.21, ML), P3(sS, 7.21, G + r2)); picket(P3(sS - L, 9.49, ML), P3(sS, 9.49, G + r2));
+        picket(P3(sS - L - LW, 4.76, ML), P3(sS - L - LW, 9.49, ML));
+        picket(P3(sS + 0.05, PIN + 0.05, PLAT), P3(sS + 0.05, 4.76, PLAT)); picket(P3(sS + 0.05, 7.04, PLAT), P3(sS + 0.05, PIN + PW - 0.25, PLAT));
+        // the canopy over the stair, lit underneath, on posts at its outer corners
+        { const F = at(sS - (L + LW) / 2 + 0.5, side * 7.1), ry = Math.atan2(-F.tz, F.tx), CL2 = L + LW + 1.4;
+          box(RF, F.x, PLAT + 3.15, F.z, CL2, 0.12, 5.4, ry); box(SF, F.x, PLAT + 3.08, F.z, CL2 - 0.1, 0.02, 5.3, ry);
+          for (const ds of [0.4, -(L + LW) + 0.2]) { const Q = at(sS + ds, side * 9.7); box(STEEL, Q.x, (PLAT + 3.1 + 0.05) / 2, Q.z, 0.15, PLAT + 3.05, 0.15); } }
+        // the pad behind the sidewalk, from the sidewalk (z +10.8) to the stair's foot, fenced, with the turnstile across it
+        const zs = 10.8, sp = sAtZ(zs), pw2 = sp - sS;
+        { const F = at((sp + sS) / 2, side * 8.35); box(PAVE2, F.x, G / 2, F.z, pw2 + 0.1, G, 3.0, Math.atan2(-F.tz, F.tx)); }
+        const zt = sAtZ(12.6);                                   // the turnstile's line, 1.8 m in from the sidewalk
+        picket(P3(sS, 6.85, G), P3(zt - 0.1, 6.85, G)); picket(P3(sS, 9.85, G), P3(zt - 0.1, 9.85, G));   // the pad's sides, inside the turnstile
+        // the rotogate: a cage 1.7 m wide, 2.3 m tall, a post with three rows of arms, a lit reader on the entry (sidewalk) side,
+        // a fixed fence beside it; and the entrance sign over it, facing the sidewalk
+        { const C = at(zt, side * 8.0), ry = Math.atan2(-C.tz, C.tx), Fr = FRAME0();
+          for (const [ds, off] of [[0.85, 7.15], [0.85, 8.85], [-0.85, 7.15], [-0.85, 8.85]]) { const Q = at(zt + ds, side * off); box(Fr, Q.x, G + 1.15, Q.z, 0.1, 2.3, 0.1); }
+          { const Q = at(zt, side * 8.0); box(Fr, Q.x, G + 2.33, Q.z, 1.8, 0.08, 1.8, ry); box(GATE2, Q.x, G + 1.1, Q.z, 0.12, 2.1, 0.12);
+            for (let y = G + 0.3; y < G + 2.0; y += 0.15) for (const a of [0, 2.094, 4.189]) box(GATE2, Q.x + Math.cos(ry + a) * 0.38, y, Q.z - Math.sin(ry + a) * 0.38, 0.7, 0.035, 0.035, ry + a); }
+          for (const off of [7.15, 8.85]) { const a2 = at(zt + 0.85, side * off), b2 = at(zt - 0.85, side * off); span(Fr, a2.x, a2.z, b2.x, b2.z, G + 0.1, G + 2.3, 0.05); }
+          const Rq = at(zt + 1.1, side * 8.95); box(GATE2, Rq.x, G + 0.6, Rq.z, 0.12, 1.2, 0.12); box(RD, Rq.x, G + 1.21, Rq.z, 0.14, 0.012, 0.12);
+          for (const [o0, o3] of [[6.85, 7.15], [8.85, 9.85]]) { const a3 = at(zt, side * o0), b3 = at(zt, side * o3); span(Fr, a3.x, a3.z, b3.x, b3.z, G, G + 2.3, 0.06); }   // the fence either side
+          const Sg = at(zt + 0.9, side * 8.0); signs.push([auxSign, 1.6, 0.5, Sg.x + C.tx * 0.035, G + 2.65, Sg.z + C.tz * 0.035, Math.atan2(C.tx, C.tz)]);
+          box(Fr, Sg.x, G + 2.65, Sg.z, 1.7, 0.6, 0.03, ry + Math.PI / 2); }
+      }
+      instanced(new THREE.BoxGeometry(1, 1, 1), STEP2, treads);
+    }
+
     // ------------------------------------------------------------ the east bridge, the west passage, stair and elevator
     const SGLASS = glass("station-glass", 0xb7ccd2, 0.3), FLOOR = mat("terrazzo", 0xd7d2c7, { roughness: 0.7 });
     const zb = (BRIDGE[0] + BRIDGE[1]) / 2, bw = BRIDGE[0] - BRIDGE[1];
     const pe = at(sAtZ(zb), PIN + PW - 0.1);
-    box(FLOOR, (pe.x + LX0) / 2, PLAT - 0.2, zb, LX0 - pe.x, 0.4, bw);
+    box(FLOOR, (pe.x + LX0) / 2, PLAT - 0.206, zb, LX0 - pe.x, 0.4, bw);   // (v7: 6 mm under the platform's floor it overlaps: no flicker, too small a step to see)
     for (const z of BRIDGE) { box(SGLASS, (pe.x + LX0) / 2, PLAT + 1.4, z, LX0 - pe.x, 2.8, 0.03); }
     box(FRAME, (pe.x + LX0) / 2, PLAT + 2.95, zb, LX0 - pe.x + 0.2, 0.3, bw + 0.3);
-    // the passage under the el, at street level, along the lot's south edge just north of Division's sidewalk (v2)
+    // the passage under the el, at street level, along the lot's south edge just north of Division's sidewalk (v2; v5: 1.4 m
+    // nearer the street and 0.6 m wider, z -12.0..-16.6, for two-way traffic). v5: at its west end a hall at the stair's foot.
+    // The stair rises from the hall's north side and the elevator stands in its south-west corner, its door facing east down
+    // the passage, 4.8 m from the stair's foot with no wall between (v4 had the foot 1.5 m from the elevator, behind a glass
+    // divider, with no room to turn). Upstairs, one landing serves the stair, the elevator and the platform's south end.
     const zp = (PASS[0] + PASS[1]) / 2, pw = PASS[0] - PASS[1];
-    const pwx = at(sAtZ(zp), -(PIN + PW + 0.25)).x;          // the west platform's outer edge (plus 0.25 m)
-    const xw = pwx - 2.6;                                     // the passage's west end: the elevator's door and the stair's foot
-    box(FLOOR, (xw + LX0) / 2, 0.06, zp, LX0 - xw, 0.12, pw);
-    span(SGLASS, LX0, PASS[0], pwx, PASS[0], 0.1, 3.1, 0.03); span(SGLASS, LX0, PASS[1], pwx, PASS[1], 0.1, 3.1, 0.03);
-    span(SGLASS, xw, PASS[0] - 2.5, xw, PASS[1], 0.1, 3.1, 0.03);
-    for (let x = LX0 - 2; x > pwx; x -= 2.5) for (const z of PASS) box(FRAME, x, 1.6, z, 0.1, 3.0, 0.1);
-    box(FRAME, (xw + LX0) / 2, 3.2, zp, LX0 - xw, 0.3, pw + 0.3);
-    // the west elevator: a glass shaft at the passage's west end, at the platform's south end; its doors face east, to the
-    // passage below and onto the platform above
-    const ex1 = pwx, ex0 = xw, ez1 = PASS[0] + 0.1, ez0 = ez1 - 2.6;
+    const pwx = at(sAtZ(-15), -(PIN + PW + 0.25)).x;          // the west platform's outer edge (plus 0.25 m)
+    const HX = pwx - 5.0, HN = -19.6;                         // the hall's west wall (over the alley's east edge) and its north side, the stair's foot
+    const A = [pwx - 2.4, pwx - 0.2], B = [pwx - 4.8, pwx - 2.6];   // the stair's lanes: A up north beside the platform, B back south outside it
+    box(FLOOR, (pwx + LX0) / 2, 0.06, zp, LX0 - pwx, 0.12, pw);
+    box(FLOOR, (HX + pwx) / 2, 0.06, (PASS[0] + HN) / 2, pwx - HX, 0.12, PASS[0] - HN);
+    for (const [ax, az, bx, bz] of [[LX0, PASS[0], HX, PASS[0]], [LX0, PASS[1], pwx, PASS[1]], [pwx, PASS[1], pwx, HN], [HX, PASS[0], HX, HN], [HX, HN, A[0], HN]])
+      span(SGLASS, ax, az, bx, bz, 0.1, 3.1, 0.03);
+    for (let x = LX0 - 2; x > HX + 0.5; x -= 2.5) box(FRAME, x, 1.6, PASS[0], 0.1, 3.0, 0.1);
+    for (let x = LX0 - 2; x > pwx + 0.5; x -= 2.5) box(FRAME, x, 1.6, PASS[1], 0.1, 3.0, 0.1);
+    for (const [x, z] of [[pwx, PASS[1]], [pwx, HN], [HX, PASS[0]], [HX, HN], [A[0], HN]]) box(FRAME, x, 1.6, z, 0.12, 3.0, 0.12);
+    box(FRAME, (pwx + LX0) / 2, 3.2, zp, LX0 - pwx, 0.3, pw + 0.3);
+    box(FRAME, (HX + pwx) / 2, 3.2, (PASS[0] + HN) / 2, pwx - HX + 0.3, 0.3, PASS[0] - HN + 0.3);
+    // (v4) the ceilings, lit, and light strips
+    box(CEIL0(), (pwx + LX0) / 2, 3.03, zp, LX0 - pwx, 0.04, pw - 0.1); box(LAMP0(), (pwx + LX0) / 2, 3.0, zp, LX0 - pwx - 1.0, 0.03, 0.25);
+    box(CEIL0(), (HX + pwx) / 2, 3.03, (PASS[0] + HN) / 2, pwx - HX - 0.1, 0.04, PASS[0] - HN - 0.1);
+    for (const x of [HX + 1.4, pwx - 1.2]) box(LAMP0(), x, 3.0, (PASS[0] + HN) / 2, 0.25, 0.03, PASS[0] - HN - 1.2);
+    // the west elevator: a glass shaft in the hall's south-west corner; its doors face east, down the passage below and onto
+    // the upper landing above
+    const ex0 = HX + 0.1, ex1 = ex0 + 2.6, ez1 = PASS[0] - 0.2, ez0 = ez1 - 2.6;
     for (const [x, z] of [[ex0, ez0], [ex0, ez1], [ex1, ez0], [ex1, ez1]]) box(FRAME, x, (PLAT + 3.4) / 2, z, 0.15, PLAT + 3.4, 0.15);
     box(SGLASS, ex0, (PLAT + 3.2) / 2, (ez0 + ez1) / 2, 0.03, PLAT + 3.2, 2.6); box(SGLASS, (ex0 + ex1) / 2, (PLAT + 3.2) / 2, ez0, 2.6, PLAT + 3.2, 0.03);
     box(SGLASS, (ex0 + ex1) / 2, (PLAT + 3.2) / 2, ez1, 2.6, PLAT + 3.2, 0.03); box(SGLASS, ex1, (3.4 + PLAT - 0.2) / 2, (ez0 + ez1) / 2, 0.03, PLAT - 3.6, 2.6);
     box(FRAME, (ex0 + ex1) / 2, PLAT + 3.5, (ez0 + ez1) / 2, 3.0, 0.3, 3.0);
     box(mat("elevator-car", 0x9ea3a6, { roughness: 0.5, metalness: 0.2 }), (ex0 + ex1) / 2, PLAT + 1.2, (ez0 + ez1) / 2, 2.0, 2.4, 2.0);
-    box(FLOOR, ex1 + 0.4, PLAT - 0.15, (ez0 + ez1) / 2, 0.9, 0.3, 2.6);   // the sill across to the platform
-    // the west stair, a U beside the platform's south end: up north from the passage's west end (lane A, next to the
-    // platform) to a landing, then back south (lane B, outside A) to a landing at platform level, north of the elevator,
-    // that crosses to the platform
+    // (v6) its doors, east, below and above: brushed-steel leaves in a frame, glass either side and over them, a lit sign over
+    // each door (the access symbol, "Elevator", where it goes) and a call button beside it (up below, down above)
+    { const DOOR = mat("elevator-door", 0xb9bec2, { roughness: 0.3, metalness: 0.6 }), FR = FRAME0(), BTN = mat("call-button", 0xfff3e0, { roughness: 0.4, emissive: 0xfff3e0, emissiveIntensity: 1.0 });
+      const zc = (ez0 + ez1) / 2, dw = 1.1, dh = 2.2, xf = ex1 + 0.02;
+      const elevSign = (to) => lit(sign(1.4, 0.4, (x, W, H) => {
+        x.fillStyle = "#1c1f22"; x.fillRect(0, 0, W, H);
+        const sz = H * 0.7, ys = H * 0.15, cx = H * 0.15 + sz / 2;      // the access symbol, white on blue
+        x.fillStyle = "#1f5fae"; x.fillRect(H * 0.15, ys, sz, sz); x.strokeStyle = "#fff"; x.fillStyle = "#fff"; x.lineWidth = sz * 0.07; x.lineCap = "round";
+        x.beginPath(); x.arc(cx - sz * 0.05, ys + sz * 0.17, sz * 0.07, 0, 7); x.fill();
+        x.beginPath(); x.moveTo(cx - sz * 0.08, ys + sz * 0.3); x.lineTo(cx - sz * 0.05, ys + sz * 0.58); x.lineTo(cx + sz * 0.17, ys + sz * 0.58); x.lineTo(cx + sz * 0.27, ys + sz * 0.8); x.stroke();
+        x.beginPath(); x.moveTo(cx - sz * 0.07, ys + sz * 0.42); x.lineTo(cx + sz * 0.12, ys + sz * 0.42); x.stroke();
+        x.beginPath(); x.arc(cx - sz * 0.07, ys + sz * 0.64, sz * 0.2, -1.1, 3.6); x.stroke();
+        x.fillStyle = "#fff"; x.textBaseline = "middle"; font(x, H * 0.36); x.fillText("Elevator", H * 1.05, H * 0.38);
+        font(x, H * 0.2, "normal"); x.fillStyle = "#d8dde0"; x.fillText(to, H * 1.05, H * 0.74);
+      }), 0.55);
+      for (const [y0, top, to] of [[0.12, 3.4, "to Loop-bound trains"], [PLAT, PLAT + 3.2, "to Division St"]]) {
+        box(DOOR, xf, y0 + dh / 2, zc - dw / 4, 0.04, dh, dw / 2 - 0.01); box(DOOR, xf, y0 + dh / 2, zc + dw / 4, 0.04, dh, dw / 2 - 0.01);
+        box(FR, xf + 0.02, y0 + dh + 0.05, zc, 0.06, 0.1, dw + 0.2); for (const d of [-1, 1]) box(FR, xf + 0.02, y0 + dh / 2, zc + d * (dw / 2 + 0.05), 0.06, dh, 0.1);
+        for (const d of [-1, 1]) box(SGLASS, ex1, (y0 + top) / 2, zc + d * (dw / 2 + 0.1 + (1.3 - dw / 2 - 0.1) / 2), 0.03, top - y0, 1.3 - dw / 2 - 0.1);
+        box(SGLASS, ex1, (y0 + dh + 0.1 + top) / 2, zc, 0.03, top - y0 - dh - 0.1, dw + 0.2);
+        signs.push([elevSign(to), 1.4, 0.4, xf + 0.06, y0 + dh + 0.42, zc, Math.PI / 2]);
+        const bz = zc + dw / 2 + 0.35;                                  // the call button's plate, on the glass beside the door
+        box(CHROME0(), xf + 0.02, y0 + 1.05, bz, 0.02, 0.3, 0.13); box(BTN, xf + 0.035, y0 + 1.07, bz, 0.01, 0.06, 0.06);
+      }
+    }
+    // the west stair, a U: up north from the hall (lane A, next to the platform) to a mid landing, then back south (lane B,
+    // outside A) to the upper landing, which crosses to the platform's south end and to the elevator's door
     const STEP = mat("stair-tread", 0x8d8a85, { roughness: 0.8 });
-    const n1 = 19, n2 = 19, rise = PLAT / (n1 + n2), run = 0.28, A = [pwx - 2.4, pwx - 0.2], B = [pwx - 4.8, pwx - 2.6];
-    const am = (A[0] + A[1]) / 2, bm = (B[0] + B[1]) / 2, sw = 2.2, L1 = n1 * run, zl = PASS[1] - L1;   // zl: the mid landing's south edge
-    for (let k = 0; k < n1; k++) box(STEP, am, rise * (k + 0.5), PASS[1] - run * (k + 0.5), sw, rise, run);
+    const n1 = 19, n2 = 19, rise = PLAT / (n1 + n2), run = 0.28;
+    const am = (A[0] + A[1]) / 2, bm = (B[0] + B[1]) / 2, sw = 2.2, L1 = n1 * run, zl = HN - L1;   // zl: the mid landing's south edge
+    for (let k = 0; k < n1; k++) box(STEP, am, rise * (k + 0.5), HN - run * (k + 0.5), sw, rise, run);
     box(STEP, (B[0] + A[1]) / 2, rise * n1 - 0.1, zl - 0.9, A[1] - B[0], 0.2, 1.8);
     for (let k = 0; k < n2; k++) box(STEP, bm, rise * (n1 + k + 0.5), zl + run * (k + 0.5), sw, rise, run);
-    box(STEP, bm, PLAT - 0.15, (PASS[1] + ez0) / 2, sw, 0.3, ez0 - PASS[1]);                          // the top landing over lane B
-    box(STEP, (A[0] + pwx + 0.25) / 2, PLAT - 0.15, (ez0 - 0.05 + PASS[1] - 1.8) / 2, pwx + 0.25 - A[0], 0.3, ez0 - 0.05 - PASS[1] + 1.8);   // and across to the platform
-    { const ang = Math.atan2(rise * n1, L1);   // the steel soffit under each flight, posts under the landings
-      box(STEEL, am, rise * n1 / 2 - 0.25, (PASS[1] + zl) / 2, sw, 0.2, Math.hypot(L1, rise * n1), 0, ang);
-      box(STEEL, bm, rise * n1 * 1.5 - 0.25, (PASS[1] + zl) / 2, sw, 0.2, Math.hypot(L1, rise * n2), 0, -ang);
-      for (const x of [B[0] + 0.15, A[1] - 0.15]) box(STEEL, x, rise * n1 / 2, zl - 1.65, 0.25, rise * n1, 0.25);
-      box(STEEL, B[0] + 0.15, PLAT / 2, PASS[1] + 0.15, 0.25, PLAT, 0.25);
-      for (const [x, a] of [[A[1], ang], [B[1] - 0.1, ang], [B[0], -ang]]) {   // mesh and a handrail on the flights' open sides
-        const yc = (a > 0 ? rise * n1 / 2 : rise * n1 * 1.5);
-        box(RAILM, x, yc + 1.0, (PASS[1] + zl) / 2, 0.05, 0.05, Math.hypot(L1, rise * n1), 0, a);
-        box(MESH, x, yc + 0.5, (PASS[1] + zl) / 2, 0.02, 1.0, Math.hypot(L1, rise * n1), 0, a);
-      }
-      span(MESH, B[0], zl - 1.8, A[1], zl - 1.8, rise * n1, rise * n1 + 1.05, 0.02);   // the mid landing's north edge
-      span(MESH, B[0], PASS[1], B[0], ez0, PLAT, PLAT + 1.05, 0.02); span(MESH, B[0], ez0, B[1], ez0, PLAT, PLAT + 1.05, 0.02);
-      span(MESH, A[0], PASS[1] - 1.8, pwx + 0.25, PASS[1] - 1.8, PLAT, PLAT + 1.05, 0.02);
-      // a canopy over the whole stair, on posts at its outer corners
-      box(ROOF, (B[0] + pwx) / 2, PLAT + 3.15, (ez1 + zl - 1.8) / 2, pwx - B[0] + 0.6, 0.12, ez1 - zl + 2.1);
-      for (const z of [ez1, zl - 1.8]) box(STEEL, B[0] - 0.15, (PLAT + 3.1) / 2, z, 0.15, PLAT + 3.1, 0.15); }
+    const UZ0 = PASS[0] - 0.4, UZ1 = HN - 1.8;                // the upper landing: z -12.4..-21.4, from the elevator's door to the platform
+    const xe = at(sAtZ(UZ1), -(PIN + PW)).x - 0.02;             // (v7) to just short of the platform's outer edge, where it is furthest west,
+    box(STEP, (ex1 + xe) / 2, PLAT - 0.15, (UZ0 + UZ1) / 2, xe - ex1, 0.3, UZ0 - UZ1);   // then a strip along the edge itself
+    along(STEP, sAtZ(UZ0), sAtZ(UZ1), -(PIN + PW + 0.15), PLAT - 0.3, PLAT, 0.3);
+    box(STEP, (B[0] + ex1) / 2, PLAT - 0.15, (HN + ez0) / 2, ex1 - B[0], 0.3, ez0 - HN);   // and over lane B's top, north of the shaft
+    { const ang = Math.atan2(rise * n1, L1), zm = (HN + zl) / 2;   // the steel soffit under each flight, posts under the landings
+      box(STEEL, am, rise * n1 / 2 - 0.25, zm, sw - 0.04, 0.2, Math.hypot(L1, rise * n1), 0, ang);
+      box(STEEL, bm, rise * n1 * 1.5 - 0.25, zm, sw - 0.04, 0.2, Math.hypot(L1, rise * n2), 0, -ang);
+      for (const x of [B[0] + 0.15, A[1] - 0.15]) box(STEEL, x, (rise * n1 - 0.2) / 2, zl - 1.65, 0.25, rise * n1 - 0.2, 0.25);   // (v7: up to its underside; v5-v6 poked through it)
+      for (const [x, z] of [[B[0] + 0.15, ez0 - 0.2], [B[1] + 0.1, UZ1 + 0.15], [pwx, UZ1 + 0.15], [pwx, UZ0 - 0.15]]) box(STEEL, x, (PLAT - 0.3) / 2, z, 0.2, PLAT - 0.3, 0.2);
+      // the railings (v6: open steel pickets, not v1-v5's glass panels): a handrail at 1.05 m, a bottom rail, posts every
+      // 1.5 m and pickets 0.12 m apart; on both sides of each flight, the mid landing's north edge, the upper landing's
+      // open edges. picket(a, b): from [x, z, y] to [x, z, y] (y: the stair's pitch line or the landing's floor)
+      for (const x of [A[0] - 0.04, A[1] + 0.04]) picket([x, HN, 0], [x, zl, rise * n1]);   // (v7: 4 cm outside the treads; v6 ran through them)
+      for (const x of [B[0] - 0.04, B[1] + 0.04]) picket([x, zl, rise * n1], [x, HN, PLAT]);
+      picket([B[0], zl - 1.8, rise * n1], [A[1], zl - 1.8, rise * n1]);   // the mid landing's north edge
+      for (const [ax, az, bx, bz] of [[B[0], HN, B[0], ez0], [ex1, UZ0, xe, UZ0], [A[0], UZ1, pwx + 0.25, UZ1]])
+        picket([ax, az, PLAT], [bx, bz, PLAT]);   // the upper landing's open edges
+      // a canopy over the whole stair and the upper landing, lit underneath, on posts at its outer corners
+      const cz0 = PASS[0] - 0.2, cz1 = zl - 1.8;
+      box(ROOF, (B[0] + pwx) / 2, PLAT + 3.15, (cz0 + cz1) / 2, pwx - B[0] + 0.6, 0.12, cz0 - cz1 + 0.3);
+      box(SOFFIT, (B[0] + pwx) / 2, PLAT + 3.08, (cz0 + cz1) / 2, pwx - B[0] + 0.5, 0.02, cz0 - cz1 + 0.2);
+      for (const z of [ez0 - 0.3, cz1]) box(STEEL, B[0] - 0.15, (PLAT + 3.1) / 2, z, 0.15, PLAT + 3.1, 0.15); }   // (v7: the south one off the elevator's corner post)
     // a rider in the west elevator
-    person(P.wheelchairUser ? P.wheelchairUser(5) : P.crowd(5), (ex0 + ex1) / 2, (ez0 + ez1) / 2, Math.PI / 2, PLAT);
+    person(P.wheelchairUser ? P.wheelchairUser(5) : P.crowd(5), (ex0 + ex1) / 2, (ez0 + ez1) / 2, Math.PI / 2, PLAT, "wheelchair");
   }
 
   // ---------------------------------------------------------------- the tower and its ground floor
@@ -616,20 +788,43 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     const W = LX1 - LX0, D = LZ0 - LZ1;
     // the ground floor: floor, ceiling slab, back and side walls, the walls between the three uses
     box(FLOOR2, (LX0 + LX1) / 2, 0.05, (LZ0 + LZ1) / 2, W, 0.1, D);
-    box(CONC, (LX0 + LX1) / 2, GF - 0.25, (LZ0 + LZ1) / 2 - 0.2, W, 0.5, D - 0.4);
+    box(CONC, (LX0 + LX1) / 2, GF - 0.25, (LZ0 + LZ1) / 2, W - 0.8, 0.5, D - 0.8);   // (v7: inside the outer walls; v1-v6 flush with them: flicker)
     box(BRICK, (LX0 + LX1) / 2, GF / 2, LZ1 + 0.2, W, GF, 0.4);
     box(BRICK, LX1 - 0.2, GF / 2, (LZ0 + LZ1) / 2, 0.4, GF, D);
     box(BRICK, LX0 + 0.2, GF / 2, (-42 + LZ1) / 2, 0.4, GF, -42 - LZ1);   // the west wall behind the station
-    const XS = 4.0, XL = 12.0;                       // the station house | the tenants' lobby | the library
-    for (const x of [XS, XL]) box(INTW, x, GF / 2, (LZ0 + LZ1) / 2, 0.3, GF - 0.5, D - 0.8);
-    box(INTW, (LX0 + XS) / 2, GF / 2, -42, XS - LX0, GF, 0.3);           // the station's back wall
-    box(INTW, (XS + XL) / 2, GF / 2, -24, XL - XS, GF, 0.3);             // the lobby's back wall (the core behind)
+    // v8 (Steven, 2026-12-12: the library entrance "should also be visible from the station house and cafe area"): the
+    // library beside the station house, the tenants' lobby at the east end (v1-v7: station, lobby, library)
+    const XS = 4.0, XL = 28.2;                       // the station house | the library | the tenants' lobby
+    box(INTW, XL, (GF - 0.4) / 2, (LZ0 + LZ1) / 2, 0.3, GF - 0.6, D - 0.8);   // (v7: floor to slab; v1-v6 stood 25 cm off the floor)
+    // between the station house and the library: glass, but for the coffee bar's back wall (z -14.7..-22.1); in its front
+    // part, by Division St, glass doors from the station house's unpaid side into the library's entrance hall
+    { const MULLI = mat("mullion", 0x3a3d40), WZ0 = -14.7, WZ1 = -22.1, DZ0 = -12.6, DZ1 = -14.4, gh = GF - 0.5;
+      box(INTW, XS, (gh + 0.1) / 2, (WZ0 + WZ1) / 2, 0.3, gh - 0.1, WZ0 - WZ1);
+      box(SGLASS0(), XS, gh / 2, (LZ0 - 0.1 + DZ0) / 2, 0.03, gh, LZ0 - 0.1 - DZ0); box(SGLASS0(), XS, gh / 2, (DZ1 + WZ0) / 2, 0.03, gh, DZ1 - WZ0);
+      box(SGLASS0(), XS, (2.4 + gh) / 2, (DZ0 + DZ1) / 2, 0.03, gh - 2.4, DZ0 - DZ1);
+      box(SGLASS0(), XS, gh / 2, (WZ1 + LZ1 + 0.4) / 2, 0.03, gh, WZ1 - LZ1 - 0.4);
+      for (const z of [DZ0, DZ1]) box(MULLI, XS, 1.25, z, 0.12, 2.3, 0.12); box(MULLI, XS, 2.45, (DZ0 + DZ1) / 2, 0.12, 0.1, DZ0 - DZ1);
+      for (let z = WZ1 - 1.5; z > LZ1 + 1; z -= 1.5) box(MULLI, XS, gh / 2, z, 0.08, gh, 0.08);
+      box(MULLI, XS, gh / 2, LZ0 - 0.6, 0.08, gh, 0.08);
+      const inner = lit(sign(1.6, 0.4, (x, W, H) => { x.fillStyle = "#1f2a44"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; x.textAlign = "center"; x.textBaseline = "middle"; font(x, H * 0.42); x.fillText("Library", W / 2, H * 0.52); }), 0.4);
+      signs.push([inner, 1.6, 0.4, XS - 0.03, 2.75, (DZ0 + DZ1) / 2, -Math.PI / 2], [inner, 1.6, 0.4, XS + 0.03, 2.75, (DZ0 + DZ1) / 2, Math.PI / 2]); }
+    box(INTW, (LX0 + 0.4 + XS) / 2, (GF - 0.4) / 2, -42, XS - LX0 - 0.4, GF - 0.6, 0.3);   // the station's back wall (v7: floor to slab, inside the west wall)
+    box(INTW, (XL + LX1 - 0.4) / 2, (GF - 0.4) / 2, -24, LX1 - 0.4 - XL, GF - 0.6, 0.3);   // the lobby's back wall (the core behind)
     // the Division St front: piers, glass, and a band over the first floor
-    for (const x of [LX0 + 0.3, XS, XL, LX1 - 0.3]) box(STONE, x, GF / 2, zF + 0.1, 0.8, GF, 0.6);
+    for (const x of [LX0 + 0.3, XS, XL, LX1 - 0.3]) box(STONE, x, (GF + 0.1) / 2, zF + 0.1, 0.8, GF - 0.1, 0.6);
     box(STONE, (LX0 + LX1) / 2, GF + 0.3, zF + 0.1, W, 0.6, 0.6);
     // station house front: glass, mullions every 1.5 m, a door at x -3.5..0.5 (v2: in the unpaid east part), the CTA sign band
-    box(SHOPG, (LX0 + XS) / 2, GF / 2, zF - 0.1, XS - LX0 - 0.8, GF, 0.03);
-    for (let x = LX0 + 1.8; x < XS - 0.6; x += 1.5) box(MULL, x, GF / 2, zF, 0.08, GF, 0.15);
+    // (v4: the doorway open, x -3.5..0.5 below the transom at 2.6 m, its leaves slid aside behind the glass; v3's glass ran
+    // across it)
+    const D0 = -3.5, D1 = 0.5, G0 = LX0 + 0.4, G1 = XS - 0.4;
+    box(SHOPG, (G0 + D0) / 2, GF / 2, zF - 0.1, D0 - G0, GF, 0.03); box(SHOPG, (D1 + G1) / 2, GF / 2, zF - 0.1, G1 - D1, GF, 0.03);
+    box(SHOPG, (D0 + D1) / 2, (2.6 + GF) / 2, zF - 0.1, D1 - D0, GF - 2.6, 0.03);
+    for (const [x, d] of [[D0 - 1.0, -1], [D1 + 1.0, 1]]) { box(SHOPG, x, 1.3, zF - 0.25, 2.0, 2.5, 0.03); box(MULL, x + d * 0.95, 1.3, zF - 0.25, 0.08, 2.5, 0.08); }
+    for (let x = LX0 + 1.8; x < XS - 0.6; x += 1.5) {
+      if (x > D0 + 0.05 && x < D1 - 0.05) box(MULL, x, (2.6 + GF) / 2, zF, 0.08, GF - 2.6, 0.15);
+      else box(MULL, x, GF / 2, zF, 0.08, GF, 0.15);
+    }
+    for (const x of [D0, D1]) box(MULL, x, 1.35, zF, 0.12, 2.5, 0.18);   // the jambs
     box(MULL, (LX0 + XS) / 2, 2.6, zF, XS - LX0 - 0.8, 0.12, 0.18);
     box(MULL, -1.5, 2.9, zF + 0.8, 5.0, 0.15, 1.6);                        // a canopy over its door
     const ctaSign = sign(9.0, 1.0, (x, W, H) => {
@@ -641,36 +836,131 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
       x.fillStyle = "#fff"; font(x, H * 0.13); x.fillText("Brown Line", H * 1.1, H * 0.825); x.fillText("Purple Line", H * 1.1 + W * 0.29, H * 0.825);
     });
     signs.push([ctaSign, 9.0, 1.0, (LX0 + XS) / 2, 5.1, zF + 0.12, 0]);
-    // a blade sign at the corner, to be seen down Division both ways and from under the el
-    box(MULL, LX0 + 0.3, 4.2, zF + 0.9, 0.12, 2.6, 1.2);
-    const blade = sign(1.1, 2.4, (x, W, H) => {
-      x.fillStyle = "#2b2d2f"; x.fillRect(0, 0, W, H); x.fillStyle = "#00a1de"; x.beginPath(); x.arc(W / 2, W * 0.55, W * 0.38, 0, 7); x.fill();
-      x.fillStyle = "#fff"; font(x, W * 0.32); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("cta", W / 2, W * 0.57);
-      x.save(); x.translate(W / 2, H * 0.68); x.rotate(-Math.PI / 2); font(x, W * 0.3); x.fillText("Division", 0, 0); x.restore();
-      x.fillStyle = "#62361b"; x.fillRect(0, H - W * 0.18, W / 2, W * 0.18); x.fillStyle = "#522398"; x.fillRect(W / 2, H - W * 0.18, W / 2, W * 0.18);
-    });
-    signs.push([blade, 1.1, 2.4, LX0 + 0.38, 4.2, zF + 0.9, Math.PI / 2], [blade, 1.1, 2.4, LX0 + 0.22, 4.2, zF + 0.9, -Math.PI / 2]);
+    // a blade sign at the corner, to be seen down Division both ways and from under the el. v5, after CTA's: a slim dark
+    // aluminum cabinet lit from within, 0.9 x 3.0 m, on two arms off the corner pier 3.0-6.0 m up; the CTA mark at its
+    // head, "Division" reading top to bottom, the Brown and Purple Line bars, and the access symbol (the station is
+    // step-free); the same on both faces
+    const BX = LX0 + 0.3, BW = 0.9, BH = 3.0, BY = 4.5, BZ = zF + 0.65 + BW / 2;
+    box(MULL, BX, BY, BZ, 0.16, BH + 0.08, BW + 0.08);
+    box(mat("blade-edge", 0x8f9499, { roughness: 0.4, metalness: 0.5 }), BX, BY, BZ, 0.12, BH + 0.12, BW + 0.12);
+    for (const y of [BY + BH / 2 - 0.35, BY - BH / 2 + 0.35]) box(MULL, BX, y, (zF + BZ - BW / 2) / 2, 0.06, 0.08, BZ - BW / 2 - zF);
+    const blade = lit(sign(BW, BH, (x, W, H) => {
+      x.fillStyle = "#1c1f22"; x.fillRect(0, 0, W, H);
+      x.strokeStyle = "#3a3f44"; x.lineWidth = W * 0.02; x.strokeRect(W * 0.04, W * 0.04, W * 0.92, H - W * 0.08);
+      x.fillStyle = "#00a1de"; x.beginPath(); x.arc(W / 2, W * 0.5, W * 0.33, 0, 7); x.fill();
+      x.fillStyle = "#fff"; font(x, W * 0.27); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("cta", W / 2, W * 0.52);
+      x.fillStyle = "#ffffff"; x.fillRect(W * 0.18, W * 0.98, W * 0.64, W * 0.012);
+      const room = H - W * 1.85; font(x, W * 0.4); const fs = W * 0.4 * Math.min(1, room * 0.9 / x.measureText("Division").width);   // the name, as big as fits
+      x.save(); x.translate(W * 0.5, W * 1.07 + room / 2); x.rotate(Math.PI / 2); font(x, fs); x.fillText("Division", 0, 0); x.restore();
+      const yb = H - W * 0.68;
+      x.fillStyle = "#62361b"; x.fillRect(W * 0.14, yb, W * 0.34, W * 0.11); x.fillStyle = "#522398"; x.fillRect(W * 0.52, yb, W * 0.34, W * 0.11);
+      const ys = H - W * 0.46, sz = W * 0.32, cx = W / 2;           // the access symbol, white on blue
+      x.fillStyle = "#1f5fae"; x.fillRect(cx - sz / 2, ys, sz, sz); x.strokeStyle = "#fff"; x.fillStyle = "#fff"; x.lineWidth = sz * 0.07; x.lineCap = "round";
+      x.beginPath(); x.arc(cx - sz * 0.05, ys + sz * 0.17, sz * 0.07, 0, 7); x.fill();
+      x.beginPath(); x.moveTo(cx - sz * 0.08, ys + sz * 0.3); x.lineTo(cx - sz * 0.05, ys + sz * 0.58); x.lineTo(cx + sz * 0.17, ys + sz * 0.58); x.lineTo(cx + sz * 0.27, ys + sz * 0.8); x.stroke();
+      x.beginPath(); x.moveTo(cx - sz * 0.07, ys + sz * 0.42); x.lineTo(cx + sz * 0.12, ys + sz * 0.42); x.stroke();
+      x.beginPath(); x.arc(cx - sz * 0.07, ys + sz * 0.64, sz * 0.2, -1.1, 3.6); x.stroke();
+    }), 0.55);
+    signs.push([blade, BW, BH, BX + 0.095, BY, BZ, Math.PI / 2], [blade, BW, BH, BX - 0.095, BY, BZ, -Math.PI / 2]);
     // the west wall by the el: glass on both floors where the station is (the passage's door, the elevator lobby)
-    box(SGLASS0(), LX0 + 0.02, GF / 2 + 1.8, (LZ0 - 42) / 2, 0.03, GF + 3.6, -42 - LZ0);
-    for (let zz = LZ0 - 1.5; zz > -42; zz -= 1.5) box(MULL, LX0 - 0.05, (GF + 3.6) / 2, zz, 0.15, GF + 3.6, 0.08);
+    // (v4: open below 3.35 m where the passage meets it, z -13.4..-17.4; v3's glass ran unbroken across the passage's end)
+    const WH = GF + 3.6, OT = 3.35;
+    box(SGLASS0(), LX0 + 0.02, WH / 2, (LZ0 + PASS[0]) / 2, 0.03, WH, PASS[0] - LZ0);
+    box(SGLASS0(), LX0 + 0.02, WH / 2, (PASS[1] - 42) / 2, 0.03, WH, PASS[1] + 42);
+    box(SGLASS0(), LX0 + 0.02, (OT + WH) / 2, (PASS[0] + PASS[1]) / 2, 0.03, WH - OT, PASS[0] - PASS[1]);
+    box(MULL, LX0 - 0.05, OT, (PASS[0] + PASS[1]) / 2, 0.15, 0.15, PASS[0] - PASS[1]);
+    for (let zz = LZ0 - 1.5; zz > -42; zz -= 1.5) {
+      if (zz < PASS[0] + 0.1 && zz > PASS[1] - 0.1) box(MULL, LX0 - 0.05, (OT + WH) / 2, zz, 0.15, WH - OT, 0.08);
+      else box(MULL, LX0 - 0.05, WH / 2, zz, 0.15, WH, 0.08);
+    }
     // inside the station house: the coffee shop, Ventra machines, the kiosk, the fare gates; the paid side's stair and lift
     const COUNTER = mat("coffee-counter", 0x6b4a32, { roughness: 0.7 }), VENTRA = mat("ventra", 0x1f6fa8, { roughness: 0.6 });
-    const GATE = mat("fare-gate", 0x9aa0a4, { roughness: 0.5, metalness: 0.2 });
-    box(COUNTER, 2.4, 0.55, -18.5, 1.0, 1.1, 7.0);  box(STONE, 2.3, 1.12, -18.5, 1.2, 0.05, 7.2);   // the coffee counter, along the east wall
-    box(COUNTER, 3.7, 1.0, -18.5, 0.2, 2.0, 7.0);                                                   // the back bar
-    const menu = sign(4.0, 1.0, (x, W, H) => { x.fillStyle = "#1d1f1e"; x.fillRect(0, 0, W, H); x.fillStyle = "#f2e6c9"; font(x, H * 0.42); x.textBaseline = "middle"; x.fillText("COFFEE", W * 0.06, H * 0.32); font(x, H * 0.16, "normal"); x.fillText("espresso  ·  drip  ·  tea  ·  pastries", W * 0.06, H * 0.75); });
-    signs.push([menu, 4.0, 1.0, 3.75, 3.2, -18.5, -Math.PI / 2]);
-    signs.push([menu, 3.0, 0.75, -0.5, 3.6, zF - 0.2, 0]);          // the same, in the Division window, seen from the street
-    for (const [tx, tz] of [[-2.4, -14.8], [1.2, -25.5], [-2.0, -30.0]]) {
+    const GATE = mat("fare-gate", 0xa7adb1, { roughness: 0.35, metalness: 0.55 }), DARK = mat("fixture-dark", 0x25282b, { roughness: 0.6, metalness: 0.2 });
+    const SLAT = mat("coffee-slat", 0x8a5f3c, { roughness: 0.7 }), TEAL = mat("coffee-teal", 0x15a3bb, { roughness: 0.6 });
+    const CHROME = mat("coffee-steel", 0xc4c8cb, { roughness: 0.3, metalness: 0.6 }), CUP = mat("cup", 0xf1eee8, { roughness: 0.6 });
+    const LIT = (name, color, k = 1.0) => mat(name, color, { roughness: 0.5, emissive: color, emissiveIntensity: k });
+    // v5: the coffee bar, refined, as the same stand as Chicago/Halsted's (teal band, its menu and prices): the counter along
+    // the east wall (x 1.4..2.3, z -15.0..-21.6), wood slats over a dark kick, a teal band, a pale stone top; on it the
+    // register and a glass pastry case; a 0.9 m aisle behind it, then the back bar on the wall (x 3.2..3.85) with the
+    // espresso machine, two grinders, the drip brewer and its airpots, shelves of cups, and the menu over it; three
+    // pendant lamps over the counter
+    const CZ0 = -15.0, CZ1 = -21.6, CL = CZ0 - CZ1, CM = (CZ0 + CZ1) / 2;
+    box(DARK, 1.9, 0.06, CM, 0.8, 0.12, CL - 0.1); box(COUNTER, 1.88, 0.55, CM, 0.84, 0.86, CL);
+    for (let z = CZ0 - 0.08; z > CZ1 + 0.05; z -= 0.13) box(SLAT, 1.45, 0.54, z, 0.04, 0.8, 0.07);
+    box(TEAL, 1.44, 1.0, CM, 0.03, 0.1, CL); box(STONE, 1.86, 1.08, CM, 1.08, 0.05, CL + 0.1);
+    box(DARK, 1.9, 1.17, -16.0, 0.06, 0.12, 0.06); box(DARK, 1.88, 1.28, -16.0, 0.02, 0.2, 0.28, 0, 0, 0.35); box(DARK, 1.92, 1.115, -16.0, 0.16, 0.02, 0.16);   // the register, a screen on a stand
+    box(CHROME, 1.85, 1.13, -20.5, 0.75, 0.06, 1.7); box(glass("pastry-glass", 0xdfeef0, 0.25), 1.85, 1.35, -20.5, 0.72, 0.44, 1.66);   // the pastry case
+    box(CHROME, 1.85, 1.33, -20.5, 0.68, 0.02, 1.6);
+    const PASTRY = [0xc8873e, 0xe0b46a, 0x8a4f2a, 0xd9a05b];
+    for (let k = 0; k < 10; k++) box(mat(`pastry-${k % 4}`, PASTRY[k % 4], { roughness: 0.8 }), 1.68 + (k % 2) * 0.3, k < 6 ? 1.2 : 1.38, -21.15 + (k % 5) * 0.32, 0.2, 0.07, 0.18);
+    for (const z of [-17.4, -17.55]) for (let n = 0; n < 4; n++) box(CUP, 1.75, 1.15 + n * 0.1, z, 0.09, 0.1, 0.09);   // cup stacks
+    box(COUNTER, 3.52, 0.45, CM, 0.62, 0.9, CL); box(STONE, 3.5, 0.92, CM, 0.7, 0.04, CL + 0.05);                   // the back bar
+    box(CHROME, 3.45, 1.2, -17.0, 0.5, 0.52, 0.95); box(DARK, 3.19, 1.24, -17.0, 0.02, 0.3, 0.85);                 // the espresso machine
+    for (const z of [-16.75, -17.25]) { box(CHROME, 3.15, 1.02, z, 0.1, 0.08, 0.1); box(DARK, 3.05, 1.0, z, 0.16, 0.03, 0.04); }
+    for (let k = 0; k < 4; k++) box(CUP, 3.42 + (k % 2) * 0.12, 1.5, -16.75 - Math.floor(k / 2) * 0.4, 0.09, 0.09, 0.09);
+    for (const z of [-15.8, -16.2]) { box(DARK, 3.5, 1.12, z, 0.28, 0.38, 0.22); box(glass("hopper", 0x5b3a26, 0.6), 3.5, 1.42, z, 0.2, 0.22, 0.18); }   // two grinders
+    box(CHROME, 3.5, 1.22, -18.4, 0.42, 0.56, 0.42); for (const z of [-19.0, -19.35, -19.7]) box(CHROME, 3.45, 1.12, z, 0.2, 0.36, 0.2);   // the brewer, airpots
+    for (const y of [1.75, 2.15]) { box(COUNTER, 3.72, y, CM, 0.26, 0.04, CL); for (let z = CZ0 - 0.4; z > CZ1 + 0.3; z -= 0.45) box(CUP, 3.72, y + 0.07, z, 0.1, 0.1, 0.1); }
+    const pend = [], shade = [], glow = [];
+    for (const z of [-16.2, -18.3, -20.4]) { box(DARK, 1.86, (GF - 0.55 + 2.75) / 2, z, 0.015, GF - 0.55 - 2.75, 0.015); pend.push(mtx(1.86, 2.62, z)); glow.push(mtx(1.86, 2.48, z)); }
+    instanced(new THREE.CylinderGeometry(0.07, 0.22, 0.26, 18, 1, true), mat("pendant", 0x15a3bb, { roughness: 0.5, side: THREE.DoubleSide }), pend);
+    instanced(new THREE.CylinderGeometry(0.2, 0.2, 0.01, 18), LAMP0(), glow);
+    // the menu: Chicago/Halsted's board (assets/chicago-halsted-station.js), its items and prices
+    const menu = lit(sign(2.4, 0.9, (c, W, H) => {
+      const u = W / 1024;
+      c.fillStyle = "#1d2a2e"; c.fillRect(0, 0, W, H); c.fillStyle = "#15a3bb"; c.fillRect(0, 0, W, 14 * u);
+      c.fillStyle = "#f3ecdf"; c.textBaseline = "middle"; c.font = `700 ${84 * u}px Helvetica, Arial, sans-serif`; c.fillText("Coffee", 48 * u, 104 * u);
+      c.font = `500 ${40 * u}px Helvetica, Arial, sans-serif`;
+      [["Drip", "2.50"], ["Latte", "4.25"], ["Cold brew", "4.00"], ["Pastries", "3.50"]].forEach(([w, pr], k) => {
+        const x = (48 + (k % 2) * 480) * u, y = (222 + Math.floor(k / 2) * 76) * u; c.textAlign = "left"; c.fillText(w, x, y); c.textAlign = "right"; c.fillText(pr, x + 420 * u, y); });
+    }), 0.35);
+    signs.push([menu, 2.4, 0.9, 3.8, 3.05, CM, -Math.PI / 2]);
+    signs.push([menu, 1.2, 0.45, 1.65, 3.6, zF - 0.2, 0]);          // the same, in the Division window, seen from the street (v7: between two mullions)
+    for (const [tx, tz] of [[-1.8, -34.5], [1.2, -28.5], [-2.0, -30.0]]) {   // (v4: v3's first table stood in the doorway, at -2.4, -14.8)
       box(CONC, tx, 0.37, tz, 0.08, 0.74, 0.08); box(COUNTER, tx, 0.75, tz, 0.8, 0.04, 0.8);
       for (const d of [-0.6, 0.6]) box(COUNTER, tx + d, 0.23, tz, 0.4, 0.46, 0.4);
     }
-    for (const vz of [-21.0, -22.2]) { box(VENTRA, 3.4, 0.9, vz, 0.5, 1.8, 0.9); }
+    // the two Ventra vending machines on the east wall north of the coffee bar, facing west (v4: moved from behind its
+    // counter). v5, refined: a charcoal cabinet on a plinth, a lit blue header with the name, a recessed face with the lit
+    // touch screen, a card reader, card and cash slots and a tray, under a small hood
+    const vFace = lit(sign(0.8, 1.3, (x, W, H) => {
+      x.fillStyle = "#30353a"; x.fillRect(0, 0, W, H); x.fillStyle = "#1a1d20"; x.fillRect(W * 0.1, H * 0.04, W * 0.8, H * 0.38);
+      x.fillStyle = "#0b3f6b"; x.fillRect(W * 0.125, H * 0.06, W * 0.75, H * 0.34); x.fillStyle = "#fff"; font(x, H * 0.04); x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText("Welcome", W / 2, H * 0.11);
+      ["Buy a Ventra card", "Add value", "Buy a pass"].forEach((t, k) => { x.fillStyle = "#5fc1e8"; x.fillRect(W * 0.2, H * (0.16 + k * 0.075), W * 0.6, H * 0.058); x.fillStyle = "#0b3f6b"; font(x, H * 0.024); x.fillText(t, W / 2, H * (0.19 + k * 0.075)); });
+      x.fillStyle = "#d9dee2"; font(x, H * 0.028, "normal"); x.textAlign = "center"; x.textBaseline = "middle";
+      x.fillText("Tap card here", W * 0.3, H * 0.5); x.fillStyle = "#0e0f10"; x.fillRect(W * 0.16, H * 0.53, W * 0.28, H * 0.1);
+      x.strokeStyle = "#5fc1e8"; x.lineWidth = W * 0.012; x.beginPath(); x.arc(W * 0.3, H * 0.58, W * 0.07, 0, 7); x.stroke();
+      x.fillStyle = "#d9dee2"; x.fillText("Cards", W * 0.7, H * 0.5); x.fillText("Cash", W * 0.7, H * 0.64);
+      x.fillStyle = "#0e0f10"; x.fillRect(W * 0.58, H * 0.54, W * 0.24, H * 0.02); x.fillRect(W * 0.58, H * 0.68, W * 0.24, H * 0.025);
+      x.fillStyle = "#0e0f10"; x.fillRect(W * 0.62, H * 0.76, W * 0.16, H * 0.04); x.fillRect(W * 0.25, H * 0.82, W * 0.5, H * 0.1);
+    }), 0.3);   // (v7: the screen drawn in, the face lit a little; v5-v6 had a screen plane and a tray box on it)
+    const vHead = lit(sign(0.95, 0.26, (x, W, H) => { x.fillStyle = "#1f6fa8"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; font(x, H * 0.55); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("Ventra", W / 2, H * 0.52); }), 0.5);
+    for (const vz of [-24.0, -25.2]) {
+      box(DARK, 3.55, 0.15, vz, 0.56, 0.1, 0.96); box(mat("ventra-body", 0x3b4046, { roughness: 0.55, metalness: 0.25 }), 3.55, 1.1, vz, 0.55, 1.8, 0.95);   // (v7: on its plinth)
+      box(VENTRA, 3.51, 2.03, vz, 0.58, 0.26, 0.97); box(DARK, 3.24, 1.82, vz, 0.12, 0.04, 0.9);   // the header, the hood
+      signs.push([vFace, 0.8, 1.3, 3.26, 1.05, vz, -Math.PI / 2], [vHead, 0.95, 0.26, 3.195, 2.03, vz, -Math.PI / 2]);
+    }
     // v2: the fare line runs north-south at x -4.6, so the paid side is the house's west strip (x -11.4..-4.6), along the el,
-    // with the passage's door (west wall, z -13.4..-17.4), the elevator and the stair to the second floor all at its south end
-    box(GATE, -3.3, 0.6, -25.0, 1.6, 1.2, 2.0);                                                       // the customer assistant's kiosk
-    for (let k = 0; k < 6; k++) box(GATE, -4.6, 0.5, -14.3 - k * 1.15, 1.7, 1.0, 0.28);               // turnstile cabinets
-    box(GATE, -4.6, 0.5, -21.9, 1.7, 1.0, 0.28); box(GLASSG(), -4.6, 0.8, -21.0, 0.03, 0.9, 1.4);     // the wide gate
+    // with the passage's door (west wall), the elevator and the stair to the second floor all at its south end. v5, refined
+    // after CTA's turnstiles: brushed-steel cabinets with a dark top, a lit Ventra reader at each one's entry (east) end, a
+    // turnstile arm across each lane 0.9 m up, a green arrow and a red X at each end; the wide gate a swinging glass leaf
+    // with its own reader post
+    box(GATE, -3.3, 0.6, -25.0, 1.6, 1.2, 2.0); box(DARK, -3.3, 1.23, -25.0, 1.7, 0.06, 2.1);          // the customer assistant's kiosk
+    const READER = LIT("ventra-reader", 0x5fc1e8, 0.9), GO = LIT("lamp-go", 0x3ddc84, 1.2), STOP = LIT("lamp-stop", 0xe0393e, 1.0), ARM = CHROME;
+    const cabs = [0, 1, 2, 3, 4, 5].map((k) => -14.3 - k * 1.15).concat([-21.9]);
+    cabs.forEach((cz, k) => {
+      box(GATE, -4.6, 0.47, cz, 1.7, 0.94, 0.24); box(DARK, -4.6, 0.97, cz, 1.74, 0.06, 0.3);
+      box(DARK, -3.95, 1.07, cz, 0.26, 0.1, 0.22, 0, 0, -0.35); box(READER, -3.93, 1.124, cz, 0.2, 0.012, 0.17, 0, 0, -0.35);   // the reader, tilted up toward the rider coming from the east (v6: v5 tilted it west)
+      box(GO, -3.74, 0.82, cz, 0.02, 0.07, 0.07); box(STOP, -5.46, 0.82, cz, 0.02, 0.07, 0.07);
+      if (k < 5) {                                                     // the turnstile into the lane to its north
+        box(DARK, -4.45, 0.9, cz - 0.16, 0.16, 0.16, 0.1);
+        box(ARM, -4.45, 0.9, cz - 0.16 - 0.36, 0.045, 0.045, 0.62);
+        box(ARM, -4.45, 0.683, cz - 0.285, 0.045, 0.045, 0.5, 0, -1.047);   // and one of its other two arms, down into the lane
+      }
+    });
+    box(GLASSG(), -4.75, 0.8, -21.0, 0.03, 0.9, 1.35); box(DARK, -4.75, 1.27, -21.0, 0.05, 0.04, 1.35);   // the wide gate's leaf
+    box(GATE, -3.7, 0.55, -20.35, 0.12, 1.1, 0.12); box(READER, -3.7, 1.12, -20.35, 0.16, 0.012, 0.14);   // its reader post
     box(VENTRA, -4.6, 2.6, -18.1, 0.1, 0.4, 8.5);                                                    // the fare line's header
     box(SGLASS0(), -4.6, GF / 2, -32.05, 0.03, GF, 19.9); box(SGLASS0(), -4.6, GF / 2, -13.0, 0.03, GF, 2.2);   // the paid side's glass wall
     // the paid side: the stair (x -7.2..-5.0, up northward from z -19) and the elevator (by the west wall) to the
@@ -681,29 +971,46 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     for (const [ex, ez] of [[-11.0, -18.5], [-8.4, -18.5], [-11.0, -21.1], [-8.4, -21.1]]) box(FRAME0(), ex, (PLAT + 3) / 2, ez, 0.12, PLAT + 3, 0.12);
     box(SGLASS0(), -9.7, (PLAT + 3) / 2, -21.1, 2.6, PLAT + 3, 0.03); box(SGLASS0(), -8.4, (PLAT + 3) / 2, -19.8, 0.03, PLAT + 3, 2.6);
     box(FLOOR2, (LX0 - 3.2) / 2, PLAT - 0.2, (LZ0 - 42) / 2, -3.2 - LX0, 0.4, LZ0 + 42);   // the second-floor lobby (paid), at platform level
+    // (v4) the station house's ceiling, lit (the sky light leaves faces turned down black), less the paid side's stair well
+    // (x -7.3..-4.6, z -18.9..-31.4), with light panels in rows
+    for (const [x0, x1, z0, z1] of [[-4.6, XS - 0.15, LZ0 - 0.1, -41.85], [LX0 + 0.15, -7.3, LZ0 - 0.1, -41.85], [-7.3, -4.6, LZ0 - 0.1, -18.9], [-7.3, -4.6, -31.4, -41.85]])
+      box(CEIL0(), (x0 + x1) / 2, GF - 0.53, (z0 + z1) / 2, x1 - x0, 0.04, z0 - z1);
+    for (let z = -14.5; z > -41; z -= 3.2) for (const x of [-2.6, 0.4, -9.8]) if (x > -5 || z > -18 || z < -32) box(LAMP0(), x, GF - 0.56, z, 0.3, 0.03, 2.2);
+    // (v8) the library's ceiling (over its front, the mezzanine's underside over its back) and the lobby's, lit
+    box(CEIL0(), (XS + XL) / 2, GF - 0.53, (LZ0 - 0.1 - 35.9) / 2, XL - XS - 0.3, 0.04, LZ0 - 0.1 + 35.9);
+    box(CEIL0(), (XS + XL) / 2, 3.43, -46, XL - XS - 0.9, 0.04, 19.8);
+    box(CEIL0(), (XL + LX1) / 2, GF - 0.53, (LZ0 - 24) / 2 - 0.05, LX1 - XL - 0.6, 0.04, LZ0 - 24 - 0.3);
+    for (let z = -14.5; z > -35; z -= 3.2) for (let x = XS + 3; x < XL - 1; x += 4) box(LAMP0(), x, GF - 0.56, z, 0.3, 0.03, 2.2);
+    for (let z = -38.5; z > -55; z -= 3.2) for (let x = XS + 3; x < XL - 1; x += 4) box(LAMP0(), x, 3.4, z, 0.3, 0.03, 2.2);
     box(SGLASS0(), (LX0 - 3.2) / 2, GF + PF / 2, LZ0 - 0.1, -3.2 - LX0, PF, 0.03);   // the lobby's Division side
-    // the tenants' lobby: a stone surround, a glass door, a canopy, the address
-    box(SHOPG, (XS + XL) / 2, 2.0, zF - 0.1, XL - XS - 0.8, 4.0, 0.03);
-    box(STONE, (XS + XL) / 2, (GF + 4.0) / 2, zF + 0.05, XL - XS - 0.8, GF - 4.0, 0.5);
-    for (const x of [6.4, 8.0, 9.6]) box(MULL, x, 2.0, zF, 0.08, 4.0, 0.12);
-    box(MULL, (XS + XL) / 2, 4.25, zF + 1.1, XL - XS - 1.0, 0.25, 2.2);
+    // the tenants' lobby (v8: at the east end): a stone surround, a glass door, a canopy, the address
+    const TL = (XL + LX1) / 2, TW2 = LX1 - XL;
+    box(SHOPG, TL, 2.0, zF - 0.1, TW2 - 0.8, 4.0, 0.03);
+    box(STONE, TL, (GF + 4.0) / 2, zF + 0.05, TW2 - 0.8, GF - 4.0, 0.5);
+    for (const d of [-1.6, 0, 1.6]) box(MULL, TL + d, 2.0, zF, 0.08, 4.0, 0.12);
+    box(MULL, TL, 4.25, zF + 1.1, TW2 - 1.0, 0.25, 2.2);
     const addr = sign(5.0, 0.6, (x, W, H) => { x.fillStyle = "#cfc7b4"; x.fillRect(0, 0, W, H); x.fillStyle = "#2a2a2a"; font(x, H * 0.6, "300"); x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("310 W DIVISION", W / 2, H / 2); });
-    signs.push([addr, 5.0, 0.6, (XS + XL) / 2, 5.2, zF + 0.31, 0]);
-    box(INTW, (XS + XL) / 2, 1.0, -21, 3.0, 2.0, 0.6);   // the lobby desk
-    // the library: double-height glass between timber fins, the entrance in its middle, the sign over it
-    box(SHOPG, (XL + LX1) / 2, GF / 2, zF - 0.1, LX1 - XL - 0.8, GF, 0.03);
-    for (let x = XL + 1.4; x < LX1 - 0.6; x += 1.2) box(CPLB, x, GF / 2, zF + 0.15, 0.12, GF, 0.45);
-    box(MULL, 26.0, 3.2, zF + 1.25, 6.5, 0.15, 2.4);
+    signs.push([addr, 5.0, 0.6, TL, 5.2, zF + 0.31, 0]);
+    box(INTW, TL, 1.05, -21, 3.0, 1.9, 0.6);   // the lobby desk
+    // the library (v8: beside the station house): double-height glass between timber fins, the entrance at its west end
+    // (x 6.6..9.4, by the station's door; v1-v7 in its middle), the sign over the glass; inside the entrance, its hall
+    // meets the glass doors from the station house
+    const LD0 = 6.6, LD1 = 9.4;
+    box(SHOPG, (XS + 0.4 + LD0) / 2, GF / 2, zF - 0.1, LD0 - XS - 0.4, GF, 0.03); box(SHOPG, (LD1 + XL - 0.4) / 2, GF / 2, zF - 0.1, XL - 0.4 - LD1, GF, 0.03);
+    box(SHOPG, (LD0 + LD1) / 2, (3.0 + GF) / 2, zF - 0.1, LD1 - LD0, GF - 3.0, 0.03);
+    for (let x = XS + 1.4; x < XL - 0.6; x += 1.2) if (x < LD0 - 0.1 || x > LD1 + 0.1) box(CPLB, x, GF / 2, zF + 0.15, 0.12, GF, 0.45); else box(CPLB, x, (3.0 + GF) / 2, zF + 0.15, 0.12, GF - 3.0, 0.45);
+    for (const x of [LD0, LD1]) box(MULL, x, 1.55, zF, 0.12, 2.9, 0.18);
+    box(MULL, (LD0 + LD1) / 2, 3.2, zF + 1.25, 4.6, 0.15, 2.4);
     const cpl = sign(10.0, 1.2, (x, W, H) => {
       x.fillStyle = "#1f2a44"; x.fillRect(0, 0, W, H); x.fillStyle = "#fff"; x.textBaseline = "middle";
       font(x, H * 0.36); x.fillText("Chicago Public Library", H * 0.3, H * 0.33); font(x, H * 0.3, "normal"); x.fillText("Near North Branch", H * 0.3, H * 0.74);
       x.fillStyle = "#d22630"; x.fillRect(W - H * 0.55, H * 0.2, H * 0.06, H * 0.6); x.fillRect(W - H * 0.42, H * 0.2, H * 0.06, H * 0.6); x.fillRect(W - H * 0.29, H * 0.2, H * 0.06, H * 0.6);
     });
-    signs.push([cpl, 10.0, 1.2, (XL + LX1) / 2 + 1, 5.6, zF + 0.42, 0]);
+    signs.push([cpl, 10.0, 1.2, (XS + XL) / 2 + 1, 5.6, zF + 0.42, 0]);
     // inside the library: shelves and tables, a stair to the reading rooms over the entrance
-    for (let k = 0; k < 5; k++) box(CPLB, 15.5 + k * 4.2, 0.8, -36, 0.5, 1.6, 9.0);
-    for (const [tx, tz] of [[17, -19], [23, -19], [31, -19], [31, -26]]) { box(CPLB, tx, 0.75, tz, 2.4, 0.06, 1.2); box(CONC, tx, 0.37, tz, 0.15, 0.74, 0.15); }
-    box(CONC, (XL + LX1) / 2, 3.6, -46, LX1 - XL - 0.6, 0.3, 20);   // the mezzanine over the stacks' back half
+    for (let k = 0; k < 5; k++) box(CPLB, XS + 3.5 + k * 4.2, 0.8, -36, 0.5, 1.6, 9.0);
+    for (const [tx, tz] of [[12, -19], [18, -19], [24, -19], [24, -26]]) { box(CPLB, tx, 0.75, tz, 2.4, 0.06, 1.2); box(CONC, tx, 0.37, tz, 0.15, 0.74, 0.15); }
+    box(CONC, (XS + XL) / 2, 3.6, -46, XL - XS - 0.6, 0.3, 20);   // the mezzanine over the stacks' back half
     // the podium above the first floor: terracotta with punched windows on every face
     const H1 = H2 - GF - PF;   // floors 3-4 on the whole lot; floor 2 less the station's glazed lobby (x < -3.2, z > -42)
     box(BRICK, (LX0 + LX1) / 2, GF + PF + H1 / 2, (LZ0 + LZ1) / 2, W, H1, D);
@@ -807,9 +1114,12 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     }
     for (const [x, z] of [[TX0 + 2.5, TZ0 - 2.5], [TX1 - 2.5, TZ0 - 2.5], [TX0 + 2.5, TZ1 + 2.5], [TX1 - 2.5, TZ1 + 2.5]]) box(CROWN, x, TOP + 3.6, z, 0.25, 4.8, 0.25);
     // people at the doors and in the coffee shop
-    person(P.crowd(23), -1.5, zF + 2.2, Math.PI);
+    person(P.crowd(23), -6.5, zF + 3.9, Math.PI);   // (v4: at the curb; v3's stood in the doorway)
     person(P.crowd(64), 1.0, -18.6, Math.PI / 2);
   }
+  function CEIL0() { return mat("ceiling", 0xe4e1da, { roughness: 0.9, emissive: 0xe4e1da, emissiveIntensity: 0.32 }); }
+  function LAMP0() { return mat("light-panel", 0xffffff, { roughness: 0.4, emissive: 0xfff3e0, emissiveIntensity: 1.0 }); }
+  function CHROME0() { return mat("coffee-steel", 0xc4c8cb, { roughness: 0.3, metalness: 0.6 }); }
   function SGLASS0() { return glass("station-glass", 0xb7ccd2, 0.3); }
   function FRAME0() { return mat("station-frame", 0x2c3034, { roughness: 0.6, metalness: 0.15 }); }
   function GLASSG() { return glass("station-glass", 0xb7ccd2, 0.3); }
@@ -818,8 +1128,8 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
   if (street) {
     const CURB = mat("curb", 0xd0ccc2, { roughness: 0.9 }), ZEBRA = mat("crosswalk", 0xeeeeea, { roughness: 0.8 });
     const XW = -62, XE = 37;
-    box(SIDEWALK, (XW + XE) / 2, 0.075, -9.55, XE - XW, 0.15, 4.7);            // Division's north sidewalk, lot line to curb
-    box(SIDEWALK, (XW + 4 + XE) / 2, 0.075, 8.5, XE - XW - 4, 0.15, 4.6);      // the south sidewalk
+    box(SIDEWALK, (XW + XE) / 2, 0.075, -9.625, XE - XW, 0.15, 4.55);          // Division's north sidewalk, lot line to curb (v7: to the curb's back, not under it)
+    box(SIDEWALK, (XW + 4 + XE) / 2, 0.075, 8.575, XE - XW - 4, 0.15, 4.45);   // the south sidewalk
     box(CURB, (XW + XE) / 2, 0.08, -7.25, XE - XW, 0.16, 0.2); box(CURB, (XW + 4 + XE) / 2, 0.08, 6.25, XE - XW - 4, 0.16, 0.2);
     box(SIDEWALK, -45.8, 0.075, 25.5, 4.0, 0.15, 29);                            // Orleans St's east sidewalk, south of Division
     for (let k = 0; k < 8; k++) box(ZEBRA, -45.8, 0.02, -6.2 + k * 1.6, 3.6, 0.03, 0.6, 0);   // across Division, Orleans' east leg
@@ -827,13 +1137,77 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     if (station) for (let k = 0; k < 8; k++) box(ZEBRA, -16.5, 0.02, -6.2 + k * 1.6, 3.6, 0.03, 0.6);   // across Division at the station (under the el)
   }
   if (trees) {
+    // v8 (Steven, 2026-12-12: "refine the landscaping"): the street trees in planted pits, not grates. Honeylocusts (light,
+    // fine leaves) and lindens (darker), alternating, the city's usual parkway trees (ASSUMED): a trunk forking into three
+    // limbs, a crown of five lobes; each in a 3.0 x 1.4 m pit along the curb, mulched, with groundcover clumps and a few
+    // perennials (purple and yellow) inside a low steel hoop edge. Corten planters with shrubs either side of the CTA's and
+    // the library's doors, and planted beds beside the south stairs' pads. Seeded, no randomness.
     const BARK = mat("bark", 0x5a4636, { roughness: 1 }), LEAF = mat("leaves", 0x5d7a3a, { roughness: 1, flatShading: true });
-    const spots = [[-0.8, -8.4], [13.5, -8.4], [19.5, -8.4], [33.5, -8.4], [-38, -8.4], [-6, 7.4], [10, 7.4], [26, 7.4]];
-    const tr = [], cr = [];
-    spots.forEach(([x, z], k) => { const h = 7 + ((k * 37) % 5) * 0.6; tr.push(mtx(x, h * 0.3, z, 0, 1, h * 0.6, 1)); cr.push(mtx(x, h * 0.72, z, k, 3.0 + (k % 3) * 0.4, h * 0.36, 3.0 + (k % 2) * 0.5)); box(mat("tree-grate", 0x3b3d3f, { roughness: 0.8 }), x, 0.155, z, 1.5, 0.01, 1.5); });
-    instanced(new THREE.CylinderGeometry(0.14, 0.2, 1, 7), BARK, tr);
-    instanced(new THREE.IcosahedronGeometry(1, 1), LEAF, cr);
+    const LEAF2 = mat("leaves-light", 0x7f9a48, { roughness: 1, flatShading: true }), SOIL = mat("mulch", 0x4b3a2c, { roughness: 1 });
+    const GC = mat("groundcover", 0x4d6a33, { roughness: 1, flatShading: true }), SHRUB = mat("shrub", 0x3c5a2c, { roughness: 1, flatShading: true });
+    const FL1 = mat("flower-purple", 0x7b5aa6, { roughness: 0.9 }), FL2 = mat("flower-yellow", 0xd9b43a, { roughness: 0.9 });
+    const HOOP = mat("tree-hoop", 0x2a2d30, { roughness: 0.6, metalness: 0.3 }), CORTEN = mat("planter-corten", 0x7a4a2c, { roughness: 0.8 });
+    const rnd = (k) => { const v = Math.sin(k * 127.1 + 311.7) * 43758.5453; return v - Math.floor(v); };
+    const spots = [[-0.8, -8.15], [25.6, -8.15], [37.5, -8.15], [-38, -8.15],   // (v8: none in front of the library's sign or the tenants' door; v7: nearer the curb)
+      [-6, 7.4], [10, 7.4], [26, 7.4]];
+    const tr = [], limbs = [], lobes = [[], []], gc = [], fl = [[], []], shrubs = [];
+    const tilted = (x, y, z, len, tilt, yaw, sx = 1) => { tmp.position.set(x, y, z); tmp.rotation.set(0, yaw, tilt, "YXZ"); tmp.scale.set(sx, len, sx); tmp.updateMatrix(); return tmp.matrix.clone(); };
+    spots.forEach(([x, z], k) => {
+      const h = 7.5 + rnd(k) * 2.5, fork = 0.15 + h * 0.32, sp = k % 2;            // height; where the trunk forks; species
+      tr.push(mtx(x, 0.15 + (fork - 0.15) / 2, z, 0, 1, fork - 0.15, 1));
+      for (let j = 0; j < 3; j++) {                                                 // three limbs, leaning out
+        const yaw = j * 2.094 + rnd(k + j) , a = 0.45 + rnd(k * 3 + j) * 0.2, len = h * 0.28;
+        const dx = -Math.sin(a) * Math.cos(yaw), dz = Math.sin(a) * Math.sin(yaw), dy = Math.cos(a);
+        limbs.push(tilted(x + dx * len / 2, fork + dy * len / 2, z + dz * len / 2, len, a, yaw, 0.6));
+      }
+      const cy = fork + h * 0.3, R = sp ? 2.0 : 2.4;                                 // the crown: four lobes round a top one
+      for (let j = 0; j < 4; j++) { const t = j * 1.571 + rnd(k + 9) ; lobes[sp].push(mtx(x + Math.cos(t) * R * 0.55, cy + (rnd(k * 7 + j) - 0.5) * 0.6, z + Math.sin(t) * R * 0.55, t, R * 0.8, R * 0.62, R * 0.8)); }
+      lobes[sp].push(mtx(x, cy + R * 0.5, z, k, R * 0.75, R * 0.6, R * 0.75));
+      // the pit: mulch 1 cm proud of the sidewalk, groundcover, perennials, a hoop edge (0.45 m) round it
+      const PX = 1.5, PZ = 0.7;
+      box(SOIL, x, 0.155, z, PX * 2, 0.03, PZ * 2);
+      for (let j = 0; j < 7; j++) { const gx = x + (rnd(k * 11 + j) - 0.5) * (PX * 2 - 0.5), gz = z + (rnd(k * 13 + j) - 0.5) * (PZ * 2 - 0.4);
+        if (Math.hypot(gx - x, gz - z) > 0.35) gc.push(mtx(gx, 0.2, gz, j, 0.34, 0.16, 0.3)); }
+      for (let j = 0; j < 6; j++) { const gx = x + (rnd(k * 17 + j) - 0.5) * (PX * 2 - 0.6), gz = z + (rnd(k * 19 + j) - 0.5) * (PZ * 2 - 0.5);
+        if (Math.hypot(gx - x, gz - z) > 0.35) fl[j % 2].push(mtx(gx, 0.36, gz, 0, 0.07, 0.07, 0.07)); }
+      for (const [ax, az, bx, bz] of [[x - PX, z - PZ, x + PX, z - PZ], [x - PX, z + PZ, x + PX, z + PZ], [x - PX, z - PZ, x - PX, z + PZ], [x + PX, z - PZ, x + PX, z + PZ]]) span(HOOP, ax, az, bx, bz, 0.41, 0.45, 0.025);
+      for (const [px, pz] of [[x - PX, z - PZ], [x + PX, z - PZ], [x - PX, z + PZ], [x + PX, z + PZ], [x, z - PZ], [x, z + PZ]]) box(HOOP, px, 0.3, pz, 0.025, 0.3, 0.025);
+    });
+    // corten planters with shrubs, against the glass either side of the CTA's door and the library's
+    if (tower) for (const px of [-8.2, 2.4, 5.3, 10.7]) {
+      box(CORTEN, px, 0.45, zF + 0.55, 1.2, 0.6, 0.7); box(SOIL, px, 0.76, zF + 0.55, 1.1, 0.02, 0.6);
+      for (let j = 0; j < 3; j++) shrubs.push(mtx(px - 0.35 + j * 0.35, 1.0 + rnd(px + j) * 0.1, zF + 0.55, j, 0.32, 0.3 + rnd(px * 3 + j) * 0.08, 0.3));
+    }
+    // beds beside the south stairs' pads (outside their fences, from the sidewalk to the stairs' feet): mulch and shrubs
+    if (station) for (const side of [1, -1]) {
+      const s0 = sAtZ(10.9), s1 = sAtZ(P_S), F = at((s0 + s1) / 2, side * 10.75), ry = Math.atan2(-F.tz, F.tx);
+      box(SOIL, F.x, 0.155, F.z, s0 - s1, 0.03, 1.6, ry);
+      for (let j = 0; j < 6; j++) { const Q = at(s1 + (s0 - s1) * (j + 0.5) / 6, side * (10.45 + (j % 2) * 0.6)); shrubs.push(mtx(Q.x, 0.45, Q.z, j, 0.5, 0.42 + rnd(j + side) * 0.1, 0.5)); }
+    }
+    instanced(new THREE.CylinderGeometry(0.13, 0.19, 1, 8), BARK, tr);
+    instanced(new THREE.CylinderGeometry(0.09, 0.13, 1, 6), BARK, limbs);
+    instanced(new THREE.IcosahedronGeometry(1, 1), LEAF, lobes[0]); instanced(new THREE.IcosahedronGeometry(1, 1), LEAF2, lobes[1]);
+    instanced(new THREE.IcosahedronGeometry(1, 0), GC, gc); instanced(new THREE.IcosahedronGeometry(1, 0), SHRUB, shrubs);
+    instanced(new THREE.IcosahedronGeometry(1, 0), FL1, fl[0]); instanced(new THREE.IcosahedronGeometry(1, 0), FL2, fl[1]);
   }
+
+  // ---------------------------------------------------------------- the walkthrough's people (v7, option `walkthrough`)
+  // More people, standing (assets/people.js has no walk cycle), seeded, for brag-output/2026-12-11-division-orleans's
+  // walkthrough (which builds the film with ?walkthrough): on the sidewalks, in the coffee shop, at the Ventra machines
+  // and the gates' paid side, at the west elevator, on the platform. [kind (null: anyone), seed, x, z, facing, y]
+  if (walkthrough) for (const [kind, seed, x, z, ry, y = null] of [
+    [null, 31, -40.5, -10.6, Math.PI / 2], ["commuter", 4, 9.0, -9.6, -Math.PI / 2], [null, 52, 14.5, -9.2, Math.PI], ["student", 8, -8.0, 9.4, 0], [null, 77, -6.6, 8.4, -0.3],
+    ["nurse", 12, 0.9, -20.0, Math.PI / 2], [null, 45, 2.7, -24.1, Math.PI / 2], ["dress", 6, 0.6, -28.5, Math.PI / 2], [null, 93, -2.0, -30.8, 0],
+    ["commuter", 19, -7.6, -21.0, -Math.PI / 2], ["parent", 22, -30.4, -13.4, -Math.PI / 2],
+    ["student", 27, -27.75, -23.5, Math.PI / 2, PLAT], ["elder", 3, -27.85, -27.8, Math.PI / 2 - 0.5, PLAT], [null, 61, -28.6, -52.0, Math.PI / 2, PLAT], ["parent", 14, -28.6, -58.0, Math.PI, PLAT],
+  ]) person(kind ? P.person(kind, seed) : P.crowd(seed), x, z, ry, y, kind === "parent" ? "stroller" : "standing");
+
+  // ---------------------------------------------------------------- what the linter checks (v7)
+  // tools/scene-lint.mjs reads userData.lintArea off any object in the scene: a box in the object's own frame, where to
+  // start the floors' walk (seeds: the sidewalk, the station house, both platforms) and the people. Here: the station,
+  // the tower's ground floor, the passage, hall and stairs, both platforms and the sidewalks.
+  if (station || tower) root.userData.lintArea = { name: "Division/Orleans", min: [-45, -1, -120], max: [40, 20, 30],
+    seeds: [[-1.5, 0.15, -9.5], [-1.0, 0.1, -16.0], [-28.0, PLAT, -40.0], [-17.0, PLAT, -40.0], [-20.0, 0.15, 9.0]], people: lintPeople };
 
   // ---------------------------------------------------------------- merge
   for (const [m, list] of parts) {
