@@ -44,6 +44,13 @@
  *           the streets'). Neighbouring step edges of about the same height are joined into one issue.
  *   --probe "d,lat0,lat1;..." lists the surfaces found along those rows (y; * walkable, ~ sloped, ^ under 1.9 m clear).
  *
+ * Areas off the line: any object in the scene with userData.lintArea = { name, min: [x, y, z], max: [x, y, z], seeds?:
+ * [[x, y, z], ...], people?: [{ position: [x, y, z], kind }] }, all in that object's own frame (it may be moved, not turned),
+ * is checked like a station: its signs, its people, the floors in its box (a grid along x and z, walked from its seeds and
+ * its people) and flicker. --station matches its name too. (assets/division-orleans.js declares one, 2026-12-11.)
+ *   --query q     added to the page's address (index.html?size=...&web&q), e.g. --query walkthrough for the
+ *                 Division/Orleans walkthrough's people
+ *
  * Exits 1 when it finds anything, 0 when the scene is clean.
  */
 import fs from "node:fs";
@@ -57,7 +64,7 @@ const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const EXTRA_ARGS = (process.env.CHROME_ARGS || "").split(" ").filter(Boolean);
 const arg = (name, fallback) => { const i = process.argv.indexOf("--" + name); return i > 0 ? process.argv[i + 1] : fallback; };
-const JSON_OUT = process.argv.includes("--json"), SHOTS = arg("shots", null);
+const JSON_OUT = process.argv.includes("--json"), SHOTS = arg("shots", null), QUERY = arg("query", null);
 const ONLY = (arg("only", "signs,people,floors,sky,flicker")).split(",");
 const opts = { only: ONLY, station: arg("station", null), step: +arg("step", 0.25), minCut: +arg("min-cut", 0.03), minStep: +arg("min-step", 0.01), flickerGap: +arg("flicker-gap", 0.005), flickerMinArea: +arg("flicker-min-area", 0.0025), confirmFlicker: process.argv.includes("--confirm-flicker"), confirmMix: +arg("confirm-mix", 0.05), confirmDistances: [3, 15, 60], probe: arg("probe", null) };
 const T0 = Date.now(), log = (...a) => console.error(...a);
@@ -86,7 +93,7 @@ try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.error("page error:", e.message));
   const size = SHOTS ? "1280x720" : "640x360";
-  await page.goto(`http://127.0.0.1:${server.address().port}/index.html?size=${size}&web`, { waitUntil: "load" });
+  await page.goto(`http://127.0.0.1:${server.address().port}/index.html?size=${size}&web${QUERY ? "&" + QUERY : ""}`, { waitUntil: "load" });
   log("scene-lint: building the scene ...");
   await page.waitForFunction(() => !!window.__cabRide, { timeout: 300000, polling: 1000 });
   log(`scene-lint: built in ${((Date.now() - T0) / 1000).toFixed(0)} s; checking ...`);
@@ -95,7 +102,7 @@ try {
   if (SHOTS) {
     fs.mkdirSync(SHOTS, { recursive: true });
     for (const [n, is] of issues.entries()) {
-      const data = await page.evaluate((c) => { window.__cabRide.view(...c); return document.getElementById("cab").toDataURL("image/jpeg", 0.85); }, is.cam);
+      const data = await page.evaluate((c) => { if (Array.isArray(c)) window.__cabRide.view(...c); else window.__lintShoot(c.from, c.to); return document.getElementById("cab").toDataURL("image/jpeg", 0.85); }, is.cam);
       is.shot = path.join(SHOTS, `${String(n + 1).padStart(3, "0")}-${is.type}.jpg`);
       fs.writeFileSync(is.shot, Buffer.from(data.split(",")[1], "base64"));
     }
@@ -118,9 +125,10 @@ function report(issues, stats, secs) {
   for (const list of groups.values()) {
     const [is, n] = list[0], p = is.at;
     console.log(`${++g}. ${is.type.toUpperCase()}  ${is.station || "(between stations)"}  —  ${is.what}${list.length > 1 ? `  [x${list.length}]` : ""}`);
-    console.log(`   at d ${f(p.d, 1)}, lat ${f(p.lat)}, ${f(p.h)} m above the rail (y ${f(p.y)}); world ${f(p.x)}, ${f(p.y)}, ${f(p.z)}`);
+    console.log(p.local ? `   at ${f(p.local[0])}, ${f(p.local[1])}, ${f(p.local[2])} in ${is.station}'s own frame; world ${f(p.x)}, ${f(p.y)}, ${f(p.z)}`
+      : `   at d ${f(p.d, 1)}, lat ${f(p.lat)}, ${f(p.h)} m above the rail (y ${f(p.y)}); world ${f(p.x)}, ${f(p.y)}, ${f(p.z)}`);
     for (const o of is.objects || []) console.log(`   - ${o}`);
-    if (list.length > 1) console.log(`   and ${list.length - 1} more like it: ${list.slice(1).map(([q]) => `d ${f(q.at.d, 1)} lat ${f(q.at.lat, 1)} (${f(q.amount)})`).join(", ")}`);
+    if (list.length > 1) console.log(`   and ${list.length - 1} more like it: ${list.slice(1).map(([q]) => `${q.at.local ? `x ${f(q.at.local[0], 1)} z ${f(q.at.local[2], 1)}` : `d ${f(q.at.d, 1)} lat ${f(q.at.lat, 1)}`} (${f(q.amount)})`).join(", ")}`);
     if (is.shot) console.log(`   still: ${is.shot}${list.length > 1 ? ` (#${n + 1}; the others are numbered as in --json)` : ""}`);
   }
   if (!issues.length) console.log("No issues found.");
@@ -153,19 +161,52 @@ function lint(opts) {
     const a = at(d), r = new THREE.Vector3().crossVectors(a.tan, new THREE.Vector3(0, 1, 0)).normalize();
     return { d, lat: (p.x - a.p.x) * r.x + (p.z - a.p.z) * r.z, h: p.y - at(d, (p.x - a.p.x) * r.x + (p.z - a.p.z) * r.z, 0).p.y };
   };
-  const where = (p) => { const q = toDL(p); return { d: +q.d.toFixed(2), lat: +q.lat.toFixed(2), h: +q.h.toFixed(2), x: +p.x.toFixed(2), y: +p.y.toFixed(3), z: +p.z.toFixed(2) }; };
+  const where = (p) => {   // (in a declared area: also `local`, the point in the declaring object's frame)
+    const q = toDL(p), A = areaOf(p), out = { d: +q.d.toFixed(2), lat: +q.lat.toFixed(2), h: +q.h.toFixed(2), x: +p.x.toFixed(2), y: +p.y.toFixed(3), z: +p.z.toFixed(2) };
+    if (A) out.local = p.clone().applyMatrix4(A.inv).toArray().map((v) => +v.toFixed(2));
+    return out;
+  };
   const stationOf = (d) => { let b = null; for (const S of STN) if (d >= S.d0 - 40 && d <= S.d1 + 40 && (!b || Math.abs(S.stop - d) < Math.abs(b.stop - d))) b = S; return b; };
   // a camera for view(): `from` and `to` world points -> [d, lat, y, d2, lat2, y2]
-  const cam = (from, to) => { const a = toDL(from), b = toDL(to); return [a.d, a.lat, from.y, b.d, b.lat, to.y].map((v) => +v.toFixed(2)); };
+  // (in a declared area, far off the line, view()'s (d, lat) can't find its way back: there the camera is world points,
+  // { from: [x, y, z], to: [x, y, z] }, drawn by shoot())
+  const cam = (from, to) => {
+    if (areaOf(from) || areaOf(to)) return { from: from.toArray().map((v) => +v.toFixed(2)), to: to.toArray().map((v) => +v.toFixed(2)) };
+    const a = toDL(from), b = toDL(to); return [a.d, a.lat, from.y, b.d, b.lat, to.y].map((v) => +v.toFixed(2));
+  };
+  // a still from world points, as view() draws (daylight, the train hidden, fov 55, the sky dome round the camera), onto the
+  // page's canvas; also for the command line's --shots
+  const shoot = window.__lintShoot = (from, to) => {
+    R.view(stations[0].stop, 0, 5, stations[0].stop + 10, 0, 5);
+    const { renderer, sky, previewCam: pc } = R.debug;
+    pc.fov = 55; pc.near = 0.05; pc.position.set(...from); pc.lookAt(...to); pc.updateProjectionMatrix();
+    if (sky) sky.position.set(from[0], 0, from[2]);
+    renderer.render(scene, pc); document.getElementById("cab").getContext("2d").drawImage(renderer.domElement, 0, 0);
+  };
+  const camPts = (c) => (Array.isArray(c) ? [at(c[0], c[1]).p.setY(c[2]), at(c[3], c[4]).p.setY(c[5])] : [new THREE.Vector3(...c.from), new THREE.Vector3(...c.to)]);
 
-  /* ---- areas of interest, in 32 m cells: the stations and the signs ---- */
+  /* ---- areas off the line that models declare (userData.lintArea, in the object's frame): world boxes ---- */
+  const AREAS = [];
+  scene.traverse((o) => {
+    const A = o.userData.lintArea; if (!A) return;
+    const P = (q) => new THREE.Vector3(...q).applyMatrix4(o.matrixWorld), a = P(A.min), b = P(A.max);
+    AREAS.push({ name: A.name, inv: o.matrixWorld.clone().invert(), x0: Math.min(a.x, b.x), x1: Math.max(a.x, b.x), z0: Math.min(a.z, b.z), z1: Math.max(a.z, b.z),
+      seeds: (A.seeds || []).map(P), people: (A.people || []).map((q) => ({ pos: P(q.position), kind: q.kind })) });
+  });
+  const areasChosen = AREAS.filter(match);
+  const areaOf = (p) => AREAS.find((A) => p.x >= A.x0 - 1 && p.x <= A.x1 + 1 && p.z >= A.z0 - 1 && p.z <= A.z1 + 1);
+  const placeOf = (p) => areaOf(p)?.name ?? stationOf(toDL(p).d)?.name;   // an issue's station, or the area it's in
+
+  /* ---- areas of interest, in 32 m cells: the stations, the declared areas and the signs ---- */
   const CC = 32, ck = (cx, cz) => (cx + 4096) * 8192 + (cz + 4096), interest = new Set();
   const markBox = (x0, z0, x1, z1) => { for (let cx = Math.floor(x0 / CC); cx <= Math.floor(x1 / CC); cx++) for (let cz = Math.floor(z0 / CC); cz <= Math.floor(z1 / CC); cz++) interest.add(ck(cx, cz)); };
   const areaStations = STN.filter(match);
   for (const S of areaStations) for (let d = S.d0; d <= S.d1 + 4; d += 4) for (let lat = -26; lat <= 26; lat += 4) { const p = at(Math.min(d, S.d1), lat).p; markBox(p.x - 2, p.z - 2, p.x + 2, p.z + 2); }
+  for (const A of areasChosen) markBox(A.x0 - 2, A.z0 - 2, A.x1 + 2, A.z1 + 2);
   const signs = [];
   scene.traverseVisible((o) => { if (o.userData.sign) signs.push(o); });
-  const sel = signs.filter((g) => { if (!opts.station) return true; const p = g.getWorldPosition(new THREE.Vector3()), q = toDL(p); return areaStations.some((S) => q.d > S.d0 - 200 && q.d < S.d1 + 200); });
+  const sel = signs.filter((g) => { if (!opts.station) return true; const p = g.getWorldPosition(new THREE.Vector3()), q = toDL(p);
+    return areaStations.some((S) => q.d > S.d0 - 200 && q.d < S.d1 + 200) || areasChosen.some((A) => p.x > A.x0 - 50 && p.x < A.x1 + 50 && p.z > A.z0 - 50 && p.z < A.z1 + 50); });
   if (want("signs")) for (const g of sel) { const p = g.getWorldPosition(new THREE.Vector3()), r = Math.max(g.userData.sign.w, g.userData.sign.h) / 2 + 1; markBox(p.x - r, p.z - r, p.x + r, p.z + r); }
 
   /* ---- the scene's triangles in those areas, in world space, binned in 1 m cells (bigger ones in their 32 m cell) ---- */
@@ -290,7 +331,7 @@ function lint(opts) {
       const c = new THREE.Vector3().setFromMatrixPosition(g.matrixWorld), r = Math.hypot(w, h) / 2 + 0.7;
       const cands = near(c.x - r, c.z - r, c.x + r, c.z + r).filter((i) => owners[TO[i]].sign !== si);
       checked++;
-      const S = stationOf(toDL(c).d), cuts = new Map(), covered = [], found = [];
+      const S = { name: placeOf(c) }, cuts = new Map(), covered = [], found = [];
       faces.forEach((f, fi) => {
         const mw = f.matrixWorld, inv = new THREE.Matrix4().copy(mw).invert(), sc = new THREE.Vector3().setFromMatrixScale(mw).x;
         const n = new THREE.Vector3(0, 0, 1).transformDirection(mw), fc = new THREE.Vector3().setFromMatrixPosition(mw);
@@ -359,6 +400,9 @@ function lint(opts) {
   if (want("people")) {
     const RAD = { standing: 0.3, traveller: 0.5, couple: 0.7, family: 0.8, wheelchair: 0.6, stroller: 0.7, bike: 0.9 };
     const spots = peopleSpots.filter((o) => match(STN[o.station]));
+    for (const A of areasChosen) for (const q of A.people)            // (a declared area's people: station is its name)
+      { const l = q.pos.clone().applyMatrix4(A.inv); spots.push({ kind: q.kind, station: A.name, pos: q.pos, label: `x ${l.x.toFixed(1)}, z ${l.z.toFixed(1)} in its frame` }); }
+    const loc = (o) => o.label ?? `d ${o.d.toFixed(1)}, lat ${o.side.toFixed(2)}`;
     // each person's own vertices (from the merged meshes): those nearest their spot
     const verts = spots.map(() => []);
     for (const m of peopleMeshes) {
@@ -379,7 +423,7 @@ function lint(opts) {
     };
     const inHull = (H, x, z) => H.length > 2 && H.every((a, k) => { const b = H[(k + 1) % H.length]; return (b[0] - a[0]) * (z - a[1]) - (b[1] - a[1]) * (x - a[0]) >= 0; });
     const hulls = verts.map((V) => { const pts = []; for (let i = 0; i < V.length; i += 3) pts.push([V[i], V[i + 2]]); return pts.length > 2 ? hull(pts) : []; });
-    const sname = (o) => STN[o.station].name;
+    const sname = (o) => (typeof o.station === "string" ? o.station : STN[o.station].name);
     // overlaps
     for (let a = 0; a < spots.length; a++) for (let b = a + 1; b < spots.length; b++) {
       const A = spots[a], B = spots[b]; if (A.station !== B.station) continue;
@@ -390,7 +434,7 @@ function lint(opts) {
       const mid = A.pos.clone().lerp(B.pos, 0.5);
       issues.push({ type: "people-overlap", station: sname(A), at: where(mid), amount: +(need - dist).toFixed(2),
         what: `${A.kind} and ${B.kind} ${dist.toFixed(2)} m apart (their radii add to ${need.toFixed(2)} m)${inside ? `; ${inside} vertices of one inside the other's outline` : "; outlines do not overlap"}`,
-        objects: [`${A.kind} at d ${A.d.toFixed(1)}, lat ${A.side.toFixed(2)}`, `${B.kind} at d ${B.d.toFixed(1)}, lat ${B.side.toFixed(2)}`],
+        objects: [`${A.kind} at ${loc(A)}`, `${B.kind} at ${loc(B)}`],
         cam: cam(mid.clone().add(new THREE.Vector3(2.5, 1.4, 2.5)), mid.clone().setY(mid.y + 0.9)) });
     }
     // in a structure, off the floor
@@ -413,7 +457,7 @@ function lint(opts) {
       if (worst) {
         const hp = worst.o.clone().add(new THREE.Vector3(worst.dir[0] * worst.hit.t, 0, worst.dir[1] * worst.hit.t));
         issues.push({ type: "person-in-structure", station: sname(A), at: where(hp), amount: +worst.depth.toFixed(2),
-          what: `${A.kind} (d ${A.d.toFixed(1)}, lat ${A.side.toFixed(2)}) reaches ${(worst.depth * 100).toFixed(0)} cm into something`,
+          what: `${A.kind} (${loc(A)}) reaches ${(worst.depth * 100).toFixed(0)} cm into something`,
           objects: [describe(worst.hit.owner)], cam: cam(p.clone().add(new THREE.Vector3(2.2, 1.5, 2.2)), p.clone().setY(p.y + 0.9)) });
       }
       // the floor under their feet
@@ -421,7 +465,7 @@ function lint(opts) {
       const gap = hit ? 0.3 - hit.t : -Infinity;              // + : floor above their feet (sunk in); - : below (floating)
       if (Math.abs(gap) > 0.03) {
         issues.push({ type: "person-off-floor", station: sname(A), at: where(p), amount: isFinite(gap) ? +gap.toFixed(3) : null,
-          what: `${A.kind} (d ${A.d.toFixed(1)}, lat ${A.side.toFixed(2)}): ${!hit ? "no floor within 2.7 m below their feet" : gap > 0 ? `feet ${(gap * 100).toFixed(1)} cm below the surface they stand on` : `floating ${(-gap * 100).toFixed(1)} cm above the floor`}`,
+          what: `${A.kind} (${loc(A)}): ${!hit ? "no floor within 2.7 m below their feet" : gap > 0 ? `feet ${(gap * 100).toFixed(1)} cm below the surface they stand on` : `floating ${(-gap * 100).toFixed(1)} cm above the floor`}`,
           objects: hit ? [describe(hit.owner)] : [], cam: cam(p.clone().add(new THREE.Vector3(2.2, 1.2, 2.2)), p.clone().setY(p.y + 0.5)) });
       }
     });
@@ -432,14 +476,21 @@ function lint(opts) {
   if (want("floors")) {
     const STEP = opts.step, LAT = 25, CLEAR = 1.9, MAXSTEP = 0.30, MINSTEP = opts.minStep, CURBS = [0.13, 0.15];
     let cols = 0, curbs = 0, walkable = 0;
-    for (const S of areaStations) {
-      const ND = Math.ceil((S.d1 - S.d0) / STEP) + 1, NL = Math.ceil(2 * LAT / STEP) + 1;
+    // each grid: rows u (d along the line, or x), columns v (lat, or z); row(u) -> v -> [x, z]
+    const GRIDS = [
+      ...areaStations.map((S) => ({ name: S.name, S, u0: S.d0, v0: -LAT, ND: Math.ceil((S.d1 - S.d0) / STEP) + 1, NL: Math.ceil(2 * LAT / STEP) + 1, U: "d", V: "lat",
+        row: (u) => { const q = at(u), r = new THREE.Vector3().crossVectors(q.tan, new THREE.Vector3(0, 1, 0)).normalize(); return (v) => [q.p.x + r.x * v, q.p.z + r.z * v]; } })),
+      ...areasChosen.map((A) => ({ name: A.name, A, u0: A.x0, v0: A.z0, ND: Math.ceil((A.x1 - A.x0) / STEP) + 1, NL: Math.ceil((A.z1 - A.z0) / STEP) + 1, U: "x", V: "z",
+        row: (u) => (v) => [u, v] })),
+    ];
+    for (const G of GRIDS) {
+      const S = G.S, ND = G.ND, NL = G.NL;
       // each column: the surfaces with headroom: { y, i (triangle), flat, inst }
       const grid = new Array(ND * NL), pos = new Float64Array(ND * NL * 2);
       for (let a = 0; a < ND; a++) {
-        const d = S.d0 + a * STEP + 0.0137, q = at(d), r = new THREE.Vector3().crossVectors(q.tan, new THREE.Vector3(0, 1, 0)).normalize();
+        const xzAt = G.row(G.u0 + a * STEP + 0.0137);
         for (let b = 0; b < NL; b++) {
-          const lat = -LAT + b * STEP + 0.0137, x = q.p.x + r.x * lat, z = q.p.z + r.z * lat, id = a * NL + b;
+          const [x, z] = xzAt(G.v0 + b * STEP + 0.0137), id = a * NL + b;
           pos[id * 2] = x; pos[id * 2 + 1] = z;
           const hits = [];
           for (const i of near(x, z, x, z)) {
@@ -467,9 +518,11 @@ function lint(opts) {
       const planeY = (i, x, z) => { const j = i * 9, n = triNormal(i); return T[j + 1] - (n[0] * (x - T[j]) + n[2] * (z - T[j + 2])) / n[1]; };
       // walkable: reached from where people stand (and the mezzanine), across neighbours no more than 30 cm apart
       const seeds = [];
-      for (const o of peopleSpots) if (o.station === S.si) seeds.push([o.pos.x, o.pos.y, o.pos.z]);
-      if (S.mezzPlan) for (const [lat, d] of S.mezzPlan.M0) { const p = at(d, lat).p; seeds.push([p.x, S.mezzPlan.Y, p.z]); }
-      { const p = at(S.stop, 0, 1.1).p; seeds.push([p.x, p.y, p.z]); }
+      if (S) {
+        for (const o of peopleSpots) if (o.station === S.si) seeds.push([o.pos.x, o.pos.y, o.pos.z]);
+        if (S.mezzPlan) for (const [lat, d] of S.mezzPlan.M0) { const p = at(d, lat).p; seeds.push([p.x, S.mezzPlan.Y, p.z]); }
+        { const p = at(S.stop, 0, 1.1).p; seeds.push([p.x, p.y, p.z]); }
+      } else for (const p of [...G.A.seeds, ...G.A.people.map((q) => q.pos)]) seeds.push([p.x, p.y, p.z]);
       const queue = [];
       for (const [x, y, z] of seeds) {
         let best = -1, bd = Infinity;
@@ -484,7 +537,7 @@ function lint(opts) {
         for (const n of nbrs(id)) for (const t of grid[n]) if (!t.reach && t.room >= CLEAR && Math.abs(t.y - s.y) <= MAXSTEP + 0.005) { t.reach = true; queue.push([n, t]); }
       }
       walkable += walk;
-      if (opts.probe) {                                        // --probe "d,lat0,lat1;...": the surfaces along those rows (for checking the check)
+      if (opts.probe && S) {                                        // --probe "d,lat0,lat1;...": the surfaces along those rows (for checking the check)
         for (const pr of opts.probe.split(";")) {
         const [pd, l0, l1] = pr.split(",").map(Number), a = Math.round((pd - S.d0) / STEP);
         if (a >= 0 && a < ND) for (let b = 0; b < NL; b++) { const lat = -LAT + b * STEP; if (lat >= l0 && lat <= l1) (stats.probe ||= []).push(`${S.name} d ${(S.d0 + a * STEP).toFixed(2)} lat ${lat.toFixed(2)}: ${grid[a * NL + b].map((t) => `${t.y.toFixed(3)}${t.reach ? "*" : ""}${t.flat ? "" : "~"}${t.room < CLEAR ? "^" : ""}`).join(" ")}`); }
@@ -520,7 +573,7 @@ function lint(opts) {
               }
               if (stair) continue;
               const sg2 = ys < yt ? -1 : 1, ux = (pos[n * 2] - pos[id * 2]) * sg2 / STEP, uz = (pos[n * 2 + 1] - pos[id * 2 + 1]) * sg2 / STEP;   // toward the lower side
-              edges.push({ x: mx, z: mz, y: Math.max(ys, yt), dh, ux, uz, lo: ys < yt ? s : t, hi: ys < yt ? t : s, d: S.d0 + (a + da / 2) * STEP, lat: -LAT + (b + db / 2) * STEP });
+              edges.push({ x: mx, z: mz, y: Math.max(ys, yt), dh, ux, uz, lo: ys < yt ? s : t, hi: ys < yt ? t : s, d: G.u0 + (a + da / 2) * STEP, lat: G.v0 + (b + db / 2) * STEP });
             }
           }
         }
@@ -540,8 +593,8 @@ function lint(opts) {
         if (CURBS.some((k) => Math.abs(med - k) <= 0.007)) { curbs++; continue; }
         const p = new THREE.Vector3(mid.x, mid.y, mid.z), los = new Set(E.map((q) => TO[q.lo.i])), his = new Set(E.map((q) => TO[q.hi.i]));
         const span = Math.max(...E.map((q) => Math.hypot(q.x - E[0].x, q.z - E[0].z)));
-        issues.push({ type: "floor-step", station: S.name, at: where(p), amount: +dhs[Math.floor(dhs.length / 2)].toFixed(3),
-          what: `step of ${(dhs[Math.floor(dhs.length / 2)] * 100).toFixed(1)} cm (${(dhs[0] * 100).toFixed(1)}-${(dhs[dhs.length - 1] * 100).toFixed(1)}) between walking surfaces, along ${(span + STEP).toFixed(2)} m (${E.length} samples), d ${Math.min(...E.map((q) => q.d)).toFixed(1)}-${Math.max(...E.map((q) => q.d)).toFixed(1)}, lat ${Math.min(...E.map((q) => q.lat)).toFixed(2)}-${Math.max(...E.map((q) => q.lat)).toFixed(2)}`,
+        issues.push({ type: "floor-step", station: G.name, at: where(p), amount: +dhs[Math.floor(dhs.length / 2)].toFixed(3),
+          what: `step of ${(dhs[Math.floor(dhs.length / 2)] * 100).toFixed(1)} cm (${(dhs[0] * 100).toFixed(1)}-${(dhs[dhs.length - 1] * 100).toFixed(1)}) between walking surfaces, along ${(span + STEP).toFixed(2)} m (${E.length} samples), ${G.U} ${Math.min(...E.map((q) => q.d)).toFixed(1)}-${Math.max(...E.map((q) => q.d)).toFixed(1)}, ${G.V} ${Math.min(...E.map((q) => q.lat)).toFixed(2)}-${Math.max(...E.map((q) => q.lat)).toFixed(2)}`,
           objects: [`upper: ${[...his].map(describe).join("; ")}`, `lower: ${[...los].map(describe).join("; ")}`],
           cam: cam(p.clone().add(new THREE.Vector3(mid.ux * 2.2 + mid.uz * 0.8, 1.3 - mid.dh, mid.uz * 2.2 - mid.ux * 0.8)), p) });
       }
@@ -560,7 +613,7 @@ function lint(opts) {
   if (want("flicker")) {
     // the pictures for opts.confirmFlicker: view() (daylight, the train hidden), read back small
     const rc = document.createElement("canvas"); rc.width = 320; rc.height = 180; const rx = rc.getContext("2d", { willReadFrequently: true });
-    const render = (from, to) => { R.view(...cam(new THREE.Vector3(...from), new THREE.Vector3(...to))); rx.drawImage(document.getElementById("cab"), 0, 0, 320, 180); return rx.getImageData(0, 0, 320, 180); };
+    const render = (from, to) => { const c = cam(new THREE.Vector3(...from), new THREE.Vector3(...to)); if (Array.isArray(c)) R.view(...c); else shoot(c.from, c.to); rx.drawImage(document.getElementById("cab"), 0, 0, 320, 180); return rx.getImageData(0, 0, 320, 180); };
     const N = new Float64Array(nT * 3), D = new Float64Array(nT);
     for (let i = 0; i < nT; i++) { const n = triNormal(i), j = i * 9; N[i * 3] = n[0]; N[i * 3 + 1] = n[1]; N[i * 3 + 2] = n[2]; D[i] = n[0] * T[j] + n[1] * T[j + 1] + n[2] * T[j + 2]; }
     // the area where triangles i and k overlap, both projected onto i's plane (convex clipping)
@@ -626,7 +679,7 @@ function lint(opts) {
         return { n, mixed: n ? Math.min(toA, n - toA) / n : 0 };
       };
       // (from the issue's own close-up camera and further back along the same line: flicker shows more with distance)
-      const to = at(cm[3], cm[4]).p.setY(cm[5]), dir = at(cm[0], cm[1]).p.setY(cm[2]).sub(to).normalize(), runs = [];
+      const [fromP, to] = camPts(cm), dir = fromP.sub(to).normalize(), runs = [];
       for (const dist of opts.confirmDistances) {
         const f = to.clone().addScaledVector(dir, dist);
         runs.push({ dist, ...look(f) }, { dist, ...look(f.clone().add(new THREE.Vector3(0.01, 0.01, 0.01))) });
@@ -659,7 +712,7 @@ function lint(opts) {
     for (const { area, i, k } of pairs.values()) {
       if (area < opts.flickerMinArea) continue;
       const j = i * 9, p = new THREE.Vector3((T[j] + T[j + 3] + T[j + 6]) / 3, (T[j + 1] + T[j + 4] + T[j + 7]) / 3, (T[j + 2] + T[j + 5] + T[j + 8]) / 3);
-      const n = new THREE.Vector3(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]), S = stationOf(toDL(p).d);
+      const n = new THREE.Vector3(N[i * 3], N[i * 3 + 1], N[i * 3 + 2]), S = { name: placeOf(p) };
       const issue = { type: "flicker", station: S?.name, at: where(p), amount: +area.toFixed(3),
         what: `two objects overlap in the same plane (within ${(opts.flickerGap * 1000).toFixed(0)} mm) over ${area >= 0.1 ? area.toFixed(2) + " m²" : (area * 1e4).toFixed(0) + " cm²"}: they flicker (z-fighting)`,
         objects: [describe(TO[i]), describe(TO[k])], cam: lookAt(p, n) };
