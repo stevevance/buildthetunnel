@@ -38,7 +38,8 @@ v3, more (Steven, 2026-12-12), done in the model (division-orleans.js v8-v9), ch
 - [x] Check the walkthrough's ending view now that the platforms run on south over Division (it looks south along them,
   to the south stair).
 
-v3 rendered (2026-12-12): `division-orleans-walkthrough-v3-720.mp4` (75 s, 720p, on the Desktop), awaiting review.
+v3 rendered (2026-12-12): `division-orleans-walkthrough-v3-720.mp4` (75 s, 720p), then at Steven's word
+`division-orleans-walkthrough-v3-1080.mp4` (1920 x 1080, 101 MB); both on the Desktop.
 
 Scene check (2026-12-11, Steven: "extend it to cover Division/Orleans"): `tools/scene-lint.mjs` now checks areas that models
 declare (`userData.lintArea`); run `node tools/scene-lint.mjs --station Division/Orleans --query walkthrough
@@ -64,7 +65,7 @@ review. How it's made: `NOTES.md`.
 - [x] People, seeded, but standing: `assets/people.js` has no walk cycle, so nobody walks.
 - [ ] Optional: a Brown Line train at the southbound platform. There's no CTA car model yet (a 5000-series car would be new).
 - [x] Music: "reNovation" by airtone (CC BY 3.0, credited on screen at the end); captions naming each stop.
-- [ ] Render 1080p only after Steven approves (`--size 1920x1080`, then the same ffmpeg line).
+- [x] Render 1080p only after Steven approves (`--size 1920x1080`, then the same ffmpeg line, the credit at 24 px).
 
 Ideas for v2 (not done): the elevator car is an opaque gray box (glass sides would read better); the stair's canopy and
 the el's deck are dark from below; the fare gates are plain boxes.
