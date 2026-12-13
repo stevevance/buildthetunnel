@@ -1,0 +1,3505 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-13T02:20:20Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 25885878,
+  "bounds": {
+    "minlat": 41.8741451,
+    "minlon": -87.6258236,
+    "maxlat": 41.8743424,
+    "maxlon": -87.6251839
+  },
+  "geometry": [
+    { "lat": 41.8743281, "lon": -87.6258236 },
+    { "lat": 41.8743342, "lon": -87.6255492 },
+    { "lat": 41.8743352, "lon": -87.6255067 },
+    { "lat": 41.8743363, "lon": -87.6254643 },
+    { "lat": 41.8743368, "lon": -87.6254420 },
+    { "lat": 41.8743417, "lon": -87.6252208 },
+    { "lat": 41.8743424, "lon": -87.6251888 },
+    { "lat": 41.8742124, "lon": -87.6251839 },
+    { "lat": 41.8742126, "lon": -87.6251993 },
+    { "lat": 41.8741557, "lon": -87.6251972 },
+    { "lat": 41.8741451, "lon": -87.6258176 },
+    { "lat": 41.8742795, "lon": -87.6258223 },
+    { "lat": 41.8742874, "lon": -87.6258226 },
+    { "lat": 41.8742953, "lon": -87.6258229 },
+    { "lat": 41.8743281, "lon": -87.6258236 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "65",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East Harrison Street",
+    "addr:street:name": "Harrison",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "branch": "Downtown Chicago",
+    "brand": "Travelodge",
+    "brand:wikidata": "Q7836087",
+    "building": "hotel",
+    "building:levels": "12",
+    "chicago:building_id": "814906",
+    "internet_access": "wlan",
+    "name": "Travelodge Chicago",
+    "phone": "+1 312-574-3335",
+    "ref": "10073",
+    "tourism": "hotel",
+    "website": "https://www.wyndhamhotels.com/travelodge/chicago-illinois/travelodge-hotel-downtown-chicago/overview",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 124873917,
+  "bounds": {
+    "minlat": 41.8757906,
+    "minlon": -87.6258737,
+    "maxlat": 41.8763320,
+    "maxlon": -87.6245215
+  },
+  "geometry": [
+    { "lat": 41.8762891, "lon": -87.6245548 },
+    { "lat": 41.8761960, "lon": -87.6245513 },
+    { "lat": 41.8761971, "lon": -87.6245314 },
+    { "lat": 41.8761479, "lon": -87.6245296 },
+    { "lat": 41.8761037, "lon": -87.6245281 },
+    { "lat": 41.8760577, "lon": -87.6245264 },
+    { "lat": 41.8760142, "lon": -87.6245249 },
+    { "lat": 41.8759689, "lon": -87.6245233 },
+    { "lat": 41.8759184, "lon": -87.6245215 },
+    { "lat": 41.8759179, "lon": -87.6245408 },
+    { "lat": 41.8758445, "lon": -87.6245381 },
+    { "lat": 41.8758257, "lon": -87.6245384 },
+    { "lat": 41.8758043, "lon": -87.6254145 },
+    { "lat": 41.8757953, "lon": -87.6254134 },
+    { "lat": 41.8757906, "lon": -87.6256523 },
+    { "lat": 41.8757984, "lon": -87.6256528 },
+    { "lat": 41.8757934, "lon": -87.6258569 },
+    { "lat": 41.8758202, "lon": -87.6258578 },
+    { "lat": 41.8761484, "lon": -87.6258705 },
+    { "lat": 41.8761903, "lon": -87.6258721 },
+    { "lat": 41.8762323, "lon": -87.6258737 },
+    { "lat": 41.8762325, "lon": -87.6258472 },
+    { "lat": 41.8762345, "lon": -87.6257269 },
+    { "lat": 41.8762425, "lon": -87.6252406 },
+    { "lat": 41.8762435, "lon": -87.6251727 },
+    { "lat": 41.8762985, "lon": -87.6251749 },
+    { "lat": 41.8763194, "lon": -87.6251758 },
+    { "lat": 41.8763236, "lon": -87.6249961 },
+    { "lat": 41.8763320, "lon": -87.6246343 },
+    { "lat": 41.8763102, "lon": -87.6246332 },
+    { "lat": 41.8762866, "lon": -87.6246320 },
+    { "lat": 41.8762891, "lon": -87.6245548 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "430",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "architect": "Dankmar Adler & Louis Sullivan",
+    "building": "university",
+    "building:colour": "tan",
+    "building:levels": "17",
+    "building:material": "stone",
+    "chicago:building_id": "814863",
+    "layer": "1",
+    "name": "Auditorium Building",
+    "ref:nrhp": "70000230",
+    "wikidata": "Q546009",
+    "wikipedia": "en:Auditorium Building"
+  }
+},
+{
+  "type": "way",
+  "id": 145203365,
+  "bounds": {
+    "minlat": 41.8719568,
+    "minlon": -87.6251032,
+    "maxlat": 41.8730737,
+    "maxlon": -87.6244386
+  },
+  "geometry": [
+    { "lat": 41.8730581, "lon": -87.6251032 },
+    { "lat": 41.8730606, "lon": -87.6249982 },
+    { "lat": 41.8730615, "lon": -87.6249620 },
+    { "lat": 41.8730636, "lon": -87.6248733 },
+    { "lat": 41.8730663, "lon": -87.6247641 },
+    { "lat": 41.8730674, "lon": -87.6247215 },
+    { "lat": 41.8730683, "lon": -87.6246856 },
+    { "lat": 41.8730694, "lon": -87.6246385 },
+    { "lat": 41.8730701, "lon": -87.6246105 },
+    { "lat": 41.8730737, "lon": -87.6244644 },
+    { "lat": 41.8729708, "lon": -87.6244611 },
+    { "lat": 41.8729641, "lon": -87.6244609 },
+    { "lat": 41.8729508, "lon": -87.6244605 },
+    { "lat": 41.8729307, "lon": -87.6244599 },
+    { "lat": 41.8729091, "lon": -87.6244592 },
+    { "lat": 41.8728268, "lon": -87.6244566 },
+    { "lat": 41.8726989, "lon": -87.6244525 },
+    { "lat": 41.8726070, "lon": -87.6244496 },
+    { "lat": 41.8725815, "lon": -87.6244492 },
+    { "lat": 41.8725649, "lon": -87.6244490 },
+    { "lat": 41.8725228, "lon": -87.6244484 },
+    { "lat": 41.8724850, "lon": -87.6244479 },
+    { "lat": 41.8724615, "lon": -87.6244476 },
+    { "lat": 41.8724387, "lon": -87.6244473 },
+    { "lat": 41.8723451, "lon": -87.6244456 },
+    { "lat": 41.8722787, "lon": -87.6244444 },
+    { "lat": 41.8722657, "lon": -87.6244441 },
+    { "lat": 41.8722155, "lon": -87.6244432 },
+    { "lat": 41.8720940, "lon": -87.6244409 },
+    { "lat": 41.8720155, "lon": -87.6244395 },
+    { "lat": 41.8719946, "lon": -87.6244391 },
+    { "lat": 41.8719704, "lon": -87.6244386 },
+    { "lat": 41.8719678, "lon": -87.6245622 },
+    { "lat": 41.8719672, "lon": -87.6245882 },
+    { "lat": 41.8719651, "lon": -87.6246900 },
+    { "lat": 41.8719618, "lon": -87.6248452 },
+    { "lat": 41.8719612, "lon": -87.6248719 },
+    { "lat": 41.8719603, "lon": -87.6249178 },
+    { "lat": 41.8719599, "lon": -87.6249362 },
+    { "lat": 41.8719593, "lon": -87.6249644 },
+    { "lat": 41.8719568, "lon": -87.6250809 },
+    { "lat": 41.8722085, "lon": -87.6250868 },
+    { "lat": 41.8723390, "lon": -87.6250898 },
+    { "lat": 41.8724074, "lon": -87.6250914 },
+    { "lat": 41.8726797, "lon": -87.6250961 },
+    { "lat": 41.8728154, "lon": -87.6250984 },
+    { "lat": 41.8728450, "lon": -87.6250989 },
+    { "lat": 41.8728628, "lon": -87.6250992 },
+    { "lat": 41.8728819, "lon": -87.6250996 },
+    { "lat": 41.8729963, "lon": -87.6251028 },
+    { "lat": 41.8730581, "lon": -87.6251032 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "720",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "hotel",
+    "building:colour": "brown",
+    "building:levels": "4",
+    "layer": "1",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 147077307,
+  "bounds": {
+    "minlat": 41.8745254,
+    "minlon": -87.6251653,
+    "maxlat": 41.8756237,
+    "maxlon": -87.6245061
+  },
+  "geometry": [
+    { "lat": 41.8745399, "lon": -87.6245061 },
+    { "lat": 41.8745355, "lon": -87.6247006 },
+    { "lat": 41.8745340, "lon": -87.6247713 },
+    { "lat": 41.8745261, "lon": -87.6251073 },
+    { "lat": 41.8745254, "lon": -87.6251355 },
+    { "lat": 41.8746390, "lon": -87.6251392 },
+    { "lat": 41.8746398, "lon": -87.6251274 },
+    { "lat": 41.8746781, "lon": -87.6251298 },
+    { "lat": 41.8746778, "lon": -87.6251411 },
+    { "lat": 41.8747254, "lon": -87.6251425 },
+    { "lat": 41.8751392, "lon": -87.6251543 },
+    { "lat": 41.8752558, "lon": -87.6251570 },
+    { "lat": 41.8755888, "lon": -87.6251647 },
+    { "lat": 41.8756120, "lon": -87.6251653 },
+    { "lat": 41.8756147, "lon": -87.6250169 },
+    { "lat": 41.8756237, "lon": -87.6245334 },
+    { "lat": 41.8756020, "lon": -87.6245328 },
+    { "lat": 41.8755631, "lon": -87.6245315 },
+    { "lat": 41.8755446, "lon": -87.6245309 },
+    { "lat": 41.8753388, "lon": -87.6245244 },
+    { "lat": 41.8753054, "lon": -87.6245234 },
+    { "lat": 41.8752281, "lon": -87.6245209 },
+    { "lat": 41.8751508, "lon": -87.6245185 },
+    { "lat": 41.8747781, "lon": -87.6245104 },
+    { "lat": 41.8746243, "lon": -87.6245071 },
+    { "lat": 41.8746117, "lon": -87.6245069 },
+    { "lat": 41.8745399, "lon": -87.6245061 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "520",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "building": "hotel",
+    "name": "Congress Plaza Hotel",
+    "tourism": "hotel",
+    "website": "https://www.congressplazahotel.com/",
+    "wikidata": "Q5160816",
+    "wikipedia": "en:Congress Plaza Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 147077308,
+  "bounds": {
+    "minlat": 41.8749584,
+    "minlon": -87.6258442,
+    "maxlat": 41.8756228,
+    "maxlon": -87.6252091
+  },
+  "geometry": [
+    { "lat": 41.8756228, "lon": -87.6252233 },
+    { "lat": 41.8756217, "lon": -87.6253554 },
+    { "lat": 41.8756205, "lon": -87.6254868 },
+    { "lat": 41.8755858, "lon": -87.6254858 },
+    { "lat": 41.8755607, "lon": -87.6254851 },
+    { "lat": 41.8751825, "lon": -87.6254765 },
+    { "lat": 41.8751766, "lon": -87.6258442 },
+    { "lat": 41.8750750, "lon": -87.6258410 },
+    { "lat": 41.8749584, "lon": -87.6258374 },
+    { "lat": 41.8749631, "lon": -87.6255354 },
+    { "lat": 41.8749683, "lon": -87.6252091 },
+    { "lat": 41.8755881, "lon": -87.6252226 },
+    { "lat": 41.8756228, "lon": -87.6252233 }
+  ],
+  "tags": {
+    "access": "yes",
+    "addr:city": "Chicago",
+    "addr:housenumber": "525",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "amenity": "parking",
+    "building": "parking",
+    "building:levels": "5",
+    "chicago:building_id": "834530",
+    "fee": "yes",
+    "name": "Auditorium Parking",
+    "opening_hours": "Mo-Su 00:00-00:00",
+    "parking": "multi-storey"
+  }
+},
+{
+  "type": "way",
+  "id": 147077309,
+  "bounds": {
+    "minlat": 41.8736814,
+    "minlon": -87.6251175,
+    "maxlat": 41.8739178,
+    "maxlon": -87.6244820
+  },
+  "geometry": [
+    { "lat": 41.8739039, "lon": -87.6251175 },
+    { "lat": 41.8738115, "lon": -87.6251155 },
+    { "lat": 41.8736814, "lon": -87.6251125 },
+    { "lat": 41.8736951, "lon": -87.6244820 },
+    { "lat": 41.8738911, "lon": -87.6244853 },
+    { "lat": 41.8739178, "lon": -87.6244857 },
+    { "lat": 41.8739039, "lon": -87.6251175 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "618",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:colour": "grey",
+    "building:levels": "10",
+    "building:material": "glass",
+    "chicago:building_id": "815091",
+    "name": "Columbia College 618 South Michigan Building"
+  }
+},
+{
+  "type": "way",
+  "id": 147077310,
+  "bounds": {
+    "minlat": 41.8741280,
+    "minlon": -87.6251347,
+    "maxlat": 41.8743615,
+    "maxlon": -87.6244944
+  },
+  "geometry": [
+    { "lat": 41.8743471, "lon": -87.6251347 },
+    { "lat": 41.8743543, "lon": -87.6248158 },
+    { "lat": 41.8743615, "lon": -87.6244969 },
+    { "lat": 41.8741647, "lon": -87.6244946 },
+    { "lat": 41.8741402, "lon": -87.6244944 },
+    { "lat": 41.8741280, "lon": -87.6251258 },
+    { "lat": 41.8741625, "lon": -87.6251272 },
+    { "lat": 41.8743471, "lon": -87.6251347 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "600",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:colour": "brown",
+    "building:levels": "14",
+    "chicago:building_id": "364630",
+    "name": "Columbia College Chicago Alexandroff Campus Center"
+  }
+},
+{
+  "type": "way",
+  "id": 147077312,
+  "bounds": {
+    "minlat": 41.8732394,
+    "minlon": -87.6251093,
+    "maxlat": 41.8734754,
+    "maxlon": -87.6244725
+  },
+  "geometry": [
+    { "lat": 41.8734621, "lon": -87.6251093 },
+    { "lat": 41.8732394, "lon": -87.6251050 },
+    { "lat": 41.8732449, "lon": -87.6248656 },
+    { "lat": 41.8732465, "lon": -87.6247884 },
+    { "lat": 41.8732481, "lon": -87.6247111 },
+    { "lat": 41.8732503, "lon": -87.6246255 },
+    { "lat": 41.8732538, "lon": -87.6244725 },
+    { "lat": 41.8733469, "lon": -87.6244740 },
+    { "lat": 41.8733657, "lon": -87.6244744 },
+    { "lat": 41.8733845, "lon": -87.6244748 },
+    { "lat": 41.8734754, "lon": -87.6244788 },
+    { "lat": 41.8734621, "lon": -87.6251093 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:country": "US",
+    "addr:housenumber": "636",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "brand": "Autograph Collection",
+    "brand:wikidata": "Q19872869",
+    "building": "hotel",
+    "building:colour": "brown",
+    "building:levels": "23",
+    "chicago:building_id": "365095",
+    "email": "info@theblackstonehotel.com",
+    "end_date": "1910",
+    "fax": "+1-312-542-3444",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "name": "The Blackstone, Autograph Collection",
+    "old_name": "Blackstone Hotel",
+    "phone": "+1-312-447-0955",
+    "ref:nrhp": "86001005",
+    "rooms": "335",
+    "smoking": "no",
+    "start_date": "1910",
+    "tourism": "hotel",
+    "website": "https://www.marriott.com/en-us/hotels/chiab-the-blackstone-autograph-collection/overview/",
+    "wheelchair": "yes",
+    "wikidata": "Q2905596",
+    "wikipedia": "en:The Blackstone Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 147077313,
+  "bounds": {
+    "minlat": 41.8739039,
+    "minlon": -87.6251258,
+    "maxlat": 41.8741402,
+    "maxlon": -87.6244734
+  },
+  "geometry": [
+    { "lat": 41.8741280, "lon": -87.6251258 },
+    { "lat": 41.8740730, "lon": -87.6251238 },
+    { "lat": 41.8739039, "lon": -87.6251175 },
+    { "lat": 41.8739178, "lon": -87.6244857 },
+    { "lat": 41.8740170, "lon": -87.6244902 },
+    { "lat": 41.8740179, "lon": -87.6244811 },
+    { "lat": 41.8740540, "lon": -87.6244773 },
+    { "lat": 41.8740901, "lon": -87.6244734 },
+    { "lat": 41.8740936, "lon": -87.6244928 },
+    { "lat": 41.8741402, "lon": -87.6244944 },
+    { "lat": 41.8741280, "lon": -87.6251258 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "610",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "building": "office",
+    "building:colour": "grey",
+    "building:material": "glass",
+    "name": "Spertus Institute of Jewish Studies",
+    "office": "educational_institution",
+    "wikidata": "Q2896792",
+    "wikipedia": "en:Spertus Institute for Jewish Learning and Leadership"
+  }
+},
+{
+  "type": "way",
+  "id": 147077315,
+  "bounds": {
+    "minlat": 41.8734621,
+    "minlon": -87.6251125,
+    "maxlat": 41.8736951,
+    "maxlon": -87.6244788
+  },
+  "geometry": [
+    { "lat": 41.8736814, "lon": -87.6251125 },
+    { "lat": 41.8734621, "lon": -87.6251093 },
+    { "lat": 41.8734754, "lon": -87.6244788 },
+    { "lat": 41.8735843, "lon": -87.6244804 },
+    { "lat": 41.8736652, "lon": -87.6244815 },
+    { "lat": 41.8736951, "lon": -87.6244820 },
+    { "lat": 41.8736814, "lon": -87.6251125 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "624-628",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:colour": "brown",
+    "building:levels": "21",
+    "chicago:building_id": "814918",
+    "name": "Columbia College South Campus Building"
+  }
+},
+{
+  "type": "way",
+  "id": 147077320,
+  "bounds": {
+    "minlat": 41.8751766,
+    "minlon": -87.6258539,
+    "maxlat": 41.8755607,
+    "maxlon": -87.6254765
+  },
+  "geometry": [
+    { "lat": 41.8755607, "lon": -87.6254851 },
+    { "lat": 41.8755548, "lon": -87.6258539 },
+    { "lat": 41.8754875, "lon": -87.6258522 },
+    { "lat": 41.8751766, "lon": -87.6258442 },
+    { "lat": 41.8751825, "lon": -87.6254765 },
+    { "lat": 41.8755607, "lon": -87.6254851 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "501",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "university",
+    "building:levels": "2",
+    "name": "Lillan and Larry Goodman Center",
+    "operator": "Roosevelt University"
+  }
+},
+{
+  "type": "way",
+  "id": 147078398,
+  "bounds": {
+    "minlat": 41.8739982,
+    "minlon": -87.6258176,
+    "maxlat": 41.8741557,
+    "maxlon": -87.6251913
+  },
+  "geometry": [
+    { "lat": 41.8741451, "lon": -87.6258176 },
+    { "lat": 41.8741243, "lon": -87.6258170 },
+    { "lat": 41.8740768, "lon": -87.6258158 },
+    { "lat": 41.8740354, "lon": -87.6258148 },
+    { "lat": 41.8739982, "lon": -87.6258139 },
+    { "lat": 41.8740093, "lon": -87.6251913 },
+    { "lat": 41.8741557, "lon": -87.6251972 },
+    { "lat": 41.8741451, "lon": -87.6258176 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "615-617",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "brand": "U-Stor-It",
+    "brand:wikidata": "Q116225856",
+    "building": "commercial",
+    "building:levels": "21",
+    "chicago:building_id": "814908",
+    "name": "U-Stor-It",
+    "parking": "multi-storey",
+    "shop": "storage_rental"
+  }
+},
+{
+  "type": "way",
+  "id": 147217794,
+  "bounds": {
+    "minlat": 41.8735568,
+    "minlon": -87.6258112,
+    "maxlat": 41.8739025,
+    "maxlon": -87.6251491
+  },
+  "geometry": [
+    { "lat": 41.8735675, "lon": -87.6251769 },
+    { "lat": 41.8736206, "lon": -87.6251776 },
+    { "lat": 41.8736211, "lon": -87.6251491 },
+    { "lat": 41.8737147, "lon": -87.6251520 },
+    { "lat": 41.8737146, "lon": -87.6251805 },
+    { "lat": 41.8737449, "lon": -87.6251815 },
+    { "lat": 41.8737880, "lon": -87.6251829 },
+    { "lat": 41.8738310, "lon": -87.6251842 },
+    { "lat": 41.8738769, "lon": -87.6251857 },
+    { "lat": 41.8739025, "lon": -87.6251865 },
+    { "lat": 41.8738899, "lon": -87.6258112 },
+    { "lat": 41.8737234, "lon": -87.6258070 },
+    { "lat": 41.8735568, "lon": -87.6258027 },
+    { "lat": 41.8735632, "lon": -87.6255055 },
+    { "lat": 41.8735675, "lon": -87.6251769 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "623",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:levels": "10",
+    "chicago:building_id": "814916",
+    "name": "Wabash Campus Building"
+  }
+},
+{
+  "type": "way",
+  "id": 147217795,
+  "bounds": {
+    "minlat": 41.8738899,
+    "minlon": -87.6258139,
+    "maxlat": 41.8740093,
+    "maxlon": -87.6251865
+  },
+  "geometry": [
+    { "lat": 41.8738899, "lon": -87.6258112 },
+    { "lat": 41.8739071, "lon": -87.6258116 },
+    { "lat": 41.8739840, "lon": -87.6258136 },
+    { "lat": 41.8739982, "lon": -87.6258139 },
+    { "lat": 41.8740093, "lon": -87.6251913 },
+    { "lat": 41.8739025, "lon": -87.6251865 },
+    { "lat": 41.8738899, "lon": -87.6258112 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "619",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:levels": "2",
+    "chicago:building_id": "814910",
+    "name": "Columbia College 619 S. Wabash Building"
+  }
+},
+{
+  "type": "way",
+  "id": 147217800,
+  "bounds": {
+    "minlat": 41.8678958,
+    "minlon": -87.6247150,
+    "maxlat": 41.8680332,
+    "maxlon": -87.6243538
+  },
+  "geometry": [
+    { "lat": 41.8679001, "lon": -87.6243538 },
+    { "lat": 41.8679222, "lon": -87.6243542 },
+    { "lat": 41.8679667, "lon": -87.6243549 },
+    { "lat": 41.8680332, "lon": -87.6243560 },
+    { "lat": 41.8680330, "lon": -87.6244178 },
+    { "lat": 41.8680315, "lon": -87.6245077 },
+    { "lat": 41.8680083, "lon": -87.6245069 },
+    { "lat": 41.8680075, "lon": -87.6245315 },
+    { "lat": 41.8680242, "lon": -87.6245562 },
+    { "lat": 41.8680205, "lon": -87.6247150 },
+    { "lat": 41.8679373, "lon": -87.6247121 },
+    { "lat": 41.8679379, "lon": -87.6246919 },
+    { "lat": 41.8679220, "lon": -87.6246911 },
+    { "lat": 41.8679238, "lon": -87.6245628 },
+    { "lat": 41.8679434, "lon": -87.6245329 },
+    { "lat": 41.8679315, "lon": -87.6245124 },
+    { "lat": 41.8678958, "lon": -87.6245122 },
+    { "lat": 41.8679001, "lon": -87.6243538 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1142",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "residential",
+    "building:colour": "brown",
+    "building:levels": "8",
+    "chicago:building_id": "880227"
+  }
+},
+{
+  "type": "way",
+  "id": 147217802,
+  "bounds": {
+    "minlat": 41.8723865,
+    "minlon": -87.6257785,
+    "maxlat": 41.8725442,
+    "maxlon": -87.6251474
+  },
+  "geometry": [
+    { "lat": 41.8725272, "lon": -87.6257785 },
+    { "lat": 41.8724953, "lon": -87.6257776 },
+    { "lat": 41.8724226, "lon": -87.6257755 },
+    { "lat": 41.8723865, "lon": -87.6257745 },
+    { "lat": 41.8724061, "lon": -87.6251474 },
+    { "lat": 41.8725442, "lon": -87.6251498 },
+    { "lat": 41.8725272, "lon": -87.6257785 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "725",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "hotel",
+    "building:levels": "14",
+    "name": "Hilton Loading Dock"
+  }
+},
+{
+  "type": "way",
+  "id": 147217805,
+  "bounds": {
+    "minlat": 41.8719427,
+    "minlon": -87.6257747,
+    "maxlat": 41.8724074,
+    "maxlon": -87.6250809
+  },
+  "geometry": [
+    { "lat": 41.8723865, "lon": -87.6257745 },
+    { "lat": 41.8723587, "lon": -87.6257747 },
+    { "lat": 41.8723366, "lon": -87.6257740 },
+    { "lat": 41.8723126, "lon": -87.6257733 },
+    { "lat": 41.8721897, "lon": -87.6257715 },
+    { "lat": 41.8721233, "lon": -87.6257706 },
+    { "lat": 41.8719427, "lon": -87.6257680 },
+    { "lat": 41.8719560, "lon": -87.6251164 },
+    { "lat": 41.8719568, "lon": -87.6250809 },
+    { "lat": 41.8722085, "lon": -87.6250868 },
+    { "lat": 41.8723390, "lon": -87.6250898 },
+    { "lat": 41.8724074, "lon": -87.6250914 },
+    { "lat": 41.8724061, "lon": -87.6251474 },
+    { "lat": 41.8723865, "lon": -87.6257745 }
+  ],
+  "tags": {
+    "amenity": "events_venue",
+    "building": "hotel",
+    "layer": "1",
+    "name": "Hilton Conference Hall"
+  }
+},
+{
+  "type": "way",
+  "id": 147217807,
+  "bounds": {
+    "minlat": 41.8689886,
+    "minlon": -87.6250081,
+    "maxlat": 41.8692180,
+    "maxlon": -87.6243725
+  },
+  "geometry": [
+    { "lat": 41.8690016, "lon": -87.6245131 },
+    { "lat": 41.8690010, "lon": -87.6243747 },
+    { "lat": 41.8690192, "lon": -87.6243725 },
+    { "lat": 41.8690355, "lon": -87.6243728 },
+    { "lat": 41.8691869, "lon": -87.6243753 },
+    { "lat": 41.8692180, "lon": -87.6243758 },
+    { "lat": 41.8692143, "lon": -87.6245272 },
+    { "lat": 41.8692136, "lon": -87.6245568 },
+    { "lat": 41.8692118, "lon": -87.6246442 },
+    { "lat": 41.8692099, "lon": -87.6247399 },
+    { "lat": 41.8692036, "lon": -87.6249991 },
+    { "lat": 41.8690639, "lon": -87.6249950 },
+    { "lat": 41.8690632, "lon": -87.6250081 },
+    { "lat": 41.8690206, "lon": -87.6250060 },
+    { "lat": 41.8689886, "lon": -87.6250044 },
+    { "lat": 41.8690016, "lon": -87.6245131 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1100",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "branch": "Grant Park Hotel",
+    "brand": "Best Western",
+    "brand:wikidata": "Q830334",
+    "building": "hotel",
+    "chicago:building_id": "814994",
+    "name": "Best Western Grant Park Hotel",
+    "phone": "+1 312-922-2900",
+    "ref": "14120",
+    "tourism": "hotel",
+    "website": "https://www.bestwestern.com/en_US/book/hotels-in-chicago/best-western-grant-park-hotel/propertyCode.14120.html"
+  }
+},
+{
+  "type": "way",
+  "id": 147217811,
+  "bounds": {
+    "minlat": 41.8676135,
+    "minlon": -87.6249694,
+    "maxlat": 41.8679001,
+    "maxlon": -87.6243466
+  },
+  "geometry": [
+    { "lat": 41.8678904, "lon": -87.6247105 },
+    { "lat": 41.8678958, "lon": -87.6245122 },
+    { "lat": 41.8679001, "lon": -87.6243538 },
+    { "lat": 41.8678734, "lon": -87.6243531 },
+    { "lat": 41.8677603, "lon": -87.6243500 },
+    { "lat": 41.8677394, "lon": -87.6243496 },
+    { "lat": 41.8677194, "lon": -87.6243492 },
+    { "lat": 41.8676440, "lon": -87.6243472 },
+    { "lat": 41.8676239, "lon": -87.6243466 },
+    { "lat": 41.8676196, "lon": -87.6245997 },
+    { "lat": 41.8676135, "lon": -87.6249636 },
+    { "lat": 41.8676606, "lon": -87.6249648 },
+    { "lat": 41.8677342, "lon": -87.6249668 },
+    { "lat": 41.8678841, "lon": -87.6249694 },
+    { "lat": 41.8678904, "lon": -87.6247105 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1180",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:colour": "beige",
+    "building:levels": "47",
+    "chicago:building_id": "880228",
+    "height": "158",
+    "name": "The Columbian",
+    "wikidata": "Q2788256",
+    "wikipedia": "en:The Columbian (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 147217813,
+  "bounds": {
+    "minlat": 41.8732364,
+    "minlon": -87.6255055,
+    "maxlat": 41.8735675,
+    "maxlon": -87.6251654
+  },
+  "geometry": [
+    { "lat": 41.8735632, "lon": -87.6255055 },
+    { "lat": 41.8734446, "lon": -87.6255028 },
+    { "lat": 41.8734450, "lon": -87.6254836 },
+    { "lat": 41.8734454, "lon": -87.6254644 },
+    { "lat": 41.8733911, "lon": -87.6254618 },
+    { "lat": 41.8733013, "lon": -87.6254576 },
+    { "lat": 41.8732364, "lon": -87.6254545 },
+    { "lat": 41.8732368, "lon": -87.6254270 },
+    { "lat": 41.8732373, "lon": -87.6253875 },
+    { "lat": 41.8732379, "lon": -87.6253480 },
+    { "lat": 41.8732384, "lon": -87.6253097 },
+    { "lat": 41.8732390, "lon": -87.6252702 },
+    { "lat": 41.8732395, "lon": -87.6252314 },
+    { "lat": 41.8732401, "lon": -87.6251925 },
+    { "lat": 41.8732404, "lon": -87.6251654 },
+    { "lat": 41.8733057, "lon": -87.6251675 },
+    { "lat": 41.8733974, "lon": -87.6251704 },
+    { "lat": 41.8734891, "lon": -87.6251734 },
+    { "lat": 41.8735675, "lon": -87.6251769 },
+    { "lat": 41.8735632, "lon": -87.6255055 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:country": "US",
+    "addr:housenumber": "62-66",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East Balbo Avenue",
+    "addr:street:name": "Balbo",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Avenue",
+    "amenity": "theatre",
+    "building": "commercial",
+    "building:levels": "5",
+    "chicago:building_id": "814925",
+    "name": "Merle Reskin Theatre",
+    "old_name": "Blackstone Theatre",
+    "wikidata": "Q6819718",
+    "wikipedia": "en:Merle Reskin Theatre"
+  }
+},
+{
+  "type": "way",
+  "id": 147217814,
+  "bounds": {
+    "minlat": 41.8725272,
+    "minlon": -87.6257944,
+    "maxlat": 41.8730576,
+    "maxlon": -87.6251498
+  },
+  "geometry": [
+    { "lat": 41.8730576, "lon": -87.6251586 },
+    { "lat": 41.8730565, "lon": -87.6252086 },
+    { "lat": 41.8730496, "lon": -87.6255059 },
+    { "lat": 41.8730429, "lon": -87.6257944 },
+    { "lat": 41.8730089, "lon": -87.6257933 },
+    { "lat": 41.8727285, "lon": -87.6257847 },
+    { "lat": 41.8726458, "lon": -87.6257821 },
+    { "lat": 41.8725552, "lon": -87.6257794 },
+    { "lat": 41.8725272, "lon": -87.6257785 },
+    { "lat": 41.8725442, "lon": -87.6251498 },
+    { "lat": 41.8727818, "lon": -87.6251535 },
+    { "lat": 41.8728443, "lon": -87.6251545 },
+    { "lat": 41.8728628, "lon": -87.6251548 },
+    { "lat": 41.8728806, "lon": -87.6251552 },
+    { "lat": 41.8730576, "lon": -87.6251586 }
+  ],
+  "tags": {
+    "access": "yes",
+    "amenity": "parking",
+    "building": "parking",
+    "fee": "yes",
+    "name": "Hilton Parking",
+    "parking": "multi-storey"
+  }
+},
+{
+  "type": "way",
+  "id": 149119618,
+  "bounds": {
+    "minlat": 41.8737643,
+    "minlon": -87.6266922,
+    "maxlat": 41.8743170,
+    "maxlon": -87.6261837
+  },
+  "geometry": [
+    { "lat": 41.8743170, "lon": -87.6262770 },
+    { "lat": 41.8742802, "lon": -87.6262760 },
+    { "lat": 41.8742815, "lon": -87.6262008 },
+    { "lat": 41.8742412, "lon": -87.6261994 },
+    { "lat": 41.8741582, "lon": -87.6261967 },
+    { "lat": 41.8740898, "lon": -87.6261944 },
+    { "lat": 41.8740029, "lon": -87.6261915 },
+    { "lat": 41.8739260, "lon": -87.6261889 },
+    { "lat": 41.8738646, "lon": -87.6261868 },
+    { "lat": 41.8738027, "lon": -87.6261843 },
+    { "lat": 41.8737708, "lon": -87.6261837 },
+    { "lat": 41.8737669, "lon": -87.6264052 },
+    { "lat": 41.8737643, "lon": -87.6266800 },
+    { "lat": 41.8737921, "lon": -87.6266806 },
+    { "lat": 41.8737925, "lon": -87.6266902 },
+    { "lat": 41.8738859, "lon": -87.6266922 },
+    { "lat": 41.8738885, "lon": -87.6265173 },
+    { "lat": 41.8743118, "lon": -87.6265265 },
+    { "lat": 41.8743144, "lon": -87.6264017 },
+    { "lat": 41.8743170, "lon": -87.6262770 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "600",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "residential",
+    "building:levels": "8",
+    "chicago:building_id": "834527",
+    "roof:shape": "flat"
+  }
+},
+{
+  "type": "way",
+  "id": 149119623,
+  "bounds": {
+    "minlat": 41.8732116,
+    "minlon": -87.6267742,
+    "maxlat": 41.8734431,
+    "maxlon": -87.6261672
+  },
+  "geometry": [
+    { "lat": 41.8734357, "lon": -87.6265529 },
+    { "lat": 41.8733961, "lon": -87.6265512 },
+    { "lat": 41.8733935, "lon": -87.6267742 },
+    { "lat": 41.8733761, "lon": -87.6267736 },
+    { "lat": 41.8732116, "lon": -87.6267680 },
+    { "lat": 41.8732150, "lon": -87.6265720 },
+    { "lat": 41.8732161, "lon": -87.6265103 },
+    { "lat": 41.8732211, "lon": -87.6262220 },
+    { "lat": 41.8732221, "lon": -87.6261672 },
+    { "lat": 41.8732559, "lon": -87.6261679 },
+    { "lat": 41.8733128, "lon": -87.6261691 },
+    { "lat": 41.8733618, "lon": -87.6261702 },
+    { "lat": 41.8734157, "lon": -87.6261713 },
+    { "lat": 41.8734431, "lon": -87.6261719 },
+    { "lat": 41.8734357, "lon": -87.6265529 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "30",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East Balbo Avenue",
+    "addr:street:name": "Balbo",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:levels": "16",
+    "name": "30 East Apartments",
+    "website": "https://30eastapts.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 149119625,
+  "bounds": {
+    "minlat": 41.8734340,
+    "minlon": -87.6267614,
+    "maxlat": 41.8735181,
+    "maxlon": -87.6261719
+  },
+  "geometry": [
+    { "lat": 41.8735065, "lon": -87.6267614 },
+    { "lat": 41.8735181, "lon": -87.6261721 },
+    { "lat": 41.8735071, "lon": -87.6261721 },
+    { "lat": 41.8734571, "lon": -87.6261719 },
+    { "lat": 41.8734431, "lon": -87.6261719 },
+    { "lat": 41.8734357, "lon": -87.6265529 },
+    { "lat": 41.8734340, "lon": -87.6267590 },
+    { "lat": 41.8734914, "lon": -87.6267609 },
+    { "lat": 41.8735065, "lon": -87.6267614 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "634",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "retail",
+    "building:levels": "2",
+    "chicago:building_id": "814928"
+  }
+},
+{
+  "type": "way",
+  "id": 149372296,
+  "bounds": {
+    "minlat": 41.8725823,
+    "minlon": -87.6267637,
+    "maxlat": 41.8729018,
+    "maxlon": -87.6261525
+  },
+  "geometry": [
+    { "lat": 41.8728912, "lon": -87.6267637 },
+    { "lat": 41.8725823, "lon": -87.6267566 },
+    { "lat": 41.8725922, "lon": -87.6261525 },
+    { "lat": 41.8726153, "lon": -87.6261531 },
+    { "lat": 41.8726904, "lon": -87.6261551 },
+    { "lat": 41.8728109, "lon": -87.6261582 },
+    { "lat": 41.8728705, "lon": -87.6261598 },
+    { "lat": 41.8729018, "lon": -87.6261606 },
+    { "lat": 41.8728912, "lon": -87.6267637 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "710",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "814945"
+  }
+},
+{
+  "type": "way",
+  "id": 149372335,
+  "bounds": {
+    "minlat": 41.8712717,
+    "minlon": -87.6267315,
+    "maxlat": 41.8717477,
+    "maxlon": -87.6261235
+  },
+  "geometry": [
+    { "lat": 41.8717390, "lon": -87.6267315 },
+    { "lat": 41.8717441, "lon": -87.6263792 },
+    { "lat": 41.8717444, "lon": -87.6263590 },
+    { "lat": 41.8717452, "lon": -87.6263051 },
+    { "lat": 41.8717460, "lon": -87.6262589 },
+    { "lat": 41.8717468, "lon": -87.6262127 },
+    { "lat": 41.8717477, "lon": -87.6261414 },
+    { "lat": 41.8717247, "lon": -87.6261403 },
+    { "lat": 41.8716518, "lon": -87.6261367 },
+    { "lat": 41.8716400, "lon": -87.6261361 },
+    { "lat": 41.8715904, "lon": -87.6261336 },
+    { "lat": 41.8715640, "lon": -87.6261328 },
+    { "lat": 41.8715380, "lon": -87.6261320 },
+    { "lat": 41.8715080, "lon": -87.6261308 },
+    { "lat": 41.8713682, "lon": -87.6261246 },
+    { "lat": 41.8712780, "lon": -87.6261235 },
+    { "lat": 41.8712717, "lon": -87.6264108 },
+    { "lat": 41.8713054, "lon": -87.6264128 },
+    { "lat": 41.8712977, "lon": -87.6267206 },
+    { "lat": 41.8713731, "lon": -87.6267225 },
+    { "lat": 41.8716737, "lon": -87.6267299 },
+    { "lat": 41.8717390, "lon": -87.6267315 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "41",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East 8th Street",
+    "addr:street:name": "8th",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "building": "apartments",
+    "chicago:building_id": "815886"
+  }
+},
+{
+  "type": "way",
+  "id": 149372342,
+  "bounds": {
+    "minlat": 41.8708895,
+    "minlon": -87.6267265,
+    "maxlat": 41.8712780,
+    "maxlon": -87.6261172
+  },
+  "geometry": [
+    { "lat": 41.8712780, "lon": -87.6261235 },
+    { "lat": 41.8711464, "lon": -87.6261224 },
+    { "lat": 41.8711260, "lon": -87.6261220 },
+    { "lat": 41.8711049, "lon": -87.6261215 },
+    { "lat": 41.8710418, "lon": -87.6261195 },
+    { "lat": 41.8709205, "lon": -87.6261174 },
+    { "lat": 41.8709069, "lon": -87.6261172 },
+    { "lat": 41.8708895, "lon": -87.6267168 },
+    { "lat": 41.8712653, "lon": -87.6267265 },
+    { "lat": 41.8712717, "lon": -87.6264108 },
+    { "lat": 41.8712780, "lon": -87.6261235 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "826-828",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:levels": "19",
+    "chicago:building_id": "367873",
+    "name": "Burnham Park Plaza"
+  }
+},
+{
+  "type": "way",
+  "id": 149372353,
+  "bounds": {
+    "minlat": 41.8728912,
+    "minlon": -87.6267683,
+    "maxlat": 41.8730353,
+    "maxlon": -87.6261606
+  },
+  "geometry": [
+    { "lat": 41.8730232, "lon": -87.6267683 },
+    { "lat": 41.8730353, "lon": -87.6261639 },
+    { "lat": 41.8730237, "lon": -87.6261636 },
+    { "lat": 41.8729018, "lon": -87.6261606 },
+    { "lat": 41.8728912, "lon": -87.6267637 },
+    { "lat": 41.8730232, "lon": -87.6267683 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "700",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "amenity": "nightclub",
+    "building": "commercial",
+    "building:levels": "1",
+    "chicago:building_id": "365890",
+    "name": "Buddy Guy's Legends",
+    "phone": "+1-312-427-1190",
+    "website": "https://buddyguy.com/",
+    "wikidata": "Q16255715",
+    "wikipedia": "en:Buddy Guy's Legends"
+  }
+},
+{
+  "type": "way",
+  "id": 149372396,
+  "bounds": {
+    "minlat": 41.8713528,
+    "minlon": -87.6263792,
+    "maxlat": 41.8717477,
+    "maxlon": -87.6261246
+  },
+  "geometry": [
+    { "lat": 41.8713682, "lon": -87.6261246 },
+    { "lat": 41.8713560, "lon": -87.6261544 },
+    { "lat": 41.8713528, "lon": -87.6263368 },
+    { "lat": 41.8713657, "lon": -87.6263664 },
+    { "lat": 41.8717441, "lon": -87.6263792 },
+    { "lat": 41.8717444, "lon": -87.6263590 },
+    { "lat": 41.8717452, "lon": -87.6263051 },
+    { "lat": 41.8717460, "lon": -87.6262589 },
+    { "lat": 41.8717468, "lon": -87.6262127 },
+    { "lat": 41.8717477, "lon": -87.6261414 },
+    { "lat": 41.8717247, "lon": -87.6261403 },
+    { "lat": 41.8716518, "lon": -87.6261367 },
+    { "lat": 41.8716400, "lon": -87.6261361 },
+    { "lat": 41.8715904, "lon": -87.6261336 },
+    { "lat": 41.8715640, "lon": -87.6261328 },
+    { "lat": 41.8715380, "lon": -87.6261320 },
+    { "lat": 41.8715080, "lon": -87.6261308 },
+    { "lat": 41.8713682, "lon": -87.6261246 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "41",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East 8th Street",
+    "building": "apartments",
+    "building:levels": "33",
+    "height": "118",
+    "name": "41 East 8th Street"
+  }
+},
+{
+  "type": "way",
+  "id": 149372428,
+  "bounds": {
+    "minlat": 41.8706394,
+    "minlon": -87.6267168,
+    "maxlat": 41.8709069,
+    "maxlon": -87.6261073
+  },
+  "geometry": [
+    { "lat": 41.8708895, "lon": -87.6267168 },
+    { "lat": 41.8706394, "lon": -87.6267094 },
+    { "lat": 41.8706411, "lon": -87.6266334 },
+    { "lat": 41.8706578, "lon": -87.6266340 },
+    { "lat": 41.8706581, "lon": -87.6266170 },
+    { "lat": 41.8706590, "lon": -87.6265674 },
+    { "lat": 41.8706594, "lon": -87.6265461 },
+    { "lat": 41.8706432, "lon": -87.6265453 },
+    { "lat": 41.8706452, "lon": -87.6264618 },
+    { "lat": 41.8706608, "lon": -87.6264620 },
+    { "lat": 41.8706632, "lon": -87.6263719 },
+    { "lat": 41.8706473, "lon": -87.6263713 },
+    { "lat": 41.8706491, "lon": -87.6262966 },
+    { "lat": 41.8707246, "lon": -87.6263016 },
+    { "lat": 41.8707304, "lon": -87.6262772 },
+    { "lat": 41.8707362, "lon": -87.6262527 },
+    { "lat": 41.8706978, "lon": -87.6262347 },
+    { "lat": 41.8706846, "lon": -87.6262237 },
+    { "lat": 41.8706746, "lon": -87.6262078 },
+    { "lat": 41.8706688, "lon": -87.6261884 },
+    { "lat": 41.8706677, "lon": -87.6261676 },
+    { "lat": 41.8706715, "lon": -87.6261474 },
+    { "lat": 41.8706797, "lon": -87.6261297 },
+    { "lat": 41.8706917, "lon": -87.6261164 },
+    { "lat": 41.8707061, "lon": -87.6261086 },
+    { "lat": 41.8707216, "lon": -87.6261073 },
+    { "lat": 41.8707806, "lon": -87.6261104 },
+    { "lat": 41.8708932, "lon": -87.6261165 },
+    { "lat": 41.8709069, "lon": -87.6261172 },
+    { "lat": 41.8708895, "lon": -87.6267168 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "850",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:levels": "20",
+    "chicago:building_id": "814971",
+    "name": "Burnham Park Plaza"
+  }
+},
+{
+  "type": "way",
+  "id": 150184506,
+  "bounds": {
+    "minlat": 41.8716270,
+    "minlon": -87.6250332,
+    "maxlat": 41.8717769,
+    "maxlon": -87.6244709
+  },
+  "geometry": [
+    { "lat": 41.8716270, "lon": -87.6250314 },
+    { "lat": 41.8717686, "lon": -87.6250332 },
+    { "lat": 41.8717709, "lon": -87.6248769 },
+    { "lat": 41.8717740, "lon": -87.6246701 },
+    { "lat": 41.8717748, "lon": -87.6246167 },
+    { "lat": 41.8717756, "lon": -87.6245634 },
+    { "lat": 41.8717769, "lon": -87.6244738 },
+    { "lat": 41.8716328, "lon": -87.6244709 },
+    { "lat": 41.8716270, "lon": -87.6250314 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "800",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "brand": "Le Méridien",
+    "brand:wikidata": "Q261077",
+    "building": "hotel",
+    "building:colour": "grey",
+    "building:levels": "14",
+    "building:material": "glass",
+    "name": "Le Méridien Essex",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 150184507,
+  "bounds": {
+    "minlat": 41.8710054,
+    "minlon": -87.6250329,
+    "maxlat": 41.8712060,
+    "maxlon": -87.6244226
+  },
+  "geometry": [
+    { "lat": 41.8711938, "lon": -87.6250329 },
+    { "lat": 41.8710701, "lon": -87.6250296 },
+    { "lat": 41.8710055, "lon": -87.6250278 },
+    { "lat": 41.8710054, "lon": -87.6250095 },
+    { "lat": 41.8710191, "lon": -87.6244226 },
+    { "lat": 41.8710467, "lon": -87.6244238 },
+    { "lat": 41.8711042, "lon": -87.6244263 },
+    { "lat": 41.8711814, "lon": -87.6244297 },
+    { "lat": 41.8712060, "lon": -87.6244307 },
+    { "lat": 41.8711938, "lon": -87.6250329 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "820",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:colour": "tan",
+    "building:levels": "12",
+    "chicago:building_id": "814967",
+    "name": "Johnson Publishing Company Building",
+    "name:etymology:wikidata": "Q1700315",
+    "name:etymology:wikipedia": "en:John H. Johnson",
+    "wikidata": "Q97703751"
+  }
+},
+{
+  "type": "way",
+  "id": 150184510,
+  "bounds": {
+    "minlat": 41.8706722,
+    "minlon": -87.6250157,
+    "maxlat": 41.8708018,
+    "maxlon": -87.6244119
+  },
+  "geometry": [
+    { "lat": 41.8707895, "lon": -87.6250157 },
+    { "lat": 41.8707899, "lon": -87.6249963 },
+    { "lat": 41.8708018, "lon": -87.6244134 },
+    { "lat": 41.8707837, "lon": -87.6244133 },
+    { "lat": 41.8707011, "lon": -87.6244127 },
+    { "lat": 41.8706857, "lon": -87.6244119 },
+    { "lat": 41.8706783, "lon": -87.6247438 },
+    { "lat": 41.8706722, "lon": -87.6250122 },
+    { "lat": 41.8707277, "lon": -87.6250138 },
+    { "lat": 41.8707895, "lon": -87.6250157 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "888",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:colour": "brown",
+    "building:levels": "11",
+    "chicago:building_id": "814972",
+    "heritage": "yes",
+    "name": "Crane Company Building",
+    "wikidata": "Q14687469",
+    "wikipedia": "en:Crane Company Building (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 150184517,
+  "bounds": {
+    "minlat": 41.8714589,
+    "minlon": -87.6257660,
+    "maxlat": 41.8717721,
+    "maxlon": -87.6250992
+  },
+  "geometry": [
+    { "lat": 41.8717584, "lon": -87.6257660 },
+    { "lat": 41.8717692, "lon": -87.6252836 },
+    { "lat": 41.8717721, "lon": -87.6251061 },
+    { "lat": 41.8714726, "lon": -87.6250992 },
+    { "lat": 41.8714712, "lon": -87.6251939 },
+    { "lat": 41.8714591, "lon": -87.6257521 },
+    { "lat": 41.8714589, "lon": -87.6257593 },
+    { "lat": 41.8717584, "lon": -87.6257660 }
+  ],
+  "tags": {
+    "access": "yes",
+    "addr:city": "Chicago",
+    "addr:housenumber": "801",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "8th",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "amenity": "parking",
+    "brand": "Impark",
+    "brand:wikidata": "Q6006077",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "814962",
+    "fee": "yes",
+    "name": "Impark",
+    "operator": "Impark",
+    "operator:type": "private",
+    "operator:wikidata": "Q6006077",
+    "parking": "multi-storey"
+  }
+},
+{
+  "type": "way",
+  "id": 150184518,
+  "bounds": {
+    "minlat": 41.8711938,
+    "minlon": -87.6250375,
+    "maxlat": 41.8713481,
+    "maxlon": -87.6244307
+  },
+  "geometry": [
+    { "lat": 41.8713360, "lon": -87.6250375 },
+    { "lat": 41.8713163, "lon": -87.6250370 },
+    { "lat": 41.8713053, "lon": -87.6250367 },
+    { "lat": 41.8712944, "lon": -87.6250363 },
+    { "lat": 41.8711938, "lon": -87.6250329 },
+    { "lat": 41.8712060, "lon": -87.6244307 },
+    { "lat": 41.8713097, "lon": -87.6244330 },
+    { "lat": 41.8713481, "lon": -87.6244338 },
+    { "lat": 41.8713360, "lon": -87.6250375 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "816",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "university",
+    "building:colour": "grey",
+    "building:levels": "4",
+    "building:material": "glass",
+    "chicago:building_id": "832377",
+    "name": "East-West University"
+  }
+},
+{
+  "type": "way",
+  "id": 150184526,
+  "bounds": {
+    "minlat": 41.8712063,
+    "minlon": -87.6257521,
+    "maxlat": 41.8714712,
+    "maxlon": -87.6251880
+  },
+  "geometry": [
+    { "lat": 41.8714591, "lon": -87.6257521 },
+    { "lat": 41.8714245, "lon": -87.6257506 },
+    { "lat": 41.8712437, "lon": -87.6257440 },
+    { "lat": 41.8712063, "lon": -87.6257426 },
+    { "lat": 41.8712156, "lon": -87.6251880 },
+    { "lat": 41.8712754, "lon": -87.6251892 },
+    { "lat": 41.8712868, "lon": -87.6251894 },
+    { "lat": 41.8712981, "lon": -87.6251897 },
+    { "lat": 41.8713883, "lon": -87.6251919 },
+    { "lat": 41.8714101, "lon": -87.6251911 },
+    { "lat": 41.8714308, "lon": -87.6251929 },
+    { "lat": 41.8714712, "lon": -87.6251939 },
+    { "lat": 41.8714591, "lon": -87.6257521 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "819",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:levels": "8",
+    "chicago:building_id": "367341",
+    "name": "Loftrium"
+  }
+},
+{
+  "type": "way",
+  "id": 150720471,
+  "bounds": {
+    "minlat": 41.8685940,
+    "minlon": -87.6256897,
+    "maxlat": 41.8689363,
+    "maxlon": -87.6251213
+  },
+  "geometry": [
+    { "lat": 41.8687482, "lon": -87.6256890 },
+    { "lat": 41.8687480, "lon": -87.6256778 },
+    { "lat": 41.8685940, "lon": -87.6256739 },
+    { "lat": 41.8685976, "lon": -87.6254193 },
+    { "lat": 41.8687485, "lon": -87.6254214 },
+    { "lat": 41.8687539, "lon": -87.6251213 },
+    { "lat": 41.8689129, "lon": -87.6251304 },
+    { "lat": 41.8689122, "lon": -87.6252908 },
+    { "lat": 41.8689223, "lon": -87.6253388 },
+    { "lat": 41.8689337, "lon": -87.6254166 },
+    { "lat": 41.8689363, "lon": -87.6255178 },
+    { "lat": 41.8689358, "lon": -87.6256305 },
+    { "lat": 41.8689083, "lon": -87.6256306 },
+    { "lat": 41.8689069, "lon": -87.6256897 },
+    { "lat": 41.8688299, "lon": -87.6256893 },
+    { "lat": 41.8687482, "lon": -87.6256890 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1111",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "apartments",
+    "building:levels": "36",
+    "height": "112",
+    "name": "1111 South Wabash"
+  }
+},
+{
+  "type": "way",
+  "id": 150720474,
+  "bounds": {
+    "minlat": 41.8683140,
+    "minlon": -87.6256853,
+    "maxlat": 41.8685422,
+    "maxlon": -87.6250561
+  },
+  "geometry": [
+    { "lat": 41.8685313, "lon": -87.6256853 },
+    { "lat": 41.8684473, "lon": -87.6256833 },
+    { "lat": 41.8683140, "lon": -87.6256785 },
+    { "lat": 41.8683266, "lon": -87.6250561 },
+    { "lat": 41.8685422, "lon": -87.6250654 },
+    { "lat": 41.8685313, "lon": -87.6256853 }
+  ],
+  "tags": {
+    "access": "private",
+    "addr:city": "Chicago",
+    "addr:housenumber": "1133-1137",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "8",
+    "chicago:building_id": "370626"
+  }
+},
+{
+  "type": "way",
+  "id": 150720476,
+  "bounds": {
+    "minlat": 41.8681643,
+    "minlon": -87.6256785,
+    "maxlat": 41.8683266,
+    "maxlon": -87.6250550
+  },
+  "geometry": [
+    { "lat": 41.8683140, "lon": -87.6256785 },
+    { "lat": 41.8682933, "lon": -87.6256779 },
+    { "lat": 41.8682391, "lon": -87.6256764 },
+    { "lat": 41.8681875, "lon": -87.6256750 },
+    { "lat": 41.8681643, "lon": -87.6256744 },
+    { "lat": 41.8681773, "lon": -87.6250550 },
+    { "lat": 41.8682520, "lon": -87.6250555 },
+    { "lat": 41.8683266, "lon": -87.6250561 },
+    { "lat": 41.8683140, "lon": -87.6256785 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1133",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:levels": "8",
+    "chicago:building_id": "370626",
+    "name": "Cosmopolitan Lofts"
+  }
+},
+{
+  "type": "way",
+  "id": 150720478,
+  "bounds": {
+    "minlat": 41.8685313,
+    "minlon": -87.6256924,
+    "maxlat": 41.8689841,
+    "maxlon": -87.6250654
+  },
+  "geometry": [
+    { "lat": 41.8689737, "lon": -87.6256924 },
+    { "lat": 41.8689356, "lon": -87.6256908 },
+    { "lat": 41.8689069, "lon": -87.6256897 },
+    { "lat": 41.8688299, "lon": -87.6256893 },
+    { "lat": 41.8687482, "lon": -87.6256890 },
+    { "lat": 41.8686723, "lon": -87.6256877 },
+    { "lat": 41.8685624, "lon": -87.6256858 },
+    { "lat": 41.8685313, "lon": -87.6256853 },
+    { "lat": 41.8685422, "lon": -87.6250654 },
+    { "lat": 41.8688271, "lon": -87.6250704 },
+    { "lat": 41.8689522, "lon": -87.6250727 },
+    { "lat": 41.8689841, "lon": -87.6250732 },
+    { "lat": 41.8689737, "lon": -87.6256924 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1111",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "chicago:building_id": "834525"
+  }
+},
+{
+  "type": "way",
+  "id": 150720481,
+  "bounds": {
+    "minlat": 41.8693895,
+    "minlon": -87.6252752,
+    "maxlat": 41.8697186,
+    "maxlon": -87.6248886
+  },
+  "geometry": [
+    { "lat": 41.8693895, "lon": -87.6252668 },
+    { "lat": 41.8693905, "lon": -87.6249510 },
+    { "lat": 41.8693906, "lon": -87.6249225 },
+    { "lat": 41.8693907, "lon": -87.6248940 },
+    { "lat": 41.8693907, "lon": -87.6248886 },
+    { "lat": 41.8697186, "lon": -87.6248963 },
+    { "lat": 41.8697129, "lon": -87.6252752 },
+    { "lat": 41.8696418, "lon": -87.6252734 },
+    { "lat": 41.8693895, "lon": -87.6252668 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "72",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East 11th Street",
+    "addr:street:name": "11th",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "amenity": "theatre",
+    "building": "university",
+    "building:levels": "6",
+    "chicago:building_id": "369590",
+    "name": "Getz Theater",
+    "operator": "Columbia College",
+    "wikidata": "Q97693339"
+  }
+},
+{
+  "type": "way",
+  "id": 150720482,
+  "bounds": {
+    "minlat": 41.8695482,
+    "minlon": -87.6248573,
+    "maxlat": 41.8697657,
+    "maxlon": -87.6243891
+  },
+  "geometry": [
+    { "lat": 41.8695482, "lon": -87.6248528 },
+    { "lat": 41.8697605, "lon": -87.6248573 },
+    { "lat": 41.8697623, "lon": -87.6247276 },
+    { "lat": 41.8697657, "lon": -87.6243911 },
+    { "lat": 41.8697224, "lon": -87.6243906 },
+    { "lat": 41.8696273, "lon": -87.6243897 },
+    { "lat": 41.8695578, "lon": -87.6243891 },
+    { "lat": 41.8695482, "lon": -87.6248528 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1006",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "alt_name": "Lightner Building",
+    "building": "office",
+    "building:colour": "#c5c8c2",
+    "building:levels": "8",
+    "chicago:building_id": "369520",
+    "name": "Graphic Arts Building",
+    "start_date": "1904"
+  }
+},
+{
+  "type": "way",
+  "id": 150720485,
+  "bounds": {
+    "minlat": 41.8689737,
+    "minlon": -87.6257009,
+    "maxlat": 41.8692016,
+    "maxlon": -87.6250732
+  },
+  "geometry": [
+    { "lat": 41.8691902, "lon": -87.6257009 },
+    { "lat": 41.8691925, "lon": -87.6255659 },
+    { "lat": 41.8691932, "lon": -87.6255354 },
+    { "lat": 41.8691940, "lon": -87.6255017 },
+    { "lat": 41.8691966, "lon": -87.6253409 },
+    { "lat": 41.8691973, "lon": -87.6253095 },
+    { "lat": 41.8691981, "lon": -87.6252769 },
+    { "lat": 41.8692008, "lon": -87.6251243 },
+    { "lat": 41.8692016, "lon": -87.6250836 },
+    { "lat": 41.8690179, "lon": -87.6250748 },
+    { "lat": 41.8689841, "lon": -87.6250732 },
+    { "lat": 41.8689737, "lon": -87.6256924 },
+    { "lat": 41.8691377, "lon": -87.6256989 },
+    { "lat": 41.8691902, "lon": -87.6257009 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "55",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East 11th Street",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "hotel",
+    "building:levels": "30",
+    "construction": "hotel",
+    "height": "93"
+  }
+},
+{
+  "type": "way",
+  "id": 150720486,
+  "bounds": {
+    "minlat": 41.8693890,
+    "minlon": -87.6248528,
+    "maxlat": 41.8695578,
+    "maxlon": -87.6243764
+  },
+  "geometry": [
+    { "lat": 41.8693890, "lon": -87.6248502 },
+    { "lat": 41.8693959, "lon": -87.6245858 },
+    { "lat": 41.8694014, "lon": -87.6243764 },
+    { "lat": 41.8695378, "lon": -87.6243783 },
+    { "lat": 41.8695578, "lon": -87.6243786 },
+    { "lat": 41.8695578, "lon": -87.6243891 },
+    { "lat": 41.8695482, "lon": -87.6248528 },
+    { "lat": 41.8693890, "lon": -87.6248502 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1014-1016",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:levels": "4",
+    "building:material": "brick",
+    "chicago:building_id": "814992",
+    "name": "Columbia College Music Center",
+    "roof:material": "asphalt",
+    "roof:shape": "mansard",
+    "wikidata": "Q97704272"
+  }
+},
+{
+  "type": "way",
+  "id": 151216576,
+  "bounds": {
+    "minlat": 41.8700388,
+    "minlon": -87.6267035,
+    "maxlat": 41.8702050,
+    "maxlon": -87.6260970
+  },
+  "geometry": [
+    { "lat": 41.8702050, "lon": -87.6261008 },
+    { "lat": 41.8701865, "lon": -87.6261003 },
+    { "lat": 41.8700790, "lon": -87.6260977 },
+    { "lat": 41.8700523, "lon": -87.6260970 },
+    { "lat": 41.8700388, "lon": -87.6266982 },
+    { "lat": 41.8700832, "lon": -87.6266997 },
+    { "lat": 41.8701948, "lon": -87.6267035 },
+    { "lat": 41.8702050, "lon": -87.6261008 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "912",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:levels": "1",
+    "chicago:building_id": "880226"
+  }
+},
+{
+  "type": "way",
+  "id": 151216577,
+  "bounds": {
+    "minlat": 41.8688384,
+    "minlon": -87.6266797,
+    "maxlat": 41.8691819,
+    "maxlon": -87.6260726
+  },
+  "geometry": [
+    { "lat": 41.8691684, "lon": -87.6266797 },
+    { "lat": 41.8691704, "lon": -87.6265889 },
+    { "lat": 41.8691819, "lon": -87.6260764 },
+    { "lat": 41.8690093, "lon": -87.6260744 },
+    { "lat": 41.8688517, "lon": -87.6260726 },
+    { "lat": 41.8688384, "lon": -87.6266687 },
+    { "lat": 41.8691028, "lon": -87.6266775 },
+    { "lat": 41.8691684, "lon": -87.6266797 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1104",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "university",
+    "building:levels": "8",
+    "chicago:building_id": "370125",
+    "heritage": "yes",
+    "name": "Ludington Building",
+    "polling_station": "yes",
+    "ref:nrhp": "80001347",
+    "wikidata": "Q3266057",
+    "wikipedia": "en:Ludington Building"
+  }
+},
+{
+  "type": "way",
+  "id": 151216578,
+  "bounds": {
+    "minlat": 41.8677269,
+    "minlon": -87.6264064,
+    "maxlat": 41.8678678,
+    "maxlon": -87.6260385
+  },
+  "geometry": [
+    { "lat": 41.8677326, "lon": -87.6260385 },
+    { "lat": 41.8677271, "lon": -87.6263897 },
+    { "lat": 41.8677269, "lon": -87.6264021 },
+    { "lat": 41.8678623, "lon": -87.6264064 },
+    { "lat": 41.8678678, "lon": -87.6260422 },
+    { "lat": 41.8678018, "lon": -87.6260403 },
+    { "lat": 41.8677326, "lon": -87.6260385 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1148",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "370936"
+  }
+},
+{
+  "type": "way",
+  "id": 151216582,
+  "bounds": {
+    "minlat": 41.8696801,
+    "minlon": -87.6266964,
+    "maxlat": 41.8699180,
+    "maxlon": -87.6260872
+  },
+  "geometry": [
+    { "lat": 41.8699180, "lon": -87.6260929 },
+    { "lat": 41.8698104, "lon": -87.6260902 },
+    { "lat": 41.8697330, "lon": -87.6260882 },
+    { "lat": 41.8696952, "lon": -87.6260872 },
+    { "lat": 41.8696801, "lon": -87.6266904 },
+    { "lat": 41.8699062, "lon": -87.6266964 },
+    { "lat": 41.8699180, "lon": -87.6260929 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1010",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "814980"
+  }
+},
+{
+  "type": "way",
+  "id": 151216583,
+  "bounds": {
+    "minlat": 41.8681809,
+    "minlon": -87.6266402,
+    "maxlat": 41.8683050,
+    "maxlon": -87.6260490
+  },
+  "geometry": [
+    { "lat": 41.8682934, "lon": -87.6266402 },
+    { "lat": 41.8681809, "lon": -87.6266364 },
+    { "lat": 41.8681926, "lon": -87.6260490 },
+    { "lat": 41.8682755, "lon": -87.6260516 },
+    { "lat": 41.8683050, "lon": -87.6260525 },
+    { "lat": 41.8682934, "lon": -87.6266402 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1132",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:levels": "6",
+    "chicago:building_id": "815015"
+  }
+},
+{
+  "type": "way",
+  "id": 151216584,
+  "bounds": {
+    "minlat": 41.8686188,
+    "minlon": -87.6266687,
+    "maxlat": 41.8688517,
+    "maxlon": -87.6260632
+  },
+  "geometry": [
+    { "lat": 41.8688384, "lon": -87.6266687 },
+    { "lat": 41.8687286, "lon": -87.6266643 },
+    { "lat": 41.8686188, "lon": -87.6266599 },
+    { "lat": 41.8686298, "lon": -87.6260632 },
+    { "lat": 41.8686627, "lon": -87.6260646 },
+    { "lat": 41.8687079, "lon": -87.6260665 },
+    { "lat": 41.8688272, "lon": -87.6260716 },
+    { "lat": 41.8688517, "lon": -87.6260726 },
+    { "lat": 41.8688384, "lon": -87.6266687 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1112",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:levels": "5",
+    "check_date": "2023-07-24",
+    "chicago:building_id": "815005",
+    "description": "Division of community health and prevention",
+    "government": "social_services",
+    "name": "Illinois Department of Human Services",
+    "office": "government"
+  }
+},
+{
+  "type": "way",
+  "id": 151216587,
+  "bounds": {
+    "minlat": 41.8701948,
+    "minlon": -87.6267062,
+    "maxlat": 41.8703496,
+    "maxlon": -87.6261008
+  },
+  "geometry": [
+    { "lat": 41.8703496, "lon": -87.6261019 },
+    { "lat": 41.8702952, "lon": -87.6261015 },
+    { "lat": 41.8702702, "lon": -87.6261013 },
+    { "lat": 41.8702050, "lon": -87.6261008 },
+    { "lat": 41.8701948, "lon": -87.6267035 },
+    { "lat": 41.8703114, "lon": -87.6267057 },
+    { "lat": 41.8703376, "lon": -87.6267062 },
+    { "lat": 41.8703397, "lon": -87.6266069 },
+    { "lat": 41.8703415, "lon": -87.6265209 },
+    { "lat": 41.8703466, "lon": -87.6262823 },
+    { "lat": 41.8703478, "lon": -87.6261993 },
+    { "lat": 41.8703496, "lon": -87.6261019 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "906-908",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:levels": "1",
+    "chicago:building_id": "880225"
+  }
+},
+{
+  "type": "way",
+  "id": 151216589,
+  "bounds": {
+    "minlat": 41.8703376,
+    "minlon": -87.6267106,
+    "maxlat": 41.8704706,
+    "maxlon": -87.6261019
+  },
+  "geometry": [
+    { "lat": 41.8704559, "lon": -87.6267106 },
+    { "lat": 41.8704613, "lon": -87.6265053 },
+    { "lat": 41.8704706, "lon": -87.6261055 },
+    { "lat": 41.8704533, "lon": -87.6261050 },
+    { "lat": 41.8703690, "lon": -87.6261025 },
+    { "lat": 41.8703496, "lon": -87.6261019 },
+    { "lat": 41.8703478, "lon": -87.6261993 },
+    { "lat": 41.8703466, "lon": -87.6262823 },
+    { "lat": 41.8703415, "lon": -87.6265209 },
+    { "lat": 41.8703397, "lon": -87.6266069 },
+    { "lat": 41.8703376, "lon": -87.6267062 },
+    { "lat": 41.8703653, "lon": -87.6267072 },
+    { "lat": 41.8704559, "lon": -87.6267106 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "900",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "residential",
+    "building:levels": "7",
+    "chicago:building_id": "368701",
+    "heritage": "yes",
+    "name": "Fairbanks Morse Building",
+    "wikidata": "Q29096608",
+    "wikipedia": "en:Fairbanks, Morse and Company Building"
+  }
+},
+{
+  "type": "way",
+  "id": 151216594,
+  "bounds": {
+    "minlat": 41.8693498,
+    "minlon": -87.6266863,
+    "maxlat": 41.8695848,
+    "maxlon": -87.6260781
+  },
+  "geometry": [
+    { "lat": 41.8693881, "lon": -87.6260781 },
+    { "lat": 41.8693753, "lon": -87.6261062 },
+    { "lat": 41.8693626, "lon": -87.6261343 },
+    { "lat": 41.8693592, "lon": -87.6262807 },
+    { "lat": 41.8693498, "lon": -87.6266838 },
+    { "lat": 41.8695130, "lon": -87.6266856 },
+    { "lat": 41.8695715, "lon": -87.6266863 },
+    { "lat": 41.8695848, "lon": -87.6260849 },
+    { "lat": 41.8695548, "lon": -87.6260841 },
+    { "lat": 41.8693881, "lon": -87.6260781 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1020",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "residential",
+    "building:levels": "8",
+    "chicago:building_id": "814990"
+  }
+},
+{
+  "type": "way",
+  "id": 151216595,
+  "bounds": {
+    "minlat": 41.8699062,
+    "minlon": -87.6266982,
+    "maxlat": 41.8700523,
+    "maxlon": -87.6260929
+  },
+  "geometry": [
+    { "lat": 41.8700523, "lon": -87.6260970 },
+    { "lat": 41.8700217, "lon": -87.6260961 },
+    { "lat": 41.8699180, "lon": -87.6260929 },
+    { "lat": 41.8699062, "lon": -87.6266964 },
+    { "lat": 41.8700388, "lon": -87.6266982 },
+    { "lat": 41.8700523, "lon": -87.6260970 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "916",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:levels": "5",
+    "chicago:building_id": "814979"
+  }
+},
+{
+  "type": "way",
+  "id": 151477500,
+  "bounds": {
+    "minlat": 41.8666040,
+    "minlon": -87.6249309,
+    "maxlat": 41.8672962,
+    "maxlon": -87.6243177
+  },
+  "geometry": [
+    { "lat": 41.8667679, "lon": -87.6245176 },
+    { "lat": 41.8666368, "lon": -87.6245198 },
+    { "lat": 41.8666085, "lon": -87.6245203 },
+    { "lat": 41.8666051, "lon": -87.6248248 },
+    { "lat": 41.8666040, "lon": -87.6249309 },
+    { "lat": 41.8672897, "lon": -87.6249254 },
+    { "lat": 41.8672962, "lon": -87.6244005 },
+    { "lat": 41.8672944, "lon": -87.6243905 },
+    { "lat": 41.8672886, "lon": -87.6243815 },
+    { "lat": 41.8672812, "lon": -87.6243748 },
+    { "lat": 41.8672174, "lon": -87.6243748 },
+    { "lat": 41.8672176, "lon": -87.6243546 },
+    { "lat": 41.8672163, "lon": -87.6243406 },
+    { "lat": 41.8672126, "lon": -87.6243307 },
+    { "lat": 41.8672059, "lon": -87.6243268 },
+    { "lat": 41.8671959, "lon": -87.6243255 },
+    { "lat": 41.8667689, "lon": -87.6243177 },
+    { "lat": 41.8667590, "lon": -87.6243194 },
+    { "lat": 41.8667521, "lon": -87.6243245 },
+    { "lat": 41.8667487, "lon": -87.6243340 },
+    { "lat": 41.8667476, "lon": -87.6243479 },
+    { "lat": 41.8667462, "lon": -87.6244871 },
+    { "lat": 41.8667470, "lon": -87.6245007 },
+    { "lat": 41.8667513, "lon": -87.6245112 },
+    { "lat": 41.8667586, "lon": -87.6245161 },
+    { "lat": 41.8667679, "lon": -87.6245176 }
+  ],
+  "tags": {
+    "building": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 151477506,
+  "bounds": {
+    "minlat": 41.8667462,
+    "minlon": -87.6245252,
+    "maxlat": 41.8672176,
+    "maxlon": -87.6243177
+  },
+  "geometry": [
+    { "lat": 41.8667689, "lon": -87.6243177 },
+    { "lat": 41.8671649, "lon": -87.6243257 },
+    { "lat": 41.8671959, "lon": -87.6243255 },
+    { "lat": 41.8672059, "lon": -87.6243268 },
+    { "lat": 41.8672126, "lon": -87.6243307 },
+    { "lat": 41.8672163, "lon": -87.6243406 },
+    { "lat": 41.8672176, "lon": -87.6243546 },
+    { "lat": 41.8672174, "lon": -87.6243748 },
+    { "lat": 41.8672162, "lon": -87.6244934 },
+    { "lat": 41.8672154, "lon": -87.6245069 },
+    { "lat": 41.8672119, "lon": -87.6245183 },
+    { "lat": 41.8672046, "lon": -87.6245236 },
+    { "lat": 41.8671949, "lon": -87.6245252 },
+    { "lat": 41.8667679, "lon": -87.6245176 },
+    { "lat": 41.8667586, "lon": -87.6245161 },
+    { "lat": 41.8667513, "lon": -87.6245112 },
+    { "lat": 41.8667470, "lon": -87.6245007 },
+    { "lat": 41.8667462, "lon": -87.6244871 },
+    { "lat": 41.8667476, "lon": -87.6243479 },
+    { "lat": 41.8667487, "lon": -87.6243340 },
+    { "lat": 41.8667521, "lon": -87.6243245 },
+    { "lat": 41.8667590, "lon": -87.6243194 },
+    { "lat": 41.8667689, "lon": -87.6243177 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1212",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "building": "apartments",
+    "building:levels": "31",
+    "chicago:building_id": "371292",
+    "name": "1212 South Michigan"
+  }
+},
+{
+  "type": "way",
+  "id": 153273215,
+  "bounds": {
+    "minlat": 41.8668743,
+    "minlon": -87.6252243,
+    "maxlat": 41.8671447,
+    "maxlon": -87.6250241
+  },
+  "geometry": [
+    { "lat": 41.8671429, "lon": -87.6252028 },
+    { "lat": 41.8671447, "lon": -87.6250292 },
+    { "lat": 41.8668761, "lon": -87.6250241 },
+    { "lat": 41.8668743, "lon": -87.6251978 },
+    { "lat": 41.8669032, "lon": -87.6251989 },
+    { "lat": 41.8669187, "lon": -87.6252107 },
+    { "lat": 41.8669454, "lon": -87.6252187 },
+    { "lat": 41.8670089, "lon": -87.6252243 },
+    { "lat": 41.8670695, "lon": -87.6252206 },
+    { "lat": 41.8670939, "lon": -87.6252133 },
+    { "lat": 41.8671089, "lon": -87.6252031 },
+    { "lat": 41.8671429, "lon": -87.6252028 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1221",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "retail",
+    "chicago:building_id": "843352",
+    "name": "Pride",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 153273216,
+  "bounds": {
+    "minlat": 41.8668429,
+    "minlon": -87.6255185,
+    "maxlat": 41.8671670,
+    "maxlon": -87.6253871
+  },
+  "geometry": [
+    { "lat": 41.8671657, "lon": -87.6255185 },
+    { "lat": 41.8671670, "lon": -87.6253928 },
+    { "lat": 41.8668441, "lon": -87.6253871 },
+    { "lat": 41.8668429, "lon": -87.6255128 },
+    { "lat": 41.8671657, "lon": -87.6255185 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1221",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "amenity": "fuel",
+    "brand": "BP",
+    "brand:wikidata": "Q152057",
+    "building": "roof",
+    "chicago:building_id": "843353",
+    "name": "BP",
+    "self_service": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 181842577,
+  "bounds": {
+    "minlat": 41.8709901,
+    "minlon": -87.6257426,
+    "maxlat": 41.8712163,
+    "maxlon": -87.6250868
+  },
+  "geometry": [
+    { "lat": 41.8709901, "lon": -87.6257327 },
+    { "lat": 41.8710694, "lon": -87.6257363 },
+    { "lat": 41.8712063, "lon": -87.6257426 },
+    { "lat": 41.8712156, "lon": -87.6251880 },
+    { "lat": 41.8712163, "lon": -87.6251463 },
+    { "lat": 41.8711702, "lon": -87.6251446 },
+    { "lat": 41.8711694, "lon": -87.6250960 },
+    { "lat": 41.8710666, "lon": -87.6250903 },
+    { "lat": 41.8710040, "lon": -87.6250868 },
+    { "lat": 41.8709901, "lon": -87.6257327 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "825",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "university",
+    "building:levels": "17",
+    "name": "East-West University Student Life Center"
+  }
+},
+{
+  "type": "way",
+  "id": 226824871,
+  "bounds": {
+    "minlat": 41.8676037,
+    "minlon": -87.6256658,
+    "maxlat": 41.8678879,
+    "maxlon": -87.6251381
+  },
+  "geometry": [
+    { "lat": 41.8676037, "lon": -87.6256297 },
+    { "lat": 41.8676248, "lon": -87.6256587 },
+    { "lat": 41.8678461, "lon": -87.6256649 },
+    { "lat": 41.8678805, "lon": -87.6256658 },
+    { "lat": 41.8678879, "lon": -87.6251923 },
+    { "lat": 41.8678797, "lon": -87.6251679 },
+    { "lat": 41.8678610, "lon": -87.6251482 },
+    { "lat": 41.8678102, "lon": -87.6251461 },
+    { "lat": 41.8677822, "lon": -87.6251450 },
+    { "lat": 41.8676403, "lon": -87.6251391 },
+    { "lat": 41.8676339, "lon": -87.6251389 },
+    { "lat": 41.8676260, "lon": -87.6251386 },
+    { "lat": 41.8676148, "lon": -87.6251381 },
+    { "lat": 41.8676133, "lon": -87.6252058 },
+    { "lat": 41.8676078, "lon": -87.6254474 },
+    { "lat": 41.8676037, "lon": -87.6256297 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1147",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "retail",
+    "chicago:building_id": "370915"
+  }
+},
+{
+  "type": "way",
+  "id": 226825349,
+  "bounds": {
+    "minlat": 41.8675898,
+    "minlon": -87.6263897,
+    "maxlat": 41.8677326,
+    "maxlon": -87.6260374
+  },
+  "geometry": [
+    { "lat": 41.8677075, "lon": -87.6260385 },
+    { "lat": 41.8676603, "lon": -87.6260375 },
+    { "lat": 41.8675929, "lon": -87.6260374 },
+    { "lat": 41.8675918, "lon": -87.6262784 },
+    { "lat": 41.8675903, "lon": -87.6263430 },
+    { "lat": 41.8675898, "lon": -87.6263869 },
+    { "lat": 41.8677271, "lon": -87.6263897 },
+    { "lat": 41.8677326, "lon": -87.6260385 },
+    { "lat": 41.8677075, "lon": -87.6260385 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1152",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "residential",
+    "building:levels": "8",
+    "chicago:building_id": "815035",
+    "heritage": "yes",
+    "name": "Hotel Roosevelt",
+    "old_name": "Hotel Somerset",
+    "wikidata": "Q14688092",
+    "wikipedia": "en:Somerset Hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 226830184,
+  "bounds": {
+    "minlat": 41.8680238,
+    "minlon": -87.6250044,
+    "maxlat": 41.8690016,
+    "maxlon": -87.6243636
+  },
+  "geometry": [
+    { "lat": 41.8686493, "lon": -87.6243647 },
+    { "lat": 41.8686492, "lon": -87.6243923 },
+    { "lat": 41.8686489, "lon": -87.6244845 },
+    { "lat": 41.8686487, "lon": -87.6245230 },
+    { "lat": 41.8687004, "lon": -87.6245235 },
+    { "lat": 41.8687082, "lon": -87.6245054 },
+    { "lat": 41.8688269, "lon": -87.6245089 },
+    { "lat": 41.8689284, "lon": -87.6245119 },
+    { "lat": 41.8690016, "lon": -87.6245131 },
+    { "lat": 41.8689886, "lon": -87.6250044 },
+    { "lat": 41.8687352, "lon": -87.6249968 },
+    { "lat": 41.8687353, "lon": -87.6249786 },
+    { "lat": 41.8687356, "lon": -87.6249256 },
+    { "lat": 41.8686358, "lon": -87.6248663 },
+    { "lat": 41.8685724, "lon": -87.6248287 },
+    { "lat": 41.8685609, "lon": -87.6248219 },
+    { "lat": 41.8684862, "lon": -87.6248622 },
+    { "lat": 41.8683887, "lon": -87.6249147 },
+    { "lat": 41.8683882, "lon": -87.6249863 },
+    { "lat": 41.8681262, "lon": -87.6249784 },
+    { "lat": 41.8680238, "lon": -87.6249756 },
+    { "lat": 41.8680245, "lon": -87.6249402 },
+    { "lat": 41.8680290, "lon": -87.6247153 },
+    { "lat": 41.8680315, "lon": -87.6245077 },
+    { "lat": 41.8680330, "lon": -87.6244178 },
+    { "lat": 41.8681763, "lon": -87.6244190 },
+    { "lat": 41.8682118, "lon": -87.6244194 },
+    { "lat": 41.8682424, "lon": -87.6244201 },
+    { "lat": 41.8683824, "lon": -87.6244235 },
+    { "lat": 41.8684327, "lon": -87.6245196 },
+    { "lat": 41.8684832, "lon": -87.6245179 },
+    { "lat": 41.8684833, "lon": -87.6244829 },
+    { "lat": 41.8684837, "lon": -87.6243891 },
+    { "lat": 41.8684838, "lon": -87.6243636 },
+    { "lat": 41.8686493, "lon": -87.6243647 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1130",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "building": "apartments",
+    "chicago:building_id": "370068",
+    "name": "1130 South Michigan"
+  }
+},
+{
+  "type": "way",
+  "id": 226885912,
+  "bounds": {
+    "minlat": 41.8671755,
+    "minlon": -87.6262920,
+    "maxlat": 41.8672736,
+    "maxlon": -87.6260432
+  },
+  "geometry": [
+    { "lat": 41.8672600, "lon": -87.6260460 },
+    { "lat": 41.8671783, "lon": -87.6260432 },
+    { "lat": 41.8671777, "lon": -87.6260743 },
+    { "lat": 41.8671755, "lon": -87.6261933 },
+    { "lat": 41.8671853, "lon": -87.6261936 },
+    { "lat": 41.8672026, "lon": -87.6261942 },
+    { "lat": 41.8672008, "lon": -87.6262897 },
+    { "lat": 41.8672703, "lon": -87.6262920 },
+    { "lat": 41.8672736, "lon": -87.6261153 },
+    { "lat": 41.8672587, "lon": -87.6261148 },
+    { "lat": 41.8672600, "lon": -87.6260460 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "31",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East Roosevelt Road",
+    "amenity": "fast_food",
+    "building": "retail",
+    "building:levels": "1",
+    "cuisine": "acai;smoothie",
+    "diet:vegan": "yes",
+    "drive_through": "no",
+    "name": "Deep Purpl",
+    "website": "https://www.deeppurplchicago.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 460460180,
+  "bounds": {
+    "minlat": 41.8678592,
+    "minlon": -87.6266364,
+    "maxlat": 41.8681926,
+    "maxlon": -87.6260422
+  },
+  "geometry": [
+    { "lat": 41.8681809, "lon": -87.6266364 },
+    { "lat": 41.8681564, "lon": -87.6266334 },
+    { "lat": 41.8678592, "lon": -87.6265955 },
+    { "lat": 41.8678598, "lon": -87.6265601 },
+    { "lat": 41.8678623, "lon": -87.6264064 },
+    { "lat": 41.8678678, "lon": -87.6260422 },
+    { "lat": 41.8678959, "lon": -87.6260428 },
+    { "lat": 41.8679224, "lon": -87.6260433 },
+    { "lat": 41.8679809, "lon": -87.6260446 },
+    { "lat": 41.8680741, "lon": -87.6260465 },
+    { "lat": 41.8680810, "lon": -87.6260467 },
+    { "lat": 41.8681117, "lon": -87.6260473 },
+    { "lat": 41.8681673, "lon": -87.6260485 },
+    { "lat": 41.8681926, "lon": -87.6260490 },
+    { "lat": 41.8681809, "lon": -87.6266364 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:country": "US",
+    "addr:housenumber": "1136",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "apartments",
+    "building:levels": "26",
+    "building:units": "320",
+    "name": "Eleven40"
+  }
+},
+{
+  "type": "way",
+  "id": 530011771,
+  "bounds": {
+    "minlat": 41.8713360,
+    "minlon": -87.6250452,
+    "maxlat": 41.8716330,
+    "maxlon": -87.6244338
+  },
+  "geometry": [
+    { "lat": 41.8716270, "lon": -87.6250314 },
+    { "lat": 41.8716268, "lon": -87.6250452 },
+    { "lat": 41.8714205, "lon": -87.6250401 },
+    { "lat": 41.8713360, "lon": -87.6250375 },
+    { "lat": 41.8713481, "lon": -87.6244338 },
+    { "lat": 41.8714424, "lon": -87.6244365 },
+    { "lat": 41.8714750, "lon": -87.6244365 },
+    { "lat": 41.8715059, "lon": -87.6244364 },
+    { "lat": 41.8715663, "lon": -87.6244381 },
+    { "lat": 41.8716020, "lon": -87.6244392 },
+    { "lat": 41.8716013, "lon": -87.6244528 },
+    { "lat": 41.8716172, "lon": -87.6244532 },
+    { "lat": 41.8716330, "lon": -87.6244536 },
+    { "lat": 41.8716328, "lon": -87.6244709 },
+    { "lat": 41.8716270, "lon": -87.6250314 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "800",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "building": "apartments",
+    "building:colour": "grey",
+    "building:levels": "56",
+    "building:material": "glass",
+    "height": "189",
+    "name": "Essex on the Park",
+    "wikidata": "Q85759658",
+    "wikipedia": "en:Essex on the Park"
+  }
+},
+{
+  "type": "way",
+  "id": 562031017,
+  "bounds": {
+    "minlat": 41.8719261,
+    "minlon": -87.6267472,
+    "maxlat": 41.8723668,
+    "maxlon": -87.6261393
+  },
+  "geometry": [
+    { "lat": 41.8723668, "lon": -87.6262921 },
+    { "lat": 41.8723526, "lon": -87.6262917 },
+    { "lat": 41.8723374, "lon": -87.6262913 },
+    { "lat": 41.8723406, "lon": -87.6261446 },
+    { "lat": 41.8719376, "lon": -87.6261393 },
+    { "lat": 41.8719261, "lon": -87.6267316 },
+    { "lat": 41.8722778, "lon": -87.6267472 },
+    { "lat": 41.8722786, "lon": -87.6267228 },
+    { "lat": 41.8723581, "lon": -87.6267249 },
+    { "lat": 41.8723668, "lon": -87.6262921 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "754",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "college",
+    "building:levels": "5",
+    "construction": "university",
+    "layer": "1",
+    "name": "Columbia College Student Center",
+    "not:brand:wikidata": "Q1112588"
+  }
+},
+{
+  "type": "way",
+  "id": 1004190543,
+  "bounds": {
+    "minlat": 41.8735065,
+    "minlon": -87.6267902,
+    "maxlat": 41.8737708,
+    "maxlon": -87.6261721
+  },
+  "geometry": [
+    { "lat": 41.8737618, "lon": -87.6267902 },
+    { "lat": 41.8737643, "lon": -87.6266800 },
+    { "lat": 41.8737669, "lon": -87.6264052 },
+    { "lat": 41.8737708, "lon": -87.6261837 },
+    { "lat": 41.8735181, "lon": -87.6261721 },
+    { "lat": 41.8735065, "lon": -87.6267614 },
+    { "lat": 41.8735065, "lon": -87.6267827 },
+    { "lat": 41.8737618, "lon": -87.6267902 }
+  ],
+  "tags": {
+    "addr:housenumber": "626",
+    "addr:street": "South Wabash Avenue",
+    "building": "apartments",
+    "check_date": "2026-11-29",
+    "name": "626 On The Park",
+    "operator": "PeakMade Real Estate",
+    "start_date": "2026-08-14"
+  }
+},
+{
+  "type": "way",
+  "id": 1013794039,
+  "bounds": {
+    "minlat": 41.8697185,
+    "minlon": -87.6252773,
+    "maxlat": 41.8701096,
+    "maxlon": -87.6243906
+  },
+  "geometry": [
+    { "lat": 41.8700669, "lon": -87.6252773 },
+    { "lat": 41.8699499, "lon": -87.6252728 },
+    { "lat": 41.8697536, "lon": -87.6252612 },
+    { "lat": 41.8697605, "lon": -87.6248573 },
+    { "lat": 41.8697623, "lon": -87.6247276 },
+    { "lat": 41.8697185, "lon": -87.6247256 },
+    { "lat": 41.8697224, "lon": -87.6243906 },
+    { "lat": 41.8697657, "lon": -87.6243911 },
+    { "lat": 41.8697889, "lon": -87.6243915 },
+    { "lat": 41.8699240, "lon": -87.6243943 },
+    { "lat": 41.8700829, "lon": -87.6243976 },
+    { "lat": 41.8700827, "lon": -87.6244361 },
+    { "lat": 41.8701096, "lon": -87.6244535 },
+    { "lat": 41.8700806, "lon": -87.6246507 },
+    { "lat": 41.8700797, "lon": -87.6246927 },
+    { "lat": 41.8700669, "lon": -87.6252773 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1000",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "architect": "Jahn/",
+    "building": "apartments",
+    "building:flats": "738",
+    "building:levels": "74",
+    "height": "240",
+    "layer": "1",
+    "name": "1000M",
+    "start_date": "2024",
+    "wikidata": "Q21609042",
+    "wikipedia": "en:1000M"
+  }
+},
+{
+  "type": "way",
+  "id": 1267074372,
+  "bounds": {
+    "minlat": 41.8724385,
+    "minlon": -87.6244496,
+    "maxlat": 41.8726077,
+    "maxlon": -87.6243691
+  },
+  "geometry": [
+    { "lat": 41.8726070, "lon": -87.6244496 },
+    { "lat": 41.8726077, "lon": -87.6243909 },
+    { "lat": 41.8725981, "lon": -87.6243907 },
+    { "lat": 41.8725983, "lon": -87.6243725 },
+    { "lat": 41.8725840, "lon": -87.6243722 },
+    { "lat": 41.8724584, "lon": -87.6243693 },
+    { "lat": 41.8724511, "lon": -87.6243691 },
+    { "lat": 41.8724509, "lon": -87.6243875 },
+    { "lat": 41.8724385, "lon": -87.6243872 },
+    { "lat": 41.8724387, "lon": -87.6244473 },
+    { "lat": 41.8724615, "lon": -87.6244476 },
+    { "lat": 41.8724850, "lon": -87.6244479 },
+    { "lat": 41.8725228, "lon": -87.6244484 },
+    { "lat": 41.8725649, "lon": -87.6244490 },
+    { "lat": 41.8725815, "lon": -87.6244492 },
+    { "lat": 41.8726070, "lon": -87.6244496 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1269032994,
+  "bounds": {
+    "minlat": 41.8758481,
+    "minlon": -87.6257269,
+    "maxlat": 41.8762485,
+    "maxlon": -87.6248185
+  },
+  "geometry": [
+    { "lat": 41.8758481, "lon": -87.6256560 },
+    { "lat": 41.8758494, "lon": -87.6255897 },
+    { "lat": 41.8758508, "lon": -87.6255233 },
+    { "lat": 41.8758523, "lon": -87.6254549 },
+    { "lat": 41.8758534, "lon": -87.6253907 },
+    { "lat": 41.8759109, "lon": -87.6253897 },
+    { "lat": 41.8759193, "lon": -87.6248185 },
+    { "lat": 41.8762485, "lon": -87.6248215 },
+    { "lat": 41.8762435, "lon": -87.6251727 },
+    { "lat": 41.8762425, "lon": -87.6252406 },
+    { "lat": 41.8762345, "lon": -87.6257269 },
+    { "lat": 41.8759026, "lon": -87.6257159 },
+    { "lat": 41.8759044, "lon": -87.6256587 },
+    { "lat": 41.8758481, "lon": -87.6256560 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "50",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East Ida B. Wells Drive",
+    "amenity": "theatre",
+    "building": "theatre",
+    "name": "Auditorium Theatre",
+    "wikidata": "Q16975731",
+    "wikipedia": "en:Auditorium Theatre"
+  }
+},
+{
+  "type": "way",
+  "id": 1269033031,
+  "bounds": {
+    "minlat": 41.8754840,
+    "minlon": -87.6241228,
+    "maxlat": 41.8755195,
+    "maxlon": -87.6241041
+  },
+  "geometry": [
+    { "lat": 41.8755192, "lon": -87.6241228 },
+    { "lat": 41.8754840, "lon": -87.6241219 },
+    { "lat": 41.8754843, "lon": -87.6241041 },
+    { "lat": 41.8755195, "lon": -87.6241051 },
+    { "lat": 41.8755192, "lon": -87.6241228 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "building": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1269033032,
+  "bounds": {
+    "minlat": 41.8747542,
+    "minlon": -87.6244246,
+    "maxlat": 41.8747897,
+    "maxlon": -87.6244059
+  },
+  "geometry": [
+    { "lat": 41.8747894, "lon": -87.6244246 },
+    { "lat": 41.8747542, "lon": -87.6244237 },
+    { "lat": 41.8747545, "lon": -87.6244059 },
+    { "lat": 41.8747897, "lon": -87.6244069 },
+    { "lat": 41.8747894, "lon": -87.6244246 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "building": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1269033033,
+  "bounds": {
+    "minlat": 41.8734013,
+    "minlon": -87.6243923,
+    "maxlat": 41.8734368,
+    "maxlon": -87.6243736
+  },
+  "geometry": [
+    { "lat": 41.8734365, "lon": -87.6243923 },
+    { "lat": 41.8734013, "lon": -87.6243913 },
+    { "lat": 41.8734016, "lon": -87.6243736 },
+    { "lat": 41.8734368, "lon": -87.6243746 },
+    { "lat": 41.8734365, "lon": -87.6243923 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "building": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1269033037,
+  "bounds": {
+    "minlat": 41.8688678,
+    "minlon": -87.6242991,
+    "maxlat": 41.8689033,
+    "maxlon": -87.6242804
+  },
+  "geometry": [
+    { "lat": 41.8689030, "lon": -87.6242991 },
+    { "lat": 41.8688678, "lon": -87.6242981 },
+    { "lat": 41.8688681, "lon": -87.6242804 },
+    { "lat": 41.8689033, "lon": -87.6242814 },
+    { "lat": 41.8689030, "lon": -87.6242991 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "building": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1274724427,
+  "bounds": {
+    "minlat": 41.8720154,
+    "minlon": -87.6243629,
+    "maxlat": 41.8720516,
+    "maxlon": -87.6243445
+  },
+  "geometry": [
+    { "lat": 41.8720516, "lon": -87.6243460 },
+    { "lat": 41.8720158, "lon": -87.6243445 },
+    { "lat": 41.8720154, "lon": -87.6243615 },
+    { "lat": 41.8720512, "lon": -87.6243629 },
+    { "lat": 41.8720516, "lon": -87.6243460 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "building": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1301638771,
+  "bounds": {
+    "minlat": 41.8751508,
+    "minlon": -87.6245234,
+    "maxlat": 41.8753054,
+    "maxlon": -87.6244267
+  },
+  "geometry": [
+    { "lat": 41.8753054, "lon": -87.6245234 },
+    { "lat": 41.8753042, "lon": -87.6244290 },
+    { "lat": 41.8751517, "lon": -87.6244267 },
+    { "lat": 41.8751508, "lon": -87.6245185 },
+    { "lat": 41.8752281, "lon": -87.6245209 },
+    { "lat": 41.8753054, "lon": -87.6245234 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301638780,
+  "bounds": {
+    "minlat": 41.8745049,
+    "minlon": -87.6247713,
+    "maxlat": 41.8745399,
+    "maxlon": -87.6245049
+  },
+  "geometry": [
+    { "lat": 41.8745340, "lon": -87.6247713 },
+    { "lat": 41.8745049, "lon": -87.6247702 },
+    { "lat": 41.8745107, "lon": -87.6245049 },
+    { "lat": 41.8745399, "lon": -87.6245061 },
+    { "lat": 41.8745355, "lon": -87.6247006 },
+    { "lat": 41.8745340, "lon": -87.6247713 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301647153,
+  "bounds": {
+    "minlat": 41.8731946,
+    "minlon": -87.6254270,
+    "maxlat": 41.8732401,
+    "maxlon": -87.6251898
+  },
+  "geometry": [
+    { "lat": 41.8732401, "lon": -87.6251925 },
+    { "lat": 41.8732000, "lon": -87.6251898 },
+    { "lat": 41.8731946, "lon": -87.6254255 },
+    { "lat": 41.8732368, "lon": -87.6254270 },
+    { "lat": 41.8732373, "lon": -87.6253875 },
+    { "lat": 41.8732379, "lon": -87.6253480 },
+    { "lat": 41.8732384, "lon": -87.6253097 },
+    { "lat": 41.8732390, "lon": -87.6252702 },
+    { "lat": 41.8732395, "lon": -87.6252314 },
+    { "lat": 41.8732401, "lon": -87.6251925 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301647167,
+  "bounds": {
+    "minlat": 41.8742784,
+    "minlon": -87.6258779,
+    "maxlat": 41.8742953,
+    "maxlon": -87.6258223
+  },
+  "geometry": [
+    { "lat": 41.8742795, "lon": -87.6258223 },
+    { "lat": 41.8742784, "lon": -87.6258773 },
+    { "lat": 41.8742941, "lon": -87.6258779 },
+    { "lat": 41.8742953, "lon": -87.6258229 },
+    { "lat": 41.8742874, "lon": -87.6258226 },
+    { "lat": 41.8742795, "lon": -87.6258223 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301647168,
+  "bounds": {
+    "minlat": 41.8743342,
+    "minlon": -87.6255507,
+    "maxlat": 41.8743706,
+    "maxlon": -87.6254643
+  },
+  "geometry": [
+    { "lat": 41.8743342, "lon": -87.6255492 },
+    { "lat": 41.8743684, "lon": -87.6255507 },
+    { "lat": 41.8743706, "lon": -87.6254658 },
+    { "lat": 41.8743363, "lon": -87.6254643 },
+    { "lat": 41.8743352, "lon": -87.6255067 },
+    { "lat": 41.8743342, "lon": -87.6255492 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301647170,
+  "bounds": {
+    "minlat": 41.8733469,
+    "minlon": -87.6244748,
+    "maxlat": 41.8733850,
+    "maxlon": -87.6244344
+  },
+  "geometry": [
+    { "lat": 41.8733845, "lon": -87.6244748 },
+    { "lat": 41.8733850, "lon": -87.6244352 },
+    { "lat": 41.8733474, "lon": -87.6244344 },
+    { "lat": 41.8733469, "lon": -87.6244740 },
+    { "lat": 41.8733657, "lon": -87.6244744 },
+    { "lat": 41.8733845, "lon": -87.6244748 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301647171,
+  "bounds": {
+    "minlat": 41.8732170,
+    "minlon": -87.6248656,
+    "maxlat": 41.8732481,
+    "maxlon": -87.6247101
+  },
+  "geometry": [
+    { "lat": 41.8732449, "lon": -87.6248656 },
+    { "lat": 41.8732170, "lon": -87.6248645 },
+    { "lat": 41.8732202, "lon": -87.6247101 },
+    { "lat": 41.8732481, "lon": -87.6247111 },
+    { "lat": 41.8732465, "lon": -87.6247884 },
+    { "lat": 41.8732449, "lon": -87.6248656 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301674260,
+  "bounds": {
+    "minlat": 41.8724061,
+    "minlon": -87.6251586,
+    "maxlat": 41.8730581,
+    "maxlon": -87.6250914
+  },
+  "geometry": [
+    { "lat": 41.8730576, "lon": -87.6251586 },
+    { "lat": 41.8730579, "lon": -87.6251293 },
+    { "lat": 41.8730581, "lon": -87.6251032 },
+    { "lat": 41.8729963, "lon": -87.6251028 },
+    { "lat": 41.8728819, "lon": -87.6250996 },
+    { "lat": 41.8728628, "lon": -87.6250992 },
+    { "lat": 41.8728450, "lon": -87.6250989 },
+    { "lat": 41.8728154, "lon": -87.6250984 },
+    { "lat": 41.8726797, "lon": -87.6250961 },
+    { "lat": 41.8724074, "lon": -87.6250914 },
+    { "lat": 41.8724061, "lon": -87.6251474 },
+    { "lat": 41.8725442, "lon": -87.6251498 },
+    { "lat": 41.8727818, "lon": -87.6251535 },
+    { "lat": 41.8728443, "lon": -87.6251545 },
+    { "lat": 41.8728628, "lon": -87.6251548 },
+    { "lat": 41.8728806, "lon": -87.6251552 },
+    { "lat": 41.8730576, "lon": -87.6251586 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1301674267,
+  "bounds": {
+    "minlat": 41.8723122,
+    "minlon": -87.6257964,
+    "maxlat": 41.8723587,
+    "maxlon": -87.6257733
+  },
+  "geometry": [
+    { "lat": 41.8723587, "lon": -87.6257747 },
+    { "lat": 41.8723583, "lon": -87.6257964 },
+    { "lat": 41.8723122, "lon": -87.6257950 },
+    { "lat": 41.8723126, "lon": -87.6257733 },
+    { "lat": 41.8723366, "lon": -87.6257740 },
+    { "lat": 41.8723587, "lon": -87.6257747 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301674268,
+  "bounds": {
+    "minlat": 41.8719207,
+    "minlon": -87.6249644,
+    "maxlat": 41.8719678,
+    "maxlon": -87.6245614
+  },
+  "geometry": [
+    { "lat": 41.8719593, "lon": -87.6249644 },
+    { "lat": 41.8719207, "lon": -87.6249635 },
+    { "lat": 41.8719291, "lon": -87.6245614 },
+    { "lat": 41.8719678, "lon": -87.6245622 },
+    { "lat": 41.8719672, "lon": -87.6245882 },
+    { "lat": 41.8719651, "lon": -87.6246900 },
+    { "lat": 41.8719618, "lon": -87.6248452 },
+    { "lat": 41.8719612, "lon": -87.6248719 },
+    { "lat": 41.8719603, "lon": -87.6249178 },
+    { "lat": 41.8719599, "lon": -87.6249362 },
+    { "lat": 41.8719593, "lon": -87.6249644 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301674280,
+  "bounds": {
+    "minlat": 41.8729307,
+    "minlon": -87.6244611,
+    "maxlat": 41.8729708,
+    "maxlon": -87.6244403
+  },
+  "geometry": [
+    { "lat": 41.8729307, "lon": -87.6244599 },
+    { "lat": 41.8729311, "lon": -87.6244403 },
+    { "lat": 41.8729708, "lon": -87.6244408 },
+    { "lat": 41.8729708, "lon": -87.6244611 },
+    { "lat": 41.8729641, "lon": -87.6244609 },
+    { "lat": 41.8729508, "lon": -87.6244605 },
+    { "lat": 41.8729307, "lon": -87.6244599 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301794619,
+  "bounds": {
+    "minlat": 41.8714424,
+    "minlon": -87.6244365,
+    "maxlat": 41.8715059,
+    "maxlon": -87.6244162
+  },
+  "geometry": [
+    { "lat": 41.8714424, "lon": -87.6244365 },
+    { "lat": 41.8714424, "lon": -87.6244163 },
+    { "lat": 41.8715059, "lon": -87.6244162 },
+    { "lat": 41.8715059, "lon": -87.6244364 },
+    { "lat": 41.8714750, "lon": -87.6244365 },
+    { "lat": 41.8714424, "lon": -87.6244365 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1301794620,
+  "bounds": {
+    "minlat": 41.8717740,
+    "minlon": -87.6246706,
+    "maxlat": 41.8718012,
+    "maxlon": -87.6245634
+  },
+  "geometry": [
+    { "lat": 41.8717740, "lon": -87.6246701 },
+    { "lat": 41.8718001, "lon": -87.6246706 },
+    { "lat": 41.8718012, "lon": -87.6245644 },
+    { "lat": 41.8717756, "lon": -87.6245634 },
+    { "lat": 41.8717748, "lon": -87.6246167 },
+    { "lat": 41.8717740, "lon": -87.6246701 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1302109987,
+  "bounds": {
+    "minlat": 41.8693590,
+    "minlon": -87.6249510,
+    "maxlat": 41.8693907,
+    "maxlon": -87.6248924
+  },
+  "geometry": [
+    { "lat": 41.8693905, "lon": -87.6249510 },
+    { "lat": 41.8693590, "lon": -87.6249502 },
+    { "lat": 41.8693596, "lon": -87.6248924 },
+    { "lat": 41.8693907, "lon": -87.6248940 },
+    { "lat": 41.8693906, "lon": -87.6249225 },
+    { "lat": 41.8693905, "lon": -87.6249510 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303387124,
+  "bounds": {
+    "minlat": 41.8691925,
+    "minlon": -87.6255670,
+    "maxlat": 41.8692203,
+    "maxlon": -87.6255017
+  },
+  "geometry": [
+    { "lat": 41.8691925, "lon": -87.6255659 },
+    { "lat": 41.8692188, "lon": -87.6255670 },
+    { "lat": 41.8692203, "lon": -87.6255028 },
+    { "lat": 41.8691940, "lon": -87.6255017 },
+    { "lat": 41.8691932, "lon": -87.6255354 },
+    { "lat": 41.8691925, "lon": -87.6255659 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303387125,
+  "bounds": {
+    "minlat": 41.8691966,
+    "minlon": -87.6253421,
+    "maxlat": 41.8692263,
+    "maxlon": -87.6252769
+  },
+  "geometry": [
+    { "lat": 41.8691966, "lon": -87.6253409 },
+    { "lat": 41.8692249, "lon": -87.6253421 },
+    { "lat": 41.8692263, "lon": -87.6252781 },
+    { "lat": 41.8691981, "lon": -87.6252769 },
+    { "lat": 41.8691973, "lon": -87.6253095 },
+    { "lat": 41.8691966, "lon": -87.6253409 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303387127,
+  "bounds": {
+    "minlat": 41.8692099,
+    "minlon": -87.6247413,
+    "maxlat": 41.8692524,
+    "maxlon": -87.6245568
+  },
+  "geometry": [
+    { "lat": 41.8692099, "lon": -87.6247399 },
+    { "lat": 41.8692487, "lon": -87.6247413 },
+    { "lat": 41.8692524, "lon": -87.6245582 },
+    { "lat": 41.8692136, "lon": -87.6245568 },
+    { "lat": 41.8692118, "lon": -87.6246442 },
+    { "lat": 41.8692099, "lon": -87.6247399 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303387128,
+  "bounds": {
+    "minlat": 41.8690355,
+    "minlon": -87.6245279,
+    "maxlat": 41.8692353,
+    "maxlon": -87.6243564
+  },
+  "geometry": [
+    { "lat": 41.8692143, "lon": -87.6245272 },
+    { "lat": 41.8692321, "lon": -87.6245279 },
+    { "lat": 41.8692353, "lon": -87.6243643 },
+    { "lat": 41.8690355, "lon": -87.6243564 },
+    { "lat": 41.8690355, "lon": -87.6243728 },
+    { "lat": 41.8691869, "lon": -87.6243753 },
+    { "lat": 41.8692180, "lon": -87.6243758 },
+    { "lat": 41.8692143, "lon": -87.6245272 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303387143,
+  "bounds": {
+    "minlat": 41.8677194,
+    "minlon": -87.6243500,
+    "maxlat": 41.8677609,
+    "maxlon": -87.6242931
+  },
+  "geometry": [
+    { "lat": 41.8677603, "lon": -87.6243500 },
+    { "lat": 41.8677609, "lon": -87.6242939 },
+    { "lat": 41.8677200, "lon": -87.6242931 },
+    { "lat": 41.8677194, "lon": -87.6243492 },
+    { "lat": 41.8677394, "lon": -87.6243496 },
+    { "lat": 41.8677603, "lon": -87.6243500 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303387152,
+  "bounds": {
+    "minlat": 41.8679570,
+    "minlon": -87.6249756,
+    "maxlat": 41.8680245,
+    "maxlon": -87.6249377
+  },
+  "geometry": [
+    { "lat": 41.8679570, "lon": -87.6249731 },
+    { "lat": 41.8679577, "lon": -87.6249377 },
+    { "lat": 41.8680245, "lon": -87.6249402 },
+    { "lat": 41.8680238, "lon": -87.6249756 },
+    { "lat": 41.8680141, "lon": -87.6249752 },
+    { "lat": 41.8679570, "lon": -87.6249731 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1303387155,
+  "bounds": {
+    "minlat": 41.8684862,
+    "minlon": -87.6248910,
+    "maxlat": 41.8686358,
+    "maxlon": -87.6248219
+  },
+  "geometry": [
+    { "lat": 41.8686358, "lon": -87.6248663 },
+    { "lat": 41.8686272, "lon": -87.6248910 },
+    { "lat": 41.8685616, "lon": -87.6248497 },
+    { "lat": 41.8684952, "lon": -87.6248888 },
+    { "lat": 41.8684862, "lon": -87.6248622 },
+    { "lat": 41.8685609, "lon": -87.6248219 },
+    { "lat": 41.8685724, "lon": -87.6248287 },
+    { "lat": 41.8686358, "lon": -87.6248663 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303784004,
+  "bounds": {
+    "minlat": 41.8680727,
+    "minlon": -87.6260490,
+    "maxlat": 41.8681926,
+    "maxlon": -87.6260191
+  },
+  "geometry": [
+    { "lat": 41.8681926, "lon": -87.6260490 },
+    { "lat": 41.8680727, "lon": -87.6260191 },
+    { "lat": 41.8680810, "lon": -87.6260467 },
+    { "lat": 41.8681117, "lon": -87.6260473 },
+    { "lat": 41.8681673, "lon": -87.6260485 },
+    { "lat": 41.8681926, "lon": -87.6260490 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1303944444,
+  "bounds": {
+    "minlat": 41.8695715,
+    "minlon": -87.6266904,
+    "maxlat": 41.8696952,
+    "maxlon": -87.6260849
+  },
+  "geometry": [
+    { "lat": 41.8695715, "lon": -87.6266863 },
+    { "lat": 41.8696258, "lon": -87.6266883 },
+    { "lat": 41.8696801, "lon": -87.6266904 },
+    { "lat": 41.8696952, "lon": -87.6260872 },
+    { "lat": 41.8696687, "lon": -87.6260867 },
+    { "lat": 41.8696009, "lon": -87.6260853 },
+    { "lat": 41.8695848, "lon": -87.6260849 },
+    { "lat": 41.8695715, "lon": -87.6266863 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1010",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Wabash Avenue",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1304112842,
+  "bounds": {
+    "minlat": 41.8711049,
+    "minlon": -87.6261224,
+    "maxlat": 41.8711469,
+    "maxlon": -87.6260767
+  },
+  "geometry": [
+    { "lat": 41.8711049, "lon": -87.6261215 },
+    { "lat": 41.8711055, "lon": -87.6260767 },
+    { "lat": 41.8711469, "lon": -87.6260777 },
+    { "lat": 41.8711464, "lon": -87.6261224 },
+    { "lat": 41.8711260, "lon": -87.6261220 },
+    { "lat": 41.8711049, "lon": -87.6261215 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1304112845,
+  "bounds": {
+    "minlat": 41.8715380,
+    "minlon": -87.6261336,
+    "maxlat": 41.8715910,
+    "maxlon": -87.6260969
+  },
+  "geometry": [
+    { "lat": 41.8715904, "lon": -87.6261336 },
+    { "lat": 41.8715910, "lon": -87.6260985 },
+    { "lat": 41.8715386, "lon": -87.6260969 },
+    { "lat": 41.8715380, "lon": -87.6261320 },
+    { "lat": 41.8715640, "lon": -87.6261328 },
+    { "lat": 41.8715904, "lon": -87.6261336 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "relation",
+  "id": 7641335,
+  "bounds": {
+    "minlat": 41.8701197,
+    "minlon": -87.6252510,
+    "maxlat": 41.8705030,
+    "maxlon": -87.6244003
+  },
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "910",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:colour": "tan",
+    "building:levels": "19",
+    "chicago:building_id": "368657",
+    "name": "Michigan Avenue Lofts",
+    "type": "multipolygon",
+    "wikidata": "Q97703730"
+  }
+}
+
+  ]
+}
+

@@ -1,0 +1,1814 @@
+{
+ "seconds": 93,
+ "stats": {
+  "triangles": 286321,
+  "gatherSeconds": 3.2,
+  "signs": 5,
+  "signsOnWalls": 4,
+  "people": 0,
+  "floorColumns": 11858707,
+  "curbsSkipped": 0,
+  "walkableSamples": 0,
+  "flickerPairs": 58,
+  "skyDomes": 1,
+  "checkSeconds": 63.9
+ },
+ "issues": [
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13671.33,
+    "lat": 1289.13,
+    "h": 34.4,
+    "x": -458.73,
+    "y": 15.9,
+    "z": -1914.37,
+    "local": [
+     -458.73,
+     15.9,
+     -1914.37
+    ]
+   },
+   "amount": 4051.146,
+   "what": "two objects overlap in the same plane (within 5 mm) over 4051.15 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -459.39,
+     15.9,
+     -1917.5
+    ],
+    "to": [
+     -458.73,
+     15.9,
+     -1914.37
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13660.82,
+    "lat": 1277.17,
+    "h": 50.3,
+    "x": -470.43,
+    "y": 31.8,
+    "z": -1903.57,
+    "local": [
+     -470.43,
+     31.8,
+     -1903.57
+    ]
+   },
+   "amount": 2667.555,
+   "what": "two objects overlap in the same plane (within 5 mm) over 2667.56 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -470.38,
+     31.8,
+     -1900.37
+    ],
+    "to": [
+     -470.43,
+     31.8,
+     -1903.57
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13709.52,
+    "lat": 1318.3,
+    "h": 25.96,
+    "x": -430.52,
+    "y": 7.463,
+    "z": -1953.27,
+    "local": [
+     -430.52,
+     7.46,
+     -1953.27
+    ]
+   },
+   "amount": 3.6,
+   "what": "two objects overlap in the same plane (within 5 mm) over 3.60 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-greyStone\" MeshStandard #b4ada0 (instanced)",
+    "\"michigan-avenue-box-redBrick\" MeshStandard #9c4f3a (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -427.32,
+     7.46,
+     -1953.27
+    ],
+    "to": [
+     -430.52,
+     7.46,
+     -1953.27
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "Roosevelt",
+   "at": {
+    "d": 11045.58,
+    "lat": 250.23,
+    "h": 15.5,
+    "x": -532.73,
+    "y": 4,
+    "z": -634.97
+   },
+   "amount": 1974.603,
+   "what": "two objects overlap in the same plane (within 5 mm) over 1974.60 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": [
+    11045.53,
+    247.03,
+    4,
+    11045.58,
+    250.23,
+    4
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10881.41,
+    "lat": 132.17,
+    "h": 17.93,
+    "x": -366.46,
+    "y": 5.43,
+    "z": -519.95,
+    "local": [
+     -366.46,
+     5.43,
+     -519.95
+    ]
+   },
+   "amount": 15.681,
+   "what": "two objects overlap in the same plane (within 5 mm) over 15.68 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-cream\" MeshStandard #e0d9c8 (instanced)",
+    "\"michigan-avenue-box-greyStone\" MeshStandard #b4ada0 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -367.06,
+     5.43,
+     -519.95
+    ],
+    "to": [
+     -366.46,
+     5.43,
+     -519.95
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10870.7,
+    "lat": 215.36,
+    "h": 19.24,
+    "x": -357.62,
+    "y": 4.963,
+    "z": -603.32,
+    "local": [
+     -357.62,
+     4.96,
+     -603.32
+    ]
+   },
+   "amount": 15.84,
+   "what": "two objects overlap in the same plane (within 5 mm) over 15.84 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)",
+    "\"michigan-avenue-box-redBrick\" MeshStandard #9c4f3a (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -357.02,
+     4.96,
+     -603.34
+    ],
+    "to": [
+     -357.62,
+     4.96,
+     -603.32
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "at": {
+    "d": 10639,
+    "lat": -1.33,
+    "h": 0.02,
+    "x": -125.03,
+    "y": -11.606,
+    "z": -385.69
+   },
+   "amount": 41.04,
+   "what": "two objects overlap in the same plane (within 5 mm) over 41.04 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshStandard #a9adaa",
+    "MeshStandard #2f3336 (instanced)"
+   ],
+   "cam": [
+    10639,
+    -1.64,
+    -8.42,
+    10639,
+    -1.33,
+    -11.61
+   ]
+  },
+  {
+   "type": "flicker",
+   "at": {
+    "d": 10654,
+    "lat": -2.76,
+    "h": 0.02,
+    "x": -139.39,
+    "y": -11.743,
+    "z": -389.65
+   },
+   "amount": 35.388,
+   "what": "two objects overlap in the same plane (within 5 mm) over 35.39 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshStandard #a9adaa",
+    "MeshStandard #2f3336 (instanced)"
+   ],
+   "cam": [
+    10654,
+    -3.07,
+    -8.56,
+    10654,
+    -2.76,
+    -11.74
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10895.23,
+    "lat": 998.32,
+    "h": 21.69,
+    "x": -396.17,
+    "y": 6.963,
+    "z": -1385.7,
+    "local": [
+     -396.17,
+     6.96,
+     -1385.7
+    ]
+   },
+   "amount": 27.144,
+   "what": "two objects overlap in the same plane (within 5 mm) over 27.14 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)",
+    "\"michigan-avenue-box-greyStone\" MeshStandard #b4ada0 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -396.91,
+     6.96,
+     -1385.68
+    ],
+    "to": [
+     -396.17,
+     6.96,
+     -1385.7
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "at": {
+    "d": 10630,
+    "lat": 2.95,
+    "h": 0.02,
+    "x": -115.03,
+    "y": -11.199,
+    "z": -385.82
+   },
+   "amount": 41.832,
+   "what": "two objects overlap in the same plane (within 5 mm) over 41.83 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshStandard #a9adaa",
+    "MeshStandard #2f3336 (instanced)"
+   ],
+   "cam": [
+    10630,
+    2.64,
+    -8.01,
+    10630,
+    2.95,
+    -11.2
+   ]
+  },
+  {
+   "type": "flicker",
+   "at": {
+    "d": 10672,
+    "lat": 1.52,
+    "h": 0.02,
+    "x": -155.47,
+    "y": -11.335,
+    "z": -398.68
+   },
+   "amount": 41.616,
+   "what": "two objects overlap in the same plane (within 5 mm) over 41.62 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshStandard #a9adaa",
+    "MeshStandard #2f3336 (instanced)"
+   ],
+   "cam": [
+    10672,
+    1.21,
+    -8.15,
+    10672,
+    1.52,
+    -11.33
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "Roosevelt",
+   "at": {
+    "d": 11011.51,
+    "lat": -2.16,
+    "h": 6,
+    "x": -494.03,
+    "y": -5.5,
+    "z": -383.24
+   },
+   "amount": 0.097,
+   "what": "two objects overlap in the same plane (within 5 mm) over 972 cm²: they flicker (z-fighting)",
+   "objects": [
+    "MeshStandard #59605f (instanced)",
+    "MeshStandard #8f979a"
+   ],
+   "cam": [
+    11011.51,
+    -2.16,
+    -2.3,
+    11011.51,
+    -2.16,
+    -5.5
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10881.48,
+    "lat": 479.6,
+    "h": 20.71,
+    "x": -373.01,
+    "y": 5.583,
+    "z": -867.32,
+    "local": [
+     -373.01,
+     5.58,
+     -867.32
+    ]
+   },
+   "amount": 12.674,
+   "what": "two objects overlap in the same plane (within 5 mm) over 12.67 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)",
+    "\"michigan-avenue-box-cream\" MeshStandard #e0d9c8 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -373.61,
+     5.58,
+     -867.31
+    ],
+    "to": [
+     -373.01,
+     5.58,
+     -867.32
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10872.09,
+    "lat": 20.26,
+    "h": 17.66,
+    "x": -355.08,
+    "y": 5.913,
+    "z": -408.23,
+    "local": [
+     -355.08,
+     5.91,
+     -408.23
+    ]
+   },
+   "amount": 5.353,
+   "what": "two objects overlap in the same plane (within 5 mm) over 5.35 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-greyStone\" MeshStandard #b4ada0 (instanced)",
+    "\"michigan-avenue-box-buff\" MeshStandard #c8b896 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -355.08,
+     5.91,
+     -408.83
+    ],
+    "to": [
+     -355.08,
+     5.91,
+     -408.23
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10963.52,
+    "lat": 716.3,
+    "h": 13.9,
+    "x": -459.27,
+    "y": 2.4,
+    "z": -1102.47,
+    "local": [
+     -459.27,
+     2.4,
+     -1102.47
+    ]
+   },
+   "amount": 1107.489,
+   "what": "two objects overlap in the same plane (within 5 mm) over 1107.49 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -459.35,
+     2.4,
+     -1105.67
+    ],
+    "to": [
+     -459.27,
+     2.4,
+     -1102.47
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 11059.7,
+    "lat": 1301.01,
+    "h": 17.96,
+    "x": -387.36,
+    "y": 6.463,
+    "z": -1688.6,
+    "local": [
+     -387.36,
+     6.46,
+     -1688.6
+    ]
+   },
+   "amount": 12.229,
+   "what": "two objects overlap in the same plane (within 5 mm) over 12.23 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-limestone\" MeshStandard #d2cbbb (instanced)",
+    "\"michigan-avenue-box-redBrick\" MeshStandard #9c4f3a (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -390.56,
+     6.46,
+     -1688.6
+    ],
+    "to": [
+     -387.36,
+     6.46,
+     -1688.6
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13799.83,
+    "lat": 1273.28,
+    "h": 41.7,
+    "x": -477.77,
+    "y": 23.2,
+    "z": -2042.43,
+    "local": [
+     -477.77,
+     23.2,
+     -2042.43
+    ]
+   },
+   "amount": 3094.364,
+   "what": "two objects overlap in the same plane (within 5 mm) over 3094.36 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -477.79,
+     23.2,
+     -2045.63
+    ],
+    "to": [
+     -477.77,
+     23.2,
+     -2042.43
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "Roosevelt",
+   "at": {
+    "d": 11022.33,
+    "lat": 47.77,
+    "h": 13.9,
+    "x": -505.77,
+    "y": 2.4,
+    "z": -432.97
+   },
+   "amount": 476.922,
+   "what": "two objects overlap in the same plane (within 5 mm) over 476.92 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": [
+    11022.32,
+    44.57,
+    2.4,
+    11022.33,
+    47.77,
+    2.4
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10963.91,
+    "lat": 170.11,
+    "h": 13.5,
+    "x": -449.6,
+    "y": 2,
+    "z": -556.37,
+    "local": [
+     -449.6,
+     2,
+     -556.37
+    ]
+   },
+   "amount": 693.754,
+   "what": "two objects overlap in the same plane (within 5 mm) over 693.75 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -449.67,
+     2,
+     -559.57
+    ],
+    "to": [
+     -449.6,
+     2,
+     -556.37
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10929.13,
+    "lat": 1078.09,
+    "h": 14,
+    "x": -431.53,
+    "y": 2.4,
+    "z": -1464.83,
+    "local": [
+     -431.53,
+     2.4,
+     -1464.83
+    ]
+   },
+   "amount": 113.439,
+   "what": "two objects overlap in the same plane (within 5 mm) over 113.44 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -428.33,
+     2.4,
+     -1464.9
+    ],
+    "to": [
+     -431.53,
+     2.4,
+     -1464.83
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10958.28,
+    "lat": 1140.74,
+    "h": 74.9,
+    "x": -461.83,
+    "y": 63.4,
+    "z": -1526.93,
+    "local": [
+     -461.83,
+     63.4,
+     -1526.93
+    ]
+   },
+   "amount": 2449.103,
+   "what": "two objects overlap in the same plane (within 5 mm) over 2449.10 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -461.88,
+     63.4,
+     -1530.13
+    ],
+    "to": [
+     -461.83,
+     63.4,
+     -1526.93
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13759.04,
+    "lat": 1343.29,
+    "h": 25.9,
+    "x": -406.77,
+    "y": 7.403,
+    "z": -2003.4,
+    "local": [
+     -406.77,
+     7.4,
+     -2003.4
+    ]
+   },
+   "amount": 40.099,
+   "what": "two objects overlap in the same plane (within 5 mm) over 40.10 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)",
+    "\"michigan-avenue-box-buff\" MeshStandard #c8b896 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -406.13,
+     7.4,
+     -2003.41
+    ],
+    "to": [
+     -406.77,
+     7.4,
+     -2003.4
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10883.84,
+    "lat": 643.19,
+    "h": 22.73,
+    "x": -378.34,
+    "y": 6.963,
+    "z": -1030.83,
+    "local": [
+     -378.34,
+     6.96,
+     -1030.83
+    ]
+   },
+   "amount": 6.679,
+   "what": "two objects overlap in the same plane (within 5 mm) over 6.68 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-whiteTerracotta\" MeshStandard #e8e3d6 (instanced)",
+    "\"michigan-avenue-box-redBrick\" MeshStandard #9c4f3a (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -377.75,
+     6.96,
+     -1030.85
+    ],
+    "to": [
+     -378.34,
+     6.96,
+     -1030.83
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10961.85,
+    "lat": 926.99,
+    "h": 31.63,
+    "x": -461.47,
+    "y": 20.13,
+    "z": -1313.16,
+    "local": [
+     -461.47,
+     20.13,
+     -1313.16
+    ]
+   },
+   "amount": 31.466,
+   "what": "two objects overlap in the same plane (within 5 mm) over 31.47 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-limestone\" MeshStandard #d2cbbb (instanced)",
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -460.87,
+     20.13,
+     -1313.17
+    ],
+    "to": [
+     -461.47,
+     20.13,
+     -1313.16
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10963.47,
+    "lat": 565.14,
+    "h": 28.3,
+    "x": -456.43,
+    "y": 16.8,
+    "z": -951.33,
+    "local": [
+     -456.43,
+     16.8,
+     -951.33
+    ]
+   },
+   "amount": 1301.737,
+   "what": "two objects overlap in the same plane (within 5 mm) over 1301.74 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -456.55,
+     16.8,
+     -954.53
+    ],
+    "to": [
+     -456.43,
+     16.8,
+     -951.33
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "Roosevelt",
+   "at": {
+    "d": 11028.95,
+    "lat": 275.43,
+    "h": 13.9,
+    "x": -516.57,
+    "y": 2.4,
+    "z": -660.47
+   },
+   "amount": 608.656,
+   "what": "two objects overlap in the same plane (within 5 mm) over 608.66 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": [
+    11028.92,
+    272.23,
+    2.4,
+    11028.95,
+    275.43,
+    2.4
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "Roosevelt",
+   "at": {
+    "d": 11044.68,
+    "lat": 83.55,
+    "h": 27.3,
+    "x": -528.77,
+    "y": 15.8,
+    "z": -468.33
+   },
+   "amount": 3948.58,
+   "what": "two objects overlap in the same plane (within 5 mm) over 3948.58 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": [
+    11044.65,
+    80.35,
+    15.8,
+    11044.68,
+    83.55,
+    15.8
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10677.47,
+    "lat": 1411.77,
+    "h": -118.42,
+    "x": -196.53,
+    "y": 4,
+    "z": -1846.4,
+    "local": [
+     -196.53,
+     4,
+     -1846.4
+    ]
+   },
+   "amount": 7.457,
+   "what": "two objects overlap in the same plane (within 5 mm) over 7.46 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "\"michigan-avenue-box-aluminium\" MeshStandard #c9cccd (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -196.53,
+     4,
+     -1849.6
+    ],
+    "to": [
+     -196.53,
+     4,
+     -1846.4
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10893.06,
+    "lat": 643.19,
+    "h": 17.91,
+    "x": -387.47,
+    "y": 4,
+    "z": -1030.67,
+    "local": [
+     -387.47,
+     4,
+     -1030.67
+    ]
+   },
+   "amount": 0.078,
+   "what": "two objects overlap in the same plane (within 5 mm) over 783 cm²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "\"michigan-avenue-arch-whiteTerracotta\" MeshStandard #e8e3d6 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -387.52,
+     4,
+     -1033.87
+    ],
+    "to": [
+     -387.47,
+     4,
+     -1030.67
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10949.41,
+    "lat": 1140.71,
+    "h": 13.9,
+    "x": -452.97,
+    "y": 2.4,
+    "z": -1527.07,
+    "local": [
+     -452.97,
+     2.4,
+     -1527.07
+    ]
+   },
+   "amount": 125.659,
+   "what": "two objects overlap in the same plane (within 5 mm) over 125.66 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -453.01,
+     2.4,
+     -1530.27
+    ],
+    "to": [
+     -452.97,
+     2.4,
+     -1527.07
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13882.63,
+    "lat": 1369.58,
+    "h": 25.03,
+    "x": -383.56,
+    "y": 6.533,
+    "z": -2127.6,
+    "local": [
+     -383.56,
+     6.53,
+     -2127.6
+    ]
+   },
+   "amount": 3.599,
+   "what": "two objects overlap in the same plane (within 5 mm) over 3.60 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)",
+    "\"michigan-avenue-box-whiteTerracotta\" MeshStandard #e8e3d6 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -383.56,
+     6.53,
+     -2128.2
+    ],
+    "to": [
+     -383.56,
+     6.53,
+     -2127.6
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13445.24,
+    "lat": 1284.35,
+    "h": 28.2,
+    "x": -457.89,
+    "y": 9.7,
+    "z": -1688.23,
+    "local": [
+     -457.89,
+     9.7,
+     -1688.23
+    ]
+   },
+   "amount": 0.473,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.47 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-commonBrick\" MeshStandard #8f7563 (instanced)",
+    "\"michigan-avenue-box-redBrick\" MeshStandard #9c4f3a (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -457.89,
+     9.7,
+     -1687.63
+    ],
+    "to": [
+     -457.89,
+     9.7,
+     -1688.23
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13617.81,
+    "lat": 1367.48,
+    "h": 24.03,
+    "x": -379.08,
+    "y": 5.533,
+    "z": -1862.81,
+    "local": [
+     -379.08,
+     5.53,
+     -1862.81
+    ]
+   },
+   "amount": 3.6,
+   "what": "two objects overlap in the same plane (within 5 mm) over 3.60 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)",
+    "\"michigan-avenue-box-brownTerracotta\" MeshStandard #8a5a40 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -379.09,
+     5.53,
+     -1863.41
+    ],
+    "to": [
+     -379.08,
+     5.53,
+     -1862.81
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10934.69,
+    "lat": 1263.44,
+    "h": 17.34,
+    "x": -376.67,
+    "y": 5.8,
+    "z": -1651.22,
+    "local": [
+     -376.67,
+     5.8,
+     -1651.22
+    ]
+   },
+   "amount": 0.681,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.68 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-whiteTerracotta\" MeshStandard #e8e3d6 (instanced)",
+    "\"michigan-avenue-box-limestone\" MeshStandard #d2cbbb (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -376.67,
+     2.6,
+     -1651.22
+    ],
+    "to": [
+     -376.67,
+     5.8,
+     -1651.22
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10731.27,
+    "lat": 980.48,
+    "h": -35.58,
+    "x": -375.75,
+    "y": 45.93,
+    "z": -1372.72,
+    "local": [
+     -375.75,
+     45.93,
+     -1372.72
+    ]
+   },
+   "amount": 13.682,
+   "what": "two objects overlap in the same plane (within 5 mm) over 13.68 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-greyStone\" MeshStandard #b4ada0 (instanced)",
+    "\"michigan-avenue-box-limestone\" MeshStandard #d2cbbb (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -375.75,
+     42.73,
+     -1372.72
+    ],
+    "to": [
+     -375.75,
+     45.93,
+     -1372.72
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10919.77,
+    "lat": 624.16,
+    "h": 20.18,
+    "x": -413.82,
+    "y": 8.463,
+    "z": -1011.15,
+    "local": [
+     -413.82,
+     8.46,
+     -1011.15
+    ]
+   },
+   "amount": 0.236,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.24 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-limestone\" MeshStandard #d2cbbb (instanced)",
+    "\"michigan-avenue-box-commonBrick\" MeshStandard #8f7563 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -413.82,
+     8.46,
+     -1007.95
+    ],
+    "to": [
+     -413.82,
+     8.46,
+     -1011.15
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10871.16,
+    "lat": 252.78,
+    "h": 18.85,
+    "x": -358.81,
+    "y": 4.167,
+    "z": -640.73,
+    "local": [
+     -358.81,
+     4.17,
+     -640.73
+    ]
+   },
+   "amount": 7.331,
+   "what": "two objects overlap in the same plane (within 5 mm) over 7.33 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-storefront\" MeshStandard #3c4652",
+    "\"michigan-avenue-glass\" MeshStandard #2b323a"
+   ],
+   "cam": {
+    "from": [
+     -358.21,
+     4.17,
+     -640.73
+    ],
+    "to": [
+     -358.81,
+     4.17,
+     -640.73
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10871.31,
+    "lat": 255.49,
+    "h": 17.9,
+    "x": -359.01,
+    "y": 3.2,
+    "z": -643.44,
+    "local": [
+     -359.01,
+     3.2,
+     -643.44
+    ]
+   },
+   "amount": 2.291,
+   "what": "two objects overlap in the same plane (within 5 mm) over 2.29 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)",
+    "\"michigan-avenue-box-aluminium\" MeshStandard #c9cccd (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -362.21,
+     3.2,
+     -643.44
+    ],
+    "to": [
+     -359.01,
+     3.2,
+     -643.44
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10871.2,
+    "lat": 255.59,
+    "h": 36.45,
+    "x": -358.91,
+    "y": 21.733,
+    "z": -643.54,
+    "local": [
+     -358.91,
+     21.73,
+     -643.54
+    ]
+   },
+   "amount": 0.975,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.97 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-buff\" MeshStandard #c8b896 (instanced)",
+    "\"michigan-avenue-box-aluminium\" MeshStandard #c9cccd (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -362.11,
+     21.73,
+     -643.54
+    ],
+    "to": [
+     -358.91,
+     21.73,
+     -643.54
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10900.7,
+    "lat": 1100.11,
+    "h": 93.68,
+    "x": -403.52,
+    "y": 79.8,
+    "z": -1487.37,
+    "local": [
+     -403.52,
+     79.8,
+     -1487.37
+    ]
+   },
+   "amount": 3.822,
+   "what": "two objects overlap in the same plane (within 5 mm) over 3.82 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-commonBrick\" MeshStandard #8f7563 (instanced)",
+    "\"michigan-avenue-box-buff\" MeshStandard #c8b896 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -403.52,
+     76.6,
+     -1487.37
+    ],
+    "to": [
+     -403.52,
+     79.8,
+     -1487.37
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10923.72,
+    "lat": 907.51,
+    "h": 26.25,
+    "x": -422.99,
+    "y": 14.567,
+    "z": -1294.38,
+    "local": [
+     -422.99,
+     14.57,
+     -1294.38
+    ]
+   },
+   "amount": 0.237,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.24 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-commonBrick\" MeshStandard #8f7563 (instanced)",
+    "\"michigan-avenue-box-greyStone\" MeshStandard #b4ada0 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -422.99,
+     14.57,
+     -1293.78
+    ],
+    "to": [
+     -422.99,
+     14.57,
+     -1294.38
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13708.86,
+    "lat": 1367.75,
+    "h": 39,
+    "x": -381.07,
+    "y": 20.5,
+    "z": -1953.83,
+    "local": [
+     -381.07,
+     20.5,
+     -1953.83
+    ]
+   },
+   "amount": 0.567,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.57 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-cream\" MeshStandard #e0d9c8 (instanced)",
+    "\"michigan-avenue-box-bronze\" MeshStandard #4a3f33 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -381.08,
+     20.5,
+     -1954.57
+    ],
+    "to": [
+     -381.07,
+     20.5,
+     -1953.83
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13733.95,
+    "lat": 1368.29,
+    "h": 26.03,
+    "x": -381.16,
+    "y": 7.533,
+    "z": -1978.94,
+    "local": [
+     -381.16,
+     7.53,
+     -1978.94
+    ]
+   },
+   "amount": 0.72,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.72 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-greyStone\" MeshStandard #b4ada0 (instanced)",
+    "\"michigan-avenue-box-marble\" MeshStandard #eae6de (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -381.16,
+     7.53,
+     -1978.2
+    ],
+    "to": [
+     -381.16,
+     7.53,
+     -1978.94
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13883.45,
+    "lat": 1319.62,
+    "h": 45.97,
+    "x": -433.52,
+    "y": 27.467,
+    "z": -2127.18,
+    "local": [
+     -433.52,
+     27.47,
+     -2127.18
+    ]
+   },
+   "amount": 0.473,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.47 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-commonBrick\" MeshStandard #8f7563 (instanced)",
+    "\"michigan-avenue-box-granite\" MeshStandard #6a655e (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -433.52,
+     27.47,
+     -2126.58
+    ],
+    "to": [
+     -433.52,
+     27.47,
+     -2127.18
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10942.92,
+    "lat": 337.53,
+    "h": 38.93,
+    "x": -431.7,
+    "y": 27.433,
+    "z": -724.14,
+    "local": [
+     -431.7,
+     27.43,
+     -724.14
+    ]
+   },
+   "amount": 0.473,
+   "what": "two objects overlap in the same plane (within 5 mm) over 0.47 m²: they flicker (z-fighting)",
+   "objects": [
+    "\"michigan-avenue-box-commonBrick\" MeshStandard #8f7563 (instanced)",
+    "\"michigan-avenue-box-whiteTerracotta\" MeshStandard #e8e3d6 (instanced)"
+   ],
+   "cam": {
+    "from": [
+     -431.7,
+     27.43,
+     -723.54
+    ],
+    "to": [
+     -431.7,
+     27.43,
+     -724.14
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "Roosevelt",
+   "at": {
+    "d": 11028.83,
+    "lat": 385.04,
+    "h": 58.5,
+    "x": -518.47,
+    "y": 47,
+    "z": -770.07
+   },
+   "amount": 6940.663,
+   "what": "two objects overlap in the same plane (within 5 mm) over 6940.66 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": [
+    11028.89,
+    388.24,
+    47,
+    11028.83,
+    385.04,
+    47
+   ]
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13847.86,
+    "lat": 1273.84,
+    "h": 19.9,
+    "x": -478.4,
+    "y": 1.4,
+    "z": -2090.47,
+    "local": [
+     -478.4,
+     1.4,
+     -2090.47
+    ]
+   },
+   "amount": 415.043,
+   "what": "two objects overlap in the same plane (within 5 mm) over 415.04 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -478.43,
+     1.4,
+     -2093.67
+    ],
+    "to": [
+     -478.4,
+     1.4,
+     -2090.47
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13847.86,
+    "lat": 1273.84,
+    "h": 64.1,
+    "x": -478.4,
+    "y": 45.6,
+    "z": -2090.47,
+    "local": [
+     -478.4,
+     45.6,
+     -2090.47
+    ]
+   },
+   "amount": 79.056,
+   "what": "two objects overlap in the same plane (within 5 mm) over 79.06 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -478.43,
+     45.6,
+     -2093.67
+    ],
+    "to": [
+     -478.4,
+     45.6,
+     -2090.47
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13813.63,
+    "lat": 1273.59,
+    "h": 36.7,
+    "x": -477.8,
+    "y": 18.2,
+    "z": -2056.23,
+    "local": [
+     -477.8,
+     18.2,
+     -2056.23
+    ]
+   },
+   "amount": 116.809,
+   "what": "two objects overlap in the same plane (within 5 mm) over 116.81 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -477.79,
+     18.2,
+     -2053.03
+    ],
+    "to": [
+     -477.8,
+     18.2,
+     -2056.23
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13799.83,
+    "lat": 1273.28,
+    "h": 41.7,
+    "x": -477.77,
+    "y": 23.2,
+    "z": -2042.43,
+    "local": [
+     -477.77,
+     23.2,
+     -2042.43
+    ]
+   },
+   "amount": 139.631,
+   "what": "two objects overlap in the same plane (within 5 mm) over 139.63 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -477.79,
+     23.2,
+     -2045.63
+    ],
+    "to": [
+     -477.77,
+     23.2,
+     -2042.43
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13540.02,
+    "lat": 1294.7,
+    "h": 19.9,
+    "x": -449.9,
+    "y": 1.4,
+    "z": -1783.23,
+    "local": [
+     -449.9,
+     1.4,
+     -1783.23
+    ]
+   },
+   "amount": 855.368,
+   "what": "two objects overlap in the same plane (within 5 mm) over 855.37 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -453.1,
+     1.4,
+     -1783.19
+    ],
+    "to": [
+     -449.9,
+     1.4,
+     -1783.23
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 13540.02,
+    "lat": 1294.7,
+    "h": 77.83,
+    "x": -449.9,
+    "y": 59.333,
+    "z": -1783.23,
+    "local": [
+     -449.9,
+     59.33,
+     -1783.23
+    ]
+   },
+   "amount": 162.927,
+   "what": "two objects overlap in the same plane (within 5 mm) over 162.93 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -453.1,
+     59.33,
+     -1783.19
+    ],
+    "to": [
+     -449.9,
+     59.33,
+     -1783.23
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10940.65,
+    "lat": 1123.94,
+    "h": 12.71,
+    "x": -443.9,
+    "y": 1.2,
+    "z": -1510.47,
+    "local": [
+     -443.9,
+     1.2,
+     -1510.47
+    ]
+   },
+   "amount": 415.15,
+   "what": "two objects overlap in the same plane (within 5 mm) over 415.15 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -440.7,
+     1.2,
+     -1510.5
+    ],
+    "to": [
+     -443.9,
+     1.2,
+     -1510.47
+    ]
+   }
+  },
+  {
+   "type": "flicker",
+   "station": "michigan-avenue",
+   "at": {
+    "d": 10946.75,
+    "lat": 97.05,
+    "h": 21.1,
+    "x": -431.1,
+    "y": 9.6,
+    "z": -483.63,
+    "local": [
+     -431.1,
+     9.6,
+     -483.63
+    ]
+   },
+   "amount": 410.045,
+   "what": "two objects overlap in the same plane (within 5 mm) over 410.05 m²: they flicker (z-fighting)",
+   "objects": [
+    "MeshBasic #ffffff textured",
+    "MeshBasic #ffffff textured"
+   ],
+   "cam": {
+    "from": [
+     -431.01,
+     9.6,
+     -480.43
+    ],
+    "to": [
+     -431.1,
+     9.6,
+     -483.63
+    ]
+   }
+  }
+ ]
+}

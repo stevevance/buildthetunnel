@@ -1,0 +1,416 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-12T23:38:02Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 1028896245,
+  "bounds": {
+    "minlat": 41.8844774,
+    "minlon": -87.6309528,
+    "maxlat": 41.8844832,
+    "maxlon": -87.6294681
+  },
+  "geometry": [
+    { "lat": 41.8844831, "lon": -87.6294681 },
+    { "lat": 41.8844832, "lon": -87.6295519 },
+    { "lat": 41.8844826, "lon": -87.6296058 },
+    { "lat": 41.8844820, "lon": -87.6297682 },
+    { "lat": 41.8844775, "lon": -87.6308122 },
+    { "lat": 41.8844774, "lon": -87.6309528 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "parking:left": "no",
+    "parking:right": "separate",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left||",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896248,
+  "bounds": {
+    "minlat": 41.8844753,
+    "minlon": -87.6316904,
+    "maxlat": 41.8844774,
+    "maxlon": -87.6309528
+  },
+  "geometry": [
+    { "lat": 41.8844774, "lon": -87.6309528 },
+    { "lat": 41.8844774, "lon": -87.6310840 },
+    { "lat": 41.8844756, "lon": -87.6315885 },
+    { "lat": 41.8844753, "lon": -87.6316904 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896249,
+  "bounds": {
+    "minlat": 41.8844739,
+    "minlon": -87.6320914,
+    "maxlat": 41.8844753,
+    "maxlon": -87.6316904
+  },
+  "geometry": [
+    { "lat": 41.8844753, "lon": -87.6316904 },
+    { "lat": 41.8844739, "lon": -87.6320914 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896250,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6324021,
+    "maxlat": 41.8844739,
+    "maxlon": -87.6320914
+  },
+  "geometry": [
+    { "lat": 41.8844739, "lon": -87.6320914 },
+    { "lat": 41.8844739, "lon": -87.6322764 },
+    { "lat": 41.8844738, "lon": -87.6324021 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896252,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6325268,
+    "maxlat": 41.8844738,
+    "maxlon": -87.6324021
+  },
+  "geometry": [
+    { "lat": 41.8844738, "lon": -87.6324021 },
+    { "lat": 41.8844738, "lon": -87.6324625 },
+    { "lat": 41.8844738, "lon": -87.6325268 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896253,
+  "bounds": {
+    "minlat": 41.8844698,
+    "minlon": -87.6335860,
+    "maxlat": 41.8844745,
+    "maxlon": -87.6326241
+  },
+  "geometry": [
+    { "lat": 41.8844745, "lon": -87.6326241 },
+    { "lat": 41.8844706, "lon": -87.6334144 },
+    { "lat": 41.8844698, "lon": -87.6335860 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1137194390,
+  "bounds": {
+    "minlat": 41.8857353,
+    "minlon": -87.6339477,
+    "maxlat": 41.8857414,
+    "maxlon": -87.6325620
+  },
+  "geometry": [
+    { "lat": 41.8857353, "lon": -87.6339477 },
+    { "lat": 41.8857365, "lon": -87.6338201 },
+    { "lat": 41.8857360, "lon": -87.6335002 },
+    { "lat": 41.8857372, "lon": -87.6331709 },
+    { "lat": 41.8857400, "lon": -87.6326485 },
+    { "lat": 41.8857414, "lon": -87.6325620 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "4",
+    "loc_ref": "200 N",
+    "maxheight:signed": "no",
+    "name": "West Lake Street",
+    "name:etymology:wikidata": "Q1169",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|||right",
+    "wikidata": "Q3216465",
+    "wikipedia": "en:Lake Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 1137194392,
+  "bounds": {
+    "minlat": 41.8857424,
+    "minlon": -87.6323866,
+    "maxlat": 41.8857470,
+    "maxlon": -87.6309862
+  },
+  "geometry": [
+    { "lat": 41.8857424, "lon": -87.6323866 },
+    { "lat": 41.8857427, "lon": -87.6323006 },
+    { "lat": 41.8857435, "lon": -87.6320566 },
+    { "lat": 41.8857460, "lon": -87.6316454 },
+    { "lat": 41.8857469, "lon": -87.6314181 },
+    { "lat": 41.8857461, "lon": -87.6311095 },
+    { "lat": 41.8857470, "lon": -87.6309862 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "4",
+    "loc_ref": "200 N",
+    "name": "West Lake Street",
+    "name:etymology:wikidata": "Q1169",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "|||right",
+    "wikidata": "Q3216465",
+    "wikipedia": "en:Lake Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 1137194394,
+  "bounds": {
+    "minlat": 41.8857465,
+    "minlon": -87.6309862,
+    "maxlat": 41.8857470,
+    "maxlon": -87.6302068
+  },
+  "geometry": [
+    { "lat": 41.8857470, "lon": -87.6309862 },
+    { "lat": 41.8857469, "lon": -87.6308743 },
+    { "lat": 41.8857466, "lon": -87.6303682 },
+    { "lat": 41.8857465, "lon": -87.6302068 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "3",
+    "loc_ref": "200 N",
+    "name": "West Lake Street",
+    "name:etymology:wikidata": "Q1169",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left||",
+    "wikidata": "Q3216465",
+    "wikipedia": "en:Lake Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 1137194396,
+  "bounds": {
+    "minlat": 41.8857414,
+    "minlon": -87.6325620,
+    "maxlat": 41.8857424,
+    "maxlon": -87.6323866
+  },
+  "geometry": [
+    { "lat": 41.8857414, "lon": -87.6325620 },
+    { "lat": 41.8857424, "lon": -87.6323866 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "loc_ref": "200 N",
+    "name": "West Lake Street",
+    "name:etymology:wikidata": "Q1169",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q3216465",
+    "wikipedia": "en:Lake Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 1176285153,
+  "bounds": {
+    "minlat": 41.8844844,
+    "minlon": -87.6375998,
+    "maxlat": 41.8845644,
+    "maxlon": -87.6243714
+  },
+  "geometry": [
+    { "lat": 41.8844844, "lon": -87.6243714 },
+    { "lat": 41.8845641, "lon": -87.6245720 },
+    { "lat": 41.8845644, "lon": -87.6246933 },
+    { "lat": 41.8845629, "lon": -87.6252408 },
+    { "lat": 41.8845604, "lon": -87.6261108 },
+    { "lat": 41.8845602, "lon": -87.6262637 },
+    { "lat": 41.8845601, "lon": -87.6263983 },
+    { "lat": 41.8845581, "lon": -87.6270655 },
+    { "lat": 41.8845575, "lon": -87.6272500 },
+    { "lat": 41.8845543, "lon": -87.6277415 },
+    { "lat": 41.8845556, "lon": -87.6279042 },
+    { "lat": 41.8845551, "lon": -87.6281077 },
+    { "lat": 41.8845548, "lon": -87.6281664 },
+    { "lat": 41.8845489, "lon": -87.6293135 },
+    { "lat": 41.8845486, "lon": -87.6293681 },
+    { "lat": 41.8845480, "lon": -87.6294706 },
+    { "lat": 41.8845476, "lon": -87.6295582 },
+    { "lat": 41.8845465, "lon": -87.6296066 },
+    { "lat": 41.8845471, "lon": -87.6296479 },
+    { "lat": 41.8845417, "lon": -87.6308152 },
+    { "lat": 41.8845433, "lon": -87.6309565 },
+    { "lat": 41.8845426, "lon": -87.6310834 },
+    { "lat": 41.8845413, "lon": -87.6316926 },
+    { "lat": 41.8845402, "lon": -87.6322775 },
+    { "lat": 41.8845398, "lon": -87.6324021 },
+    { "lat": 41.8845386, "lon": -87.6325281 },
+    { "lat": 41.8845383, "lon": -87.6326251 },
+    { "lat": 41.8845368, "lon": -87.6331241 },
+    { "lat": 41.8845356, "lon": -87.6334150 },
+    { "lat": 41.8845340, "lon": -87.6337886 },
+    { "lat": 41.8845323, "lon": -87.6339180 },
+    { "lat": 41.8845330, "lon": -87.6340327 },
+    { "lat": 41.8845322, "lon": -87.6342124 },
+    { "lat": 41.8845319, "lon": -87.6343446 },
+    { "lat": 41.8845317, "lon": -87.6344312 },
+    { "lat": 41.8845302, "lon": -87.6352401 },
+    { "lat": 41.8845306, "lon": -87.6354020 },
+    { "lat": 41.8845298, "lon": -87.6355190 },
+    { "lat": 41.8845295, "lon": -87.6356661 },
+    { "lat": 41.8845256, "lon": -87.6367387 },
+    { "lat": 41.8845252, "lon": -87.6368449 },
+    { "lat": 41.8845254, "lon": -87.6369656 },
+    { "lat": 41.8845243, "lon": -87.6370877 },
+    { "lat": 41.8845238, "lon": -87.6372010 },
+    { "lat": 41.8845236, "lon": -87.6372756 },
+    { "lat": 41.8845228, "lon": -87.6374964 },
+    { "lat": 41.8845225, "lon": -87.6375998 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "cycleway",
+    "name": "Randolph Street Bikeway",
+    "oneway": "yes",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 1285031391,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6326241,
+    "maxlat": 41.8844745,
+    "maxlon": -87.6325268
+  },
+  "geometry": [
+    { "lat": 41.8844738, "lon": -87.6325268 },
+    { "lat": 41.8844745, "lon": -87.6326241 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+}
+
+  ]
+}
+

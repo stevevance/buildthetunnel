@@ -300,6 +300,16 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-12-05 | Howard/Clark surroundings (droplet) | 20 min / 200k, $10 | ? | ? | ? ($1.93) | no; no OSM tags or photos (Overpass refused) |
 | 2026-12-05 | Salt Shed stage and sign, v3 search (droplet) | 10 min / 120k, $5 | 10.5 | 37 | ? ($1.20) | no; nothing found, model unchanged |
 | 2026-12-05 | McCormick Place v2, grid fix and photos (droplet) | 30 min / 300k, $15 | 13 | 55 | ? ($2.82) | no |
+| 2026-12-12 | Millennium Park (droplet, Dev Map) | 30 min / 300k, $15 | 19 | ? | ? ($3.51) | no; lint timed out on the droplet, linted on the Mac |
+| 2026-12-12 | Millennium Park flicker fix (droplet) | 10 min, $5 | ? | ? | ? ($0.45) | no |
+| 2026-12-12 | Maggie Daley Park (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($2.59) | no |
+| 2026-12-12 | Randolph St east of Michigan (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($2.75) | no |
+| 2026-12-12 | Michigan Ave run 1, Randolph–Monroe (droplet) | 30 min / 300k, $15 | 15.7 | ? | ? ($3.08) | no |
+| 2026-12-12 | Michigan Ave run 2, Monroe–Congress and the Art Institute (droplet) | 30 min / 300k, $15 | ? | ? | ? ($3.26) | no |
+| 2026-12-12 | Michigan Ave kit flicker fix 1 (droplet) | 20 min, $8 | ? | ? | ? ($1.75) | no; ran out of lint runs |
+| 2026-12-12 | Michigan Ave run 3, two failed starts (sudo overspan with redirects refused by the allow-list) | $15 | 2 | 9-10 | ? ($0.75) | no; OSM then fetched on the Mac |
+| 2026-12-12 | Michigan Ave run 3, Congress–Roosevelt (droplet, OSM supplied) | 30 min / 300k, $15 | ? | ? | ? ($3.16) | no |
+| 2026-12-12 | Michigan Ave final flicker pass (droplet) | 20 min, $8 | ? | ? | ? ($2.92) | no; 18 tiny spots left |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.

@@ -1,0 +1,31 @@
+park bbox -132.8 -191.2 146.5 187.5; site [-137, -196, 151, 192]
+East Randolph Street: mean x 23.4 z -202.5 (n 69)
+North Columbus Drive: mean x 161.5 z -67.1 (n 20)
+South Columbus Drive: mean x 149.6 z 141.5 (n 22)
+East Monroe Street: mean x -174.0 z 196.5 (n 5)
+terrain 115x155 cells, y -3.61..14.30
+pavilion (way 126978545): bbox [12.1, -111.7, 105.6, -90.1] roof90 22.49 ground 5.47
+exelonNW (way 234847963): bbox [12.0, -173.6, 23.6, -158.5] roof90 18.76 ground 7.41
+exelonNE (way 234847961): bbox [90.5, -175.1, 101.7, -159.7] roof90 20.92 ground 10.47
+exelonSW (way 126977943): bbox [23.5, 166.0, 31.2, 180.5] roof90 8.77 ground 3.75
+exelonSE (way 126977944): bbox [93.7, 164.6, 104.7, 178.6] roof90 8.39 ground 2.04
+harris (way 234847962): bbox [23.6, -176.3, 92.2, -111.0] roof90 22.38 ground 8.71
+peristyle (way 231253695): bbox [-113.5, -164.3, -88.6, -152.3] roof90 7.14 ground 1.21
+crownN (way 126945440): bbox [-99.0, 95.8, -92.1, 100.5] roof90 14.26 ground 0.94
+crownS (way 126945441): bbox [-97.4, 147.1, -90.8, 151.6] roof90 16.15 ground 1.09
+cycle (way 234847842): bbox [117.0, -154.2, 129.2, -144.6] roof90 17.82 ground 9.07
+parkGrill (way 210671718): bbox [-81.8, -50.3, -39.9, 30.8] roof90 11.95 ground 0.79
+cloudGate (way 137060274): bbox [-68.8, -19.4, -54.0, 0.2] roof90 15.32 ground 5.87
+lurie (way 126945427): bbox [20.2, 78.9, 122.6, 180.2] roof90 11.9 ground 2.04
+lawn (way 115914077): bbox [15.4, -37.2, 105.8, 86.5] roof90 6.94 ground 4.39
+rink (way 764578897): bbox [-109.8, -38.5, -86.4, 20.8] roof90 0.82 ground 0.76
+boeingN (way 764586423): bbox [-76.2, -179.9, -59.5, -80.2] roof90 15.52 ground 1.95
+fountain (way 575059867): bbox [-107.3, -158.0, -94.1, -144.9] roof90 1.37 ground 1.17
+pavilion LiDAR max 30.94
+Great Lawn DSM-DTM p95 5.7 p99 10.9
+Harris north strip, x with structures > 3 m: [24, 44, 48, 52, 56, 60, 64, 68, 72, 92]
+Harris north strip surface p90 22.12
+BP bridge 64 pts, ends (110,65) y 6.1 / (249,9) y 5.4, max y 9.9
+BP ground y along: 6.0 6.0 5.7 5.6 5.1 5.3 9.5 8.2 7.6 6.4 5.7
+Nichols (z: surface/ground): 248:15.2/-3.1 248:4.8/-3.5 244:13.4/-3.4 240:7.9/-3.4 236:8.2/-3.0 232:14.5/-3.0 228:-0.3/-3.3 224:12.3/-3.3 220:14.0/-3.3 216:3.7/-3.3 212:4.8/-3.3 208:7.5/-2.5 204:13.5/3.9 199:10.2/3.7 195:13.2/3.8 191:13.1/3.9 187:12.9/3.8 183:9.4/3.9 179:4.4/4.2 175:4.9/4.8 171:13.1/5.5 167:20.1/5.6 163:23.6/5.6 159:17.6/5.2 155:19.8/3.4 151:18.5/2.1 147:20.9/1.8 143:19.7/2.8 139:16.5/4.8 135:12.3/5.6 131:17.8/5.6 127:18.8/5.6 123:17.8/5.8 118:20.9/5.6 114:14.8/5.6 110:20.4/5.5 106:13.5/5.7 102:19.3/5.9 98:18.1/5.9 94:20.6/5.9 90:11.1/5.9 86:18.1/6.4 82:14.7/6.8 75:6.7/6.3
+trees 631, LiDAR heights for 622: median 12.7 max 20.4

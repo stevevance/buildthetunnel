@@ -1,0 +1,3520 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-12T23:52:18Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 24070981,
+  "bounds": {
+    "minlat": 41.8838429,
+    "minlon": -87.6338983,
+    "maxlat": 41.8838472,
+    "maxlon": -87.6325021
+  },
+  "geometry": [
+    { "lat": 41.8838472, "lon": -87.6325021 },
+    { "lat": 41.8838458, "lon": -87.6326031 },
+    { "lat": 41.8838429, "lon": -87.6337608 },
+    { "lat": 41.8838440, "lon": -87.6338983 }
+  ],
+  "tags": {
+    "highway": "service",
+    "name": "West Court Place",
+    "service": "alley",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Court",
+    "tiger:name_direction_prefix": "W",
+    "tiger:name_type": "Pl",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60606",
+    "tiger:zip_right": "60606"
+  }
+},
+{
+  "type": "way",
+  "id": 48785109,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6325620,
+    "maxlat": 41.8857414,
+    "maxlon": -87.6325268
+  },
+  "geometry": [
+    { "lat": 41.8857414, "lon": -87.6325620 },
+    { "lat": 41.8856543, "lon": -87.6325592 },
+    { "lat": 41.8851058, "lon": -87.6325362 },
+    { "lat": 41.8845732, "lon": -87.6325302 },
+    { "lat": 41.8845386, "lon": -87.6325281 },
+    { "lat": 41.8844738, "lon": -87.6325268 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "loc_ref": "140 W",
+    "name": "North LaSalle Street",
+    "name:etymology:wikidata": "Q298156",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q4444755",
+    "wikipedia": "en:LaSalle Street"
+  }
+},
+{
+  "type": "way",
+  "id": 64888440,
+  "bounds": {
+    "minlat": 41.8820773,
+    "minlon": -87.6322190,
+    "maxlat": 41.8825619,
+    "maxlon": -87.6318343
+  },
+  "geometry": [
+    { "lat": 41.8820773, "lon": -87.6322113 },
+    { "lat": 41.8820816, "lon": -87.6318343 },
+    { "lat": 41.8822383, "lon": -87.6318394 },
+    { "lat": 41.8824002, "lon": -87.6318447 },
+    { "lat": 41.8825619, "lon": -87.6318500 },
+    { "lat": 41.8825578, "lon": -87.6322190 },
+    { "lat": 41.8824153, "lon": -87.6322167 },
+    { "lat": 41.8823330, "lon": -87.6322154 },
+    { "lat": 41.8822598, "lon": -87.6322142 },
+    { "lat": 41.8822140, "lon": -87.6322135 },
+    { "lat": 41.8820773, "lon": -87.6322113 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "addr:street:name": "La Salle",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "alt_name": "One LaSalle Street Building",
+    "building": "office",
+    "building:levels": "48",
+    "chicago:building_id": "814554",
+    "height": "161",
+    "name": "One North LaSalle",
+    "ref:nrhp": "99001378",
+    "wikidata": "Q2565075",
+    "wikipedia": "en:One North LaSalle"
+  }
+},
+{
+  "type": "way",
+  "id": 64888442,
+  "bounds": {
+    "minlat": 41.8820676,
+    "minlon": -87.6331057,
+    "maxlat": 41.8825607,
+    "maxlon": -87.6325133
+  },
+  "geometry": [
+    { "lat": 41.8820676, "lon": -87.6330914 },
+    { "lat": 41.8820793, "lon": -87.6325133 },
+    { "lat": 41.8825607, "lon": -87.6325223 },
+    { "lat": 41.8825596, "lon": -87.6326134 },
+    { "lat": 41.8825546, "lon": -87.6329198 },
+    { "lat": 41.8825517, "lon": -87.6331057 },
+    { "lat": 41.8821640, "lon": -87.6330934 },
+    { "lat": 41.8820676, "lon": -87.6330914 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "2",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "addr:street:name": "La Salle",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "26",
+    "chicago:building_id": "356153",
+    "height": "96",
+    "name": "Two North LaSalle",
+    "website": "https://www.2nlasalle.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 108240964,
+  "bounds": {
+    "minlat": 41.8833391,
+    "minlon": -87.6322392,
+    "maxlat": 41.8843508,
+    "maxlon": -87.6316661
+  },
+  "geometry": [
+    { "lat": 41.8833391, "lon": -87.6322205 },
+    { "lat": 41.8833444, "lon": -87.6317140 },
+    { "lat": 41.8833424, "lon": -87.6316897 },
+    { "lat": 41.8835920, "lon": -87.6316940 },
+    { "lat": 41.8835870, "lon": -87.6319942 },
+    { "lat": 41.8836527, "lon": -87.6319954 },
+    { "lat": 41.8836535, "lon": -87.6319178 },
+    { "lat": 41.8837761, "lon": -87.6319201 },
+    { "lat": 41.8837775, "lon": -87.6317895 },
+    { "lat": 41.8837448, "lon": -87.6317889 },
+    { "lat": 41.8837471, "lon": -87.6316696 },
+    { "lat": 41.8839505, "lon": -87.6316732 },
+    { "lat": 41.8839506, "lon": -87.6317832 },
+    { "lat": 41.8839212, "lon": -87.6317826 },
+    { "lat": 41.8839198, "lon": -87.6319223 },
+    { "lat": 41.8840397, "lon": -87.6319245 },
+    { "lat": 41.8840390, "lon": -87.6319956 },
+    { "lat": 41.8841016, "lon": -87.6319967 },
+    { "lat": 41.8841061, "lon": -87.6316661 },
+    { "lat": 41.8843499, "lon": -87.6316703 },
+    { "lat": 41.8843508, "lon": -87.6317130 },
+    { "lat": 41.8843454, "lon": -87.6322392 },
+    { "lat": 41.8838811, "lon": -87.6322306 },
+    { "lat": 41.8836392, "lon": -87.6322261 },
+    { "lat": 41.8833391, "lon": -87.6322205 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housename": "Chicago City Hall",
+    "addr:housenumber": "121",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "addr:street:name": "Clark",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "amenity": "townhall",
+    "building": "public",
+    "chicago:building_id": "837879",
+    "name": "Chicago City Hall",
+    "operator": "City of Chicago",
+    "townhall:type": "city",
+    "website": "https://www.cityofchicago.org/city/en.html",
+    "wheelchair": "limited",
+    "wikidata": "Q295396",
+    "wikipedia": "en:City Hall-County Building"
+  }
+},
+{
+  "type": "way",
+  "id": 108240966,
+  "bounds": {
+    "minlat": 41.8826432,
+    "minlon": -87.6332159,
+    "maxlat": 41.8830476,
+    "maxlon": -87.6326119
+  },
+  "geometry": [
+    { "lat": 41.8826447, "lon": -87.6326131 },
+    { "lat": 41.8826436, "lon": -87.6330542 },
+    { "lat": 41.8826432, "lon": -87.6332152 },
+    { "lat": 41.8830476, "lon": -87.6332159 },
+    { "lat": 41.8830470, "lon": -87.6326119 },
+    { "lat": 41.8826447, "lon": -87.6326131 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "30",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "addr:street:name": "La Salle",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "44",
+    "chicago:building_id": "355660",
+    "ele": "182",
+    "gnis:feature_id": "1832512",
+    "height": "167",
+    "name": "30 North LaSalle",
+    "website": "https://30northlasalle.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 108240968,
+  "bounds": {
+    "minlat": 41.8833424,
+    "minlon": -87.6316940,
+    "maxlat": 41.8843551,
+    "maxlon": -87.6310968
+  },
+  "geometry": [
+    { "lat": 41.8833480, "lon": -87.6310968 },
+    { "lat": 41.8838481, "lon": -87.6311053 },
+    { "lat": 41.8838864, "lon": -87.6311060 },
+    { "lat": 41.8843551, "lon": -87.6311140 },
+    { "lat": 41.8843500, "lon": -87.6316551 },
+    { "lat": 41.8843499, "lon": -87.6316703 },
+    { "lat": 41.8841061, "lon": -87.6316661 },
+    { "lat": 41.8841093, "lon": -87.6313288 },
+    { "lat": 41.8839919, "lon": -87.6313268 },
+    { "lat": 41.8839913, "lon": -87.6313922 },
+    { "lat": 41.8839232, "lon": -87.6313911 },
+    { "lat": 41.8839222, "lon": -87.6314976 },
+    { "lat": 41.8839522, "lon": -87.6314981 },
+    { "lat": 41.8839505, "lon": -87.6316732 },
+    { "lat": 41.8837471, "lon": -87.6316696 },
+    { "lat": 41.8837486, "lon": -87.6315160 },
+    { "lat": 41.8837762, "lon": -87.6315165 },
+    { "lat": 41.8837765, "lon": -87.6314910 },
+    { "lat": 41.8836941, "lon": -87.6314896 },
+    { "lat": 41.8836952, "lon": -87.6313818 },
+    { "lat": 41.8837103, "lon": -87.6313820 },
+    { "lat": 41.8837109, "lon": -87.6313214 },
+    { "lat": 41.8835956, "lon": -87.6313194 },
+    { "lat": 41.8835920, "lon": -87.6316940 },
+    { "lat": 41.8833424, "lon": -87.6316897 },
+    { "lat": 41.8833432, "lon": -87.6316123 },
+    { "lat": 41.8833480, "lon": -87.6310968 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "118",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North Clark Street",
+    "addr:street:name": "Clark",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "public",
+    "building:levels": "12",
+    "chicago:building_id": "837879",
+    "government": "administrative",
+    "name": "Cook County Building",
+    "office": "government",
+    "operator": "Cook County",
+    "wikidata": "Q295396",
+    "wikipedia": "en:City Hall-County Building"
+  }
+},
+{
+  "type": "way",
+  "id": 124873920,
+  "bounds": {
+    "minlat": 41.8826097,
+    "minlon": -87.6317884,
+    "maxlat": 41.8831158,
+    "maxlon": -87.6310505
+  },
+  "geometry": [
+    { "lat": 41.8830863, "lon": -87.6310527 },
+    { "lat": 41.8826354, "lon": -87.6310505 },
+    { "lat": 41.8826184, "lon": -87.6310615 },
+    { "lat": 41.8826128, "lon": -87.6310848 },
+    { "lat": 41.8826097, "lon": -87.6317477 },
+    { "lat": 41.8826162, "lon": -87.6317714 },
+    { "lat": 41.8826343, "lon": -87.6317796 },
+    { "lat": 41.8827042, "lon": -87.6317810 },
+    { "lat": 41.8830747, "lon": -87.6317881 },
+    { "lat": 41.8830930, "lon": -87.6317884 },
+    { "lat": 41.8831062, "lon": -87.6317810 },
+    { "lat": 41.8831125, "lon": -87.6317643 },
+    { "lat": 41.8831158, "lon": -87.6310930 },
+    { "lat": 41.8831068, "lon": -87.6310652 },
+    { "lat": 41.8830863, "lon": -87.6310527 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "111",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Washington Street",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "22",
+    "chicago:building_id": "355584",
+    "ele": "181",
+    "gnis:feature_id": "1826090",
+    "height": "91",
+    "name": "Burnham Center",
+    "ref:nrhp": "84000988",
+    "wikidata": "Q18589155",
+    "wikipedia": "en:Burnham Center"
+  }
+},
+{
+  "type": "way",
+  "id": 134319743,
+  "bounds": {
+    "minlat": 41.8829857,
+    "minlon": -87.6324167,
+    "maxlat": 41.8832430,
+    "maxlon": -87.6324058
+  },
+  "geometry": [
+    { "lat": 41.8832430, "lon": -87.6324167 },
+    { "lat": 41.8831581, "lon": -87.6324131 },
+    { "lat": 41.8831226, "lon": -87.6324116 },
+    { "lat": 41.8829857, "lon": -87.6324058 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "5",
+    "lanes:backward": "3",
+    "lanes:forward": "2",
+    "loc_ref": "140 W",
+    "name": "North LaSalle Street",
+    "name:etymology:wikidata": "Q298156",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes:backward": "||right",
+    "wikidata": "Q4444755",
+    "wikipedia": "en:LaSalle Street"
+  }
+},
+{
+  "type": "way",
+  "id": 145080934,
+  "bounds": {
+    "minlat": 41.8820905,
+    "minlon": -87.6313375,
+    "maxlat": 41.8825147,
+    "maxlon": -87.6310395
+  },
+  "geometry": [
+    { "lat": 41.8825090, "lon": -87.6313375 },
+    { "lat": 41.8825147, "lon": -87.6310474 },
+    { "lat": 41.8820974, "lon": -87.6310395 },
+    { "lat": 41.8820905, "lon": -87.6313260 },
+    { "lat": 41.8825090, "lon": -87.6313375 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "10-20",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North Clark Street",
+    "addr:street:name": "Clark",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "36",
+    "chicago:building_id": "356188",
+    "height": "122",
+    "name": "Avondale Center"
+  }
+},
+{
+  "type": "way",
+  "id": 145080935,
+  "bounds": {
+    "minlat": 41.8820832,
+    "minlon": -87.6318192,
+    "maxlat": 41.8825617,
+    "maxlon": -87.6316181
+  },
+  "geometry": [
+    { "lat": 41.8820832, "lon": -87.6318019 },
+    { "lat": 41.8820872, "lon": -87.6316181 },
+    { "lat": 41.8825617, "lon": -87.6316347 },
+    { "lat": 41.8825615, "lon": -87.6318192 },
+    { "lat": 41.8820832, "lon": -87.6318019 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "120",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Madison Street",
+    "addr:street:name": "Madison",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "14",
+    "chicago:building_id": "356146",
+    "name": "Intercounty Title Building"
+  }
+},
+{
+  "type": "way",
+  "id": 145080937,
+  "bounds": {
+    "minlat": 41.8820872,
+    "minlon": -87.6316347,
+    "maxlat": 41.8825629,
+    "maxlon": -87.6313260
+  },
+  "geometry": [
+    { "lat": 41.8825617, "lon": -87.6316347 },
+    { "lat": 41.8825629, "lon": -87.6313395 },
+    { "lat": 41.8825090, "lon": -87.6313375 },
+    { "lat": 41.8820905, "lon": -87.6313260 },
+    { "lat": 41.8820889, "lon": -87.6314721 },
+    { "lat": 41.8820872, "lon": -87.6316181 },
+    { "lat": 41.8825617, "lon": -87.6316347 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "110",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Madison Street",
+    "addr:street:name": "Madison",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "amenity": "place_of_worship",
+    "building": "church",
+    "building:levels": "7",
+    "chicago:building_id": "814552",
+    "denomination": "roman_catholic",
+    "name": "St. Peter's Church",
+    "religion": "christian",
+    "wikidata": "Q65040703",
+    "wikipedia": "en:St. Peter's in the Loop"
+  }
+},
+{
+  "type": "way",
+  "id": 145625873,
+  "bounds": {
+    "minlat": 41.8826017,
+    "minlon": -87.6322404,
+    "maxlat": 41.8831067,
+    "maxlon": -87.6318116
+  },
+  "geometry": [
+    { "lat": 41.8831067, "lon": -87.6318192 },
+    { "lat": 41.8831023, "lon": -87.6322404 },
+    { "lat": 41.8826017, "lon": -87.6322304 },
+    { "lat": 41.8826079, "lon": -87.6318116 },
+    { "lat": 41.8827042, "lon": -87.6318131 },
+    { "lat": 41.8830744, "lon": -87.6318188 },
+    { "lat": 41.8831067, "lon": -87.6318192 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "33",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "addr:street:name": "La Salle",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "38",
+    "chicago:building_id": "355588",
+    "height": "146",
+    "name": "33 North LaSalle",
+    "old_name": "American National Bank",
+    "website": "https://www.33northlasalle.com/",
+    "wikidata": "Q131375297"
+  }
+},
+{
+  "type": "way",
+  "id": 145846238,
+  "bounds": {
+    "minlat": 41.8835898,
+    "minlon": -87.6309446,
+    "maxlat": 41.8838627,
+    "maxlon": -87.6309355
+  },
+  "geometry": [
+    { "lat": 41.8838627, "lon": -87.6309385 },
+    { "lat": 41.8837307, "lon": -87.6309355 },
+    { "lat": 41.8835898, "lon": -87.6309446 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "100 W",
+    "name": "North Clark Street",
+    "name:etymology:wikidata": "Q918990",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q5127389",
+    "wikipedia": "en:Clark Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 147013357,
+  "bounds": {
+    "minlat": 41.8835952,
+    "minlon": -87.6333023,
+    "maxlat": 41.8838264,
+    "maxlon": -87.6326251
+  },
+  "geometry": [
+    { "lat": 41.8838225, "lon": -87.6333018 },
+    { "lat": 41.8837914, "lon": -87.6333023 },
+    { "lat": 41.8836588, "lon": -87.6332993 },
+    { "lat": 41.8836628, "lon": -87.6329564 },
+    { "lat": 41.8835952, "lon": -87.6329559 },
+    { "lat": 41.8835958, "lon": -87.6328248 },
+    { "lat": 41.8835967, "lon": -87.6326251 },
+    { "lat": 41.8836178, "lon": -87.6326252 },
+    { "lat": 41.8836345, "lon": -87.6326254 },
+    { "lat": 41.8836574, "lon": -87.6326256 },
+    { "lat": 41.8838264, "lon": -87.6326269 },
+    { "lat": 41.8838225, "lon": -87.6333018 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "120",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "addr:street:name": "La Salle",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "39",
+    "chicago:building_id": "354922",
+    "height": "153",
+    "name": "120 North LaSalle",
+    "wikidata": "Q2259283",
+    "wikipedia": "en:120 North LaSalle"
+  }
+},
+{
+  "type": "way",
+  "id": 147095644,
+  "bounds": {
+    "minlat": 41.8833328,
+    "minlon": -87.6331413,
+    "maxlat": 41.8836080,
+    "maxlon": -87.6329865
+  },
+  "geometry": [
+    { "lat": 41.8836080, "lon": -87.6329924 },
+    { "lat": 41.8836063, "lon": -87.6331413 },
+    { "lat": 41.8835804, "lon": -87.6331407 },
+    { "lat": 41.8833328, "lon": -87.6331355 },
+    { "lat": 41.8833346, "lon": -87.6329865 },
+    { "lat": 41.8836080, "lon": -87.6329924 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "166",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Washington Street",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "7",
+    "chicago:building_id": "814502",
+    "note": "https://www.officespace.com/il/chicago/310681-166-w-washington-st"
+  }
+},
+{
+  "type": "way",
+  "id": 147095666,
+  "bounds": {
+    "minlat": 41.8833274,
+    "minlon": -87.6329529,
+    "maxlat": 41.8835967,
+    "maxlon": -87.6326221
+  },
+  "geometry": [
+    { "lat": 41.8835958, "lon": -87.6328248 },
+    { "lat": 41.8834733, "lon": -87.6328207 },
+    { "lat": 41.8834722, "lon": -87.6329529 },
+    { "lat": 41.8833274, "lon": -87.6329507 },
+    { "lat": 41.8833302, "lon": -87.6326221 },
+    { "lat": 41.8835967, "lon": -87.6326251 },
+    { "lat": 41.8835958, "lon": -87.6328248 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "100",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "building": "office",
+    "building:levels": "25",
+    "name": "Lawyers Building"
+  }
+},
+{
+  "type": "way",
+  "id": 210671540,
+  "bounds": {
+    "minlat": 41.8838669,
+    "minlon": -87.6335058,
+    "maxlat": 41.8843686,
+    "maxlon": -87.6328401
+  },
+  "geometry": [
+    { "lat": 41.8843670, "lon": -87.6330649 },
+    { "lat": 41.8843678, "lon": -87.6329475 },
+    { "lat": 41.8843686, "lon": -87.6328454 },
+    { "lat": 41.8842291, "lon": -87.6328436 },
+    { "lat": 41.8841274, "lon": -87.6328401 },
+    { "lat": 41.8841272, "lon": -87.6328695 },
+    { "lat": 41.8838714, "lon": -87.6328662 },
+    { "lat": 41.8838669, "lon": -87.6335044 },
+    { "lat": 41.8839308, "lon": -87.6335051 },
+    { "lat": 41.8839887, "lon": -87.6335058 },
+    { "lat": 41.8839889, "lon": -87.6334754 },
+    { "lat": 41.8840207, "lon": -87.6334758 },
+    { "lat": 41.8840206, "lon": -87.6334946 },
+    { "lat": 41.8841903, "lon": -87.6334968 },
+    { "lat": 41.8841918, "lon": -87.6332858 },
+    { "lat": 41.8842260, "lon": -87.6332863 },
+    { "lat": 41.8842276, "lon": -87.6330633 },
+    { "lat": 41.8843670, "lon": -87.6330649 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "151",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "amenity": "theatre",
+    "building": "theatre",
+    "building:levels": "22",
+    "check_date": "2026-05-19",
+    "chicago:building_id": "354460",
+    "name": "Cadillac Palace Theatre",
+    "not:brand:wikidata": "Q27436",
+    "payment:cash": "yes",
+    "payment:credit_cards": "yes",
+    "payment:debit_cards": "yes",
+    "website": "https://www.broadwayinchicago.com/chicago-theater-guide/cadillac-palace-theatre-chicago/",
+    "wheelchair": "limited",
+    "wikidata": "Q5016482",
+    "wikipedia": "en:Cadillac Palace Theatre"
+  }
+},
+{
+  "type": "way",
+  "id": 210671541,
+  "bounds": {
+    "minlat": 41.8839877,
+    "minlon": -87.6337560,
+    "maxlat": 41.8843686,
+    "maxlon": -87.6328436
+  },
+  "geometry": [
+    { "lat": 41.8839889, "lon": -87.6334754 },
+    { "lat": 41.8839887, "lon": -87.6335058 },
+    { "lat": 41.8839877, "lon": -87.6336384 },
+    { "lat": 41.8840170, "lon": -87.6336388 },
+    { "lat": 41.8840162, "lon": -87.6337515 },
+    { "lat": 41.8840341, "lon": -87.6337517 },
+    { "lat": 41.8841842, "lon": -87.6337537 },
+    { "lat": 41.8842660, "lon": -87.6337548 },
+    { "lat": 41.8843620, "lon": -87.6337560 },
+    { "lat": 41.8843623, "lon": -87.6337176 },
+    { "lat": 41.8843631, "lon": -87.6336105 },
+    { "lat": 41.8843635, "lon": -87.6335516 },
+    { "lat": 41.8843638, "lon": -87.6335101 },
+    { "lat": 41.8843644, "lon": -87.6334272 },
+    { "lat": 41.8843649, "lon": -87.6333612 },
+    { "lat": 41.8843665, "lon": -87.6331317 },
+    { "lat": 41.8843670, "lon": -87.6330649 },
+    { "lat": 41.8843678, "lon": -87.6329475 },
+    { "lat": 41.8843686, "lon": -87.6328454 },
+    { "lat": 41.8842291, "lon": -87.6328436 },
+    { "lat": 41.8842276, "lon": -87.6330633 },
+    { "lat": 41.8842260, "lon": -87.6332863 },
+    { "lat": 41.8841918, "lon": -87.6332858 },
+    { "lat": 41.8841903, "lon": -87.6334968 },
+    { "lat": 41.8840206, "lon": -87.6334946 },
+    { "lat": 41.8840207, "lon": -87.6334758 },
+    { "lat": 41.8839889, "lon": -87.6334754 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "171",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "air_conditioning": "yes",
+    "alt_name": "Sonesta Hotel",
+    "brand": "Sonesta",
+    "brand:wikidata": "Q81003878",
+    "building": "hotel",
+    "building:levels": "19",
+    "chicago:building_id": "814454",
+    "email": "theallegroroyalsonesta.frontdesk@sonesta.com",
+    "fax": "+1-312-236-0917",
+    "internet_access": "wlan",
+    "internet_access:fee": "yes",
+    "layer": "1",
+    "name": "The Allegro Royal Sonesta Hotel Chicago Loop",
+    "phone": "+1-312-236-0123",
+    "rooms": "250",
+    "smoking": "no",
+    "tourism": "hotel",
+    "website": "https://www.sonesta.com/royal-sonesta/il/chicago/allegro-royal-sonesta-hotel-chicago-loop/",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 210671543,
+  "bounds": {
+    "minlat": 41.8838714,
+    "minlon": -87.6328695,
+    "maxlat": 41.8843717,
+    "maxlon": -87.6326390
+  },
+  "geometry": [
+    { "lat": 41.8843686, "lon": -87.6328454 },
+    { "lat": 41.8843717, "lon": -87.6326455 },
+    { "lat": 41.8843341, "lon": -87.6326451 },
+    { "lat": 41.8841484, "lon": -87.6326426 },
+    { "lat": 41.8840742, "lon": -87.6326416 },
+    { "lat": 41.8840351, "lon": -87.6326411 },
+    { "lat": 41.8839899, "lon": -87.6326405 },
+    { "lat": 41.8838730, "lon": -87.6326390 },
+    { "lat": 41.8838714, "lon": -87.6328662 },
+    { "lat": 41.8841272, "lon": -87.6328695 },
+    { "lat": 41.8841274, "lon": -87.6328401 },
+    { "lat": 41.8842291, "lon": -87.6328436 },
+    { "lat": 41.8843686, "lon": -87.6328454 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "134",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North LaSalle Street",
+    "addr:street:name": "La Salle",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "22",
+    "chicago:building_id": "814451",
+    "name": "Metropolitan Building"
+  }
+},
+{
+  "type": "way",
+  "id": 230617889,
+  "bounds": {
+    "minlat": 41.8838479,
+    "minlon": -87.6311872,
+    "maxlat": 41.8838552,
+    "maxlon": -87.6290200
+  },
+  "geometry": [
+    { "lat": 41.8838479, "lon": -87.6311872 },
+    { "lat": 41.8838481, "lon": -87.6311053 },
+    { "lat": 41.8838489, "lon": -87.6307991 },
+    { "lat": 41.8838503, "lon": -87.6304895 },
+    { "lat": 41.8838512, "lon": -87.6298811 },
+    { "lat": 41.8838515, "lon": -87.6298642 },
+    { "lat": 41.8838552, "lon": -87.6296120 },
+    { "lat": 41.8838536, "lon": -87.6294700 },
+    { "lat": 41.8838525, "lon": -87.6293647 },
+    { "lat": 41.8838500, "lon": -87.6290200 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "footway",
+    "layer": "-1",
+    "name": "Pedway",
+    "tunnel": "building_passage",
+    "vehicle": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 230619878,
+  "bounds": {
+    "minlat": 41.8838479,
+    "minlon": -87.6311872,
+    "maxlat": 41.8838860,
+    "maxlon": -87.6311859
+  },
+  "geometry": [
+    { "lat": 41.8838860, "lon": -87.6311859 },
+    { "lat": 41.8838479, "lon": -87.6311872 }
+  ],
+  "tags": {
+    "highway": "steps"
+  }
+},
+{
+  "type": "way",
+  "id": 230619880,
+  "bounds": {
+    "minlat": 41.8838811,
+    "minlon": -87.6322306,
+    "maxlat": 41.8838864,
+    "maxlon": -87.6311060
+  },
+  "geometry": [
+    { "lat": 41.8838864, "lon": -87.6311060 },
+    { "lat": 41.8838860, "lon": -87.6311859 },
+    { "lat": 41.8838835, "lon": -87.6317082 },
+    { "lat": 41.8838831, "lon": -87.6317920 },
+    { "lat": 41.8838811, "lon": -87.6322306 }
+  ],
+  "tags": {
+    "foot": "permissive",
+    "highway": "footway",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 230619917,
+  "bounds": {
+    "minlat": 41.8838300,
+    "minlon": -87.6317920,
+    "maxlat": 41.8838831,
+    "maxlon": -87.6317907
+  },
+  "geometry": [
+    { "lat": 41.8838300, "lon": -87.6317907 },
+    { "lat": 41.8838831, "lon": -87.6317920 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "steps",
+    "name": "Pedway",
+    "tunnel": "building_passage",
+    "vehicle": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 230619918,
+  "bounds": {
+    "minlat": 41.8836182,
+    "minlon": -87.6326924,
+    "maxlat": 41.8838300,
+    "maxlon": -87.6317738
+  },
+  "geometry": [
+    { "lat": 41.8838300, "lon": -87.6317907 },
+    { "lat": 41.8838287, "lon": -87.6318661 },
+    { "lat": 41.8837257, "lon": -87.6318659 },
+    { "lat": 41.8836739, "lon": -87.6318645 },
+    { "lat": 41.8836735, "lon": -87.6317751 },
+    { "lat": 41.8836461, "lon": -87.6317738 },
+    { "lat": 41.8836392, "lon": -87.6322261 },
+    { "lat": 41.8836345, "lon": -87.6326254 },
+    { "lat": 41.8836358, "lon": -87.6326924 },
+    { "lat": 41.8836182, "lon": -87.6326910 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "footway",
+    "layer": "-1",
+    "name": "Pedway",
+    "tunnel": "building_passage",
+    "vehicle": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 230619919,
+  "bounds": {
+    "minlat": 41.8837257,
+    "minlon": -87.6318659,
+    "maxlat": 41.8837264,
+    "maxlon": -87.6318055
+  },
+  "geometry": [
+    { "lat": 41.8837264, "lon": -87.6318055 },
+    { "lat": 41.8837257, "lon": -87.6318659 }
+  ],
+  "tags": {
+    "highway": "steps"
+  }
+},
+{
+  "type": "way",
+  "id": 230619921,
+  "bounds": {
+    "minlat": 41.8837264,
+    "minlon": -87.6318055,
+    "maxlat": 41.8837266,
+    "maxlon": -87.6317079
+  },
+  "geometry": [
+    { "lat": 41.8837266, "lon": -87.6317079 },
+    { "lat": 41.8837264, "lon": -87.6318055 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "layer": "-1",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 230619922,
+  "bounds": {
+    "minlat": 41.8842915,
+    "minlon": -87.6316170,
+    "maxlat": 41.8843324,
+    "maxlon": -87.6316164
+  },
+  "geometry": [
+    { "lat": 41.8843324, "lon": -87.6316170 },
+    { "lat": 41.8842915, "lon": -87.6316164 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "steps",
+    "name": "Pedway",
+    "tunnel": "building_passage",
+    "vehicle": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 230620415,
+  "bounds": {
+    "minlat": 41.8836178,
+    "minlon": -87.6326910,
+    "maxlat": 41.8836182,
+    "maxlon": -87.6326252
+  },
+  "geometry": [
+    { "lat": 41.8836182, "lon": -87.6326910 },
+    { "lat": 41.8836178, "lon": -87.6326252 }
+  ],
+  "tags": {
+    "highway": "steps"
+  }
+},
+{
+  "type": "way",
+  "id": 230620417,
+  "bounds": {
+    "minlat": 41.8836168,
+    "minlon": -87.6326252,
+    "maxlat": 41.8836178,
+    "maxlon": -87.6325948
+  },
+  "geometry": [
+    { "lat": 41.8836178, "lon": -87.6326252 },
+    { "lat": 41.8836168, "lon": -87.6325948 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 230620673,
+  "bounds": {
+    "minlat": 41.8842906,
+    "minlon": -87.6317473,
+    "maxlat": 41.8844120,
+    "maxlon": -87.6317456
+  },
+  "geometry": [
+    { "lat": 41.8842906, "lon": -87.6317456 },
+    { "lat": 41.8843432, "lon": -87.6317462 },
+    { "lat": 41.8844120, "lon": -87.6317473 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "steps",
+    "layer": "-1",
+    "name": "Pedway",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 230620674,
+  "bounds": {
+    "minlat": 41.8842906,
+    "minlon": -87.6317456,
+    "maxlat": 41.8842915,
+    "maxlon": -87.6316164
+  },
+  "geometry": [
+    { "lat": 41.8842915, "lon": -87.6316164 },
+    { "lat": 41.8842908, "lon": -87.6317131 },
+    { "lat": 41.8842906, "lon": -87.6317456 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "footway",
+    "layer": "-1",
+    "name": "Pedway",
+    "tunnel": "building_passage",
+    "vehicle": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 230620679,
+  "bounds": {
+    "minlat": 41.8843294,
+    "minlon": -87.6317597,
+    "maxlat": 41.8843324,
+    "maxlon": -87.6316170
+  },
+  "geometry": [
+    { "lat": 41.8843324, "lon": -87.6316170 },
+    { "lat": 41.8843304, "lon": -87.6317130 },
+    { "lat": 41.8843294, "lon": -87.6317597 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "indoor": "yes",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 238524784,
+  "bounds": {
+    "minlat": 41.8833444,
+    "minlon": -87.6317140,
+    "maxlat": 41.8838835,
+    "maxlon": -87.6317079
+  },
+  "geometry": [
+    { "lat": 41.8833444, "lon": -87.6317140 },
+    { "lat": 41.8837266, "lon": -87.6317079 },
+    { "lat": 41.8838835, "lon": -87.6317082 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 238682818,
+  "bounds": {
+    "minlat": 41.8843352,
+    "minlon": -87.6317918,
+    "maxlat": 41.8843432,
+    "maxlon": -87.6317462
+  },
+  "geometry": [
+    { "lat": 41.8843432, "lon": -87.6317462 },
+    { "lat": 41.8843352, "lon": -87.6317918 }
+  ],
+  "tags": {
+    "bicycle": "no",
+    "highway": "footway",
+    "layer": "-1",
+    "name": "Pedway",
+    "tunnel": "yes",
+    "vehicle": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 238682819,
+  "bounds": {
+    "minlat": 41.8843294,
+    "minlon": -87.6317918,
+    "maxlat": 41.8843352,
+    "maxlon": -87.6317597
+  },
+  "geometry": [
+    { "lat": 41.8843294, "lon": -87.6317597 },
+    { "lat": 41.8843352, "lon": -87.6317918 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "indoor": "yes",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 238682820,
+  "bounds": {
+    "minlat": 41.8844120,
+    "minlon": -87.6317508,
+    "maxlat": 41.8849656,
+    "maxlon": -87.6317473
+  },
+  "geometry": [
+    { "lat": 41.8844120, "lon": -87.6317473 },
+    { "lat": 41.8849656, "lon": -87.6317508 }
+  ],
+  "tags": {
+    "access": "no",
+    "bicycle": "no",
+    "construction": "yes",
+    "highway": "footway",
+    "layer": "-1",
+    "level": "-1",
+    "name": "Pedway",
+    "tunnel": "building_passage",
+    "vehicle": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 238682821,
+  "bounds": {
+    "minlat": 41.8838835,
+    "minlon": -87.6317131,
+    "maxlat": 41.8843508,
+    "maxlon": -87.6317082
+  },
+  "geometry": [
+    { "lat": 41.8838835, "lon": -87.6317082 },
+    { "lat": 41.8842908, "lon": -87.6317131 },
+    { "lat": 41.8843304, "lon": -87.6317130 },
+    { "lat": 41.8843508, "lon": -87.6317130 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "indoor": "yes",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 414465609,
+  "bounds": {
+    "minlat": 41.8844195,
+    "minlon": -87.6310840,
+    "maxlat": 41.8845039,
+    "maxlon": -87.6310822
+  },
+  "geometry": [
+    { "lat": 41.8844195, "lon": -87.6310824 },
+    { "lat": 41.8844380, "lon": -87.6310822 },
+    { "lat": 41.8844774, "lon": -87.6310840 },
+    { "lat": 41.8845039, "lon": -87.6310837 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 414465614,
+  "bounds": {
+    "minlat": 41.8833026,
+    "minlon": -87.6325544,
+    "maxlat": 41.8833108,
+    "maxlon": -87.6323062
+  },
+  "geometry": [
+    { "lat": 41.8833026, "lon": -87.6325544 },
+    { "lat": 41.8833050, "lon": -87.6324820 },
+    { "lat": 41.8833089, "lon": -87.6323628 },
+    { "lat": 41.8833108, "lon": -87.6323062 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 414465615,
+  "bounds": {
+    "minlat": 41.8833149,
+    "minlon": -87.6310127,
+    "maxlat": 41.8833176,
+    "maxlon": -87.6308305
+  },
+  "geometry": [
+    { "lat": 41.8833176, "lon": -87.6308305 },
+    { "lat": 41.8833160, "lon": -87.6309377 },
+    { "lat": 41.8833149, "lon": -87.6310127 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 435706056,
+  "bounds": {
+    "minlat": 41.8844774,
+    "minlon": -87.6309641,
+    "maxlat": 41.8848248,
+    "maxlon": -87.6309528
+  },
+  "geometry": [
+    { "lat": 41.8848248, "lon": -87.6309641 },
+    { "lat": 41.8845810, "lon": -87.6309584 },
+    { "lat": 41.8845433, "lon": -87.6309565 },
+    { "lat": 41.8844774, "lon": -87.6309528 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "100 W",
+    "name": "North Clark Street",
+    "name:etymology:wikidata": "Q918990",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "|||right",
+    "wikidata": "Q5127389",
+    "wikipedia": "en:Clark Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 435724013,
+  "bounds": {
+    "minlat": 41.8831841,
+    "minlon": -87.6309343,
+    "maxlat": 41.8832472,
+    "maxlon": -87.6309323
+  },
+  "geometry": [
+    { "lat": 41.8832472, "lon": -87.6309343 },
+    { "lat": 41.8831841, "lon": -87.6309323 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "100 W",
+    "name": "North Clark Street",
+    "name:etymology:wikidata": "Q918990",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q5127389",
+    "wikipedia": "en:Clark Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 435724014,
+  "bounds": {
+    "minlat": 41.8838627,
+    "minlon": -87.6309528,
+    "maxlat": 41.8844774,
+    "maxlon": -87.6309385
+  },
+  "geometry": [
+    { "lat": 41.8844774, "lon": -87.6309528 },
+    { "lat": 41.8843894, "lon": -87.6309485 },
+    { "lat": 41.8842022, "lon": -87.6309439 },
+    { "lat": 41.8839686, "lon": -87.6309416 },
+    { "lat": 41.8838999, "lon": -87.6309396 },
+    { "lat": 41.8838627, "lon": -87.6309385 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "100 W",
+    "name": "North Clark Street",
+    "name:etymology:wikidata": "Q918990",
+    "oneway": "yes",
+    "shoulder": "no",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q5127389",
+    "wikipedia": "en:Clark Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 435724021,
+  "bounds": {
+    "minlat": 41.8825800,
+    "minlon": -87.6324058,
+    "maxlat": 41.8829857,
+    "maxlon": -87.6323887
+  },
+  "geometry": [
+    { "lat": 41.8829857, "lon": -87.6324058 },
+    { "lat": 41.8825800, "lon": -87.6323887 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "loc_ref": "140 W",
+    "name": "North LaSalle Street",
+    "name:etymology:wikidata": "Q298156",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q4444755",
+    "wikipedia": "en:LaSalle Street"
+  }
+},
+{
+  "type": "way",
+  "id": 620366464,
+  "bounds": {
+    "minlat": 41.8832462,
+    "minlon": -87.6317000,
+    "maxlat": 41.8832472,
+    "maxlon": -87.6309343
+  },
+  "geometry": [
+    { "lat": 41.8832462, "lon": -87.6317000 },
+    { "lat": 41.8832469, "lon": -87.6310381 },
+    { "lat": 41.8832472, "lon": -87.6309343 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:bus": "1",
+    "loc_ref": "100 N",
+    "name": "West Washington Street",
+    "name:etymology:wikidata": "Q23",
+    "oneway": "yes",
+    "parking": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|none"
+  }
+},
+{
+  "type": "way",
+  "id": 624405242,
+  "bounds": {
+    "minlat": 41.8832430,
+    "minlon": -87.6324167,
+    "maxlat": 41.8832462,
+    "maxlon": -87.6317000
+  },
+  "geometry": [
+    { "lat": 41.8832430, "lon": -87.6324167 },
+    { "lat": 41.8832442, "lon": -87.6322627 },
+    { "lat": 41.8832460, "lon": -87.6317967 },
+    { "lat": 41.8832462, "lon": -87.6317000 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:bus": "1",
+    "loc_ref": "100 N",
+    "name": "West Washington Street",
+    "name:etymology:wikidata": "Q23",
+    "oneway": "yes",
+    "parking": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "through|through|right"
+  }
+},
+{
+  "type": "way",
+  "id": 629563328,
+  "bounds": {
+    "minlat": 41.8831712,
+    "minlon": -87.6308219,
+    "maxlat": 41.8832010,
+    "maxlon": -87.6300000
+  },
+  "geometry": [
+    { "lat": 41.8832003, "lon": -87.6308219 },
+    { "lat": 41.8832005, "lon": -87.6307838 },
+    { "lat": 41.8832003, "lon": -87.6307729 },
+    { "lat": 41.8832003, "lon": -87.6306676 },
+    { "lat": 41.8832001, "lon": -87.6305427 },
+    { "lat": 41.8832010, "lon": -87.6302091 },
+    { "lat": 41.8832002, "lon": -87.6301748 },
+    { "lat": 41.8832002, "lon": -87.6301206 },
+    { "lat": 41.8831891, "lon": -87.6300000 },
+    { "lat": 41.8831732, "lon": -87.6300000 },
+    { "lat": 41.8831731, "lon": -87.6300412 },
+    { "lat": 41.8831730, "lon": -87.6300863 },
+    { "lat": 41.8831731, "lon": -87.6302090 },
+    { "lat": 41.8831721, "lon": -87.6305425 },
+    { "lat": 41.8831713, "lon": -87.6307756 },
+    { "lat": 41.8831715, "lon": -87.6307835 },
+    { "lat": 41.8831712, "lon": -87.6308208 },
+    { "lat": 41.8832003, "lon": -87.6308219 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "covered": "yes",
+    "highway": "platform",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 629563329,
+  "bounds": {
+    "minlat": 41.8831682,
+    "minlon": -87.6334272,
+    "maxlat": 41.8831944,
+    "maxlon": -87.6325503
+  },
+  "geometry": [
+    { "lat": 41.8831944, "lon": -87.6334272 },
+    { "lat": 41.8831944, "lon": -87.6332223 },
+    { "lat": 41.8831944, "lon": -87.6330951 },
+    { "lat": 41.8831944, "lon": -87.6327668 },
+    { "lat": 41.8831944, "lon": -87.6327209 },
+    { "lat": 41.8831944, "lon": -87.6325977 },
+    { "lat": 41.8831944, "lon": -87.6325755 },
+    { "lat": 41.8831944, "lon": -87.6325503 },
+    { "lat": 41.8831683, "lon": -87.6325503 },
+    { "lat": 41.8831683, "lon": -87.6325741 },
+    { "lat": 41.8831683, "lon": -87.6325971 },
+    { "lat": 41.8831683, "lon": -87.6327668 },
+    { "lat": 41.8831683, "lon": -87.6330946 },
+    { "lat": 41.8831682, "lon": -87.6333431 },
+    { "lat": 41.8831682, "lon": -87.6333628 },
+    { "lat": 41.8831682, "lon": -87.6333863 },
+    { "lat": 41.8831682, "lon": -87.6334272 },
+    { "lat": 41.8831944, "lon": -87.6334272 }
+  ],
+  "tags": {
+    "area": "yes",
+    "bench": "yes",
+    "bin": "yes",
+    "bus": "yes",
+    "covered": "yes",
+    "highway": "platform",
+    "lit": "yes",
+    "public_transport": "platform",
+    "shelter": "yes",
+    "tactile_paving": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 747171895,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6324121,
+    "maxlat": 41.8857424,
+    "maxlon": -87.6323822
+  },
+  "geometry": [
+    { "lat": 41.8844738, "lon": -87.6324021 },
+    { "lat": 41.8845398, "lon": -87.6324021 },
+    { "lat": 41.8845743, "lon": -87.6324022 },
+    { "lat": 41.8847679, "lon": -87.6324095 },
+    { "lat": 41.8849057, "lon": -87.6324121 },
+    { "lat": 41.8853027, "lon": -87.6323822 },
+    { "lat": 41.8856540, "lon": -87.6323880 },
+    { "lat": 41.8857424, "lon": -87.6323866 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "loc_ref": "140 W",
+    "name": "North LaSalle Street",
+    "name:etymology:wikidata": "Q298156",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q4444755",
+    "wikipedia": "en:LaSalle Street"
+  }
+},
+{
+  "type": "way",
+  "id": 805911048,
+  "bounds": {
+    "minlat": 41.8825789,
+    "minlon": -87.6334848,
+    "maxlat": 41.8825800,
+    "maxlon": -87.6323887
+  },
+  "geometry": [
+    { "lat": 41.8825798, "lon": -87.6334848 },
+    { "lat": 41.8825789, "lon": -87.6332477 },
+    { "lat": 41.8825792, "lon": -87.6326134 },
+    { "lat": 41.8825799, "lon": -87.6324937 },
+    { "lat": 41.8825795, "lon": -87.6324655 },
+    { "lat": 41.8825800, "lon": -87.6323887 }
+  ],
+  "tags": {
+    "highway": "service",
+    "name": "West Calhoun Place",
+    "name:etymology:wikidata": "Q18148761",
+    "name:etymology:wikipedia": "en:John Calhoun (publisher)",
+    "oneway": "yes",
+    "service": "alley",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Calhoun",
+    "tiger:name_direction_prefix": "W",
+    "tiger:name_type": "Pl",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60602",
+    "tiger:zip_right": "60602"
+  }
+},
+{
+  "type": "way",
+  "id": 805911049,
+  "bounds": {
+    "minlat": 41.8820095,
+    "minlon": -87.6323887,
+    "maxlat": 41.8825800,
+    "maxlon": -87.6323646
+  },
+  "geometry": [
+    { "lat": 41.8825800, "lon": -87.6323887 },
+    { "lat": 41.8820602, "lon": -87.6323667 },
+    { "lat": 41.8820095, "lon": -87.6323646 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "loc_ref": "140 W",
+    "name": "North LaSalle Street",
+    "name:etymology:wikidata": "Q298156",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q4444755",
+    "wikipedia": "en:LaSalle Street"
+  }
+},
+{
+  "type": "way",
+  "id": 805911050,
+  "bounds": {
+    "minlat": 41.8825800,
+    "minlon": -87.6323887,
+    "maxlat": 41.8825878,
+    "maxlon": -87.6309040
+  },
+  "geometry": [
+    { "lat": 41.8825800, "lon": -87.6323887 },
+    { "lat": 41.8825807, "lon": -87.6322548 },
+    { "lat": 41.8825832, "lon": -87.6318343 },
+    { "lat": 41.8825844, "lon": -87.6316347 },
+    { "lat": 41.8825861, "lon": -87.6313395 },
+    { "lat": 41.8825878, "lon": -87.6310290 },
+    { "lat": 41.8825872, "lon": -87.6309040 }
+  ],
+  "tags": {
+    "highway": "service",
+    "name": "West Calhoun Place",
+    "name:etymology:wikidata": "Q18148761",
+    "name:etymology:wikipedia": "en:John Calhoun (publisher)",
+    "oneway": "yes",
+    "service": "alley",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Calhoun",
+    "tiger:name_direction_prefix": "W",
+    "tiger:name_type": "Pl",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60602",
+    "tiger:zip_right": "60602"
+  }
+},
+{
+  "type": "way",
+  "id": 932951025,
+  "bounds": {
+    "minlat": 41.8822576,
+    "minlon": -87.6309040,
+    "maxlat": 41.8825872,
+    "maxlon": -87.6308883
+  },
+  "geometry": [
+    { "lat": 41.8825872, "lon": -87.6309040 },
+    { "lat": 41.8822576, "lon": -87.6308883 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "100 W",
+    "name": "North Clark Street",
+    "name:etymology:wikidata": "Q918990",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q5127389",
+    "wikipedia": "en:Clark Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 932951026,
+  "bounds": {
+    "minlat": 41.8832472,
+    "minlon": -87.6309446,
+    "maxlat": 41.8835898,
+    "maxlon": -87.6309343
+  },
+  "geometry": [
+    { "lat": 41.8835898, "lon": -87.6309446 },
+    { "lat": 41.8833160, "lon": -87.6309377 },
+    { "lat": 41.8832472, "lon": -87.6309343 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "100 W",
+    "name": "North Clark Street",
+    "name:etymology:wikidata": "Q918990",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|||",
+    "wikidata": "Q5127389",
+    "wikipedia": "en:Clark Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 981135345,
+  "bounds": {
+    "minlat": 41.8832420,
+    "minlon": -87.6309343,
+    "maxlat": 41.8832472,
+    "maxlon": -87.6299252
+  },
+  "geometry": [
+    { "lat": 41.8832472, "lon": -87.6309343 },
+    { "lat": 41.8832464, "lon": -87.6307843 },
+    { "lat": 41.8832435, "lon": -87.6302161 },
+    { "lat": 41.8832420, "lon": -87.6299252 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:bus": "1",
+    "loc_ref": "100 N",
+    "name": "West Washington Street",
+    "name:etymology:wikidata": "Q23",
+    "oneway": "yes",
+    "parking": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none"
+  }
+},
+{
+  "type": "way",
+  "id": 983233556,
+  "bounds": {
+    "minlat": 41.8832427,
+    "minlon": -87.6337355,
+    "maxlat": 41.8832430,
+    "maxlon": -87.6324167
+  },
+  "geometry": [
+    { "lat": 41.8832427, "lon": -87.6337355 },
+    { "lat": 41.8832429, "lon": -87.6329686 },
+    { "lat": 41.8832429, "lon": -87.6327812 },
+    { "lat": 41.8832430, "lon": -87.6325796 },
+    { "lat": 41.8832430, "lon": -87.6324167 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:bus": "1",
+    "loc_ref": "100 N",
+    "name": "West Washington Street",
+    "name:etymology:wikidata": "Q23",
+    "oneway": "yes",
+    "parking": "no",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left;through|through|"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896245,
+  "bounds": {
+    "minlat": 41.8844774,
+    "minlon": -87.6309528,
+    "maxlat": 41.8844832,
+    "maxlon": -87.6294681
+  },
+  "geometry": [
+    { "lat": 41.8844831, "lon": -87.6294681 },
+    { "lat": 41.8844832, "lon": -87.6295519 },
+    { "lat": 41.8844826, "lon": -87.6296058 },
+    { "lat": 41.8844820, "lon": -87.6297682 },
+    { "lat": 41.8844775, "lon": -87.6308122 },
+    { "lat": 41.8844774, "lon": -87.6309528 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "parking:left": "no",
+    "parking:right": "separate",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left||",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896248,
+  "bounds": {
+    "minlat": 41.8844753,
+    "minlon": -87.6316904,
+    "maxlat": 41.8844774,
+    "maxlon": -87.6309528
+  },
+  "geometry": [
+    { "lat": 41.8844774, "lon": -87.6309528 },
+    { "lat": 41.8844774, "lon": -87.6310840 },
+    { "lat": 41.8844756, "lon": -87.6315885 },
+    { "lat": 41.8844753, "lon": -87.6316904 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896249,
+  "bounds": {
+    "minlat": 41.8844739,
+    "minlon": -87.6320914,
+    "maxlat": 41.8844753,
+    "maxlon": -87.6316904
+  },
+  "geometry": [
+    { "lat": 41.8844753, "lon": -87.6316904 },
+    { "lat": 41.8844739, "lon": -87.6320914 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896250,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6324021,
+    "maxlat": 41.8844739,
+    "maxlon": -87.6320914
+  },
+  "geometry": [
+    { "lat": 41.8844739, "lon": -87.6320914 },
+    { "lat": 41.8844739, "lon": -87.6322764 },
+    { "lat": 41.8844738, "lon": -87.6324021 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896252,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6325268,
+    "maxlat": 41.8844738,
+    "maxlon": -87.6324021
+  },
+  "geometry": [
+    { "lat": 41.8844738, "lon": -87.6324021 },
+    { "lat": 41.8844738, "lon": -87.6324625 },
+    { "lat": 41.8844738, "lon": -87.6325268 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1028896253,
+  "bounds": {
+    "minlat": 41.8844698,
+    "minlon": -87.6335860,
+    "maxlat": 41.8844745,
+    "maxlon": -87.6326241
+  },
+  "geometry": [
+    { "lat": 41.8844745, "lon": -87.6326241 },
+    { "lat": 41.8844706, "lon": -87.6334144 },
+    { "lat": 41.8844698, "lon": -87.6335860 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1040071598,
+  "bounds": {
+    "minlat": 41.8838999,
+    "minlon": -87.6309396,
+    "maxlat": 41.8842047,
+    "maxlon": -87.6308071
+  },
+  "geometry": [
+    { "lat": 41.8842047, "lon": -87.6308158 },
+    { "lat": 41.8839881, "lon": -87.6308071 },
+    { "lat": 41.8838999, "lon": -87.6309396 }
+  ],
+  "tags": {
+    "access": "permit",
+    "highway": "service",
+    "oneway": "yes",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356373,
+  "bounds": {
+    "minlat": 41.8843806,
+    "minlon": -87.6338263,
+    "maxlat": 41.8843838,
+    "maxlon": -87.6325879
+  },
+  "geometry": [
+    { "lat": 41.8843838, "lon": -87.6325879 },
+    { "lat": 41.8843837, "lon": -87.6326221 },
+    { "lat": 41.8843807, "lon": -87.6337856 },
+    { "lat": 41.8843806, "lon": -87.6338263 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356376,
+  "bounds": {
+    "minlat": 41.8843857,
+    "minlon": -87.6323347,
+    "maxlat": 41.8843883,
+    "maxlon": -87.6310436
+  },
+  "geometry": [
+    { "lat": 41.8843861, "lon": -87.6323347 },
+    { "lat": 41.8843861, "lon": -87.6322755 },
+    { "lat": 41.8843857, "lon": -87.6317128 },
+    { "lat": 41.8843858, "lon": -87.6316871 },
+    { "lat": 41.8843881, "lon": -87.6310814 },
+    { "lat": 41.8843883, "lon": -87.6310436 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356379,
+  "bounds": {
+    "minlat": 41.8832875,
+    "minlon": -87.6310824,
+    "maxlat": 41.8844195,
+    "maxlon": -87.6310375
+  },
+  "geometry": [
+    { "lat": 41.8832875, "lon": -87.6310375 },
+    { "lat": 41.8833148, "lon": -87.6310387 },
+    { "lat": 41.8838622, "lon": -87.6310633 },
+    { "lat": 41.8838866, "lon": -87.6310642 },
+    { "lat": 41.8843881, "lon": -87.6310814 },
+    { "lat": 41.8844195, "lon": -87.6310824 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356380,
+  "bounds": {
+    "minlat": 41.8838622,
+    "minlon": -87.6310633,
+    "maxlat": 41.8838644,
+    "maxlon": -87.6308422
+  },
+  "geometry": [
+    { "lat": 41.8838622, "lon": -87.6310633 },
+    { "lat": 41.8838627, "lon": -87.6309385 },
+    { "lat": 41.8838644, "lon": -87.6308422 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356381,
+  "bounds": {
+    "minlat": 41.8838644,
+    "minlon": -87.6308422,
+    "maxlat": 41.8838654,
+    "maxlon": -87.6307267
+  },
+  "geometry": [
+    { "lat": 41.8838644, "lon": -87.6308422 },
+    { "lat": 41.8838654, "lon": -87.6307267 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356383,
+  "bounds": {
+    "minlat": 41.8843883,
+    "minlon": -87.6310436,
+    "maxlat": 41.8843896,
+    "maxlon": -87.6308581
+  },
+  "geometry": [
+    { "lat": 41.8843896, "lon": -87.6308581 },
+    { "lat": 41.8843894, "lon": -87.6309485 },
+    { "lat": 41.8843883, "lon": -87.6310436 }
+  ],
+  "tags": {
+    "crossing": "zebra",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356384,
+  "bounds": {
+    "minlat": 41.8844207,
+    "minlon": -87.6308134,
+    "maxlat": 41.8845046,
+    "maxlon": -87.6308095
+  },
+  "geometry": [
+    { "lat": 41.8845046, "lon": -87.6308134 },
+    { "lat": 41.8844775, "lon": -87.6308122 },
+    { "lat": 41.8844207, "lon": -87.6308095 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "lit": "yes",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356388,
+  "bounds": {
+    "minlat": 41.8831252,
+    "minlon": -87.6322993,
+    "maxlat": 41.8831289,
+    "maxlon": -87.6310048
+  },
+  "geometry": [
+    { "lat": 41.8831252, "lon": -87.6322993 },
+    { "lat": 41.8831253, "lon": -87.6322664 },
+    { "lat": 41.8831270, "lon": -87.6318033 },
+    { "lat": 41.8831272, "lon": -87.6316957 },
+    { "lat": 41.8831288, "lon": -87.6310391 },
+    { "lat": 41.8831289, "lon": -87.6310048 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356389,
+  "bounds": {
+    "minlat": 41.8831982,
+    "minlon": -87.6317015,
+    "maxlat": 41.8832843,
+    "maxlon": -87.6316980
+  },
+  "geometry": [
+    { "lat": 41.8831982, "lon": -87.6316980 },
+    { "lat": 41.8832462, "lon": -87.6317000 },
+    { "lat": 41.8832843, "lon": -87.6317015 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356391,
+  "bounds": {
+    "minlat": 41.8831173,
+    "minlon": -87.6337906,
+    "maxlat": 41.8831203,
+    "maxlon": -87.6325150
+  },
+  "geometry": [
+    { "lat": 41.8831203, "lon": -87.6325150 },
+    { "lat": 41.8831201, "lon": -87.6325318 },
+    { "lat": 41.8831198, "lon": -87.6325693 },
+    { "lat": 41.8831176, "lon": -87.6332754 },
+    { "lat": 41.8831173, "lon": -87.6333628 },
+    { "lat": 41.8831179, "lon": -87.6336405 },
+    { "lat": 41.8831193, "lon": -87.6337351 },
+    { "lat": 41.8831196, "lon": -87.6337906 }
+  ],
+  "tags": {
+    "check_date:surface": "2025-03-17",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356392,
+  "bounds": {
+    "minlat": 41.8833026,
+    "minlon": -87.6337914,
+    "maxlat": 41.8833083,
+    "maxlon": -87.6325544
+  },
+  "geometry": [
+    { "lat": 41.8833026, "lon": -87.6325544 },
+    { "lat": 41.8833026, "lon": -87.6325829 },
+    { "lat": 41.8833027, "lon": -87.6329698 },
+    { "lat": 41.8833079, "lon": -87.6337364 },
+    { "lat": 41.8833083, "lon": -87.6337914 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356393,
+  "bounds": {
+    "minlat": 41.8832839,
+    "minlon": -87.6322758,
+    "maxlat": 41.8844126,
+    "maxlon": -87.6322622
+  },
+  "geometry": [
+    { "lat": 41.8832839, "lon": -87.6322622 },
+    { "lat": 41.8833109, "lon": -87.6322625 },
+    { "lat": 41.8837916, "lon": -87.6322683 },
+    { "lat": 41.8838804, "lon": -87.6322694 },
+    { "lat": 41.8843861, "lon": -87.6322755 },
+    { "lat": 41.8844126, "lon": -87.6322758 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356394,
+  "bounds": {
+    "minlat": 41.8832838,
+    "minlon": -87.6326231,
+    "maxlat": 41.8844128,
+    "maxlon": -87.6325822
+  },
+  "geometry": [
+    { "lat": 41.8844128, "lon": -87.6326231 },
+    { "lat": 41.8843837, "lon": -87.6326221 },
+    { "lat": 41.8838458, "lon": -87.6326031 },
+    { "lat": 41.8837945, "lon": -87.6326010 },
+    { "lat": 41.8836168, "lon": -87.6325948 },
+    { "lat": 41.8833026, "lon": -87.6325829 },
+    { "lat": 41.8832838, "lon": -87.6325822 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1059356395,
+  "bounds": {
+    "minlat": 41.8837874,
+    "minlon": -87.6325623,
+    "maxlat": 41.8837953,
+    "maxlon": -87.6324651
+  },
+  "geometry": [
+    { "lat": 41.8837953, "lon": -87.6325623 },
+    { "lat": 41.8837913, "lon": -87.6325000 },
+    { "lat": 41.8837874, "lon": -87.6324651 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1081572883,
+  "bounds": {
+    "minlat": 41.8831236,
+    "minlon": -87.6308219,
+    "maxlat": 41.8831302,
+    "maxlon": -87.6295289
+  },
+  "geometry": [
+    { "lat": 41.8831302, "lon": -87.6308219 },
+    { "lat": 41.8831299, "lon": -87.6307833 },
+    { "lat": 41.8831264, "lon": -87.6303807 },
+    { "lat": 41.8831236, "lon": -87.6300639 },
+    { "lat": 41.8831238, "lon": -87.6300354 },
+    { "lat": 41.8831269, "lon": -87.6295670 },
+    { "lat": 41.8831271, "lon": -87.6295289 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1081630608,
+  "bounds": {
+    "minlat": 41.8820380,
+    "minlon": -87.6322669,
+    "maxlat": 41.8831497,
+    "maxlon": -87.6322417
+  },
+  "geometry": [
+    { "lat": 41.8820380, "lon": -87.6322417 },
+    { "lat": 41.8820632, "lon": -87.6322423 },
+    { "lat": 41.8825807, "lon": -87.6322548 },
+    { "lat": 41.8831253, "lon": -87.6322664 },
+    { "lat": 41.8831497, "lon": -87.6322669 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1081630609,
+  "bounds": {
+    "minlat": 41.8819927,
+    "minlon": -87.6325318,
+    "maxlat": 41.8831201,
+    "maxlon": -87.6324826
+  },
+  "geometry": [
+    { "lat": 41.8819927, "lon": -87.6324826 },
+    { "lat": 41.8820111, "lon": -87.6324829 },
+    { "lat": 41.8820575, "lon": -87.6324836 },
+    { "lat": 41.8825611, "lon": -87.6324910 },
+    { "lat": 41.8825799, "lon": -87.6324937 },
+    { "lat": 41.8831201, "lon": -87.6325318 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1081630798,
+  "bounds": {
+    "minlat": 41.8820497,
+    "minlon": -87.6310396,
+    "maxlat": 41.8831529,
+    "maxlon": -87.6310179
+  },
+  "geometry": [
+    { "lat": 41.8831529, "lon": -87.6310396 },
+    { "lat": 41.8831288, "lon": -87.6310391 },
+    { "lat": 41.8825878, "lon": -87.6310290 },
+    { "lat": 41.8820820, "lon": -87.6310186 },
+    { "lat": 41.8820497, "lon": -87.6310179 }
+  ],
+  "tags": {
+    "check_date:surface": "2025-03-09",
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "paved"
+  }
+},
+{
+  "type": "way",
+  "id": 1081630859,
+  "bounds": {
+    "minlat": 41.8833176,
+    "minlon": -87.6308305,
+    "maxlat": 41.8833229,
+    "maxlon": -87.6295428
+  },
+  "geometry": [
+    { "lat": 41.8833176, "lon": -87.6308305 },
+    { "lat": 41.8833178, "lon": -87.6307854 },
+    { "lat": 41.8833229, "lon": -87.6296590 },
+    { "lat": 41.8833215, "lon": -87.6295766 },
+    { "lat": 41.8833209, "lon": -87.6295428 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1081630883,
+  "bounds": {
+    "minlat": 41.8831203,
+    "minlon": -87.6325150,
+    "maxlat": 41.8831252,
+    "maxlon": -87.6322993
+  },
+  "geometry": [
+    { "lat": 41.8831252, "lon": -87.6322993 },
+    { "lat": 41.8831226, "lon": -87.6324116 },
+    { "lat": 41.8831203, "lon": -87.6325150 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1081630884,
+  "bounds": {
+    "minlat": 41.8831944,
+    "minlon": -87.6325822,
+    "maxlat": 41.8832838,
+    "maxlon": -87.6325755
+  },
+  "geometry": [
+    { "lat": 41.8831944, "lon": -87.6325755 },
+    { "lat": 41.8832430, "lon": -87.6325796 },
+    { "lat": 41.8832838, "lon": -87.6325822 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1081630885,
+  "bounds": {
+    "minlat": 41.8831924,
+    "minlon": -87.6322646,
+    "maxlat": 41.8832839,
+    "maxlon": -87.6322622
+  },
+  "geometry": [
+    { "lat": 41.8832839, "lon": -87.6322622 },
+    { "lat": 41.8832442, "lon": -87.6322627 },
+    { "lat": 41.8831924, "lon": -87.6322646 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1083341321,
+  "bounds": {
+    "minlat": 41.8838804,
+    "minlon": -87.6322694,
+    "maxlat": 41.8838811,
+    "maxlon": -87.6322306
+  },
+  "geometry": [
+    { "lat": 41.8838811, "lon": -87.6322306 },
+    { "lat": 41.8838804, "lon": -87.6322694 }
+  ],
+  "tags": {
+    "foot": "permissive",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1083341323,
+  "bounds": {
+    "minlat": 41.8838864,
+    "minlon": -87.6311060,
+    "maxlat": 41.8838866,
+    "maxlon": -87.6310642
+  },
+  "geometry": [
+    { "lat": 41.8838866, "lon": -87.6310642 },
+    { "lat": 41.8838864, "lon": -87.6311060 }
+  ],
+  "tags": {
+    "foot": "permissive",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442302,
+  "bounds": {
+    "minlat": 41.8831557,
+    "minlon": -87.6355272,
+    "maxlat": 41.8831829,
+    "maxlon": -87.6285691
+  },
+  "geometry": [
+    { "lat": 41.8831557, "lon": -87.6355272 },
+    { "lat": 41.8831558, "lon": -87.6354850 },
+    { "lat": 41.8831573, "lon": -87.6353755 },
+    { "lat": 41.8831567, "lon": -87.6352546 },
+    { "lat": 41.8831570, "lon": -87.6352150 },
+    { "lat": 41.8831582, "lon": -87.6347084 },
+    { "lat": 41.8831600, "lon": -87.6341611 },
+    { "lat": 41.8831600, "lon": -87.6339997 },
+    { "lat": 41.8831600, "lon": -87.6338801 },
+    { "lat": 41.8831601, "lon": -87.6337355 },
+    { "lat": 41.8831600, "lon": -87.6337231 },
+    { "lat": 41.8831592, "lon": -87.6336411 },
+    { "lat": 41.8831574, "lon": -87.6334568 },
+    { "lat": 41.8831575, "lon": -87.6333628 },
+    { "lat": 41.8831580, "lon": -87.6330339 },
+    { "lat": 41.8831581, "lon": -87.6325730 },
+    { "lat": 41.8831581, "lon": -87.6324131 },
+    { "lat": 41.8831581, "lon": -87.6322664 },
+    { "lat": 41.8831615, "lon": -87.6316969 },
+    { "lat": 41.8831636, "lon": -87.6310394 },
+    { "lat": 41.8831622, "lon": -87.6309313 },
+    { "lat": 41.8831614, "lon": -87.6307834 },
+    { "lat": 41.8831594, "lon": -87.6305083 },
+    { "lat": 41.8831615, "lon": -87.6300640 },
+    { "lat": 41.8831619, "lon": -87.6300001 },
+    { "lat": 41.8831644, "lon": -87.6295904 },
+    { "lat": 41.8831645, "lon": -87.6295677 },
+    { "lat": 41.8831648, "lon": -87.6295162 },
+    { "lat": 41.8831653, "lon": -87.6294278 },
+    { "lat": 41.8831653, "lon": -87.6293060 },
+    { "lat": 41.8831674, "lon": -87.6286312 },
+    { "lat": 41.8831829, "lon": -87.6285691 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "cycleway",
+    "name": "Washington Street Bikeway",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442340,
+  "bounds": {
+    "minlat": 41.8831683,
+    "minlon": -87.6330951,
+    "maxlat": 41.8831944,
+    "maxlon": -87.6327668
+  },
+  "geometry": [
+    { "lat": 41.8831944, "lon": -87.6330951 },
+    { "lat": 41.8831683, "lon": -87.6330946 },
+    { "lat": 41.8831683, "lon": -87.6327668 },
+    { "lat": 41.8831944, "lon": -87.6327668 },
+    { "lat": 41.8831944, "lon": -87.6330951 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442341,
+  "bounds": {
+    "minlat": 41.8831173,
+    "minlon": -87.6333628,
+    "maxlat": 41.8831814,
+    "maxlon": -87.6325748
+  },
+  "geometry": [
+    { "lat": 41.8831814, "lon": -87.6325748 },
+    { "lat": 41.8831813, "lon": -87.6333628 },
+    { "lat": 41.8831682, "lon": -87.6333628 },
+    { "lat": 41.8831575, "lon": -87.6333628 },
+    { "lat": 41.8831173, "lon": -87.6333628 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "layer": "1",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442348,
+  "bounds": {
+    "minlat": 41.8825596,
+    "minlon": -87.6332754,
+    "maxlat": 41.8831496,
+    "maxlon": -87.6324640
+  },
+  "geometry": [
+    { "lat": 41.8831488, "lon": -87.6332753 },
+    { "lat": 41.8831176, "lon": -87.6332754 },
+    { "lat": 41.8831041, "lon": -87.6332754 },
+    { "lat": 41.8830476, "lon": -87.6332745 },
+    { "lat": 41.8830476, "lon": -87.6332159 },
+    { "lat": 41.8830470, "lon": -87.6326119 },
+    { "lat": 41.8826447, "lon": -87.6326131 },
+    { "lat": 41.8825792, "lon": -87.6326134 },
+    { "lat": 41.8825596, "lon": -87.6326134 },
+    { "lat": 41.8825607, "lon": -87.6325223 },
+    { "lat": 41.8825611, "lon": -87.6324910 },
+    { "lat": 41.8825610, "lon": -87.6324640 },
+    { "lat": 41.8825795, "lon": -87.6324655 },
+    { "lat": 41.8831060, "lon": -87.6325089 },
+    { "lat": 41.8831203, "lon": -87.6325150 },
+    { "lat": 41.8831320, "lon": -87.6325276 },
+    { "lat": 41.8831451, "lon": -87.6325533 },
+    { "lat": 41.8831492, "lon": -87.6325720 },
+    { "lat": 41.8831496, "lon": -87.6325825 },
+    { "lat": 41.8831488, "lon": -87.6332753 }
+  ],
+  "tags": {
+    "area": "yes",
+    "highway": "pedestrian",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442361,
+  "bounds": {
+    "minlat": 41.8836419,
+    "minlon": -87.6338940,
+    "maxlat": 41.8836466,
+    "maxlon": -87.6329769
+  },
+  "geometry": [
+    { "lat": 41.8836466, "lon": -87.6329769 },
+    { "lat": 41.8836426, "lon": -87.6337513 },
+    { "lat": 41.8836419, "lon": -87.6338940 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442362,
+  "bounds": {
+    "minlat": 41.8832429,
+    "minlon": -87.6329769,
+    "maxlat": 41.8836466,
+    "maxlon": -87.6329686
+  },
+  "geometry": [
+    { "lat": 41.8832429, "lon": -87.6329686 },
+    { "lat": 41.8833027, "lon": -87.6329698 },
+    { "lat": 41.8836466, "lon": -87.6329769 }
+  ],
+  "tags": {
+    "highway": "service",
+    "motor_vehicle": "no",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442370,
+  "bounds": {
+    "minlat": 41.8827042,
+    "minlon": -87.6318188,
+    "maxlat": 41.8830747,
+    "maxlon": -87.6317810
+  },
+  "geometry": [
+    { "lat": 41.8830747, "lon": -87.6317881 },
+    { "lat": 41.8830745, "lon": -87.6318040 },
+    { "lat": 41.8830744, "lon": -87.6318188 },
+    { "lat": 41.8827042, "lon": -87.6318131 },
+    { "lat": 41.8827042, "lon": -87.6317810 },
+    { "lat": 41.8830747, "lon": -87.6317881 }
+  ],
+  "tags": {
+    "building": "yes",
+    "building:levels": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442371,
+  "bounds": {
+    "minlat": 41.8830745,
+    "minlon": -87.6318040,
+    "maxlat": 41.8831270,
+    "maxlon": -87.6318033
+  },
+  "geometry": [
+    { "lat": 41.8831270, "lon": -87.6318033 },
+    { "lat": 41.8830745, "lon": -87.6318040 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442372,
+  "bounds": {
+    "minlat": 41.8833124,
+    "minlon": -87.6317140,
+    "maxlat": 41.8833444,
+    "maxlon": -87.6317129
+  },
+  "geometry": [
+    { "lat": 41.8833444, "lon": -87.6317140 },
+    { "lat": 41.8833124, "lon": -87.6317129 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442373,
+  "bounds": {
+    "minlat": 41.8843508,
+    "minlon": -87.6317130,
+    "maxlat": 41.8843857,
+    "maxlon": -87.6317128
+  },
+  "geometry": [
+    { "lat": 41.8843508, "lon": -87.6317130 },
+    { "lat": 41.8843857, "lon": -87.6317128 }
+  ],
+  "tags": {
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1175501267,
+  "bounds": {
+    "minlat": 41.8843838,
+    "minlon": -87.6325879,
+    "maxlat": 41.8843861,
+    "maxlon": -87.6323347
+  },
+  "geometry": [
+    { "lat": 41.8843838, "lon": -87.6325879 },
+    { "lat": 41.8843844, "lon": -87.6325233 },
+    { "lat": 41.8843855, "lon": -87.6324002 },
+    { "lat": 41.8843861, "lon": -87.6323347 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1175853201,
+  "bounds": {
+    "minlat": 41.8820697,
+    "minlon": -87.6318343,
+    "maxlat": 41.8825832,
+    "maxlon": -87.6318201
+  },
+  "geometry": [
+    { "lat": 41.8825832, "lon": -87.6318343 },
+    { "lat": 41.8820697, "lon": -87.6318201 }
+  ],
+  "tags": {
+    "highway": "footway",
+    "name": "North Exchange Court",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 1176324899,
+  "bounds": {
+    "minlat": 41.8843670,
+    "minlon": -87.6330649,
+    "maxlat": 41.8844126,
+    "maxlon": -87.6328454
+  },
+  "geometry": [
+    { "lat": 41.8843670, "lon": -87.6330649 },
+    { "lat": 41.8844118, "lon": -87.6330596 },
+    { "lat": 41.8844126, "lon": -87.6328490 },
+    { "lat": 41.8843686, "lon": -87.6328454 },
+    { "lat": 41.8843678, "lon": -87.6329475 },
+    { "lat": 41.8843670, "lon": -87.6330649 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1176352896,
+  "bounds": {
+    "minlat": 41.8844159,
+    "minlon": -87.6316929,
+    "maxlat": 41.8845499,
+    "maxlon": -87.6316885
+  },
+  "geometry": [
+    { "lat": 41.8844159, "lon": -87.6316885 },
+    { "lat": 41.8844753, "lon": -87.6316904 },
+    { "lat": 41.8845028, "lon": -87.6316913 },
+    { "lat": 41.8845293, "lon": -87.6316922 },
+    { "lat": 41.8845413, "lon": -87.6316926 },
+    { "lat": 41.8845499, "lon": -87.6316929 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288311,
+  "bounds": {
+    "minlat": 41.8833108,
+    "minlon": -87.6323062,
+    "maxlat": 41.8833149,
+    "maxlon": -87.6310127
+  },
+  "geometry": [
+    { "lat": 41.8833108, "lon": -87.6323062 },
+    { "lat": 41.8833109, "lon": -87.6322625 },
+    { "lat": 41.8833124, "lon": -87.6317129 },
+    { "lat": 41.8833124, "lon": -87.6317017 },
+    { "lat": 41.8833124, "lon": -87.6316869 },
+    { "lat": 41.8833148, "lon": -87.6310387 },
+    { "lat": 41.8833149, "lon": -87.6310127 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288313,
+  "bounds": {
+    "minlat": 41.8831492,
+    "minlon": -87.6325741,
+    "maxlat": 41.8831683,
+    "maxlon": -87.6325720
+  },
+  "geometry": [
+    { "lat": 41.8831492, "lon": -87.6325720 },
+    { "lat": 41.8831581, "lon": -87.6325730 },
+    { "lat": 41.8831683, "lon": -87.6325741 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288314,
+  "bounds": {
+    "minlat": 41.8831683,
+    "minlon": -87.6325755,
+    "maxlat": 41.8831944,
+    "maxlon": -87.6325741
+  },
+  "geometry": [
+    { "lat": 41.8831683, "lon": -87.6325741 },
+    { "lat": 41.8831814, "lon": -87.6325748 },
+    { "lat": 41.8831944, "lon": -87.6325755 }
+  ],
+  "tags": {
+    "crossing:island": "yes",
+    "footway": "traffic_island",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288319,
+  "bounds": {
+    "minlat": 41.8831497,
+    "minlon": -87.6322669,
+    "maxlat": 41.8831655,
+    "maxlon": -87.6322664
+  },
+  "geometry": [
+    { "lat": 41.8831655, "lon": -87.6322666 },
+    { "lat": 41.8831581, "lon": -87.6322664 },
+    { "lat": 41.8831497, "lon": -87.6322669 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288320,
+  "bounds": {
+    "minlat": 41.8831655,
+    "minlon": -87.6322666,
+    "maxlat": 41.8831924,
+    "maxlon": -87.6322646
+  },
+  "geometry": [
+    { "lat": 41.8831924, "lon": -87.6322646 },
+    { "lat": 41.8831655, "lon": -87.6322666 }
+  ],
+  "tags": {
+    "crossing:island": "yes",
+    "footway": "traffic_island",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288323,
+  "bounds": {
+    "minlat": 41.8831289,
+    "minlon": -87.6310048,
+    "maxlat": 41.8831302,
+    "maxlon": -87.6308219
+  },
+  "geometry": [
+    { "lat": 41.8831289, "lon": -87.6310048 },
+    { "lat": 41.8831294, "lon": -87.6309297 },
+    { "lat": 41.8831302, "lon": -87.6308219 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288326,
+  "bounds": {
+    "minlat": 41.8837882,
+    "minlon": -87.6324160,
+    "maxlat": 41.8837908,
+    "maxlon": -87.6323036
+  },
+  "geometry": [
+    { "lat": 41.8837882, "lon": -87.6324160 },
+    { "lat": 41.8837891, "lon": -87.6323794 },
+    { "lat": 41.8837908, "lon": -87.6323036 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288327,
+  "bounds": {
+    "minlat": 41.8837874,
+    "minlon": -87.6324651,
+    "maxlat": 41.8837882,
+    "maxlon": -87.6324160
+  },
+  "geometry": [
+    { "lat": 41.8837874, "lon": -87.6324651 },
+    { "lat": 41.8837882, "lon": -87.6324160 }
+  ],
+  "tags": {
+    "crossing:island": "yes",
+    "footway": "traffic_island",
+    "highway": "footway",
+    "surface": "concrete",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288328,
+  "bounds": {
+    "minlat": 41.8831529,
+    "minlon": -87.6310396,
+    "maxlat": 41.8832875,
+    "maxlon": -87.6310375
+  },
+  "geometry": [
+    { "lat": 41.8832875, "lon": -87.6310375 },
+    { "lat": 41.8832469, "lon": -87.6310381 },
+    { "lat": 41.8831841, "lon": -87.6310391 },
+    { "lat": 41.8831636, "lon": -87.6310394 },
+    { "lat": 41.8831529, "lon": -87.6310396 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "crossing:signals": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288330,
+  "bounds": {
+    "minlat": 41.8831443,
+    "minlon": -87.6316972,
+    "maxlat": 41.8831701,
+    "maxlon": -87.6316963
+  },
+  "geometry": [
+    { "lat": 41.8831443, "lon": -87.6316963 },
+    { "lat": 41.8831615, "lon": -87.6316969 },
+    { "lat": 41.8831701, "lon": -87.6316972 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288331,
+  "bounds": {
+    "minlat": 41.8831701,
+    "minlon": -87.6316980,
+    "maxlat": 41.8831982,
+    "maxlon": -87.6316972
+  },
+  "geometry": [
+    { "lat": 41.8831701, "lon": -87.6316972 },
+    { "lat": 41.8831982, "lon": -87.6316980 }
+  ],
+  "tags": {
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "traffic_island",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288377,
+  "bounds": {
+    "minlat": 41.8844128,
+    "minlon": -87.6326245,
+    "maxlat": 41.8845003,
+    "maxlon": -87.6326231
+  },
+  "geometry": [
+    { "lat": 41.8845003, "lon": -87.6326245 },
+    { "lat": 41.8844745, "lon": -87.6326241 },
+    { "lat": 41.8844128, "lon": -87.6326231 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191288378,
+  "bounds": {
+    "minlat": 41.8844126,
+    "minlon": -87.6322776,
+    "maxlat": 41.8845484,
+    "maxlon": -87.6322758
+  },
+  "geometry": [
+    { "lat": 41.8844126, "lon": -87.6322758 },
+    { "lat": 41.8844739, "lon": -87.6322764 },
+    { "lat": 41.8845402, "lon": -87.6322775 },
+    { "lat": 41.8845484, "lon": -87.6322776 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1191328409,
+  "bounds": {
+    "minlat": 41.8831841,
+    "minlon": -87.6317000,
+    "maxlat": 41.8832462,
+    "maxlon": -87.6309323
+  },
+  "geometry": [
+    { "lat": 41.8832462, "lon": -87.6317000 },
+    { "lat": 41.8831848, "lon": -87.6313752 },
+    { "lat": 41.8831841, "lon": -87.6310391 },
+    { "lat": 41.8831841, "lon": -87.6309323 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary_link",
+    "lanes": "3",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1191328410,
+  "bounds": {
+    "minlat": 41.8825872,
+    "minlon": -87.6309323,
+    "maxlat": 41.8831841,
+    "maxlon": -87.6309040
+  },
+  "geometry": [
+    { "lat": 41.8831841, "lon": -87.6309323 },
+    { "lat": 41.8831622, "lon": -87.6309313 },
+    { "lat": 41.8831294, "lon": -87.6309297 },
+    { "lat": 41.8825872, "lon": -87.6309040 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "100 W",
+    "name": "North Clark Street",
+    "name:etymology:wikidata": "Q918990",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q5127389",
+    "wikipedia": "en:Clark Street (Chicago)"
+  }
+},
+{
+  "type": "way",
+  "id": 1202713425,
+  "bounds": {
+    "minlat": 41.8825872,
+    "minlon": -87.6309040,
+    "maxlat": 41.8825897,
+    "maxlon": -87.6294144
+  },
+  "geometry": [
+    { "lat": 41.8825897, "lon": -87.6294144 },
+    { "lat": 41.8825895, "lon": -87.6295041 },
+    { "lat": 41.8825895, "lon": -87.6295598 },
+    { "lat": 41.8825880, "lon": -87.6304546 },
+    { "lat": 41.8825874, "lon": -87.6307864 },
+    { "lat": 41.8825873, "lon": -87.6308153 },
+    { "lat": 41.8825872, "lon": -87.6309040 }
+  ],
+  "tags": {
+    "highway": "service",
+    "name": "West Calhoun Place",
+    "name:etymology:wikidata": "Q18148761",
+    "name:etymology:wikipedia": "en:John Calhoun (publisher)",
+    "oneway": "yes",
+    "parking:both": "no",
+    "service": "alley",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Calhoun",
+    "tiger:name_direction_prefix": "W",
+    "tiger:name_type": "Pl",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60602",
+    "tiger:zip_right": "60602"
+  }
+},
+{
+  "type": "way",
+  "id": 1285031389,
+  "bounds": {
+    "minlat": 41.8832430,
+    "minlon": -87.6324167,
+    "maxlat": 41.8844738,
+    "maxlon": -87.6323628
+  },
+  "geometry": [
+    { "lat": 41.8832430, "lon": -87.6324167 },
+    { "lat": 41.8833089, "lon": -87.6323628 },
+    { "lat": 41.8837891, "lon": -87.6323794 },
+    { "lat": 41.8842389, "lon": -87.6323951 },
+    { "lat": 41.8843855, "lon": -87.6324002 },
+    { "lat": 41.8844738, "lon": -87.6324021 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "lanes": "2",
+    "loc_ref": "140 W",
+    "name": "North LaSalle Street",
+    "name:etymology:wikidata": "Q298156",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q4444755",
+    "wikipedia": "en:LaSalle Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1285031390,
+  "bounds": {
+    "minlat": 41.8832430,
+    "minlon": -87.6325268,
+    "maxlat": 41.8844738,
+    "maxlon": -87.6324167
+  },
+  "geometry": [
+    { "lat": 41.8844738, "lon": -87.6325268 },
+    { "lat": 41.8843844, "lon": -87.6325233 },
+    { "lat": 41.8838472, "lon": -87.6325021 },
+    { "lat": 41.8837913, "lon": -87.6325000 },
+    { "lat": 41.8833050, "lon": -87.6324820 },
+    { "lat": 41.8832430, "lon": -87.6324167 }
+  ],
+  "tags": {
+    "cycleway:right": "no",
+    "highway": "secondary",
+    "loc_ref": "140 W",
+    "name": "North LaSalle Street",
+    "name:etymology:wikidata": "Q298156",
+    "oneway": "yes",
+    "sidewalk:left": "no",
+    "sidewalk:right": "separate",
+    "surface": "asphalt",
+    "wikidata": "Q4444755",
+    "wikipedia": "en:LaSalle Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1285031391,
+  "bounds": {
+    "minlat": 41.8844738,
+    "minlon": -87.6326241,
+    "maxlat": 41.8844745,
+    "maxlon": -87.6325268
+  },
+  "geometry": [
+    { "lat": 41.8844738, "lon": -87.6325268 },
+    { "lat": 41.8844745, "lon": -87.6326241 }
+  ],
+  "tags": {
+    "bicycle": "use_sidepath",
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "4",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "left|none|none|right",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 1453410886,
+  "bounds": {
+    "minlat": 41.8831198,
+    "minlon": -87.6325720,
+    "maxlat": 41.8831492,
+    "maxlon": -87.6325693
+  },
+  "geometry": [
+    { "lat": 41.8831492, "lon": -87.6325720 },
+    { "lat": 41.8831198, "lon": -87.6325693 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1453410887,
+  "bounds": {
+    "minlat": 41.8831272,
+    "minlon": -87.6316963,
+    "maxlat": 41.8831443,
+    "maxlon": -87.6316957
+  },
+  "geometry": [
+    { "lat": 41.8831272, "lon": -87.6316957 },
+    { "lat": 41.8831443, "lon": -87.6316963 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1453410888,
+  "bounds": {
+    "minlat": 41.8832843,
+    "minlon": -87.6317017,
+    "maxlat": 41.8833124,
+    "maxlon": -87.6317015
+  },
+  "geometry": [
+    { "lat": 41.8832843, "lon": -87.6317015 },
+    { "lat": 41.8833124, "lon": -87.6317017 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1453410889,
+  "bounds": {
+    "minlat": 41.8837908,
+    "minlon": -87.6323036,
+    "maxlat": 41.8837916,
+    "maxlon": -87.6322683
+  },
+  "geometry": [
+    { "lat": 41.8837908, "lon": -87.6323036 },
+    { "lat": 41.8837916, "lon": -87.6322683 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1453410890,
+  "bounds": {
+    "minlat": 41.8837945,
+    "minlon": -87.6326010,
+    "maxlat": 41.8837953,
+    "maxlon": -87.6325623
+  },
+  "geometry": [
+    { "lat": 41.8837953, "lon": -87.6325623 },
+    { "lat": 41.8837945, "lon": -87.6326010 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1453437012,
+  "bounds": {
+    "minlat": 41.8843896,
+    "minlon": -87.6308581,
+    "maxlat": 41.8844207,
+    "maxlon": -87.6308080
+  },
+  "geometry": [
+    { "lat": 41.8844207, "lon": -87.6308095 },
+    { "lat": 41.8843897, "lon": -87.6308080 },
+    { "lat": 41.8843896, "lon": -87.6308581 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1453437013,
+  "bounds": {
+    "minlat": 41.8843486,
+    "minlon": -87.6308080,
+    "maxlat": 41.8843897,
+    "maxlon": -87.6307404
+  },
+  "geometry": [
+    { "lat": 41.8843897, "lon": -87.6308080 },
+    { "lat": 41.8843486, "lon": -87.6307404 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "paving_stones"
+  }
+},
+{
+  "type": "way",
+  "id": 1453437015,
+  "bounds": {
+    "minlat": 41.8843858,
+    "minlon": -87.6316885,
+    "maxlat": 41.8844159,
+    "maxlon": -87.6316871
+  },
+  "geometry": [
+    { "lat": 41.8843858, "lon": -87.6316871 },
+    { "lat": 41.8844159, "lon": -87.6316885 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+}
+
+  ]
+}
+
