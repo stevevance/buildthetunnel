@@ -1769,6 +1769,7 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 - 2,485 triangles, 16 materials, 109 instanced Aon piers, ten 512 px facade textures. The GLB was exported in Node with flat colours in place of the textures.
 - Lint: two FLICKER pairs, both between the film city layer's "MeshBasic #ffffff textured" facades at y = 2. Neither is this model's.
 - Photos show BCBS in gray-blue glass, not black. Two Pru's chevron gables are not drawn.
+- 2026-12-13 streak fix: split masses are now inset before they're clipped. Clipping first let the inset open a 0.25 m see-through slot down One Pru's south face (to 164.8 m) and a 0.28 m one behind Outer Drive East's slab. Now 2,499 triangles. The GLB is `previews/randolph-east/randolph-east-streakfix.glb`; the probe is `refs/randolph-east/probe-bcbs.mjs`.
 
 ### Michigan Avenue streetwall, run 1 of 3: Randolph to Monroe, west side (2026-12-13, models droplet; Dev Map, standalone)
 - `assets/michigan-avenue.js`: 12 buildings, from the Cultural Center (domes as glass skylight hips) to the Monroe
@@ -1801,3 +1802,115 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 - GLB: previews/michigan-avenue/michigan-avenue-run3.glb/.json; stills run3-01..05.
 
 - Michigan Avenue kit fixes (2026-12-13, droplet): two flicker passes on the whole module. The Mac lint of all three stretches went from about 210 m² of the model's own flicker to 18 spots totalling 16.5 m², each under 0.5 m², at party lines. The map loads it as three entries, one per segment.
+
+### Michigan Avenue flicker pass 2 (2026-12-13, droplet)
+- Kit rules in buildPart: one owner per wall stretch (where a wall lies inside a taller part's ring, or an as-tall
+  earlier one, it's cut exactly at that ring and its ends count as party ends); corner blocks reach 0.5 m into the
+  building (their inner faces met band/spandrel back planes within 5 mm); no bands on runs whose end piers meet;
+  mullions start 15 cm above the ground storey. 153,305 triangles, 19 materials. GLB michigan-avenue-flicker-pass2.
+- refs/michigan-avenue/pair-detail.mjs prints the boxes behind each pair from flicker-diag.mjs.
+
+**2026-12-13 — The 1901 Project: lighter ground, landscaping, a bake script (droplet, Dev Map).** Steven's decisions of 2026-12-13.
+- Paving is now light concrete (#dedad2 for plazas, #e6e3dc for sidewalks, joints lighter), and only on the walks and plazas. The rest of the old lots is left undrawn. The Music Hall's roof is now a light membrane (#c4c2bd), and its terrace has pale pavers (#e2ded5), planters along the guard and seven multi-stem trees.
+- Landscaping, ASSUMED where the plans show none: lawns with mowing stripes, beds, shade-tree clusters in the West Park and the park between the garage and the Music Hall, street trees in grates every 9 m on all four streets, and a tree row down the Monroe St corridor. Three crown looks (at most 72 triangles each), instanced and seeded. `trees: false` leaves them out.
+- New exports: `PROJECT_1901_BBOX` and `project1901BuildingFootprints(origin)`. Size: 19,303 triangles and 39 materials (it was 2,483 and 35).
+- Fixed flicker: the atrium's walls in the arena's and the office's planes, the stair's steps and beds, and the east block's end in the hall's plane.
+- Linting this model with `--query devmap-models=project-1901` also loads the film's own copy (cab-ride.js:1528), so every part shows up as a FLICKER pair with itself. Only pairs of two different objects are real (`refs/project-1901/lint-filter.mjs`).
+- The Blender bake (`refs/project-1901/bake.py`) could not run on the droplet: this session's permissions refused `blender`. Run it on the Mac: `blender -b -P refs/project-1901/bake.py -- previews/project-1901/project-1901-bake-input.glb assets/project-1901/project-1901-baked.glb`, then `node refs/project-1901/views.mjs previews/project-1901 assets/project-1901/project-1901-baked.glb --nolights <views>` for the baked stills (with CHROME set to the Mac's Chrome). The script has not been tested.
+- Later on 2026-12-13 the bake ran on the Mac: `project-1901-baked.glb` is what the Development Map loads.
+
+### JW Marriott Chicago, 208 S LaSalle (2026-12-13, droplet, Dev Map; standalone, not in the film)
+
+- `assets/jw-marriott.js`: `buildJwMarriott`, `JW_MARRIOTT_CENTRE`, `JW_MARRIOTT_BBOX`, `jwMarriottSite`,
+  `jwMarriottBuildingFootprints` (camelCase: a hyphen isn't legal in a JS name). The former Continental and Commercial
+  National Bank (Burnham / Graham, Burnham, 1914), the whole half block LaSalle-Adams-Wells-Quincy, 97.2 x 49.5 m (OSM).
+- LiDAR 2022: main roof 84.0 m, end blocks 90.0 m, equipment 93.2 m, cornice about 80 m, light court 47.5 x 15 m over
+  the banking hall's roof at about 25 m. Grade 180.87 m NAVD88. Grid turned 1.1 degrees clockwise.
+- Detailed on LaSalle and Adams (giant colonnade in a loggia, pavilions, piers and mullions, attic colonnade, 1.2 m
+  cornice); Wells and Quincy plainer (no photos; LiDAR shows no deep cornice). Adams hotel canopy from OSM + LiDAR.
+- 3,640 triangles (177 instances), 14 materials, 7 canvas textures. Lint: no jw-marriott issues (2 runs).
+- Sources and every assumption: refs/jw-marriott/SOURCES.md and the module header.
+
+### Auburn Park station (Development Map, standalone), 2026-12-13
+
+- **Auburn Park station (Metra Rock Island, 79th St and Lowe Ave), 2026-12-13, for the Development Map.** `assets/auburn-park.js`
+  (`buildAuburnPark`, `AUBURN_PARK_CENTRE` [-87.63929, 41.75080], `AUBURN_PARK_BBOX`, `auburnParkSite`, `auburnParkBuildingFootprints`;
+  options `trains` false, `beltRailway` true, `plaza` true). 480 ft island platform spanning 79th St, yellow wave canopy,
+  two shelters, headhouse with two elevators, street entrance, vendor building, plaza, green wall; the Rock Island 250 m
+  past each end with the 80th, 79th and 78th St bridges as they stand, and the BRC/NS fill it crosses over 79th St.
+  Track positions OSM, heights 2022 LiDAR (bed 9.1-10.8 m; one 142 m span over 79th and the BRC/NS fill); station from
+  published descriptions and Metra's rendering; platform position along the line, widths and plaza layout ASSUMED.
+  Not drawn: the north entrance, the 2027 78th St bridge replacement, the parking lot and kiss-n-ride. 45,754 triangles,
+  21 materials. Lint clean (run 2). The slug's export names are camelCase (`auburnParkSite`), since `auburn-parkSite`
+  isn't a JS identifier. Refs: refs/auburn-park/SOURCES.md; stills and GLB in previews/auburn-park/.
+
+## O'Hare (Development Map, models droplet, 2026-12-13)
+
+- Six modules: Terminals 1, 2, 3 and 5, O'Hare 21 (the Global Terminal and Concourses D and E) and the Hilton. Run cost $25.96 in all.
+- On the map, `phase: "today"` shows Terminal 2 as it stands and leaves the Global Terminal out; `"built"` on both swaps them.
+- Fixed on the Mac: Terminals 1, 3 and 5 put y = 0 at the departures curb, so each builder now sets `group.position.y = -APRON` to put the apron on the map's ground; Terminal 1's jet-bridge legs were moved back 0.1 m to stop flicker. All six lint clean on the Mac.
+
+### O'Hare Terminal 1 (`ohare-terminal-1`, Dev Map, droplet, 2026-12-13)
+
+- `assets/ohare-terminal-1.js`: Jahn's headhouse (one glass barrel vault, 44.6 m span, curb canopy), Concourse B (vault, stinger, B22 walkway) and Concourse C (vault, half-dome ends), with 50 retracted jet bridges (`jetBridges`, default true). 35,129 triangles, 7 materials.
+- Footprints from OSM (B way 163500101, C rel 13749364, T1 rel 20666733, connector way 163500130). Heights from 16 LiDAR sections; y = 0 is the departures curb, 202.9 m NAVD88; the apron is y = -4.15.
+- Boundary: T1 ends at Terminal 2's north-west wall (way 163500141); the T1-T2 connector is drawn here, stopped 0.3 m short of that wall.
+- C's vault crest (y 10.3) rests on one section; four others read 2.6 m lower (likely returns through the glass). The 2018 DEM is bare earth, so it couldn't check this.
+- No Chrome on the droplet: the stills come from a Node rasteriser (`refs/ohare-terminal-1/render.mjs`), the GLB from GLTFExporter in Node, without its two canvas textures. scene-lint couldn't run (no Chrome) and needs a run on the Mac.
+- Not drawn: B23/B24 bridges (no structure reaching them in OSM), OSM's 100-200 m "jet_bridge" ways west of C's south end, and the B-C tunnel (nothing above ground).
+
+### O'Hare Terminal 2 (today), `assets/ohare-terminal-2.js` (2026-12-13, droplet, Dev Map)
+
+- Headhouse, E/F link and junction, Concourses E and F from OSM ways 163500141/105/104/106; 36 retracted jet bridges at
+  the OSM gate nodes (F24/F25 are apron-boarded, no bridge). Nothing of T2 is demolished yet; all drawn.
+- `phase: "today"` (default) or `"built"` (nothing: the Global Terminal replaces it); footprints honour it.
+  `jetBridges: true` by default. No surface parking exists.
+- Heights all from the 2022 LiDAR: headhouse 12.3 m with a 17.0 m central monitor, canopy 11.1 m, concourses 8.1 m,
+  junction block 12.3 m, Concourse E spine 10.1 m. y = 0 is the apron, 199.0 m NAVD88 (landside curb at y -1.2).
+- 16,996 triangles, 7 materials, 1,179 instances. Lint clean (0 issues) on the droplet.
+- T1's module owns the curved T1-T2 connector (way 163500130); control towers and the upper roadway are not drawn.
+- Facade bands, mullion spacing, skylights and rooftop-unit placement are assumed (photos for character only).
+
+### O'Hare Terminal 3 (`ohare-terminal-3`, Dev Map, droplet, 2026-12-13)
+
+- `assets/ohare-terminal-3.js` is generated: edit `refs/ohare-terminal-3/template.js`, then re-run `gen_module.py` (it fills the OSM rings, gates and bbox).
+- Covers the headhouse, the Rotunda (#6), Central ATAC, Hall of Flags, the H/K Link and hall, and Concourses G, H, K, L and the L stinger. It stops at the Rotunda's west side, where T2 (Building #4) begins.
+- y = 0 is the departures curb (upper roadway deck), 202.9 m NAVD88, so the apron is at y -3.7 and the lower roadway at -5.1. On the map, place the model at 202.9 m, or lift it by 3.7 m over the apron.
+- Heights come from the 2022 DSM (median) minus the DTM. Concourse roofs y 4.7-5.2 with glazed barrel-vault spines to about 8.5; headhouse 8.5 with a ridge to 13.1; H/K hall apex 16.6.
+- 81 jet bridges, one per OSM gate node, as two InstancedMeshes placed on the nearest wall of 8 m or longer and swung back 55 degrees. `jetBridges: false` drops them, and drops the 73 small gate buildings from the footprints.
+- Walls stand 0.15 m inside each roof edge so that parts sharing OSM edges don't flicker.
+- Not verified: a strip of headhouse near Concourse L that reads as ground in the 2022 DSM is drawn roofed. There were no close exterior photos of the headhouse or the stinger, so their finishes are assumed.
+- Counts: 14,985 triangles, 9 materials, 230 instances.
+
+### O'Hare 21: Concourses D and E and the Global Terminal (`assets/ohare-global-terminal.js`, Dev Map, standalone)
+
+- Concourse D (SOM's Satellite Concourse 1, under construction): OSM way 1539553297's outline, a 46 m silver vault
+  with crown skylights, the head with a dimpled oculus, the link to Concourse C (1 m short of it), and 19 jet bridges.
+- Concourse E (Satellite Concourse 2, ground broken 2026-11-17): phase 1 only, a 308 m lozenge on OSM way 1459944636,
+  with its Halo oculus and 14 jet bridges. Its plan size and position are assumed.
+- Global Terminal (Studio ORD): a Y on Terminal 2's site with a pleated, half-glazed roof rising to 42 m at a
+  six-point star oculus, tree columns and a wood soffit under the curb canopy, and 16 jet bridges. `phase: "built"` only.
+- `phase` "today" (default) or "built"; the footprints honour it; `ohareGlobalTerminalHeadhouseFootprint()` is for
+  ohare-terminal-2. y = 0 is 197.7 m NAVD88 (the landside curb at T2).
+- 53,406 triangles, 10 materials built (22,072 and 8 today). Tunnel underground throughout (only its oculi drawn).
+
+### O'Hare Terminal 5 (`assets/ohare-terminal-5.js`, Dev Map, standalone) — 2026-12-13, droplet
+
+- Concourse M as it stands today: the headhouse, its departures hall, the NW leg, the original south concourse and the 2022 East Concourse extension (the L's bar and north pier), all inside OSM relation 20178000. It does not include the T5 garage, ATS, roadways, the curb canopy, the towers, the Hyatt Place or aircraft.
+- y = 0 is the departures curb deck, 202.72 m NAVD88; apron at y -4.53 (198.19 m). Walls run down to y -10.9 for the sunken landside road.
+- Heights come from the 2022 LiDAR: side roofs 8.5-8.7 m, glazed-vault spines 13.3 m, headhouse 13.5 m, hall 13.5-22 m along its length, expansion 10-15.7 m (above the apron). The pier's north end was still under construction in the 2022 DSM, so it's drawn from the outline and the 2024 aerials.
+- 25 retracted jet bridges (InstancedMesh, one per OSM gate position, MARS pairs merged; `jetBridges` option, default true), 63 rooftop units (`rooftopUnits`), 146 hall mullion fins.
+- 7,698 triangles, 10 materials; lint: no issues. GLB and sidecar are in previews/ohare-terminal-5/.
+- Exports: buildOhareTerminal5, OHARE_TERMINAL_5_CENTRE, OHARE_TERMINAL_5_BBOX, ohareTerminal5Site, ohareTerminal5BuildingFootprints(origin, { jetBridges }).
+- Open: the expansion's white swept roof is simplified to a two-pitch white roof. No CDA renderings were available to check it.
+
+### Hilton Chicago O'Hare Airport (`ohare-hilton`, Dev Map, droplet, 2026-12-13)
+
+- `assets/ohare-hilton.js`: the 10-storey crescent hotel in the terminal core, built along its own curved centreline from
+  OSM way 163500121 (223 m long, 17.6-19 m deep). 3,516 triangles, 9 materials, one 256 px canvas.
+- y = 0 is the grade round the hotel, 197.6 m NAVD88. The roof is at 31.5 m (2022 DSM median 229.1 m), measured; the
+  penthouse position comes from the DSM; the storeys, canopy sizes and grid are assumed from Commons photos.
+- Drawn: the dark grid curtain wall, the lobby set back behind cream columns, the entrance canopy facing the terminals,
+  the low garage-side canopy, stair towers, the parapet, the penthouse with red HILTON letters, rooftop units and masts.
+- Not drawn: the parking garage, the ATS, the CTA station below, the roadways, the forecourt lot, people and cars.
+- Options: `canopies`, `rooftop`. Lint: 0 issues. The stills come from a Node software renderer (no Chrome needed).

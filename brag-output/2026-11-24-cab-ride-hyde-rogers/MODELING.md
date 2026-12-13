@@ -310,6 +310,16 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-12-12 | Michigan Ave run 3, two failed starts (sudo overspan with redirects refused by the allow-list) | $15 | 2 | 9-10 | ? ($0.75) | no; OSM then fetched on the Mac |
 | 2026-12-12 | Michigan Ave run 3, Congress–Roosevelt (droplet, OSM supplied) | 30 min / 300k, $15 | ? | ? | ? ($3.16) | no |
 | 2026-12-12 | Michigan Ave final flicker pass (droplet) | 20 min, $8 | ? | ? | ? ($2.92) | no; 18 tiny spots left |
+| 2026-12-13 | Project 1901: lighter ground, landscaping, bake script (droplet) | ? | ? | ? | ? ($6.18) | no; Blender refused on the droplet, baked on the Mac |
+| 2026-12-13 | Randolph East streak fix (droplet) | ? | ? | ? | ? ($1.68) | no |
+| 2026-12-13 | JW Marriott, 208 S LaSalle (droplet, Dev Map) | ? | ? | ? | ? ($3.70) | no |
+| 2026-12-13 | Michigan Ave flicker pass 2 (droplet) | ? | ? | ? | ? ($3.55) | no |
+| 2026-12-13 | O'Hare Terminal 3 (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($4.13) | no; y = 0 at the curb, lifted on the Mac |
+| 2026-12-13 | O'Hare Terminal 1 (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($4.70) | no; no Chrome, linted on the Mac |
+| 2026-12-13 | O'Hare 21: Concourses D and E, Global Terminal (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($5.98) | no |
+| 2026-12-13 | O'Hare Terminal 5 (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($5.53) | no |
+| 2026-12-13 | O'Hare Terminal 2 (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($3.34) | no |
+| 2026-12-13 | Hilton Chicago O'Hare (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($2.28) | no |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.
