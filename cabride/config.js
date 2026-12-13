@@ -14,7 +14,7 @@ const NARROW = "(max-width: 899.98px), (max-height: 540px)";
 
 // The 360 views' images (the small whole faces in base/ and the tiles) are on R2 too, under a version that changes with
 // every render (so no cache serves an old one); each view's meta.json stays here with the page.
-export const PANO_VERSION = "v6";
+export const PANO_VERSION = "v7";
 export function panoImages(dir) {
   return new URLSearchParams(location.search).has("local") ? dir : `${MEDIA_BASE}pano/${PANO_VERSION}/${dir.replace(/^pano\//, "")}`;
 }
