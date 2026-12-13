@@ -21,6 +21,11 @@
 // platforms). sign: the destination on the sign at the top of the windscreen. consist: the cars, front first (CONSIST
 // by default); besides "cab" and "mid" cars, an entry may bring its own model, { len, build(kit) }, as the PowerPack does.
 // train.userData.glass is the windscreen's material (the film turns its reflection with the lamps in the tunnel).
+// Doors: each pair of leaves and its frame runs down to the sill uninterrupted (the teal band stops at the frame), over a
+// dark threshold plate level with the sill, so at the film's platforms (sill = platform height) the doorway meets the
+// platform. On every leaf, by the edge where the two leaves meet and DOOR_BTN above the sill, a door-open request button
+// (ASSUMED, as on FLIRTs in service: a round push button in a lit green ring, on a small dark plate with a door-arrows
+// pictogram over it; no words, no logos). The ring glows (emissive), so it reads in daylight and in the tunnel.
 // It needs a browser (or another DOM with <canvas>): the livery is painted on canvas textures.
 export const CONSIST = [
   { kind: "cab", len: 21.6 },
@@ -140,6 +145,7 @@ const CARS = {
     doors: [5.2], belly: [1.8, 14.0] },
 };
 const DOOR_W = 1.6, DOOR_TOP = 3.0, BAND = [1.12, 1.32], END = 0.25;   // door frame width; the teal band; body ends short of each joint
+const DOOR_BTN = 1.05;                                    // a door-open button's centre above the sill (assumed)
 
 export { section, arcs, vLeftOf, BODY, END };            // for other FLIRT pieces built to match (assets/flirt-powerpack.js)
 
@@ -326,7 +332,8 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
       if (!glow) {
         band(lo, top + 0.04, d - DOOR_W / 2 - 0.04, d + DOOR_W / 2 + 0.04, "#59636a", 7); band(lo, top, d - DOOR_W / 2, d + DOOR_W / 2, "#c9d0d3", 6);
         band(lo, top, d - 0.015, d + 0.015, "#59636a"); band(top + 0.1, top + 0.13, d - DOOR_W / 2 - 0.2, d + DOOR_W / 2 + 0.2, "#59636a");
-        if (sill < BAND[1]) band(Math.max(lo, BAND[0]), BAND[1], d - DOOR_W / 2, d + DOOR_W / 2, TEAL);   // the band runs on across the doors
+        // (the teal band stops at the door frame, painted over it above: the leaves run down to the sill unbroken)
+        band(lo, lo + 0.035, d - DOOR_W / 2 - 0.04, d + DOOR_W / 2 + 0.04, "#2b3134");   // the threshold, under the leaves
       }
       for (const sg of [-1, 1]) band(1.42, 2.66, d + (sg < 0 ? -0.66 : 0.14), d + (sg < 0 ? -0.14 : 0.66), glow ? "#fff" : GLASS_C, 6);
     }
@@ -350,6 +357,45 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
     envMapIntensity: lit ? 0.35 : 0.4, side: THREE.DoubleSide,
     ...(lit ? { emissive: 0xfff0c8, emissiveIntensity: 0.55, emissiveMap: carTexture(kind, f0, f1, true) } : {}) });
 
+
+  // At each doorway, on both sides: the threshold plate, level with the sill and out to the car's widest (so the gap to
+  // the platform's edge is the car's, not the tumblehome's), and a door-open request button on each leaf, by the edge
+  // where the leaves meet. The button's plate is painted once (a door-arrows pictogram: two arrows pointing apart from
+  // a bar) and shared; the button and its lit ring are small round meshes. All shared by every car.
+  const hwAt = (y) => FLIRT_CAB.halfWidth(NOSE_L + 1, y);         // the body's half-width at height y (on PROFILE)
+  const btnParts = (() => {
+    const cv = document.createElement("canvas"); cv.width = 64; cv.height = 128;
+    const c = cv.getContext("2d");
+    c.fillStyle = "#2b3236"; c.beginPath(); c.roundRect(0, 0, 64, 128, 10); c.fill();
+    c.fillStyle = "#f2f4f4";                                       // the pictogram, over the button: <| |>
+    c.fillRect(30, 14, 4, 30);
+    c.beginPath(); c.moveTo(25, 29); c.lineTo(13, 19); c.lineTo(13, 39); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(39, 29); c.lineTo(51, 19); c.lineTo(51, 39); c.closePath(); c.fill();
+    const plateMat = new THREE.MeshStandardMaterial({ map: canvasTex(cv), roughness: 0.5, metalness: 0.2 });
+    const ringMat = new THREE.MeshStandardMaterial({ color: 0x1d7a3c, emissive: 0x3dff7a, emissiveIntensity: lit ? 1.6 : 1.0, roughness: 0.4 });
+    const pushMat = new THREE.MeshStandardMaterial({ color: 0xd9dee0, roughness: 0.35, metalness: 0.3 });
+    const plate = new THREE.PlaneGeometry(0.1, 0.2), ring = new THREE.RingGeometry(0.031, 0.04, 24);
+    const push = new THREE.CylinderGeometry(0.029, 0.029, 0.012, 20); push.rotateX(Math.PI / 2);
+    return { plateMat, ringMat, pushMat, plate, ring, push };
+  })();
+  const sillGeo = [-1, 1].map((sg) => {                            // the threshold on each side: its top at the sill
+    const x0 = hwAt(sill) - 0.04, x1 = BODY.hs + 0.005, g = new THREE.BoxGeometry(x1 - x0, 0.035, DOOR_W + 0.08);
+    g.translate(sg * (x0 + x1) / 2, sill - 0.0175 + 0.002, 0); return g;
+  });
+  const doorFittings = (inner, doors, zOf) => {
+    const yB = sill + DOOR_BTN, xB = hwAt(yB);
+    for (const d of doors) for (const sg of [-1, 1]) {
+      const th = new THREE.Mesh(sillGeo[(sg + 1) / 2], under); th.position.z = zOf(d); inner.add(th);
+      for (const lf of [-1, 1]) {                                  // a button on each leaf, 7.5 cm from where they meet
+        const b = new THREE.Group();
+        const pl = new THREE.Mesh(btnParts.plate, btnParts.plateMat); pl.position.set(0, 0.04, 0.002);
+        const rg = new THREE.Mesh(btnParts.ring, btnParts.ringMat); rg.position.z = 0.005;
+        const pu = new THREE.Mesh(btnParts.push, btnParts.pushMat); pu.position.z = 0.008;
+        b.add(pl, rg, pu);
+        b.rotation.y = sg * Math.PI / 2; b.position.set(sg * xB, yB, zOf(d) + lf * 0.075); inner.add(b);
+      }
+    }
+  };
 
   // The nose's paint, worked out texel by texel from where each one lands on it: body, the teal (a V under the
   // windscreen that sweeps back along the cab's sides into the band), the cab's windows (as glass, in a mask for the
@@ -508,6 +554,7 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
       const [b0, b1] = look.belly, bellyMat = sill < BODY.b ? new THREE.MeshStandardMaterial({ map: bellyTexture(look, b0, b1), roughness: 0.4,
         metalness: 0.12, envMap: glare, envMapIntensity: lit ? 0.35 : 0.4, side: THREE.DoubleSide }) : plainBody;
       meshesTo(inner, prism(BELLY, zOf(b1), zOf(b0), arcs(BELLY)), bellyMat);
+      doorFittings(inner, look.doors, zOf);
       if (cab) {
         const e = cabEnd(!spec.flip); e.position.z = zOf(f0); inner.add(e);
         const mb = bogie(true); mb.position.z = zOf(5.9); inner.add(mb);

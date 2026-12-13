@@ -140,6 +140,8 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 | 2 | Clybourn announces transfers to the X2 and X3, the routes that branch off onto the UP-NW. | Open |
 | 3 | Howard/Clark announces connections to the Red, Purple and Yellow lines. | Open |
 | 4 | If possible, remove the overhead catenary north of Division/Elston. Current thinking: CrossTowners run under wire on the Metra Electric and through the tunnel, but on battery on the UP-N and UP-NW. | Open |
+| 5 | The CrossTowner's doors don't line up with the platform (Steven, 2026-12-12, from the Blender render of the Chicago/Halsted platform 360 view): with the film's `sill: PLAT_UP` (1.10 m), `assets/crosstowner-train.js` paints the teal band (`BAND`, 1.12-1.32 m) across the door leaves, so each door seems to stop short of the platform. Run the door leaves and their frame down to the sill, with a threshold plate level with the platform. | Done (2026-12-12): the band stops at each door frame, leaves and frame run to the sill over a dark threshold plate (top at the sill, out to the car's widest), checked in WebGL and Blender. |
+| 6 | Door-open request buttons on every door leaf of the CrossTowner (Steven, 2026-12-12): a lit push button that riders press to open the door, on each leaf, in `assets/crosstowner-train.js`. | Done (2026-12-12): a raised button in an emissive green ring on a dark plate with a door-arrows pictogram, 1.05 m above the sill by the meeting edge of every leaf, both sides (ASSUMED, FLIRT-style). |
 
 ## Later
 
