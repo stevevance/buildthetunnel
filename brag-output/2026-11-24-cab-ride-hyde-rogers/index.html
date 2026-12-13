@@ -167,8 +167,38 @@
       const params = new URLSearchParams(location.search);
       const [W, H] = (params.get("size") || "3840x2160").split("x").map(Number);
       const off = (k) => (params.has("no" + k) ? false : undefined);
+      // ?hq (tools/direct-render.mjs --hq, PARAMS=hq for tools/stills.mjs): the sky's light, shadows from everything near the
+      // camera and ambient occlusion (see HQ in assets/cab-ride.js); its three.js addons load only then
+      const hq = !params.has("hq") ? null : Object.assign({}, ...(await Promise.all(["objects/Sky", "postprocessing/EffectComposer",
+        "postprocessing/RenderPass", "postprocessing/GTAOPass", "postprocessing/OutputPass"].map((f) => import(`./assets/vendor/addons/${f}.js`)))));
+      /*
+       * ?devmap-models[=slug,slug] (2026-12-12): add standalone models made for Chicago Cityscape's Development Map, which
+       * aren't in the film, so tools/scene-lint.mjs can check them: node tools/scene-lint.mjs --query devmap-models
+       * (or --query devmap-models=city-hall). Each module is assets/<slug>.js with a build* export and a *BuildingFootprints
+       * (origin) export of flat [x, z, ...] rings. The city layer's generic buildings on those footprints are left out, so
+       * they don't read as overlaps, and each model gets a lint area (userData.lintArea) round its bounding box. Without
+       * the flag nothing here runs and the film is unchanged.
+       */
+      const devmapSlugs = !params.has("devmap-models") ? [] : (params.get("devmap-models") || "thompson-center,city-hall,daley-center,federal-plaza").split(",").filter(Boolean);
+      const devmapMods = (await Promise.all(devmapSlugs.map((slug) => import(`./assets/${slug}.js`).then((m) => ({ slug, m })).catch(() => null)))).filter(Boolean);
+      if (devmapMods.length) {
+        const inRingD = (x, z, r) => { let k = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if ((r[i + 1] > z) !== (r[j + 1] > z) && x < (r[j] - r[i]) * (z - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) k = !k; return k; };
+        const rings = devmapMods.flatMap(({ m }) => { const f = Object.keys(m).find((k) => k.endsWith("BuildingFootprints")); return f ? m[f](city.origin) : []; });
+        city.buildings = city.buildings.filter((b) => { const xs = b.p.filter((_, i) => i % 2 === 0), zs = b.p.filter((_, i) => i % 2 === 1); const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2; return !rings.some((r) => inRingD(cx, cz, r)); });
+      }
       const ride = createCabRide(THREE, city, document.getElementById("cab"), W, H, { img, geo }, logos, captions, USE_HUMANS ? humans : null, artwork,
-        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz") });
+        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz"), hq });
+      for (const { slug, m } of devmapMods) {
+        const build = Object.keys(m).find((k) => k.startsWith("build"));
+        if (!build) continue;
+        // An unturned wrapper carries the lint area (the linter allows a moved frame, not a turned one); its frame is the scene's
+        const wrap = new THREE.Group();
+        wrap.add(m[build]({ THREE, origin: city.origin }));
+        const box = new THREE.Box3().setFromObject(wrap), inset = 3;
+        wrap.userData.lintArea = { name: slug, min: [box.min.x, box.min.y - 1, box.min.z], max: [box.max.x, box.max.y + 1, box.max.z],
+          seeds: [[box.min.x + inset, 0.3, box.min.z + inset], [box.max.x - inset, 0.3, box.min.z + inset], [box.min.x + inset, 0.3, box.max.z - inset], [box.max.x - inset, 0.3, box.max.z - inset]] };
+        ride.debug.scene.add(wrap);
+      }
       window.__cabRide = ride;
       window.addEventListener("hf-seek", (e) => ride.render(e.detail.time));
       ride.render(0);

@@ -40,5 +40,30 @@ window.lineup = (view, seed = 1) => {
   renderer.render(scene, cam);
   return renderer.domElement.toDataURL("image/png");
 };
+// For tools/blender-pano.py: the given people (each [name, kind, seed, stride]; kind may also be "wheelchair", "cyclist",
+// "stroller", "family" or "traveller"), each at the origin as its own named node, as a glTF binary (base64). Their matcap
+// materials go out as plain standard ones named "ppl-<hex color>", so Blender can give skin, hair and cloth their own
+// shading.
+window.peopleGlb = async (specs) => {
+  const { GLTFExporter } = await import("../assets/vendor/addons/GLTFExporter.js");
+  const root = new THREE.Scene(), std = new Map();
+  for (const [name, kind, k, stride] of specs) {
+    const g = kind === "wheelchair" ? P.wheelchairUser(k) : kind === "cyclist" ? P.withBike(k) : kind === "stroller" ? P.withStroller(k)
+      : kind === "family" ? P.family(k) : kind === "traveller" ? P.traveller(k) : P.person(kind, k, { stride: stride || 0 });
+    g.name = name;
+    g.traverse((o) => {
+      if (!o.isMesh) return;
+      const hex = o.material.color.getHexString();
+      if (!std.has(hex)) std.set(hex, new THREE.MeshStandardMaterial({ name: "ppl-" + hex, color: o.material.color, roughness: 0.8 }));
+      o.material = std.get(hex);
+    });
+    root.add(g);
+  }
+  root.updateMatrixWorld(true);
+  const glb = await new GLTFExporter().parseAsync(root, { binary: true });
+  let s = ""; const a = new Uint8Array(glb);
+  for (let i = 0; i < a.length; i += 32768) s += String.fromCharCode.apply(null, a.subarray(i, i + 32768));
+  return btoa(s);
+};
 window.ready = true;
 </script></body></html>

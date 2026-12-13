@@ -4,6 +4,7 @@
  *
  *   node tools/direct-render.mjs [--size 720|1080|2k|4k] [--output file.mp4] [--start 0] [--end 157] [--bitrate 30]
  *                                [--web | --no-cards --no-minimap --no-captions]
+ *                                [--hq]
  *
  * Every frame of the film is a pure function of time (assets/cab-ride.js: render(t)), so this opens
  * index.html in Google Chrome (new headless mode, which draws on the GPU), steps t through the film a
@@ -19,6 +20,9 @@
  *
  * --web renders the cut for the web page (tunnel.stevevance.net/cabride/): no story cards, captions or minimap, which
  * the page shows beside the video instead (index.html?web). --no-cards, --no-minimap and --no-captions leave out one each.
+ *
+ * --hq renders the high-quality look (index.html?hq): the sky's light and reflections, shadows from everything near the
+ * camera, and ambient occlusion (HQ in assets/cab-ride.js). Slower; without it the film looks as it always has.
  *
  * Where Chrome has no H.264 encoder for the frame size (Linux has none at 4K), or with RAW=1, each frame is sent back
  * as a JPEG (quality 0.97: raw pixels are 33 MB a frame at 4K, far too slow to send) and ffmpeg encodes them: on an
@@ -102,7 +106,7 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 720 });
 page.on("console", (m) => { const t = m.text(); if (t.startsWith("[direct]")) console.log(t.slice(9)); });
 page.on("pageerror", (e) => console.error("page error:", e.message));
-const overlays = ["web", "nocards", "nominimap", "nocaptions"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
+const overlays = ["web", "nocards", "nominimap", "nocaptions", "hq"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
 await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load" });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 

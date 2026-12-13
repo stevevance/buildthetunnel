@@ -304,7 +304,12 @@ export function buildPlan(THREE, city, curves = CURVES) {
 // (tunnel.stevevance.net/cabride/), which shows them beside the video.
 export function createCabRide(THREE, city, out, width, height, mini = null, logos = null, captions = null, humans = null, art = null, opts = {}) {
   const WEB = !!opts.web, CARDS = opts.cards ?? !WEB, MINIMAP = opts.minimap ?? !WEB, CAPTIONS = opts.captions ?? !WEB;
-  const MEZZ = opts.mezz ?? true;                                   // Chicago/Halsted's mezzanine and station house (openStation's stair.mezz; Steven, 2026-12-08: "It is ready to go into the scene"); false brings back the elevator towers
+  // The high-quality look (index.html?hq, tools/direct-render.mjs --hq): opts.hq is three's addons for it (Sky, EffectComposer,
+  // RenderPass, GTAOPass, OutputPass), which index.html loads only then. With it: a sky that lights the scene and is
+  // reflected (the environment map), shadows from everything near the camera, and ambient occlusion. Without it the film
+  // looks exactly as it always has.
+  const HQ = opts.hq || null;
+  const MEZZ = opts.mezz ?? true;                                  // Chicago/Halsted's mezzanine and station house (openStation's stair.mezz; Steven, 2026-12-08: "It is ready to go into the scene"); false brings back the elevator towers
   // Lake Michigan out to the horizon: the map tiles' water stops at the edges of the areas they cover, which left a
   // straight edge in the lake with bare ground beyond. One more piece of water, OSM's shore (assets/lake.js) closed
   // LAKE_OUT metres out in the lake; where it overlaps the tiles' water the two are the same colour at the same level.
@@ -857,6 +862,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     holes.forEach((h) => s.holes.push(new THREE.Path(h)));
     const g = new THREE.ShapeGeometry(s);
     g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
+    // (in hq the ground is lit, so the shadows of the buildings and the viaducts fall on it: about half the colour,
+    // since the sun and the sky together light it about twice as bright as the flat colour)
+    if (HQ) { const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.5), roughness: 1, ...extra })); m.receiveShadow = true; scene.add(m); return; }
     scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, ...extra })));
   };
   const trenchOutline = (d0, d1) => {
@@ -4439,11 +4447,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
 
   /* ---- light: daylight outside, headlights and lamps below ---- */
-  const hemi = new THREE.HemisphereLight(0xdfeaf5, 0x2a2a28, 1.5);
+  // (in hq the sky's environment map lights the shade, so the hemisphere light drops to a third and the ambient light goes:
+  // otherwise the shade is lit twice and the shadows wash out)
+  const HEMI = HQ ? 0.5 : 1.5;
+  const hemi = new THREE.HemisphereLight(0xdfeaf5, 0x2a2a28, HEMI);
   const sun = new THREE.DirectionalLight(0xfff3e0, 2.2);
   sun.position.set(0.42, 0.78, 0.46);
   const ambient = new THREE.AmbientLight(0x8fa3b0, 0.16);
-  scene.add(hemi, sun, ambient);
+  scene.add(hemi, sun);
+  if (!HQ) scene.add(ambient);
   // The sun casts soft shadows, but only the train's, and only in the shots from outside: the shadow map is drawn
   // just for those frames (drawScene), in a box that follows the train, and falls on the train itself and on
   // a strip along the track that shows nothing but shadow.
@@ -4455,6 +4467,69 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   sun.shadow.camera.updateProjectionMatrix();
   let shadowCatcher = null;                                       // made once the alignment's helpers exist (below)
   let shadowFrame = -1;                                           // the frame the shadow map was last drawn for: once a frame, not once a sub-frame
+  /* ---- hq: a sky that lights the scene, and shadows round whichever camera is in use ----
+     The sky is three's physical one (Preetham's model, objects/Sky.js), lit from SUN_DIR. It's baked once into an
+     environment map (PMREMGenerator), so every MeshStandardMaterial gets the sky's light in its shade and its reflection
+     on glass, steel and the train's stainless. The haze takes the colour of the sky's horizon, so the far city fades
+     into the sky instead of a band of a different blue. The shadow box is 240 m square round the view (not the train), at
+     4096 texels (about 6 cm each), and every mesh within 300 m of the line casts and receives (markShadows, below). */
+  const SHADOW_HALF = 120;                                        // hq: half the shadow box's width, in metres
+  const SUN_R = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), SUN_DIR).normalize(), SUN_U = new THREE.Vector3().crossVectors(SUN_DIR, SUN_R);
+  if (HQ) {
+    sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 2.5; sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.04;
+    Object.assign(sun.shadow.camera, { left: -SHADOW_HALF, right: SHADOW_HALF, top: SHADOW_HALF, bottom: -SHADOW_HALF, near: 1, far: 1000 });
+    sun.shadow.camera.updateProjectionMatrix();
+    const s = new HQ.Sky();
+    s.scale.setScalar(9000);                                      // (its shader puts it at the far plane whatever its size)
+    const u = s.material.uniforms;
+    u.sunPosition.value.copy(SUN_DIR);
+    u.turbidity.value = 4; u.rayleigh.value = 1.2; u.mieCoefficient.value = 0.004; u.mieDirectionalG.value = 0.8;   // a clear autumn day, a little hazy low down
+    u.cloudCoverage.value = 0.3;                                  // a few fair-weather clouds (procedural, and still: time stays 0)
+    // The sky's own brightness is far above the scene's (three's examples set exposure 0.5 for it), so a gain scales it to
+    // the film's exposure: the horizon comes out as bright as the old haze colour, so the picture's overall light holds.
+    u.skyGain = { value: 1 };
+    s.material.fragmentShader = "uniform float skyGain;\n" + s.material.fragmentShader.replace("gl_FragColor = vec4( texColor, 1.0 );", "gl_FragColor = vec4( texColor * skyGain, 1.0 );");
+    if (!s.material.fragmentShader.includes("texColor * skyGain")) throw new Error("hq: Sky.js's shader changed; skyGain not applied");
+    // Read the horizon's colour back: eight narrow views round the compass, just above the horizon, into a float target
+    // (linear, before tone mapping, the same space the fog colour is mixed in)
+    const probe = new THREE.Scene(), rt = new THREE.WebGLRenderTarget(8, 8, { type: THREE.FloatType });
+    const pc = new THREE.PerspectiveCamera(6, 1, 0.1, 20000), px = new Float32Array(8 * 8 * 4), sum = new THREE.Color(0, 0, 0);
+    probe.add(s);
+    for (let k = 0; k < 8; k++) {
+      const a = (k / 8) * Math.PI * 2;
+      pc.lookAt(Math.cos(a), 0.035, Math.sin(a)); pc.updateMatrixWorld();
+      renderer.setRenderTarget(rt); renderer.render(probe, pc); renderer.readRenderTargetPixels(rt, 0, 0, 8, 8, px);
+      for (let i = 0; i < 64; i++) { sum.r += px[i * 4]; sum.g += px[i * 4 + 1]; sum.b += px[i * 4 + 2]; }
+    }
+    renderer.setRenderTarget(null); rt.dispose();
+    sum.multiplyScalar(1 / 512);
+    const lum = (c) => 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b;
+    u.skyGain.value = lum(HAZE) / Math.max(lum(sum), 1e-4);
+    HAZE.copy(sum).multiplyScalar(u.skyGain.value);               // the haze (and the background behind the sky) now match its horizon
+    scene.fog.color.copy(HAZE); scene.background.copy(HAZE);
+    // Bake it once into the environment map; the sky then replaces the old painted dome (sky, above) in the scene
+    const pmrem = new THREE.PMREMGenerator(renderer);
+    scene.environment = pmrem.fromScene(probe, 0, 0.1, 20000).texture;
+    pmrem.dispose();
+    probe.remove(s); scene.remove(sky); scene.add(s); sky = s;
+  }
+  // hq: aim the shadow box at what `cam` sees, and redraw the shadow map, once per `key` (a frame, and which camera). The
+  // box's centre is where the view meets the ground, at most a box-width ahead, snapped to whole shadow-map texels in
+  // the sun's view so the shadows' edges don't crawl as the box follows the camera from frame to frame.
+  const shadowAt = new THREE.Vector3(), camAt = new THREE.Vector3(), camDir = new THREE.Vector3();
+  const aimShadow = (cam, key) => {
+    if (key === shadowFrame) return;                              // (NaN never matches: the previews always redraw)
+    shadowFrame = key;
+    cam.getWorldPosition(camAt); cam.getWorldDirection(camDir);
+    const flat = Math.hypot(camDir.x, camDir.z) || 1;
+    // how far ahead, along the ground: to where the view meets it when looking down (the shots from outside), else most of a box
+    const ahead = camDir.y < -0.02 ? Math.min((Math.max(camAt.y, 0) / -camDir.y) * flat, SHADOW_HALF * 1.6) : SHADOW_HALF * 0.7;
+    shadowAt.set(camAt.x + (camDir.x / flat) * ahead, 0, camAt.z + (camDir.z / flat) * ahead);
+    const tx = (2 * SHADOW_HALF) / 4096, a = shadowAt.dot(SUN_R), b = shadowAt.dot(SUN_U);
+    shadowAt.addScaledVector(SUN_R, Math.round(a / tx) * tx - a).addScaledVector(SUN_U, Math.round(b / tx) * tx - b);
+    sun.target.position.copy(shadowAt); sun.position.copy(shadowAt).addScaledVector(SUN_DIR, 500); sun.target.updateMatrixWorld();
+    renderer.shadowMap.needsUpdate = true;
+  };
   const head = new THREE.SpotLight(0xfff4e0, 260, 170, 0.55, 0.8, 1.5);
   head.position.set(0, -0.9, 0.5);
   camera.add(head); camera.add(head.target);
@@ -4702,8 +4777,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const makeConsist = (kind) => {
     const g = new THREE.Group(); g.visible = false; scene.add(g);
     const mat = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.45, metalness: 0.4, ...extra });
-    // (no environment to reflect, so stainless reads better as a pale, barely metallic grey)
-    const stainless = mat(0xd3d7da, { metalness: 0.15, roughness: 0.4 }), dark = mat(0x34434d, { metalness: 0.2, roughness: 0.25 }), under = mat(0x2a2d2f, { roughness: 0.9 });
+    // (with no environment to reflect, stainless reads better as a pale, barely metallic grey; in hq the sky's environment
+    // map gives it something to reflect, so it can be the brushed metal it is)
+    const stainless = mat(0xd3d7da, HQ ? { metalness: 0.8, roughness: 0.32 } : { metalness: 0.15, roughness: 0.4 }), dark = mat(0x34434d, { metalness: 0.2, roughness: 0.25 }), under = mat(0x2a2d2f, { roughness: 0.9 });
     const doorMat = mat(0x8b9398, { metalness: 0.15, roughness: 0.5 });
     const roofGrey = mat(0x8d9396, { roughness: 0.7 }), lamp = new THREE.MeshBasicMaterial({ color: 0xfff4d6 });
     const box = (c, w, h, l, x, y, z, m) => { const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, l), m); b.position.set(x, y, z); c.add(b); };
@@ -4870,6 +4946,61 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     band(d0, d1, -R, R, 0x0f8ea6, 0.6);                           // the bore, as wide as it is
     band(d0, d1, -R - 0.5, -R + 0.5, 0xd8f2ff, 0.75); band(d0, d1, R - 0.5, R + 0.5, 0xd8f2ff, 0.75);   // its two walls
   }
+  /* ---- every picture of the scene is drawn through draw(cam) ----
+     Without hq, that's just renderer.render. In hq it runs a composer: the scene into a 4x multisampled, half-float
+     target (with a stencil buffer, for the river's cut in the ground), then GTAO (ground-truth ambient occlusion: the
+     darkening in corners, under ledges and where things meet the ground), then OutputPass, which does the tone mapping
+     and sRGB that renderer.render does when it draws straight to the canvas. The motion blur still averages SUBFRAMES of
+     these, each with its own occlusion.
+     GTAO rebuilds each pixel's position from the depth buffer as if depth were the usual perspective kind, but this
+     renderer's is logarithmic (logarithmicDepthBuffer, for the kilometres of city with the cab's dashboard 50 cm away),
+     so its pictures came out all occluded or none. The least invasive fix, without editing three's files: replace
+     getViewPosition() in the GTAO and denoise shaders with one that decodes the log depth (depth = log2(1 + distance) /
+     log2(far + 1), from three's logdepthbuf chunks) into a distance along the pixel's ray. Both read only that function
+     and the depth's order, which the log depth keeps. */
+  let composer = null, gtao = null, scenePass = null, noAO = [];
+  const fb = new THREE.Vector2(), fbAt = new THREE.Vector2();
+  const LOG_VIEW_POS = `vec3 getViewPosition( const in vec2 screenPosition, const in float depth ) {
+      float viewZ = -( exp2( depth * log2( cameraFar + 1.0 ) ) - 1.0 );          // the log depth back to a distance
+      vec4 ray = cameraProjectionMatrixInverse * vec4( screenPosition * 2.0 - 1.0, -1.0, 1.0 );   // this pixel on the near plane
+      ray.xyz /= ray.w;
+      return ray.xyz * ( viewZ / ray.z );
+    }`;
+  const logDepth = (m, declare) => {
+    const fs = m.fragmentShader.replace(/vec3 getViewPosition\( const in vec2 screenPosition, const in float depth \) \{[\s\S]*?return viewSpacePosition\.xyz \/ viewSpacePosition\.w;\s*\}/, LOG_VIEW_POS);
+    if (fs === m.fragmentShader) throw new Error("hq: GTAO's shaders changed; the log-depth fix wasn't applied");
+    m.fragmentShader = (declare ? "uniform float cameraFar;\n" : "") + fs; m.needsUpdate = true;
+  };
+  const draw = (cam) => {
+    if (!HQ) return renderer.render(scene, cam);
+    renderer.getDrawingBufferSize(fb);
+    if (!composer) {
+      const rt = new THREE.WebGLRenderTarget(fb.x, fb.y, { type: THREE.HalfFloatType, samples: 4, stencilBuffer: true });
+      composer = new HQ.EffectComposer(renderer, rt);
+      scenePass = new HQ.RenderPass(scene, cam);
+      gtao = new HQ.GTAOPass(scene, cam, fb.x, fb.y);
+      // radius in metres: a city's corners, kerbs and ledges, not just the cab's switches
+      gtao.updateGtaoMaterial({ radius: 1.6, distanceExponent: 1.6, thickness: 2.5, distanceFallOff: 1, scale: 1, samples: 16 });
+      gtao.blendIntensity = 1;
+      // both sides, as the scene's own materials mostly are: with three's default (front faces only) the occlusion's depth
+      // saw through the stations' walls and vaults, built facing out, to the city beyond, and blacked out those parts
+      gtao.normalMaterial.side = THREE.DoubleSide;
+      // and flat-shaded: the city's boxes and the ground carry no usable normals (their own materials shade them flat),
+      // so the occlusion read them as normals of zero length, NaN, and blacked them out
+      gtao.normalMaterial.flatShading = true;
+      logDepth(gtao.gtaoMaterial, false);
+      gtao.pdMaterial.uniforms.cameraFar = { value: cam.far }; logDepth(gtao.pdMaterial, true);
+      // the sky, anything see-through or drawn without depth, and the stencil-only masks (no colour) stay out of the occlusion's depth and normals
+      scene.traverse((o) => { const m = o.isMesh && (Array.isArray(o.material) ? o.material[0] : o.material); if (m && (o === sky || m.transparent || !m.depthWrite || !m.colorWrite || m.isShadowMaterial)) noAO.push(o); });
+      const hide = gtao._overrideVisibility.bind(gtao);
+      gtao._overrideVisibility = () => { hide(); for (const o of noAO) if (o.visible) { o.visible = false; gtao._visibilityCache.push(o); } };
+      composer.addPass(scenePass); composer.addPass(gtao); composer.addPass(new HQ.OutputPass());
+    }
+    if (!fbAt.equals(fb)) { composer.setPixelRatio(1); composer.setSize(fb.x, fb.y); fbAt.copy(fb); }   // (the 360 view's tiles change the size)
+    scenePass.camera = gtao.camera = cam;
+    gtao.pdMaterial.uniforms.cameraFar.value = cam.far;
+    composer.render();
+  };
   // The ghost's pass: a fresh depth buffer over the finished picture; first the train's depth alone, then its colour, so
   // that only its nearest faces show (not its far side through its near one), over the bore's band.
   const drawGhost = () => {
@@ -4930,7 +5061,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     if (!air && COVER[0] < COVER[1]) under = Math.max(under, 0.7 * smooth((dist - (COVER[0] - 12)) / 25) * (1 - smooth((dist - (COVER[1] - 10)) / 25)));   // under McCormick Place
     scene.fog.color.copy(HAZE).lerp(DARK, under);
     scene.fog.density = HAZE_DENSITY + (0.0105 - HAZE_DENSITY) * under;
-    hemi.intensity = 1.5 * (1 - under); sun.intensity = 2.2 * (1 - under);
+    hemi.intensity = HEMI * (1 - under); sun.intensity = 2.2 * (1 - under);
+    scene.environmentIntensity = 1 - under;                       // (hq: the sky's light, which doesn't reach underground either)
     head.intensity = 30 + 230 * under;
     camera.visible = !air; train.visible = air && !dark && !river;   // the cab interior and the train's outside never share a frame (in the river shot the ghost stands in)
     ghost.visible = river; for (const m of ghostBore) m.visible = river;
@@ -4990,14 +5122,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       sky.position.set(airCam.position.x, 0, airCam.position.z);
       if (!dark) {
         placeTrain(train, Math.min(dist + NOSE, LENGTH - 2), sideAt, 1);
-        const md = Math.min(dist + NOSE, LENGTH - 2) - TRAIN_LONG / 2, mid = at(md, sideAt(md)).p;   // the shadow box, centred on the train
-        sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(SUN_DIR, 200); sun.target.updateMatrixWorld();
         const frame = Math.round(t * FPS);
-        if (frame !== shadowFrame) { renderer.shadowMap.needsUpdate = true; shadowFrame = frame; }
+        if (HQ) aimShadow(airCam, frame * 2 + 1);                 // hq: the box round the view (keyed apart from the cab's, for the dissolves)
+        else {
+          const md = Math.min(dist + NOSE, LENGTH - 2) - TRAIN_LONG / 2, mid = at(md, sideAt(md)).p;   // the shadow box, centred on the train
+          sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(SUN_DIR, 200); sun.target.updateMatrixWorld();
+          if (frame !== shadowFrame) { renderer.shadowMap.needsUpdate = true; shadowFrame = frame; }
+        }
       }
       if (river) placeTrain(ghost, Math.min(dist + NOSE, LENGTH - 2), sideAt, 1);
-      shadowCatcher.visible = !dark && !river;
-      if (cubeShot) cubeShot(); else { renderer.render(scene, airCam); if (river) drawGhost(); }   // (or the web page's 360 view: see cube)
+      shadowCatcher.visible = !HQ && !dark && !river;             // (in hq the ground and the ballast take the shadows themselves)
+      if (cubeShot) cubeShot(); else { draw(airCam); if (river) drawGhost(); }   // (or the web page's 360 view: see cube)
       shadowCatcher.visible = false;
       return;
     }
@@ -5009,7 +5144,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     camera.lookAt(at(dist + 30, sideAt(dist + 30) - 0.2, 1.75).p);
     camera.rotateOnWorldAxis(eye.tan, -bankAt(dist));             // the cab leans with the track
     sky.position.set(eye.p.x, 0, eye.p.z);
-    renderer.render(scene, camera);
+    if (HQ && under < 1) aimShadow(camera, Math.round(t * FPS) * 2);   // hq: shadows round the cab's view too (before, only the shots from outside had any)
+    draw(camera);
   }
 
   /* ---- minimap, top right: a follow-cam window on a baked street map
@@ -5535,6 +5671,36 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     ctx.restore();
   };
 
+  // hq: every lit mesh within about 300 m of the line casts and takes shadows (stations, viaducts, canopies, the city's
+  // buildings near the track), set here once the whole scene is built, so no module needs to know. Points every 25 m
+  // along the line go into 300 m grid cells; a mesh counts if its bounding sphere comes within 300 m of one of them.
+  // Left out: unlit (MeshBasicMaterial) and see-through meshes, the sky, and the cab's interior (camera's children),
+  // whose roof would otherwise put the whole dashboard in shadow.
+  if (HQ) {
+    const NEAR = 300, cells = new Map(), key = (x, z) => Math.floor(x / NEAR) + "," + Math.floor(z / NEAR);
+    for (let d = 0; d <= LENGTH; d += 25) { const p = at(d, 0).p, k = key(p.x, p.z); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
+    const near = (c, r) => {                                       // within NEAR + r of the line?
+      const cx = Math.floor(c.x / NEAR), cz = Math.floor(c.z / NEAR), n = Math.ceil(r / NEAR) + 1;
+      for (let i = -n; i <= n; i++) for (let j = -n; j <= n; j++) for (const p of cells.get(cx + i + "," + (cz + j)) || []) if (Math.hypot(p.x - c.x, p.z - c.z) < NEAR + r) return true;
+      return false;
+    };
+    const cab = new Set(); camera.traverse((o) => cab.add(o));
+    const sph = new THREE.Sphere();
+    scene.updateMatrixWorld(true);
+    let marked = 0;
+    scene.traverse((o) => {
+      if (!o.isMesh || o === sky || cab.has(o)) return;
+      const m = Array.isArray(o.material) ? o.material[0] : o.material;
+      if (!m || m.isMeshBasicMaterial || m.isShadowMaterial || m.transparent || !m.depthWrite) return;
+      if (o.isInstancedMesh) { if (!o.boundingSphere) o.computeBoundingSphere(); sph.copy(o.boundingSphere); }
+      else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sph.copy(o.geometry.boundingSphere); }
+      sph.applyMatrix4(o.matrixWorld);
+      if (sph.radius > 5000 || !near(sph.center, sph.radius)) return;
+      o.castShadow = true; o.receiveShadow = true; marked++;
+    });
+    console.log(`[direct] hq: ${marked} meshes cast and take shadows`);
+  }
+
   // One output frame = SUBFRAMES renders spread over the shutter time, averaged.
   const airCanvas = document.createElement("canvas");
   airCanvas.width = width; airCanvas.height = height;
@@ -5679,8 +5845,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   scene.add(previewCam);
   function preview(i, station = 0) {
     const S = ALL[station], spots = peopleSpots.filter((o) => o.station === station);
-    if (S.outdoor) { scene.fog.color.copy(HAZE); scene.fog.density = HAZE_DENSITY; scene.background.copy(HAZE); hemi.intensity = 1.5; sun.intensity = 2.2; }
-    else { scene.fog.color.copy(DARK); scene.fog.density = 0.0105; scene.background.copy(DARK); hemi.intensity = 0; sun.intensity = 0; }
+    if (S.outdoor) { scene.fog.color.copy(HAZE); scene.fog.density = HAZE_DENSITY; scene.background.copy(HAZE); hemi.intensity = HEMI; sun.intensity = 2.2; scene.environmentIntensity = 1; }
+    else { scene.fog.color.copy(DARK); scene.fog.density = 0.0105; scene.background.copy(DARK); hemi.intensity = 0; sun.intensity = 0; scene.environmentIntensity = 0; }
     camera.visible = false; train.visible = false; oncoming.visible = false; meetTrain.visible = false;
     const close = (kind, n = 0) => {
       const o = spots.filter((q) => q.kind === kind)[n], sg = Math.sign(o.side), q = at(o.d + 2.1, o.side - sg * 2.9, PLAT_UP + 1.35);
@@ -5705,7 +5871,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       ...[0, 1, 2, 3].map((n) => () => close("standing", n))][i % 19]();
     previewCam.updateProjectionMatrix();
     sky.position.set(previewCam.position.x, 0, previewCam.position.z);   // (the dome round this camera too, as drawScene does)
-    renderer.render(scene, previewCam);
+    if (HQ) aimShadow(previewCam, NaN);                            // (hq: the shadow box round this view)
+    draw(previewCam);
     ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
   }
   // Any view, for checking the scene (tools/stills.mjs v<d>,<lat>,<y>,<d2>,<lat2>,<y2>): from `lat` metres right of the
@@ -5716,7 +5883,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // the sky dome centred on this camera: it was left wherever the last shot put it, kilometres off, so the camera saw the
     // far side of the 7 km dome from outside it, a pale streak down the sky (Steven, 2026-12-08: "a break or seam in the sky")
     sky.position.set(previewCam.position.x, 0, previewCam.position.z);
-    previewCam.updateProjectionMatrix(); renderer.render(scene, previewCam); ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
+    previewCam.updateProjectionMatrix(); if (HQ) aimShadow(previewCam, NaN); draw(previewCam); ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
   }
   const KXo = 111320 * Math.cos(city.origin[1] * Math.PI / 180), KYo = 111070;
   const toLonLat = (p) => [+(city.origin[0] + p.x / KXo).toFixed(6), +(city.origin[1] - p.z / KYo).toFixed(6)];
@@ -5731,21 +5898,34 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // is drawn that many times larger and shrunk, which smooths edges and the shimmer of distant windows. `only`: just
   // these faces (for big faces, a face at a time).
   let cubeShot = null;
+  // [where it looks, its up] for each face of the 360 view: the top's foot and the bottom's head meet the front (cube, and
+  // sceneGlb's sidecar, so tools/blender-pano.py aims its six cameras the same way)
+  const CUBE_FACES = { front: [0, 0, -1, 0, 1, 0], right: [1, 0, 0, 0, 1, 0], back: [0, 0, 1, 0, 1, 0], left: [-1, 0, 0, 0, 1, 0],
+    top: [0, 1, 0, 0, 0, 1], bottom: [0, -1, 0, 0, 0, -1] };
+  // The scene as drawScene has it at t in shot `shot`, but instead of drawing it, fn(p, where) is called with the 360 view's
+  // camera point (`pos` as for cube) and where = { at, look } (as cube returns them); fn's result is returned.
+  function atShot(t, shot, pos, fn) {
+    let res;
+    cubeShot = () => {
+      const dir = airCam.getWorldDirection(new THREE.Vector3());
+      const look = { yaw: bearingOf(dir), pitch: +(Math.asin(dir.y) * 180 / Math.PI).toFixed(1), fov: airCam.fov };
+      const p = !pos ? airCam.position.clone() : Array.isArray(pos) ? at(...pos).p
+        : new THREE.Vector3((pos.lon - city.origin[0]) * KXo, pos.up, (city.origin[1] - pos.lat) * KYo);
+      sky.position.set(p.x, 0, p.z);
+      res = fn(p, { look, at: { lonlat: toLonLat(p), y: +p.y.toFixed(1), x: +p.x.toFixed(1), z: +p.z.toFixed(1) } });
+    };
+    try { drawScene(t, shot); } finally { cubeShot = null; }
+    return res;
+  }
   function cube(t, shot, pos = null, size = 2048, { tiles = 1, ss = 1, base = 1024, only = null } = {}) {
     const cam = new THREE.PerspectiveCamera(90, 1, 0.5, 12000), out = tiles > 1 ? { tiles: {}, base: {} } : { faces: {} };
     const ts = size / tiles, tile = document.createElement("canvas"), small = document.createElement("canvas");
     tile.width = tile.height = ts; small.width = small.height = base;
     const tg = tile.getContext("2d"), sg = small.getContext("2d");
     tg.imageSmoothingQuality = sg.imageSmoothingQuality = "high";
-    // [where it looks, its up]: the top's foot and the bottom's head meet the front
-    const FACES = { front: [0, 0, -1, 0, 1, 0], right: [1, 0, 0, 0, 1, 0], back: [0, 0, 1, 0, 1, 0], left: [-1, 0, 0, 0, 1, 0],
-      top: [0, 1, 0, 0, 0, 1], bottom: [0, -1, 0, 0, 0, -1] };
-    cubeShot = () => {
-      const dir = airCam.getWorldDirection(new THREE.Vector3());
-      out.look = { yaw: bearingOf(dir), pitch: +(Math.asin(dir.y) * 180 / Math.PI).toFixed(1), fov: airCam.fov };
-      const p = !pos ? airCam.position.clone() : Array.isArray(pos) ? at(...pos).p
-        : new THREE.Vector3((pos.lon - city.origin[0]) * KXo, pos.up, (city.origin[1] - pos.lat) * KYo);
-      out.at = { lonlat: toLonLat(p), y: +p.y.toFixed(1), x: +p.x.toFixed(1), z: +p.z.toFixed(1) };
+    const FACES = CUBE_FACES;
+    const shoot = (p, where) => {
+      Object.assign(out, where);
       renderer.setSize(ts * ss, ts * ss, false);
       sky.position.set(p.x, 0, p.z);
       for (const [k, [dx, dy, dz, ux, uy, uz]] of Object.entries(FACES)) {
@@ -5756,7 +5936,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           grid.push([]);
           for (let c = 0; c < tiles; c++) {
             if (tiles > 1) cam.setViewOffset(size * ss, size * ss, c * ts * ss, r * ts * ss, ts * ss, ts * ss);
-            renderer.render(scene, cam);
+            draw(cam);
             tg.drawImage(gl, 0, 0, ts, ts);
             if (tiles > 1) { grid[r].push(tile.toDataURL("image/jpeg", 0.88)); sg.drawImage(tile, c * base / tiles, r * base / tiles, base / tiles, base / tiles); }
           }
@@ -5766,8 +5946,105 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         else out.faces[k] = tile.toDataURL("image/jpeg", 0.9);
       }
     };
-    try { drawScene(t, shot); } finally { cubeShot = null; renderer.setSize(width, height, false); }
+    try { atShot(t, shot, pos, shoot); } finally { renderer.setSize(width, height, false); }
     return out;
+  }
+  // The same moment as cube() sees it, as a glTF binary for tools/blender-pano.py (tools/cubemap.mjs --glb): every mesh
+  // drawn then whose bounds come within `radius` metres of the camera point, plus anything taller than `skyline` metres
+  // further off (the skyline), without the sky dome or the shadow catcher. Each is copied with its world matrix baked
+  // in, shifted so the camera stands at x = z = 0 (heights unchanged; `origin` is the shift). Instanced meshes go out as
+  // EXT_mesh_gpu_instancing (the exporter's own); posed skinned meshes (people) are baked to plain meshes. Returns
+  // { glb (ArrayBuffer), meta: { camera, origin, sunDir, faces, at, look, haze, counts } }, all in glTF's own axes
+  // (three's: y up, -z north).
+  async function sceneGlb(t, shot, pos = null, radius = 1500, { skyline = 60, dry = false, textures = true } = {}) {
+    const { GLTFExporter } = await import("./vendor/addons/GLTFExporter.js");
+    const TEX = ["map", "normalMap", "roughnessMap", "metalnessMap", "emissiveMap", "bumpMap", "alphaMap", "aoMap", "envMap", "lightMap"];
+    const root = new THREE.Scene(), bare = new Map(), seen = new Set(), counts = { meshes: 0, instanced: 0, skinned: 0, skyline: 0, triangles: 0, mb: 0, textures: new Set() };
+    // geometry g (drawn with world matrix mw) with only the triangles whose middle is within `radius` (on the ground) of p,
+    // or which reach above `skyline`; unused vertices dropped; null if none are left
+    const clip = (g, mw, p) => {
+      const P = g.attributes.position, idx = g.index, nt = (idx ? idx.count : P.count) / 3, w = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+      const vi = (k) => (idx ? idx.getX(k) : k), groups = g.groups.length ? g.groups : [{ start: 0, count: nt * 3, materialIndex: 0 }];
+      const remap = new Map(), keptIdx = [], newGroups = [];
+      for (const gr of groups) {
+        const s0 = keptIdx.length;
+        for (let k = gr.start; k < gr.start + gr.count; k += 3) {
+          let cx = 0, cz = 0, top = -Infinity;
+          for (let j = 0; j < 3; j++) { w[j].fromBufferAttribute(P, vi(k + j)).applyMatrix4(mw); cx += w[j].x / 3; cz += w[j].z / 3; top = Math.max(top, w[j].y); }
+          if (Math.hypot(cx - p.x, cz - p.z) >= radius && top <= skyline) continue;
+          for (let j = 0; j < 3; j++) { const a = vi(k + j); if (!remap.has(a)) remap.set(a, remap.size); keptIdx.push(remap.get(a)); }
+        }
+        if (keptIdx.length > s0) newGroups.push({ start: s0, count: keptIdx.length - s0, materialIndex: gr.materialIndex });
+      }
+      if (!keptIdx.length) return null;
+      const b = new THREE.BufferGeometry(), order = [...remap.keys()];
+      for (const [k, a] of Object.entries(g.attributes)) {
+        const arr = new a.array.constructor(order.length * a.itemSize);
+        order.forEach((o2, i) => { for (let c = 0; c < a.itemSize; c++) arr[i * a.itemSize + c] = a.getComponent(o2, c); });
+        b.setAttribute(k, new THREE.BufferAttribute(arr, a.itemSize, a.normalized));
+      }
+      b.setIndex(keptIdx);
+      if (g.groups.length) for (const gr of newGroups) b.addGroup(gr.start, gr.count, gr.materialIndex);
+      return b;
+    };
+    const meta = atShot(t, shot, pos, (p, where) => {
+      scene.updateMatrixWorld(true);
+      const sph = new THREE.Sphere(), box = new THREE.Box3(), v = new THREE.Vector3();
+      scene.traverseVisible((o) => {
+        if (!o.isMesh || o === sky || o === shadowCatcher) return;
+        const mats = [].concat(o.material);
+        if (mats.some((m) => m.isShadowMaterial || m.isShaderMaterial)) return;
+        let g = o.geometry;
+        if (!g.attributes.position) return;
+        // its bounds in the world: the instances' for an instanced mesh, the geometry's otherwise
+        if (o.isInstancedMesh) { o.computeBoundingSphere(); o.computeBoundingBox(); sph.copy(o.boundingSphere); box.copy(o.boundingBox); }
+        else { if (!g.boundingSphere) g.computeBoundingSphere(); if (!g.boundingBox) g.computeBoundingBox(); sph.copy(g.boundingSphere); box.copy(g.boundingBox); }
+        sph.applyMatrix4(o.matrixWorld); box.applyMatrix4(o.matrixWorld);
+        const near = sph.center.distanceTo(p) - sph.radius < radius, tall = !near && box.max.y > skyline;
+        if (!near && !tall) return;
+        if (o.isSkinnedMesh) {                                   // its pose now, as a plain mesh
+          const n = g.attributes.position.count, pa = new Float32Array(n * 3);
+          for (let i = 0; i < n; i++) { o.getVertexPosition(i, v); pa[i * 3] = v.x; pa[i * 3 + 1] = v.y; pa[i * 3 + 2] = v.z; }
+          const b = new THREE.BufferGeometry(); b.setAttribute("position", new THREE.BufferAttribute(pa, 3));
+          for (const k of ["uv", "color"]) if (g.attributes[k]) b.setAttribute(k, g.attributes[k]);
+          if (g.index) b.setIndex(g.index);
+          for (const gr of g.groups) b.addGroup(gr.start, gr.count, gr.materialIndex);
+          b.computeVertexNormals(); g = b; counts.skinned++;
+        }
+        // (textures = false: the materials without their image maps, for a smaller, quicker export)
+        // a big mesh (the ground, the merged city blocks) cut down to its triangles near the camera or above the skyline
+        if (!o.isInstancedMesh && sph.radius > radius / 4) { g = clip(g, o.matrixWorld, p); if (!g) return; }
+        let n = o.isInstancedMesh ? o.count : 1, im = null;
+        if (o.isInstancedMesh) {                                 // and an instanced one down to its instances near the camera
+          im = []; const mw = new THREE.Matrix4(), ib = g.boundingBox || (g.computeBoundingBox(), g.boundingBox), ctr = ib.getCenter(new THREE.Vector3());
+          for (let i = 0; i < o.count; i++) {
+            o.getMatrixAt(i, mw); mw.premultiply(o.matrixWorld); v.copy(ctr).applyMatrix4(mw);
+            if (Math.hypot(v.x - p.x, v.z - p.z) < radius || v.y > skyline) im.push(i);
+          }
+          if (!im.length) return; n = im.length;
+        }
+        const plain = (mt) => { if (textures) return mt; if (!bare.has(mt)) { const c = mt.clone(); for (const k of TEX) c[k] = null; bare.set(mt, c); } return bare.get(mt); };
+        const mat = Array.isArray(o.material) ? o.material.map(plain) : plain(o.material);
+        const m = o.isInstancedMesh ? new THREE.InstancedMesh(g, mat, n) : new THREE.Mesh(g, mat);
+        if (o.isInstancedMesh) {
+          const mi = new THREE.Matrix4(), ci = new THREE.Color();
+          im.forEach((i, j) => { o.getMatrixAt(i, mi); m.setMatrixAt(j, mi); if (o.instanceColor) { o.getColorAt(i, ci); m.setColorAt(j, ci); } });
+          counts.instanced++;
+        }
+        m.name = o.name || o.parent?.name || "";
+        m.matrixAutoUpdate = false; m.matrix.copy(o.matrixWorld); m.matrix.elements[12] -= p.x; m.matrix.elements[14] -= p.z;
+        root.add(m); counts.meshes++; if (tall) counts.skyline++;
+        if (!seen.has(g)) { seen.add(g); for (const a of Object.values(g.attributes)) counts.mb += (a.array?.byteLength || 0) / 1e6; if (g.index) counts.mb += g.index.array.byteLength / 1e6; }
+        for (const mt of mats) for (const k of TEX) if (mt[k]?.isTexture) counts.textures.add(mt[k].uuid);
+        counts.triangles += ((g.index ? g.index.count : g.attributes.position.count) / 3) * n;
+      });
+      return { ...where, camera: [0, +p.y.toFixed(3), 0], origin: [+p.x.toFixed(3), 0, +p.z.toFixed(3)], radius, skyline,
+        sunDir: SUN_DIR.toArray().map((x) => +x.toFixed(5)), faces: CUBE_FACES,
+        haze: { color: "#" + scene.fog.color.getHexString(), density: scene.fog.density } };
+    });
+    root.updateMatrixWorld(true);
+    const glb = dry ? null : await new GLTFExporter().parseAsync(root, { binary: true, maxTextureSize: 2048 });
+    return { glb, meta: { ...meta, counts: { ...counts, mb: Math.round(counts.mb), textures: counts.textures.size } } };
   }
   // What the web page needs (tools/export-web.mjs), in lon/lat and film seconds: the stops and the story cards; the train
   // (its cab) every `step` s from `from` to `to`, as [t, lon, lat, bearing, d, air] (air: 0 in the cab's view, 1 in a shot
@@ -5791,7 +6068,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
   const debug = { THREE, scene, renderer, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
-  return { debug, render, preview, view, cube, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
+  return { debug, render, preview, view, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
     spots: Object.fromEntries([["lakeside", [-87.612514, 41.852671]], ["addison", BROWN_ADDISON[0][0]]].map(([k, [lon, lat]]) => {

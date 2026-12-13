@@ -5,7 +5,7 @@
  *
  *   node tools/stills.mjs <out-dir> 12.5 150 186 ...
  *   node tools/stills.mjs <out-dir> p8@7          preview view 8 (see preview() in assets/cab-ride.js) of stop 7
- *   PARAMS="nocards&nominimap" node tools/stills.mjs ...   with index.html's options (web, nocards, nominimap, nocaptions)
+ *   PARAMS="nocards&nominimap" node tools/stills.mjs ...   with index.html's options (web, nocards, nominimap, nocaptions, hq)
  */
 import fs from "node:fs";
 import http from "node:http";

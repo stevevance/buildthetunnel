@@ -12,6 +12,10 @@
 #   platform: on the platform beside the middle of the train's last car (7.3 m left of the line, eye height), 0.7 s after
 #             the train stops at Chicago/Halsted, as v9's was (2026-11-28: d 15393, 209.56 s)
 # Run from the film's folder: tools/web-panos.sh  (about 5 minutes on the Mac)
+# PLATFORM_BLENDER=1: the platform view is rendered in Blender Cycles instead (tools/blender-pano.py; the scene exported as
+#   a GLB by cubemap.mjs --glb, rendered as six faces, then tiled by cubemap.mjs --from-faces). It renders one set of faces
+#   at BLENDER_SIZE (default 4096; BLENDER_SAMPLES, default 128) and tiles the 2048 and 4096 levels from it (and 8192 only
+#   when BLENDER_SIZE is 8192, an overnight render). BLENDER (default blender) is the Blender to run.
 set -euo pipefail
 cd "$(dirname "$0")/.."
 PAGE=../../cabride
@@ -31,6 +35,18 @@ for view in hero erie platform; do
     erie) args=(--t "$HERO_T" --shot 2 --at ll:-87.64767,41.8939,120 --face -87.6462,41.8948,0) ;;
     platform) args=(--t "$PLAT_T" --shot 2 --at "$PLAT_D,-7.3,2.7") ;;   # (on the west platform: the X1 keeps left)
   esac   # (on the west platform: the X1 keeps left)
+  if [ "$view" = platform ] && [ "${PLATFORM_BLENDER:-0}" = 1 ]; then
+    bsize=${BLENDER_SIZE:-4096}; work="$tmp/blender"; mkdir -p "$work"
+    node tools/cubemap.mjs "$work" "${args[@]}" --glb "$work/scene.glb" | grep -E "MB"
+    "${BLENDER:-blender}" -b -P tools/blender-pano.py -- "$work/scene.glb" "$work/scene.json" "$work/faces" \
+      --size "$bsize" --samples "${BLENDER_SAMPLES:-128}" | grep -E "^(face|done|imported)"
+    for level in "2048 2" "4096 4" "8192 8"; do
+      read -r size tiles <<< "$level"
+      [ "$size" -le "$bsize" ] || continue
+      node tools/cubemap.mjs "$out" "${args[@]}" --from-faces "$work/faces" --size "$size" --tiles "$tiles" --targets "$PAGE/data/places.json" | grep -E "tiles in"
+    done
+    continue
+  fi
   for level in "2048 2" "4096 4" "8192 8"; do
     read -r size tiles <<< "$level"
     node tools/cubemap.mjs "$out" "${args[@]}" --size "$size" --tiles "$tiles" --ss 2 --targets "$PAGE/data/places.json" | grep -E "tiles in"
