@@ -206,17 +206,17 @@ export default [
   "text": "Doors open on the left."
  },
  {
-  "start": 243.73,
-  "end": 244.98,
+  "start": 241.63,
+  "end": 243.02,
   "text": "Next stop, Clybourn."
  },
  {
-  "start": 245.03,
-  "end": 246.93,
-  "text": "Transfer to the A and C lines."
+  "start": 243.07,
+  "end": 246.77,
+  "text": "Transfer to X2 and X3 trains, and the A and C lines."
  },
  {
-  "start": 246.98,
+  "start": 246.82,
   "end": 249.18,
   "text": "Doors open on the left."
  },
@@ -286,13 +286,18 @@ export default [
   "text": "Doors closing."
  },
  {
-  "start": 329.67,
-  "end": 331.41,
+  "start": 327.47,
+  "end": 329.25,
   "text": "Next stop, Howard and Clark."
  },
  {
-  "start": 331.46,
-  "end": 333.62,
+  "start": 329.3,
+  "end": 332.37,
+  "text": "Transfer to Red, Purple, and Yellow Line trains."
+ },
+ {
+  "start": 332.42,
+  "end": 334.62,
   "text": "Doors open on the left."
  },
  {
