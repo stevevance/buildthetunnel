@@ -41,7 +41,7 @@
  *     and Harbor Point assumed (no usable open photo found).
  *
  * Sources: refs/randolph-east/SOURCES.md. Counts are on the group as userData.counts (and in the randolph-east.json
- * sidecar): 2,485 triangles (109 instanced Aon piers), 16 materials, ten 512 px canvas facade textures.
+ * sidecar): 2,499 triangles (109 instanced Aon piers), 16 materials, ten 512 px canvas facade textures.
  */
 export const RANDOLPH_EAST_CENTRE = [-87.6195, 41.8852];
 // [west, south, east, north]: Randolph's north kerb to the back of North Harbor Tower, One Pru to Harbor Point
@@ -284,9 +284,10 @@ export function buildRandolphEast({ THREE, origin = RANDOLPH_EAST_CENTRE } = {})
   const s = Object.fromEntries(Object.keys(M).map((k) => [k, soup()]));
 
   for (const b of BUILDINGS) for (const m of b.masses) {
-    let r = clean(pts(m.ring));
+    // Inset first, then clip: clipped the other way round, the inset pulled both halves of a split tower back from
+    // the cut and left a 0.25 m see-through slot to the lower half's roof (a white streak down One Pru's south face)
+    let r = inset(clean(pts(m.ring)), 0.15 * m.rank);
     if (m.clip) r = clean(clip(r, m.clip));
-    r = inset(r, 0.15 * m.rank);
     walls(s[m.look], r, 0, m.top, LOOKS[m.look]);
     roof(THREE, s.roof, r, m.top);
   }

@@ -8,3 +8,4 @@
 - 2,485 triangles, 16 materials, 109 instanced Aon piers, ten 512 px facade textures. The GLB was exported in Node with flat colours in place of the textures.
 - Lint: two FLICKER pairs, both between the film city layer's "MeshBasic #ffffff textured" facades at y = 2. Neither is this model's.
 - Photos show BCBS in gray-blue glass, not black. Two Pru's chevron gables are not drawn.
+- 2026-12-13 streak fix: split masses are now inset before they're clipped. Clipping first let the inset open a 0.25 m see-through slot down One Pru's south face (to 164.8 m) and a 0.28 m one behind Outer Drive East's slab. Now 2,499 triangles. The GLB is `previews/randolph-east/randolph-east-streakfix.glb`; the probe is `refs/randolph-east/probe-bcbs.mjs`.

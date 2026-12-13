@@ -1,0 +1,117 @@
+{
+ "file": "project-1901-baked.glb",
+ "bytes": 3773284,
+ "triangles": 19303,
+ "materials": 6,
+ "atlases": [
+  {
+   "atlas": "/Users/stevevance/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/assets/project-1901/project-1901-baked-atlas-1.jpg",
+   "meshes": [
+    "ucflat",
+    "ucplain",
+    "gwall",
+    "mhsoffit",
+    "grate"
+   ],
+   "area_m2": 34568,
+   "bytes": 390860
+  },
+  {
+   "atlas": "/Users/stevevance/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/assets/project-1901/project-1901-baked-atlas-2.jpg",
+   "meshes": [
+    "plaza",
+    "mhpanel",
+    "mhframe",
+    "bed",
+    "sedum",
+    "mhrail",
+    "sign-uc-south",
+    "sign-marquee",
+    "sign-music"
+   ],
+   "area_m2": 34529,
+   "bytes": 496214
+  },
+  {
+   "atlas": "/Users/stevevance/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/assets/project-1901/project-1901-baked-atlas-3.jpg",
+   "meshes": [
+    "ucroof",
+    "gdeck",
+    "lawn",
+    "gcore",
+    "gshop",
+    "mhglass",
+    "mhscreen",
+    "sign-parking-east",
+    "sign-hall"
+   ],
+   "area_m2": 34542,
+   "bytes": 681793
+  },
+  {
+   "atlas": "/Users/stevevance/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/assets/project-1901/project-1901-baked-atlas-4.jpg",
+   "meshes": [
+    "paver",
+    "gfascia",
+    "ucwall",
+    "gopen",
+    "mhbrick",
+    "sign-uc-north",
+    "mhdock"
+   ],
+   "area_m2": 34547,
+   "bytes": 353469
+  },
+  {
+   "atlas": "/Users/stevevance/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/assets/project-1901/project-1901-baked-atlas-5.jpg",
+   "meshes": [
+    "mhroofm",
+    "walk",
+    "office",
+    "gband",
+    "mhribs",
+    "mhentry",
+    "sign-parking-north"
+   ],
+   "area_m2": 34523,
+   "bytes": 570922
+  }
+ ],
+ "atlas_px": 2048,
+ "samples": 96,
+ "sun_three": [
+  0.42,
+  0.78,
+  0.46
+ ],
+ "exposure": 0.0,
+ "view_transform": "AgX",
+ "look": "AgX - Medium High Contrast",
+ "seconds": {
+  "imported 43 meshes, 43 materials": 0.2,
+  "normals: 4794 faces turned toward the open air": 0.5,
+  "materials rebuilt": 0.6,
+  "atlas 1: 5 meshes, 34568 m2, 1558 faces, UVs": 0.6,
+  "atlas 1: baked": 285.4,
+  "atlas 1: denoised, written 390860 bytes": 285.6,
+  "atlas 2: 9 meshes, 34529 m2, 590 faces, UVs": 285.6,
+  "atlas 2: baked": 471.7,
+  "atlas 2: denoised, written 496214 bytes": 471.9,
+  "atlas 3: 9 meshes, 34542 m2, 1102 faces, UVs": 472.0,
+  "atlas 3: baked": 574.5,
+  "atlas 3: denoised, written 681793 bytes": 574.6,
+  "atlas 4: 7 meshes, 34547 m2, 289 faces, UVs": 574.6,
+  "atlas 4: baked": 766.7,
+  "atlas 4: denoised, written 353469 bytes": 766.9,
+  "atlas 5: 7 meshes, 34523 m2, 554 faces, UVs": 766.9,
+  "atlas 5: baked": 962.2,
+  "atlas 5: denoised, written 570922 bytes": 962.3,
+  "trees: 15210 faces baked into vertex colours": 964.9,
+  "exported": 965.1
+ },
+ "origin": [
+  -87.674174,
+  41.880678
+ ],
+ "axes": "x east, y up, z south; metres about PROJECT_1901_CENTRE; unlit (KHR_materials_unlit)"
+}

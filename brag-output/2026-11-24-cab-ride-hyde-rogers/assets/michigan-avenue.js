@@ -68,8 +68,8 @@
  *     in the building's own brick or stone (style `party`), the glass towers' exposed side walls in glass.
  *   Not built: Getz Theater, the Merle Reskin Theatre and the Hilton's garage and halls behind (they face Wabash or the
  *     side streets, not Michigan).
- *   KNOWN ISSUE: OSM's rings overlap their neighbours by 1-1.5 m at most party lines here (and in runs 1-2), so two
- *     facades run into each other there and the linter reports coplanar boxes at the joints (see NOTES-entry.md).
+ *   OSM's rings overlap their neighbours by 1-1.5 m at most party lines here (and 5 m at 1000M / Graphic Arts); the
+ *     kit's one-owner rule (below) trims the overlapping walls.
  *
  * THE KIT (for runs 2 and 3: read this header, the exports, KIT and STYLE; then append entries to BUILDINGS)
  *   A building entry:
@@ -97,7 +97,12 @@
  *   piers on them. Bands and spandrels end 10 cm inside the end piers (not flush with their outer sides), and a run too
  *   short for that has none; each part's boxes are lifted 0, 12 or 24 cm (PART_DY by (building + part index) mod 3) so
  *   side-by-side parts of one height share no cornice or band plane; a ground part lower than its ground storey is all
- *   storefront (final pass, 2026-12-13). New box kinds and extras follow the same rule. Check with
+ *   storefront (final pass, 2026-12-13). Flicker pass 2 (2026-12-13): ONE OWNER PER WALL STRETCH: where a wall lies inside
+ *   another part on the same level that is taller (or as tall and earlier in BUILDINGS), that part owns the stretch and
+ *   this wall leaves it out, cut exactly at that part's ring, its ends treated as party ends (slivers under 0.3 m go
+ *   with it); corner blocks reach 0.5 m into the building, past every back plane; a run whose end piers meet has no
+ *   band or spandrels; mullions on a ground part start 15 cm above the ground storey. New box kinds and extras follow
+ *   the same rule. Check with `node refs/michigan-avenue/flicker-diag.mjs` (fast, local), then
  *   `node tools/scene-lint.mjs --query devmap-models=michigan-avenue --station michigan-avenue`.
  *   Looks are LOOKS keys; each becomes one shared material (matte: roughness >= 0.5, metalness <= 0.2).
  *   Repeated parts are instanced: KIT.box (unit box: piers, spandrels, mullions, cornices, bands), KIT.col (8-sided
@@ -108,8 +113,8 @@
  * michigan-avenue.json sidecar): 12 buildings, 30,112 triangles (2,101 instances), 17 materials, no textures.
  * Counts (runs 1 + 2, the default, both segments; michigan-avenue-run2.json): 27 buildings, 99,438 triangles (7,056
  * instances), 18 materials, no textures; run 2 alone adds 69,326 triangles and 1 material (aluminium).
- * Counts (runs 1-3, the default, all three segments; michigan-avenue-run3.json): 47 buildings, 163,585 triangles (12,215
- * instances), 19 materials, no textures; run 3 alone adds 64,147 triangles and 1 material (copper, the Blackstone's
+ * Counts (runs 1-3, the default, all three segments; after flicker pass 2, michigan-avenue-flicker-pass2.json): 47
+ * buildings, 153,305 triangles (11,364 instances), 19 materials, no textures; run 3 alone adds 64,147 triangles and 1 material (copper, the Blackstone's
  * mansard).
  * No surface parking in these stretches (the option `parking` exists for the map's convention and draws nothing here).
  */
@@ -562,22 +567,45 @@ function buildPart(K, P, all) {
     let nrm = [d[1], -d[0]];
     const mid = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
     if (inside([mid[0] + nrm[0] * 0.05, mid[1] + nrm[1] * 0.05], ring)) nrm = [-nrm[0], -nrm[1]];
-    // sample each metre: what stands outside (another part) and whether this building carries on above
+    // one owner per wall stretch (the kit rule, see the header): where the wall lies inside another part standing on the
+    // same level that is taller (or as tall and earlier in BUILDINGS), that part's wall owns the stretch and this one
+    // leaves it out, cut exactly where the wall line crosses that part's ring (OSM rings overlap by 1-1.5 m here)
+    const owns = (q) => q !== P && q.y0 <= y0 + 0.5 && (q.top > top + 0.05 || (Math.abs(q.top - top) <= 0.05 && (q.bi < P.bi || (q.bi === P.bi && q.i < P.i))));
+    const wl = (t) => [a[0] + (b[0] - a[0]) * t - nrm[0] * 0.05, a[1] + (b[1] - a[1]) * t - nrm[1] * 0.05];
+    const ts = new Set();
     const m = Math.max(1, Math.ceil(len)), runs = [];
-    for (let k = 0; k < m; k++) {
-      const t = (k + 0.5) / m, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
+    for (let k = 0; k <= m; k++) ts.add(k / m);
+    for (const q of all) if (owns(q)) for (let i = 0, j = q.ring.length - 1; i < q.ring.length; j = i++) {
+      // where the wall line (5 cm inside) crosses the edge q.ring[j] -> q.ring[i]
+      const [p0, p1] = [wl(0), wl(1)], r = [p1[0] - p0[0], p1[1] - p0[1]], c = q.ring[j], f = [q.ring[i][0] - c[0], q.ring[i][1] - c[1]];
+      const den = r[0] * f[1] - r[1] * f[0];
+      if (Math.abs(den) < 1e-9) continue;
+      const t = ((c[0] - p0[0]) * f[1] - (c[1] - p0[1]) * f[0]) / den, u = ((c[0] - p0[0]) * r[1] - (c[1] - p0[1]) * r[0]) / den;
+      if (t > 0 && t < 1 && u >= 0 && u <= 1) ts.add(t);
+    }
+    const tl = [...ts].sort((x, y) => x - y).filter((t, i, l) => i === 0 || t - l[i - 1] > 1e-6);
+    // sample each piece: what stands outside (another part), whether this building carries on above, and who owns it
+    for (let k = 0; k + 1 < tl.length; k++) {
+      const t = (tl[k] + tl[k + 1]) / 2, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
       const po = [p[0] + nrm[0] * 0.6, p[1] + nrm[1] * 0.6], pi = [p[0] - nrm[0] * 0.4, p[1] - nrm[1] * 0.4];
-      let occ = 0, cont = false;
+      let occ = 0, cont = false, skip = false;
       for (const q of all) {
         if (q === P) continue;
         if (q.y0 <= y0 + 0.5 && q.top > y0 + 0.05 && q.top > occ && inside(po, q.ring)) occ = q.top;
         if (q.b === P.b && Math.abs(q.y0 - top) < 0.05 && inside(pi, q.ring)) cont = true;
+        if (!skip && owns(q) && inside(wl(t), q.ring)) skip = true;
       }
-      // the party wall starts 0.3 m below the neighbour's top, under its sunk roof slab (ROOF_SINK)
-      const v0 = occ > 0 ? Math.max(y0, occ - 0.3) : y0, key = `${v0.toFixed(2)}|${cont}`;
-      if (runs.length && runs[runs.length - 1].key === key) runs[runs.length - 1].t1 = (k + 1) / m;
-      else runs.push({ key, v0, cont, party: occ > 0, t0: k / m, t1: (k + 1) / m });
+      // the party wall starts 0.3 m below the neighbour's top, under its sunk roof slab (ROOF_SINK); a stretch another
+      // part owns counts as a party run for the ends beside it
+      const v0 = occ > 0 ? Math.max(y0, occ - 0.3) : y0, key = skip ? "skip" : `${v0.toFixed(2)}|${cont}`;
+      if (runs.length && runs[runs.length - 1].key === key) runs[runs.length - 1].t1 = tl[k + 1];
+      else runs.push({ key, v0, cont, skip, party: skip || occ > 0, t0: tl[k], t1: tl[k + 1] });
     }
+    // a sliver under 0.3 m beside an owned stretch (where the rings' corners nearly meet) goes with it: its end piers
+    // reached back over the owner's wall
+    runs.forEach((r, i) => {
+      if (!r.skip && (r.t1 - r.t0) * len < 0.3 && (runs[i - 1]?.skip || runs[i + 1]?.skip)) Object.assign(r, { skip: true, party: true, key: "skip" });
+    });
     edges.push({ a, b, len, d, nrm, runs, ry: Math.atan2(-d[1], d[0]), ns: Math.abs(d[1]) > Math.abs(d[0]) });
   }
   const convexAt = (e, f) => (e.d[0] * f.d[1] - e.d[1] * f.d[0]) * (e.nrm[0] * e.d[1] - e.nrm[1] * e.d[0]) > 0;
@@ -594,7 +622,7 @@ function buildPart(K, P, all) {
   edges.forEach((e, ei) => {
     const prev = edges[(ei + edges.length - 1) % edges.length], next = edges[(ei + 1) % edges.length];
     for (const r of e.runs) {
-      if (r.v0 >= top - 0.05) continue;
+      if (r.skip || r.v0 >= top - 0.05) continue;
       const s0 = r.t0 * e.len, s1 = r.t1 * e.len, P2 = (s, out = 0) => [e.a[0] + e.d[0] * s + e.nrm[0] * out, e.a[1] + e.d[1] * s + e.nrm[1] * out];
       const out3 = [e.nrm[0], 0, e.nrm[1]];
       const wall = (look, ya, yz) => {
@@ -633,14 +661,16 @@ function buildPart(K, P, all) {
           K.col(stone, c[0], st.columns.y0, c[1], st.columns.r, st.columns.y1 - st.columns.y0);
         }
       }
-      // mullions, full height between the piers
+      // mullions, full height between the piers; on a ground part they start 15 cm above the ground storey, clear of the
+      // base piers' tops (ground + 0.1), whose ends they touched (lint 2026-12-13)
       if (st.mullions && !back) for (let i = 0; i < nb; i++) for (let j = 1; j <= st.mullions; j++) {
-        box(stone, s0 + (i + j / (st.mullions + 1)) * bw, 0.16, y0 === 0 ? st.ground : y0, yTop, -0.15, 0.12);
+        box(stone, s0 + (i + j / (st.mullions + 1)) * bw, 0.16, y0 === 0 ? st.ground + 0.15 : y0, yTop, -0.15, 0.12);
       }
       // the ground storey's band, then a spandrel at every storey line; each ends 10 cm inside the end pier (not flush with
-      // its outer side, which flickered against the band's end: lint 2026-12-13), so the pier owns that plane
+      // its outer side, which flickered against the band's end: lint 2026-12-13), so the pier owns that plane. A run whose
+      // end piers meet or overlap (shorter than 2 piers + 0.3 m) has none: the band's end met the far pier's inner side
       const sl = runLen - inA - inB - 0.2, sc = s0 + inA + 0.1 + sl / 2;
-      if (sl > 0.1) {
+      if (sl > 2 * pw + 0.1) {
       if (y0 === 0) box(back ? stone : st.base, sc, sl, st.ground - 0.2, st.ground + st.spandrel * 0.9, -0.25, pd - 0.05);
       for (let y = st.ground + storey; y < yTop - 0.6; y += storey) {
         if (y < y0 + 0.3) continue;
@@ -664,11 +694,15 @@ function buildPart(K, P, all) {
       // corner block at a convex corner where the next edge is also a facade; 10 cm deeper than the piers, and its top
       // 10 cm into the cornice (or, without one, 25 cm under the wall top: 10 cm under the sunk roof slab), so it shares no
       // face with them
+      // Its outer faces stand 1.5 pd + 0.06 (along the edge) and 1.5 pd + 0.08 (out) from the walls; its inner faces reach
+      // 0.5 m into the building, past every box's back plane (-0.1 to -0.4), which they met within 5 mm at -pd/2 - 0.08
+      // (lint 2026-12-13)
       if (endB && next.runs[0] && !next.runs[0].party && convexAt(e, next)) {
-        const c = 2 * (pd + 0.08), p = e.b, nx = e.nrm, mx = next.nrm, cb = yb - 0.1 + lift;
+        const p = e.b, nx = e.nrm, mx = next.nrm, cb = yb - 0.1 + lift, IN = 0.5;
         const ct = (ch && !r.cont ? yTop + 0.1 : yTop - ROOF_SINK - 0.1) + lift;
-        const cc = [p[0] + (nx[0] + mx[0]) * (pd / 2 - 0.01), p[1] + (nx[1] + mx[1]) * (pd / 2 - 0.01)];
-        K.box(back ? st.back : stone, [cc[0], (cb + ct) / 2, cc[1]], c - 0.02, ct - cb, c + 0.02, e.ry);
+        const oa = 1.5 * pd + 0.06, oo = 1.5 * pd + 0.08, ca = (oa - IN) / 2, co2 = (oo - IN) / 2;
+        const cc = [p[0] + mx[0] * ca + nx[0] * co2, p[1] + mx[1] * ca + nx[1] * co2];
+        K.box(back ? st.back : stone, [cc[0], (cb + ct) / 2, cc[1]], oa + IN, ct - cb, oo + IN, e.ry);
       }
     }
   });

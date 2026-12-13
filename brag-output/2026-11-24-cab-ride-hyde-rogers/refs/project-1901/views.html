@@ -1,0 +1,84 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>project-1901 views</title></head>
+<body style="margin:0;background:#c4d3e0">
+<canvas id="c" width="1400" height="788"></canvas>
+<script type="module">
+// The 1901 Project on its own: the module (assets/project-1901.js) or a GLB of it (the baked one), from given
+// viewpoints, and the module exported as GLB. Driven by refs/project-1901/views.mjs. Lights, sky and tone mapping as
+// tools/model-views.html; the ground a light grey like the Development Map's.
+import * as THREE from "../../assets/vendor/three.module.js";
+import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
+import { buildProject1901, PROJECT_1901_CENTRE } from "../../assets/project-1901.js";
+
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+let built = null;
+const count = (obj) => {
+  let tris = 0; const mats = new Set();
+  obj.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, n = (g.index ? g.index.count : g.attributes.position.count) / 3;
+    tris += n * (o.isInstancedMesh ? o.count : 1);
+    (Array.isArray(o.material) ? o.material : [o.material]).forEach((m) => mats.add(m.uuid));
+  });
+  return { triangles: tris, materials: mats.size };
+};
+// src: "module" or a GLB's path from the project root; lights: false for the baked GLB (unlit, the light is in it)
+window.build = async (src, lights = true) => {
+  const t0 = performance.now();
+  const obj = src === "module" ? buildProject1901({ THREE, origin: PROJECT_1901_CENTRE })
+    : (await new GLTFLoader().loadAsync(`../../${src}`)).scene;
+  const ms = performance.now() - t0;
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
+  if (lights) {
+    scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5));
+    const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(300, 500, 300); scene.add(sun);
+  }
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshBasicMaterial({ color: 0xd2d0cb }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
+  scene.add(obj);
+  const box = new THREE.Box3().setFromObject(obj);
+  built = { scene, obj };
+  return { ms: Math.round(ms), ...count(obj), min: box.min.toArray().map((v) => +v.toFixed(1)), max: box.max.toArray().map((v) => +v.toFixed(1)) };
+};
+window.view = (v) => {
+  const cam = new THREE.PerspectiveCamera(v.fov || 40, 1400 / 788, 0.5, 8000);
+  cam.position.set(...v.cam); cam.lookAt(...v.look);
+  renderer.render(built.scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+/*
+ * The built module as GLB (base64). flat: for the bake, every InstancedMesh written out as one plain mesh (Blender then
+ * needs no instancing), its vertex colours the instances' tints only; the other meshes' vertex colours (the module's
+ * painted-in shading) dropped, since Cycles lights them.
+ */
+window.exportGLB = async (flat) => {
+  const obj = built.obj;
+  if (flat) {
+    const swaps = [];
+    obj.traverse((o) => {
+      if (!o.isMesh) return;
+      if (!o.isInstancedMesh) { o.geometry.deleteAttribute("color"); o.material.vertexColors = false; o.material.color.setRGB(1, 1, 1); return; }
+      const P = [], C = [], pos = o.geometry.attributes.position, m = new THREE.Matrix4(), v = new THREE.Vector3(), c = new THREE.Color(1, 1, 1);
+      for (let i = 0; i < o.count; i++) {
+        o.getMatrixAt(i, m); if (o.instanceColor) o.getColorAt(i, c);
+        for (let k = 0; k < pos.count; k++) { v.fromBufferAttribute(pos, k).applyMatrix4(m); P.push(v.x, v.y, v.z); C.push(c.r, c.g, c.b); }
+      }
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
+      g.computeVertexNormals();
+      const mat = o.material.clone(); mat.color.setRGB(1, 1, 1);
+      if (o.name.endsWith("trunk")) { const t = new THREE.Color(o.material.color); for (let k = 0; k < C.length; k += 3) { C[k] = t.r; C[k + 1] = t.g; C[k + 2] = t.b; } g.attributes.color.needsUpdate = true; }
+      const mesh = new THREE.Mesh(g, mat); mesh.name = o.name;
+      swaps.push([o, mesh]);
+    });
+    for (const [a, b] of swaps) { a.parent.add(b); a.parent.remove(a); }
+  }
+  const glb = await new GLTFExporter().parseAsync(obj, { binary: true, maxTextureSize: 1024 });
+  const bytes = new Uint8Array(glb); let s = "";
+  for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode(...bytes.subarray(i, i + 32768));
+  return btoa(s);
+};
+window.ready = true;
+</script></body></html>

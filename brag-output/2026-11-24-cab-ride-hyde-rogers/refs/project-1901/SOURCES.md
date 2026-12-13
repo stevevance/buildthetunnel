@@ -43,4 +43,22 @@ Read for the Music Hall's refinement (2026-12-03), nothing else saved: Fox 32, "
 
 Scripts: `music-hall-views.sh` (the stills, through `tools/model-views.mjs`) and `glb-counts.py` (a GLB's triangles, meshes and materials).
 
+## 2026-12-13: lighter ground, landscaping, the Blender bake (Steven's decisions of 2026-12-13)
+
+No new sources were fetched. The landscaping follows the parts of the site that the September 2026 landscape roof plan
+and site plan (PD 522, in `private/`, listed above) show as lawn, planting, paving or trees, and the places where they
+show trees: the West Park, the park between the garage and the Music Hall, the grove east of the Music Hall, the Monroe
+St corridor, and street trees. Where they show nothing, it is invented and marked ASSUMED in the module's header: the
+species looks, each tree's place and size, the lawns' and beds' outlines, the terrace's planters and trees, and the
+street trees' 9 m spacing. The paving colours (#dedad2 for plazas, #e6e3dc for sidewalks, #e2ded5 for the terrace) and
+the Music Hall's roof membrane (#c4c2bd) are Steven's.
+
+Scripts added:
+- `views.html`, `views.mjs`: the stills (unbaked from the module; baked from the GLB, with no lights) and the GLB
+  exports (`--glb` as is, `--flat` as the bake's input), in headless Chrome. A copy of `tools/model-views.mjs`'s
+  harness that uses this droplet's Chrome.
+- `bake.py`: the Cycles bake (`blender -b -P refs/project-1901/bake.py -- previews/project-1901/project-1901-bake-input.glb assets/project-1901/project-1901-baked.glb`).
+  Its sky, sun, bevel, noise and grime are tools/blender-pano.py's, made for a bake.
+- `sheet.py`: contact sheets. `lint-filter.mjs`: lists the linter's JSON issues without the self-pairs (see NOTES-entry.md).
+
 Not used: Google Maps in any form, YoChicago, Mapillary, Nearmap.

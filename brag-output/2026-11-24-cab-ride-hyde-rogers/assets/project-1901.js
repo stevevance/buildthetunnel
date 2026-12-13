@@ -8,12 +8,24 @@
 //   1. the United Center as it stands (HOK Sport, 1994; the east atrium and office building, 2017);
 //   2. the Music Hall at the south-west corner (Damen Ave, Monroe St to Adams St), as designed;
 //   3. the West Garage, west of the arena (Damen Ave, Madison St to Monroe St), as designed;
-//   4. the ground between them (Steven, 2026-11-28: "draw the sidewalks and walkways between buildings"): the
-//      sidewalks of Damen Ave, Madison St, Adams St and Wood St; the walk between the garage and the arena; the park
-//      and plaza between the garage and the Music Hall; the Monroe St corridor along the arena's south side; the West
-//      Park beside Damen Ave; the walk east of the Music Hall; the atrium's forecourts; planters and planting strips.
+//   4. the ground between them (Steven, 2026-11-28: "draw the sidewalks and walkways between buildings"; 2026-12-13:
+//      light concrete, paving only the walks and plazas, landscaping): light concrete sidewalks on Damen Ave, Madison
+//      St, Adams St and Wood St (#e6e3dc) and plazas (#dedad2): the walk between the garage and the arena, the walk in
+//      front of the garage's shops and the plaza between the garage and the Music Hall, the Monroe St corridor along
+//      the arena's south side, the atrium's forecourts, the walk east of the Music Hall, the West Park's walks. The rest
+//      of the old lots is left undrawn, so the map's own ground shows.
+//   5. the landscaping (2026-12-13): lawns with soft mowing stripes and planting beds in the West Park and the park
+//      between the garage and the Music Hall, with clusters of shade trees; street trees in grates every 9 m along all
+//      four streets; trees in grates in front of the garage's shops and down the Monroe St corridor; the grove east of
+//      the Music Hall on three beds; on the Music Hall's terrace (pale pavers, #e2ded5), rows of low planters along the
+//      guard and seven small multi-stem trees in planters. Three crown looks (round, upright, multi-stem; at most 72
+//      triangles a crown), as instances, each turned, sized and tinted from a seed; `trees: false` leaves them out.
 // Not drawn: the rest of Phase 1 (the South Garage and its 233-room hotel, "Southeast Building (NIC)" on the September
-// 2026 site plan), every later phase, and any tree, person or car.
+// 2026 site plan), every later phase, and any person, car or parking lot.
+//
+// A baked version (2026-12-13): refs/project-1901/bake.py bakes Cycles lighting (sky and sun from SUN, soft shadows, AO,
+// bevels, concrete noise, grime) into unlit textures, as assets/project-1901/project-1901-baked.glb, in the same local
+// axes and origin as this module built with { origin: PROJECT_1901_CENTRE }.
 //
 // The project: United Center Joint Venture (the Reinsdorf and Wirtz families); master plan and Phase 1 architect RIOS,
 // landscape Field Operations; attorney DLA Piper. $7 billion over 55 acres of the arena's own lots. Stadium
@@ -83,23 +95,32 @@
 //     21 m between the garage and the arena where the model has 9 to 13 m (the garage placed from Damen Ave as on the
 //     plan, the arena as OpenStreetMap has it): not settled.
 //   Assumed: the Music Hall's north-south extents where no elevation dimensions them (the east block), which roofs are
-//   planted, the stair as ten plain steps with a stepped bed beside it; the roofs' pale grey membrane (no source shows
-//   them); the rooftop equipment screens' places and sizes; the wings' flare (shape and 15.5 m ends, from the
+//   planted, the stair as ten plain steps with a stepped bed beside it; the roofs' light grey membrane (no source shows
+//   them; the colour Steven's); the rooftop equipment screens' places and sizes; the wings' flare (shape and 15.5 m ends, from the
 //   renderings' perspective); the letters' and the marquee's sizes; the panels' sizes and tones; the guard's height
 //   (1.1 m); the soffit's depth (3 m); the canopy over the entry recess (4.4 m to the terrace); the
 //   garage's bay width (8.8 m), its cores' plan sizes and the roof's stall lines; the United Center's window bays
 //   (20 m apart), its doors, and the signs' sizes; no trees, people or cars. The film's ground is flat. On the ground:
 //   the sidewalks' widths (they reach to the film's curbs, and its streets are narrower than the real ones); every
 //   planter's and lawn's size and place (the plan's are free-form: these are plain rectangles in the same parts of
-//   the site); the West Park as four lawns and a walk; the grove east of the Music Hall as three beds; the planting
-//   strips along the curbs (14 m long, 5 m apart) standing in for the plan's street trees.
+//   the site); the grove east of the Music Hall as three beds.
+//   ASSUMED (2026-12-13, the landscaping, invented where the plans show none): the West Park as three lawns between a
+//   walk along the hall and two cross walks; the park between the garage and the Music Hall as one lawn, the plaza east
+//   of it paved; the beds' places and sizes; every tree's species look, place, size and tint (clusters on a jittered
+//   7 m grid; the corridor's row 9 m apart, 27 m off the arena's south wall; the shops' row 9.5 m apart); the street
+//   trees' spacing (9 m) and their places 1.3-1.6 m in from the film's curbs, in 1.5 m grates; the terrace's planters
+//   (4 x 1.1 m, 0.55 m tall, 0.9 m in from the guard) and its seven trees' places; the paving's joints (2 m plazas,
+//   1.5 m sidewalks, 0.6 x 1.2 m terrace pavers).
 //   Reference images: refs/project-1901/SOURCES.md
-//   Size: 2,483 triangles, 35 materials (one mesh per material; canvas textures of 1024 px at most). Before the Music
-//   Hall's refinement (2026-12-03): 2,136 and 27.
+//   Size: 19,303 triangles (the trees' instances counted each), 39 materials (one mesh per material, the trees six
+//   instanced meshes on two; canvas textures of 1024 px at most). Before the landscaping (2026-12-13): 2,483 and 35;
+//   before the Music Hall's refinement (2026-12-03): 2,136 and 27.
 //
 //   import * as THREE from "three";
 //   import { buildProject1901, project1901Site } from "./project-1901.js";
 //   scene.add(buildProject1901({ THREE }));
+//   For the Development Map: buildProject1901({ THREE, origin: PROJECT_1901_CENTRE, trees }), PROJECT_1901_BBOX
+//   (curb to curb) and project1901BuildingFootprints(origin) for `replaces`.
 //
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's, Roosevelt Rd at
 // the lakefront). Pass { origin: PROJECT_1901_CENTRE } to have the arena's middle at (0, 0, 0). It needs a browser (or
@@ -149,12 +170,38 @@ const UC_ATRIUM = [[-87.672895, 41.880445], [-87.673246, 41.880443], [-87.673247
 const UC_OFFICE = [[-87.672615, 41.880636], [-87.672583, 41.880635], [-87.672516, 41.88037], [-87.672875, 41.880364], [-87.672895, 41.880445],
   [-87.672974, 41.880747], [-87.672939, 41.881082], [-87.672926, 41.881177], [-87.672576, 41.88123], [-87.672608, 41.880707]];
 
+// The Music Hall's base (OpenStreetMap's outline, film metres, clockwise from the north-west corner, each point with
+// the finish of the wall that starts there; see the Music Hall below) and the West Garage's rectangle [x0, x1, z0, z1]
+const MH_BASE = [[-4632.6, -1774.7, "f"], [-4614.8, -1775.0, "b"], [-4614.6, -1766.8, "b"], [-4609.0, -1767.0, "b"], [-4604.3, -1764.7, "b"],
+  [-4601.8, -1760.8, "b"], [-4601.7, -1755.9, "f"], [-4582.5, -1756.4, "r"], [-4538.5, -1757.4, "f"], [-4499.5, -1758.3, "f"], [-4498.7, -1722.9, "b"],
+  [-4507.8, -1722.7, "e"], [-4507.2, -1697.0, "b"], [-4498.4, -1697.3, "f"], [-4497.6, -1659.3, "f"], [-4527.9, -1658.6, "r"], [-4576.4, -1657.6, "f"],
+  [-4603.4, -1657.0, "d"], [-4613.4, -1656.8, "f"], [-4622.9, -1656.6, "d"], [-4629.9, -1656.4, "f"], [-4630.6, -1678.1, "b"], [-4631.6, -1726.4, "f"]];
+const WG_RECT = [-4666, -4578, -1916, -1813];
+
+// [west, south, east, north], curb to curb: Damen Ave's and Wood St's curbs, Madison St's and Adams St's (film metres
+// -4684 to -4286 and -1930 to -1645)
+export const PROJECT_1901_BBOX = (() => {
+  const KX = 111320 * Math.cos(FILM_ORIGIN[1] * Math.PI / 180), r = (v) => Math.round(v * 1e6) / 1e6;
+  return [r(FILM_ORIGIN[0] - 4684 / KX), r(FILM_ORIGIN[1] + 1645 / 111070), r(FILM_ORIGIN[0] - 4286 / KX), r(FILM_ORIGIN[1] + 1930 / 111070)];
+})();
+
+// Every building the model draws (the United Center, its atrium and office building, the Music Hall's base, the West
+// Garage), for the Development Map's `replaces`: flat closed rings [x, z, x, z, ...] of local metres round origin, the
+// same form as lakeShore400BuildingFootprints(). x east, z south. (The Music Hall's upper volumes stand inside its base.)
+export function project1901BuildingFootprints(origin = FILM_ORIGIN) {
+  const [ox, oz] = shift(origin), F = localiser(FILM_ORIGIN);
+  const [x0, x1, z0, z1] = WG_RECT;
+  const rings = [...[UC_OUTLINE, UC_ATRIUM, UC_OFFICE].map((r) => r.map(([lon, lat]) => F(lon, lat))), MH_BASE.map(([x, z]) => [x, z]),
+    [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]];
+  return rings.map((r) => [...r, r[0]].flatMap(([x, z]) => [x + ox, z + oz]));
+}
+
 // Heights, metres above the street
 const UC = { corner: 23.9, crown: 42.3, parapet: 0.8, atrium: 21.5, office: 25.9, penthouse: 30.6 };
 const MH = { base: 5.8, tier: 11.9, east: 20.1, hall: 23.9 };       // 19 ft, 39 ft, 66 ft, 78 ft 6 in
 const WG = { shop: 4.4, band: 6.3, deck: 8.85, top: 9.75, coreLow: 12.8, coreHigh: 14.3 };   // P2 slab ~18'-10", roof 29', parapet 32', cores 42' and 47'
 
-export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
+export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) {
   const group = new THREE.Group();
   group.name = "project-1901";
   const [ox, oz] = shift(origin);
@@ -164,6 +211,8 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
   const lit = (nx, nz) => 0.74 + 0.34 * Math.max(0, nx * SUN.x + nz * SUN.z);
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const WHITE = [1, 1, 1];
+  // the trees, planted as [x, y, z, scale] per crown kind and drawn at the end as instances
+  const TREES = { round: [], upright: [], multi: [] }, plant = (kind, x, y, z, s) => TREES[kind].push([x, y, z, s]);
   const courses = (c, w, h, every, tone) => { c.fillStyle = tone; for (let y = 0; y < h; y += every) c.fillRect(0, y, w, every * 0.12); };
 
   // the United Center's wall, one 20 m bay from the street to 34 m up: with its window group, or plain (the corners)
@@ -249,11 +298,11 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
         c.fillStyle = "rgba(15,8,5,0.6)"; c.fillRect(0, y, 24, 0.06);
       }
     } },
-    mhroofm: { w: 12, h: 12, paint: (c) => {                         // a pale grey membrane roof (assumed), its sheets' seams
-      c.fillStyle = "#a6a49f"; c.fillRect(0, 0, 12, 12);
-      for (let k = 0; k < 4; k++) { c.fillStyle = `rgba(0,0,0,${(0.02 + 0.03 * hash(k + 9.1)).toFixed(3)})`; c.fillRect(k * 3, 0, 3, 12); }
-      c.fillStyle = "rgba(60,60,58,0.35)"; for (let x = 0; x < 12; x += 3) c.fillRect(x, 0, 0.06, 12);
-      c.fillStyle = "#8e8c88"; c.fillRect(5.7, 5.7, 0.6, 0.6);         // a drain
+    mhroofm: { w: 12, h: 12, paint: (c) => {                         // a light grey membrane roof (assumed), its sheets' seams
+      c.fillStyle = "#c4c2bd"; c.fillRect(0, 0, 12, 12);
+      for (let k = 0; k < 4; k++) { c.fillStyle = `rgba(0,0,0,${(0.015 + 0.025 * hash(k + 9.1)).toFixed(3)})`; c.fillRect(k * 3, 0, 3, 12); }
+      c.fillStyle = "rgba(90,90,86,0.3)"; for (let x = 0; x < 12; x += 3) c.fillRect(x, 0, 0.06, 12);
+      c.fillStyle = "#a9a7a2"; c.fillRect(5.7, 5.7, 0.6, 0.6);         // a drain
     } },
     mhglass: { w: 6, h: 8.6, fit: true, full: true, paint: (c) => {  // the east lobby's curtain wall, terrace to soffit
       const g = c.createLinearGradient(0, 0, 0, 8.6); g.addColorStop(0, "#6b5a48"); g.addColorStop(0.4, "#43494d"); g.addColorStop(1, "#2f3a42");
@@ -288,7 +337,12 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
       c.fillStyle = "#5f6163"; c.fillRect(0, 0, 3, 2.4); c.fillStyle = "rgba(0,0,0,0.3)"; for (let y = 0.1; y < 2.4; y += 0.2) c.fillRect(0, y, 3, 0.07);
       c.fillStyle = "rgba(0,0,0,0.4)"; c.fillRect(0, 0, 0.08, 2.4);
     } },
-    paver: { w: 8, h: 8, paint: (c) => { c.fillStyle = "#b5b1a7"; c.fillRect(0, 0, 8, 8); c.fillStyle = "#a5a197"; for (let k = 0; k < 8; k++) { c.fillRect(k, 0, 0.05, 8); c.fillRect(0, k, 8, 0.05); } } },
+    // the terrace's pale pavers (also the feature stair and the marquee's top), 0.6 x 1.2 m, a few a shade different
+    paver: { w: 7.2, h: 7.2, paint: (c) => {
+      c.fillStyle = "#e2ded5"; c.fillRect(0, 0, 7.2, 7.2);
+      for (let i = 0; i < 72; i++) if (hash(i * 1.37) < 0.22) { c.fillStyle = hash(i * 2.9) < 0.5 ? "#d9d4ca" : "#e9e6de"; c.fillRect((i % 6) * 1.2, Math.floor(i / 6) * 0.6, 1.2, 0.6); }
+      c.fillStyle = "#cfcac0"; for (let k = 0; k < 7.2; k += 0.6) c.fillRect(0, k, 7.2, 0.04); for (let k = 0; k < 7.2; k += 1.2) c.fillRect(k, 0, 0.04, 7.2);
+    } },
     sedum: { w: 8, h: 8, paint: (c) => {
       c.fillStyle = "#668a4a"; c.fillRect(0, 0, 8, 8);
       for (let i = 0; i < 90; i++) { c.fillStyle = hash(i * 0.7) < 0.5 ? "#5f8546" : "#7a9d56"; c.beginPath(); c.arc(8 * hash(i * 0.31), 8 * hash(i * 0.53), 0.3 + 0.5 * hash(i * 0.77), 0, 7); c.fill(); }
@@ -314,9 +368,27 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
     gdeck: { w: 18.3, h: 2.7, px: [512, 64], paint: (c) => {         // the roof: two rows of stalls and the aisle between
       c.fillStyle = "#8f9193"; c.fillRect(0, 0, 18.3, 2.7); c.fillStyle = "#e8e8e6"; c.fillRect(0, 0, 5.5, 0.14); c.fillRect(12.8, 0, 5.5, 0.14);
     } },
-    // the ground: the public sidewalks' concrete and the lawns (the plazas reuse the terrace's pavers and planting)
-    walk: { w: 6, h: 6, paint: (c) => { c.fillStyle = "#c4c1b8"; c.fillRect(0, 0, 6, 6); c.fillStyle = "#b2afa6"; for (let k = 0; k < 6; k += 1.5) { c.fillRect(k, 0, 0.05, 6); c.fillRect(0, k, 6, 0.05); } } },
-    lawn: { w: 8, h: 8, paint: (c) => { c.fillStyle = "#7fa56a"; c.fillRect(0, 0, 8, 8); c.fillStyle = "rgba(255,255,255,0.05)"; for (let k = 0; k < 8; k += 2) c.fillRect(k, 0, 1, 8); } },
+    // the ground: light concrete for the public sidewalks (walk) and the project's plazas (plaza), lawns with soft
+    // mowing stripes, planting beds (mulch and shrubs), tree grates
+    walk: { w: 6, h: 6, paint: (c) => { c.fillStyle = "#e6e3dc"; c.fillRect(0, 0, 6, 6); c.fillStyle = "#d8d4cb"; for (let k = 0; k < 6; k += 1.5) { c.fillRect(k, 0, 0.05, 6); c.fillRect(0, k, 6, 0.05); } } },
+    plaza: { w: 8, h: 8, paint: (c) => {
+      c.fillStyle = "#dedad2"; c.fillRect(0, 0, 8, 8);
+      for (let i = 0; i < 16; i++) { c.fillStyle = `rgba(${hash(i * 4.1) < 0.5 ? "255,255,250" : "150,145,135"},${(0.03 + 0.05 * hash(i * 1.9)).toFixed(3)})`; c.fillRect((i % 4) * 2, Math.floor(i / 4) * 2, 2, 2); }
+      c.fillStyle = "#cdc9c0"; for (let k = 0; k < 8; k += 2) { c.fillRect(k, 0, 0.05, 8); c.fillRect(0, k, 8, 0.05); }
+    } },
+    lawn: { w: 8, h: 8, paint: (c) => {
+      c.fillStyle = "#86ad6c"; c.fillRect(0, 0, 8, 8);
+      for (let k = 0; k < 8; k += 4) { const g = c.createLinearGradient(k, 0, k + 2, 0); g.addColorStop(0, "rgba(60,90,40,0)"); g.addColorStop(0.5, "rgba(60,90,40,0.13)"); g.addColorStop(1, "rgba(60,90,40,0)"); c.fillStyle = g; c.fillRect(k, 0, 2, 8); }
+      for (let i = 0; i < 60; i++) { c.fillStyle = hash(i * 0.91) < 0.5 ? "rgba(140,175,105,0.25)" : "rgba(95,130,70,0.2)"; c.fillRect(8 * hash(i * 0.37), 8 * hash(i * 0.61), 0.5, 0.5); }
+    } },
+    bed: { w: 6, h: 6, paint: (c) => {
+      c.fillStyle = "#6e5a47"; c.fillRect(0, 0, 6, 6);
+      for (let i = 0; i < 70; i++) { c.fillStyle = ["#58803f", "#6a9148", "#7d8f4c", "#9a7fa6"][Math.floor(hash(i * 0.83) * 3.3)]; c.beginPath(); c.arc(6 * hash(i * 0.29), 6 * hash(i * 0.47), 0.25 + 0.35 * hash(i * 0.71), 0, 7); c.fill(); }
+    } },
+    grate: { w: 1.5, h: 1.5, px: [64, 64], paint: (c) => {
+      c.fillStyle = "#4a4b4c"; c.fillRect(0, 0, 1.5, 1.5); c.strokeStyle = "#2a2b2c"; c.lineWidth = 0.05;
+      for (let r = 0.2; r < 0.75; r += 0.12) { c.beginPath(); c.arc(0.75, 0.75, r, 0, 7); c.stroke(); }
+    } },
   };
   const tileTexture = (T) => {
     const [pw, ph] = T.px || [256, 256], cv = document.createElement("canvas");
@@ -430,7 +502,10 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
     sign("sign-uc-south", "UNITED CENTER", [UX - 31, UZ + 61.8], [UX + 31, UZ + 61.8], 29.4, 32.2, "#ada597", "#1f4fa3", lit(0, 1), 14);
     // the 2017 east addition: the glass atrium and the office building, with its penthouse
     const atrium = ll(UC_ATRIUM), office = ll(UC_OFFICE);
-    wall(atrium, 0, UC.atrium, "glass"); cap(atrium, UC.atrium, "ucflat");
+    // (the atrium's walls along the arena's east side and the office building's west side stand in those walls: left out,
+    // so no two share a plane)
+    const onWall = (p) => [...office, ...outline].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.05);
+    wall(atrium, 0, UC.atrium, (a, b) => (onWall(a) && onWall(b) ? null : "glass")); cap(atrium, UC.atrium, "ucflat");
     wall(office, 0, UC.office, "office"); cap(office, UC.office, "ucflat");
     box(-4377, -4365, -1896, -1844, UC.office, UC.penthouse, "ucflat", "ucflat", [0.9, 0.9, 0.9]);
   }
@@ -453,10 +528,7 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
      * loading dock, e: the main doors in the east recess). South elevation, scaled at 0.1176 m a pixel: the coiling
      * doors are the first and third bays from Damen Ave.
      */
-    const BASE = [[-4632.6, -1774.7, "f"], [-4614.8, -1775.0, "b"], [-4614.6, -1766.8, "b"], [-4609.0, -1767.0, "b"], [-4604.3, -1764.7, "b"],
-      [-4601.8, -1760.8, "b"], [-4601.7, -1755.9, "f"], [-4582.5, -1756.4, "r"], [-4538.5, -1757.4, "f"], [-4499.5, -1758.3, "f"], [-4498.7, -1722.9, "b"],
-      [-4507.8, -1722.7, "e"], [-4507.2, -1697.0, "b"], [-4498.4, -1697.3, "f"], [-4497.6, -1659.3, "f"], [-4527.9, -1658.6, "r"], [-4576.4, -1657.6, "f"],
-      [-4603.4, -1657.0, "d"], [-4613.4, -1656.8, "f"], [-4622.9, -1656.6, "d"], [-4629.9, -1656.4, "f"], [-4630.6, -1678.1, "b"], [-4631.6, -1726.4, "f"]];
+    const BASE = MH_BASE;
     const KEY = { f: "mhframe", b: "mhbrick", r: "mhribs", d: "mhdock", e: "mhentry" }, base = BASE.map(([x, z]) => [x, z]);
     wall(base, 0, MH.base, (a, b, i) => KEY[BASE[i][2]]);
     cap(base, MH.base, "paver");
@@ -494,14 +566,30 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
       face(side, [x0, zn], [x1, zn], y0, hn, lit(0, -1));
       face(side, [x0, zs], [x1, zs], y0, hs, lit(0, 1));
     };
-    // the terrace's planting along the north and west edges (and the south-west corner), and the pavilion on it
-    box(-4598, -4514, -1755.5, -1747, MH.base, MH.base + 0.35, "sedum", "sedum");
-    box(-4630.5, -4617.5, -1744, -1672, MH.base, MH.base + 0.35, "sedum", "sedum");
-    box(-4629.5, -4615, -1661.5, -1657.8, MH.base, MH.base + 0.35, "sedum", "sedum");
+    /*
+     * The terrace (assumed, after the landscape roof plan's "elevated park & plaza"): rows of low planters 0.9 m in from
+     * the guard along the north and west edges, 4 m long with 0.8 m gaps; a few small multi-stem trees in square
+     * planters; a bed at the south-west corner; and the pavilion. The guard's line slopes a little, so each planter is
+     * placed off it: zN(x) along the north edge, xW(z) along the west.
+     */
+    const zN = (x) => (x > -4614.8 ? -1755.9 - 0.0235 * (x + 4601.7) : -1774.7), xW = (z) => -4632.6 + 0.0207 * (z + 1774.7);
+    const PT = MH.base + 0.55;
+    const row = (a, b, at) => { const n = Math.floor((b - a + 0.8) / 4.8); for (let k = 0; k < n; k++) at(a + k * 4.8, a + k * 4.8 + 4); };
+    row(-4598.5, -4503, (x0, x1) => { const z = zN((x0 + x1) / 2) + 0.9; box(x0, x1, z, z + 1.1, MH.base, PT, "walk", "sedum"); });
+    row(-4628.5, -4617, (x0, x1) => box(x0, x1, -1773.8, -1772.7, MH.base, PT, "walk", "sedum"));
+    row(-1771, -1758.5, (z0, z1) => { const x = xW((z0 + z1) / 2) + 0.9; box(x, x + 1.1, z0, z1, MH.base, PT, "walk", "sedum"); });
+    row(-1745.5, -1660, (z0, z1) => { const x = xW((z0 + z1) / 2) + 0.9; box(x, x + 1.1, z0, z1, MH.base, PT, "walk", "sedum"); });
+    box(-4626, -4616, -1661.2, -1658.6, MH.base, MH.base + 0.4, "walk", "sedum");
+    for (const [x, z] of [[-4623.5, -1765], [-4622.5, -1732], [-4622.5, -1704], [-4622.5, -1678], [-4588, -1750], [-4562, -1750.5], [-4536, -1751]]) {
+      box(x - 1.1, x + 1.1, z - 1.1, z + 1.1, MH.base, MH.base + 0.7, "walk", "bed");
+      plant("multi", x, MH.base + 0.5, z, 0.85);
+    }
     box(-4629, -4619, -1756, -1747, MH.base, 11.6, "mhpanel", "mhroofm");
     // the landscape feature stair, up from the plaza on Monroe St to the terrace, rising to the west, with a bed beside it
-    for (let i = 0; i < 10; i++) box(-4601.7 + i * 1.9, -4601.7 + (i + 1) * 1.9, -1766.5, -1759.6, 0, MH.base * (10 - i) / 10, "paver", "paver");
-    for (let i = 0; i < 5; i++) box(-4601.7 + i * 3.8, -4601.7 + (i + 1) * 3.8, -1759.6, -1756.6, 0, MH.base * (5 - i) / 5 + 0.4, "walk", "sedum");
+    // (each step and bed runs 10 cm into the higher one west of it, so neighbours share no wall; the bed stops 10 cm short
+    // of the steps)
+    for (let i = 0; i < 10; i++) box(-4601.7 + i * 1.9 - (i ? 0.1 : 0), -4601.7 + (i + 1) * 1.9, -1766.5, -1759.6, 0, MH.base * (10 - i) / 10, "paver", "paver");
+    for (let i = 0; i < 5; i++) box(-4601.7 + i * 3.8 - (i ? 0.1 : 0), -4601.7 + (i + 1) * 3.8, -1759.5, -1756.6, 0, MH.base * (5 - i) / 5 + 0.4, "walk", "sedum");
     // the tier at the balcony level (39 ft) and its planted strip
     box(-4614, -4527.5, -1743.6, -1661.4, MH.base, MH.tier, "mhpanel", "mhroofm");
     box(-4612.5, -4603.5, -1740, -1665, MH.tier, MH.tier + 0.3, "sedum", "sedum");
@@ -527,7 +615,8 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
     for (let k = 0; k <= 6; k++) { zs.add(ZC - 24 - 17.1 * k / 6); zs.add(ZC + 24 + 17.1 * k / 6); }
     for (let d = -20; d <= 20; d += 4) zs.add(ZC + d);
     for (const z of [...zs].sort((a, b) => a - b)) frontProf.push([z, frontH(Math.abs(z - ZC))]);
-    prism(-4527.5, -4501, MH.base, frontProf, (i) => (Math.abs((frontProf[i][0] + frontProf[i + 1][0]) / 2 - ZC) > 24 ? "mhpanel" : "mhroofm"), "mhpanel",
+    // (its west end 10 cm inside the hall and the tier)
+    prism(-4527.6, -4501, MH.base, frontProf, (i) => (Math.abs((frontProf[i][0] + frontProf[i + 1][0]) / 2 - ZC) > 24 ? "mhpanel" : "mhroofm"), "mhpanel",
       (z, east) => (east && z > G[0] && z < G[1] ? 14.4 : MH.base));
     face("mhglass", [-4504, G[1]], [-4504, G[0]], MH.base, 14.4, lit(1, 0));
     face("mhpanel", [-4504, G[0]], [-4501, G[0]], MH.base, 14.4, lit(0, -1));
@@ -547,7 +636,7 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
 
   /* ---- 3. the West Garage ---- */
   {
-    const G = rect(-4666, -4578, -1916, -1813);
+    const G = rect(...WG_RECT);
     // shops on the south (the park and plaza) and the east (the arena); service doors on Damen Ave and Madison St
     wall(G, 0, WG.shop, (a, b, i) => (i === 1 || i === 2 ? "gshop" : "gwall"));
     wall(grow(G, 0.6), WG.shop, WG.band, "gband"); cap(grow(G, 0.6), WG.band, "gfascia");
@@ -567,7 +656,6 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
   {
     const Y = 0.06;                                                 // over the film's streets and lawns (0.02)
     const flat = (ring, key, y = Y) => cap(ring, y, key);
-    const planter = (x0, x1, z0, z1, top = "sedum", h = 0.45) => box(x0, x1, z0, z1, Y, Y + h, "walk", top);
     /*
      * The sidewalks (concrete), each from the film's curb to the buildings' line. The film's streets are narrower than
      * the real ones, so these are wider than the plan's (Damen Ave's is 10.5 m there, Adams St's 5.6 m).
@@ -585,41 +673,76 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
      * garage and the Music Hall; the Monroe St corridor along the arena's south side to Honore St; the walk east of the
      * Music Hall; the forecourts of the atrium on Madison St and south of it (the notch is OpenStreetMap's lawn).
      */
-    flat(rect(-4578, -4551, -1915, -1800), "paver");
-    flat(rect(-4666, -4578, -1813, -1775), "paver");
-    flat(rect(-4614.8, -4578, -1775, -1756), "paver");
-    flat(rect(-4578, -4500, -1800, -1757.5), "paver");
-    flat([[-4500, -1800], [-4393, -1800], [-4393, -1792.2], [-4388, -1792.2], [-4388, -1775], [-4500, -1775]], "paver");
-    flat(rect(-4500, -4460, -1775, -1660), "paver");
-    flat(rect(-4508.5, -4500, -1723.5, -1696.5), "paver");          // (the recess in the Music Hall's east wall)
-    flat(rect(-4421, -4382, -1915, -1893), "paver");
-    flat([[-4412, -1830], [-4348, -1830], [-4348, -1801], [-4375, -1801], [-4376, -1818], [-4393, -1801], [-4393, -1800], [-4412, -1800]], "paver");
-    // the West Park, between Damen Ave's sidewalk and the Music Hall: a walk along the hall, four lawns (schematic)
-    flat(rect(-4666, -4629, -1775, -1660), "paver");
-    for (const [z0, z1] of [[-1771.5, -1748], [-1744, -1720], [-1716, -1692], [-1688, -1664]]) planter(-4663.5, -4640.5, z0, z1, "lawn", 0.15);
-    // planters: south of the garage, north of the Music Hall, down the walk beside the arena, east of the Music Hall
-    for (const [x0, x1] of [[-4662, -4648], [-4645, -4636], [-4632, -4618], [-4614, -4600], [-4596, -4582]]) planter(x0, x1, -1810.5, -1801);
-    for (const [x0, x1] of [[-4574, -4560], [-4556, -4542], [-4538, -4524], [-4520, -4506]]) planter(x0, x1, -1778, -1766);
-    for (const [z0, z1] of [[-1908, -1892], [-1884, -1868], [-1860, -1844], [-1836, -1820]]) planter(-4573.5, -4570.5, z0, z1);
-    planter(-4497.5, -4494.5, -1771, -1727); planter(-4497.5, -4494.5, -1693, -1663);
-    for (const x0 of [-4490, -4481, -4472]) planter(x0, x0 + 3, -1711, -1664);   // (the plan's grove of trees in the paving, as three beds)
     /*
-     * Planting strips along a curb, between it and the sidewalk: `line` runs with the sidewalk on its left, each strip
-     * `len` long and `gap` from the next, from o0 to o1 metres in from the curb.
+     * The project's own paving (light concrete, only where the September 2026 plans show walks and plazas): the walk
+     * between the garage and the arena; the walk in front of the garage's shops and the plaza east of the park between
+     * the garage and the Music Hall; the Monroe St corridor along the arena's south side to Honore St; the walk east of
+     * the Music Hall; the forecourts of the atrium on Madison St and south of it (the notch is OpenStreetMap's lawn).
+     * The rest of the old lots is left undrawn, so the map's own ground shows.
      */
-    const parkway = (line, o0 = 0.7, o1 = 2.5, len = 14, gap = 5) => {
+    flat(rect(-4578, -4551, -1915, -1800), "plaza");
+    flat(rect(-4666, -4578, -1813, -1805), "plaza");
+    flat(rect(-4624, -4578, -1805, -1775), "plaza");
+    flat(rect(-4614.8, -4578, -1775, -1756), "plaza");
+    flat(rect(-4578, -4500, -1800, -1757.5), "plaza");
+    flat([[-4500, -1800], [-4393, -1800], [-4393, -1792.2], [-4388, -1792.2], [-4388, -1775], [-4500, -1775]], "plaza");
+    flat(rect(-4500, -4460, -1775, -1660), "plaza");
+    flat(rect(-4508.5, -4500, -1723.5, -1696.5), "plaza");          // (the recess in the Music Hall's east wall)
+    flat(rect(-4421, -4382, -1915, -1893), "plaza");
+    flat([[-4412, -1830], [-4348, -1830], [-4348, -1801], [-4375, -1801], [-4376, -1818], [-4393, -1801], [-4393, -1800], [-4412, -1800]], "plaza");
+    /*
+     * Landscape (ASSUMED where the plans show none; laid out to the plan's parts): the West Park between Damen Ave's
+     * sidewalk and the Music Hall, a walk along the hall and two cross walks between three lawns, with beds and clusters
+     * of shade trees; the park between the garage and the Music Hall, a lawn with a bed and a cluster of trees.
+     */
+    const bed = (x0, x1, z0, z1, h = 0.35) => box(x0, x1, z0, z1, Y, Y + h, "plaza", "bed");
+    flat(rect(-4637, -4631, -1775, -1660), "plaza");
+    flat(rect(-4666, -4637, -1746, -1742), "plaza"); flat(rect(-4666, -4637, -1692, -1688), "plaza");
+    const LAWNS = [[-4666, -4637, -1775, -1746], [-4666, -4637, -1742, -1692], [-4666, -4637, -1688, -1660], [-4666, -4624, -1805, -1775]];
+    for (const [x0, x1, z0, z1] of LAWNS) flat(rect(x0, x1, z0, z1), "lawn");
+    bed(-4663, -4655, -1771, -1764); bed(-4650, -4640, -1722, -1713); bed(-4664, -4654, -1684, -1677); bed(-4641, -4634, -1801, -1794);
+    // shade trees in clusters on the lawns: a jittered 8.5 m grid, a cell kept where a coarse seeded field says so
+    LAWNS.forEach(([x0, x1, z0, z1], j) => {
+      for (let x = x0 + 4; x < x1 - 3; x += 7) for (let z = z0 + 4; z < z1 - 3; z += 7) {
+        const s = x * 0.13 + z * 0.71 + j * 17;
+        if (hash(Math.floor((x - x0) / 14) * 3.1 + Math.floor((z - z0) / 14) * 7.7 + j) < 0.35 && hash(s) < 0.8) continue;
+        if (hash(s * 1.3) < 0.12) continue;
+        plant(hash(s * 2.1) < 0.72 ? "round" : "upright", x + (hash(s * 3.3) - 0.5) * 2.5, Y, z + (hash(s * 4.7) - 0.5) * 2.5, 1.0 + 0.4 * hash(s * 5.9));
+      }
+    });
+    // planting beds: north of the Music Hall, down the walk beside the arena, beside and east of the Music Hall (the
+    // plan's grove, its trees on the three beds)
+    for (const [x0, x1] of [[-4574, -4560], [-4556, -4542], [-4538, -4524], [-4520, -4506]]) bed(x0, x1, -1772, -1765);
+    for (const [z0, z1] of [[-1908, -1892], [-1884, -1868], [-1860, -1844], [-1836, -1820]]) bed(-4573.5, -4570.5, z0, z1);
+    bed(-4497.5, -4494.5, -1771, -1727); bed(-4497.5, -4494.5, -1693, -1663);
+    for (const x0 of [-4490, -4481, -4472]) {
+      bed(x0, x0 + 3, -1711, -1664);
+      for (let z = -1706.5; z < -1666; z += 9.5) plant(hash(x0 + z) < 0.5 ? "multi" : "round", x0 + 1.5, Y + 0.25, z, 0.75 + 0.25 * hash(z * 0.3 + x0));
+    }
+    // trees in grates: the walk in front of the garage's shops, and a row down the Monroe St corridor
+    const grate = (x, z) => box(x - 0.75, x + 0.75, z - 0.75, z + 0.75, Y, Y + 0.08, "grate", "grate");
+    const treeInGrate = (x, z, kind, s) => { grate(x, z); plant(kind, x, Y, z, s); };
+    for (let x = -4660; x < -4582; x += 9.5) treeInGrate(x, -1808.2, "upright", 0.8 + 0.2 * hash(x));
+    for (let x = -4572; x < -4398; x += 9) treeInGrate(x, -1783, "round", 0.85 + 0.25 * hash(x * 0.7));
+    /*
+     * Street trees in grates along the curbs, 9 m apart (ASSUMED: the plan's street trees, without their exact places),
+     * a mix of round and upright crowns: `line` runs with the sidewalk on its left, the trees `o` metres in from the curb.
+     */
+    const streetTrees = (line, o = 1.6, step = 9) => {
       for (let i = 0; i + 1 < line.length; i++) {
         const [ax, az] = line[i], [bx, bz] = line[i + 1], L = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / L, uz = (bz - az) / L;
-        const n = Math.floor((L - gap) / (len + gap)), lead = (L - n * len - (n - 1) * gap) / 2;
-        const P = (s, o) => [ax + ux * s + uz * o, az + uz * s - ux * o];
-        for (let k = 0; k < n; k++) { const s = lead + k * (len + gap); flat([P(s, o0), P(s + len, o0), P(s + len, o1), P(s, o1)], "lawn", Y + 0.03); }
+        const n = Math.max(1, Math.floor(L / step)), lead = (L - (n - 1) * step) / 2;
+        for (let k = 0; k < n; k++) {
+          const s = lead + k * step, x = ax + ux * s + uz * o, z = az + uz * s - ux * o, h = hash(x * 0.17 + z * 0.29);
+          treeInGrate(x, z, h < 0.62 ? "round" : "upright", 0.95 + 0.3 * hash(h * 91));
+        }
       }
     };
-    parkway([[-4684, -1914], [-4684, -1830]]);                      // Damen Ave, north and south of the Monroe St corridor
-    parkway([[-4680.2, -1771], [-4679.4, -1722], [-4678.2, -1667]]);
-    parkway([[-4296, -1929.8], [-4326, -1929], [-4450, -1926], [-4534, -1925], [-4648, -1922], [-4674, -1922]]);   // Madison St
-    parkway([[-4668, -1645], [-4575, -1646.2], [-4482, -1648.2], [-4392, -1650.1]]);   // Adams St
-    parkway([[-4286.2, -1800], [-4287, -1859], [-4289, -1920]]);    // Wood St
+    streetTrees([[-4684, -1914], [-4684, -1830]]);                  // Damen Ave, north and south of the Monroe St corridor
+    streetTrees([[-4680.2, -1771], [-4679.4, -1722], [-4678.2, -1667]]);
+    streetTrees([[-4296, -1929.8], [-4326, -1929], [-4450, -1926], [-4534, -1925], [-4648, -1922], [-4674, -1922]]);   // Madison St
+    streetTrees([[-4668, -1645], [-4575, -1646.2], [-4482, -1648.2], [-4392, -1650.1]]);   // Adams St
+    streetTrees([[-4289, -1920], [-4287, -1859], [-4286.2, -1800]], 1.3);   // Wood St
   }
 
   for (const [k, g] of Object.entries(acc)) {
@@ -630,6 +753,72 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN }) {
     const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, map: tileTexture(TILES[k]), side: THREE.DoubleSide }));
     mesh.name = k;
     group.add(mesh);
+  }
+
+  /*
+   * The trees (ASSUMED species looks): a round crown, an upright one and a multi-stem one, each a trunk mesh and a
+   * crown mesh of instances (under 80 triangles a crown), shaded toward the sun in their vertex colours; each instance
+   * turned, sized and tinted from a seed.
+   */
+  if (trees) {
+    const blob = (P, C, [cx, cy, cz, rx, ry, seg, rings], seed) => {
+      const pt = (i, j) => {                                       // ring i (0 the top pole .. rings the bottom), step j
+        const th = Math.PI * i / rings, ph = 2 * Math.PI * (j % seg) / seg + (i % 2) * Math.PI / seg;
+        const r = i === 0 || i === rings ? 1 : 0.9 + 0.2 * hash(seed + i * 13.1 + (j % seg) * 3.7);
+        return [Math.sin(th) * Math.cos(ph) * r, Math.cos(th) * r, Math.sin(th) * Math.sin(ph) * r];
+      };
+      const v = (n) => {
+        P.push(cx + n[0] * rx, cy + n[1] * ry, cz + n[2] * rx);
+        const s = Math.min(1.15, 0.6 + 0.42 * Math.max(0, n[0] * SUN.x + n[1] * SUN.y + n[2] * SUN.z) + 0.12 * n[1]);
+        C.push(s, s, s);
+      };
+      for (let i = 0; i < rings; i++) for (let j = 0; j < seg; j++) {
+        const a = pt(i, j), b = pt(i, j + 1), c = pt(i + 1, j), d = pt(i + 1, j + 1);
+        if (i > 0) { v(a); v(b); v(c); }
+        if (i < rings - 1) { v(b); v(d); v(c); }
+      }
+    };
+    const stem = (P, C, [x0, z0], [x1, y1, z1], r) => {            // a five-sided stem from the ground (sunk 0.3 m) to y1
+      for (let j = 0; j < 5; j++) {
+        const a = 2 * Math.PI * j / 5, b = 2 * Math.PI * (j + 1) / 5, s = lit(Math.cos((a + b) / 2), Math.sin((a + b) / 2));
+        const q = [[x0 + r * Math.cos(a), -0.3, z0 + r * Math.sin(a)], [x0 + r * Math.cos(b), -0.3, z0 + r * Math.sin(b)],
+          [x1 + 0.6 * r * Math.cos(b), y1, z1 + 0.6 * r * Math.sin(b)], [x1 + 0.6 * r * Math.cos(a), y1, z1 + 0.6 * r * Math.sin(a)]];
+        for (const n of [0, 2, 1, 0, 3, 2]) { P.push(...q[n]); C.push(s, s, s); }
+      }
+    };
+    const KINDS = {
+      round: { crowns: [[0, 4.4, 0, 2.6, 2.2, 8, 5]], stems: [[[0, 0], [0, 3.4, 0], 0.17]], tints: ["#4f7a3a", "#5c8a42", "#678f45"] },
+      upright: { crowns: [[0, 5.0, 0, 1.6, 3.3, 8, 5]], stems: [[[0, 0], [0, 3.0, 0], 0.15]], tints: ["#55803c", "#4a7034", "#5f8a3f"] },
+      multi: { crowns: [[0.9, 3.5, 0, 1.5, 1.3, 6, 3], [-0.5, 3.8, 0.8, 1.4, 1.2, 6, 3], [-0.4, 3.3, -0.9, 1.3, 1.2, 6, 3]],
+        stems: [[[0.15, 0], [0.7, 3.0, 0], 0.08], [[-0.1, 0.1], [-0.4, 3.3, 0.6], 0.08], [[-0.1, -0.1], [-0.3, 2.9, -0.7], 0.08]],
+        tints: ["#6f9a4c", "#7fa452", "#86a04a"] },
+    };
+    const crownMat = new THREE.MeshBasicMaterial({ vertexColors: true }), barkMat = new THREE.MeshBasicMaterial({ vertexColors: true, color: "#5e4e40" });
+    const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), up = new THREE.Vector3(0, 1, 0), col = new THREE.Color(), tmp = new THREE.Color();
+    for (const [kind, K] of Object.entries(KINDS)) {
+      const list = TREES[kind];
+      if (!list.length) continue;
+      const parts = [["crown", crownMat], ["trunk", barkMat]].map(([part, mat]) => {
+        const P = [], C = [];
+        if (part === "crown") K.crowns.forEach((c, i) => blob(P, C, c, i * 7.7 + kind.length));
+        else K.stems.forEach(([a, b, r]) => stem(P, C, a, b, r));
+        const geo = new THREE.BufferGeometry();
+        geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3));
+        geo.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
+        const im = new THREE.InstancedMesh(geo, mat, list.length);
+        im.name = `trees-${kind}-${part}`;
+        group.add(im);
+        return im;
+      });
+      list.forEach(([x, y, z, s], i) => {
+        const h = hash(x * 0.37 + z * 0.53), hs = 0.88 + 0.24 * hash(h * 37.1);
+        m4.compose(new THREE.Vector3(x, y, z), q.setFromAxisAngle(up, 2 * Math.PI * h), new THREE.Vector3(s, s * hs, s));
+        parts[0].setMatrixAt(i, m4); parts[1].setMatrixAt(i, m4);
+        const t = hash(h * 53.9) * (K.tints.length - 1), k = Math.floor(t);
+        col.set(K.tints[k]).lerp(tmp.set(K.tints[Math.min(k + 1, K.tints.length - 1)]), t - k);
+        parts[0].setColorAt(i, col);
+      });
+    }
   }
   group.userData.site = project1901Site(origin);
   group.userData.phases = PROJECT_1901_PHASES;

@@ -27,3 +27,10 @@
   OSM rings overlap their neighbours by 1-1.5 m, so facades run into each other. Kit fix to make: trim each facade run
   where the wall line lies inside another building's ring (exact end, not per metre). Not fixed or re-linted (time).
 - GLB: previews/michigan-avenue/michigan-avenue-run3.glb/.json; stills run3-01..05.
+
+### Michigan Avenue flicker pass 2 (2026-12-13, droplet)
+- Kit rules in buildPart: one owner per wall stretch (where a wall lies inside a taller part's ring, or an as-tall
+  earlier one, it's cut exactly at that ring and its ends count as party ends); corner blocks reach 0.5 m into the
+  building (their inner faces met band/spandrel back planes within 5 mm); no bands on runs whose end piers meet;
+  mullions start 15 cm above the ground storey. 153,305 triangles, 19 materials. GLB michigan-avenue-flicker-pass2.
+- refs/michigan-avenue/pair-detail.mjs prints the boxes behind each pair from flicker-diag.mjs.
