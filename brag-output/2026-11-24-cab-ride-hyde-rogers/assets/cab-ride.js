@@ -1487,7 +1487,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildFoundryPark({ THREE, origin: city.origin }));            // (assets/foundry-park.js)
     scene.add(buildCortlandStreetBridge({ THREE, origin: city.origin }));   // (assets/cortland-street-bridge.js: lowered, over the river at -2.44)
     scene.add(buildClybournStationHouse({ THREE, origin: city.origin }));   // (assets/clybourn-station-house.js: the station house, the UP-NW past UPNW_END, the viaducts)
-    scene.add(buildDivisionOrleans({ THREE, origin: city.origin, walkthrough: new URLSearchParams(location.search).has("walkthrough") }));   // (assets/division-orleans.js: a Brown Line station and tower, our design; seen in the hero 360 view; ?walkthrough adds the people of its walkthrough video, brag-output/2026-12-11-division-orleans)
+    scene.add(buildDivisionOrleans({ THREE, origin: city.origin, walkthrough: typeof location !== "undefined" && new URLSearchParams(location.search).has("walkthrough") }));   // (assets/division-orleans.js: a Brown Line station and tower, our design; seen in the hero 360 view; ?walkthrough adds the people of its walkthrough video, brag-output/2026-12-11-division-orleans)
     scene.add(buildDivisionOrleansArea({ THREE, origin: city.origin, film: true }));   // (assets/division-orleans-area.js: the buildings round it, Onni's towers, the Jewel-Osco and its lot)
     scene.add(buildSoldierField({ THREE, origin: city.origin }));           // (assets/soldier-field.js)
     scene.add(buildWillisTower({ THREE, origin: city.origin }));            // (assets/willis-tower.js)
@@ -4548,7 +4548,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
      either side (McCormick Place to 18th, and out of Clybourn). The stops are
      the exception (see DWELL). */
   const SPEEDUP = 4, SPEEDUP_ENDS = 8;
-  // Each stop is 60 seconds on the clock but DWELL on screen at the stops shown in full (FULL_STOPS) and DWELL_SHORT
+  // Each stop is DWELL_REAL (60 s) or 30 s on the clock (realDwellOf) but DWELL on screen at the stops shown in full (FULL_STOPS) and DWELL_SHORT
   // at the rest: partway through, the film dissolves over XFADE (XFADE_SHORT) seconds to the end of the stop (the clock
   // running on through what is skipped), by when the people waiting have boarded and those getting off are on their way out.
   const DWELL = 6, DWELL_SHORT = 3, DWELL_REAL = 60, XFADE = 2.2, XFADE_SHORT = 1.2;
@@ -4558,8 +4558,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // "This is 59th" and then the welcome (tools/place-audio.mjs) before the doors close.
   const OPEN_STAND = 2.5, HANDOFF = 2.0, FIRST_DWELL = 10.0;
   const dwellOf = (S) => (S === S63 ? OPEN_STAND : S === FIRST ? FIRST_DWELL : FULL_STOPS.includes(S) ? DWELL : DWELL_SHORT), xfadeOf = (S) => (FULL_STOPS.includes(S) ? XFADE : XFADE_SHORT);
-  // what a stop takes on the clock: DWELL_REAL, but 30 s north of Clybourn (Steven, 2026-11-27), Howard/Clark too
-  const realDwellOf = (S) => (NORTH_STOPS.includes(S) || S === HC ? 30 : DWELL_REAL);
+  // what a stop takes on the clock: 30 s north of Clybourn (Steven, 2026-11-27), Howard/Clark too, and on the Metra
+  // Electric, 63rd through 18th (Steven, 2026-12-09: "some South Side stations still dwell 60 s; tighten them to 30 s");
+  // DWELL_REAL (60 s) in the tunnel and on to Clybourn
+  const SHORT_DWELL = new Set([S63, ...SOUTH_STOPS, M18, ...NORTH_STOPS, HC]);
+  const realDwellOf = (S) => (SHORT_DWELL.has(S) ? 30 : DWELL_REAL);
   // The train (assumed: a 4-car FLIRT; typical figures, not from a data sheet). SI units.
   // top: 79 mph, the most Metra's lines allow (the FLIRT itself could do 160 km/h)
   const TRAIN = { mass: 145e3 * 1.06, effort: 200e3, power: 2.6e6, accel: 1.2, brake: 1.0, top: 79 / 2.23694, length: 75 };

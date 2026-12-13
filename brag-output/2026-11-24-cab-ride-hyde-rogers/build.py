@@ -73,12 +73,12 @@ STOPS = [
     ("Randolph and Clinton", "Transfer to Green and Pink Line trains, and the A, C, and E lines.", "left"),
     ("Chicago and Halsted", "", "left"),
     ("Division and Elston", "", "left"),
-    ("Clybourn", "Transfer to the A and C lines.", "left"),
+    ("Clybourn", "Transfer to X2 and X3 trains, and the A and C lines.", "left"),
     ("Addison and Lincoln", "Transfer to Brown Line trains.", "left"),
     ("Ravenswood", "", "left"),
     ("Peterson and Ridge", "", "left"),
     ("Rogers Park", "", "left"),
-    ("Howard and Clark", "", "left"),     # the film's last stop (assets/cab-ride.js, HC)
+    ("Howard and Clark", "Transfer to Red, Purple, and Yellow Line trains.", "left"),     # the film's last stop (assets/cab-ride.js, HC)
 ]
 # File name (in assets/audio, without .m4a) -> what is said.
 # next1..next20 play on the approach to each stop, this1..this20 once the doors open (only at the stops shown in full,
