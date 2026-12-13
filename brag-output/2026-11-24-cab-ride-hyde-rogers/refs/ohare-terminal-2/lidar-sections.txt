@@ -1,0 +1,20 @@
+Terminal 2 roof sections from lidar-grid.csv (2022 Cook County LiDAR, ISGS DSM_2022 and DTM_2022, 5 m grid, 10,088
+points), by lidar-analyse.py. Values are DSM in metres above 197.7 m NAVD88 (the landside curb); subtract 1.3 for the
+model's y (y = 0 is the apron, 199.0 m).
+
+Per OSM way (roof = DSM median of grid points more than 2.5 m inside; ground = DTM median 6-25 m outside):
+  163500141 Terminal 2 headhouse   n 428  roof 13.6 (p10 12.8, p90 18.4)  ground 197.81
+  163500105 E/F link and junction  n 325  roof  9.4 (p10  9.3, p90 13.6)  ground 199.02
+  163500104 Concourse E            n  77  roof  9.4 (p10  9.3, p90 13.3)  ground 199.04
+  163500106 Concourse F            n  87  roof  9.4 (p10  9.3, p90 13.4)  ground 199.02
+
+Headhouse across (n from the landside wall into the building, at 15 m steps along it; every row alike):
+  n -25..-10  5.2   the upper departures roadway deck (not drawn)
+  n -10..0   12.2-12.5  the canopy over the departures curb
+  n  0..20   13.6   main roof
+  n 20..35   18.3   the central monitor (clerestory), from a = 5 to a = 225 m
+  n 35..50   13.6   main roof; the airside wall at n = 50, then the apron at 0.1-0.2 (197.8-197.9 at the wall)
+Concourse F across (3 m bands): 9.3-9.4 wall to wall over 20 m, with 13.3 spots on the centre line (rooftop units).
+Concourse E across: 9.4 with a centre band of 11.3-11.4 about 6 m wide (the spine), and 13.0-13.4 spots.
+Junction: 13.3-13.6 over a band about 20-25 m deep along its south-west (apron) side; 17-21 at the Concourse E/F
+  control tower (OSM 1027319923, not drawn).

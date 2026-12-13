@@ -1,0 +1,37 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><title>ohare-terminal-2 views</title></head>
+<body style="margin:0;background:#c4d3e0">
+<canvas id="c" width="1400" height="788"></canvas>
+<script type="module">
+// tools/model-views.html for this model on the droplet (lights and sky as there), plus a GLB export.
+// Adapted from refs/ohare-global-terminal/views.html.
+import * as THREE from "../../assets/vendor/three.module.js";
+import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
+const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
+let built = null;
+window.build = async (opts) => {
+  const mod = await import(`../../assets/ohare-terminal-2.js?t=${Date.now()}`);
+  const obj = mod.buildOhareTerminal2({ THREE, origin: mod.OHARE_TERMINAL_2_CENTRE, ...opts });
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
+  scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5));
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(300, 500, 300); scene.add(sun);
+  const ground = new THREE.Mesh(new THREE.PlaneGeometry(8000, 8000), new THREE.MeshLambertMaterial({ color: 0x9a9c98 }));
+  ground.rotation.x = -Math.PI / 2; ground.position.y = -0.05; scene.add(ground);
+  scene.add(obj);
+  built = { scene, obj };
+  return obj.userData.counts;
+};
+window.view = (v) => {
+  const cam = new THREE.PerspectiveCamera(v.fov || 40, 1400 / 788, 1, 9000);
+  cam.position.set(...v.cam); cam.lookAt(...v.look);
+  renderer.render(built.scene, cam);
+  return renderer.domElement.toDataURL("image/png");
+};
+window.exportGLB = async () => {
+  const glb = await new GLTFExporter().parseAsync(built.obj, { binary: true });
+  let s = ""; const b = new Uint8Array(glb); for (let i = 0; i < b.length; i += 0x8000) s += String.fromCharCode(...b.subarray(i, i + 0x8000));
+  return btoa(s);
+};
+window.ready = true;
+</script></body></html>

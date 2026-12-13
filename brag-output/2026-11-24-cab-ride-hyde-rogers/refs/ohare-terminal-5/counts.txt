@@ -1,0 +1,3 @@
+7,698 triangles (259 instances: 25 jet bridges in two InstancedMeshes, 146 hall mullion fins, 63 rooftop units),
+ * 10 materials, 4 canvas textures (256 px). Lint: `node tools/scene-lint.mjs --query devmap-models=ohare-terminal-5
+ * --station ohare-terminal-5` (no issues).
