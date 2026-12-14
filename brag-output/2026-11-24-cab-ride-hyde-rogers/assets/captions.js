@@ -221,88 +221,88 @@ export default [
   "text": "Doors open on the left."
  },
  {
-  "start": 257.65,
-  "end": 259.04,
+  "start": 257.68,
+  "end": 259.07,
   "text": "This is a walkthrough train."
  },
  {
-  "start": 259.09,
-  "end": 261.8,
+  "start": 259.12,
+  "end": 261.83,
   "text": "Please make use of all available space."
  },
  {
-  "start": 266.92,
-  "end": 268.77,
+  "start": 266.98,
+  "end": 268.83,
   "text": "Next stop, Addison and Lincoln."
  },
  {
-  "start": 268.82,
-  "end": 270.61,
+  "start": 268.88,
+  "end": 270.67,
   "text": "Transfer to Brown Line trains."
  },
  {
-  "start": 270.66,
-  "end": 272.77,
+  "start": 270.72,
+  "end": 272.83,
   "text": "Doors open on the left."
  },
  {
-  "start": 285.16,
-  "end": 286.55,
+  "start": 285.21,
+  "end": 286.61,
   "text": "Next stop, Ravenswood."
  },
  {
-  "start": 286.6,
-  "end": 288.81,
+  "start": 286.66,
+  "end": 288.86,
   "text": "Doors open on the left."
  },
  {
-  "start": 301.12,
-  "end": 302.96,
+  "start": 301.17,
+  "end": 303.02,
   "text": "Next stop, Peterson and Ridge."
  },
  {
-  "start": 303.01,
-  "end": 305.17,
+  "start": 303.07,
+  "end": 305.22,
   "text": "Doors open on the left."
  },
  {
-  "start": 315.65,
-  "end": 317.17,
+  "start": 315.7,
+  "end": 317.23,
   "text": "Next stop, Rogers Park."
  },
  {
-  "start": 317.22,
-  "end": 319.5,
+  "start": 317.28,
+  "end": 319.55,
   "text": "Doors open on the left."
  },
  {
-  "start": 321.15,
-  "end": 323.1,
+  "start": 321.2,
+  "end": 323.15,
   "text": "This is Rogers Park."
  },
  {
-  "start": 323.15,
-  "end": 325.15,
+  "start": 323.2,
+  "end": 325.2,
   "text": "Doors closing."
  },
  {
-  "start": 327.47,
-  "end": 329.25,
+  "start": 327.53,
+  "end": 329.3,
   "text": "Next stop, Howard and Clark."
  },
  {
-  "start": 329.3,
-  "end": 332.37,
+  "start": 329.35,
+  "end": 332.43,
   "text": "Transfer to Red, Purple, and Yellow Line trains."
  },
  {
-  "start": 332.42,
-  "end": 334.62,
+  "start": 332.48,
+  "end": 334.68,
   "text": "Doors open on the left."
  },
  {
-  "start": 335.27,
-  "end": 337.27,
+  "start": 335.33,
+  "end": 337.33,
   "text": "This is Howard and Clark."
  }
 ];

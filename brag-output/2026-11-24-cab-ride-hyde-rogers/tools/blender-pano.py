@@ -60,6 +60,7 @@ opt = lambda k, d: type(d)(argv[argv.index(k) + 1]) if k in argv else d
 SIZE, SAMPLES, CPU = opt("--size", 2048), opt("--samples", 128), "--cpu" in argv
 ONLY = opt("--only", "") or opt("--faces", "")            # e.g. --only front,top: just these faces (for tests)
 PEOPLE_GLB = opt("--people", "")                          # the people (PEOPLE above), from tools/people-lineup.mjs --glb
+MASK = "--mask" in argv                                   # just the sky mask: alpha only, quick (for tools/cloud-faces.mjs)
 PLAIN = "--plain" in argv                                 # the first version: no aged concrete, no bins, no grading
 os.makedirs(out, exist_ok=True)
 meta = json.load(open(sidecar))
@@ -592,6 +593,34 @@ final = mixc(cb.outputs["Image"], (0, 0, 0, 1), 1.0, "ADD")
 add = final.node; CL.new(grain, add.inputs["B"])       # (a grey of value `grain` added to every channel)
 CL.new(final, gout.inputs[0])
 
+# ---- one-sided surfaces, as WebGL draws them ----
+# The film's one-sided materials (three's FrontSide, glTF's doubleSided false) are drawn from the front only: WebGL
+# culls back faces. Blender's backface culling is viewport-only, so Cycles drew them from behind too, and a sign made
+# of two one-sided planes back to back (twoSided() in assets/cab-ride.js) read both ways at once, its text over its own
+# mirror image (Steven, 2026-12-13, the Chicago/Halsted name signs). So every material the importer marked for culling
+# turns into a Transparent BSDF on its back faces (Geometry > Backfacing), for camera and light rays alike.
+def cull_backfaces(m):
+    if not (m.use_nodes and getattr(m, "use_backface_culling", False)): return False
+    N, L = m.node_tree.nodes, m.node_tree.links
+    out = next((n for n in N if n.type == "OUTPUT_MATERIAL" and n.is_active_output), None)
+    if not out or not out.inputs["Surface"].is_linked: return False
+    src = out.inputs["Surface"].links[0].from_socket
+    geo, see, mix = N.new("ShaderNodeNewGeometry"), N.new("ShaderNodeBsdfTransparent"), N.new("ShaderNodeMixShader")
+    L.new(geo.outputs["Backfacing"], mix.inputs["Fac"])
+    L.new(src, mix.inputs[1]); L.new(see.outputs["BSDF"], mix.inputs[2])
+    L.new(mix.outputs["Shader"], out.inputs["Surface"])
+    return True
+print("one-sided materials:", sum(cull_backfaces(m) for m in bpy.data.materials))
+
+# ---- --mask: the same scene and cameras, but only where the sky shows (the alpha; nothing lit, no compositor, a few
+# samples), for laying the clouds into finished faces (tools/cloud-faces.mjs) without a new full render. Transparent
+# surfaces (the one-sided materials' backs, cut-out textures) still let the sky through, as in the full render.
+if MASK:
+    cy.samples = opt("--samples", 16); cy.use_adaptive_sampling = False; cy.use_denoising = False
+    cy.max_bounces = cy.diffuse_bounces = cy.glossy_bounces = cy.transmission_bounces = 0
+    scene.render.use_compositing = False
+    for o in bpy.data.objects:
+        if o.type == "LIGHT": o.hide_render = True
 # ---- the six cameras, as cubemap.mjs's FACES ----
 cam_pos = tb(meta["camera"])
 cd = bpy.data.cameras.new("face"); cd.type = "PERSP"; cd.angle = math.pi / 2; cd.sensor_fit = "HORIZONTAL"

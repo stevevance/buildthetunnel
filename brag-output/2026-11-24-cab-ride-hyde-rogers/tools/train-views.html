@@ -28,7 +28,7 @@ const viewsFor = (L, MID = -L / 2) => ({
   // the train in four quarters, side on (for the double-decker, one car each: B, G, F, A)
   ...Object.fromEntries([1, 2, 3, 4].map((i) => { const z = -L * (i - 0.5) / 4; return [`q${i}`, [[-48, 2.4, z], [0, 2.4, z], 20]]; })),
 });
-window.views = (names, lit, bemu, kiss) => {
+window.views = (names, lit, bemu, kiss, pan = 1) => {
   const L = kiss ? KISS_LENGTH : TRAIN_LENGTH, MID = -L / 2, VIEWS = viewsFor(L);
   const scene = new THREE.Scene();
   scene.background = new THREE.Color(lit ? 0x05080a : 0xc4d3e0);
@@ -47,6 +47,7 @@ window.views = (names, lit, bemu, kiss) => {
   }
   const train = kiss ? buildKiss({ THREE, lit, layout: true, sign: "X1 South Chicago" })
     : buildCrossTowner({ THREE, lit, layout: true, sign: "X1 Highland Park", ...(bemu ? { consist: BEMU_CONSIST } : {}) });
+  for (const p of train.userData.pans || []) p.raise(pan);           // (--pan r: the pantographs raised r, 0 down, 1 up)
   scene.add(train);
   const cam = new THREE.PerspectiveCamera(40, 16 / 9, 0.1, 2000);
   return names.map((n) => {

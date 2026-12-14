@@ -35,6 +35,8 @@
 import { ME_LINE, JOIN_SIGMA, ME_SIDES, UPN_LINE, BROWN_LINE, BROWN_ADDISON } from "./tracks.js";
 import { buildRiverBridge } from "./webster-bridge.js";
 import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "./crosstowner-train.js";
+import { BEMU_CONSIST } from "./flirt-powerpack.js";
+import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { buildKiss, KISS_LENGTH } from "./kiss-train/index.js";
 import { ballysPlan } from "./ballys-chicago.js";
 import { buildBallysResort } from "./ballys-resort/index.js";
@@ -309,6 +311,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // reflected (the environment map), shadows from everything near the camera, and ambient occlusion. Without it the film
   // looks exactly as it always has.
   const HQ = opts.hq || null;
+  // Battery running north of the wire (Steven, 2026-12-13; on unless opts.battery is false, index.html?nobattery): our
+  // CrossTowners are Metra's battery FLIRT, the PowerPack between the intermediate cars (BEMU_CONSIST, 84.1 m), and our
+  // overhead line ends just short of the Webster Ave bridge past Clybourn (WIRE_END), where the PowerPack's pantograph
+  // folds down, seen from above in the bridge shot (3), and the cab's status screen turns "Pantograph" to "Battery".
+  // The double-deckers (KISS) are left as they are. Off: the wire runs on to Howard/Clark and the train has four cars.
+  const BATTERY = opts.battery ?? true;
+  const CLOUDS = opts.clouds ?? true;                               // fair-weather clouds painted into the sky dome (assets/clouds.js; Steven, 2026-12-13: on, still, scattered); index.html?noclouds turns them off
   const MEZZ = opts.mezz ?? true;                                  // Chicago/Halsted's mezzanine and station house (openStation's stair.mezz; Steven, 2026-12-08: "It is ready to go into the scene"); false brings back the elevator towers
   // Lake Michigan out to the horizon: the map tiles' water stops at the edges of the areas they cover, which left a
   // straight edge in the lake with bare ground beyond. One more piece of water, OSM's shore (assets/lake.js) closed
@@ -331,7 +340,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const BED = 4.45;                          // half-width of the track bed inside the bore
   const LIGHT_EVERY = 9, RIB_EVERY = 4.5, TIE_EVERY = 0.65;
   const NOSE = 1.2;                                               // the nose is this far ahead of the operator's eye
-  const TRAIN_LONG = TRAIN_LENGTH;                                 // nose to tail, 74.8 m: a four-car FLIRT (assets/crosstowner-train.js)
+  const TRAIN_CONSIST = BATTERY ? BEMU_CONSIST : CONSIST;          // (see BATTERY)
+  const TRAIN_LONG = BATTERY ? TRAIN_CONSIST.reduce((s, c) => s + c.len, 0) : TRAIN_LENGTH;   // nose to tail: 84.1 m with the PowerPack, 74.8 m without (assets/crosstowner-train.js)
   const PLAT_LONG = 105.7;                                         // the platforms are sized for a longer train than ours, with room to spare
   const PLAT_IN = 3.65, PLAT_OUT = 8.6, PLAT_UP = 1.1, CEIL = 6.0;   // station box, relative to centreline / rail
   const EXIT_TO = ["Roosevelt Rd", "Taylor St", "Union Station", "Randolph St"];
@@ -586,6 +596,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     throw new Error("no river crossing found past Clybourn");
   })();
+  // Where our overhead line ends with BATTERY (else the end of the line): at the first of its frames (every 30 m from
+  // PORTAL2 + 12; see "our own overhead line") past the Webster Ave bridge, the wire running on over the bridge (no frames
+  // there), so the pantograph folds down mid-picture as the train crosses in the bridge shot (3) (Steven, 2026-12-13:
+  // "wire across the bridge"; a fold before the bridge fell at the picture's edge). Its last span climbs WIRE_RISE to an
+  // anchor on that frame's beam, after the pantograph is down. PAN_DOWN: where the fold starts and finishes, as metres
+  // of the pantograph's own travel: over the bridge's middle, done before the wire starts to climb.
+  const WIRE_END = BATTERY ? PORTAL2 + 12 + 30 * Math.ceil((BRIDGE.d1 + 3 - (PORTAL2 + 12)) / 30 + 1e-9) : LENGTH;
+  const WIRE_RISE = 0.7, PAN_DOWN = (() => { const b = Math.min(BRIDGE.d1 - 10, WIRE_END - 31); return [b - 28, b]; })();
   // The Metra Electric's four tracks, d metres along. The line was laid OFF metres west of the one OSM's route relation
   // follows (the eastern of the middle two), which is our right-hand track (+OFF): the trains the other way's. meSide(k, d)
   // gives the other three (k: 0 the outer west track, 1 the inner west, 2 the east one): where they really are
@@ -2227,17 +2245,18 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const WIRE_OUT = 5.7, WIRE_IN = 5.3;                          // contact height above the rail: open air, tunnel
     const wireUp = (d) => WIRE_OUT - (WIRE_OUT - WIRE_IN) *
       smooth((d - RAMP_START) / (PORTAL - RAMP_START)) * (1 - smooth((d - PORTAL2) / (RAMP_END - PORTAL2)));
+    const wireAt = (d) => wireUp(d) + (BATTERY ? WIRE_RISE * smooth((d - (WIRE_END - 30)) / 30) : 0);   // (climbing to its anchor at WIRE_END)
     const wireCurve = (d0, d1, c) => {
       const pts = [], sd = sideFn(c);
-      for (let d = d0; d < d1; d += 3) pts.push(at(d, sd(d), wireUp(d)).p);
-      pts.push(at(d1, sd(d1), wireUp(d1)).p);
+      for (let d = d0; d < d1; d += 3) pts.push(at(d, sd(d), wireAt(d)).p);
+      pts.push(at(d1, sd(d1), wireAt(d1)).p);
       return new THREE.CatmullRomCurve3(pts);
     };
     const copper = new THREE.MeshBasicMaterial({ color: 0x2c3030 });
     const railBar = new THREE.MeshStandardMaterial({ color: 0xaab2b4, roughness: 0.45, metalness: 0.6,
       emissive: 0xaab2b4, emissiveIntensity: 0.12 });
     for (const c of [(d) => railAt(0, d), (d) => railAt(1, d)]) {   // (over our two tracks)
-      for (const [d0, d1] of [[0, PORTAL], [PORTAL2, LENGTH]]) {
+      for (const [d0, d1] of [[0, PORTAL], [PORTAL2, WIRE_END]]) {
         scene.add(new THREE.Mesh(new THREE.TubeGeometry(wireCurve(d0, d1, c), Math.ceil((d1 - d0) / 3), 0.022, 5, false), copper));
       }
       scene.add(new THREE.Mesh(new THREE.TubeGeometry(wireCurve(PORTAL, PORTAL2, c), Math.ceil((PORTAL2 - PORTAL) / 3), 0.06, 6, false), railBar));
@@ -2272,13 +2291,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // on posts beside the ramp walls until the ramp is deep enough to span wall to wall
     const frames = [];
     for (let d = RAMP_START + 30; d < PORTAL - 6; d += 30) frames.push(d);
-    for (let d = PORTAL2 + 12; d < LENGTH; d += 30) if (d < BRIDGE.d0 - 3 || d > BRIDGE.d1 + 3) frames.push(d);   // (none on the bridge)
+    for (let d = PORTAL2 + 12; d < LENGTH && d <= WIRE_END + 1; d += 30) if (d < BRIDGE.d0 - 3 || d > BRIDGE.d1 + 3) frames.push(d);   // (none on the bridge; none past the wire's end)
     const LIFT = 1.0, POST = TRENCH + 0.25;                       // beam above the wire; posts just outside the walls
     const fBeams = new THREE.InstancedMesh(new THREE.BoxGeometry(POST * 2 + 0.3, 0.26, 0.26), steel, frames.length);
     const fPosts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 1, 0.28), steel, frames.length * 2);
     const fDrops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1, 0.07), steel, frames.length * 2);
     frames.forEach((d, i) => {
-      const h = wireUp(d), ground = -at(d).p.y + EMB(d);          // ground level (or the top of an embankment), measured from the rail
+      const h = wireAt(d), ground = -at(d).p.y + EMB(d);          // ground level (or the top of an embankment), measured from the rail
       place(fBeams, i, d, 0, h + LIFT);
       [-1, 1].forEach((sg, k) => {
         upright(fPosts, i * 2 + k, d, sg * POST, Math.min(ground, h + LIFT - 0.01), h + LIFT);
@@ -4334,9 +4353,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const [cv, c] = hiCanvas(cw, ch); draw(c, cw, ch);
     const tex = new THREE.CanvasTexture(cv); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: tex, fog: false, toneMapped: false }));
-    m.position.set(x, y, z); m.rotation.set(TILT, ry, 0, "YXZ"); camera.add(m); return m;
+    m.position.set(x, y, z); m.rotation.set(TILT, ry, 0, "YXZ"); camera.add(m);
+    m.userData.redraw = () => { draw(c, cw, ch); tex.needsUpdate = true; };
+    return m;
   };
-  screen(0.3, 0.115, (c, w, h) => {                       // train status: the consist and its doors
+  // train status: the consist and its doors, and four indicators; with BATTERY, "Pantograph" turns to "Battery" (in
+  // teal) once the pantograph is down (onBattery, set in drawScene)
+  let onBattery = false;
+  const status = screen(0.3, 0.115, (c, w, h) => {
     c.fillStyle = "#0b1a24"; c.fillRect(0, 0, w, h);
     c.fillStyle = "#8fa5b3"; c.font = "600 26px Helvetica, Arial, sans-serif"; c.fillText("X1  Highland Park", 18, 36);
     for (let i = 0; i < 4; i++) {                        // the consist: four cars and their doors
@@ -4345,8 +4369,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     c.fillStyle = "#16303d"; for (let i = 0; i < 4; i++) c.fillRect(18 + i * 122, 150, 110, 78);
     c.fillStyle = "#5f7887"; c.font = "500 20px Helvetica, Arial, sans-serif";
-    ["HVAC", "Brakes", "Pantograph", "Doors"].forEach((t, i) => c.fillText(t, 26 + i * 122, 180));
-    c.fillStyle = "#35d07f"; for (let i = 0; i < 4; i++) c.fillRect(26 + i * 122, 196, 60, 8);
+    ["HVAC", "Brakes", onBattery ? "Battery" : "Pantograph", "Doors"].forEach((t, i) => c.fillText(t, 26 + i * 122, 180));
+    for (let i = 0; i < 4; i++) { c.fillStyle = onBattery && i === 2 ? "#2ec4dc" : "#35d07f"; c.fillRect(26 + i * 122, 196, 60, 8); }
   }, 0.24, -0.378, -0.99);
   let signals = null;                                     // the right-hand screen's canvas: the minimap, drawn on it each frame
   {
@@ -4460,6 +4484,31 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // just for those frames (drawScene), in a box that follows the train, and falls on the train itself and on
   // a strip along the track that shows nothing but shadow.
   const SUN_DIR = sun.position.clone().normalize();
+  /* ---- clouds (CLOUDS; not in hq, whose Sky.js has its own): the sky dome's gradient and a layer of fair-weather
+     cumulus (assets/clouds.js, which the Blender platform 360 shares: tools/cloud-faces.mjs) are painted once into one
+     picture on the dome, 4096 x 2048, as the dome's UVs run (u round from -x, v from the zenith down). Far clouds take the
+     haze's colour. The dome follows the camera, so they're as far away as the sky, and they don't move. ---- */
+  if (CLOUDS && !HQ) {
+    const W = 4096, H = 2048, tx = SUN_DIR.x / Math.hypot(SUN_DIR.x, SUN_DIR.z), tz = SUN_DIR.z / Math.hypot(SUN_DIR.x, SUN_DIR.z);
+    const top = new THREE.Color(0x4f8fd6), midc = new THREE.Color(0xa9c8e6), col = new THREE.Color(), lit = new THREE.Color(CLOUD_LIT), shade = new THREE.Color(CLOUD_SHADE);
+    const cvs = document.createElement("canvas"); cvs.width = W; cvs.height = H;
+    const cx = cvs.getContext("2d"), img = cx.createImageData(W, H), px = img.data, tmp = new THREE.Color();
+    for (let r = 0; r < H; r++) {
+      const th = ((r + 0.5) / H) * Math.PI, y = Math.cos(th), sn = Math.sin(th);
+      for (let c = 0; c < W; c++) {
+        const h = Math.max(0, y);
+        col.copy(HAZE).lerp(midc, smooth(h * 6)).lerp(top, smooth(h * 1.4));   // (the dome's own gradient, as above)
+        const ph = ((c + 0.5) / W) * Math.PI * 2, q = cloudAt(-Math.cos(ph) * sn, y, Math.sin(ph) * sn, tx, tz);
+        if (q) col.lerp(tmp.copy(lit).lerp(shade, q.dark).lerp(HAZE, q.far), q.a);
+        const i = (r * W + c) * 4; tmp.copy(col).convertLinearToSRGB();
+        px[i] = tmp.r * 255; px[i + 1] = tmp.g * 255; px[i + 2] = tmp.b * 255; px[i + 3] = 255;
+      }
+    }
+    cx.putImageData(img, 0, 0);
+    const tex = new THREE.CanvasTexture(cvs); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
+    sky.geometry.dispose(); sky.geometry = new THREE.SphereGeometry(7000, 128, 64);
+    sky.material.dispose(); sky.material = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false });
+  }
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   sun.castShadow = true; scene.add(sun.target);
   sun.shadow.mapSize.set(2048, 2048); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 3;
@@ -4693,10 +4742,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     if (S === STN[2] || BOARD_FAR.includes(S)) for (const g of farBoarders[si]) g.visible = !after;   // the oncoming train's riders board it too
   });
 
-  /* ---- the train from outside (a four-car Stadler FLIRT, Metra's battery train without its PowerPack, in CrossTowner
-          teal), only ever seen from outside the cab ---- */
+  /* ---- the train from outside (Metra's Stadler FLIRT battery train, with its PowerPack when BATTERY, else four cars
+          without it, in CrossTowner teal), only ever seen from outside the cab ---- */
   const makeTrain = (lit, sign) => {                      // (assets/crosstowner-train.js); doors at our platforms' height
-    const train = buildCrossTowner({ THREE, lit, sill: PLAT_UP, sign });
+    const train = buildCrossTowner({ THREE, lit, sill: PLAT_UP, sign, consist: TRAIN_CONSIST });
     train.visible = false; scene.add(train);
     return train;
   };
@@ -5050,6 +5099,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   function drawScene(t, shot = -1) {
     const dist = distAt(t), air = shot >= 0, dark = air && !!SHOTS[shot].dark, river = air && !!SHOTS[shot].river;
     setPeople(t);
+    if (BATTERY) {                                                // our pantograph folds down short of the wire's end (WIRE_END)
+      const front = Math.min(dist + NOSE, LENGTH - 2);
+      let down = 0;
+      for (const p of train.userData.pans) { const f = smooth((front - p.back - PAN_DOWN[0]) / (PAN_DOWN[1] - PAN_DOWN[0])); p.raise(1 - f); down = Math.max(down, f); }
+      if ((down > 0.5) !== onBattery) { onBattery = down > 0.5; status.userData.redraw(); }
+    }
     const on = oncomingAt(t);
     meetTrain.visible = t > MEET_T - 14 && t < MEET_GONE && on + TRAIN_LONG < PORTAL2 - 30;
     placeBrown(t);
@@ -6082,6 +6137,6 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     streets: STREET_X.map((x) => [x.n, Math.round(x.d), +x.t.toFixed(2), x.over ? "over" : "under"]), pois: POIS, pullTo: +PULL_TO.toFixed(2),
     dwell: DWELL, cover: COVER, gaps: GAPS, overs: OVERS.map((o) => [o.name, o.d]), calls: CALLS.map((S) => [S.name, S.d]), bridge: [BRIDGE.d0, BRIDGE.d1], upnwEnd: UPNW_END, rampStart: RAMP_START, rampEnd: RAMP_END, banked: (() => { const r = []; let from = null; bankTable.forEach((v, i) => { const on = Math.abs(v) > 0.004; if (on && from === null) from = i; if (!on && from !== null) { r.push([from * BANK_STEP, i * BANK_STEP, +Math.max(...bankTable.slice(from, i).map(Math.abs)).toFixed(3), Math.sign(bankTable[from + 1])]); from = null; } }); return r; })(),
     stations: CALLS.map((S) => ({ name: S.name, d: S.d, off: S.best, platFrom: S.platFrom, platTo: S.platTo, stop: S.stop })),
-    train: { nose: NOSE, length: TRAIN_LONG, cars: CONSIST.map((c) => c.len) },   // (the cab's eye is `stop`; tools/web-panos.sh finds the last car from these)
+    train: { nose: NOSE, length: TRAIN_LONG, cars: TRAIN_CONSIST.map((c) => c.len), battery: BATTERY, wireEnd: WIRE_END, panDown: PAN_DOWN, bridge: [BRIDGE.d0, BRIDGE.d1] },   // (the cab's eye is `stop`; tools/web-panos.sh finds the last car from these)
     arrivals: phases.filter((ph) => ph.station).map((ph) => ({ name: ph.station.name, t: ph.t0, dwell: ph.T, ...(ph.final ? { final: true } : {}) })), wholeRide: WHOLE_RIDE } };
 }

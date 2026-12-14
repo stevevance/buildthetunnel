@@ -23,9 +23,10 @@
 // train.userData.glass is the windscreen's material (the film turns its reflection with the lamps in the tunnel).
 // Doors: each pair of leaves and its frame runs down to the sill uninterrupted (the teal band stops at the frame), over a
 // dark threshold plate level with the sill, so at the film's platforms (sill = platform height) the doorway meets the
-// platform. On every leaf, by the edge where the two leaves meet and DOOR_BTN above the sill, a door-open request button
-// (ASSUMED, as on FLIRTs in service: a round push button in a lit green ring, on a small dark plate with a door-arrows
-// pictogram over it; no words, no logos). The ring glows (emissive), so it reads in daylight and in the tunnel.
+// platform. One door-open request button to a doorway (Steven, 2026-12-13: trains like this have a single button for the
+// pair of leaves), on one leaf by the edge where the two meet, DOOR_BTN above the sill (ASSUMED, as on FLIRTs in service:
+// a round push button in a lit green ring, on a small dark plate with a door-arrows pictogram over it; no words, no
+// logos). The ring glows (emissive), so it reads in daylight and in the tunnel.
 // It needs a browser (or another DOM with <canvas>): the livery is painted on canvas textures.
 export const CONSIST = [
   { kind: "cab", len: 21.6 },
@@ -283,15 +284,37 @@ export function flirtKit({ THREE, lit = false }) {
     for (const fz of [-len / 4, len / 4]) { const f = new THREE.Mesh(new THREE.CylinderGeometry(0.34, 0.34, 0.03, 24), fanMat); f.position.set(0, BODY.T + 0.165, fz); g.add(f); }
     return g;
   };
-  // a single-arm pantograph, raised to the wire, on its base at y0
+  // A single-arm pantograph on its base at y0, raised to the wire. g.userData.raise(r) folds it: r = 1 raised (as drawn
+  // here), 0 down. Its head comes straight down to lie just over the base, and the two arms follow it, folding flat (the
+  // lower arm forward along the roof, the upper arm back over it), so a battery train can lower it where the wire ends
+  // (the film's BATTERY). g.userData.z: where its base is along the car.
   const pantograph = (z, y0) => {
     const g = new THREE.Group();
     box(g, 1.3, 0.1, 0.9, 0, y0, z, under);                         // its base, on insulators
     for (const sx of [-0.5, 0.5]) for (const sz of [-0.35, 0.35]) box(g, 0.1, 0.16, 0.1, sx, y0 - 0.08, z + sz, fanMat);
-    const knee = [0, y0 + 0.62, z + 1.15], head = [0, 5.42, z + 0.15];
-    g.add(rod([0, y0 + 0.05, z - 0.3], knee, 0.045, under), rod(knee, head, 0.03, under));   // lower and upper arms
-    g.add(rod([0, y0 + 0.05, z - 0.1], [0, y0 + 0.5, z + 0.9], 0.015, under));               // the link that keeps the head level
-    g.add(rod([-0.85, 5.45, z + 0.15], [0.85, 5.45, z + 0.15], 0.035, under));                // the pan, on the wire
+    // the arms as unit bars along y, set between their ends by `put` (so they can move)
+    const bar = (r) => { const m = new THREE.Mesh(new THREE.CylinderGeometry(r, r, 1, 10), under); g.add(m); return m; };
+    const put = (m, a, b) => {
+      const d = b.clone().sub(a), l = d.length();
+      m.position.copy(a).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.divideScalar(l)); m.scale.set(1, l, 1);
+    };
+    const lower = bar(0.045), upper = bar(0.03), link = bar(0.015), pan = bar(0.035);
+    const V = (y, zz) => new THREE.Vector3(0, y, zz);
+    const P0 = V(y0 + 0.05, z - 0.3), L0 = V(y0 + 0.05, z - 0.1);   // the lower arm's and the link's hinges
+    const UP = V(5.42, z + 0.15), DOWN = V(y0 + 0.23, z + 0.17);     // the head, raised and down (folded nearly flat)
+    const L1 = V(y0 + 0.62, z + 1.15).distanceTo(P0), L2 = V(y0 + 0.62, z + 1.15).distanceTo(UP);   // the arms' lengths
+    g.userData.raise = (r) => {
+      const H = DOWN.clone().lerp(UP, Math.min(1, Math.max(0, r)));
+      // the knee: where circles of the arms' lengths round P0 and H meet, on the forward side
+      const d = H.clone().sub(P0), D = d.length(), a = (L1 * L1 - L2 * L2 + D * D) / (2 * D), h = Math.sqrt(Math.max(0, L1 * L1 - a * a));
+      const u = d.clone().divideScalar(D), n = V(-u.z, u.y);          // n: u turned a quarter, in the y-z plane
+      if (n.z < 0) n.negate();
+      const K = P0.clone().addScaledVector(u, a).addScaledVector(n, h);
+      put(lower, P0, K); put(upper, K, H);
+      put(link, L0, L0.clone().addScaledVector(K.clone().sub(P0), 0.72));   // (keeps the head level)
+      put(pan, V(H.y + 0.03, H.z).setX(-0.85), V(H.y + 0.03, H.z).setX(0.85));   // the pan, on the wire
+    };
+    g.userData.raise(1); g.userData.z = z;
     return g;
   };
   const meshesTo = (g, geos, mat) => geos.forEach((geo) => g.add(new THREE.Mesh(geo, mat)));
@@ -359,9 +382,9 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
 
 
   // At each doorway, on both sides: the threshold plate, level with the sill and out to the car's widest (so the gap to
-  // the platform's edge is the car's, not the tumblehome's), and a door-open request button on each leaf, by the edge
-  // where the leaves meet. The button's plate is painted once (a door-arrows pictogram: two arrows pointing apart from
-  // a bar) and shared; the button and its lit ring are small round meshes. All shared by every car.
+  // the platform's edge is the car's, not the tumblehome's), and one door-open request button for the pair of leaves,
+  // on the leaf to the right as seen from the platform (of a car facing forward), by the edge where the leaves meet.
+  // The button's plate is painted once (a door-arrows pictogram: two arrows pointing apart from a bar) and shared; the button and its lit ring are small round meshes. All shared by every car.
   const hwAt = (y) => FLIRT_CAB.halfWidth(NOSE_L + 1, y);         // the body's half-width at height y (on PROFILE)
   const btnParts = (() => {
     const cv = document.createElement("canvas"); cv.width = 64; cv.height = 128;
@@ -386,14 +409,12 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
     const yB = sill + DOOR_BTN, xB = hwAt(yB);
     for (const d of doors) for (const sg of [-1, 1]) {
       const th = new THREE.Mesh(sillGeo[(sg + 1) / 2], under); th.position.z = zOf(d); inner.add(th);
-      for (const lf of [-1, 1]) {                                  // a button on each leaf, 7.5 cm from where they meet
-        const b = new THREE.Group();
-        const pl = new THREE.Mesh(btnParts.plate, btnParts.plateMat); pl.position.set(0, 0.04, 0.002);
-        const rg = new THREE.Mesh(btnParts.ring, btnParts.ringMat); rg.position.z = 0.005;
-        const pu = new THREE.Mesh(btnParts.push, btnParts.pushMat); pu.position.z = 0.008;
-        b.add(pl, rg, pu);
-        b.rotation.y = sg * Math.PI / 2; b.position.set(sg * xB, yB, zOf(d) + lf * 0.075); inner.add(b);
-      }
+      const b = new THREE.Group();                                 // one button, 7.5 cm from where the leaves meet
+      const pl = new THREE.Mesh(btnParts.plate, btnParts.plateMat); pl.position.set(0, 0.04, 0.002);
+      const rg = new THREE.Mesh(btnParts.ring, btnParts.ringMat); rg.position.z = 0.005;
+      const pu = new THREE.Mesh(btnParts.push, btnParts.pushMat); pu.position.z = 0.008;
+      b.add(pl, rg, pu);
+      b.rotation.y = sg * Math.PI / 2; b.position.set(sg * xB, yB, zOf(d) - sg * 0.075); inner.add(b);
     }
   };
 
@@ -406,7 +427,7 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
     const key = `${sign}|${sill}`;
     const cvs = NOSE_LOOKS.get(key) || paintNose();
     NOSE_LOOKS.set(key, cvs);
-    return { body: canvasTex(cvs.body), mask: canvasTex(cvs.mask, false), glow: canvasTex(cvs.glow), face: canvasTex(cvs.face) };
+    return { body: canvasTex(cvs.body), mask: canvasTex(cvs.mask), glow: canvasTex(cvs.glow), face: canvasTex(cvs.face) };
   })();
   // (worked out once for each sign and sill, and shared between trains: it takes a moment, four samples a texel)
   function paintNose() {
@@ -461,7 +482,7 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
         }
         const k = (r * NU + ci) * 4, m = Math.round(cover * 255);
         B.data[k] = acc[0]; B.data[k + 1] = acc[1]; B.data[k + 2] = acc[2]; B.data[k + 3] = 255;
-        M.data[k] = M.data[k + 1] = M.data[k + 2] = m; M.data[k + 3] = 255;
+        M.data[k] = M.data[k + 1] = M.data[k + 2] = 255; M.data[k + 3] = m;   // white, its alpha the glass
         G.data[k] = gl[0]; G.data[k + 1] = gl[1]; G.data[k + 2] = gl[2]; G.data[k + 3] = 255;
       }
     }
@@ -485,10 +506,12 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
   const noseMat = new THREE.MeshStandardMaterial({ map: noseLook.body, roughness: 0.4, metalness: 0.12, envMap: glare, envMapIntensity: lit ? 0.35 : 0.4, side: THREE.DoubleSide });
   const faceMat = new THREE.MeshStandardMaterial({ map: noseLook.face, roughness: 0.4, metalness: 0.12, envMap: glare, envMapIntensity: lit ? 0.35 : 0.4, side: THREE.DoubleSide });
   // In daylight it is dark glass, like the side windows, with a faint sheen of sky; in the tunnel, a dark mirror for
-  // the lamps. Either way the sign glows through it.
+  // the lamps. Either way the sign glows through it. It is cut to the glass by its map's alpha (the mask: white, its
+  // alpha the glass), not an alphaMap, which glTF has no slot for: exported (sceneGlb, for Blender), an alphaMap was
+  // dropped and the overlay covered the whole nose in black (Steven, 2026-12-13). With a map, glTF gets alphaMode MASK.
   const screenMat = new THREE.MeshStandardMaterial({ ...(lit ? { color: 0xffffff, metalness: 1, roughness: 0.06, envMapIntensity: 1.3 }
     : { color: 0x1a2329, metalness: 0, roughness: 0.12, envMapIntensity: 0.3 }), envMap: glare,
-    alphaMap: noseLook.mask, alphaTest: 0.5, emissive: 0xffffff, emissiveMap: noseLook.glow, emissiveIntensity: 1.1 });
+    map: noseLook.mask, alphaTest: 0.5, emissive: 0xffffff, emissiveMap: noseLook.glow, emissiveIntensity: 1.1 });
   train.userData.glass = screenMat;
   // the nose's geometry: its sections from where it meets the body (at z = 0 here) forward to its face (z = NOSE_L)
   const noseGeo = (() => {
@@ -585,5 +608,10 @@ export function buildCrossTowner({ THREE, lit = false, layout = false, sill = 0.
   }
   if (layout) train.children.forEach((car) => { car.position.z = -(car.userData.from + car.userData.len / 2); });
   train.userData.len = from;
+  // its pantographs, each with how far its base is behind the train's front: [{ raise(r), back }] (see pantograph)
+  train.userData.pans = [];
+  train.children.forEach((car, i) => car.traverse((o) => {
+    if (o.userData.raise) train.userData.pans.push({ raise: o.userData.raise, back: car.userData.from + car.userData.len / 2 - (specs[i].flip ? -1 : 1) * o.userData.z });
+  }));
   return train;
 }
