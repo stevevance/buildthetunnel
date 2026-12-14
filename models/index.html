@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cab ride models | Build the Tunnel</title>
-<meta name="description" content="The stations, buildings, rail structures and trains modeled for the CrossTowner cab ride films, with stills, 3D viewers and GLB downloads.">
+<title>Chicago stations and buildings in 3D | Build the Tunnel</title>
+<meta name="description" content="Free 3D models (CC0) of Chicago L and Metra stations, landmarks, new developments, bridges and trains, with stills, a 3D viewer and GLB downloads.">
 <link rel="canonical" href="https://explore.buildthetunnelchicago.org/models/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Build the Tunnel">
-<meta property="og:title" content="Cab ride models">
+<meta property="og:title" content="Chicago stations and buildings in 3D">
 <meta property="og:description" content="The stations, buildings, rail structures and trains modeled for the CrossTowner cab ride films, with stills and 3D files.">
 <meta property="og:url" content="https://explore.buildthetunnelchicago.org/models/">
 <meta property="og:image" content="https://explore.buildthetunnelchicago.org/models/img/project-1901/02-aerial-from-southwest-after.jpg">
@@ -18,83 +18,10 @@
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-<style>
-  :root {
-    --crcl: #0b7285; --crcl-dark: #095c6c; --gain: #f4a300; --ink: #1c2427;
-    --muted: #5b6569; --line: #d7dee2; --tint: #eef5f6; --paper: #f6f8f9;
-  }
-  body { color: var(--ink); background: #fff; padding-bottom: 3rem; }
-  a { color: var(--crcl-dark); }
-  .bg-crcl { background: var(--crcl) !important; }
-  .site-header h1 { letter-spacing: -.01em; }
-  :focus-visible { outline: 3px solid var(--gain); outline-offset: 2px; }
-  .btn:focus-visible { outline: 3px solid var(--gain); outline-offset: 2px; box-shadow: none; }
-  .btn-crcl { background: var(--crcl); border-color: var(--crcl); color: #fff; }
-  .btn-crcl:hover, .btn-crcl:focus { background: var(--crcl-dark); border-color: var(--crcl-dark); color: #fff; }
-  .btn-outline-crcl { border-color: var(--crcl); color: var(--crcl); }
-  .btn-outline-crcl:hover, .btn-outline-crcl:focus { background: var(--crcl); color: #fff; }
-
-  main { max-width: 1240px; }
-  .intro { max-width: 760px; }
-  .group-nav { display: flex; flex-wrap: wrap; gap: .4rem .5rem; margin: .9rem 0 0; }
-  .group-link { font-size: .88rem; text-decoration: none; border: 1px solid var(--line); border-radius: 999px; padding: .2rem .7rem; background: #fff; }
-  .group-link:hover, .group-link:focus { border-color: var(--crcl); background: var(--tint); }
-
-  .group { margin-top: 2.2rem; scroll-margin-top: 1rem; }
-  .group h2 { color: var(--crcl); font-size: 1.3rem; font-weight: 700; margin: 0 0 .9rem; }
-  .group-n { font-size: .8rem; font-weight: 600; color: var(--muted); background: var(--paper); border: 1px solid var(--line); border-radius: 999px; padding: 0 .5rem; vertical-align: middle; }
-  .cards-grid { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: .9rem; }
-  .mc { display: flex; flex-direction: column; height: 100%; background: #fff; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; text-decoration: none; color: inherit; }
-  .mc:hover, .mc:focus { border-color: var(--crcl); background: var(--tint); color: inherit; }
-  .mc-img { width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; background: var(--paper); display: block; }
-  .mc-body { display: flex; flex-direction: column; gap: .25rem; padding: .7rem .85rem .85rem; min-width: 0; }
-  .mc-chips { display: flex; gap: .35rem; flex-wrap: wrap; }
-  .mc-name { font-weight: 700; color: var(--crcl); font-size: 1.05rem; line-height: 1.25; margin-top: .1rem; }
-  .mc-line { font-size: .88rem; color: #424a4d; }
-  .mc-where { font-size: .8rem; color: var(--muted); }
-  .mc-counts { font-family: SFMono-Regular, Menlo, Consolas, monospace; font-size: .74rem; color: var(--muted); font-variant-numeric: tabular-nums; }
-  .mc-film { font-size: .76rem; color: var(--muted); font-style: italic; margin: 0; }
-
-  .chip { display: inline-block; font-size: .68rem; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; border-radius: 999px; padding: 1px 8px; border: 1px solid transparent; }
-  .st-exists { background: #e7eef0; color: #33464c; border-color: #cfdade; }
-  .st-proposed { background: #fff3d6; color: #7a5200; border-color: #f4d58a; }
-  .st-building { background: #ffe4cc; color: #8a4300; border-color: #f2bf8f; }
-  .chip-3d { background: var(--crcl); color: #fff; }
-
-  /* the opened card */
-  .model-dialog { width: min(1080px, 100vw - 24px); max-height: calc(100dvh - 24px); padding: 0; border: 0; border-radius: 12px; box-shadow: 0 18px 60px rgba(0, 0, 0, .35); color: var(--ink); }
-  .model-dialog::backdrop { background: rgba(12, 22, 26, .6); }
-  .model-body { padding: 1.1rem 1.25rem 1.4rem; }
-  .md-head { display: flex; align-items: flex-start; gap: 1rem; justify-content: space-between; }
-  .md-title h2 { font-size: 1.5rem; font-weight: 700; color: var(--crcl); margin: .3rem 0 .15rem; text-wrap: balance; }
-  .md-where { margin: 0; font-size: .92rem; }
-  .md-line { max-width: 72ch; margin: .8rem 0 .3rem; }
-  .md-sources { font-size: .82rem; color: var(--muted); max-width: 90ch; margin: 0 0 .9rem; }
-  .viewer { position: relative; aspect-ratio: 16 / 9; max-height: 62vh; width: 100%; background: linear-gradient(#f3f6f7, #dfe7ea); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: grid; place-items: center; }
-  .viewer-poster { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: .55; }
-  .viewer-load { position: relative; }
-  .viewer-msg { margin: 0; color: var(--muted); font-size: .95rem; position: relative; }
-  .mv { width: 100%; height: 100%; --poster-color: transparent; }
-  .mv-progress { position: absolute; left: 0; right: 0; bottom: 0; height: 4px; background: rgba(0, 0, 0, .08); }
-  .mv-progress span { display: block; height: 100%; width: 0; background: var(--crcl); transition: width .2s; }
-  .dl { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .8rem; margin: .8rem 0 0; }
-  .lic { font-size: .78rem; font-weight: 700; letter-spacing: .04em; text-decoration: none; border: 1px solid var(--line); border-radius: 4px; padding: 0 .4rem; }
-  .md-h { font-size: 1.05rem; font-weight: 700; color: var(--crcl); margin: 1.4rem 0 .6rem; }
-  .stills { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: .9rem; }
-  .still { margin: 0; min-width: 0; }
-  .still img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); background: var(--paper); display: block; }
-  .still figcaption { font-size: .8rem; color: var(--muted); margin-top: .3rem; }
-  .no-glb { margin: .2rem 0 0; }
-
-  .page-notes { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--line); max-width: 860px; }
-  @media (max-width: 560px) {
-    .model-dialog { width: 100vw; max-width: 100vw; max-height: 100dvh; height: 100dvh; border-radius: 0; margin: 0; }
-    .model-body { padding: .9rem 1rem 1.2rem; }
-    .stills { grid-template-columns: 1fr; }
-    .viewer { aspect-ratio: 4 / 3; }
-  }
-  @media (prefers-reduced-motion: reduce) { .mv-progress span { transition: none; } }
-</style>
+<link href="model.css" rel="stylesheet">
+<!-- build:itemlist -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ItemList","name":"Chicago stations and buildings in 3D","numberOfItems":68,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://explore.buildthetunnelchicago.org/models/howard-clark/","name":"Howard/Clark"},{"@type":"ListItem","position":2,"url":"https://explore.buildthetunnelchicago.org/models/division-orleans/","name":"Division/Orleans (Brown Line)"},{"@type":"ListItem","position":3,"url":"https://explore.buildthetunnelchicago.org/models/station-63rd/","name":"63rd St station"},{"@type":"ListItem","position":4,"url":"https://explore.buildthetunnelchicago.org/models/mccormick-place-station/","name":"McCormick Place station"},{"@type":"ListItem","position":5,"url":"https://explore.buildthetunnelchicago.org/models/chicago-blue-entrance/","name":"Chicago Blue Line island entrance"},{"@type":"ListItem","position":6,"url":"https://explore.buildthetunnelchicago.org/models/damen-green-line/","name":"Damen (Green Line)"},{"@type":"ListItem","position":7,"url":"https://explore.buildthetunnelchicago.org/models/chicago-halsted-station/","name":"Chicago/Halsted"},{"@type":"ListItem","position":8,"url":"https://explore.buildthetunnelchicago.org/models/rle-103rd/","name":"103rd St (Red Line Extension)"},{"@type":"ListItem","position":9,"url":"https://explore.buildthetunnelchicago.org/models/rle-111th/","name":"111th St (Red Line Extension)"},{"@type":"ListItem","position":10,"url":"https://explore.buildthetunnelchicago.org/models/rle-michigan/","name":"Michigan Ave (Red Line Extension)"},{"@type":"ListItem","position":11,"url":"https://explore.buildthetunnelchicago.org/models/rle-130th/","name":"130th St (Red Line Extension)"},{"@type":"ListItem","position":12,"url":"https://explore.buildthetunnelchicago.org/models/rle-kit/","name":"Red Line Extension parts kit"},{"@type":"ListItem","position":13,"url":"https://explore.buildthetunnelchicago.org/models/woodlawn-central/","name":"Woodlawn Central"},{"@type":"ListItem","position":14,"url":"https://explore.buildthetunnelchicago.org/models/project-1901/","name":"United Center and the 1901 Project"},{"@type":"ListItem","position":15,"url":"https://explore.buildthetunnelchicago.org/models/halsted-pointe/","name":"Halsted Pointe"},{"@type":"ListItem","position":16,"url":"https://explore.buildthetunnelchicago.org/models/foundry-park/","name":"Foundry Park"},{"@type":"ListItem","position":17,"url":"https://explore.buildthetunnelchicago.org/models/marcey-1840/","name":"1840 N Marcey"},{"@type":"ListItem","position":18,"url":"https://explore.buildthetunnelchicago.org/models/elizabeth-410/","name":"410 N Elizabeth"},{"@type":"ListItem","position":19,"url":"https://explore.buildthetunnelchicago.org/models/ballys-resort/","name":"Bally's Chicago"},{"@type":"ListItem","position":20,"url":"https://explore.buildthetunnelchicago.org/models/ballys-chicago/","name":"Bally's Chicago (earlier model)"},{"@type":"ListItem","position":21,"url":"https://explore.buildthetunnelchicago.org/models/obama-center/","name":"Obama Presidential Center"},{"@type":"ListItem","position":22,"url":"https://explore.buildthetunnelchicago.org/models/solstice-on-the-park/","name":"Solstice on the Park"},{"@type":"ListItem","position":23,"url":"https://explore.buildthetunnelchicago.org/models/museum-park/","name":"Museum Park"},{"@type":"ListItem","position":24,"url":"https://explore.buildthetunnelchicago.org/models/soldier-field/","name":"Soldier Field"},{"@type":"ListItem","position":25,"url":"https://explore.buildthetunnelchicago.org/models/willis-tower/","name":"Willis Tower"},{"@type":"ListItem","position":26,"url":"https://explore.buildthetunnelchicago.org/models/875-north-michigan/","name":"875 N Michigan"},{"@type":"ListItem","position":27,"url":"https://explore.buildthetunnelchicago.org/models/salt-shed/","name":"The Salt Shed"},{"@type":"ListItem","position":28,"url":"https://explore.buildthetunnelchicago.org/models/target-division/","name":"Target at Division and Larrabee"},{"@type":"ListItem","position":29,"url":"https://explore.buildthetunnelchicago.org/models/malcolm-x-college/","name":"Malcolm X College"},{"@type":"ListItem","position":30,"url":"https://explore.buildthetunnelchicago.org/models/fifth-third-arena/","name":"Fifth Third Arena"},{"@type":"ListItem","position":31,"url":"https://explore.buildthetunnelchicago.org/models/prairie-material/","name":"Prairie Materials Yard 32"},{"@type":"ListItem","position":32,"url":"https://explore.buildthetunnelchicago.org/models/ohio-feeder/","name":"Ohio Street feeder"},{"@type":"ListItem","position":33,"url":"https://explore.buildthetunnelchicago.org/models/low-line/","name":"The Low Line"},{"@type":"ListItem","position":34,"url":"https://explore.buildthetunnelchicago.org/models/crosstowner-train/","name":"CrossTowner train"},{"@type":"ListItem","position":35,"url":"https://explore.buildthetunnelchicago.org/models/kiss-train/","name":"CrossTowner double-decker"},{"@type":"ListItem","position":36,"url":"https://explore.buildthetunnelchicago.org/models/flirt-powerpack/","name":"FLIRT PowerPack"},{"@type":"ListItem","position":37,"url":"https://explore.buildthetunnelchicago.org/models/chicago-700w/","name":"Freedom Center North (700 W Chicago Ave)"},{"@type":"ListItem","position":38,"url":"https://explore.buildthetunnelchicago.org/models/forest-hill-flyover/","name":"Forest Hill Flyover (CREATE P3)"},{"@type":"ListItem","position":39,"url":"https://explore.buildthetunnelchicago.org/models/gs19-71st-street/","name":"71st St grade separation (CREATE GS19)"},{"@type":"ListItem","position":40,"url":"https://explore.buildthetunnelchicago.org/models/rock-island-connection/","name":"Rock Island Connection (CREATE P2)"},{"@type":"ListItem","position":41,"url":"https://explore.buildthetunnelchicago.org/models/archer-gs9/","name":"Archer Ave underpass (CREATE GS9)"},{"@type":"ListItem","position":42,"url":"https://explore.buildthetunnelchicago.org/models/fire-stadium-78/","name":"Chicago Fire stadium at The 78"},{"@type":"ListItem","position":43,"url":"https://explore.buildthetunnelchicago.org/models/lake-shore-400/","name":"400 Lake Shore, north tower"},{"@type":"ListItem","position":44,"url":"https://explore.buildthetunnelchicago.org/models/dusable-park/","name":"DuSable Park"},{"@type":"ListItem","position":45,"url":"https://explore.buildthetunnelchicago.org/models/lake-shore-drive-bridge/","name":"Lake Shore Drive bridge"},{"@type":"ListItem","position":46,"url":"https://explore.buildthetunnelchicago.org/models/griffin-msi/","name":"Griffin Museum of Science and Industry"},{"@type":"ListItem","position":47,"url":"https://explore.buildthetunnelchicago.org/models/griffin-msi-south-entrance/","name":"Griffin MSI South Portico entrance"},{"@type":"ListItem","position":48,"url":"https://explore.buildthetunnelchicago.org/models/roosevelt-road-bridge/","name":"Roosevelt Rd bridge and viaduct"},{"@type":"ListItem","position":49,"url":"https://explore.buildthetunnelchicago.org/models/chicago-halsted-viaducts/","name":"Halsted St and Chicago Ave viaducts"},{"@type":"ListItem","position":50,"url":"https://explore.buildthetunnelchicago.org/models/roosevelt-yards/","name":"Amtrak and Metra yards at Roosevelt Rd"},{"@type":"ListItem","position":51,"url":"https://explore.buildthetunnelchicago.org/models/union-station-power-plant/","name":"Union Station Power House"},{"@type":"ListItem","position":52,"url":"https://explore.buildthetunnelchicago.org/models/roosevelt-collection/","name":"Roosevelt Collection"},{"@type":"ListItem","position":53,"url":"https://explore.buildthetunnelchicago.org/models/target-clark/","name":"Target, Clark St and Roosevelt Rd"},{"@type":"ListItem","position":54,"url":"https://explore.buildthetunnelchicago.org/models/wells-1010/","name":"1010 S Wells at Riverline"},{"@type":"ListItem","position":55,"url":"https://explore.buildthetunnelchicago.org/models/hub32-kedzie/","name":"Hub32 and Kedzie (Green Line)"},{"@type":"ListItem","position":56,"url":"https://explore.buildthetunnelchicago.org/models/river-city/","name":"River City"},{"@type":"ListItem","position":57,"url":"https://explore.buildthetunnelchicago.org/models/old-post-office/","name":"Old Main Post Office"},{"@type":"ListItem","position":58,"url":"https://explore.buildthetunnelchicago.org/models/mccormick-place/","name":"McCormick Place"},{"@type":"ListItem","position":59,"url":"https://explore.buildthetunnelchicago.org/models/union-station-chicago/","name":"Union Station"},{"@type":"ListItem","position":60,"url":"https://explore.buildthetunnelchicago.org/models/mccormick-square/","name":"Wintrust Arena and McCormick Square hotels"},{"@type":"ListItem","position":61,"url":"https://explore.buildthetunnelchicago.org/models/ogilvie-500-west-madison/","name":"Ogilvie Transportation Center and 500 W Madison"},{"@type":"ListItem","position":62,"url":"https://explore.buildthetunnelchicago.org/models/rock-island-line/","name":"Rock Island District tracks, Polk St to 18th St"},{"@type":"ListItem","position":63,"url":"https://explore.buildthetunnelchicago.org/models/metra-train/","name":"Metra Rock Island train"},{"@type":"ListItem","position":64,"url":"https://explore.buildthetunnelchicago.org/models/state-lake-station/","name":"State/Lake (Loop L)"},{"@type":"ListItem","position":65,"url":"https://explore.buildthetunnelchicago.org/models/uchicago-cancer-pavilion/","name":"AbbVie Foundation Cancer Pavilion"},{"@type":"ListItem","position":66,"url":"https://explore.buildthetunnelchicago.org/models/larrabee-955/","name":"955 N Larrabee"},{"@type":"ListItem","position":67,"url":"https://explore.buildthetunnelchicago.org/models/daley-center/","name":"Daley Center and the Chicago Picasso"},{"@type":"ListItem","position":68,"url":"https://explore.buildthetunnelchicago.org/models/city-hall/","name":"City Hall-County Building"}]}</script>
+<!-- /build:itemlist -->
 <script type="module" src="app.js"></script>
 </head>
 <body>
@@ -120,8 +47,1056 @@
     or alongside it. Stations, buildings and trains that are proposed are drawn as their public plans and renderings show them.</p>
     <p class="small text-secondary mb-0" id="summary">Loading the models…</p>
   </div>
+  <form class="model-search" role="search" id="model-search" onsubmit="return false">
+    <label for="q" class="visually-hidden">Search the models</label>
+    <input type="search" id="q" class="form-control" placeholder="Search the models: a name, street, neighborhood or status" autocomplete="off" spellcheck="false">
+    <p class="small text-secondary mb-0 mt-1" id="search-status" aria-live="polite"></p>
+  </form>
   <nav class="group-nav" id="group-nav" aria-label="Kinds of model"></nav>
-  <div id="groups"></div>
+  <div id="groups">
+<!-- build:cards -->
+<section class="group" id="stations" aria-labelledby="stations-h">
+      <h2 id="stations-h">Stations <span class="group-n">13</span></h2>
+      <ul class="cards-grid"><li>
+    <a class="mc" href="howard-clark/" data-slug="howard-clark">
+      <img class="mc-img" src="img/howard-clark/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Howard/Clark</span>
+        <span class="mc-line">The CrossTowner&#39;s proposed X1 stop after Rogers Park. No plans exist, so everything but the setting is assumed.</span>
+        <span class="mc-where">Howard St at the UP North tracks, on the Chicago–Evanston line</span>
+        <span class="mc-counts">25,474 triangles · 25 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="division-orleans/" data-slug="division-orleans">
+      <img class="mc-img" src="img/division-orleans/01-in-context-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Division/Orleans (Brown Line)</span>
+        <span class="mc-line">A new Brown Line station where the el crosses Division St, with a 30-story apartment tower on the library&#39;s lot: a CTA station house with a coffee shop, the tenants&#39; lobby and a new library branch on its ground floor, and a roof deck on the podium. The el runs from Chicago to Sedgwick. No plans exist, so the design is assumed.</span>
+        <span class="mc-where">On the Brown Line el at Division St and Orleans St, on the Near North Branch library&#39;s lot</span>
+        <span class="mc-counts">134,576 triangles · 58 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="station-63rd/" data-slug="station-63rd">
+      <img class="mc-img" src="img/station-63rd/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">63rd St station</span>
+        <span class="mc-line">Metra&#39;s Metra Electric station (built as Woodlawn in 1903), the X1 stop south of 59th, drawn as it stands today.</span>
+        <span class="mc-where">63rd St between Dorchester and Blackstone Aves, Woodlawn</span>
+        <span class="mc-counts">7,900 triangles · 24 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="mccormick-place-station/" data-slug="mccormick-place-station">
+      <img class="mc-img" src="img/mccormick-place-station/01-lit-1-whole-station-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">McCormick Place station</span>
+        <span class="mc-line">The Metra Electric station at McCormick Place, the film&#39;s stop before the tunnel&#39;s south portal.</span>
+        <span class="mc-where">Metra Electric under McCormick Place, Near South Side</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="chicago-blue-entrance/" data-slug="chicago-blue-entrance">
+      <img class="mc-img" src="img/chicago-blue-entrance/01-chicago-aerial-after-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">Chicago Blue Line island entrance</span>
+        <span class="mc-line">The steel entry kiosk over the stairs from the traffic island down to the Blue Line&#39;s Chicago station, built in 2020.</span>
+        <span class="mc-where">Chicago Ave, Milwaukee Ave and Ogden Ave (800 N Milwaukee Ave), River West</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="damen-green-line/" data-slug="damen-green-line">
+      <img class="mc-img" src="img/damen-green-line/01-aerial-from-southwest-after-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Damen (Green Line)</span>
+        <span class="mc-line">CTA&#39;s Green Line station nearest the United Center (Perkins&amp;Will, opened 2024), with 332 m of the Lake St elevated.</span>
+        <span class="mc-where">154 N Damen Ave, Near West Side</span>
+        <span class="mc-counts">1,876 triangles · 21 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="chicago-halsted-station/" data-slug="chicago-halsted-station">
+      <img class="mc-img" src="img/chicago-halsted-station/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Chicago/Halsted</span>
+        <span class="mc-line">The CrossTowner&#39;s proposed X1 stop: two side platforms and a mezzanine at street level with the station house on it, under a mass-timber roof. No plans exist, so the design is assumed.</span>
+        <span class="mc-where">Under the Halsted St viaduct, just south of Chicago Ave</span>
+        <span class="mc-counts">24,364 triangles · 37 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="rle-103rd/" data-slug="rle-103rd">
+      <img class="mc-img" src="img/rle-103rd/01-stationhouse-sw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">103rd St (Red Line Extension)</span>
+        <span class="mc-line">A proposed elevated station on CTA&#39;s Red Line Extension (opening planned for 2030): the stationhouse north of 103rd St with the elevators and escalators, exit-only stairs south of it.</span>
+        <span class="mc-where">103rd St near Eggleston Ave, Washington Heights</span>
+        <span class="mc-counts">178,330 triangles · 65 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="rle-111th/" data-slug="rle-111th">
+      <img class="mc-img" src="img/rle-111th/01-overview-se-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">111th St (Red Line Extension)</span>
+        <span class="mc-line">A proposed elevated station on CTA&#39;s Red Line Extension, built from the shared RLE parts kit.</span>
+        <span class="mc-where">111th St beside the Union Pacific tracks, Roseland</span>
+        <span class="mc-counts">182,420 triangles · 65 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="rle-michigan/" data-slug="rle-michigan">
+      <img class="mc-img" src="img/rle-michigan/01-overview-n-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Michigan Ave (Red Line Extension)</span>
+        <span class="mc-line">A proposed elevated station on CTA&#39;s Red Line Extension, matched to CTA&#39;s June 2026 renderings.</span>
+        <span class="mc-where">Michigan Ave at 116th St, Roseland</span>
+        <span class="mc-counts">185,451 triangles · 65 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="rle-130th/" data-slug="rle-130th">
+      <img class="mc-img" src="img/rle-130th/01-overview-nw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">130th St (Red Line Extension)</span>
+        <span class="mc-line">The Red Line&#39;s proposed new southern terminal, between Altgeld Gardens and the Kensington branch.</span>
+        <span class="mc-where">South of the 130th St overpass, by Altgeld Gardens, Riverdale</span>
+        <span class="mc-counts">185,471 triangles · 64 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="rle-kit/" data-slug="rle-kit">
+      <img class="mc-img" src="img/rle-kit/01-v3-1-overview-t.jpg" width="480" height="309" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          
+        </span>
+        <span class="mc-name">Red Line Extension parts kit</span>
+        <span class="mc-line">The shared guideway, platforms, canopies, towers, stairs and stationhouse shells that give the four RLE stations one look.</span>
+        <span class="mc-where">Shared by the four Red Line Extension stations</span>
+        
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="state-lake-station/" data-slug="state-lake-station">
+      <img class="mc-img" src="img/state-lake-station/01-state-st-from-south-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">State/Lake (Loop L)</span>
+        <span class="mc-line">The CTA&#39;s new, fully accessible State/Lake station, by SOM: a glass vault over both platforms that swells into a bowl over State St, with stairs, escalators and elevators at the corners. Built to the 2021 renderings; the track centers and the structure under the platforms are assumed. Opening 2029.</span>
+        <span class="mc-where">On the Loop L over Lake St, at State St</span>
+        <span class="mc-counts">34,580 triangles · 11 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li></ul>
+    </section>
+<section class="group" id="proposed" aria-labelledby="proposed-h">
+      <h2 id="proposed-h">Proposed developments <span class="group-n">16</span></h2>
+      <ul class="cards-grid"><li>
+    <a class="mc" href="woodlawn-central/" data-slug="woodlawn-central">
+      <img class="mc-img" src="img/woodlawn-central/01-aerial-three-quarter-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Woodlawn Central</span>
+        <span class="mc-line">The Apostolic Church of God&#39;s planned development round its church, about 8 acres on both sides of 63rd St (Gensler).</span>
+        <span class="mc-where">63rd St and Dorchester Ave (6320 S Dorchester), Woodlawn</span>
+        <span class="mc-counts">6,136 triangles · 20 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="project-1901/" data-slug="project-1901">
+      <img class="mc-img" src="img/project-1901/01-model-from-above-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">United Center and the 1901 Project</span>
+        <span class="mc-line">The United Center as it stands, with the 1901 Project&#39;s first two buildings on its lots: the Music Hall and the West Garage.</span>
+        <span class="mc-where">1901 W Madison St, Near West Side</span>
+        <span class="mc-counts">2,483 triangles · 35 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="halsted-pointe/" data-slug="halsted-pointe">
+      <img class="mc-img" src="img/halsted-pointe/01-stop-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          
+        </span>
+        <span class="mc-name">Halsted Pointe</span>
+        <span class="mc-line">Onni Group&#39;s five residential towers and a hotel on the old Greyhound garage site, with a riverwalk, a lawn and a beach.</span>
+        <span class="mc-where">901 N Halsted St, Goose Island</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="foundry-park/" data-slug="foundry-park">
+      <img class="mc-img" src="img/foundry-park/01-west-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          
+        </span>
+        <span class="mc-name">Foundry Park</span>
+        <span class="mc-line">JDL and Kayne Anderson&#39;s neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026.</span>
+        <span class="mc-where">Cortland St at the North Branch, Lincoln Park</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="marcey-1840/" data-slug="marcey-1840">
+      <img class="mc-img" src="img/marcey-1840/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          
+        </span>
+        <span class="mc-name">1840 N Marcey</span>
+        <span class="mc-line">Sterling Bay&#39;s two apartment towers between Marcey and Kingsbury Sts, drawn finished (approved, not started).</span>
+        <span class="mc-where">1840 N Marcey St, Lincoln Park</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="elizabeth-410/" data-slug="elizabeth-410">
+      <img class="mc-img" src="img/elizabeth-410/01-aerial-se-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          
+        </span>
+        <span class="mc-name">410 N Elizabeth</span>
+        <span class="mc-line">The first of two apartment towers at Kinzie and Elizabeth Sts (33 stories, 383 apartments), drawn mid-construction with its crane.</span>
+        <span class="mc-where">410 N Elizabeth St, Fulton Market</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="ballys-resort/" data-slug="ballys-resort">
+      <img class="mc-img" src="img/ballys-resort/01-ballys-resort-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Bally&#39;s Chicago</span>
+        <span class="mc-line">The casino, its podium and parking decks, the hotel tower and the riverfront park as designed, adapted from a separate exterior model.</span>
+        <span class="mc-where">Chicago Ave at the North Branch (the old Tribune printing plant), River West</span>
+        <span class="mc-counts">816,437 triangles · 176 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="fire-stadium-78/" data-slug="fire-stadium-78">
+      <img class="mc-img" src="img/fire-stadium-78/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Chicago Fire stadium at The 78</span>
+        <span class="mc-line">Gensler&#39;s 22,000-seat soccer stadium for the Chicago Fire, drawn under construction as of December 2026 (the GLB); the finished design is shown too.</span>
+        <span class="mc-where">1331 S Wells St, South Loop</span>
+        <span class="mc-counts">8,724 triangles · 11 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="wells-1010/" data-slug="wells-1010">
+      <img class="mc-img" src="img/wells-1010/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">1010 S Wells at Riverline</span>
+        <span class="mc-line">CMK&#39;s 22-story rental tower by Gensler, the first building of Riverline, drawn as designed.</span>
+        <span class="mc-where">1010 S Wells St, South Loop</span>
+        <span class="mc-counts">188 triangles · 9 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="ballys-chicago/" data-slug="ballys-chicago">
+      <img class="mc-img" src="img/ballys-chicago/01-ballys-chicago-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Bally&#39;s Chicago (earlier model)</span>
+        <span class="mc-line">The film&#39;s first Bally&#39;s: the casino hall, the drum and the hotel, from the 2022 Plan Commission site plan. No longer in the film.</span>
+        <span class="mc-where">Chicago Ave at the North Branch, River West</span>
+        <span class="mc-counts">332 triangles · 6 materials</span>
+        <p class="mc-film">Earlier model, no longer in the film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="lake-shore-400/" data-slug="lake-shore-400">
+      <img class="mc-img" src="img/lake-shore-400/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">400 Lake Shore, north tower</span>
+        <span class="mc-line">SOM&#39;s 857 ft north tower on the old Chicago Spire site, exterior finished in July 2026; the south tower is a faint placeholder.</span>
+        <span class="mc-where">400 N Lake Shore Dr, Streeterville</span>
+        <span class="mc-counts">11,317 triangles · 15 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="dusable-park/" data-slug="dusable-park">
+      <img class="mc-img" src="img/dusable-park/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">DuSable Park</span>
+        <span class="mc-line">The 3.5-acre peninsula park east of Lake Shore Drive, drawn as designed and finished: hills, pavilions, prairie and a boardwalk.</span>
+        <span class="mc-where">401 N DuSable Lake Shore Dr, at the mouth of the Chicago River</span>
+        <span class="mc-counts">19,978 triangles · 24 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="griffin-msi-south-entrance/" data-slug="griffin-msi-south-entrance">
+      <img class="mc-img" src="img/griffin-msi-south-entrance/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Griffin MSI South Portico entrance</span>
+        <span class="mc-line">RAMSA&#39;s rebuilt South Portico as a full-time accessible entrance (due December 2027): glass wall, terrace cafe and elevator. Layout assumed.</span>
+        <span class="mc-where">The museum&#39;s south side, facing the Columbia Basin, Jackson Park</span>
+        <span class="mc-counts">3,880 triangles · 8 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="hub32-kedzie/" data-slug="hub32-kedzie">
+      <img class="mc-img" src="img/hub32-kedzie/01-hub32-kedzie-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Hub32 and Kedzie (Green Line)</span>
+        <span class="mc-line">A proposed five-story, 51-unit building beside the CTA&#39;s Kedzie Green Line station (rezoned 2025), with the station and 300 m of the Lake St elevated.</span>
+        <span class="mc-where">132 N Kedzie Ave, East Garfield Park</span>
+        <span class="mc-counts">65,372 triangles · 37 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="uchicago-cancer-pavilion/" data-slug="uchicago-cancer-pavilion">
+      <img class="mc-img" src="img/uchicago-cancer-pavilion/01-57th-street-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">AbbVie Foundation Cancer Pavilion</span>
+        <span class="mc-line">CannonDesign&#39;s cancer hospital: a glass block in white fins whose top sweeps down to a terrace, a rounded corner over the drop-off court, and waving floor edges over the 57th St entrance. Opening 2027.</span>
+        <span class="mc-where">E 57th St between Maryland and Drexel Aves, Hyde Park (UChicago Medicine)</span>
+        <span class="mc-counts">10,796 triangles · 13 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="larrabee-955/" data-slug="larrabee-955">
+      <img class="mc-img" src="img/larrabee-955/01-corner-nw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">955 N Larrabee</span>
+        <span class="mc-line">A seven-story, 78-unit mixed-income CHA building by Pappageorge Haymes Partners, with a one-story garage wing on Oak St and a terrace on its roof, drawn as designed.</span>
+        <span class="mc-where">Oak St and Larrabee St, Near North Side</span>
+        <span class="mc-counts">6,244 triangles · 11 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li></ul>
+    </section>
+<section class="group" id="existing" aria-labelledby="existing-h">
+      <h2 id="existing-h">Existing buildings and landmarks <span class="group-n">27</span></h2>
+      <ul class="cards-grid"><li>
+    <a class="mc" href="obama-center/" data-slug="obama-center">
+      <img class="mc-img" src="img/obama-center/01-overhead-campus-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Obama Presidential Center</span>
+        <span class="mc-line">The Museum tower with its letter screen, the Forum, the Library and its roof garden, Home Court and the plaza (opened 2026).</span>
+        <span class="mc-where">Jackson Park at Stony Island Ave and the Midway Plaisance, Woodlawn</span>
+        <span class="mc-counts">7,536 triangles · 17 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="solstice-on-the-park/" data-slug="solstice-on-the-park">
+      <img class="mc-img" src="img/solstice-on-the-park/01-southwest-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">Solstice on the Park</span>
+        <span class="mc-line">Studio Gang&#39;s 26-story apartment tower (2018), its south face a grid of window bays tilted to the solstice sun.</span>
+        <span class="mc-where">1616 E 56th St, Hyde Park</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="museum-park/" data-slug="museum-park">
+      <img class="mc-img" src="img/museum-park/01-north-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Museum Park</span>
+        <span class="mc-line">The cluster of towers south of Grant Park: NEMA, One Museum Park, The Grant, Museum Tower, Sky55 and their neighbors.</span>
+        <span class="mc-where">Roosevelt Rd to 14th St, Indiana Ave to the Metra Electric, South Loop</span>
+        <span class="mc-counts">1,711 triangles · 15 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="soldier-field/" data-slug="soldier-field">
+      <img class="mc-img" src="img/soldier-field/01-aerial-southeast-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">Soldier Field</span>
+        <span class="mc-line">Holabird &amp; Roche&#39;s 1924 colonnades with the 2003 seating bowl set inside the old walls.</span>
+        <span class="mc-where">The lakefront at 18th St, Near South Side</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="willis-tower/" data-slug="willis-tower">
+      <img class="mc-img" src="img/willis-tower/01-se-sun-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">Willis Tower</span>
+        <span class="mc-line">SOM&#39;s bundled tube (1973), the tallest building in the film and the centerpiece of the view from Chicago/Halsted.</span>
+        <span class="mc-where">233 S Wacker Dr, the Loop</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="875-north-michigan/" data-slug="875-north-michigan">
+      <img class="mc-img" src="img/875-north-michigan/01-sw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">875 N Michigan</span>
+        <span class="mc-line">The former John Hancock Center: SOM&#39;s tapered, X-braced black tower with its two white antennas (1969).</span>
+        <span class="mc-where">875 N Michigan Ave, Streeterville</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="salt-shed/" data-slug="salt-shed">
+      <img class="mc-img" src="img/salt-shed/01-aerial-ssw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">The Salt Shed</span>
+        <span class="mc-line">Morton Salt&#39;s 1929-30 shed with MORTON SALT painted on its roof, a Chicago Landmark and now a music venue.</span>
+        <span class="mc-where">1357 N Elston Ave, beside the UP North tracks and the North Branch</span>
+        <span class="mc-counts">5,462 triangles · 20 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="target-division/" data-slug="target-division">
+      <img class="mc-img" src="img/target-division/01-v2-aerial-sw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">Target at Division and Larrabee</span>
+        <span class="mc-line">The 2013 store over a street-level parking garage, on part of the former Cabrini-Green site.</span>
+        <span class="mc-where">1200 N Larrabee St, Near North Side</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="malcolm-x-college/" data-slug="malcolm-x-college">
+      <img class="mc-img" src="img/malcolm-x-college/01-model-from-above-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Malcolm X College</span>
+        <span class="mc-line">City Colleges&#39; 2016 campus (CannonDesign with Moody Nolan): the tower, the Jackson Blvd bar, the wings and the garage.</span>
+        <span class="mc-where">1900 W Jackson Blvd, Near West Side</span>
+        <span class="mc-counts">262 triangles · 20 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="fifth-third-arena/" data-slug="fifth-third-arena">
+      <img class="mc-img" src="img/fifth-third-arena/01-aerial-northwest-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Fifth Third Arena</span>
+        <span class="mc-line">The Blackhawks&#39; practice and community ice arena (renamed the Blackhawks Ice Center in 2026), as it stands at the end of 2026.</span>
+        <span class="mc-where">1801 W Jackson Blvd, Near West Side</span>
+        <span class="mc-counts">4,383 triangles · 16 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="prairie-material/" data-slug="prairie-material">
+      <img class="mc-img" src="img/prairie-material/01-aerial-nw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">Prairie Materials Yard 32</span>
+        <span class="mc-line">The ready-mix concrete plant between the river, the rail spur and the Halsted St viaduct, a short walk from Chicago/Halsted.</span>
+        <span class="mc-where">835 N Peoria St, River West</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="chicago-700w/" data-slug="chicago-700w">
+      <img class="mc-img" src="img/chicago-700w/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip ">Existing</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Freedom Center North (700 W Chicago Ave)</span>
+        <span class="mc-line">The Chicago Tribune&#39;s 2002 north wing of its Freedom Center printing plant: a brick box with a tall block along Chicago Ave and an empty truck court on the north; disused. Heights from the 2022 LiDAR; window spacing, doors and rooftop units assumed.</span>
+        <span class="mc-where">700-756 W Chicago Ave, between the North Branch and Halsted St</span>
+        <span class="mc-counts">878 triangles · 12 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="roosevelt-road-bridge/" data-slug="roosevelt-road-bridge">
+      <img class="mc-img" src="img/roosevelt-road-bridge/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Roosevelt Rd bridge and viaduct</span>
+        <span class="mc-line">The 1928 bascule bridge and the viaduct that carries Roosevelt Rd over the yards, Wells St and the Rock Island tracks, with the Clark St junction on the deck.</span>
+        <span class="mc-where">Roosevelt Rd from Canal St to State St, over the South Branch and the rail yards</span>
+        <span class="mc-counts">12,597 triangles · 21 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="chicago-halsted-viaducts/" data-slug="chicago-halsted-viaducts">
+      <img class="mc-img" src="img/chicago-halsted-viaducts/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Halsted St and Chicago Ave viaducts</span>
+        <span class="mc-line">The two streets meeting on one deck over the railroad, as the cab ride draws them: one lane each way and raised bike lanes on Halsted, red bus lanes on Chicago, steel spans on concrete piers, a #8 bus at its stop.</span>
+        <span class="mc-where">Halsted St and Chicago Ave where they cross on one deck over the rail spur, and the Chicago Ave bridge over the North Branch</span>
+        <span class="mc-counts">14,622 triangles · 34 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="union-station-power-plant/" data-slug="union-station-power-plant">
+      <img class="mc-img" src="img/union-station-power-plant/01-aerial-se-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Union Station Power House</span>
+        <span class="mc-line">The 1931 Art Deco power house by Graham, Anderson, Probst &amp; White, with its two stacks. Threatened with demolition.</span>
+        <span class="mc-where">301 W Taylor St, on the South Branch&#39;s west bank</span>
+        <span class="mc-counts">9,728 triangles · 14 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="roosevelt-collection/" data-slug="roosevelt-collection">
+      <img class="mc-img" src="img/roosevelt-collection/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Roosevelt Collection</span>
+        <span class="mc-line">Shops, a cinema and two loft buildings round a raised court, level with the Roosevelt Rd viaduct, over parking.</span>
+        <span class="mc-where">150 W Roosevelt Rd, South Loop</span>
+        <span class="mc-counts">3,203 triangles · 15 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="target-clark/" data-slug="target-clark">
+      <img class="mc-img" src="img/target-clark/01-street-corner-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Target, Clark St and Roosevelt Rd</span>
+        <span class="mc-line">The store at viaduct level with its corner rotunda, over parking at grade, and the parking deck north of it.</span>
+        <span class="mc-where">1154 S Clark St, South Loop</span>
+        <span class="mc-counts">2,490 triangles · 20 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="river-city/" data-slug="river-city">
+      <img class="mc-img" src="img/river-city/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">River City</span>
+        <span class="mc-line">Bertrand Goldberg&#39;s 1986 S-shaped apartment block of rounded bays over a stone-faced base, with its marina.</span>
+        <span class="mc-where">800 S Wells St, on the South Branch, South Loop</span>
+        <span class="mc-counts">11,886 triangles · 19 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="old-post-office/" data-slug="old-post-office">
+      <img class="mc-img" src="img/old-post-office/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Old Main Post Office</span>
+        <span class="mc-line">The 1932 post office over the Eisenhower Expressway and Union Station&#39;s south tracks, with its corner towers and rooftop park.</span>
+        <span class="mc-where">433 W Van Buren St, Canal St to the river</span>
+        <span class="mc-counts">13,486 triangles · 14 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="mccormick-place/" data-slug="mccormick-place">
+      <img class="mc-img" src="img/mccormick-place/01-aerial-ne-v2-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">McCormick Place</span>
+        <span class="mc-line">The North, South and West buildings, Lakeside Center and the Grand Concourse, raised over the Metra Electric and the McCormick Place station.</span>
+        <span class="mc-where">2301 S Lake Shore Dr, Near South Side</span>
+        <span class="mc-counts">17,157 triangles · 13 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="union-station-chicago/" data-slug="union-station-chicago">
+      <img class="mc-img" src="img/union-station-chicago/01-aerial-sw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Union Station</span>
+        <span class="mc-line">The headhouse with the Great Hall&#39;s skylight, the concourse building on Jackson, the south platform canopies, and 222 and 300 S Riverside Plaza.</span>
+        <span class="mc-where">210 S Canal St, West Loop</span>
+        <span class="mc-counts">19,488 triangles · 17 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="mccormick-square/" data-slug="mccormick-square">
+      <img class="mc-img" src="img/mccormick-square/01-aerial-se-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Wintrust Arena and McCormick Square hotels</span>
+        <span class="mc-line">Wintrust Arena&#39;s bowl roof and glazed corners, the Marriott Marquis and the Hyatt Regency McCormick Place&#39;s two towers, with the bridge over Prairie Ave.</span>
+        <span class="mc-where">200 E Cermak Rd and around, Near South Side</span>
+        <span class="mc-counts">8,692 triangles · 13 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="ogilvie-500-west-madison/" data-slug="ogilvie-500-west-madison">
+      <img class="mc-img" src="img/ogilvie-500-west-madison/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Ogilvie Transportation Center and 500 W Madison</span>
+        <span class="mc-line">Helmut Jahn&#39;s 1987 tower with its curved glass atrium over Madison St, and Metra&#39;s train shed and platforms north to Lake St.</span>
+        <span class="mc-where">500 W Madison St, West Loop</span>
+        <span class="mc-counts">5,022 triangles · 16 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="lake-shore-drive-bridge/" data-slug="lake-shore-drive-bridge">
+      <img class="mc-img" src="img/lake-shore-drive-bridge/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Lake Shore Drive bridge</span>
+        <span class="mc-line">The 1937 double-deck bascule (the Link Bridge, now the FDR Memorial Bridge), with its approaches and the Navy Pier Flyover.</span>
+        <span class="mc-where">DuSable Lake Shore Dr over the Chicago River, Streeterville / Lakeshore East</span>
+        <span class="mc-counts">21,740 triangles · 14 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="griffin-msi/" data-slug="griffin-msi">
+      <img class="mc-img" src="img/griffin-msi/01-aerial-south-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Griffin Museum of Science and Industry</span>
+        <span class="mc-line">The 1893 Palace of Fine Arts, rebuilt in limestone, with its dome, pavilions and the Henry Crown Space Center.</span>
+        <span class="mc-where">57th St and Lake Shore Dr, Jackson Park, Hyde Park</span>
+        <span class="mc-counts">24,139 triangles · 10 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="daley-center/" data-slug="daley-center">
+      <img class="mc-img" src="img/daley-center/01-picasso-washington-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Daley Center and the Chicago Picasso</span>
+        <span class="mc-line">The 1965 courthouse tower in weathering steel and bronze glass; its plaza of granite paving, benches, fountain and trees; and the Chicago Picasso on its granite base, its sloping shoulders the slide children climb.</span>
+        <span class="mc-where">50 W Washington St, the Loop</span>
+        <span class="mc-counts">11,932 triangles · 21 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="city-hall/" data-slug="city-hall">
+      <img class="mc-img" src="img/city-hall/01-overview-sw-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">City Hall-County Building</span>
+        <span class="mc-line">The 1911 block filling LaSalle, Randolph, Clark and Washington: colossal columns on all four streets, two light courts, and the green roof.</span>
+        <span class="mc-where">121 N LaSalle St, the Loop</span>
+        <span class="mc-counts">30,530 triangles · 14 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li></ul>
+    </section>
+<section class="group" id="rail" aria-labelledby="rail-h">
+      <h2 id="rail-h">Rail infrastructure <span class="group-n">8</span></h2>
+      <ul class="cards-grid"><li>
+    <a class="mc" href="ohio-feeder/" data-slug="ohio-feeder">
+      <img class="mc-img" src="img/ohio-feeder/02-cut-aerial-after-t.jpg" width="480" height="254" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">Ohio Street feeder</span>
+        <span class="mc-line">The expressway ramp over the old rail yard, the river and Kingsbury St; the CrossTowner&#39;s north portal opens under its west end.</span>
+        <span class="mc-where">The Kennedy at Milwaukee Ave to Orleans St, River West</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="low-line/" data-slug="low-line">
+      <img class="mc-img" src="img/low-line/01-aerial-south-over-portal-and-feeder-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          
+        </span>
+        <span class="mc-name">The Low Line</span>
+        <span class="mc-line">The disused street-level industrial track the CrossTowner rides from its north portal to Chicago/Halsted.</span>
+        <span class="mc-where">Kinzie St to Chicago Ave beside the North Branch, River West</span>
+        
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="roosevelt-yards/" data-slug="roosevelt-yards">
+      <img class="mc-img" src="img/roosevelt-yards/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Amtrak and Metra yards at Roosevelt Rd</span>
+        <span class="mc-line">Amtrak&#39;s 14th Street Coach Yard and shops and Metra/BNSF&#39;s 14th Street yard: tracks, sheds and standing trains.</span>
+        <span class="mc-where">West bank of the South Branch, Polk St to 16th St</span>
+        <span class="mc-counts">55,575 triangles · 29 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="rock-island-line/" data-slug="rock-island-line">
+      <img class="mc-img" src="img/rock-island-line/01-tracks-and-neighbours-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Rock Island District tracks, Polk St to 18th St</span>
+        <span class="mc-line">Metra&#39;s Rock Island main line south of LaSalle Street Station: three tracks to Roosevelt Rd, two beyond. A Metra train runs south on it in the film&#39;s river shot.</span>
+        <span class="mc-where">Between Clark St and Wells St, under the Roosevelt Rd viaduct, South Loop</span>
+        <span class="mc-counts">6,840 triangles · 3 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="forest-hill-flyover/" data-slug="forest-hill-flyover">
+      <img class="mc-img" src="img/forest-hill-flyover/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Forest Hill Flyover (CREATE P3)</span>
+        <span class="mc-line">CSX&#39;s Blue Island Subdivision lifted on a steel viaduct over the Belt Railway&#39;s Kenton Line and Metra SouthWest Service.</span>
+        <span class="mc-where">Near 75th St and Western Ave, Ashburn / Chicago Lawn</span>
+        <span class="mc-counts">122,506 triangles · 12 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="gs19-71st-street/" data-slug="gs19-71st-street">
+      <img class="mc-img" src="img/gs19-71st-street/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-building">Under construction</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">71st St grade separation (CREATE GS19)</span>
+        <span class="mc-line">71st St lowered under a new bridge carrying CSX and Metra SouthWest Service, as it will be when done in 2027. It joins the Forest Hill Flyover.</span>
+        <span class="mc-where">71st St at the CSX tracks near Western Ave, Chicago Lawn</span>
+        <span class="mc-counts">22,078 triangles · 15 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="rock-island-connection/" data-slug="rock-island-connection">
+      <img class="mc-img" src="img/rock-island-connection/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Rock Island Connection (CREATE P2)</span>
+        <span class="mc-line">A planned two-track Metra flyover that lifts SouthWest Service trains off the 75th St freight corridor onto the Rock Island.</span>
+        <span class="mc-where">75th St to 72nd St, west of Halsted, Auburn Gresham</span>
+        <span class="mc-counts">40,932 triangles · 13 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="archer-gs9/" data-slug="archer-gs9">
+      <img class="mc-img" src="img/archer-gs9/01-aerial-southeast-t.jpg" width="480" height="274" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Archer Ave underpass (CREATE GS9)</span>
+        <span class="mc-line">Archer Ave lowered under the Belt Railway&#39;s two tracks, which stay where they are, with the buildings beside it.</span>
+        <span class="mc-where">Archer Ave at the Belt Railway, Archer Heights / Garfield Ridge</span>
+        <span class="mc-counts">44,711 triangles · 37 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li></ul>
+    </section>
+<section class="group" id="trains" aria-labelledby="trains-h">
+      <h2 id="trains-h">Trains <span class="group-n">4</span></h2>
+      <ul class="cards-grid"><li>
+    <a class="mc" href="crosstowner-train/" data-slug="crosstowner-train">
+      <img class="mc-img" src="img/crosstowner-train/01-aerial-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">CrossTowner train</span>
+        <span class="mc-line">The four-car single-deck train the film&#39;s cab rides in, from Stadler&#39;s data sheet for Metra&#39;s FLIRT, without its PowerPack.</span>
+        <span class="mc-where">Metra&#39;s Stadler FLIRT battery train, in CrossTowner livery</span>
+        <span class="mc-counts">24,388 triangles · 21 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="kiss-train/" data-slug="kiss-train">
+      <img class="mc-img" src="img/kiss-train/01-kiss-train-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-proposed">Proposed</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">CrossTowner double-decker</span>
+        <span class="mc-line">The double-deck train on the film&#39;s other tracks, adapted from a Caltrain KISS model with a reworked nose and new paint.</span>
+        <span class="mc-where">A four-car Stadler KISS, in CrossTowner livery</span>
+        <span class="mc-counts">557,036 triangles · 95 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="metra-train/" data-slug="metra-train">
+      <img class="mc-img" src="img/metra-train/01-train-side-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">Metra Rock Island train</span>
+        <span class="mc-line">The Metra train that runs south through the film&#39;s river shot: the locomotive leading, stainless bilevel gallery cars, the last a cab car.</span>
+        <span class="mc-where">An MP36PH-3S locomotive and six gallery cars, as on the Rock Island District</span>
+        <span class="mc-counts">2,092 triangles · 10 materials</span>
+        
+      </span>
+    </a>
+  </li><li>
+    <a class="mc" href="flirt-powerpack/" data-slug="flirt-powerpack">
+      <img class="mc-img" src="img/flirt-powerpack/01-powerpack-alone-t.jpg" width="480" height="270" alt="" loading="lazy" decoding="async">
+      <span class="mc-body">
+        <span class="mc-chips">
+          <span class="chip st-exists">Exists</span>
+          <span class="chip chip-3d">3D</span>
+        </span>
+        <span class="mc-name">FLIRT PowerPack</span>
+        <span class="mc-line">The short battery car between the FLIRT&#39;s intermediate cars, on its two bogies. Not in the film&#39;s train.</span>
+        <span class="mc-where">The battery module of Metra&#39;s Stadler FLIRT battery train</span>
+        <span class="mc-counts">1,410 triangles · 6 materials</span>
+        <p class="mc-film">Standalone model, not in a film</p>
+      </span>
+    </a>
+  </li></ul>
+    </section>
+<!-- /build:cards -->
+</div>
 
   <footer class="page-notes small text-secondary">
     <p class="mb-1">Models and images by Steven Vance, dedicated to the public domain under

@@ -1,5 +1,9 @@
 // The models gallery: cards grouped by kind from data/models.json; a card opens a dialog with the model's stills and,
 // when it has a GLB, a 3D viewer (<model-viewer>, loaded on demand) and a download link. #<slug> opens a model directly.
+// Each card links to the model's own page (<slug>/, made by build.mjs) for search engines and new tabs; a plain click
+// opens it here instead, as #<slug>. (Kept in step with build.mjs's card().)
+// The search box filters the cards as you type (every word must appear in the model's name, place, description,
+// sources, status or kind; case and accents ignored); ?q= in the address fills it.
 import { glbUrl, MODEL_VIEWER, AUTOLOAD_BYTES } from "./config.js";
 
 const GROUPS = [
@@ -31,7 +35,7 @@ function card(m) {
   const s = m.stills[0];
   const film = FILM[m.film] ? `<p class="mc-film">${esc(FILM[m.film])}</p>` : "";
   return `<li>
-    <a class="mc" href="#${esc(m.slug)}" data-slug="${esc(m.slug)}">
+    <a class="mc" href="${esc(m.slug)}/" data-slug="${esc(m.slug)}">
       <img class="mc-img" src="${esc(s.thumb)}" width="480" height="${Math.round(480 * s.h / s.w)}" alt="" loading="lazy" decoding="async">
       <span class="mc-body">
         <span class="mc-chips">
@@ -48,24 +52,66 @@ function card(m) {
   </li>`;
 }
 
+// ---- search ----
+const fold = (s) => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+const KIND_TITLE = Object.fromEntries(GROUPS);
+const haystack = new Map();   // slug -> folded text to search
+function matches(m, words) {
+  if (!haystack.has(m.slug)) haystack.set(m.slug, fold([m.name, m.where, m.line, m.sources, m.status, KIND_TITLE[m.kind],
+    m.glb ? "3d glb" : "", FILM[m.film], m.slug.replace(/-/g, " ")].join(" ")));
+  const h = haystack.get(m.slug);
+  return words.every((w) => h.includes(w));
+}
+const qBox = document.getElementById("q");
+let query = "";
+
 function render() {
   const main = document.getElementById("groups");
   const nav = document.getElementById("group-nav");
   const withGlb = models.filter((m) => m.glb).length;
   document.getElementById("summary").textContent =
     `${models.length} models, ${withGlb} with a 3D viewer. Open a card for its stills${withGlb ? ", the 3D model and its download" : ""}.`;
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  const shown = words.length ? models.filter((m) => matches(m, words)) : models;
+  const status = document.getElementById("search-status");
+  status.textContent = words.length ? (shown.length ? `${shown.length} of ${models.length} models match.` : "") : "";
+  if (!shown.length) {
+    main.innerHTML = `<p class="no-match">No models match “${esc(query.trim())}”. Try fewer or shorter words, or
+      <a href="#" id="clear-search">show all the models</a>.</p>`;
+    document.getElementById("clear-search").addEventListener("click", (e) => { e.preventDefault(); setQuery(""); qBox.focus(); });
+    nav.innerHTML = "";
+    return;
+  }
   main.innerHTML = GROUPS.map(([kind, title]) => {
     // the Hyde Park–Rogers Park film's models first, then the others, each in data order
-    const list = models.filter((m) => m.kind === kind).sort((a, b) => (a.film !== "hp") - (b.film !== "hp"));
+    const list = shown.filter((m) => m.kind === kind).sort((a, b) => (a.film !== "hp") - (b.film !== "hp"));
     if (!list.length) return "";
     return `<section class="group" id="${kind}" aria-labelledby="${kind}-h">
       <h2 id="${kind}-h">${esc(title)} <span class="group-n">${list.length}</span></h2>
       <ul class="cards-grid">${list.map(card).join("")}</ul>
     </section>`;
   }).join("");
-  nav.innerHTML = GROUPS.filter(([k]) => models.some((m) => m.kind === k))
+  nav.innerHTML = GROUPS.filter(([k]) => shown.some((m) => m.kind === k))
     .map(([k, t]) => `<a href="#${k}" class="group-link">${esc(t)}</a>`).join("");
 }
+
+// The query also goes in the address (?q=), replacing the history entry, so a search can be shared or reloaded
+function setQuery(q, fromBox) {
+  query = q;
+  if (!fromBox) qBox.value = q;
+  const u = new URL(location.href);
+  if (q.trim()) u.searchParams.set("q", q.trim()); else u.searchParams.delete("q");
+  history.replaceState(history.state, "", u);
+  render();
+}
+qBox.addEventListener("input", () => setQuery(qBox.value, true));
+document.getElementById("groups").addEventListener("click", (e) => {
+  const a = e.target.closest("a.mc");
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;   // new tab or window: the page
+  e.preventDefault();
+  location.hash = a.dataset.slug;
+});
+qBox.addEventListener("keydown", (e) => { if (e.key === "Escape" && qBox.value) { e.preventDefault(); setQuery(""); } });
 
 let mvLoading = null;
 function loadModelViewer() {
@@ -150,6 +196,7 @@ function dialogHtml(m) {
       <button type="button" class="btn-close" aria-label="Close" id="model-close"></button>
     </header>
     <p class="md-line">${esc(m.line)}</p>
+    <p class="small mb-1"><a href="${esc(m.slug)}/">This model's own page</a> (to link to or share)</p>
     ${m.credit ? `<p class="md-sources">${esc(m.credit)}</p>` : ""}
     ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}
     ${viewerBlock(m)}
@@ -200,6 +247,8 @@ fetch("data/models.json")
   .then((d) => {
     models = d.models;
     models.forEach((m) => bySlug.set(m.slug, m));
+    query = new URLSearchParams(location.search).get("q") || "";
+    qBox.value = query;
     render();
     route();
   })

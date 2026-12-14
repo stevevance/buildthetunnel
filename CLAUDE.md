@@ -74,6 +74,14 @@ wrangler r2 object put cabride-media/cabride-v1-1080.mp4 --file <path> --content
 
 `cabride/media/` holds local copies for offline testing (gitignored; add `?local` to the page's address).
 
+## Models gallery (models/)
+
+https://explore.buildthetunnelchicago.org/models/ lists the 3D models from `models/data/models.json` (stills in
+`models/img/<slug>/`, GLBs on R2 under `models/`). After any change to `models.json`, run `node models/build.mjs`: it
+writes the gallery's static cards and schema.org ItemList into `models/index.html`, a page per model at
+`models/<slug>/index.html`, and the models' entries in `sitemap.xml`. Commit its output; don't edit those by hand.
+`models/app.js` adds the search box and opens a model in a dialog (`#<slug>`).
+
 ## Faster-than-driving page (driving.html)
 
 https://explore.buildthetunnelchicago.org/driving.html ranks the CrossTowner trips that beat driving + 3 minutes
