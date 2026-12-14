@@ -75,7 +75,7 @@ wrangler r2 object put cabride-media/cabride-v1-1080.mp4 --file <path> --content
 `cabride/media/` holds local copies for offline testing (gitignored; add `?local` to the page's address).
 
 After a new video or a re-export of `cabride/data/`, run `node cabride/build.mjs` (and update its `UPLOAD_DATE` for a
-new video): it writes the page's schema.org VideoObject (a key moment per station, linked as `?t=<seconds>`) and the Transcript (every stop, the notes on screen and the announcements) into
+new video): it writes the page's schema.org VideoObject (a key moment per station, linked as `?t=<seconds>`) and the Transcript (each stop, with its notes and announcements) into
 `cabride/index.html`. Remake `cabride/img/poster.jpg` (the video's first frame) and `og.jpg` (the hero shot) from it too.
 
 ## Models gallery (models/)

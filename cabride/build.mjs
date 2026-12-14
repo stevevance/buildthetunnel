@@ -70,7 +70,7 @@ ${cards.map((q) => `<p class="rt-card">${q.kicker ? `<b class="rt-kicker">${esc(
 ${said.length ? `<ul class="rt-said">${said.map((q) => `<li>“${esc(q.text)}”</li>`).join("")}</ul>` : ""}</li>`;
 }).join("\n");
 const rideText = `<details class="ride-text" id="ride-text">
-  <summary><h2 class="h6 d-inline">Transcript</h2> <span class="text-secondary small">every stop, the notes on screen and the announcements</span></summary>
+  <summary><h2 class="h6 d-inline">Transcript</h2> <span class="text-secondary small">each stop, with its notes and announcements</span></summary>
   <ol class="rt-stops">
 ${stops}
   </ol>
