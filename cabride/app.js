@@ -980,3 +980,12 @@ $("replay").addEventListener("click", () => {
 
 updateStory(clipStart);
 openFromHash();
+// ?t=<seconds>: start at that moment of the film (each chapter's link in the page's VideoObject data uses it, for search
+// results' "key moments"; cabride/build-ld.mjs). A 360 view's address (#...) wins over it.
+{
+  const t0 = parseFloat(new URLSearchParams(location.search).get("t"));
+  if (Number.isFinite(t0) && t0 > 0 && !viewOfHash(location.hash)) {
+    const go = () => seekTo(t0);
+    if (video.readyState >= 1) go(); else video.addEventListener("loadedmetadata", go, { once: true });
+  }
+}

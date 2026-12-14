@@ -74,6 +74,10 @@ wrangler r2 object put cabride-media/cabride-v1-1080.mp4 --file <path> --content
 
 `cabride/media/` holds local copies for offline testing (gitignored; add `?local` to the page's address).
 
+After a new video or a re-export of `cabride/data/`, run `node cabride/build-ld.mjs` (and update its `UPLOAD_DATE` for a
+new video): it writes the page's schema.org VideoObject, with a key moment per station linked as `?t=<seconds>`, into
+`cabride/index.html`. Remake `cabride/img/poster.jpg` (the video's first frame) and `og.jpg` (the hero shot) from it too.
+
 ## Models gallery (models/)
 
 https://explore.buildthetunnelchicago.org/models/ lists the 3D models from `models/data/models.json` (stills in

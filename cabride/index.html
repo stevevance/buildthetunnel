@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Cab ride: Woodlawn to Rogers Park | Build the Tunnel</title>
-<meta name="description" content="Ride the proposed CrossTowner X1 from Woodlawn to Rogers Park through the Clinton–Roosevelt Connector tunnel, with a live map, the story beside the video, and a 360° view over Chicago/Halsted.">
+<meta name="description" content="Ride the proposed CrossTowner X1 from Woodlawn to Rogers Park through a new tunnel downtown, with a live map, the story beside the video, and a 360° view.">
 <link rel="canonical" href="https://explore.buildthetunnelchicago.org/cabride/">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
@@ -16,8 +16,11 @@
 <meta property="og:image" content="https://explore.buildthetunnelchicago.org/cabride/img/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="A rendered view of downtown Chicago from 380 meters above the Chicago/Halsted stop">
+<meta property="og:image:alt" content="A rendered view of downtown Chicago, under a sky of scattered clouds, from 380 meters above the Chicago/Halsted stop">
 <meta name="twitter:card" content="summary_large_image">
+<!-- build:videoobject (cabride/build-ld.mjs) -->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"VideoObject","name":"CrossTowner cab ride: Woodlawn to Rogers Park","description":"A rendered cab ride on the proposed CrossTowner X1, from 63rd St in Woodlawn to Howard/Clark in Rogers Park: up the Metra Electric, through a new tunnel under downtown Chicago (the Clinton–Roosevelt Connector) and out along the Union Pacific North line, sped up, with a stop for a 360-degree view over Chicago/Halsted.","thumbnailUrl":["https://explore.buildthetunnelchicago.org/cabride/img/poster.jpg","https://explore.buildthetunnelchicago.org/cabride/img/og.jpg"],"uploadDate":"2026-12-14T01:13:00-06:00","duration":"PT5M48S","contentUrl":"https://buildthetunnel-media.buildthetunnel.workers.dev/cabride-v6-1080.mp4","inLanguage":"en","isFamilyFriendly":true,"creator":{"@type":"Person","name":"Steven Vance"},"hasPart":[{"@type":"Clip","name":"63rd","startOffset":0,"endOffset":8,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=0"},{"@type":"Clip","name":"59th (University of Chicago)","startOffset":8,"endOffset":24,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=8"},{"@type":"Clip","name":"55th-56th-57th","startOffset":24,"endOffset":34,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=24"},{"@type":"Clip","name":"51st/53rd","startOffset":34,"endOffset":45,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=34"},{"@type":"Clip","name":"47th (Kenwood)","startOffset":45,"endOffset":59,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=45"},{"@type":"Clip","name":"Oakwood Blvd","startOffset":59,"endOffset":75,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=59"},{"@type":"Clip","name":"27th","startOffset":75,"endOffset":85,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=75"},{"@type":"Clip","name":"McCormick Place","startOffset":85,"endOffset":98,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=85"},{"@type":"Clip","name":"18th (Soldier Field)","startOffset":98,"endOffset":124,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=98"},{"@type":"Clip","name":"Roosevelt","startOffset":124,"endOffset":156,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=124"},{"@type":"Clip","name":"Taylor/Clinton","startOffset":156,"endOffset":173,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=156"},{"@type":"Clip","name":"Union Station","startOffset":173,"endOffset":193,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=173"},{"@type":"Clip","name":"Randolph/Clinton","startOffset":193,"endOffset":214,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=193"},{"@type":"Clip","name":"Chicago/Halsted","startOffset":214,"endOffset":233,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=214"},{"@type":"Clip","name":"Division/Elston","startOffset":233,"endOffset":246,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=233"},{"@type":"Clip","name":"Clybourn","startOffset":246,"endOffset":270,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=246"},{"@type":"Clip","name":"Addison/Lincoln","startOffset":270,"endOffset":286,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=270"},{"@type":"Clip","name":"Ravenswood","startOffset":286,"endOffset":302,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=286"},{"@type":"Clip","name":"Peterson/Ridge","startOffset":302,"endOffset":316,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=302"},{"@type":"Clip","name":"Rogers Park","startOffset":316,"endOffset":330,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=316"},{"@type":"Clip","name":"Howard/Clark","startOffset":330,"endOffset":348,"url":"https://explore.buildthetunnelchicago.org/cabride/?t=330"}]}</script>
+<!-- /build:videoobject -->
 
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
@@ -70,7 +73,7 @@
 <main class="app">
   <div class="col-video">
     <div class="stage" id="stage">
-      <video id="video" controls playsinline preload="auto" poster="img/poster.jpg"
+      <video id="video" controls playsinline preload="metadata" poster="img/poster.jpg"
              aria-label="Cab ride video: Woodlawn to Rogers Park, about six minutes">
         <track kind="captions" src="data/captions.vtt" srclang="en" label="English">
       </video>
