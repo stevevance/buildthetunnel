@@ -37,7 +37,7 @@ jobs:
             index.html popular.html driving.html ohareaccess.html signup.html analysis.html videos.html \
             flythrough planner maps img cabride models \
             lines.js favicon.svg apple-touch-icon.png \
-            sitemap.xml robots.txt CNAME \
+            sitemap.xml robots.txt CNAME googlebc3c7b7b4bbb18c5.html \
             _site/
 
       - uses: actions/configure-pages@v5
