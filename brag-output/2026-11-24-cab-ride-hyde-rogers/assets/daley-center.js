@@ -14,12 +14,15 @@
  *     steel 0.75 m east too, with the face plate about 1.5 m south of the OSM centre. The DSM's highest return is 11.8 m
  *     (thin plates fall between samples), so the height is the published 50 ft, 15.2 m above the base.
  *   - MEASURED, heading: square to the tower like the plaza (the photos show it facing Washington St head on).
- *   - FROM THE PHOTOS (Commons, scaled to the 15.2 m height; ASSUMED within about 0.5 m): the face plate, brow 3.8 m
- *     wide from 12.1 to 14.25 m, snout to the chin at 9.25 m, almond eyes and two nostrils cut through, 0.45 m in front
- *     of the neck; the neck in front view, a bell 3.8 m wide at the foot narrowing to a knobbed neck under the chin; the
- *     spine in side view, a bell 2.9 m deep and an upright 0.6 m deep behind the face; two wings, crescents 6 m long and
- *     2.6-15.2 m high round a 4 m opening, splayed 31 degrees either side of the spine (6.3 m across from the front,
- *     5.1 m deep); the shoulders, one saddle plate 11 m wide with lobes 4.4 m high, leaning back 34 degrees.
+ *   - FROM THE PHOTOS (Commons, scaled to the 15.2 m height; ASSUMED within about 0.5 m; revised 2026-12-13 from 18
+ *     more, refs/daley-center/more/, after Steven's review): the face plate, a flat-topped brow 3.7 m wide with pointed
+ *     ends, a straight nose 1.2 m wide to a rounded tip at 9.6 m, 0.45 m in front of the neck, with the eye (an almond
+ *     ridge, two pupils) and two nostrils attached to it, not cut through; the neck in front view, a bell 3.8 m wide at
+ *     the foot narrowing to a knobbed neck under the chin; the spine in side view, a bell 2.9 m deep and an upright 0.6 m
+ *     deep behind the face; two wings, crescents 6 m long round a 4 m opening, leaning forward (their tops near the spine,
+ *     meeting above the face from the front; their feet at the back, on the lobes), splayed 36 degrees either side of
+ *     the spine; the shoulders, one plate 12 m wide at its foot with two tall lobes 4.95 m high, which is also the slide:
+ *     its low edge on the granite base in front of the bell, rising north at 38 degrees (PIC_SLIDE).
  *   - ASSUMED: plates 10 cm thick (rendered as flat extrusions of their outlines), 13 rods 7 cm across per wing at 35
  *     degrees off vertical (the photos show about that many), the sculpture symmetric about its spine (the real one is
  *     a little asymmetric). Its weathered Cor-Ten is greyer than the tower's: `picasso-steel` 0x746d65 and lighter
@@ -63,8 +66,9 @@
  * County flag is simplified from Steven's photo. A fourth group by Clark St (with the Illinois flag) and the row south
  * of Washington St are not drawn.
  * Sources: refs/daley-center/SOURCES.md. Counts are on the group as userData.counts (and in the daley-center.json
- * sidecar): 10,744 triangles (268 instances: 60 tower and 96 lobby mullions, 25 jets, 22 trees, 6 planters, 6 shrubs,
- * 5 benches, 26 Picasso rods), 17 materials, one canvas texture of 512 px. Without the Picasso: 8,784 triangles.
+ * sidecar): 11,932 triangles (268 instances: 60 tower and 96 lobby mullions, 25 jets, 22 trees, 6 planters, 6 shrubs,
+ * 5 benches, 26 Picasso rods), 21 materials in the GLB (2026-12-13, exported in Chrome), canvas textures for the
+ * paving (512 px), the granite (256 px a metre) and the flags.
  */
 export const DALEY_CENTER_CENTRE = [-87.6303, 41.884];
 // [west, south, east, north]: the block from curb to curb (tower, plaza and sidewalks)
@@ -121,9 +125,12 @@ const FLAG_W = 2.9, FLAG_H = 1.75;                      // ASSUMED: about 6 by 1
 // Plate outlines in metres from the photos (refs/daley-center/picasso-*.jpg), heights above the base's top, the whole 15.2 m.
 // Front-plane plates are [x east, y up]; side plates are [s back (north) from the spine, y up]. Mirrored where half is given.
 const PIC = {
-  // The face: a mask facing Washington St, the brow 3.8 m wide, a long snout to the chin
-  face: [[0, 14.25], [1.2, 14.15], [1.9, 13.9], [1.95, 13.3], [1.6, 12.6], [0.85, 12.15], [0.8, 11.8], [0.7, 10.5],
-    [0.55, 9.6], [0.3, 9.3], [0, 9.25]],
+  // The face (redrawn 2026-12-13 from the front views, Commons "Chicago Picasso, Loop" and "Picasso sculpture
+  // (7371294844)", after Steven: "wrong details ... what the so-called face looks like"): a brow 3.7 m wide, its top
+  // nearly flat, ending in a point either side, its underside sweeping in to a straight nose 1.2 m wide that runs down
+  // to a rounded tip, with two nostrils near the end
+  face: [[0, 14.1], [0.9, 14.05], [1.5, 13.88], [1.85, 13.25], [1.45, 13.0], [1.05, 12.78], [0.75, 12.55], [0.6, 12.3],
+    [0.6, 10.6], [0.66, 10.2], [0.62, 9.85], [0.45, 9.62], [0, 9.58]],
   // The neck in front view: a bell 3.8 m wide at the foot, narrowing to a knobbed neck under the chin
   neck: [[0, 0], [1.9, 0], [1.85, 1.2], [1.6, 2.5], [1.2, 3.5], [0.95, 4.4], [0.6, 5.4], [0.35, 6.3], [0.3, 7.0],
     [0.6, 7.6], [0.25, 8.2], [0.4, 8.7], [0.2, 9.2], [0.25, 10.0], [0, 10.0]],
@@ -132,18 +139,27 @@ const PIC = {
   spine: [[-0.3, 0], [-0.25, 2], [-0.1, 4], [0, 5.5], [0, 9.4], [-0.47, 9.4], [-0.47, 14.0], [0, 14.6], [0.5, 14.8],
     [0.6, 14.0], [0.6, 6], [1.0, 4.5], [1.8, 2.5], [2.6, 0]],
   // A wing (the "hair"): a crescent in its own plane, 5 m back from the spine before the stretch below, its foot on the shoulders. Its outer edge
-  // runs from the top of its mouth (at the spine) over the back to the foot and up the front to the mouth's bottom; the
+  // runs from the top of its mouth (at the spine) over the top and down the back to the foot, then up to the mouth's bottom; the
   // inner edge is a 4 m circle round the rods, open toward the spine
-  wing: [[0.02, 11.4], [0.3, 13.5], [1.3, 14.8], [2.8, 15.2], [4.3, 14.4], [5.0, 12.0], [4.6, 9.5], [3.2, 5.8], [1.5, 3.0],
-    [0.15, 2.6], [0, 5.5], [-0.05, 7.5], [0.02, 8.6]],
+  // (redrawn 2026-12-13: each wing leans forward, its top near the spine, so in the front views the two tops meet above
+  // the face, and its foot is at the back, resting near the top of a shoulder lobe, hidden behind it from the front;
+  // Commons "Picasso sculpture (7371294844)" from behind and "Chicago Picasso, Loop" from the front)
+  wing: [[0.02, 11.4], [0.15, 13.6], [0.7, 14.9], [1.6, 15.2], [2.6, 14.7], [3.6, 13.2], [4.4, 11.0], [4.9, 8.5],
+    [5.0, 6.0], [4.7, 4.4], [4.2, 3.9], [3.2, 4.5], [2.0, 5.7], [1.0, 6.9], [0.3, 7.8], [0.02, 8.6]],
   hole: { s: 1.9, y: 10.0, r: 2.0 },
-  // The shoulders: one saddle plate, two lobes 4.4 m high either side of the bell, leaning back 34 degrees
-  shoulders: [[-5.4, 0], [-5.5, 2.2], [-5.0, 3.6], [-4.0, 4.4], [-3.0, 4.3], [-2.0, 3.4], [-1.0, 2.6], [0, 2.4], [1.0, 2.6],
-    [2.0, 3.4], [3.0, 4.3], [4.0, 4.4], [5.0, 3.6], [5.5, 2.2], [5.4, 0]],
+  // The shoulders: one saddle plate, two lobes 4.4 m high either side of the bell; it is also the slide (PIC_SLIDE)
+  // (redrawn 2026-12-13 from the front views: two tall rounded lobes about 5 m high either side of the bell, and below
+  // their outer sides straight edges flaring out to the base's corners)
+  shoulders: [[-6.0, 0], [-4.7, 1.6], [-4.65, 3.0], [-4.5, 4.2], [-4.0, 4.8], [-3.3, 4.95], [-2.6, 4.85], [-2.0, 4.4],
+    [-1.75, 3.5], [-1.2, 2.6], [0, 2.3], [1.2, 2.6], [1.75, 3.5], [2.0, 4.4], [2.6, 4.85], [3.3, 4.95], [4.0, 4.8],
+    [4.5, 4.2], [4.65, 3.0], [4.7, 1.6], [6.0, 0]],
 };
-// The wings splay 31 degrees off the spine and are stretched 1.2 times back (6 m long): 6.3 m across from the front and
-// 5.1 m deep from the side, as in the photos. Plates 10 cm thick; 13 rods per wing
-const PIC_WING_ANG = 31 * Math.PI / 180, PIC_WING_STRETCH = 1.2, PIC_T = 0.1, PIC_RODS = 13;
+// The wings splay off the spine and are stretched 1.2 times back (6 m long). Plates 10 cm thick; 13 rods per wing
+// (2026-12-13: splay 36 degrees, was 31, so the wings span about 6.5 m in the front views)
+const PIC_WING_ANG = 36 * Math.PI / 180, PIC_WING_STRETCH = 1.2, PIC_T = 0.1, PIC_RODS = 13;
+// The slide: its low edge 3.3 m south of the spine's foot, rising north at 38 degrees. ASSUMED from the side views
+// (Commons: "Chicago Picasso at Daley Plaza, July 2011", "Daley Plaza 20241014"), within about 5 degrees and 0.5 m
+const PIC_SLIDE = { front: 3.3, ang: 38 };
 
 // A seeded random number in [0, 1)
 const rng = (seed) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -158,8 +174,23 @@ class Batch {
     this.parts.get(mat).push(g);
   }
   box(mat, u0, u1, y0, y1, w0, w1) {
-    const T = this.THREE, g = new T.BoxGeometry(u1 - u0, y1 - y0, w1 - w0);
-    this.add(mat, g, new T.Matrix4().makeTranslation((u0 + u1) / 2, (y0 + y1) / 2, (w0 + w1) / 2));
+    const T = this.THREE, g = new T.BoxGeometry(u1 - u0, y1 - y0, w1 - w0), c = [(u0 + u1) / 2, (y0 + y1) / 2, (w0 + w1) / 2];
+    // UVs in metres, each face mapped on its own plane (so a texture's repeat is per metre on every block)
+    const P = g.attributes.position, N = g.attributes.normal, uv = g.attributes.uv;
+    for (let i = 0; i < P.count; i++) {
+      const x = P.getX(i) + c[0], y = P.getY(i) + c[1], z = P.getZ(i) + c[2], ax = Math.abs(N.getX(i)), ay = Math.abs(N.getY(i));
+      if (ax > 0.5) uv.setXY(i, z, y); else if (ay > 0.5) uv.setXY(i, x, z); else uv.setXY(i, x, y);
+    }
+    this.add(mat, g, new T.Matrix4().makeTranslation(...c));
+  }
+  // A quad facing `n` ([x, y, z], axis-aligned) over the box u0..u1, y0..y1, w0..w1 (flat in the axis it faces): for
+  // surfaces seen from one side only, such as the inside of a stairwell
+  quad(mat, u0, u1, y0, y1, w0, w1, n) {
+    const T = this.THREE, g = new T.PlaneGeometry(1, 1), m = new T.Matrix4();
+    const q = new T.Quaternion().setFromUnitVectors(new T.Vector3(0, 0, 1), new T.Vector3(...n));
+    const sx = n[0] ? w1 - w0 : u1 - u0, sy = n[1] ? w1 - w0 : y1 - y0;
+    m.compose(new T.Vector3((u0 + u1) / 2, (y0 + y1) / 2, (w0 + w1) / 2), q, new T.Vector3(sx, sy, 1));
+    this.add(mat, g, m);
   }
   meshes() {
     const T = this.THREE, out = [];
@@ -199,6 +230,22 @@ function pavingTexture(THREE) {
   const t = new THREE.CanvasTexture(c);
   t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(1 / 12, 1 / 12);
   t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+
+// Granite: light grey, flecked with pink, white and black grains, 256 px a metre (UVs in metres: Batch.box)
+function graniteTexture(THREE) {
+  const c = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(256, 256) : document.createElement("canvas");
+  c.width = c.height = 256;
+  const x = c.getContext("2d"), r = rng(23);
+  x.fillStyle = "#b7b1aa"; x.fillRect(0, 0, 256, 256);
+  const grains = [["#9d958e", 2600, 2.2], ["#c9b3a8", 1400, 2.0], ["#d8d4cf", 1500, 1.6], ["#5d5754", 900, 1.4], ["#3b3735", 350, 1.1]];
+  for (const [col, n, sz] of grains) {
+    x.fillStyle = col;
+    for (let i = 0; i < n; i++) { const w = sz * (0.6 + r()); x.fillRect(r() * 256, r() * 256, w, w * (0.6 + 0.8 * r())); }
+  }
+  const t = new THREE.CanvasTexture(c);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
 }
 
@@ -269,7 +316,7 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     soffit: mat("soffit", 0x5e4a3c, { rough: 0.85 }),
     roof: mat("roof", 0x5b5854, { rough: 0.95 }),
     paving: mat("granite-paving", 0xffffff, { rough: 0.9, map: pavingTexture(THREE) }),
-    granite: mat("granite", 0x8d8882, { rough: 0.85 }),
+    granite: mat("granite", 0xffffff, { rough: 0.85, map: graniteTexture(THREE) }),   // light grey granite flecked pink and black (Commons photos of the benches and the pedway stairs)
     water: mat("water", 0x4f7488, { rough: 0.5, metal: 0.1 }),
     jet: mat("fountain-jet", 0xe8eef0, { rough: 0.6, opacity: 0.75 }),
     trunk: mat("tree-trunk", 0x4a3b2e, { rough: 0.95 }),
@@ -381,10 +428,12 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
   // Pedway stairs: walls, treads dropping 0.18 m each, a landing, and granite parapets on three sides
   for (const st of stairs) {
     const [u0, u1, w0, w1] = hole(st), bot = PLAZA - st.depth - 0.4;
-    box(M.well, u0, u1, bot - 0.2, bot, w0, w1);                         // the landing at the bottom
+    // The landing and the well's walls are single quads facing into the well, so nothing below the plaza can show
+    // from outside the opening, however a map draws (or doesn't draw) its ground (Steven, 2026-12-13)
+    B.quad(M.well, u0, u1, bot, bot, w0, w1, [0, 1, 0]);                  // the landing at the bottom
     const wt = PLAZA - 0.05;                                            // the walls stop 5 cm under the paving
-    box(M.well, u0, u1, bot, wt, w0 - 0.2, w0); box(M.well, u0, u1, bot, wt, w1, w1 + 0.2);
-    box(M.well, u0 - 0.2, u0, bot, wt, w0, w1); box(M.well, u1, u1 + 0.2, bot, wt, w0, w1);
+    B.quad(M.well, u0, u1, bot, wt, w0, w0, [0, 0, 1]); B.quad(M.well, u0, u1, bot, wt, w1, w1, [0, 0, -1]);
+    B.quad(M.well, u0, u0, bot, wt, w0, w1, [1, 0, 0]); B.quad(M.well, u1, u1, bot, wt, w0, w1, [-1, 0, 0]);
     const n = Math.round(st.depth / 0.18), tread = st.run / n;
     for (let k = 0; k < n; k++) {
       const a = st.start + st.dir * k * tread, b = a + st.dir * tread, y = PLAZA - (k + 1) * 0.18;
@@ -450,14 +499,25 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     const pz = toUW([0, PLANTER_ROW_Z])[1];
     const planters = new THREE.InstancedMesh(new THREE.BoxGeometry(1.8, 0.8, 1.8), M.granite, PLANTER_X.length);
     const shrubs = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(0.75, 0), M.leaf, PLANTER_X.length);
-    const benches = new THREE.InstancedMesh(new THREE.BoxGeometry(3.6, 0.45, 0.6), M.granite, BENCH_X.length);
+    // Each bench: a rough granite slab 2.6 m by 0.6 m, its top 0.45 m up, on two granite blocks 0.3 m wide set 0.3 m in
+    // from its ends, with the gap under it (Commons photo "Chicago MG 4128"; sizes ASSUMED from the people on it)
+    const benchGeo = (() => {
+      const parts = [new THREE.BoxGeometry(2.6, 0.2, 0.6).translate(0, 0.4, 0),
+        new THREE.BoxGeometry(0.3, 0.35, 0.5).translate(-0.85, 0.125, 0), new THREE.BoxGeometry(0.3, 0.35, 0.5).translate(0.85, 0.125, 0)];
+      const g = new THREE.BufferGeometry(), at = (k) => parts.flatMap((q) => Array.from(q.toNonIndexed().attributes[k].array));
+      g.setAttribute("position", new THREE.Float32BufferAttribute(at("position"), 3));
+      g.setAttribute("normal", new THREE.Float32BufferAttribute(at("normal"), 3));
+      g.setAttribute("uv", new THREE.Float32BufferAttribute(at("uv"), 2));
+      return g;
+    })();
+    const benches = new THREE.InstancedMesh(benchGeo, M.granite, BENCH_X.length);
     planters.name = "planters"; shrubs.name = "planter-shrubs"; benches.name = "benches";
     PLANTER_X.forEach((x, i) => {
       const u = toUW([x, PLANTER_ROW_Z])[0];
       planters.setMatrixAt(i, m4.compose(p.set(u, PLAZA + 0.35, pz), q, s));
       shrubs.setMatrixAt(i, m4.compose(p.set(u, PLAZA + 1.0, pz), q, new THREE.Vector3(1, 0.6, 1)));
     });
-    BENCH_X.forEach((x, i) => benches.setMatrixAt(i, m4.compose(p.set(toUW([x, PLANTER_ROW_Z])[0], PLAZA + 0.175, pz), q, s)));
+    BENCH_X.forEach((x, i) => benches.setMatrixAt(i, m4.compose(p.set(toUW([x, PLANTER_ROW_Z])[0], PLAZA - 0.05, pz), q, s)));
     frame.add(planters, shrubs, benches);
   }
 
@@ -493,12 +553,23 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     const at = (...ms) => ms.reduce((a, b) => a.multiply(b), T.clone());
     const tr = (x, y, z) => new THREE.Matrix4().makeTranslation(x, y, z), rotY = (a) => new THREE.Matrix4().makeRotationY(a);
     const ring = (cx, cy, r, n) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i * 2 * Math.PI / n), cy + r * Math.sin(i * 2 * Math.PI / n)]);
-    // The face, 0.45 m in front of the neck, with its almond eyes and two nostrils cut through
-    const eye = (cx) => ring(0, 0, 1, 12).map(([x, y]) => [cx + 0.3 * x, 13.15 + 0.11 * y]);   // 0.6 m by 0.22 m
-    plate(smooth(mirror(PIC.face)), [eye(-0.6), eye(0.6), ring(-0.22, 9.75, 0.1, 8), ring(0.22, 9.75, 0.1, 8)], at(tr(0, 0, 1.95)));
+    // The face, 0.45 m in front of the neck, a whole plate (nothing cut through it). Attached to its front (Steven,
+    // 2026-12-13: "the nose and two nostrils are not holes in the metal plates ... but are attachments"): the eye, an
+    // almond ridge across the middle of the brow with two round pupils inside it, and two round nostrils near the nose's
+    // tip, each a low dome
+    const almond = (hw, hh, cy) => Array.from({ length: 24 }, (_, i) => {
+      const t = (i / 24) * 2 * Math.PI, x = Math.cos(t);
+      return [hw * x, cy + Math.sign(Math.sin(t)) * hh * Math.pow(1 - x * x, 0.75)];
+    });
+    const EYE_Y = 13.2, FRONT = 1.95 + PIC_T / 2;                    // the face plate's front surface
+    plate(smooth(mirror(PIC.face)), [], at(tr(0, 0, 1.95)));
+    plate(almond(0.72, 0.24, EYE_Y), [almond(0.62, 0.16, EYE_Y)], at(tr(0, 0, FRONT + PIC_T / 2 - 0.02)));   // the eye's ridge, 8 cm proud
+    const dome = new THREE.SphereGeometry(1, 12, 6, 0, 2 * Math.PI, 0, Math.PI / 2).rotateX(Math.PI / 2);   // a half sphere facing +z
+    for (const [x, y, r] of [[-0.2, EYE_Y, 0.08], [0.2, EYE_Y, 0.08], [-0.25, 9.95, 0.12], [0.25, 9.95, 0.12]])
+      B.add(M.picasso, dome, at(tr(x, y, FRONT - 0.01), new THREE.Matrix4().makeScale(r, r, r * 0.7)));
     plate(smooth(mirror(PIC.neck), 3), [], at(tr(0, 0, 1.5)));                         // the neck and bell, front view
     plate(PIC.spine, [], at(tr(0, 0, 1.5), rotY(Math.PI / 2)));                       // the spine, side view (s runs north)
-    // The wings splay back 31 degrees either side of the spine, their front edges inside it; each crescent is its outer
+    // The wings splay back PIC_WING_ANG either side of the spine, their front edges inside it; each crescent is its outer
     // edge then the inner circle, from the mouth's bottom round the back to its top
     const { s: hs, y: hy, r: hr } = PIC.hole, wings = [
       at(tr(0, 0, 1.3), rotY(Math.PI / 2 + PIC_WING_ANG), new THREE.Matrix4().makeScale(PIC_WING_STRETCH, 1, 1)),
@@ -506,10 +577,13 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     const a0 = Math.acos((0.02 - hs) / hr), arc = Array.from({ length: 25 }, (_, i) => -a0 + i * 2 * a0 / 24);
     const crescent = [...smooth(PIC.wing, 4, true), ...arc.map((a) => [hs + hr * Math.cos(a), hy + hr * Math.sin(a)])];
     for (const m of wings) plate(crescent, [], m);
-    // The shoulders lean back 34 degrees; their outline is stretched so the lobes stand 4.4 m high
-    const lean = 34 * Math.PI / 180;
-    plate(smooth(PIC.shoulders.map(([x, y]) => [x, y / Math.cos(lean)]), 3), [],
-      at(tr(0, 0, -2.0), new THREE.Matrix4().makeRotationX(lean)));
+    // The shoulders and the slide: one plate whose low edge lies on the granite base in front of the bell (PIC_SLIDE.front
+    // south of the spine) and rises toward the back at PIC_SLIDE.ang, so its top edge is the two lobes, 4.4 m high, with
+    // the gap under its high back end (the slope children climb and slide down; Steven, 2026-12-13, and the Commons
+    // photos). Its outline is stretched along the slope so the lobes keep their height
+    const ang = PIC_SLIDE.ang * Math.PI / 180;
+    plate(smooth(PIC.shoulders.map(([x, y]) => [x, y / Math.sin(ang)]), 3), [],
+      at(tr(0, 0, PIC_SLIDE.front), new THREE.Matrix4().makeRotationX(-(Math.PI / 2 - ang))));
     // Rods: 13 parallel steel rods across each wing's opening, 35 degrees off vertical, ends 12 cm into the plate
     const rods = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 6, 1, true), M.rods, 2 * PIC_RODS);
     rods.name = "picasso-rods";

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-10",
+  "generated": "2026-12-13",
   "models": [
     {
       "slug": "howard-clark",
@@ -2821,6 +2821,254 @@
       "triangles": 2092,
       "materials": 10,
       "sources": "Wikimedia Commons photos"
+    },
+    {
+      "slug": "state-lake-station",
+      "name": "State/Lake (Loop L)",
+      "kind": "stations",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "On the Loop L over Lake St, at State St",
+      "line": "The CTA's new, fully accessible State/Lake station, by SOM: a glass vault over both platforms that swells into a bowl over State St, with stairs, escalators and elevators at the corners. Built to the 2021 renderings; the track centers and the structure under the platforms are assumed. Opening 2029.",
+      "stills": [
+        {
+          "src": "img/state-lake-station/01-state-st-from-south.jpg",
+          "thumb": "img/state-lake-station/01-state-st-from-south-t.jpg",
+          "caption": "State St, from the south",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/state-lake-station/02-aerial-nw.jpg",
+          "thumb": "img/state-lake-station/02-aerial-nw-t.jpg",
+          "caption": "Aerial from the north-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/state-lake-station/03-ne-corner.jpg",
+          "thumb": "img/state-lake-station/03-ne-corner-t.jpg",
+          "caption": "Stairs and escalators at the north-east corner",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/state-lake-station/04-balcony-south.jpg",
+          "thumb": "img/state-lake-station/04-balcony-south-t.jpg",
+          "caption": "The bowl's balcony over State St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/state-lake-station/05-platform-level.jpg",
+          "thumb": "img/state-lake-station/05-platform-level-t.jpg",
+          "caption": "On the platform",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "state-lake-station.glb",
+      "glbBytes": 2591108,
+      "triangles": 34580,
+      "materials": 11,
+      "sources": "OSM; Cook County LiDAR (2022); CTA and CDOT renderings (2021)"
+    },
+    {
+      "slug": "uchicago-cancer-pavilion",
+      "name": "AbbVie Foundation Cancer Pavilion",
+      "kind": "proposed",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "E 57th St between Maryland and Drexel Aves, Hyde Park (UChicago Medicine)",
+      "line": "CannonDesign's cancer hospital: a glass block in white fins whose top sweeps down to a terrace, a rounded corner over the drop-off court, and waving floor edges over the 57th St entrance. Opening 2027.",
+      "stills": [
+        {
+          "src": "img/uchicago-cancer-pavilion/01-57th-street.jpg",
+          "thumb": "img/uchicago-cancer-pavilion/01-57th-street-t.jpg",
+          "caption": "57th St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/uchicago-cancer-pavilion/02-se-corner-dropoff.jpg",
+          "thumb": "img/uchicago-cancer-pavilion/02-se-corner-dropoff-t.jpg",
+          "caption": "The rounded corner at 57th St and Drexel Ave",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/uchicago-cancer-pavilion/03-entrance-wave-close.jpg",
+          "thumb": "img/uchicago-cancer-pavilion/03-entrance-wave-close-t.jpg",
+          "caption": "The waving floor edges over the entrance",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/uchicago-cancer-pavilion/04-terrace-nw.jpg",
+          "thumb": "img/uchicago-cancer-pavilion/04-terrace-nw-t.jpg",
+          "caption": "The terrace, from the north-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/uchicago-cancer-pavilion/05-dropoff-canopy-close.jpg",
+          "thumb": "img/uchicago-cancer-pavilion/05-dropoff-canopy-close-t.jpg",
+          "caption": "The drop-off canopy",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "uchicago-cancer-pavilion.glb",
+      "glbBytes": 367344,
+      "triangles": 10796,
+      "materials": 13,
+      "sources": "OSM; Cook County LiDAR (2022); UChicago Medicine and CannonDesign renderings; Chicago YIMBY photos (2025)"
+    },
+    {
+      "slug": "larrabee-955",
+      "name": "955 N Larrabee",
+      "kind": "proposed",
+      "film": "standalone",
+      "status": "Under construction",
+      "where": "Oak St and Larrabee St, Near North Side",
+      "line": "A seven-story, 78-unit mixed-income CHA building by Pappageorge Haymes Partners, with a one-story garage wing on Oak St and a terrace on its roof, drawn as designed.",
+      "stills": [
+        {
+          "src": "img/larrabee-955/01-corner-nw.jpg",
+          "thumb": "img/larrabee-955/01-corner-nw-t.jpg",
+          "caption": "Oak St and Larrabee St, from the north-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/larrabee-955/02-larrabee-front.jpg",
+          "thumb": "img/larrabee-955/02-larrabee-front-t.jpg",
+          "caption": "Larrabee St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/larrabee-955/03-terrace-ne.jpg",
+          "thumb": "img/larrabee-955/03-terrace-ne-t.jpg",
+          "caption": "The terrace over the garage, from the north-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/larrabee-955/04-oak-front.jpg",
+          "thumb": "img/larrabee-955/04-oak-front-t.jpg",
+          "caption": "Oak St",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "larrabee-955.glb",
+      "glbBytes": 194732,
+      "triangles": 6244,
+      "materials": 11,
+      "sources": "Cook County parcels and LiDAR (2022); Pappageorge Haymes renderings; City permits"
+    },
+    {
+      "slug": "daley-center",
+      "name": "Daley Center and the Chicago Picasso",
+      "kind": "existing",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "50 W Washington St, the Loop",
+      "line": "The 1965 courthouse tower in weathering steel and bronze glass; its plaza of granite paving, benches, fountain and trees; and the Chicago Picasso on its granite base, its sloping shoulders the slide children climb.",
+      "stills": [
+        {
+          "src": "img/daley-center/01-picasso-washington.jpg",
+          "thumb": "img/daley-center/01-picasso-washington-t.jpg",
+          "caption": "The Chicago Picasso, from Washington St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/daley-center/02-picasso-se.jpg",
+          "thumb": "img/daley-center/02-picasso-se-t.jpg",
+          "caption": "The Picasso from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/daley-center/03-picasso-sw.jpg",
+          "thumb": "img/daley-center/03-picasso-sw-t.jpg",
+          "caption": "The Picasso from the south-west, the slide rising to the shoulders",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/daley-center/04-aerial-sw.jpg",
+          "thumb": "img/daley-center/04-aerial-sw-t.jpg",
+          "caption": "Aerial from the south-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/daley-center/05-aerial-se.jpg",
+          "thumb": "img/daley-center/05-aerial-se-t.jpg",
+          "caption": "The plaza from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/daley-center/06-bench.jpg",
+          "thumb": "img/daley-center/06-bench-t.jpg",
+          "caption": "A granite bench, and the planters toward Washington St",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "daley-center.glb",
+      "glbBytes": 868544,
+      "triangles": 11932,
+      "materials": 21,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA, public domain)"
+    },
+    {
+      "slug": "city-hall",
+      "name": "City Hall-County Building",
+      "kind": "existing",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "121 N LaSalle St, the Loop",
+      "line": "The 1911 block filling LaSalle, Randolph, Clark and Washington: colossal columns on all four streets, two light courts, and the green roof.",
+      "stills": [
+        {
+          "src": "img/city-hall/01-overview-sw.jpg",
+          "thumb": "img/city-hall/01-overview-sw-t.jpg",
+          "caption": "Aerial from the south-west",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/city-hall/02-clark.jpg",
+          "thumb": "img/city-hall/02-clark-t.jpg",
+          "caption": "Clark St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/city-hall/03-lasalle.jpg",
+          "thumb": "img/city-hall/03-lasalle-t.jpg",
+          "caption": "LaSalle St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/city-hall/04-south-court-down-from-west.jpg",
+          "thumb": "img/city-hall/04-south-court-down-from-west-t.jpg",
+          "caption": "The south light court, from the west",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "city-hall.glb",
+      "glbBytes": 986768,
+      "triangles": 30530,
+      "materials": 14,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA, public domain)"
     }
   ]
 }

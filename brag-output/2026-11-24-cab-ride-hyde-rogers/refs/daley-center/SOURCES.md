@@ -51,3 +51,28 @@ allowed list was used.
 | `picasso-12.jpg` | https://commons.wikimedia.org/wiki/File:Chicago_Blackhawks_-_Chicago_Picaso_(4838269639).jpg | Jeramey Jannene | Public domain | 2010-04-14 | Straight front (with a Blackhawks helmet, 2010) | All front-view widths and heights, scaled to 15.2 m; the helmet ignored |
 
 Some photos were saved at their original size where Commons gave no 1600 px thumbnail (up to 1920 px).
+
+## More photos (2026-12-13, Mac; for the slide, the face, the wings, the benches and the granite)
+
+Saved in `more/` at 1280 px from Wikimedia Commons (`more/commons-more.json` has every file's page, author, license and date).
+
+| File | URL | Author | License | Date | What the model took |
+|---|---|---|---|---|---|
+| `more/m-01.jpg` | https://commons.wikimedia.org/wiki/File:20071027_Chicago_Picasso_with_kids.JPG | TonyTheTiger at English Wikipedia | Public domain | 2007-10-27 | The slide and lobes from the front, children climbing |
+| `more/m-02.jpg` | https://commons.wikimedia.org/wiki/File:Chicago_MG_4128_(6176191689).jpg | EightySixFilms from Chicago, USA | CC BY 2.0 | 2011-07-11 03:02 | Granite benches: rough slabs on two blocks |
+| `more/m-03.jpg` | https://commons.wikimedia.org/wiki/File:Chicago_Picasso_(September_2024)_3_(54286467021).jpg | Nairn McWilliams | CC BY-SA 2.0 | 2024-09-27 17:23 | Looked at; nothing taken |
+| `more/m-04.jpg` | https://commons.wikimedia.org/wiki/File:Chicago_Picasso_(September_2024)_4_(54285583397).jpg | Nairn McWilliams | CC BY-SA 2.0 | 2024-09-27 17:25 | From behind: a wing's top near the spine, its foot on the shoulders; the shoulders plate |
+| `more/m-05.jpg` | https://commons.wikimedia.org/wiki/File:Chicago_Picasso_at_Daley_Plaza,_July_2011_(6176191387).jpg | EightySixFilms from Chicago, USA | CC BY 2.0 | 2011-07-11 03:00 | From the south-west: the slide rising north to the shoulders, the wing |
+| `more/m-06.jpg` | https://commons.wikimedia.org/wiki/File:Chicago_Picasso,_Loop,_Chicago,_IL.jpg | Bait30 | Public domain | 2017-08-13 21:25:46 | Front, at night: the face (brow, one almond eye, nose, nostrils), lobes and flaring skirt, wing tops meeting |
+| `more/m-07.jpg` | https://commons.wikimedia.org/wiki/File:DSC1919_(26731994423).jpg | Boris Kasimov from Toronto, Canada | CC BY 2.0 | 2016-05-21 11:54 | Looked at; nothing taken |
+| `more/m-08.jpg` | https://commons.wikimedia.org/wiki/File:DSC1929_(27338413475).jpg | Boris Kasimov from Toronto, Canada | CC BY 2.0 | 2016-05-21 11:56 | Looked at; nothing taken |
+| `more/m-09.jpg` | https://commons.wikimedia.org/wiki/File:DSC1938_(27338412135).jpg | Boris Kasimov from Toronto, Canada | CC BY 2.0 | 2016-05-21 11:59 | Looked at; nothing taken |
+| `more/m-10.jpg` | https://commons.wikimedia.org/wiki/File:DSC1944_(26731975133).jpg | Boris Kasimov from Toronto, Canada | CC BY 2.0 | 2016-05-21 12:01 | Looked at; nothing taken |
+| `more/m-11.jpg` | https://commons.wikimedia.org/wiki/File:Daley_Plaza_20241014_135703_(54069227735).jpg | David B. Gleason from Chicago, IL | CC BY-SA 2.0 | 2024-10-14 13:57 | Side: the slide and the gap under its back |
+| `more/m-12.jpg` | https://commons.wikimedia.org/wiki/File:Picasso_(7101354103).jpg | Marlin Keesler from Streamwood, IL | CC BY 2.0 | 2012-04-21 09:24 | Front-east: the slide's low edge on the base, children on it |
+| `more/m-13.jpg` | https://commons.wikimedia.org/wiki/File:Picasso_(7101354241).jpg | Marlin Keesler from Streamwood, IL | CC BY 2.0 | 2012-04-21 09:24 | South-east: the slide, the base |
+| `more/m-14.jpg` | https://commons.wikimedia.org/wiki/File:Picasso_in_the_Snow.jpg | Dforgue | CC BY-SA 3.0 | 2013-02-04 08:50:31 | Looked at; nothing taken |
+| `more/m-15.jpg` | https://commons.wikimedia.org/wiki/File:Picasso_sculpture_(7186062493).jpg | Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China | Public domain | 2012-05-30 06:28 | Looked at; nothing taken |
+| `more/m-16.jpg` | https://commons.wikimedia.org/wiki/File:Picasso_sculpture_(7371294844).jpg | Caitriana Nicholson from 北京 ~ Beijing, 中国 ~ China | CC BY-SA 2.0 | 2012-05-30 06:40 | Front: the face |
+| `more/m-17.jpg` | https://commons.wikimedia.org/wiki/File:Playing_at_the_Picasso_(20019317169).jpg | Marlin Keesler from Streamwood, IL | CC BY 2.0 | 2015-07-31 21:56 | Looked at; nothing taken |
+| `more/m-18.jpg` | https://commons.wikimedia.org/wiki/File:Stairs_down_to_Pedway,_Chicago_(52730318979).jpg | Aaron Volkening | CC BY 2.0 | 2022-08-12 15:30 | Pedway stair: speckled granite walls |

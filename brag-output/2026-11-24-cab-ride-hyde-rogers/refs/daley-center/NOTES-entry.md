@@ -8,3 +8,13 @@
   droplet: built and exported in Node (`refs/daley-center/node-build.mjs`, paving untextured in that GLB), stills from
   a PIL renderer (`render.py`), and **scene-lint didn't run** (it stalled without Chrome), so lint it on the Mac. OSM puts
   the Eternal Flame at local [48.6, 43.9], not the model's assumed [-2, 52]; left as it was.
+- **Daley Center: Picasso and plaza revised** (2026-12-13, Mac, Steven's review of the droplet stills). From 18 more
+  Commons photos (`refs/daley-center/more/`): the shoulders plate is also the slide, its low edge on the granite base
+  3.3 m in front of the spine, rising north at 38 degrees, its top edge two tall rounded lobes 4.95 m high, with
+  straight edges flaring to the base's corners (`PIC_SLIDE`, `PIC.shoulders`); the wings lean forward, their tops near
+  the spine meeting above the face, their feet at the back on the lobes, splayed 36 degrees (was 31); the face redrawn
+  (a flat-topped brow with pointed ends, a straight nose 1.2 m wide, a rounded tip), and the eye (an almond ridge with
+  two pupils) and the nostrils are raised attachments, not holes. Granite now looks like granite: a speckled texture,
+  UVs in metres on every block (`Batch.box`). Benches: rough slabs on two blocks with the gap under. The pedway stairs'
+  well is drawn facing in only (`Batch.quad`), so nothing below the plaza can show outside the opening. 11,932
+  triangles, 21 materials (GLB export in Chrome, paving textured). Stills and GLB in `previews/daley-center/v2/`.
