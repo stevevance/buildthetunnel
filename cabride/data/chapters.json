@@ -195,27 +195,27 @@
   {
    "kind": "station",
    "name": "Addison/Lincoln",
-   "t": 269.47
+   "t": 269.53
   },
   {
    "kind": "station",
    "name": "Ravenswood",
-   "t": 285.51
+   "t": 285.56
   },
   {
    "kind": "station",
    "name": "Peterson/Ridge",
-   "t": 301.87
+   "t": 301.92
   },
   {
    "kind": "station",
    "name": "Rogers Park",
-   "t": 316.2
+   "t": 316.25
   },
   {
    "kind": "station",
    "name": "Howard/Clark",
-   "t": 330.32
+   "t": 330.38
   }
  ]
 }
