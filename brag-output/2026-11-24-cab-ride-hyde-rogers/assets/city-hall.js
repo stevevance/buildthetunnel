@@ -191,9 +191,13 @@ export function buildCityHall({ THREE, origin = CITY_HALL_CENTRE, greenRoof = tr
     box(key, u1 - inn, u1 + out, y0, y1, w0 + inn, w1 - inn);
   };
   // An extruded polygon (block frame, [u, w] points; holes optional) from y0 to y1; caps to one bucket, sides to another
+  // Winding is set here, not left to ExtrudeGeometry: it reverses the holes only when it reverses the outline, so a
+  // clockwise outline (as (u, -w) makes of rect()) with clockwise holes gave court walls facing into the solid.
   const prism = (capKey, sideKey, poly, holes, y0, y1) => {
-    const s = new THREE.Shape(poly.map(([u, w]) => new THREE.Vector2(u, -w)));
-    for (const h of holes) s.holes.push(new THREE.Path(h.map(([u, w]) => new THREE.Vector2(u, -w))));
+    const ring = (pts, cw) => { const v = pts.map(([u, w]) => new THREE.Vector2(u, -w));
+      return THREE.ShapeUtils.isClockWise(v) === cw ? v : v.reverse(); };
+    const s = new THREE.Shape(ring(poly, false));                    // outline counter-clockwise, holes clockwise
+    for (const h of holes) s.holes.push(new THREE.Path(ring(h, true)));
     const g = new THREE.ExtrudeGeometry(s, { depth: y1 - y0, bevelEnabled: false });
     g.rotateX(-Math.PI / 2); g.translate(0, y0, 0);                 // shape (u, -w) -> (u, y, w)
     const ng = g.toNonIndexed(), pos = ng.attributes.position, caps = [], sides = [];

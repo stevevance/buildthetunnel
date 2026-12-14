@@ -1,9 +1,9 @@
-## City Hall-County Building (`assets/city-hall.js`, 2026-12-12; standalone, for the Development Map)
+## City Hall-County Building see-through fix (`assets/city-hall.js`, 2026-12-14; Development Map)
 
-- The whole block Randolph-Clark-Washington-LaSalle: City Hall (LaSalle half) and the Cook County Building (Clark half), Holabird & Roche, 1907-1911.
-- LiDAR (2 m grid): walls 93.4 x 111.9 m, turned 1.1 degrees; roof 61.8 (County) / 62.7 (City Hall, on the plants); attics round the courts 66.7; penthouse 73.5; courts' floors 6.7 (County) and 10.2 (City Hall). Ground 180.81 m NAVD88.
-- Two light courts (north and south) running through both halves, outlines from the OSM rings. Curbs from OSM sidewalks and crossings.
-- Assumed from photos: 75 ft fluted columns (58: 16 per long face, 13 per short) between 8.6 m corner pavilions, base to 20.5 m, entablature, two attic storeys, modillioned cornice. Green roof as seeded planted beds on the City Hall half.
-- 30,530 triangles, 14 materials, InstancedMesh for columns, windows, modillions and lamps. Options: greenRoof, sidewalks, lamps.
-- Exports CITY_HALL_CENTRE, CITY_HALL_BBOX, buildCityHall, cityHallSite, cityHallBuildingFootprints (outer walls only; courts aren't holes).
-- Not verified: column count per face and the short faces' layout; the court outlines (OSM, 2-3 m); the attic blocks' exact edges.
+- Steven saw through the north light court to the Randolph St colonnade and the street (refs/city-hall/steven-see-through-2026-12-13.png).
+- Cause: the light-court walls faced into the solid, so back-face culling hid them. `prism()` maps the shape as (u, -w), which makes rect() a clockwise outline. ExtrudeGeometry reverses the holes only when it reverses the outline, and the OSM court rings were clockwise too, so they kept the wrong winding. The roof caps and the court-floor prisms (`clipU`) were fine.
+- Fix: `prism()` now sets the winding itself (outline counter-clockwise, holes clockwise in shape space). Geometry only; no DoubleSide materials.
+- Before and after at Steven's view: previews/city-hall/fix-before-1-steven.png, fix-after-1-steven.png; both courts from all four sides (fix-after-2..4, 06-09), and the four streets (02-05).
+- Unchanged: exports, options, footprints, bbox; 30,530 triangles, 14 materials (GLB reloads with the same counts).
+- Lint (droplet, Chrome): no city-hall issues. The two left are "(between stations)" in the film's facades.
+- refs/city-hall/views.mjs: a droplet copy of tools/model-views.mjs (Linux Chrome). export-glb.mjs now finds Linux Chrome too.

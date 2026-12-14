@@ -1,0 +1,1884 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-14T02:14:37Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 24078634,
+  "bounds": {
+    "minlat": 41.7895420,
+    "minlon": -87.6037763,
+    "maxlat": 41.7931767,
+    "maxlon": -87.6036972
+  },
+  "geometry": [
+    { "lat": 41.7931767, "lon": -87.6037763 },
+    { "lat": 41.7931135, "lon": -87.6037759 },
+    { "lat": 41.7929289, "lon": -87.6037717 },
+    { "lat": 41.7914483, "lon": -87.6037440 },
+    { "lat": 41.7913480, "lon": -87.6037421 },
+    { "lat": 41.7912845, "lon": -87.6037406 },
+    { "lat": 41.7907040, "lon": -87.6037261 },
+    { "lat": 41.7903422, "lon": -87.6037171 },
+    { "lat": 41.7902153, "lon": -87.6037140 },
+    { "lat": 41.7899276, "lon": -87.6037069 },
+    { "lat": 41.7896217, "lon": -87.6036981 },
+    { "lat": 41.7895420, "lon": -87.6036972 }
+  ],
+  "tags": {
+    "highway": "unclassified",
+    "name": "South Drexel Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Drexel",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 24084877,
+  "bounds": {
+    "minlat": 41.7914647,
+    "minlon": -87.6049733,
+    "maxlat": 41.7931627,
+    "maxlon": -87.6049432
+  },
+  "geometry": [
+    { "lat": 41.7931627, "lon": -87.6049733 },
+    { "lat": 41.7930950, "lon": -87.6049725 },
+    { "lat": 41.7930743, "lon": -87.6049721 },
+    { "lat": 41.7914647, "lon": -87.6049432 }
+  ],
+  "tags": {
+    "access": "yes",
+    "highway": "unclassified",
+    "name": "South Maryland Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A74",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Maryland",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 24100624,
+  "bounds": {
+    "minlat": 41.7931484,
+    "minlon": -87.6062058,
+    "maxlat": 41.7933335,
+    "maxlon": -87.5902990
+  },
+  "geometry": [
+    { "lat": 41.7931484, "lon": -87.6062058 },
+    { "lat": 41.7931505, "lon": -87.6060465 },
+    { "lat": 41.7931564, "lon": -87.6055179 },
+    { "lat": 41.7931604, "lon": -87.6050950 },
+    { "lat": 41.7931627, "lon": -87.6049733 },
+    { "lat": 41.7931641, "lon": -87.6048687 },
+    { "lat": 41.7931690, "lon": -87.6044379 },
+    { "lat": 41.7931747, "lon": -87.6039488 },
+    { "lat": 41.7931751, "lon": -87.6039143 },
+    { "lat": 41.7931767, "lon": -87.6037763 },
+    { "lat": 41.7931843, "lon": -87.6031190 },
+    { "lat": 41.7932034, "lon": -87.6014765 },
+    { "lat": 41.7932049, "lon": -87.6013473 },
+    { "lat": 41.7932063, "lon": -87.6012303 },
+    { "lat": 41.7932140, "lon": -87.6005661 },
+    { "lat": 41.7932236, "lon": -87.5997474 },
+    { "lat": 41.7932250, "lon": -87.5996231 },
+    { "lat": 41.7932411, "lon": -87.5982231 },
+    { "lat": 41.7932425, "lon": -87.5981178 },
+    { "lat": 41.7932428, "lon": -87.5979946 },
+    { "lat": 41.7932519, "lon": -87.5973125 },
+    { "lat": 41.7932600, "lon": -87.5966171 },
+    { "lat": 41.7932613, "lon": -87.5965019 },
+    { "lat": 41.7932626, "lon": -87.5963951 },
+    { "lat": 41.7932707, "lon": -87.5956946 },
+    { "lat": 41.7932789, "lon": -87.5949934 },
+    { "lat": 41.7932803, "lon": -87.5948749 },
+    { "lat": 41.7932810, "lon": -87.5947812 },
+    { "lat": 41.7932897, "lon": -87.5940604 },
+    { "lat": 41.7932977, "lon": -87.5933735 },
+    { "lat": 41.7932989, "lon": -87.5932700 },
+    { "lat": 41.7932998, "lon": -87.5931572 },
+    { "lat": 41.7933084, "lon": -87.5924586 },
+    { "lat": 41.7933170, "lon": -87.5917173 },
+    { "lat": 41.7933179, "lon": -87.5916411 },
+    { "lat": 41.7933186, "lon": -87.5915817 },
+    { "lat": 41.7933322, "lon": -87.5904137 },
+    { "lat": 41.7933335, "lon": -87.5902990 }
+  ],
+  "tags": {
+    "cycleway:both": "no",
+    "highway": "residential",
+    "name": "East 56th Street",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "56th",
+    "tiger:name_direction_prefix": "E",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 33769411,
+  "bounds": {
+    "minlat": 41.7915823,
+    "minlon": -87.6076943,
+    "maxlat": 41.7921622,
+    "maxlon": -87.6068363
+  },
+  "geometry": [
+    { "lat": 41.7915823, "lon": -87.6068387 },
+    { "lat": 41.7915832, "lon": -87.6070736 },
+    { "lat": 41.7916250, "lon": -87.6070716 },
+    { "lat": 41.7916243, "lon": -87.6072203 },
+    { "lat": 41.7915988, "lon": -87.6072210 },
+    { "lat": 41.7915944, "lon": -87.6073273 },
+    { "lat": 41.7916320, "lon": -87.6073724 },
+    { "lat": 41.7916930, "lon": -87.6073733 },
+    { "lat": 41.7917091, "lon": -87.6073724 },
+    { "lat": 41.7917089, "lon": -87.6073295 },
+    { "lat": 41.7918303, "lon": -87.6073287 },
+    { "lat": 41.7918305, "lon": -87.6073598 },
+    { "lat": 41.7918718, "lon": -87.6073595 },
+    { "lat": 41.7918720, "lon": -87.6074148 },
+    { "lat": 41.7919360, "lon": -87.6074144 },
+    { "lat": 41.7919358, "lon": -87.6073560 },
+    { "lat": 41.7920200, "lon": -87.6073554 },
+    { "lat": 41.7920206, "lon": -87.6074950 },
+    { "lat": 41.7919727, "lon": -87.6074953 },
+    { "lat": 41.7919731, "lon": -87.6075980 },
+    { "lat": 41.7920232, "lon": -87.6075977 },
+    { "lat": 41.7920236, "lon": -87.6076943 },
+    { "lat": 41.7921230, "lon": -87.6076936 },
+    { "lat": 41.7921226, "lon": -87.6075903 },
+    { "lat": 41.7921555, "lon": -87.6075901 },
+    { "lat": 41.7921552, "lon": -87.6075017 },
+    { "lat": 41.7921393, "lon": -87.6075018 },
+    { "lat": 41.7921388, "lon": -87.6073762 },
+    { "lat": 41.7921622, "lon": -87.6073760 },
+    { "lat": 41.7921616, "lon": -87.6072242 },
+    { "lat": 41.7921426, "lon": -87.6072243 },
+    { "lat": 41.7921421, "lon": -87.6070976 },
+    { "lat": 41.7921621, "lon": -87.6070974 },
+    { "lat": 41.7921617, "lon": -87.6070045 },
+    { "lat": 41.7921370, "lon": -87.6070047 },
+    { "lat": 41.7921363, "lon": -87.6068372 },
+    { "lat": 41.7920427, "lon": -87.6068378 },
+    { "lat": 41.7920433, "lon": -87.6069924 },
+    { "lat": 41.7919703, "lon": -87.6069929 },
+    { "lat": 41.7919707, "lon": -87.6070965 },
+    { "lat": 41.7920118, "lon": -87.6070963 },
+    { "lat": 41.7920123, "lon": -87.6072261 },
+    { "lat": 41.7919315, "lon": -87.6072267 },
+    { "lat": 41.7919313, "lon": -87.6071803 },
+    { "lat": 41.7918751, "lon": -87.6071807 },
+    { "lat": 41.7918753, "lon": -87.6072318 },
+    { "lat": 41.7918486, "lon": -87.6072320 },
+    { "lat": 41.7918480, "lon": -87.6070781 },
+    { "lat": 41.7919351, "lon": -87.6070775 },
+    { "lat": 41.7919342, "lon": -87.6068363 },
+    { "lat": 41.7915823, "lon": -87.6068387 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "740",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "East 56th Place",
+    "addr:street:name": "56th",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Place",
+    "building": "museum",
+    "check_date:opening_hours": "2023-03-10",
+    "chicago:building_id": "489429",
+    "ele": "181",
+    "fee": "yes",
+    "gnis:feature_id": "1826196",
+    "museum": "history",
+    "name": "DuSable Black History Museum and Education Center",
+    "name:etymology:wikidata": "Q492555",
+    "name:etymology:wikipedia": "en:Jean Baptiste Point du Sable",
+    "old_name": "DuSable Museum of African-American History",
+    "opening_hours": "We-Su 11:00-16:00",
+    "source": "USGS Geonames",
+    "tourism": "museum",
+    "website": "https://www.dusablemuseum.org/",
+    "wikidata": "Q3040299",
+    "wikipedia": "en:DuSable Black History Museum and Education Center"
+  }
+},
+{
+  "type": "way",
+  "id": 33769452,
+  "bounds": {
+    "minlat": 41.7923855,
+    "minlon": -87.6044379,
+    "maxlat": 41.7931690,
+    "maxlon": -87.6044195
+  },
+  "geometry": [
+    { "lat": 41.7931690, "lon": -87.6044379 },
+    { "lat": 41.7931069, "lon": -87.6044366 },
+    { "lat": 41.7929227, "lon": -87.6044310 },
+    { "lat": 41.7926351, "lon": -87.6044277 },
+    { "lat": 41.7923855, "lon": -87.6044195 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley",
+    "source": "usgs",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 142771603,
+  "bounds": {
+    "minlat": 41.7907842,
+    "minlon": -87.6059733,
+    "maxlat": 41.7912647,
+    "maxlon": -87.6039018
+  },
+  "geometry": [
+    { "lat": 41.7907842, "lon": -87.6059638 },
+    { "lat": 41.7907882, "lon": -87.6056144 },
+    { "lat": 41.7907884, "lon": -87.6055934 },
+    { "lat": 41.7907887, "lon": -87.6055745 },
+    { "lat": 41.7907945, "lon": -87.6050658 },
+    { "lat": 41.7907956, "lon": -87.6049641 },
+    { "lat": 41.7907975, "lon": -87.6047979 },
+    { "lat": 41.7908077, "lon": -87.6039018 },
+    { "lat": 41.7912647, "lon": -87.6039112 },
+    { "lat": 41.7912543, "lon": -87.6048088 },
+    { "lat": 41.7912525, "lon": -87.6049691 },
+    { "lat": 41.7912515, "lon": -87.6050603 },
+    { "lat": 41.7912481, "lon": -87.6052578 },
+    { "lat": 41.7912474, "lon": -87.6053069 },
+    { "lat": 41.7912470, "lon": -87.6053334 },
+    { "lat": 41.7912409, "lon": -87.6059733 },
+    { "lat": 41.7907842, "lon": -87.6059638 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5700",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Maryland Avenue",
+    "addr:street:name": "Maryland",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "hospital",
+    "building:levels": "10",
+    "chicago:building_id": "492424",
+    "name": "Center for Care and Discovery",
+    "university_of_chicago:building_id": "A95",
+    "university_of_chicago:business_unit_name": "BSD/UCH"
+  }
+},
+{
+  "type": "way",
+  "id": 142771605,
+  "bounds": {
+    "minlat": 41.7896948,
+    "minlon": -87.6059633,
+    "maxlat": 41.7907478,
+    "maxlon": -87.6050815
+  },
+  "geometry": [
+    { "lat": 41.7906074, "lon": -87.6059633 },
+    { "lat": 41.7897049, "lon": -87.6059508 },
+    { "lat": 41.7897119, "lon": -87.6057560 },
+    { "lat": 41.7896948, "lon": -87.6057494 },
+    { "lat": 41.7896948, "lon": -87.6055950 },
+    { "lat": 41.7897354, "lon": -87.6055968 },
+    { "lat": 41.7897358, "lon": -87.6055801 },
+    { "lat": 41.7897366, "lon": -87.6055485 },
+    { "lat": 41.7897376, "lon": -87.6055226 },
+    { "lat": 41.7897743, "lon": -87.6054936 },
+    { "lat": 41.7898091, "lon": -87.6054543 },
+    { "lat": 41.7898377, "lon": -87.6054002 },
+    { "lat": 41.7898613, "lon": -87.6053373 },
+    { "lat": 41.7898722, "lon": -87.6052653 },
+    { "lat": 41.7899050, "lon": -87.6052668 },
+    { "lat": 41.7899058, "lon": -87.6052171 },
+    { "lat": 41.7899368, "lon": -87.6052182 },
+    { "lat": 41.7899390, "lon": -87.6051220 },
+    { "lat": 41.7900414, "lon": -87.6051048 },
+    { "lat": 41.7900540, "lon": -87.6051027 },
+    { "lat": 41.7900823, "lon": -87.6050995 },
+    { "lat": 41.7902433, "lon": -87.6050815 },
+    { "lat": 41.7907478, "lon": -87.6050983 },
+    { "lat": 41.7907425, "lon": -87.6054738 },
+    { "lat": 41.7906617, "lon": -87.6054732 },
+    { "lat": 41.7906604, "lon": -87.6055168 },
+    { "lat": 41.7905458, "lon": -87.6055155 },
+    { "lat": 41.7905453, "lon": -87.6055681 },
+    { "lat": 41.7905451, "lon": -87.6055887 },
+    { "lat": 41.7905449, "lon": -87.6056130 },
+    { "lat": 41.7905448, "lon": -87.6056230 },
+    { "lat": 41.7906119, "lon": -87.6056251 },
+    { "lat": 41.7906074, "lon": -87.6059633 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5758",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Maryland Avenue",
+    "addr:street:name": "Maryland",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "hospital",
+    "chicago:building_id": "815641",
+    "name": "Duchossois Center for Advanced Medicine",
+    "name:etymology:wikidata": "Q7327178",
+    "name:etymology:wikipedia": "en:Richard L. Duchossois",
+    "university_of_chicago:building_id": "A75",
+    "university_of_chicago:business_unit_name": "BSD/UCH"
+  }
+},
+{
+  "type": "way",
+  "id": 142771611,
+  "bounds": {
+    "minlat": 41.7897487,
+    "minlon": -87.6048254,
+    "maxlat": 41.7907187,
+    "maxlon": -87.6043369
+  },
+  "geometry": [
+    { "lat": 41.7906847, "lon": -87.6047399 },
+    { "lat": 41.7906347, "lon": -87.6047721 },
+    { "lat": 41.7905887, "lon": -87.6047935 },
+    { "lat": 41.7905327, "lon": -87.6048150 },
+    { "lat": 41.7904837, "lon": -87.6048254 },
+    { "lat": 41.7900864, "lon": -87.6048151 },
+    { "lat": 41.7900570, "lon": -87.6048143 },
+    { "lat": 41.7900450, "lon": -87.6048139 },
+    { "lat": 41.7897487, "lon": -87.6048042 },
+    { "lat": 41.7897547, "lon": -87.6044368 },
+    { "lat": 41.7899204, "lon": -87.6044423 },
+    { "lat": 41.7899205, "lon": -87.6044294 },
+    { "lat": 41.7899206, "lon": -87.6044105 },
+    { "lat": 41.7899208, "lon": -87.6043906 },
+    { "lat": 41.7899212, "lon": -87.6043369 },
+    { "lat": 41.7899493, "lon": -87.6043377 },
+    { "lat": 41.7905254, "lon": -87.6043544 },
+    { "lat": 41.7905268, "lon": -87.6044266 },
+    { "lat": 41.7907187, "lon": -87.6044362 },
+    { "lat": 41.7907187, "lon": -87.6045387 },
+    { "lat": 41.7906513, "lon": -87.6045375 },
+    { "lat": 41.7906527, "lon": -87.6046621 },
+    { "lat": 41.7906847, "lon": -87.6047399 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5721",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Maryland Avenue",
+    "addr:street:name": "Maryland",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "hospital",
+    "chicago:building_id": "825184",
+    "layer": "1",
+    "name": "Comer Children's Hospital",
+    "name:etymology:wikidata": "Q5524877",
+    "name:etymology:wikipedia": "en:Gary Comer",
+    "university_of_chicago:building_id": "A87",
+    "university_of_chicago:business_unit_name": "BSD/UCH",
+    "wikidata": "Q30286830",
+    "wikipedia": "en:Comer Children's Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 142870150,
+  "bounds": {
+    "minlat": 41.7904910,
+    "minlon": -87.6035762,
+    "maxlat": 41.7912869,
+    "maxlon": -87.6018713
+  },
+  "geometry": [
+    { "lat": 41.7904950, "lon": -87.6032101 },
+    { "lat": 41.7904910, "lon": -87.6035521 },
+    { "lat": 41.7912419, "lon": -87.6035762 },
+    { "lat": 41.7912444, "lon": -87.6033695 },
+    { "lat": 41.7912446, "lon": -87.6033550 },
+    { "lat": 41.7912453, "lon": -87.6032994 },
+    { "lat": 41.7912539, "lon": -87.6026039 },
+    { "lat": 41.7912829, "lon": -87.6026066 },
+    { "lat": 41.7912850, "lon": -87.6024928 },
+    { "lat": 41.7912869, "lon": -87.6023947 },
+    { "lat": 41.7912619, "lon": -87.6023947 },
+    { "lat": 41.7912668, "lon": -87.6019066 },
+    { "lat": 41.7912492, "lon": -87.6019069 },
+    { "lat": 41.7912499, "lon": -87.6018755 },
+    { "lat": 41.7911130, "lon": -87.6018713 },
+    { "lat": 41.7911119, "lon": -87.6019441 },
+    { "lat": 41.7909652, "lon": -87.6019406 },
+    { "lat": 41.7909642, "lon": -87.6019740 },
+    { "lat": 41.7908269, "lon": -87.6019709 },
+    { "lat": 41.7908263, "lon": -87.6019971 },
+    { "lat": 41.7907469, "lon": -87.6019951 },
+    { "lat": 41.7907419, "lon": -87.6020997 },
+    { "lat": 41.7907679, "lon": -87.6021171 },
+    { "lat": 41.7907559, "lon": -87.6021386 },
+    { "lat": 41.7908254, "lon": -87.6021973 },
+    { "lat": 41.7910289, "lon": -87.6023693 },
+    { "lat": 41.7910299, "lon": -87.6023840 },
+    { "lat": 41.7909989, "lon": -87.6023827 },
+    { "lat": 41.7909959, "lon": -87.6025959 },
+    { "lat": 41.7910179, "lon": -87.6025972 },
+    { "lat": 41.7910189, "lon": -87.6031927 },
+    { "lat": 41.7909879, "lon": -87.6031927 },
+    { "lat": 41.7909869, "lon": -87.6032222 },
+    { "lat": 41.7904950, "lon": -87.6032101 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "929",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "East 57th Street",
+    "building": "university",
+    "building:levels": "4",
+    "chicago:building_id": "815133",
+    "name": "Gordon Center for Integrative Science",
+    "name:etymology:wikidata": "Q19347170",
+    "name:etymology:wikipedia": "en:Melvin Gordon (businessman)",
+    "university_of_chicago:building_id": "A86",
+    "university_of_chicago:business_unit_name": "BSD/UCH"
+  }
+},
+{
+  "type": "way",
+  "id": 143527369,
+  "bounds": {
+    "minlat": 41.7914725,
+    "minlon": -87.6035850,
+    "maxlat": 41.7924030,
+    "maxlon": -87.6031295
+  },
+  "geometry": [
+    { "lat": 41.7923981, "lon": -87.6035850 },
+    { "lat": 41.7924005, "lon": -87.6033786 },
+    { "lat": 41.7924030, "lon": -87.6031623 },
+    { "lat": 41.7915984, "lon": -87.6031338 },
+    { "lat": 41.7915739, "lon": -87.6031326 },
+    { "lat": 41.7915587, "lon": -87.6031318 },
+    { "lat": 41.7914760, "lon": -87.6031295 },
+    { "lat": 41.7914737, "lon": -87.6032836 },
+    { "lat": 41.7914734, "lon": -87.6033034 },
+    { "lat": 41.7914728, "lon": -87.6033422 },
+    { "lat": 41.7914725, "lon": -87.6033629 },
+    { "lat": 41.7915282, "lon": -87.6035604 },
+    { "lat": 41.7923981, "lon": -87.6035850 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "900",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "East 57th Street",
+    "addr:street:name": "57th",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "building": "university",
+    "building:levels": "10",
+    "chicago:building_id": "884611",
+    "internet_access": "yes",
+    "name": "Knapp Center for Biomedical Discovery",
+    "operator": "University of Chicago",
+    "university_of_chicago:building_id": "B98",
+    "university_of_chicago:business_unit_name": "BSD/UCH"
+  }
+},
+{
+  "type": "way",
+  "id": 145400410,
+  "bounds": {
+    "minlat": 41.7927080,
+    "minlon": -87.6048439,
+    "maxlat": 41.7930861,
+    "maxlon": -87.6044683
+  },
+  "geometry": [
+    { "lat": 41.7930795, "lon": -87.6048439 },
+    { "lat": 41.7930861, "lon": -87.6044804 },
+    { "lat": 41.7927145, "lon": -87.6044683 },
+    { "lat": 41.7927080, "lon": -87.6048319 },
+    { "lat": 41.7930795, "lon": -87.6048439 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5615",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Maryland Avenue",
+    "addr:street:name": "Maryland",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "industrial",
+    "building:levels": "2",
+    "chicago:building_id": "486966",
+    "name": "West Campus Combined Utility Plant"
+  }
+},
+{
+  "type": "way",
+  "id": 145401953,
+  "bounds": {
+    "minlat": 41.7927954,
+    "minlon": -87.6056886,
+    "maxlat": 41.7930728,
+    "maxlon": -87.6055430
+  },
+  "geometry": [
+    { "lat": 41.7930711, "lon": -87.6056886 },
+    { "lat": 41.7930728, "lon": -87.6055488 },
+    { "lat": 41.7927971, "lon": -87.6055430 },
+    { "lat": 41.7927954, "lon": -87.6056828 },
+    { "lat": 41.7930711, "lon": -87.6056886 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5601",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Cottage Grove Avenue",
+    "addr:street:name": "Cottage Grove",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "industrial",
+    "building:levels": "1",
+    "chicago:building_id": "486357",
+    "name": "University of Chicago Auto Service Facility"
+  }
+},
+{
+  "type": "way",
+  "id": 145401958,
+  "bounds": {
+    "minlat": 41.7897491,
+    "minlon": -87.6049641,
+    "maxlat": 41.7907956,
+    "maxlon": -87.6049509
+  },
+  "geometry": [
+    { "lat": 41.7907956, "lon": -87.6049641 },
+    { "lat": 41.7897753, "lon": -87.6049528 },
+    { "lat": 41.7897491, "lon": -87.6049509 }
+  ],
+  "tags": {
+    "access": "yes",
+    "highway": "unclassified",
+    "name": "South Maryland Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A74",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Maryland",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 145401960,
+  "bounds": {
+    "minlat": 41.7907956,
+    "minlon": -87.6049691,
+    "maxlat": 41.7912525,
+    "maxlon": -87.6049641
+  },
+  "geometry": [
+    { "lat": 41.7907956, "lon": -87.6049641 },
+    { "lat": 41.7908101, "lon": -87.6049643 },
+    { "lat": 41.7908170, "lon": -87.6049644 },
+    { "lat": 41.7912525, "lon": -87.6049691 }
+  ],
+  "tags": {
+    "access": "yes",
+    "highway": "unclassified",
+    "level": "-1",
+    "name": "South Maryland Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A74",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Maryland",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tunnel": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 202690810,
+  "bounds": {
+    "minlat": 41.7899493,
+    "minlon": -87.6043548,
+    "maxlat": 41.7906222,
+    "maxlon": -87.6038877
+  },
+  "geometry": [
+    { "lat": 41.7899493, "lon": -87.6043377 },
+    { "lat": 41.7899495, "lon": -87.6038877 },
+    { "lat": 41.7903299, "lon": -87.6038968 },
+    { "lat": 41.7905294, "lon": -87.6039015 },
+    { "lat": 41.7905282, "lon": -87.6042260 },
+    { "lat": 41.7906222, "lon": -87.6042298 },
+    { "lat": 41.7906194, "lon": -87.6043548 },
+    { "lat": 41.7905254, "lon": -87.6043544 },
+    { "lat": 41.7899493, "lon": -87.6043377 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5730",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Drexel Avenue",
+    "addr:street:name": "Drexel",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "hospital",
+    "chicago:building_id": "880960",
+    "name": "Comer Children's Hospital",
+    "name:etymology:wikidata": "Q5524877",
+    "name:etymology:wikipedia": "en:Gary Comer",
+    "university_of_chicago:building_id": "A94",
+    "university_of_chicago:business_unit_name": "BSD/UCH",
+    "wikidata": "Q30286830",
+    "wikipedia": "en:Comer Children's Hospital"
+  }
+},
+{
+  "type": "way",
+  "id": 210904239,
+  "bounds": {
+    "minlat": 41.7900861,
+    "minlon": -87.6073505,
+    "maxlat": 41.7909949,
+    "maxlon": -87.6065890
+  },
+  "geometry": [
+    { "lat": 41.7900861, "lon": -87.6070390 },
+    { "lat": 41.7901410, "lon": -87.6070402 },
+    { "lat": 41.7901410, "lon": -87.6070384 },
+    { "lat": 41.7901684, "lon": -87.6070381 },
+    { "lat": 41.7901768, "lon": -87.6070673 },
+    { "lat": 41.7901866, "lon": -87.6070929 },
+    { "lat": 41.7901977, "lon": -87.6071203 },
+    { "lat": 41.7902102, "lon": -87.6071440 },
+    { "lat": 41.7902255, "lon": -87.6071658 },
+    { "lat": 41.7902421, "lon": -87.6071876 },
+    { "lat": 41.7902586, "lon": -87.6072058 },
+    { "lat": 41.7902780, "lon": -87.6072220 },
+    { "lat": 41.7902972, "lon": -87.6072347 },
+    { "lat": 41.7903179, "lon": -87.6072473 },
+    { "lat": 41.7903172, "lon": -87.6073481 },
+    { "lat": 41.7904256, "lon": -87.6073505 },
+    { "lat": 41.7904277, "lon": -87.6072497 },
+    { "lat": 41.7904455, "lon": -87.6072385 },
+    { "lat": 41.7904646, "lon": -87.6072254 },
+    { "lat": 41.7904823, "lon": -87.6072106 },
+    { "lat": 41.7904987, "lon": -87.6071939 },
+    { "lat": 41.7905151, "lon": -87.6071772 },
+    { "lat": 41.7905300, "lon": -87.6071587 },
+    { "lat": 41.7906782, "lon": -87.6071625 },
+    { "lat": 41.7906783, "lon": -87.6071717 },
+    { "lat": 41.7907895, "lon": -87.6071741 },
+    { "lat": 41.7907894, "lon": -87.6071668 },
+    { "lat": 41.7909555, "lon": -87.6071704 },
+    { "lat": 41.7909562, "lon": -87.6070695 },
+    { "lat": 41.7909932, "lon": -87.6070691 },
+    { "lat": 41.7909941, "lon": -87.6069820 },
+    { "lat": 41.7909949, "lon": -87.6068949 },
+    { "lat": 41.7909565, "lon": -87.6068953 },
+    { "lat": 41.7909572, "lon": -87.6067963 },
+    { "lat": 41.7909435, "lon": -87.6067965 },
+    { "lat": 41.7909450, "lon": -87.6066076 },
+    { "lat": 41.7907996, "lon": -87.6066056 },
+    { "lat": 41.7907954, "lon": -87.6066001 },
+    { "lat": 41.7906802, "lon": -87.6065978 },
+    { "lat": 41.7906802, "lon": -87.6065996 },
+    { "lat": 41.7904441, "lon": -87.6065949 },
+    { "lat": 41.7904434, "lon": -87.6066995 },
+    { "lat": 41.7904297, "lon": -87.6066996 },
+    { "lat": 41.7904318, "lon": -87.6065951 },
+    { "lat": 41.7903755, "lon": -87.6065939 },
+    { "lat": 41.7903728, "lon": -87.6065902 },
+    { "lat": 41.7903192, "lon": -87.6065890 },
+    { "lat": 41.7903181, "lon": -87.6066275 },
+    { "lat": 41.7903236, "lon": -87.6066275 },
+    { "lat": 41.7903227, "lon": -87.6066972 },
+    { "lat": 41.7903049, "lon": -87.6067029 },
+    { "lat": 41.7902885, "lon": -87.6067122 },
+    { "lat": 41.7902720, "lon": -87.6067216 },
+    { "lat": 41.7902570, "lon": -87.6067346 },
+    { "lat": 41.7902420, "lon": -87.6067494 },
+    { "lat": 41.7902284, "lon": -87.6067642 },
+    { "lat": 41.7902162, "lon": -87.6067809 },
+    { "lat": 41.7902053, "lon": -87.6068012 },
+    { "lat": 41.7901945, "lon": -87.6068214 },
+    { "lat": 41.7901864, "lon": -87.6068417 },
+    { "lat": 41.7901796, "lon": -87.6068638 },
+    { "lat": 41.7901743, "lon": -87.6068877 },
+    { "lat": 41.7901551, "lon": -87.6068861 },
+    { "lat": 41.7901550, "lon": -87.6068732 },
+    { "lat": 41.7900974, "lon": -87.6068720 },
+    { "lat": 41.7900975, "lon": -87.6068940 },
+    { "lat": 41.7900879, "lon": -87.6068942 },
+    { "lat": 41.7900861, "lon": -87.6070390 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5730",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Cottage Grove Avenue",
+    "addr:street:name": "Cottage Grove",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "493343",
+    "name": "Washington Park Roundhouse"
+  }
+},
+{
+  "type": "way",
+  "id": 210911471,
+  "bounds": {
+    "minlat": 41.7932596,
+    "minlon": -87.6055269,
+    "maxlat": 41.7934506,
+    "maxlon": -87.6050596
+  },
+  "geometry": [
+    { "lat": 41.7932596, "lon": -87.6052686 },
+    { "lat": 41.7934479, "lon": -87.6055269 },
+    { "lat": 41.7934506, "lon": -87.6053178 },
+    { "lat": 41.7932638, "lon": -87.6050596 },
+    { "lat": 41.7932596, "lon": -87.6052686 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "850",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "East 56th Street",
+    "addr:street:name": "56th",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "building": "university",
+    "building:levels": "1",
+    "chicago:building_id": "485260",
+    "name": "Stagg Field",
+    "wikidata": "Q7596914",
+    "wikipedia": "en:Stagg Field"
+  }
+},
+{
+  "type": "way",
+  "id": 210911746,
+  "bounds": {
+    "minlat": 41.7933723,
+    "minlon": -87.6056029,
+    "maxlat": 41.7933921,
+    "maxlon": -87.6055183
+  },
+  "geometry": [
+    { "lat": 41.7933723, "lon": -87.6055186 },
+    { "lat": 41.7933729, "lon": -87.6056029 },
+    { "lat": 41.7933921, "lon": -87.6056027 },
+    { "lat": 41.7933915, "lon": -87.6055183 },
+    { "lat": 41.7933723, "lon": -87.6055186 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "485439"
+  }
+},
+{
+  "type": "way",
+  "id": 210911811,
+  "bounds": {
+    "minlat": 41.7933565,
+    "minlon": -87.6043279,
+    "maxlat": 41.7934301,
+    "maxlon": -87.6042371
+  },
+  "geometry": [
+    { "lat": 41.7933565, "lon": -87.6043269 },
+    { "lat": 41.7934293, "lon": -87.6043279 },
+    { "lat": 41.7934301, "lon": -87.6042381 },
+    { "lat": 41.7933573, "lon": -87.6042371 },
+    { "lat": 41.7933565, "lon": -87.6043269 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "485301"
+  }
+},
+{
+  "type": "way",
+  "id": 231896737,
+  "bounds": {
+    "minlat": 41.7926012,
+    "minlon": -87.6055179,
+    "maxlat": 41.7931564,
+    "maxlon": -87.6055084
+  },
+  "geometry": [
+    { "lat": 41.7926012, "lon": -87.6055084 },
+    { "lat": 41.7930906, "lon": -87.6055168 },
+    { "lat": 41.7931564, "lon": -87.6055179 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley",
+    "source": "usgs"
+  }
+},
+{
+  "type": "way",
+  "id": 285263034,
+  "bounds": {
+    "minlat": 41.7913196,
+    "minlon": -87.6061638,
+    "maxlat": 41.7914335,
+    "maxlon": -87.5964597
+  },
+  "geometry": [
+    { "lat": 41.7914335, "lon": -87.5964597 },
+    { "lat": 41.7914321, "lon": -87.5965729 },
+    { "lat": 41.7914240, "lon": -87.5972715 },
+    { "lat": 41.7914160, "lon": -87.5979498 },
+    { "lat": 41.7914145, "lon": -87.5980759 },
+    { "lat": 41.7914132, "lon": -87.5981662 },
+    { "lat": 41.7913965, "lon": -87.5996110 },
+    { "lat": 41.7913956, "lon": -87.5996846 },
+    { "lat": 41.7913943, "lon": -87.5997941 },
+    { "lat": 41.7913780, "lon": -87.6011867 },
+    { "lat": 41.7913766, "lon": -87.6013073 },
+    { "lat": 41.7913754, "lon": -87.6014080 },
+    { "lat": 41.7913643, "lon": -87.6023572 },
+    { "lat": 41.7913625, "lon": -87.6025087 },
+    { "lat": 41.7913613, "lon": -87.6026100 },
+    { "lat": 41.7913558, "lon": -87.6030759 },
+    { "lat": 41.7913495, "lon": -87.6036131 },
+    { "lat": 41.7913480, "lon": -87.6037421 },
+    { "lat": 41.7913464, "lon": -87.6038819 },
+    { "lat": 41.7913403, "lon": -87.6044028 },
+    { "lat": 41.7913352, "lon": -87.6048053 },
+    { "lat": 41.7913337, "lon": -87.6049591 },
+    { "lat": 41.7913332, "lon": -87.6050501 },
+    { "lat": 41.7913212, "lon": -87.6060268 },
+    { "lat": 41.7913196, "lon": -87.6061638 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "highway": "tertiary",
+    "name": "East 57th Street",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "57th",
+    "tiger:name_direction_prefix": "E",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 303537820,
+  "bounds": {
+    "minlat": 41.7912347,
+    "minlon": -87.6067433,
+    "maxlat": 41.7919588,
+    "maxlon": -87.6066947
+  },
+  "geometry": [
+    { "lat": 41.7912347, "lon": -87.6066986 },
+    { "lat": 41.7914037, "lon": -87.6067433 },
+    { "lat": 41.7914478, "lon": -87.6067414 },
+    { "lat": 41.7915254, "lon": -87.6067012 },
+    { "lat": 41.7919588, "lon": -87.6066947 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle"
+  }
+},
+{
+  "type": "way",
+  "id": 387213839,
+  "bounds": {
+    "minlat": 41.7924035,
+    "minlon": -87.6043742,
+    "maxlat": 41.7928188,
+    "maxlon": -87.6039494
+  },
+  "geometry": [
+    { "lat": 41.7928143, "lon": -87.6043722 },
+    { "lat": 41.7927112, "lon": -87.6043742 },
+    { "lat": 41.7927127, "lon": -87.6042665 },
+    { "lat": 41.7926278, "lon": -87.6042644 },
+    { "lat": 41.7926263, "lon": -87.6042949 },
+    { "lat": 41.7924035, "lon": -87.6042868 },
+    { "lat": 41.7924066, "lon": -87.6039738 },
+    { "lat": 41.7925460, "lon": -87.6039758 },
+    { "lat": 41.7925460, "lon": -87.6039494 },
+    { "lat": 41.7926384, "lon": -87.6039514 },
+    { "lat": 41.7926384, "lon": -87.6039738 },
+    { "lat": 41.7927491, "lon": -87.6039778 },
+    { "lat": 41.7927476, "lon": -87.6040957 },
+    { "lat": 41.7928188, "lon": -87.6040957 },
+    { "lat": 41.7928143, "lon": -87.6043722 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5610",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Drexel Avenue",
+    "amenity": "kindergarten",
+    "brand": "Bright Horizons",
+    "brand:wikidata": "Q4967421",
+    "building": "commercial",
+    "chicago:building_id": "487001",
+    "fee": "yes",
+    "isced:level": "0",
+    "name": "UChicago Child Development Center - Drexel",
+    "nursery": "yes",
+    "operator": "Bright Horizons",
+    "preschool": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 387213840,
+  "bounds": {
+    "minlat": 41.7925475,
+    "minlon": -87.6036079,
+    "maxlat": 41.7929582,
+    "maxlon": -87.6032054
+  },
+  "geometry": [
+    { "lat": 41.7929552, "lon": -87.6036079 },
+    { "lat": 41.7929582, "lon": -87.6032176 },
+    { "lat": 41.7925536, "lon": -87.6032054 },
+    { "lat": 41.7925475, "lon": -87.6036018 },
+    { "lat": 41.7929552, "lon": -87.6036079 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5607",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Drexel Avenue",
+    "building": "university",
+    "name": "Molecular Engineering Modular Offices"
+  }
+},
+{
+  "type": "way",
+  "id": 435383245,
+  "bounds": {
+    "minlat": 41.7907118,
+    "minlon": -87.6061539,
+    "maxlat": 41.7909644,
+    "maxlon": -87.6061486
+  },
+  "geometry": [
+    { "lat": 41.7909644, "lon": -87.6061539 },
+    { "lat": 41.7907118, "lon": -87.6061486 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "name": "South Cottage Grove Avenue",
+    "placement": "transition",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 435383247,
+  "bounds": {
+    "minlat": 41.7909644,
+    "minlon": -87.6061638,
+    "maxlat": 41.7913196,
+    "maxlon": -87.6061539
+  },
+  "geometry": [
+    { "lat": 41.7913196, "lon": -87.6061638 },
+    { "lat": 41.7912420, "lon": -87.6061613 },
+    { "lat": 41.7909644, "lon": -87.6061539 }
+  ],
+  "tags": {
+    "change:lanes:backward": "not_left|yes",
+    "change:lanes:forward": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "2",
+    "lanes:forward": "1",
+    "name": "South Cottage Grove Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637",
+    "turn:lanes:backward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 435383252,
+  "bounds": {
+    "minlat": 41.7913196,
+    "minlon": -87.6061704,
+    "maxlat": 41.7916734,
+    "maxlon": -87.6061638
+  },
+  "geometry": [
+    { "lat": 41.7916734, "lon": -87.6061693 },
+    { "lat": 41.7916620, "lon": -87.6061691 },
+    { "lat": 41.7914933, "lon": -87.6061704 },
+    { "lat": 41.7914123, "lon": -87.6061687 },
+    { "lat": 41.7913196, "lon": -87.6061638 }
+  ],
+  "tags": {
+    "change:lanes:backward": "no",
+    "change:lanes:forward": "no|not_left",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "South Cottage Grove Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 442771900,
+  "bounds": {
+    "minlat": 41.7914685,
+    "minlon": -87.6059966,
+    "maxlat": 41.7925701,
+    "maxlon": -87.6050798
+  },
+  "geometry": [
+    { "lat": 41.7925636, "lon": -87.6059966 },
+    { "lat": 41.7925701, "lon": -87.6050959 },
+    { "lat": 41.7914811, "lon": -87.6050798 },
+    { "lat": 41.7914771, "lon": -87.6052639 },
+    { "lat": 41.7914764, "lon": -87.6053103 },
+    { "lat": 41.7914760, "lon": -87.6053396 },
+    { "lat": 41.7914685, "lon": -87.6059829 },
+    { "lat": 41.7925636, "lon": -87.6059966 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:country": "US",
+    "addr:housenumber": "5656",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Maryland Avenue",
+    "amenity": "parking",
+    "building": "parking",
+    "fee": "yes",
+    "name": "Medical Campus Parking Garage B",
+    "operator": "University of Chicago Hospitals",
+    "operator:type": "university",
+    "parking": "multi-storey",
+    "university_of_chicago:building_id": "B126",
+    "university_of_chicago:business_unit_name": "BSD/UCH"
+  }
+},
+{
+  "type": "way",
+  "id": 526067916,
+  "bounds": {
+    "minlat": 41.7897809,
+    "minlon": -87.6068406,
+    "maxlat": 41.7912731,
+    "maxlon": -87.6065267
+  },
+  "geometry": [
+    { "lat": 41.7897809, "lon": -87.6068392 },
+    { "lat": 41.7899799, "lon": -87.6068406 },
+    { "lat": 41.7901591, "lon": -87.6067475 },
+    { "lat": 41.7902263, "lon": -87.6066742 },
+    { "lat": 41.7902506, "lon": -87.6065482 },
+    { "lat": 41.7902836, "lon": -87.6065267 },
+    { "lat": 41.7903727, "lon": -87.6065293 },
+    { "lat": 41.7909471, "lon": -87.6065417 },
+    { "lat": 41.7912731, "lon": -87.6065480 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 616308633,
+  "bounds": {
+    "minlat": 41.7897401,
+    "minlon": -87.6061486,
+    "maxlat": 41.7907118,
+    "maxlon": -87.6061261
+  },
+  "geometry": [
+    { "lat": 41.7907118, "lon": -87.6061486 },
+    { "lat": 41.7897401, "lon": -87.6061261 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "South Cottage Grove Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 616308634,
+  "bounds": {
+    "minlat": 41.7926906,
+    "minlon": -87.6062015,
+    "maxlat": 41.7929355,
+    "maxlon": -87.6061939
+  },
+  "geometry": [
+    { "lat": 41.7929355, "lon": -87.6062015 },
+    { "lat": 41.7926906, "lon": -87.6061939 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:forward": "2",
+    "name": "South Cottage Grove Avenue",
+    "placement": "transition",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 616308635,
+  "bounds": {
+    "minlat": 41.7916734,
+    "minlon": -87.6061804,
+    "maxlat": 41.7922566,
+    "maxlon": -87.6061693
+  },
+  "geometry": [
+    { "lat": 41.7922566, "lon": -87.6061804 },
+    { "lat": 41.7916734, "lon": -87.6061693 }
+  ],
+  "tags": {
+    "access:lanes": "yes|no|yes",
+    "change:lanes:backward": "no",
+    "change:lanes:forward": "no",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "1",
+    "name": "South Cottage Grove Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 616308636,
+  "bounds": {
+    "minlat": 41.7922566,
+    "minlon": -87.6061939,
+    "maxlat": 41.7926906,
+    "maxlon": -87.6061804
+  },
+  "geometry": [
+    { "lat": 41.7926906, "lon": -87.6061939 },
+    { "lat": 41.7925951, "lon": -87.6061909 },
+    { "lat": 41.7925729, "lon": -87.6061902 },
+    { "lat": 41.7922566, "lon": -87.6061804 }
+  ],
+  "tags": {
+    "change:lanes:backward": "no",
+    "change:lanes:forward": "no|not_left",
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "South Cottage Grove Avenue",
+    "placement:forward": "middle_of:1",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637",
+    "turn:lanes:forward": "left|"
+  }
+},
+{
+  "type": "way",
+  "id": 659959816,
+  "bounds": {
+    "minlat": 41.7912525,
+    "minlon": -87.6049691,
+    "maxlat": 41.7914647,
+    "maxlon": -87.6049432
+  },
+  "geometry": [
+    { "lat": 41.7914647, "lon": -87.6049432 },
+    { "lat": 41.7914355, "lon": -87.6049467 },
+    { "lat": 41.7913337, "lon": -87.6049591 },
+    { "lat": 41.7912716, "lon": -87.6049666 },
+    { "lat": 41.7912525, "lon": -87.6049691 }
+  ],
+  "tags": {
+    "access": "yes",
+    "highway": "unclassified",
+    "name": "South Maryland Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A74",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Maryland",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 704640380,
+  "bounds": {
+    "minlat": 41.7912450,
+    "minlon": -87.6033219,
+    "maxlat": 41.7914734,
+    "maxlon": -87.6033034
+  },
+  "geometry": [
+    { "lat": 41.7912450, "lon": -87.6033219 },
+    { "lat": 41.7914734, "lon": -87.6033034 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "corridor",
+    "indoor": "yes",
+    "layer": "1",
+    "level": "1",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 829539183,
+  "bounds": {
+    "minlat": 41.7925111,
+    "minlon": -87.6046206,
+    "maxlat": 41.7926351,
+    "maxlon": -87.6044277
+  },
+  "geometry": [
+    { "lat": 41.7926351, "lon": -87.6044277 },
+    { "lat": 41.7926301, "lon": -87.6046206 },
+    { "lat": 41.7925111, "lon": -87.6046151 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle"
+  }
+},
+{
+  "type": "way",
+  "id": 858200300,
+  "bounds": {
+    "minlat": 41.7912011,
+    "minlon": -87.6079507,
+    "maxlat": 41.7913196,
+    "maxlon": -87.6061638
+  },
+  "geometry": [
+    { "lat": 41.7913196, "lon": -87.6061638 },
+    { "lat": 41.7913172, "lon": -87.6062921 },
+    { "lat": 41.7913165, "lon": -87.6063402 },
+    { "lat": 41.7912928, "lon": -87.6064707 },
+    { "lat": 41.7912731, "lon": -87.6065480 },
+    { "lat": 41.7912551, "lon": -87.6066294 },
+    { "lat": 41.7912347, "lon": -87.6066986 },
+    { "lat": 41.7912131, "lon": -87.6067849 },
+    { "lat": 41.7912011, "lon": -87.6069631 },
+    { "lat": 41.7912056, "lon": -87.6070871 },
+    { "lat": 41.7912202, "lon": -87.6071981 },
+    { "lat": 41.7912749, "lon": -87.6074786 },
+    { "lat": 41.7912900, "lon": -87.6076314 },
+    { "lat": 41.7912856, "lon": -87.6077665 },
+    { "lat": 41.7912845, "lon": -87.6078001 },
+    { "lat": 41.7912795, "lon": -87.6079507 }
+  ],
+  "tags": {
+    "bicycle": "designated",
+    "highway": "unclassified",
+    "name": "East Margaret T. Burroughs Drive",
+    "name:etymology:wikidata": "Q6759951",
+    "name:etymology:wikipedia": "en:Margaret Taylor-Burroughs",
+    "old_name": "East 57th Street",
+    "source": "https://www.hpherald.com/evening_digest/street-renamed-for-dusable-founder-margaret-t-burroughs/article_d45f292a-fc06-4aba-80d8-0faf2714c10d.html",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "57th",
+    "tiger:name_direction_prefix": "E",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 1004041470,
+  "bounds": {
+    "minlat": 41.7925930,
+    "minlon": -87.6054935,
+    "maxlat": 41.7930697,
+    "maxlon": -87.6051039
+  },
+  "geometry": [
+    { "lat": 41.7930666, "lon": -87.6054935 },
+    { "lat": 41.7930697, "lon": -87.6051159 },
+    { "lat": 41.7925978, "lon": -87.6051039 },
+    { "lat": 41.7925930, "lon": -87.6054850 },
+    { "lat": 41.7930666, "lon": -87.6054935 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5602",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Maryland Avenue",
+    "building": "university",
+    "name": "High Bay Research Building",
+    "operator": "University of Chicago",
+    "source": "https://www.chicagoconstructionnews.com/9-615-million-permit-issued-for-uchicago-university-lab-building/",
+    "website": "https://facilities.uchicago.edu/construction/high_bay/"
+  }
+},
+{
+  "type": "way",
+  "id": 1111699461,
+  "bounds": {
+    "minlat": 41.7906908,
+    "minlon": -87.6044160,
+    "maxlat": 41.7906969,
+    "maxlon": -87.6039986
+  },
+  "geometry": [
+    { "lat": 41.7906969, "lon": -87.6039986 },
+    { "lat": 41.7906946, "lon": -87.6041585 },
+    { "lat": 41.7906932, "lon": -87.6042566 },
+    { "lat": 41.7906908, "lon": -87.6044160 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1111699462,
+  "bounds": {
+    "minlat": 41.7906802,
+    "minlon": -87.6039986,
+    "maxlat": 41.7907020,
+    "maxlon": -87.6038269
+  },
+  "geometry": [
+    { "lat": 41.7906969, "lon": -87.6039986 },
+    { "lat": 41.7906802, "lon": -87.6039741 },
+    { "lat": 41.7906809, "lon": -87.6039212 },
+    { "lat": 41.7906815, "lon": -87.6038679 },
+    { "lat": 41.7906821, "lon": -87.6038419 },
+    { "lat": 41.7907020, "lon": -87.6038269 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1111699463,
+  "bounds": {
+    "minlat": 41.7907020,
+    "minlon": -87.6038269,
+    "maxlat": 41.7907040,
+    "maxlon": -87.6037261
+  },
+  "geometry": [
+    { "lat": 41.7907040, "lon": -87.6037261 },
+    { "lat": 41.7907020, "lon": -87.6038269 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 1111699464,
+  "bounds": {
+    "minlat": 41.7906969,
+    "minlon": -87.6039986,
+    "maxlat": 41.7907165,
+    "maxlon": -87.6038269
+  },
+  "geometry": [
+    { "lat": 41.7907020, "lon": -87.6038269 },
+    { "lat": 41.7907165, "lon": -87.6038475 },
+    { "lat": 41.7907164, "lon": -87.6038687 },
+    { "lat": 41.7907156, "lon": -87.6039525 },
+    { "lat": 41.7907152, "lon": -87.6039749 },
+    { "lat": 41.7906969, "lon": -87.6039986 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1152288187,
+  "bounds": {
+    "minlat": 41.7912444,
+    "minlon": -87.6033695,
+    "maxlat": 41.7914737,
+    "maxlon": -87.6032836
+  },
+  "geometry": [
+    { "lat": 41.7914728, "lon": -87.6033422 },
+    { "lat": 41.7912444, "lon": -87.6033695 },
+    { "lat": 41.7912450, "lon": -87.6033219 },
+    { "lat": 41.7912453, "lon": -87.6032994 },
+    { "lat": 41.7914737, "lon": -87.6032836 },
+    { "lat": 41.7914734, "lon": -87.6033034 },
+    { "lat": 41.7914728, "lon": -87.6033422 }
+  ],
+  "tags": {
+    "building": "corridor",
+    "indoor": "corridor",
+    "layer": "2",
+    "level": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1152288188,
+  "bounds": {
+    "minlat": 41.7912470,
+    "minlon": -87.6053396,
+    "maxlat": 41.7914771,
+    "maxlon": -87.6052578
+  },
+  "geometry": [
+    { "lat": 41.7914760, "lon": -87.6053396 },
+    { "lat": 41.7912470, "lon": -87.6053334 },
+    { "lat": 41.7912474, "lon": -87.6053069 },
+    { "lat": 41.7912481, "lon": -87.6052578 },
+    { "lat": 41.7914771, "lon": -87.6052639 },
+    { "lat": 41.7914764, "lon": -87.6053103 },
+    { "lat": 41.7914760, "lon": -87.6053396 }
+  ],
+  "tags": {
+    "building": "corridor",
+    "indoor": "corridor",
+    "layer": "2",
+    "level": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1213139373,
+  "bounds": {
+    "minlat": 41.7914510,
+    "minlon": -87.6048417,
+    "maxlat": 41.7923715,
+    "maxlon": -87.6039041
+  },
+  "geometry": [
+    { "lat": 41.7923635, "lon": -87.6048417 },
+    { "lat": 41.7923715, "lon": -87.6039325 },
+    { "lat": 41.7914593, "lon": -87.6039041 },
+    { "lat": 41.7914510, "lon": -87.6047933 },
+    { "lat": 41.7914796, "lon": -87.6048005 },
+    { "lat": 41.7915591, "lon": -87.6048281 },
+    { "lat": 41.7923635, "lon": -87.6048417 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5644",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Drexel Avenue",
+    "construction": "hospital",
+    "landuse": "construction",
+    "name": "UChicago Cancer Center",
+    "website": "https://www.uchicagomedicine.org/cancer/new-cancer-center"
+  }
+},
+{
+  "type": "way",
+  "id": 1234562226,
+  "bounds": {
+    "minlat": 41.7929227,
+    "minlon": -87.6044310,
+    "maxlat": 41.7929289,
+    "maxlon": -87.6037717
+  },
+  "geometry": [
+    { "lat": 41.7929289, "lon": -87.6037717 },
+    { "lat": 41.7929278, "lon": -87.6039180 },
+    { "lat": 41.7929227, "lon": -87.6044310 }
+  ],
+  "tags": {
+    "highway": "service",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1283036770,
+  "bounds": {
+    "minlat": 41.7914796,
+    "minlon": -87.6048187,
+    "maxlat": 41.7923500,
+    "maxlon": -87.6040062
+  },
+  "geometry": [
+    { "lat": 41.7923407, "lon": -87.6048187 },
+    { "lat": 41.7923500, "lon": -87.6040191 },
+    { "lat": 41.7917342, "lon": -87.6040062 },
+    { "lat": 41.7916810, "lon": -87.6040790 },
+    { "lat": 41.7915987, "lon": -87.6041915 },
+    { "lat": 41.7914868, "lon": -87.6041892 },
+    { "lat": 41.7914796, "lon": -87.6048005 },
+    { "lat": 41.7923407, "lon": -87.6048187 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "5644",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "South Drexel Avenue",
+    "architect": "CannonDesign",
+    "building": "construction",
+    "building:levels": "9",
+    "check_date": "2024-05-31",
+    "construction": "university",
+    "opening_date": "2027-05"
+  }
+},
+{
+  "type": "way",
+  "id": 1379293199,
+  "bounds": {
+    "minlat": 41.7931484,
+    "minlon": -87.6062142,
+    "maxlat": 41.7935670,
+    "maxlon": -87.6062058
+  },
+  "geometry": [
+    { "lat": 41.7935670, "lon": -87.6062142 },
+    { "lat": 41.7931484, "lon": -87.6062058 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "3",
+    "lanes:backward": "1",
+    "lanes:forward": "2",
+    "name": "South Cottage Grove Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637",
+    "turn:lanes:forward": "left|none"
+  }
+},
+{
+  "type": "way",
+  "id": 1379293200,
+  "bounds": {
+    "minlat": 41.7929355,
+    "minlon": -87.6062058,
+    "maxlat": 41.7931484,
+    "maxlon": -87.6062015
+  },
+  "geometry": [
+    { "lat": 41.7931484, "lon": -87.6062058 },
+    { "lat": 41.7931026, "lon": -87.6062049 },
+    { "lat": 41.7930830, "lon": -87.6062045 },
+    { "lat": 41.7930693, "lon": -87.6062042 },
+    { "lat": 41.7929355, "lon": -87.6062015 }
+  ],
+  "tags": {
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "South Cottage Grove Avenue",
+    "surface": "asphalt",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Cottage Grove",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "Ave",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60637",
+    "tiger:zip_right": "60637"
+  }
+},
+{
+  "type": "way",
+  "id": 1413175950,
+  "bounds": {
+    "minlat": 41.7929756,
+    "minlon": -87.6036083,
+    "maxlat": 41.7930821,
+    "maxlon": -87.6032103
+  },
+  "geometry": [
+    { "lat": 41.7930779, "lon": -87.6036083 },
+    { "lat": 41.7929756, "lon": -87.6036049 },
+    { "lat": 41.7929807, "lon": -87.6032103 },
+    { "lat": 41.7930821, "lon": -87.6032114 },
+    { "lat": 41.7930779, "lon": -87.6036083 }
+  ],
+  "tags": {
+    "building": "yes",
+    "temporary": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1413175951,
+  "bounds": {
+    "minlat": 41.7929612,
+    "minlon": -87.6041634,
+    "maxlat": 41.7930991,
+    "maxlon": -87.6039344
+  },
+  "geometry": [
+    { "lat": 41.7930961, "lon": -87.6041634 },
+    { "lat": 41.7929612, "lon": -87.6041606 },
+    { "lat": 41.7929667, "lon": -87.6039344 },
+    { "lat": 41.7930991, "lon": -87.6039366 },
+    { "lat": 41.7930961, "lon": -87.6041634 }
+  ],
+  "tags": {
+    "building": "yes",
+    "temporary": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1413175952,
+  "bounds": {
+    "minlat": 41.7929579,
+    "minlon": -87.6044033,
+    "maxlat": 41.7930957,
+    "maxlon": -87.6041742
+  },
+  "geometry": [
+    { "lat": 41.7930927, "lon": -87.6044033 },
+    { "lat": 41.7929579, "lon": -87.6043987 },
+    { "lat": 41.7929625, "lon": -87.6041742 },
+    { "lat": 41.7930957, "lon": -87.6041765 },
+    { "lat": 41.7930927, "lon": -87.6044033 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "847",
+    "addr:postcode": "60637",
+    "addr:state": "IL",
+    "addr:street": "East 56th Street",
+    "building": "yes",
+    "temporary": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1434692387,
+  "bounds": {
+    "minlat": 41.7905449,
+    "minlon": -87.6056144,
+    "maxlat": 41.7907887,
+    "maxlon": -87.6055681
+  },
+  "geometry": [
+    { "lat": 41.7907882, "lon": -87.6056144 },
+    { "lat": 41.7905449, "lon": -87.6056130 },
+    { "lat": 41.7905451, "lon": -87.6055887 },
+    { "lat": 41.7905453, "lon": -87.6055681 },
+    { "lat": 41.7907887, "lon": -87.6055745 },
+    { "lat": 41.7907884, "lon": -87.6055934 },
+    { "lat": 41.7907882, "lon": -87.6056144 }
+  ],
+  "tags": {
+    "building": "corridor",
+    "indoor": "corridor",
+    "layer": "2",
+    "level": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1434692392,
+  "bounds": {
+    "minlat": 41.7905451,
+    "minlon": -87.6055934,
+    "maxlat": 41.7907884,
+    "maxlon": -87.6055887
+  },
+  "geometry": [
+    { "lat": 41.7907884, "lon": -87.6055934 },
+    { "lat": 41.7905451, "lon": -87.6055887 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "highway": "corridor",
+    "indoor": "yes",
+    "layer": "1",
+    "level": "1",
+    "name": "Medical Campus Pedestrian Pathway",
+    "tunnel": "building_passage"
+  }
+},
+{
+  "type": "way",
+  "id": 1434692393,
+  "bounds": {
+    "minlat": 41.7912474,
+    "minlon": -87.6053103,
+    "maxlat": 41.7914764,
+    "maxlon": -87.6053069
+  },
+  "geometry": [
+    { "lat": 41.7914764, "lon": -87.6053103 },
+    { "lat": 41.7912474, "lon": -87.6053069 }
+  ],
+  "tags": {
+    "bridge": "yes",
+    "covered": "yes",
+    "highway": "corridor",
+    "indoor": "yes",
+    "layer": "1",
+    "level": "1",
+    "name": "Medical Campus Pedestrian Pathway"
+  }
+},
+{
+  "type": "way",
+  "id": 1589898433,
+  "bounds": {
+    "minlat": 41.7925950,
+    "minlon": -87.6061909,
+    "maxlat": 41.7926012,
+    "maxlon": -87.6055084
+  },
+  "geometry": [
+    { "lat": 41.7925951, "lon": -87.6061909 },
+    { "lat": 41.7925950, "lon": -87.6060397 },
+    { "lat": 41.7926012, "lon": -87.6055084 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley",
+    "source": "usgs"
+  }
+}
+
+  ]
+}

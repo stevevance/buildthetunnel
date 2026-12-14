@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
   fs.createReadStream(file).pipe(res);
 });
 await new Promise((r) => server.listen(0, "127.0.0.1", r));
-const browser = await puppeteer.launch({ executablePath: "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true });
+const browser = await puppeteer.launch({ executablePath: fs.existsSync("/usr/bin/google-chrome") ? "/usr/bin/google-chrome" : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome", headless: true, args: process.platform === "darwin" ? [] : ["--no-sandbox"] });
 const page = await browser.newPage();
 page.on("pageerror", (e) => console.error("page error:", e.message));
 await page.goto(`http://127.0.0.1:${server.address().port}/__blank.html`);

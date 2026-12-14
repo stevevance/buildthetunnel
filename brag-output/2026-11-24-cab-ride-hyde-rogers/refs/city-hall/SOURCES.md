@@ -23,4 +23,11 @@ MODELING.md's allowed list; nothing else was used (no Google Maps in any form, n
 | lidar-grid.py, lidar-grid.csv | 2022 Cook County LiDAR, ISGS `Elevation/IL_Cook_DTM_2022` and `Elevation/IL_Cook_DSM_2022` ImageServers (`cook-county-lidar` skill) | 6,237 points on a 2 m grid about (-87.631668, 41.883847): ground, wall lines, roof, attic, penthouse and light-court heights |
 | lidar-heights.png | the same | height map with the fitted walls |
 | osm.json, osm-frame.mjs | OpenStreetMap via `cli/overpass.php` (ODbL) | footprints (ways 108240964 City Hall, 108240968 Cook County Building), street centrelines, sidewalks and crossings for the curbs |
-| export-glb.mjs | - | builds, counts, exports and reloads the GLB (adapted from refs/thompson-center/) |
+| export-glb.mjs | - | builds, counts, exports and reloads the GLB (adapted from refs/thompson-center/); Linux Chrome path added 2026-12-14 |
+| views.mjs | - | tools/model-views.mjs copied for the droplet (Linux Chrome, SwiftShader); renders the stills in previews/city-hall/ |
+
+## Bug reports
+
+| File | URL | Author or publisher | License | Date | What it shows | What the model took from it |
+|---|---|---|---|---|---|---|
+| steven-see-through-2026-12-13.png | - (phone screenshot of the Development Map) | Steven | own use, not for publication | 2026-12-13 | the model from about 55° pitch looking north over Washington St; through the north light court, the walls and roof read as transparent, and the Randolph St colonnade and the street show behind | the camera for previews/city-hall/fix-before-1 and fix-after-1; the court walls' winding fix |

@@ -3,7 +3,28 @@
  * Loebl Schlossman & Bennett, 1965) and Daley Plaza, on the block bounded by Randolph St (north), Dearborn St (east),
  * Washington St (south) and Clark St (west). Made for Chicago Cityscape's Real-Time Development Map; standalone, not in
  * the film. The 31-storey tower stands on the block's north part; the plaza fills the south part toward Washington St.
- * The Picasso sculpture is artwork and is left out, with nothing drawn in its place. There is no surface parking.
+ * The Chicago Picasso (untitled, Pablo Picasso, dedicated 1967; public domain in the U.S., Letter Edged in Black Press v.
+ * Public Building Commission, N.D. Ill. 1970) stands in the plaza on its granite base, facing south toward Washington St;
+ * option `picasso` (default true) draws it. There is no surface parking.
+ *
+ * THE PICASSO (refs/daley-center/picasso-*.jpg, picasso-lidar.json; see SOURCES.md)
+ *   - MEASURED, position: OSM way 124865476 ("Chicago Picasso", 10.4 m by 6.4 m), its centre local [26.6, 41.9]. The
+ *     2022 LiDAR (DSM on a 1.5 m grid round it, refs/daley-center/picasso-lidar.py) puts the granite base 0.75 m east of
+ *     that, 13.5 m (east-west) by 10.5 m, 0.45 m above the plaza (0.6 m above the street; the 2018 DEM agrees), and the
+ *     steel 0.75 m east too, with the face plate about 1.5 m south of the OSM centre. The DSM's highest return is 11.8 m
+ *     (thin plates fall between samples), so the height is the published 50 ft, 15.2 m above the base.
+ *   - MEASURED, heading: square to the tower like the plaza (the photos show it facing Washington St head on).
+ *   - FROM THE PHOTOS (Commons, scaled to the 15.2 m height; ASSUMED within about 0.5 m): the face plate, brow 3.8 m
+ *     wide from 12.1 to 14.25 m, snout to the chin at 9.25 m, almond eyes and two nostrils cut through, 0.45 m in front
+ *     of the neck; the neck in front view, a bell 3.8 m wide at the foot narrowing to a knobbed neck under the chin; the
+ *     spine in side view, a bell 2.9 m deep and an upright 0.6 m deep behind the face; two wings, crescents 6 m long and
+ *     2.6-15.2 m high round a 4 m opening, splayed 31 degrees either side of the spine (6.3 m across from the front,
+ *     5.1 m deep); the shoulders, one saddle plate 11 m wide with lobes 4.4 m high, leaning back 34 degrees.
+ *   - ASSUMED: plates 10 cm thick (rendered as flat extrusions of their outlines), 13 rods 7 cm across per wing at 35
+ *     degrees off vertical (the photos show about that many), the sculpture symmetric about its spine (the real one is
+ *     a little asymmetric). Its weathered Cor-Ten is greyer than the tower's: `picasso-steel` 0x746d65 and lighter
+ *     `picasso-rods` 0x9a9a95, sampled from Steven's photos (2026-12-13), as is the tower's warmer `corten` 0x76625a;
+ *     the base is the plaza's `granite`.
  *
  * Coordinates: local metres, x east, y up, z south, about DALEY_CENTER_CENTRE; correct for any origin. y = 0 is street
  * grade, 180.75 m NAVD88 (2022 Cook County LiDAR bare earth, the median along all four streets, 180.6-180.85). The
@@ -35,10 +56,15 @@
  *
  * Flicker: every plane has one owner. Parts that meet end at least 5 cm apart or inside one another (scene-lint clean,
  * 2026-12-12): the roof slab 10 cm above the fascia, the glass and mullions inside the fascia and spandrels, bases under
- * the paving, curbs outside it.
+ * the paving, curbs outside it. The Picasso's base is sunk 10 cm under the paving and its plates 15 cm into the base;
+ * its plates stand in different planes (the face 0.45 m before the neck) and only cross one another.
+ * Flagpoles (option `flagpoles`, 2026-12-13): the three east of the Picasso, from OSM (U.S., Cook County, Chicago, north to
+ * south). Their 24.4 m height and the flags' 1.75 x 2.9 m size are ASSUMED (the LiDAR misses thin poles); the Cook
+ * County flag is simplified from Steven's photo. A fourth group by Clark St (with the Illinois flag) and the row south
+ * of Washington St are not drawn.
  * Sources: refs/daley-center/SOURCES.md. Counts are on the group as userData.counts (and in the daley-center.json
- * sidecar): 8,784 triangles (242 instances: 60 tower and 96 lobby mullions, 25 jets, 22 trees, 6 planters, 6 shrubs,
- * 5 benches), 17 materials, one canvas texture of 512 px.
+ * sidecar): 10,744 triangles (268 instances: 60 tower and 96 lobby mullions, 25 jets, 22 trees, 6 planters, 6 shrubs,
+ * 5 benches, 26 Picasso rods), 17 materials, one canvas texture of 512 px. Without the Picasso: 8,784 triangles.
  */
 export const DALEY_CENTER_CENTRE = [-87.6303, 41.884];
 // [west, south, east, north]: the block from curb to curb (tower, plaza and sidewalks)
@@ -75,6 +101,49 @@ const TREES = [ // [x, z, height]
 const STAIRS = [[-22.2, 70.4, -30.5, 70.5], [40.8, 70.1, 49.2, 70.1], [-41.4, 23.9, -41.2, 34.3], [57.1, 22.1, 57.3, 33.7]];
 const FLAME = [-2.0, 52.0];                           // assumed position
 const PLANTER_ROW_Z = 67.5, PLANTER_X = [-13, -1, 11, 23, 35, 47], BENCH_X = [-7, 5, 17, 29, 41];
+
+// ---- The Chicago Picasso (Pablo Picasso, 1967) ----
+// Local [x, z] of its granite base's centre (OSM way 124865476's centre moved 0.75 m east to the LiDAR's base) and of the
+// spine's foot (the face plate 1.5 m south of the OSM centre, where the DSM sees it). Base 13.5 m by 10.5 m, 0.45 m high.
+const PIC_BASE = { c: [27.34, 41.9], u: 13.5, w: 10.5, h: 0.45 };
+const PIC_ORIGIN = [27.34, 41.45];
+
+// ---- The three flagpoles east of the Picasso (OSM nodes 9337890803, 9337890808, 9337890804), north to south ----
+// Local [x, z] from their lon/lat. The 2022 and 2018 LiDAR see only the paving there (the poles are too thin), so the
+// height is ASSUMED: about 80 ft, from Steven's photos (2026-12-13), where the flags fly well above the 50 ft Picasso.
+const FLAGPOLES = [
+  { xz: [43.37, 36.03], flag: "us" },       // the United States
+  { xz: [43.11, 44.32], flag: "cook" },     // Cook County
+  { xz: [43.04, 52.50], flag: "chicago" },  // the City of Chicago
+];
+const POLE_H = 24.4, POLE_R0 = 0.15, POLE_R1 = 0.08;   // ASSUMED: height, radius at the foot and at the top
+const FLAG_W = 2.9, FLAG_H = 1.75;                      // ASSUMED: about 6 by 10 ft, the size such a pole flies
+// Plate outlines in metres from the photos (refs/daley-center/picasso-*.jpg), heights above the base's top, the whole 15.2 m.
+// Front-plane plates are [x east, y up]; side plates are [s back (north) from the spine, y up]. Mirrored where half is given.
+const PIC = {
+  // The face: a mask facing Washington St, the brow 3.8 m wide, a long snout to the chin
+  face: [[0, 14.25], [1.2, 14.15], [1.9, 13.9], [1.95, 13.3], [1.6, 12.6], [0.85, 12.15], [0.8, 11.8], [0.7, 10.5],
+    [0.55, 9.6], [0.3, 9.3], [0, 9.25]],
+  // The neck in front view: a bell 3.8 m wide at the foot, narrowing to a knobbed neck under the chin
+  neck: [[0, 0], [1.9, 0], [1.85, 1.2], [1.6, 2.5], [1.2, 3.5], [0.95, 4.4], [0.6, 5.4], [0.35, 6.3], [0.3, 7.0],
+    [0.6, 7.6], [0.25, 8.2], [0.4, 8.7], [0.2, 9.2], [0.25, 10.0], [0, 10.0]],
+  // The spine in side view: the bell 2.9 m deep at the foot, then a 0.6 m upright behind the face to the wings' tops; its
+  // front reaches into the face plate
+  spine: [[-0.3, 0], [-0.25, 2], [-0.1, 4], [0, 5.5], [0, 9.4], [-0.47, 9.4], [-0.47, 14.0], [0, 14.6], [0.5, 14.8],
+    [0.6, 14.0], [0.6, 6], [1.0, 4.5], [1.8, 2.5], [2.6, 0]],
+  // A wing (the "hair"): a crescent in its own plane, 5 m back from the spine before the stretch below, its foot on the shoulders. Its outer edge
+  // runs from the top of its mouth (at the spine) over the back to the foot and up the front to the mouth's bottom; the
+  // inner edge is a 4 m circle round the rods, open toward the spine
+  wing: [[0.02, 11.4], [0.3, 13.5], [1.3, 14.8], [2.8, 15.2], [4.3, 14.4], [5.0, 12.0], [4.6, 9.5], [3.2, 5.8], [1.5, 3.0],
+    [0.15, 2.6], [0, 5.5], [-0.05, 7.5], [0.02, 8.6]],
+  hole: { s: 1.9, y: 10.0, r: 2.0 },
+  // The shoulders: one saddle plate, two lobes 4.4 m high either side of the bell, leaning back 34 degrees
+  shoulders: [[-5.4, 0], [-5.5, 2.2], [-5.0, 3.6], [-4.0, 4.4], [-3.0, 4.3], [-2.0, 3.4], [-1.0, 2.6], [0, 2.4], [1.0, 2.6],
+    [2.0, 3.4], [3.0, 4.3], [4.0, 4.4], [5.0, 3.6], [5.5, 2.2], [5.4, 0]],
+};
+// The wings splay 31 degrees off the spine and are stretched 1.2 times back (6 m long): 6.3 m across from the front and
+// 5.1 m deep from the side, as in the photos. Plates 10 cm thick; 13 rods per wing
+const PIC_WING_ANG = 31 * Math.PI / 180, PIC_WING_STRETCH = 1.2, PIC_T = 0.1, PIC_RODS = 13;
 
 // A seeded random number in [0, 1)
 const rng = (seed) => () => { seed = (seed * 16807) % 2147483647; return (seed - 1) / 2147483646; };
@@ -133,7 +202,47 @@ function pavingTexture(THREE) {
   return t;
 }
 
-export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = true, fountainJets = true, pedwayStairs = true } = {}) {
+// The three flags in one 512 x 512 canvas, a 512 x 170 band each (top to bottom: U.S., Cook County, Chicago). The
+// Cook County flag is simplified from Steven's photo: a white field crossed by green and blue waves.
+const FLAG_BANDS = { us: 0, cook: 1, chicago: 2 };
+function flagsTexture(THREE) {
+  const c = typeof OffscreenCanvas !== "undefined" ? new OffscreenCanvas(512, 512) : document.createElement("canvas");
+  c.width = c.height = 512;
+  const x = c.getContext("2d"), H = 512 / 3;
+  // A six-pointed star (Chicago's) or a five-pointed one (the U.S.'s), centred at (cx, cy)
+  const star = (cx, cy, r, points, color) => {
+    x.fillStyle = color; x.beginPath();
+    for (let i = 0; i < points * 2; i++) {
+      const a = -Math.PI / 2 + i * Math.PI / points, rr = i % 2 ? r * 0.45 : r;
+      x.lineTo(cx + rr * Math.cos(a), cy + rr * Math.sin(a));
+    }
+    x.closePath(); x.fill();
+  };
+  // The United States: 13 stripes, the blue canton over the top 7, its 50 stars in 9 staggered rows
+  let y0 = 0;
+  for (let i = 0; i < 13; i++) { x.fillStyle = i % 2 ? "#ffffff" : "#b22234"; x.fillRect(0, y0 + i * H / 13, 512, H / 13 + 1); }
+  x.fillStyle = "#3c3b6e"; x.fillRect(0, y0, 512 * 0.4, H * 7 / 13);
+  for (let r = 0; r < 9; r++) for (let k = 0; k < (r % 2 ? 5 : 6); k++)
+    star(512 * 0.4 * ((r % 2 ? 2 : 1) + 2 * k) / 12, y0 + H * 7 / 13 * (r + 1) / 10, 3.2, 5, "#ffffff");
+  // Cook County (simplified): white, with a green wave and a light-blue wave across the middle
+  y0 = H;
+  x.fillStyle = "#ffffff"; x.fillRect(0, y0, 512, H);
+  for (const [color, dy] of [["#2e8b57", -14], ["#5aa6d6", 14]]) {
+    x.strokeStyle = color; x.lineWidth = 18; x.beginPath();
+    for (let u = 0; u <= 512; u += 8) x.lineTo(u, y0 + H / 2 + dy + 16 * Math.sin(u / 512 * Math.PI * 3));
+    x.stroke();
+  }
+  // Chicago: white, two light-blue stripes, four red six-pointed stars in the middle band
+  y0 = 2 * H;
+  x.fillStyle = "#ffffff"; x.fillRect(0, y0, 512, H);
+  x.fillStyle = "#b3ddf2"; x.fillRect(0, y0 + H / 6, 512, H / 6); x.fillRect(0, y0 + H * 4 / 6, 512, H / 6);
+  for (let k = 0; k < 4; k++) star(512 * (0.29 + 0.14 * k), y0 + H / 2, 13, 6, "#e4002b");
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  return t;
+}
+
+export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = true, fountainJets = true, pedwayStairs = true, picasso = true, flagpoles = true } = {}) {
   const group = new THREE.Group();
   group.name = "daley-center";
   const [ox, oz] = shift(origin);
@@ -150,8 +259,10 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     color, roughness: o.rough ?? 0.85, metalness: o.metal ?? 0, map: o.map ?? null,
     emissive: o.emissive ?? 0x000000, transparent: !!o.opacity, opacity: o.opacity ?? 1 }), { name });
   const M = {
-    corten: mat("corten", 0x5a3424, { rough: 0.8, metal: 0.15 }),
-    glass: mat("glass-bronze", 0x3b2c22, { rough: 0.5, metal: 0.2 }),
+    corten: mat("corten", 0x76625a, { rough: 0.8, metal: 0.15 }),            // the tower: warm mauve-brown weathered Cor-Ten (Steven's photos, 2026-12-13)
+    picasso: mat("picasso-steel", 0x746d65, { rough: 0.8, metal: 0.15 }),    // the sculpture: a cooler, greyer brown than the tower (same photos)
+    rods: mat("picasso-rods", 0x9a9a95, { rough: 0.6, metal: 0.2 }),         // its rods read lighter, almost silver
+    glass: mat("glass-bronze", 0x4a3f38, { rough: 0.5, metal: 0.2 }),
     mech: mat("mechanical-dark", 0x1d1714, { rough: 0.7, metal: 0.1 }),
     mullion: mat("mullion-bronze", 0x3f2a1c, { rough: 0.6, metal: 0.2 }),
     lobby: mat("lobby-glass", 0x55605f, { rough: 0.5, metal: 0.1 }),
@@ -167,6 +278,8 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     bronze: mat("brazier-bronze", 0x5a4630, { rough: 0.6, metal: 0.2 }),
     flame: mat("flame", 0xffa030, { rough: 0.9, emissive: 0xff7a10 }),
     well: mat("stair-dark", 0x3a3835, { rough: 0.9 }),
+    pole: mat("flagpole", 0x2b2724, { rough: 0.6, metal: 0.2 }),             // dark bronze, as in Steven's photo
+    flags: Object.assign(mat("flags", 0xffffff, { rough: 0.9, map: flagsTexture(THREE) }), { side: THREE.DoubleSide }),
   };
   const B = new Batch(THREE);
   const box = (m, ...a) => B.box(m, ...a);
@@ -346,6 +459,90 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     });
     BENCH_X.forEach((x, i) => benches.setMatrixAt(i, m4.compose(p.set(toUW([x, PLANTER_ROW_Z])[0], PLAZA + 0.175, pz), q, s)));
     frame.add(planters, shrubs, benches);
+  }
+
+  if (picasso) {
+    // ---- The Chicago Picasso: Cor-Ten plates as 10 cm extrusions of their outlines, rods across the wings' openings,
+    // on a granite base. It faces south (+w), square to the tower like the plaza ----
+    const [bu, bw] = toUW(PIC_BASE.c), { u: bu2, w: bw2, h: bh } = { u: PIC_BASE.u / 2, w: PIC_BASE.w / 2, h: PIC_BASE.h };
+    box(M.granite, bu - bu2, bu + bu2, PLAZA - 0.1, PLAZA + bh, bw - bw2, bw + bw2);   // sunk 10 cm under the paving
+    const [pu, pw] = toUW(PIC_ORIGIN), T = new THREE.Matrix4().makeTranslation(pu, PLAZA + bh - 0.15, pw); // plates sink 15 cm
+    const mirror = (half) => [...half, ...half.slice(1, -1).map(([x, y]) => [-x, y]).reverse()];
+    // A Catmull-Rom curve through the outline, n points per span; closed, or open (ending on its last point)
+    const smooth = (pts, n = 4, open = false) => {
+      const out = [], k = pts.length, at = (i) => pts[open ? Math.max(0, Math.min(k - 1, i)) : (i + k) % k];
+      for (let i = 0; i < (open ? k - 1 : k); i++) {
+        const [a, b, c, d] = [at(i - 1), at(i), at(i + 1), at(i + 2)];
+        for (let j = 0; j < n; j++) {
+          const t = j / n, t2 = t * t, t3 = t2 * t;
+          const f = (p0, p1, p2, p3) => 0.5 * (2 * p1 + (p2 - p0) * t + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t2 + (3 * p1 - p0 - 3 * p2 + p3) * t3);
+          out.push([f(a[0], b[0], c[0], d[0]), f(a[1], b[1], c[1], d[1])]);
+        }
+      }
+      if (open) out.push(pts[k - 1]);
+      return out;
+    };
+    const V = (pts) => pts.map(([x, y]) => new THREE.Vector2(x, y));
+    const plate = (pts, holes, m) => {
+      const sh = new THREE.Shape(V(pts));
+      for (const h of holes) sh.holes.push(new THREE.Path(V(h)));
+      const g = new THREE.ExtrudeGeometry(sh, { depth: PIC_T, bevelEnabled: false, curveSegments: 1 });
+      g.translate(0, 0, -PIC_T / 2);
+      B.add(M.picasso, g, m);
+    };
+    const at = (...ms) => ms.reduce((a, b) => a.multiply(b), T.clone());
+    const tr = (x, y, z) => new THREE.Matrix4().makeTranslation(x, y, z), rotY = (a) => new THREE.Matrix4().makeRotationY(a);
+    const ring = (cx, cy, r, n) => Array.from({ length: n }, (_, i) => [cx + r * Math.cos(i * 2 * Math.PI / n), cy + r * Math.sin(i * 2 * Math.PI / n)]);
+    // The face, 0.45 m in front of the neck, with its almond eyes and two nostrils cut through
+    const eye = (cx) => ring(0, 0, 1, 12).map(([x, y]) => [cx + 0.3 * x, 13.15 + 0.11 * y]);   // 0.6 m by 0.22 m
+    plate(smooth(mirror(PIC.face)), [eye(-0.6), eye(0.6), ring(-0.22, 9.75, 0.1, 8), ring(0.22, 9.75, 0.1, 8)], at(tr(0, 0, 1.95)));
+    plate(smooth(mirror(PIC.neck), 3), [], at(tr(0, 0, 1.5)));                         // the neck and bell, front view
+    plate(PIC.spine, [], at(tr(0, 0, 1.5), rotY(Math.PI / 2)));                       // the spine, side view (s runs north)
+    // The wings splay back 31 degrees either side of the spine, their front edges inside it; each crescent is its outer
+    // edge then the inner circle, from the mouth's bottom round the back to its top
+    const { s: hs, y: hy, r: hr } = PIC.hole, wings = [
+      at(tr(0, 0, 1.3), rotY(Math.PI / 2 + PIC_WING_ANG), new THREE.Matrix4().makeScale(PIC_WING_STRETCH, 1, 1)),
+      at(tr(0, 0, 1.3), rotY(Math.PI / 2 - PIC_WING_ANG), new THREE.Matrix4().makeScale(PIC_WING_STRETCH, 1, 1))];
+    const a0 = Math.acos((0.02 - hs) / hr), arc = Array.from({ length: 25 }, (_, i) => -a0 + i * 2 * a0 / 24);
+    const crescent = [...smooth(PIC.wing, 4, true), ...arc.map((a) => [hs + hr * Math.cos(a), hy + hr * Math.sin(a)])];
+    for (const m of wings) plate(crescent, [], m);
+    // The shoulders lean back 34 degrees; their outline is stretched so the lobes stand 4.4 m high
+    const lean = 34 * Math.PI / 180;
+    plate(smooth(PIC.shoulders.map(([x, y]) => [x, y / Math.cos(lean)]), 3), [],
+      at(tr(0, 0, -2.0), new THREE.Matrix4().makeRotationX(lean)));
+    // Rods: 13 parallel steel rods across each wing's opening, 35 degrees off vertical, ends 12 cm into the plate
+    const rods = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.035, 0.035, 1, 6, 1, true), M.rods, 2 * PIC_RODS);
+    rods.name = "picasso-rods";
+    const sl = 35 * Math.PI / 180, nx = Math.cos(sl), ny = -Math.sin(sl);
+    wings.forEach((m, wi) => {
+      for (let k = 0; k < PIC_RODS; k++) {
+        const o = (k / (PIC_RODS - 1) - 0.5) * 2 * (hr - 0.19), len = 2 * Math.sqrt(hr * hr - o * o) + 0.24;
+        rods.setMatrixAt(wi * PIC_RODS + k, m.clone().multiply(tr(hs + nx * o, hy + ny * o, 0))
+          .multiply(new THREE.Matrix4().makeRotationZ(-sl)).multiply(new THREE.Matrix4().makeScale(1, len, 1)));
+      }
+    });
+    frame.add(rods);
+  }
+
+  if (flagpoles) {
+    // ---- The flagpoles: tapered poles sunk 10 cm into the paving, a ball on top, each flag flying east from the
+    // pole's top (the prevailing wind is from the west), with a gentle ripple that grows toward the fly end ----
+    for (const { xz, flag } of FLAGPOLES) {
+      const [u, w] = toUW(xz);
+      const pole = new THREE.CylinderGeometry(POLE_R1, POLE_R0, POLE_H + 0.1, 10, 1);
+      B.add(M.pole, pole, new THREE.Matrix4().makeTranslation(u, PLAZA - 0.1 + (POLE_H + 0.1) / 2, w));
+      B.add(M.pole, new THREE.SphereGeometry(0.16, 10, 6), new THREE.Matrix4().makeTranslation(u, PLAZA + POLE_H + 0.12, w));
+      const g = new THREE.PlaneGeometry(FLAG_W, FLAG_H, 12, 1), pos = g.attributes.position, uv = g.attributes.uv;
+      const band = FLAG_BANDS[flag];
+      for (let i = 0; i < pos.count; i++) {
+        const fx = pos.getX(i) + FLAG_W / 2;                                  // 0 at the hoist, FLAG_W at the fly
+        pos.setX(i, fx + POLE_R1 + 0.05);                                     // the hoist 5 cm off the pole
+        pos.setZ(i, 0.22 * (fx / FLAG_W) * Math.sin(fx / FLAG_W * Math.PI * 2.2));
+        uv.setY(i, (2 - band + uv.getY(i)) / 3);                              // this flag's band of the canvas
+      }
+      g.computeVertexNormals();
+      B.add(M.flags, g, new THREE.Matrix4().makeTranslation(u, PLAZA + POLE_H - 0.35 - FLAG_H / 2, w));
+    }
   }
 
   for (const mesh of B.meshes()) frame.add(mesh);
