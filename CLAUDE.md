@@ -9,6 +9,9 @@ WordPress.com, where an `explore` CNAME record points to `stevevance.github.io`:
 - **Base URL:** https://explore.buildthetunnelchicago.org/
 - **Trip planner:** https://explore.buildthetunnelchicago.org/planner/
 
+Search Console: Steven's Google account has the URL-prefix property `https://explore.buildthetunnelchicago.org/`
+(verified 2026-12-14 by `googlebc3c7b7b4bbb18c5.html` at the repo root, deployed by `pages.yml`; don't remove it).
+
 The old addresses redirect to it: https://tunnel.stevevance.net/ (a DreamHost redirect,
 since 2026-12-09) and https://stevevance.github.io/buildthetunnel/.
 Do **not** use `buildthetunnel.com` — that domain is not configured for this site.
