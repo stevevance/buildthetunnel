@@ -980,12 +980,23 @@ $("replay").addEventListener("click", () => {
 
 updateStory(clipStart);
 openFromHash();
+// A stop in the transcript (cabride/build.mjs; its links are ?t=<seconds> for search engines): jump there and play,
+// as a stop on the map does, without reloading the page
+$("ride-text")?.addEventListener("click", (e) => {
+  const a = e.target.closest("a[href^='?t=']");
+  if (!a || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+  e.preventDefault();
+  stat("chapter", "transcript " + a.textContent);
+  seekTo(parseFloat(new URL(a.href).searchParams.get("t")) + clipStart);
+  video.play().catch(() => {});
+  stage.scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
 // ?t=<seconds>: start at that moment of the film (each chapter's link in the page's VideoObject data uses it, for search
 // results' "key moments"; cabride/build-ld.mjs). A 360 view's address (#...) wins over it.
 {
   const t0 = parseFloat(new URLSearchParams(location.search).get("t"));
   if (Number.isFinite(t0) && t0 > 0 && !viewOfHash(location.hash)) {
-    const go = () => seekTo(t0);
+    const go = () => seekTo(t0 + clipStart);                     // (?t= is the video's time; seekTo takes the film's)
     if (video.readyState >= 1) go(); else video.addEventListener("loadedmetadata", go, { once: true });
   }
 }

@@ -46,11 +46,13 @@
   .lead-sm{ font-size:1.06rem; }
   a{ color:#095c6c; }
   /* tool cards */
-  .tools{ display:grid; grid-template-columns:repeat(auto-fit,minmax(210px,1fr)); gap:.9rem; margin:1.2rem 0; }
+  .tools{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:.9rem; margin:1.2rem 0; }
   .tool{ display:block; background:#fff; border:1px solid #d7dee2; border-radius:10px; padding:1rem 1.1rem; text-decoration:none; color:inherit; }
   .tool:hover,.tool:focus{ border-color:var(--crcl); background:#eef5f6; color:inherit; }
   .tool h3{ font-size:1.05rem; font-weight:700; color:var(--crcl); margin:0 0 .35rem; }
   .tool p{ font-size:.9rem; margin:0; color:#424a4d; }
+  .ride-thumb{ display:block; max-width:640px; margin:.4rem 0 .8rem; }
+  .ride-thumb img{ width:100%; height:auto; border-radius:10px; border:1px solid #d7dee2; display:block; }
   /* featured tool: the trip planner spans the row, filled teal, with a call to action */
   .tool-featured{ grid-column:1/-1; background:var(--crcl); border-color:var(--crcl); color:#fff;
     padding:1.25rem 1.35rem; box-shadow:0 6px 18px rgba(11,114,133,.25); transition:transform .15s, box-shadow .15s; }
@@ -110,6 +112,10 @@
       <h3>O'Hare workforce</h3>
       <p>Where O'Hare's 48,921 workers live, and how many more could commute there by transit with CrossTowner.</p>
     </a>
+    <a class="tool" href="cabride/">
+      <h3>Cab ride video</h3>
+      <p>Ride the X1 from Woodlawn to Rogers Park through the new tunnel, with a map that follows the train and a 360&deg; view.</p>
+    </a>
     <a class="tool" href="flythrough/">
       <h3>3D map</h3>
       <p>Fly along the proposed Clinton&ndash;Roosevelt Connector Line, station by station, over real 3D buildings.</p>
@@ -143,6 +149,13 @@
     <div class="stat"><div class="n gain">+48,500</div><div class="l">workers added to the 60-minute transit labor shed</div></div>
   </div>
   <p><a href="ohareaccess.html">See the maps and the full analysis of O'Hare's workforce</a>.</p>
+
+  <h2>Ride the X1 from the cab</h2>
+  <a class="ride-thumb" href="cabride/"><img src="cabride/img/poster.jpg" width="1280" height="720" loading="lazy" decoding="async"
+     alt="The start of the cab ride video: the train leaving 63rd St in Woodlawn, seen from above"></a>
+  <p>The <a href="cabride/">cab ride video</a> follows a CrossTowner X1 from 63rd St in Woodlawn to Howard/Clark in
+  Rogers Park: up the Metra Electric, through the new tunnel under downtown, and north on the Union Pacific North line,
+  with a map that follows the train and a stop for a 360&deg; view over Chicago/Halsted.</p>
 
   <h2>See the route in 3D</h2>
   <p>The <a href="flythrough/">3D map</a> flies a camera along the tunnel's alignment and pauses at each
