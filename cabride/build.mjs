@@ -44,7 +44,7 @@ const ld = {
   contentUrl: media + file,
   inLanguage: "en",
   isFamilyFriendly: true,
-  creator: { "@type": "Person", name: "Steven Vance" },
+  creator: { "@type": "Person", name: "Steven Vance", url: "https://stevevance.net/", sameAs: ["https://www.stevencanplan.com/"] },
   hasPart: clips,
 };
 const block = `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, "\\u003c")}</script>`;
