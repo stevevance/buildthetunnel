@@ -303,7 +303,7 @@ export function buildPlan(THREE, city, curves = CURVES) {
 // `art`: the Art Institute of Chicago's paintings for the station walls (assets/art.js), each with its loaded `img`.
 // `opts`: which overlays the picture carries. `cards` (the story cards, and the dimming under the ending's), `minimap`
 // and `captions` (the announcements'), all on by default; `web: true` turns all three off, for the cut on the web page
-// (tunnel.stevevance.net/cabride/), which shows them beside the video.
+// (explore.buildthetunnelchicago.org/cabride/), which shows them beside the video.
 export function createCabRide(THREE, city, out, width, height, mini = null, logos = null, captions = null, humans = null, art = null, opts = {}) {
   const WEB = !!opts.web, CARDS = opts.cards ?? !WEB, MINIMAP = opts.minimap ?? !WEB, CAPTIONS = opts.captions ?? !WEB;
   // The high-quality look (index.html?hq, tools/direct-render.mjs --hq): opts.hq is three's addons for it (Sky, EffectComposer,
@@ -5505,9 +5505,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     ctx.save();
     ctx.globalAlpha = Math.max(0, a); ctx.textBaseline = "middle"; ctx.textAlign = "left";
     if (card.trip) {                                              // a trip, today and with CrossTowner: two bars, and the time it saves
+      // The whole card drawn at 90% about its top-left corner, its background 10% more transparent than the other cards'
+      // (Steven, 2026-12-13, watching v16: "about 10% smaller and 10% more transparent")
+      ctx.translate(x, y); ctx.scale(0.9, 0.9); ctx.translate(-x, -y);
       const { from, to, today, with: withCT } = card.trip, saved = today - withCT, BAR = 250 * K, w = 470 * K, h = 192 * K;
       const grow = smooth((t - card.from - 0.3) / 0.9);            // the bars draw out from the left
-      ctx.fillStyle = "rgba(8,14,18,0.88)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14 * K); ctx.fill();
+      ctx.fillStyle = "rgba(8,14,18,0.79)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14 * K); ctx.fill();
       ctx.fillStyle = card.color; ctx.beginPath(); ctx.roundRect(x, y, 6 * K, h, [14 * K, 0, 0, 14 * K]); ctx.fill();
       const L = x + PAD + 8 * K;
       ctx.letterSpacing = `${2 * K}px`; ctx.font = `700 ${12 * K}px ${SANS}`; ctx.fillStyle = card.color; ctx.fillText(card.kicker, L, y + 22 * K); ctx.letterSpacing = "0px";
@@ -5540,7 +5543,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       return;
     }
     if (card.cta) {                                               // the call to action, bigger
-      const url = "tunnel.stevevance.net";
+      const url = "explore.buildthetunnelchicago.org";   // (Steven, 2026-12-13: the site moved from tunnel.stevevance.net)
       ctx.font = `700 ${16 * K}px ${SANS}`; const wu = ctx.measureText(url).width + 34 * K;
       ctx.font = `800 ${34 * K}px ${SANS}`; const wt = ctx.measureText("Plan your own trip").width;
       const w = Math.max(wt, wu) + PAD * 2 + 8 * K, h = 150 * K;
@@ -5873,7 +5876,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         ctx.globalAlpha = credit * g; ctx.textAlign = "left";
         text("TRIP PLANNER + VIDEO", LEFT + dx, 474 * K, `600 ${13 * K}px ${SANS}`, "rgba(255,255,255,0.62)", 2.6);
         text("Steven Vance", COL + dx, 470 * K, `700 ${26 * K}px ${SANS}`, "#fff");
-        text("tunnel.stevevance.net", COL + dx, 503 * K, `600 ${18 * K}px ${SANS}`, BLUE);
+        text("explore.buildthetunnelchicago.org", COL + dx, 503 * K, `600 ${18 * K}px ${SANS}`, BLUE);
       }
       rule(542, 1.8, 0.45);
       // 3. what the film is made from: the voice, the maps and data, the software, and what its look draws on
