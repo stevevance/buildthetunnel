@@ -20,8 +20,8 @@ Steven chose this direction after pass 2's side-by-side with the footage.
 
   | Season | Triangles | Materials | Instances |
   |---|---|---|---|
-  | Summer | 43,603 | 16 | 2,938 |
-  | Winter | 32,025 | 17 | 2,938 |
+  | Summer | 43,517 | 16 | 2,938 |
+  | Winter | 31,939 | 17 | 2,938 |
 
 ## Second pass (2026-12-14), from Steven's review of the winter render
 
@@ -119,3 +119,12 @@ list (no Google Maps, Nearmap or Mapillary) was used.
 
 Generators, in `scripts/`: prep.py (OSM + LiDAR into the module's data block), check.mjs (Node build, GLB, sidecar, software-rendered
 stills), sheet.py (contact sheet), osm-summary.py.
+
+## Edge fix (2026-12-14)
+
+The curb wall now follows the outline clipped to the DTM grid, as the ground does. OSM's outline (way 224231352) has a
+tail east of DuSable Lake Shore Dr, out to x = 409 m, that the grid doesn't cover; the wall there stood over nothing and
+stretched the model's bounding box, so the gallery's viewer framed the park small. 86 fewer triangles.
+`MAGGIE_DALEY_PARK_BBOX` is unchanged (it still spans the whole OSM outline).
+
+The gallery GLB is exported in Chrome with `scripts/export-glb.mjs`, so the ground keeps its painted plan texture.

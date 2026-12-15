@@ -35,7 +35,8 @@ const count = (o) => { let t = 0, inst = 0; const mats = new Set(); o.traverse((
 const built = count(g);
 const box = new THREE.Box3().setFromObject(g);
 const buf = await new GLTFExporter().parseAsync(g, { binary: true });
-fs.writeFileSync(path.join(OUT, `maggie-daley-park${SUF}.glb`), Buffer.from(buf));
+// -node: the Node export has no ground texture; the gallery GLB (maggie-daley-park.glb) comes from scripts/export-glb.mjs
+fs.writeFileSync(path.join(OUT, `maggie-daley-park${SUF}-node.glb`), Buffer.from(buf));
 const back = await new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej));
 const loaded = count(back.scene);
 const side = {

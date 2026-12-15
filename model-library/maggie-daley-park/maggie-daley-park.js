@@ -49,8 +49,8 @@
  *     garage below. Winter paths and the rest pads are plowed: cool gray with a darker kerb line.
  *
  * Sources: maggie-daley-park.md (model-library/maggie-daley-park/). Counts are on the group as userData.counts (and in the
- * maggie-daley-park.json sidecar). Summer: 43,603 triangles, 16 materials, 2,938 instances (1,240 trees as trunk and
- * crown, 68 play-tower posts, 373 holds, 3 domes, 14 benches). Winter (maggie-daley-park-winter.json): 32,025
+ * maggie-daley-park.json sidecar). Summer: 43,517 triangles, 16 materials, 2,938 instances (1,240 trees as trunk and
+ * crown, 68 play-tower posts, 373 holds, 3 domes, 14 benches). Winter (maggie-daley-park-winter.json): 31,939
  * triangles, 17 materials (483 conifer cones, 757 bare-branch trees). One 1024 px canvas texture (the ground's plan).
  */
 // <data>
@@ -253,8 +253,11 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
       }
     }
   }
-  // The park's edge: a curb wall from the ground down to 1 m below grade, in pieces of at most 6 m
+  // The park's edge: a curb wall from the ground down to 1 m below grade, in pieces of at most 6 m. It follows the
+  // outline clipped to the DTM grid, as the ground is: OSM's outline has a tail east of DuSable Lake Shore Dr (to
+  // x = 409) that the grid doesn't cover, and the wall there stood over nothing.
   {
+    const ring = clipRect(D.park, G.x0, G.x0 + (G.nx - 1) * G.step, G.z0, G.z0 + (G.nz - 1) * G.step);
     let area = 0;
     for (let i = 0; i < ring.length; i++) { const a = ring[i], b = ring[(i + 1) % ring.length]; area += a[0] * b[1] - b[0] * a[1]; }
     for (let i = 0; i < ring.length; i++) {
