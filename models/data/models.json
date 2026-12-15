@@ -3077,7 +3077,7 @@
       "film": "standalone",
       "status": "Exists",
       "where": "Randolph St to Monroe St, Columbus Dr to DuSable Lake Shore Dr, the Loop",
-      "line": "The rolling park on the Millennium Lakeside Garage's roof: the skating ribbon, the climbing wall and its domes, the play garden and 1,240 trees, with a winter version under snow.",
+      "line": "The rolling park on the Millennium Lakeside Garage's roof: the skating ribbon and the lights strung over it, the hollow climbing wall and its domes, the play garden, a coffee stand and 1,240 trees, with a winter version under snow.",
       "stills": [
         {
           "src": "img/maggie-daley-park/01-aerial.jpg",
@@ -3089,44 +3089,44 @@
         {
           "src": "img/maggie-daley-park/02-climbing-wall.jpg",
           "thumb": "img/maggie-daley-park/02-climbing-wall-t.jpg",
-          "caption": "The climbing wall and its domes, from the skating ribbon",
+          "caption": "The climbing wall, its overhangs and domes, from the skating ribbon",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/maggie-daley-park/03-wall-overhang.jpg",
-          "thumb": "img/maggie-daley-park/03-wall-overhang-t.jpg",
-          "caption": "The climbing wall's overhanging faces",
+          "src": "img/maggie-daley-park/03-coffee-stand.jpg",
+          "thumb": "img/maggie-daley-park/03-coffee-stand-t.jpg",
+          "caption": "The south rest area and its coffee stand",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/maggie-daley-park/04-rest-area-north.jpg",
-          "thumb": "img/maggie-daley-park/04-rest-area-north-t.jpg",
-          "caption": "The north rest area beside the ribbon",
-          "w": 1400,
-          "h": 788
-        },
-        {
-          "src": "img/maggie-daley-park/05-winter-aerial.jpg",
-          "thumb": "img/maggie-daley-park/05-winter-aerial-t.jpg",
+          "src": "img/maggie-daley-park/04-winter-aerial.jpg",
+          "thumb": "img/maggie-daley-park/04-winter-aerial-t.jpg",
           "caption": "After snow: aerial from the south-east",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/maggie-daley-park/06-winter-climbing-wall.jpg",
-          "thumb": "img/maggie-daley-park/06-winter-climbing-wall-t.jpg",
-          "caption": "After snow: the climbing wall from the ribbon",
+          "src": "img/maggie-daley-park/05-winter-lights.jpg",
+          "thumb": "img/maggie-daley-park/05-winter-lights-t.jpg",
+          "caption": "After snow: the lights strung over the ribbon",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/maggie-daley-park/06-winter-evergreens.jpg",
+          "thumb": "img/maggie-daley-park/06-winter-evergreens-t.jpg",
+          "caption": "After snow: the park's four evergreens",
           "w": 1400,
           "h": 788
         }
       ],
       "glb": "maggie-daley-park.glb",
-      "glbBytes": 1141360,
-      "triangles": 43517,
-      "materials": 16,
-      "sources": "OSM; Cook County LiDAR (2022); Steven Vance's video of the climbing wall"
+      "glbBytes": 1316756,
+      "triangles": 54009,
+      "materials": 27,
+      "sources": "OSM; Cook County LiDAR (2022); Steven Vance's photos and video; DNAinfo (2014) on the planting"
     }
   ]
 }
