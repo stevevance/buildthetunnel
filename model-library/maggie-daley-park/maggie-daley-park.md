@@ -1,5 +1,42 @@
 # Maggie Daley Park
 
+## Twelfth pass (2026-12-15): the assumed spruce and arborvitae drawn as the real trees
+
+Steven: "draw the assumed trees better according to what those species look like." The two pines are unchanged. Tree
+counts, positions and species assignments are unchanged.
+
+- **Norway spruce** (Picea abies), the common Chicago park spruce, **ASSUMED** (winter only, on the 757 broadleaved
+  trees):
+  - a tall, narrow, dense cone, 2.5-3.5 times as tall as wide (from the seed), with a slight seeded lean and a sharp
+    leader;
+  - branches to nearly the ground, and no trunk is drawn;
+  - six shallow, overlapping, drooping whorls, each an open four-sided cone turned 45 degrees from the one below, so
+    the outline is jagged and scalloped rather than four flat steps;
+  - smooth-shaded and double-sided, dark slightly blue green, with snow on each whorl's upper side and a dark
+    underside.
+  - **28 triangles.** The brief suggested 40-60, but at 757 trees that would push winter past 60,000.
+- **American arborvitae** (Thuja occidentalis), **ASSUMED** (117 trees, both seasons):
+  - a dense, soft, narrow pyramid to column, 2.4-3.2 times as tall as wide, broadest near the base and rounding to a
+    blunt top;
+  - foliage to the ground, and no trunk is drawn;
+  - five-sided with four rings, indexed for smooth normals, its sides made lumpy and uneven by seeded vertex noise;
+  - yellowish to olive green in summer and bronzed in winter, with snow only on its upward-facing bulges. It is built
+    at its true proportions so the snow lands right.
+  - **35 triangles.**
+- **Where the room came from:** the arborvitae (both seasons) and the winter spruces have no trunks now, since their
+  foliage reaches the ground. That saves 702 triangles in summer and 5,244 in winter: winter has 366 trunks, summer
+  1,123.
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 54,009 -> 55,296 | 27 | 3,204 |
+  | Winter | 57,037 -> 56,810 | 27 | 2,447 |
+
+| Source | URL | Publisher | Date | What the model took from it |
+|---|---|---|---|---|
+| (none: assumed) | | | | Norway spruce and American arborvitae: species and their general form (habit, colour, winter bronzing) from common knowledge of the species; nothing about these trees is sourced |
+
 ## Eleventh pass (2026-12-15): a fourth evergreen, American arborvitae
 
 From Steven, after pass 10 (committed as a2f9ed4).
