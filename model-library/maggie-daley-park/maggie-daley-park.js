@@ -8,7 +8,7 @@
  * buildings (kiosks, garage vents, canopies, the Cancer Survivors' Garden structures), the tennis courts, and its
  * 1,240 trees. The BP Bridge is the Millennium Park model's: it is not drawn here; the paths meeting its east landing are.
  * The play structures are drawn plainly, as play equipment. Option season: "summer" (default) or "winter" (fresh snow,
- * as on 2026-12-14: white lawns and roofs, off-white paths, pale ice, snow-dusted conifers, bare broadleaved trees);
+ * as on 2026-12-14: white lawns and roofs, plowed paths, pale ice, snow on the pines, spruces for the broadleaved);
  * only materials, colours, the ground's texture and the trees' crowns differ, never a position.
  *
  * Coordinates: local metres, x east, y up, z south, about MAGGIE_DALEY_PARK_CENTRE; correct for any origin. y = 0 is
@@ -37,21 +37,44 @@
  *     across 4 m gaps) is cut into 12 m slabs along its long axis only; each slab is flat-topped at its cells'
  *     80th-percentile DSM, its top the cells' hull (the LiDAR sees the overhang from above). Its climbing face (the
  *     tallest group's toward its domes, the others' toward the nearest ribbon, never one facing a neighbouring slab)
- *     leans outward 17 degrees: its foot pulled back h * tan 17 (up to 4 m), the back and ends plumb. Each face is 2-4
+ *     and the open faces within about 50 degrees of it overhang 25 degrees past vertical: each foot pulled back under
+ *     the top by h * tan 25 (up to 6 m; at most the slab's depth less 2 m; mitred where two leaning faces meet), the
+ *     back plumb. Each slab is a
+ *     hollow, open-topped shell (as the real walls are): every panel 0.3 m thick, a plain light-gray inner skin, a rim
+ *     along its top edge and a floor inside, no roof. Each face is 2-4
  *     broad corner-to-corner diagonal bands, about half light gray, a third mid-gray, the rest charcoal; sparse red,
- *     yellow, black and white holds (one per ~7 m2). Snow on the flat tops in winter only. Three translucent geodesic
+ *     yellow, black and white holds (one per ~7 m2). In winter, snow on the rims and the floors inside only; the
+ *     faces stay clear. Three translucent geodesic
  *     igloo domes 3.8 m across on a low deck beside the tallest (west) mass, at the ribbon's inner edge.
  *   - Rest areas: pads 22 m along the rink's edge and 5 m deep, seven 1.8 m benches each facing the ice (OSM maps
  *     no benches or shelters there).
- *   - Winter: 40% of the trees conifers, from the seed (no OSM leaf_type in the park).
+ *   - A coffee stand in the south rest area (OSM maps no kiosk or cafe in the park): 3.0 m by 2.4 m, 2.6 m to the
+ *     eaves, a counter window and a red awning facing the benches and the ice, on a paved apron at the pad's T
+ *     junction, 4 m along from the connector footway and just past the pad's back edge. Snow on its roof in winter.
+ *   - Tree species (OSM has none; species, shares and positions assumed): 40% of the trees, from the seed, are the two
+ *     evergreens a 2014 DNAinfo construction report names for the park, in both seasons: Himalayan pine (Pinus
+ *     wallichiana; the taller half by LiDAR height, give or take 2 m from the seed: an open, loosely pyramidal crown of
+ *     five gapped, drooping whorls, gray-green) and blue Japanese white pine (Pinus parviflora 'Glauca'; the shorter:
+ *     0.7 of the height, at most 7 m, on a trunk leaning up to 0.2 rad, three flat blue-green cloud pads). The rest are
+ *     broadleaved, a leafy crown in summer; in winter a tiered spruce (four stacked boughs), an ASSUMED third evergreen
+ *     not in the report, at Steven's request. A light dusting of snow on the tiers' upper faces in winter.
+ *   - Lights over the ribbon (Steven Vance's photo and video, 2026-12-14), not lit: a zigzag. 44 masts alternate
+ *     sides strictly, 3.4 m off the centre line, one every 7.99 m of arc (the largest even step, closing the 351 m
+ *     loop, at which every span passes the check); 44 spans of three taut cables (6.3-7.0 m) each cross the ice
+ *     diagonally, only their runs from mast to ice edge (at most 1.5 m) off it. One lamp per span where it crosses the
+ *     centre line (44), hung from the lowest cable: a clamp on the cable, a 0.3 m stem, a socket cap, a dark dome
+ *     shade, a brass screw base and an A19 bulb (lathed, smooth, warm white-yellow, a small emissive on the bulbs
+ *     only). Masts 9.5 m, topped by a slim 0.9 m crossbar with two round flood heads facing down and out over the ice.
+ *     Matte; no light objects.
  *   - The park's edge: a concrete curb wall from the ground down to 1 m below street grade.
- *   - Not drawn: the tennis-court fences, lamps, the benches away from the rest areas, the ribbon's railings and the
+ *   - Not drawn: the tennis-court fences, the park's other lamps, the benches away from the rest areas, the ribbon's railings and the
  *     garage below. Winter paths and the rest pads are plowed: cool gray with a darker kerb line.
  *
  * Sources: maggie-daley-park.md (model-library/maggie-daley-park/). Counts are on the group as userData.counts (and in the
- * maggie-daley-park.json sidecar). Summer: 43,517 triangles, 16 materials, 2,938 instances (1,240 trees as trunk and
- * crown, 68 play-tower posts, 373 holds, 3 domes, 14 benches). Winter (maggie-daley-park-winter.json): 31,939
- * triangles, 17 materials (483 conifer cones, 757 bare-branch trees). One 1024 px canvas texture (the ground's plan).
+ * maggie-daley-park.json sidecar). Summer: 54,443 triangles, 26 materials, 3,321 instances (1,240 trunks; 238 Himalayan
+ * pines, 245 blue Japanese white pines, 757 leafy crowns; 68 play-tower posts, 360 holds, 3 domes, 14 benches, 44
+ * light masts, 88 flood heads, 44 lamps). Winter (maggie-daley-park-winter.json): 57,471 triangles, 26 materials
+ * (the same pines, 757 tiered spruces). One 1024 px canvas texture (the ground's plan).
  */
 // <data>
 // Generated by model-library/maggie-daley-park/scripts/prep.py from OSM and the 2022 LiDAR; do not edit by hand.
@@ -222,6 +245,9 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
     wall: mat("mdp-wall", 0x8d8a82),
     roof: mat("mdp-roof", winter ? snow : 0x5c5d5a, { roughness: 0.9 }),
     greenRoof: mat("mdp-green-roof", winter ? snow : 0x627f45, { roughness: 0.95 }),
+    kiosk: mat("mdp-coffee-stand", 0x35584a),
+    awning: mat("mdp-coffee-awning", 0x9a3d2c),
+    wire: mat("mdp-light-wire", 0x232526, { side: THREE.DoubleSide }),
     plaza: mat("mdp-rest-plaza", winter ? 0xa3abb2 : 0xc4beb1),
     trunk: mat("mdp-tree-trunk", 0x5a4a3a, { roughness: 0.95 }),
     crown: mat("mdp-tree-crown", winter ? 0x4c6352 : 0x587a3c, { roughness: 0.95, flatShading: true }),
@@ -338,13 +364,15 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
       }
       return h;
     };
-    const C = { dark: new THREE.Color(0x2f3237), mid: new THREE.Color(0x7f848b), light: new THREE.Color(0xc9cccf), cap: new THREE.Color(winter ? 0xf3f5f7 : 0xa9adb0) };
+    const C = { dark: new THREE.Color(0x2f3237), mid: new THREE.Color(0x7f848b), light: new THREE.Color(0xc9cccf), cap: new THREE.Color(winter ? 0xf3f5f7 : 0xa9adb0),
+      inner: new THREE.Color(0xb3b6ba), floor: new THREE.Color(winter ? 0xeef1f4 : 0x77736b) };
     const so = s.climb; so.c = [];
-    const face = (a, b, c, col, cx, cz) => {
+    // a triangle facing away from (cx, cz), or towards it when inward
+    const face = (a, b, c, col, cx, cz, inward = false) => {
       const ux = b[0] - a[0], uy = b[1] - a[1], uz = b[2] - a[2], vx = c[0] - a[0], vy = c[1] - a[1], vz = c[2] - a[2];
       const nx = uy * vz - uz * vy, nz = ux * vy - uy * vx;
       const out = nx * ((a[0] + b[0] + c[0]) / 3 - cx) + nz * ((a[2] + b[2] + c[2]) / 3 - cz);
-      if (out < 0) [b, c] = [c, b];
+      if ((out < 0) !== inward) [b, c] = [c, b];
       tri(so, a, b, c);
       for (let i = 0; i < 3; i++) so.c.push(col.r, col.g, col.b);
       return [a, b, c];
@@ -416,9 +444,7 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
     };
     towers.forEach(({ cx, cz, h, y0, base, seed, ci, mx, mz }) => {
       const n = base.length;
-      // the climbing face: the hull edge that faces the ribbon most squarely, weighted by length. It leans outward
-      // 17 degrees: its foot is pulled back under the top by h * tan 17 (at most the block's depth less 2.5 m); the
-      // back and the ends stand plumb
+      // the climbing face: the hull edge that faces the domes or the ribbon most squarely, weighted by length
       const nrm = (i) => {
         const [x1, z1] = base[i], [x2, z2] = base[(i + 1) % n], L = Math.hypot(x2 - x1, z2 - z1) || 1;
         let nx = (z2 - z1) / L, nz = -(x2 - x1) / L;
@@ -435,9 +461,38 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
         const sc = buried ? -100 : dt > 0.5 ? L * dt : dt - 10;
         if (sc > fs) { fs = sc; fi = i; }
       }
-      const [fnx, fnz] = nrm(fi), depth = Math.max(...base.map(([x, z]) => (base[fi][0] - x) * fnx + (base[fi][1] - z) * fnz));
-      const o = Math.max(0, Math.min(h * Math.tan(17 * Math.PI / 180), depth - 2.5));
-      const foot = base.map(([x, z], i) => (i === fi || i === (fi + 1) % n ? [x - fnx * o, z - fnz * o] : [x, z]));
+      // the faces the skaters see overhang: the climbing face (toward the domes or the ribbon) and the open faces
+      // within about 50 degrees of it; the back stays plumb. Each leans out 25 degrees past vertical: its foot is pulled back under its
+      // top (the LiDAR's footprint) by h * tan 25, at most the slab's depth along it less 2 m; where two leaning faces
+      // meet, the foot's corner is mitred
+      const LEAN = 25 * Math.PI / 180;
+      const lean = new Map();
+      for (let i = 0; i < n; i++) {
+        const [nx, nz] = nrm(i), mx2 = (base[i][0] + base[(i + 1) % n][0]) / 2, mz2 = (base[i][1] + base[(i + 1) % n][1]) / 2;
+        const buried = towers.some((o2) => o2.base !== base && inRing(mx2 + nx * 2, mz2 + nz * 2, o2.base));
+        if (i === fi || (!buried && nx * nrm(fi)[0] + nz * nrm(fi)[1] > 0.6)) {
+          const depth = Math.max(...base.map(([x, z]) => (base[i][0] - x) * nx + (base[i][1] - z) * nz));
+          lean.set(i, Math.max(0, Math.min(h * Math.tan(LEAN), depth - 2)));
+        }
+      }
+      const footFor = (f) => base.map(([x, z], v) => {
+        const a = (v + n - 1) % n, b = v, oa = (lean.get(a) || 0) * f, ob = (lean.get(b) || 0) * f;
+        const [ax, az] = nrm(a), [bx, bz] = nrm(b);
+        if (oa && ob) {   // d . na = -oa and d . nb = -ob
+          const det = ax * bz - az * bx;
+          if (Math.abs(det) > 0.2) return [x + (-oa * bz + ob * az) / det, z + (-ob * ax + oa * bx) / det];
+          return [x - (ax + bx) / 2 * Math.max(oa, ob), z - (az + bz) / 2 * Math.max(oa, ob)];
+        }
+        if (oa) return [x - ax * oa, z - az * oa];
+        if (ob) return [x - bx * ob, z - bz * ob];
+        return [x, z];
+      });
+      const area = (r) => r.reduce((a, p, i) => a + p[0] * r[(i + 1) % n][1] - r[(i + 1) % n][0] * p[1], 0);
+      const okFoot = (ft) => Math.sign(area(ft)) === Math.sign(area(base)) && Math.abs(area(ft)) > 8 && ft.every((p, i) => {
+        const q = ft[(i + 1) % n]; return (q[0] - p[0]) * (base[(i + 1) % n][0] - base[i][0]) + (q[1] - p[1]) * (base[(i + 1) % n][1] - base[i][1]) > 0;
+      });
+      let foot = footFor(1);
+      for (let f = 0.85; !okFoot(foot) && f > 0.1; f -= 0.15) foot = footFor(f);
       const B = foot.map(([x, z]) => [x, y0, z]), T = base.map(([x, z]) => [x, y0 + h, z]);
       for (let i = 0; i < n; i++) {
         const j = (i + 1) % n, L = Math.hypot(T[j][0] - T[i][0], T[j][2] - T[i][2]), sd = seed + i * 37;
@@ -470,11 +525,29 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
           }
         }
       }
-      for (let i = 1; i < n - 1; i++) {   // the flat top (snow in winter)
-        const a = T[0], b = T[i], c = T[i + 1];
+      // hollow and open-topped: every panel is a 0.3 m shell, its inner skin plain gray, a rim along its top edge (snow
+      // in winter), and the floor inside (snow in winter); no roof
+      const W = 0.3, inn = (p, nx, nz) => [p[0] - nx * W, p[1], p[2] - nz * W];
+      const ip = (P0, i) => {   // a corner pulled inward along both its edges' normals (a mitre)
+        const [ax, az] = nrm((i + n - 1) % n), [bx, bz] = nrm(i), mx2 = ax + bx, mz2 = az + bz, k = (1 + ax * bx + az * bz) || 1;
+        return [P0[0] - mx2 * W / k, P0[1], P0[2] - mz2 * W / k];
+      };
+      const BI = B.map((p, i) => ip(p, i)), TI = T.map((p, i) => ip(p, i));
+      for (let i = 0; i < n; i++) {
+        const j = (i + 1) % n;
+        face(BI[i], BI[j], TI[j], C.inner, cx, cz, true); face(BI[i], TI[j], TI[i], C.inner, cx, cz, true);
+        for (const tr of [[T[i], T[j], TI[j]], [T[i], TI[j], TI[i]]]) {
+          const [A, Bq, Cq] = tr, ny = (Bq[2] - A[2]) * (Cq[0] - A[0]) - (Bq[0] - A[0]) * (Cq[2] - A[2]);
+          tri(so, A, ny > 0 ? Bq : Cq, ny > 0 ? Cq : Bq);
+          for (let q = 0; q < 3; q++) so.c.push(C.cap.r, C.cap.g, C.cap.b);
+        }
+      }
+      const fy = Math.max(...BI.map(([x, , z]) => ground(x, z))) + 0.05;
+      for (let i = 1; i < n - 1; i++) {
+        const a = [BI[0][0], fy, BI[0][2]], b = [BI[i][0], fy, BI[i][2]], c = [BI[i + 1][0], fy, BI[i + 1][2]];
         const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]);
         tri(so, a, ny > 0 ? b : c, ny > 0 ? c : b);
-        for (let q = 0; q < 3; q++) so.c.push(C.cap.r, C.cap.g, C.cap.b);
+        for (let q = 0; q < 3; q++) so.c.push(C.floor.r, C.floor.g, C.floor.b);
       }
     });
   }
@@ -503,6 +576,7 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
   // The rest areas beside the ribbon (where OSM's connector footways reach the rink's north and south edges): a paved
   // pad draped 0.12 m over the ground, and benches along its back facing the ice
   const benches = [];
+  let stand = null;
   for (const r of D.rest || []) {
     const n = r.g.length / 2, arc = r.g.slice(0, n), back = r.g.slice(n).reverse(), Y = ([x, z]) => [x, ground(x, z) + 0.12, z];
     for (let k = 0; k + 1 < n; k++) {
@@ -511,6 +585,154 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
       if (ny > 0) quad(s.plaza, a, b, c, d); else quad(s.plaza, a, d, c, b);
     }
     for (const [x, z, a] of r.benches) benches.push([x, ground(x, z) + 0.12, z, a]);
+    // the coffee stand (assumed; OSM maps no kiosk or cafe here): at the south pad's T junction, 4 m along the pad
+    // from the connector footway and just past the pad's back edge, clear of the benches, its counter window and
+    // awning facing the benches and the ice. 3.0 m wide, 2.4 m deep, 2.6 m to the eaves, on its own paved apron
+    if (r.n !== "south") continue;
+    const k = Math.min(n - 1, Math.floor(n / 2) + 4), nx0 = back[k][0] - arc[k][0], nz0 = back[k][1] - arc[k][1], nl = Math.hypot(nx0, nz0) || 1;
+    const ux = nx0 / nl, uz = nz0 / nl, px = arc[k][0] + ux * 6.6, pz = arc[k][1] + uz * 6.6, gy = ground(px, pz) + 0.12;
+    stand = [px, pz];
+    // local frame: +z is the front (towards the ice, -u), +x along the pad
+    const fx = -ux, fz = -uz, rx = -fz, rz = fx;
+    const L = (x, y, z) => [px + rx * x + fx * z, gy + y, pz + rz * x + fz * z];
+    const kbox = (so, x0, x1, y0, y1, z0, z1) => {
+      const c = [[x0, z0], [x1, z0], [x1, z1], [x0, z1]].map(([x, z]) => L(x, 0, z));
+      prism(THREE, so, so, c.map((q) => [q[0], q[2]]), gy + y0, gy + y1);
+    };
+    kbox(s.plaza, -2.0, 2.0, -0.12, 0.02, -1.8, 2.2);           // the apron
+    kbox(s.kiosk, -1.5, 1.5, 0, 2.6, -1.2, 1.2);               // the stand
+    kbox(s.roof, -1.75, 1.75, 2.6, 2.78, -1.4, 1.45);          // its roof, a little overhanging
+    kbox(s.glass, -1.0, 1.0, 1.05, 2.15, 1.2, 1.24);           // the counter window
+    kbox(s.playDeck, -1.1, 1.1, 1.0, 1.06, 1.2, 1.55);         // the counter
+    const aw = [L(-1.5, 2.45, 1.2), L(1.5, 2.45, 1.2), L(1.5, 2.05, 2.1), L(-1.5, 2.05, 2.1)];   // the awning
+    quad(s.awning, aw[0], aw[3], aw[2], aw[1]); quad(s.awning, aw[0], aw[1], aw[2], aw[3]);
+  }
+
+  // Lights over the ribbon (as in Steven Vance's photo and video, 2026-12-14), not lit: a zigzag. Masts alternate
+  // sides strictly (left, right, left, ...), 3.4 m from the centre line (just off the 6 m ice), at one even step of
+  // arc length along it that closes the loop with an even number of masts; each span of three taut cables (6.3-7.0 m
+  // up) runs from one mast to the next and so crosses the ice diagonally. The step is the largest (18 m down to 6 m,
+  // in 0.5 m steps) for which every span passes the check: sampled every 0.5 m along each cable, only the runs from
+  // each mast to the near ice edge (under 1.5 m) may lie off the ice; everything between is over it. One dark dome
+  // pendant per span where it crosses the centre line, and a second on spans 12 m or longer where that point is also
+  // over the ice. A mast blocked by a wall, a dome, a bench, the coffee stand or a tree's trunk (1.2 m) is nudged
+  // along the ribbon by up to 25% of the step; if none works it stays put (the alternation is kept) and is listed in
+  // userData.lights.trouble. Masts 9.5 m, a crossbar and four round flood heads. All matte: no emissive, no lights
+  const poles = [], shades = [], heads = [], spans = [];
+  const W = 3.0, OFF = 3.4, RUN = 1.5;
+  const lightInfo = { step: 0, masts: 0, spans: 0, pendants: 0, trouble: [] };
+  if (ribbon.length > 2) {
+    const closed = ribbon[0][0] === ribbon.at(-1)[0] && ribbon[0][1] === ribbon.at(-1)[1];
+    const segs = [];
+    let tot = 0;
+    for (let i = 0; i + 1 < ribbon.length; i++) { const L = Math.hypot(ribbon[i + 1][0] - ribbon[i][0], ribbon[i + 1][1] - ribbon[i][1]); segs.push([tot, L, i]); tot += L; }
+    const at = (d) => {
+      d = closed ? ((d % tot) + tot) % tot : Math.max(0, Math.min(tot, d));
+      const [t0, L, i] = segs.find(([t, l]) => d <= t + l) || segs.at(-1), f = Math.min(1, (d - t0) / (L || 1));
+      const p = ribbon[i], q = ribbon[i + 1], tx = (q[0] - p[0]) / (L || 1), tz = (q[1] - p[1]) / (L || 1);
+      return [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f, -tz, tx];
+    };
+    const dR = (x, z) => {
+      let m = Infinity;
+      for (let i = 0; i + 1 < ribbon.length; i++) {
+        const p = ribbon[i], q = ribbon[i + 1], dx = q[0] - p[0], dz = q[1] - p[1];
+        const f = Math.max(0, Math.min(1, ((x - p[0]) * dx + (z - p[1]) * dz) / (dx * dx + dz * dz || 1)));
+        m = Math.min(m, Math.hypot(x - p[0] - dx * f, z - p[1] - dz * f));
+      }
+      return m;
+    };
+    // clear of each wall's footprint (its top, which overhangs the foot) by 1 m
+    const offWall = (x, z, t) => !inRing(x, z, t.base) && t.base.every(([bx, bz], i) => {
+      const [qx, qz] = t.base[(i + 1) % t.base.length], dx = qx - bx, dz = qz - bz, f = Math.max(0, Math.min(1, ((x - bx) * dx + (z - bz) * dz) / (dx * dx + dz * dz || 1)));
+      return Math.hypot(x - bx - dx * f, z - bz - dz * f) > 1;
+    });
+    const free = (x, z) => dR(x, z) > W + 0.2 && inRing(x, z, D.park)
+      && towers.every((t) => offWall(x, z, t))
+      && domes.every((d) => Math.hypot(x - d[0], z - d[1]) > 3.2) && benches.every((b) => Math.hypot(x - b[0], z - b[2]) > 1.6)
+      && (!stand || Math.hypot(x - stand[0], z - stand[1]) > 3.5) && D.trees.every(([tx, tz]) => Math.hypot(x - tx, z - tz) > 1.2);
+    const CAB = [[6.3, -0.22], [6.65, 0], [7.0, 0.22]];
+    // the check: on each cable, the first and last samples over the ice within RUN of the ends, all between over it
+    const spanOK = (a, b) => {
+      const L = Math.hypot(b[0] - a[0], b[1] - a[1]), vx = -(b[1] - a[1]) / (L || 1), vz = (b[0] - a[0]) / (L || 1), m = Math.ceil(L / 0.5);
+      for (const [, lat] of CAB) {
+        const on = [];
+        for (let q = 0; q <= m; q++) { const f = q / m; on.push(dR(a[0] + (b[0] - a[0]) * f + vx * lat, a[1] + (b[1] - a[1]) * f + vz * lat) <= W); }
+        const i0 = on.indexOf(true), i1 = on.lastIndexOf(true);
+        if (i0 < 0 || i0 * L / m > RUN || (m - i1) * L / m > RUN) return false;
+        for (let q = i0; q <= i1; q++) if (!on[q]) return false;
+      }
+      return true;
+    };
+    const place = (step) => {
+      const N = closed ? Math.max(4, 2 * Math.round(tot / (2 * step))) : Math.max(2, Math.round(tot / step) + 1);
+      const st = closed ? tot / N : tot / (N - 1), ms = [], trouble = [];
+      const DL = [0, 0.05, -0.05, 0.1, -0.1, 0.15, -0.15, 0.2, -0.2, 0.25, -0.25];
+      for (let k = 0; k < N; k++) {
+        const side = k % 2 ? -1 : 1, spot = (dl) => { const [x, z, nx, nz] = at(k * st + dl * st); return [x + nx * OFF * side, z + nz * OFF * side]; };
+        let pick = null;
+        for (const dl of DL) {
+          const p = spot(dl);
+          if (!free(...p) || (k > 0 && !spanOK(ms[k - 1], p)) || (closed && k === N - 1 && !spanOK(p, ms[0]))) continue;
+          pick = p; break;
+        }
+        if (!pick) { pick = spot(0); trouble.push(k); }
+        ms.push(pick);
+      }
+      let fails = 0;
+      for (let k = 0; k < (closed ? N : N - 1); k++) if (!spanOK(ms[k], ms[(k + 1) % N])) fails++;
+      return { st, ms, trouble, fails, closed };
+    };
+    let best = null;
+    for (let step = 18; step >= 6; step -= 0.5) {
+      const r = place(step);
+      if (!best || r.trouble.length + r.fails < best.trouble.length + best.fails) best = r;
+      if (!r.trouble.length && !r.fails) { best = r; break; }
+    }
+    const { st, ms, trouble } = best;
+    ms.forEach(([x, z], k) => poles.push([x, ground(x, z), z, hash(k + 41) * Math.PI]));
+    for (let k = 0; k < (best.closed ? ms.length : ms.length - 1); k++) spans.push([poles[k], poles[(k + 1) % ms.length]]);
+    // the mast top: a slim 0.9 m crossbar square to the pole, along the ribbon, and a round, shallow flood head at
+    // each end, facing down and tilted 20 degrees out over the ice
+    const up = new THREE.Vector3(0, 1, 0);
+    const nearPt = (x, z) => {
+      let best = [x, z + 1], bd = Infinity;
+      for (let i = 0; i + 1 < ribbon.length; i++) {
+        const p = ribbon[i], q = ribbon[i + 1], dx = q[0] - p[0], dz = q[1] - p[1];
+        const f = Math.max(0, Math.min(1, ((x - p[0]) * dx + (z - p[1]) * dz) / (dx * dx + dz * dz || 1))), px = p[0] + dx * f, pz = p[1] + dz * f;
+        const d = Math.hypot(x - px, z - pz); if (d < bd) { bd = d; best = [px, pz]; }
+      }
+      return best;
+    };
+    for (const p of poles) {
+      const [x, y, z] = p, c = nearPt(x, z), ul = Math.hypot(c[0] - x, c[1] - z) || 1, ux = (c[0] - x) / ul, uz = (c[1] - z) / ul;
+      const tx = -uz, tz = ux, hw = 0.45, th = 0.025;
+      prism(THREE, s.wire, s.wire, [[x - tx * hw - ux * th, z - tz * hw - uz * th], [x + tx * hw - ux * th, z + tz * hw - uz * th],
+        [x + tx * hw + ux * th, z + tz * hw + uz * th], [x - tx * hw + ux * th, z - tz * hw + uz * th]], y + 9.4, y + 9.45);
+      const tilt = 20 * Math.PI / 180, ax = new THREE.Vector3(-ux * Math.sin(tilt), Math.cos(tilt), -uz * Math.sin(tilt));
+      const qn = new THREE.Quaternion().setFromUnitVectors(up, ax);
+      for (const sd of [-1, 1]) heads.push([x + tx * hw * sd, y + 9.33, z + tz * hw * sd, qn]);
+    }
+    for (const [a, b] of spans) {
+      const L = Math.hypot(b[0] - a[0], b[2] - a[2]), vx = -(b[2] - a[2]) / (L || 1), vz = (b[0] - a[0]) / (L || 1), w = 0.012;
+      for (const [hgt, lat] of CAB) {
+        const p = [a[0] + vx * lat, a[1] + hgt, a[2] + vz * lat], q = [b[0] + vx * lat, b[1] + hgt, b[2] + vz * lat];
+        quad(s.wire, [p[0], p[1] - w, p[2]], [q[0], q[1] - w, q[2]], [q[0], q[1] + w, q[2]], [p[0], p[1] + w, p[2]]);
+        quad(s.wire, [p[0] - vx * w, p[1], p[2] - vz * w], [q[0] - vx * w, q[1], q[2] - vz * w], [q[0] + vx * w, q[1], q[2] + vz * w], [p[0] + vx * w, p[1], p[2] + vz * w]);
+      }
+      // pendants: where the span crosses the centre line, and a second a quarter-span along on a long span. Each hangs
+      // from the LOWEST cable (6.3 m, offset -0.22 m across the span), its clamp on that cable's line: shades entries
+      // are [x, rim y, z, cable y], the rim 0.64 m below the cable (clamp, 0.3 m stem, socket cap, 0.25 m dome)
+      const LOW = CAB[0], m = Math.ceil(L / 0.25), pt = (f) => [a[0] + (b[0] - a[0]) * f + vx * LOW[1], a[2] + (b[2] - a[2]) * f + vz * LOW[1]];
+      let fc = 0.5, dm = Infinity;
+      for (let q = 0; q <= m; q++) { const d = dR(...pt(q / m)); if (d < dm) { dm = d; fc = q / m; } }
+      const hang = (f) => { const [x, z] = pt(f), yc = a[1] + (b[1] - a[1]) * f + LOW[0]; shades.push([x, yc - 0.64, z, yc]); };
+      if (dm <= W - 0.5) hang(fc);
+      if (L >= 12) {
+        const f2 = fc + (fc <= 0.5 ? 0.25 : -0.25);
+        if (dR(...pt(f2)) <= W - 0.5) hang(f2);
+      }
+    }
+    Object.assign(lightInfo, { step: +st.toFixed(2), masts: poles.length, spans: spans.length, pendants: shades.length, trouble, spanFails: best.fails });
   }
 
   const group = new THREE.Group();
@@ -558,56 +780,114 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
     for (const x of [-0.8, 0.7]) box(bs, x, x + 0.1, 0, 0.4, -0.2, 0.2);
     const bg = new THREE.BufferGeometry();
     bg.setAttribute("position", new THREE.Float32BufferAttribute(bs.p, 3)); bg.setAttribute("normal", new THREE.Float32BufferAttribute(bs.n, 3));
+    // the ribbon's lights (matte, unlit): masts, flood heads, dome pendants and their pale diffusers
+    const steel = mat("mdp-light-steel", 0x3a3e42, { roughness: 0.6, metalness: 0.15 });
+    const pg2 = new THREE.CylinderGeometry(0.09, 0.13, 1, 8, 1, true).translate(0, 0.5, 0);
+    inst(pg2, steel, poles.filter(Boolean), "maggie-daley-park-light-masts", (ob, [x, y, z]) => { ob.position.set(x, y - 0.3, z); ob.rotation.set(0, 0, 0); ob.scale.set(1, 9.8, 1); });
+    const hg2 = new THREE.CylinderGeometry(0.175, 0.175, 0.15, 8);
+    inst(hg2, steel, heads, "maggie-daley-park-light-heads", (ob, [x, y, z, q]) => { ob.position.set(x, y, z); ob.quaternion.copy(q); ob.scale.set(1, 1, 1); });
+    const sg2 = new THREE.SphereGeometry(0.25, 8, 2, 0, Math.PI * 2, 0, Math.PI / 2);
+    inst(sg2, mat("mdp-light-pendants", 0x2a2c2e, { roughness: 0.6, metalness: 0.15, side: THREE.DoubleSide }), shades, "maggie-daley-park-light-pendants", (ob, [x, y, z]) => { ob.position.set(x, y, z); ob.rotation.set(0, 0, 0); ob.scale.set(1, 1, 1); });
+    // how each lamp hangs (matte dark gray, smooth): a clamp on the lowest cable, a 0.3 m stem, a socket cap on the
+    // dome; then a brass screw base and an A19 bulb whose globe hangs just below the rim
+    const dk = mat("mdp-light-hangers", 0x2a2c2e, { roughness: 0.6, metalness: 0.15 });
+    inst(new THREE.SphereGeometry(0.035, 5, 2), dk, shades, "maggie-daley-park-light-clamps", (ob, [x, , z, yc]) => { ob.position.set(x, yc, z); ob.rotation.set(0, 0, 0); ob.scale.set(1, 1, 1); });
+    inst(new THREE.CylinderGeometry(0.008, 0.008, 1, 4, 1, true).translate(0, -0.5, 0), dk, shades, "maggie-daley-park-light-stems", (ob, [x, , z, yc]) => { ob.position.set(x, yc - 0.02, z); ob.rotation.set(0, 0, 0); ob.scale.set(1, 0.32, 1); });
+    inst(new THREE.CylinderGeometry(0.045, 0.06, 0.07, 6, 1, true), dk, shades, "maggie-daley-park-light-caps", (ob, [x, y, z]) => { ob.position.set(x, y + 0.27, z); ob.rotation.set(0, 0, 0); ob.scale.set(1, 1, 1); });
+    // the bulb: an A19 globe lathed from a smooth six-point profile (tip at y = 0, the neck 0.19 m up; 0.12 m across at
+    // about two-thirds of the way down from the neck), smooth normals, a lighter tint toward the tip; warm white-yellow
+    // with a small emissive (0.5) on this material only, so it reads as glass with a warm glow in daylight. No light
+    // objects; nothing else glows. 60 triangles, and a 12-triangle brass screw base
+    const prof = [[0.001, 0], [0.042, 0.016], [0.06, 0.062], [0.046, 0.112], [0.026, 0.155], [0.022, 0.19]].map(([r, y]) => new THREE.Vector2(r, y));
+    const lg = new THREE.LatheGeometry(prof, 6);
+    lg.computeVertexNormals();
+    { const ps = lg.attributes.position, cs = [], tip = new THREE.Color(0xfff6d8), body = new THREE.Color(0xffe79a);
+      for (let v = 0; v < ps.count; v++) { const c = tip.clone().lerp(body, Math.min(1, ps.getY(v) / 0.09)); cs.push(c.r, c.g, c.b); }
+      lg.setAttribute("color", new THREE.Float32BufferAttribute(cs, 3)); }
+    inst(lg, mat("mdp-light-bulbs", 0xffffff, { roughness: 0.5, vertexColors: true, emissive: 0xffd66e, emissiveIntensity: 0.5 }), shades, "maggie-daley-park-light-bulbs", (ob, [x, y, z]) => { ob.position.set(x, y - 0.13, z); ob.rotation.set(0, 0, 0); ob.scale.set(1, 1, 1); });
+    inst(new THREE.CylinderGeometry(0.024, 0.024, 0.05, 6, 1, true), mat("mdp-light-bulb-bases", 0xa88a52, { roughness: 0.6, metalness: 0.2 }), shades, "maggie-daley-park-light-bulb-bases", (ob, [x, y, z]) => { ob.position.set(x, y + 0.085, z); ob.rotation.set(0, 0, 0); ob.scale.set(1, 1, 1); });
     inst(bg, mat("mdp-bench", 0x6b5a45), benches, "maggie-daley-park-benches", (ob, [x, y, z, a]) => { ob.position.set(x, y, z); ob.rotation.set(0, a, 0); ob.scale.set(1, 1, 1); });
   }
 
-  // Trees (OSM positions, LiDAR heights): a three-sided trunk and a faceted crown, varied from a seed. In winter the
-  // conifers (40% from the seed: no tree in the park has OSM's leaf_type) are snow-dusted cones and the
-  // broadleaved trees bare branches
+  // Trees (OSM positions, LiDAR heights; no species in OSM, so species, shares and positions are assumed). 40% of the
+  // trees (from the seed) are evergreen pines in both seasons, of the two evergreens a 2014 DNAinfo report names for
+  // the park: Himalayan pine (Pinus wallichiana) taking the taller and blue Japanese white pine (Pinus parviflora
+  // 'Glauca') the shorter. The rest are broadleaved: a faceted leafy crown in summer and, in winter (Steven's choice,
+  // evergreens rather than bare trees), a tiered spruce, an ASSUMED third evergreen not in the report. Each species is
+  // its own InstancedMesh, its colours vertex colours, with a light dusting of snow on the tiers' upper faces in winter
   if (trees) {
     const T = D.trees.filter(([x, z]) => !drawn.some((g) => inRing(x, z, g)));
     const H = T.map(([, , h], i) => (h >= 3 ? Math.min(h, 20) : 6) * (0.95 + 0.1 * hash(i)));
+    const T2 = T.map((t, i) => [...t, i]);
+    const conifer = (i) => hash(i + 17) < 0.4;
+    const con = T2.filter((t) => conifer(t[3])), dec = T2.filter((t) => !conifer(t[3]));
+    const ch = con.map((t) => H[t[3]]).sort((a, b) => a - b), mid = ch.length ? ch[Math.floor(ch.length / 2)] : 0;
+    const himalayan = (i) => H[i] + (hash(i + 23) - 0.5) * 4 >= mid;
+    const hp = con.filter((t) => himalayan(t[3])), wp = con.filter((t) => !himalayan(t[3]));
+    // the white pine: lower (0.7 of the LiDAR height, at most 7 m) and leaning up to 0.2 rad, trunk and crown together
+    const HW = (i) => Math.min(H[i] * 0.7, 7);
+    const tilt = (i) => [(hash(i + 31) - 0.5) * 0.4, (hash(i + 37) - 0.5) * 0.4];
+    const isWP = new Set(wp.map((t) => t[3]));
     const tg = new THREE.CylinderGeometry(0.5, 0.5, 1, 3, 1, true).translate(0, 0.5, 0);
-    const cg = new THREE.IcosahedronGeometry(1, 0);
     inst(tg, M.trunk, T, "maggie-daley-park-tree-trunks", (ob, [x, z], i) => {
-      const h = H[i], r = 0.1 + h * 0.012;
-      ob.position.set(x, ground(x, z) - 0.3, z); ob.rotation.set(0, hash(i + 1) * 2, 0); ob.scale.set(r * 2, h * 0.6 + 0.3, r * 2);
+      const w = isWP.has(i), h = w ? HW(i) : H[i], r = 0.1 + h * 0.012, [lx, lz] = w ? tilt(i) : [0, 0];
+      ob.position.set(x, ground(x, z) - 0.3, z); ob.rotation.set(lx, hash(i + 1) * 2, lz); ob.scale.set(r * 2, h * (w ? 0.75 : 0.6) + 0.3, r * 2);
     });
-    const crown = (ob, [x, z], i) => {
-      const h = H[i], r = h * 0.16 * (0.85 + 0.3 * hash(i + 2)), ry = r * 1.15;
-      ob.position.set(x, ground(x, z) + h - ry, z); ob.rotation.set(0, hash(i + 3) * 3, 0); ob.scale.set(r, ry, r);
-    };
-    if (!winter) inst(cg, M.crown, T, "maggie-daley-park-tree-crowns", crown);
-    else {
-      const T2 = T.map((t, i) => [...t, i]);
-      const conifer = (i) => hash(i + 17) < 0.4;
-      const con = T2.filter((t) => conifer(t[3])), dec = T2.filter((t) => !conifer(t[3]));
-      const kg = new THREE.ConeGeometry(1, 1, 7, 1, true).translate(0, 0.5, 0);
-      inst(kg, M.crown, con, "maggie-daley-park-tree-crowns", (ob, [x, z, , i]) => {
-        const h = H[i], r = h * 0.19 * (0.85 + 0.3 * hash(i + 2));
-        ob.position.set(x, ground(x, z) + h * 0.22, z); ob.rotation.set(0, hash(i + 3) * 3, 0); ob.scale.set(r, h * 0.8, r);
-      });
-      // bare branches: six tapering twigs from the trunk's top, each two crossed triangles (double-sided)
-      const bp = [];
-      for (let k = 0; k < 6; k++) {
-        const a = k * Math.PI / 3 + 0.3, up = k % 2 ? 0.92 : 0.8, rr = k % 2 ? 0.13 : 0.17, w = 0.012;
-        const o = [0, 0.5, 0], e = [Math.cos(a) * rr, up, Math.sin(a) * rr];
-        bp.push(...o.map((v, d) => v + (d === 0 ? -Math.sin(a) * w : d === 2 ? Math.cos(a) * w : 0)), ...o.map((v, d) => v + (d === 0 ? Math.sin(a) * w : d === 2 ? -Math.cos(a) * w : 0)), ...e);
-        bp.push(...[o[0], o[1] - w, o[2]], ...[o[0], o[1] + w, o[2]], ...e);
+    // build one species' geometry from tiers [y0, y1, radius, dx, dz, yaw] of open cones (n sides), coloured by
+    // height with snow (in winter) on the upper half of each tier
+    const species = (tiers, n, base, top, snowAmt) => {
+      const sp = [], sn = [], sc = [], cb = new THREE.Color(base), ct = new THREE.Color(top), sw = new THREE.Color(0xe8eef0);
+      for (const [y0, y1, r, dx, dz, yaw] of tiers) {
+        const g2 = new THREE.ConeGeometry(r, y1 - y0, n, 1, true).toNonIndexed().rotateY(yaw).translate(dx, (y0 + y1) / 2, dz);
+        const ps = g2.attributes.position, ns = g2.attributes.normal;
+        for (let v = 0; v < ps.count; v++) {
+          sp.push(ps.getX(v), ps.getY(v), ps.getZ(v)); sn.push(ns.getX(v), ns.getY(v), ns.getZ(v));
+          const up = ps.getY(v) > (y0 + y1) / 2, c = (up ? ct : cb).clone();
+          if (winter && up) c.lerp(sw, snowAmt);
+          sc.push(c.r, c.g, c.b);
+        }
       }
-      bp.push(-0.012, 0.5, 0, 0.012, 0.5, 0, 0, 1, 0);   // the leader
-      const brg = new THREE.BufferGeometry(); brg.setAttribute("position", new THREE.Float32BufferAttribute(bp, 3)); brg.computeVertexNormals();
-      const bm = mat("mdp-tree-branches", 0x4f4237, { roughness: 0.95, side: THREE.DoubleSide });
-      inst(brg, bm, dec, "maggie-daley-park-tree-branches", (ob, [x, z, , i]) => {
-        const h = H[i]; ob.position.set(x, ground(x, z) - 0.3, z); ob.rotation.set(0, hash(i + 3) * 3, 0); ob.scale.set(h, h, h);
+      const g = new THREE.BufferGeometry();
+      g.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(sn, 3));
+      g.setAttribute("color", new THREE.Float32BufferAttribute(sc, 3));
+      return g;
+    };
+    const vmat = (name, extra = {}) => mat(name, 0xffffff, { roughness: 0.95, flatShading: true, vertexColors: true, ...extra });
+    // Himalayan pine: the tallest, a broad, open, loosely pyramidal crown of five airy whorls of drooping, five-sided
+    // shallow cones with gaps between them, set off-centre and turned, gray-green to soft blue-green
+    const hg = species([[0.2, 0.38, 0.34, 0.04, 0, 0], [0.42, 0.57, 0.29, -0.04, 0.03, 0.7], [0.61, 0.74, 0.22, 0.03, -0.04, 1.9],
+      [0.78, 0.88, 0.14, -0.03, 0.02, 0.4], [0.9, 1.0, 0.07, 0, 0, 1.2]], 5, 0x6a8a83, 0x9db5ae, 0.5);
+    inst(hg, vmat("mdp-tree-himalayan-pine", { side: THREE.DoubleSide }), hp, "maggie-daley-park-tree-himalayan-pines", (ob, [x, z, , i]) => {
+      const h = H[i], k = 0.9 + 0.25 * hash(i + 5); ob.position.set(x, ground(x, z) - 0.3, z); ob.rotation.set(0, hash(i + 3) * 6, 0); ob.scale.set(h * k, h, h * k);
+    });
+    // blue Japanese white pine: low, wide-spreading, flat-topped "cloud" pads (three flat six-sided cushions,
+    // staggered) on its leaning trunk, distinctly blue-green
+    const wg = species([[0.42, 0.52, 0.42, 0.12, 0.04, 0], [0.62, 0.71, 0.36, -0.14, -0.08, 0.5], [0.8, 0.88, 0.27, 0.06, 0.12, 1.1]], 6, 0x3f6f78, 0x6f9fa6, 0.65);
+    inst(wg, vmat("mdp-tree-white-pine", { side: THREE.DoubleSide }), wp, "maggie-daley-park-tree-white-pines", (ob, [x, z, , i]) => {
+      const h = HW(i), [lx, lz] = tilt(i), k = 1.2 + 0.3 * hash(i + 5);
+      ob.position.set(x, ground(x, z) - 0.3, z); ob.rotation.set(lx, hash(i + 1) * 2, lz); ob.scale.set(h * k, h, h * k);
+    });
+    if (!winter) {
+      const cg = new THREE.IcosahedronGeometry(1, 0);
+      inst(cg, M.crown, dec, "maggie-daley-park-tree-crowns", (ob, [x, z, , i]) => {
+        const h = H[i], r = h * 0.16 * (0.85 + 0.3 * hash(i + 2)), ry = r * 1.15;
+        ob.position.set(x, ground(x, z) + h - ry, z); ob.rotation.set(0, hash(i + 3) * 3, 0); ob.scale.set(r, ry, r);
+      });
+    } else {
+      // the spruce (assumed): four stacked, tiered boughs (open six-sided cones), dark green, snow on each tier
+      const sg = species([[0.18, 0.5, 0.26, 0, 0, 0], [0.38, 0.68, 0.21, 0, 0, 0.45], [0.56, 0.84, 0.16, 0, 0, 0.9], [0.72, 1.0, 0.1, 0, 0, 1.35]], 6, 0x1f3a2a, 0x1f3a2a, 0.8);
+      inst(sg, vmat("mdp-tree-spruce"), dec, "maggie-daley-park-tree-spruces", (ob, [x, z, , i]) => {
+        const h = H[i], k = 0.9 + 0.2 * hash(i + 5); ob.position.set(x, ground(x, z) - 0.3, z); ob.rotation.set(0, hash(i + 3) * 3, 0); ob.scale.set(h * k, h, h * k);
       });
     }
+    group.userData.trees = { himalayanPine: hp.length, whitePine: wp.length, [winter ? "spruce" : "broadleaf"]: dec.length };
   }
   counts.triangles = Math.round(counts.triangles);
   counts.materials = new Set(group.children.map((c) => c.material)).size;
   const [ox, oz] = shift(origin);
   group.position.set(ox, 0, oz);
   group.userData.counts = counts;
+  group.userData.lights = lightInfo;
   return group;
 }
 

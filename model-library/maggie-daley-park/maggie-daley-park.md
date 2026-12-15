@@ -1,5 +1,205 @@
 # Maggie Daley Park
 
+## Tenth pass (2026-12-15): real bulbs, lamps on their wires, simpler mast tops
+
+From Steven: the bulb must look like a light bulb; each pendant must attach to the wires; and there was too much on
+top of the masts.
+
+- **Bulb:** an A19 (pear-shaped) globe, lathed from a smooth six-point profile: 0.12 m across about two-thirds of the
+  way down from the neck, 0.19 m from tip to neck.
+  - Smooth normals, a lighter tint toward the tip (vertex colours), and the same warm #ffe79a with a small emissive
+    (0.5) on the bulb material only. No light objects.
+  - A matte brass screw base (metalness 0.2) between the neck and the shade.
+  - Bulb and base are 72 triangles together (60 + 12).
+- **Hanging:** each lamp hangs from the lowest of the three cables, at that cable's own position along the span. In
+  order: a dark clamp on the cable, a 0.3 m stem (0.016 m thick), a socket cap, the dark dome shade (wholly below every
+  cable, its rim 0.64 m below the clamp), then the base and bulb, whose globe hangs just below the rim.
+  - The clamp, stem and cap are 10, 8 and 12 triangles, InstancedMesh and matte.
+  - Each lamp, shade included, is 126 triangles.
+- **Mast tops:** a slim crossbar 0.9 m long, square to the pole and along the ribbon. At each end is one round, shallow
+  flood head, 0.35 m across and 0.15 m deep, facing down and tilted 20 degrees out over the ice. The old plate and the
+  four heads are gone. This frees about 3,500 triangles for the lamps.
+- **Independent check** (scratchpad check-lights.mjs):
+  - 0 cable samples off the ice beyond the mast runs;
+  - 0 pendants off the ice;
+  - 0 same-side neighbours;
+  - 0 cable samples within 0.25 m of any shade's or bulb's centre (the nearest is 0.52 m);
+  - all 44 clamps on the lowest cable's line.
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 54,443 | 26 | 3,321 |
+  | Winter | 57,471 | 26 | 3,321 |
+
+## Ninth pass (2026-12-15): bulbs in the pendants
+
+Steven wants white-yellow light bulbs visible in the hung lights, as in his photo (a warm bulb under a dark shade).
+
+- **Bulbs:** each of the 44 pendants now shows a 0.2 m bulb (a 20-triangle icosahedron) hanging with its centre 8 cm
+  below the shade's rim, visible from skater height and from below. All share one InstancedMesh and one material,
+  mdp-light-bulbs: warm white-yellow #ffe79a.
+- **Lighting:** the only emissive in the model is a small one (#ffd66e at 0.5) on that material, so the bulbs read as
+  bulbs in daylight. There are no light objects, and nothing else is lit.
+- **Replaced:** the pass 5-8 flat diffuser discs.
+- **Unchanged:** pass 8's zigzag. The independent lights check still finds 0 cable samples off the ice beyond the mast
+  runs, 0 pendants off the ice and 0 same-side neighbours.
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 52,243 | 24 | 3,233 |
+  | Winter | 55,271 | 24 | 3,233 |
+
+## Eighth pass (2026-12-15): the lights as a zigzag over the ice
+
+Steven rejected pass 7's short perpendicular crossings, and pass 5's spans crossed the landscaping. He wants a zigzag
+of cables along the ribbon, evenly spaced, where every span crosses the ice from one side to the other and every
+pendant hangs over the ice.
+
+- **Layout:**
+  - The masts alternate sides strictly, 3.4 m from the centre line, so just off the model's 6 m ice.
+  - They are spaced at one even step of arc length, set so the closed 351 m loop divides into an even number of
+    masts.
+  - Each span runs from one mast to the next, so it crosses the ice diagonally.
+- **The check:** each cable of each span is sampled every 0.5 m. Between the first and last samples over the ice,
+  every sample must be over it, and the runs from the masts to the near ice edge must each be under 1.5 m.
+- **Step search:** the step was searched from 18 m down in 0.5 m steps. Long steps fail on the ribbon's bends (radii
+  of roughly 10-15 m, with the ice only 6 m wide): at 12 m, 14 of 30 spans fail, and at 10 m, 2 of 36. The largest step
+  at which every span passes is **8 m (7.99 m of arc)**.
+- **Obstacles:** a mast blocked by a wall (within 1 m of a wall's footprint), a dome, a bench, the coffee stand or a
+  tree's trunk (1.2 m) would be nudged up to 25% of the step, or kept and listed in userData.lights.trouble. At 8 m
+  none was blocked: **no trouble spots**.
+- **Pendants:** one per span, at its centre-line crossing. A second would hang on spans of 12 m or more where that
+  point is also over the ice; none qualified.
+- **Result:** 44 masts, 44 spans, 44 pendants, 176 flood heads. The masts keep the pass 5-7 look.
+- **Independent check** (scratchpad check-lights.mjs, outside the module):
+  - 2,910 cable samples, 0 off the ice beyond the mast runs; the longest mast run is 1.5 m;
+  - 0 pendants off the ice (at most 0.09 m from the centre line);
+  - 0 same-side neighbours;
+  - spans 9.3-12 m long.
+- **Simplified, for the triangle cap:** the spruce tiers and flood heads are now 6-sided, and the pendants have two
+  rows.
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 51,715 | 24 | 3,233 |
+  | Winter | 54,743 | 24 | 3,233 |
+
+## Seventh pass (2026-12-15): every light over the ice
+
+Steven: "some of the hung lights are not hanging over the ice path". Pass 5's masts alternated sides about 28 m apart,
+so on the bends their straight cables cut across lawn and trees.
+
+- **Layout:** the masts now stand in opposite pairs, 4 m either side of the centre line (the ice is 6 m wide), square
+  to the ribbon about every 20 m. The three taut cables cross the ice between each pair, as in Steven's photo, with
+  one dark dome pendant over the centre line.
+- **The check:** each cable is sampled every 1 m. Every sample must be over the ice (within 2.7 m of the centre line)
+  or on the short run from its mast to the ice's edge (about 1.3 m). Each pendant must be over the ice.
+- **Placement:** a pair whose span fails, or whose masts would stand on the ice or near a wall, dome, bench, the
+  coffee stand or a tree's trunk (1.2 m), slides up to 4 m along the ribbon or is left out.
+- **Result:**
+  - 16 spans on 32 masts, with 128 flood heads and 16 pendants, 2 of the 18 planned span slots (one per 20 m of the 351 m ribbon) were left out by the checks.
+  - An independent check (outside the module) found every pendant 0.0 m from the centre line and the masts at least
+    3.78 m from it.
+  - No cable sample is off the ice beyond its mast run.
+- **Simplified, for the triangle cap:** the flood heads are now 7-sided and the pendants 8-sided.
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 49,787 | 24 | 3,117 |
+  | Winter | 55,843 | 24 | 3,117 |
+
+## Sixth pass (2026-12-15): three evergreen species
+
+From Steven. No planting plan for the park is published. A 2014 DNAinfo construction report names the planned trees,
+including two evergreens: Himalayan pine (Pinus wallichiana) and blue Japanese white pine (Pinus parviflora 'Glauca').
+OSM has no species tags, so **the species, their shares and which tree is which are all assumed**.
+
+- **Pines in both seasons:** the 40% seeded conifer share (483 trees) is now pines in summer as well as winter, since
+  evergreens don't change; pass 5 gave them leafy crowns in summer. The share is split at the median LiDAR height
+  (give or take 2 m from the seed):
+  - 238 **Himalayan pines** (documented), the taller: a broad, open, loosely pyramidal crown of five gapped, drooping
+    five-sided whorls, gray-green to soft blue-green, scaled to the LiDAR height.
+  - 245 **blue Japanese white pines** (documented), the shorter: 0.7 of the LiDAR height (at most 7 m), wide-spreading,
+    three flat, staggered, blue-green "cloud" pads on a trunk leaning up to 0.2 rad (trunk and crown lean together).
+- **The other 757 trees:** a leafy crown in summer and, in winter, the tiered **spruce** from pass 5, an **assumed**
+  third evergreen that is not in the report (Steven asked for evergreens rather than bare trees). It is now
+  seven-sided, to stay under the triangle cap.
+- **Snow:** a light dusting on the tiers' upper faces in winter (vertex colours).
+- **Meshes:** one InstancedMesh per species, plus the shared trunks.
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 48,605 | 24 | 3,044 |
+  | Winter | 54,661 | 24 | 3,044 |
+
+| Source | URL | Publisher | Date | What the model took from it |
+|---|---|---|---|---|
+| "Maggie Daley Park development update: tree planting to follow geofoam" | https://www.dnainfo.com/chicago/20140401/downtown/maggie-daley-park-development-update-tree-planting-follow-geofoam | DNAinfo Chicago | 2014-04-01 | The two evergreen species (Himalayan pine, blue Japanese white pine); not their positions or numbers |
+
+## Fifth pass (2026-12-15): overhangs that show, winter spruces, lights over the ribbon
+
+From Steven.
+
+- **Overhangs:** each slab's climbing face (the west mass's toward its domes, the others' toward the ribbon) and its
+  open faces within about 50 degrees of it now lean out 25 degrees past vertical. Each foot is pulled back under the
+  LiDAR top by h * tan 25 (up to 6 m), at most the slab's depth less 2 m. Where two leaning faces meet, the corner is
+  mitred, and a foot that would fold is shrunk. The back stays plumb. The lean reads in silhouette from the ribbon and
+  in profile. The hollow shells, tops, heights, bands and domes are unchanged; 360 holds.
+- **Winter trees:** the 757 trees that were bare branches are now tiered spruces: four stacked 8-sided bough cones,
+  dark green with snow on each tier's upper slope (vertex colours), in one InstancedMesh. They read apart from the 483
+  plain snow-dusted cones. They are the same individuals (OSM positions) as summer's leafy crowns, and summer is left
+  as it was at Steven's request.
+- **Lights over the ribbon** (Steven Vance's photo, 2026-12-14 (private), and video; not lit, matte, no emissive and
+  no light objects):
+  - 13 dark steel masts, 9.5 m tall, about every 28 m along the ribbon, alternating sides 4.8 m off the centre line.
+    A mast moves to the other side or 6 m out to clear the ice, walls, domes, benches and coffee stand, or is left out.
+  - Each mast has a crossbar and four round flood heads facing four ways.
+  - Three taut, straight cables at 6.3, 6.65 and 7.0 m run between masts and cross over the ice.
+  - A dark dome pendant 0.5 m across, open below with a pale diffuser, hangs every 8 m just under the middle cable:
+    27 in all.
+  - Assumed: the heights, the spacing and the head count (four, from the photo).
+- **Counts** (Node and Chrome exports load back the same):
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 47,905 | 22 | 3,044 |
+  | Winter | 50,710 | 23 | 3,044 |
+
+| Source | Date | What the model took from it |
+|---|---|---|
+| Steven Vance's photo, 2026-12-14 (private) | 2026-12-14 | The masts with flood heads, the taut cables and the dome pendants over the ribbon |
+
+## Fourth pass (2026-12-15): hollow walls and a coffee stand
+
+Requested by Steven, from the montage.
+
+- **Hollow walls:** the real climbing walls are open-topped shells, so each slab is now a thin shell with no roof.
+  - Every panel is 0.3 m thick (mitred at the corners), with a plain light-gray inner skin and a rim along its top edge.
+  - A floor inside lets the overhead camera look down into the open interior.
+  - In winter, snow lies on the rims and the interior floors; the faces stay clear.
+  - The leans, footprints, heights, bands, holds and domes are as in pass 3.
+- **Coffee stand** in the south rest area (assumed; OSM, in data/osm-rest.json and osm.json, has no kiosk, cafe or
+  similar there):
+  - placed at the pad's T junction, 4 m along from the connector footway and 6.6 m out from the rink edge, just past
+    the pad's back so it is clear of the benches;
+  - 3.0 m wide, 2.4 m deep and 2.6 m to the eaves, on a paved apron;
+  - a counter window, a wooden counter and a red awning facing the benches and the ice;
+  - a roof that is white in winter;
+  - new materials: mdp-coffee-stand and mdp-coffee-awning.
+- **Exports:** check.mjs writes the Node GLBs (*-node.glb); scripts/export-glb.mjs writes the gallery GLBs from
+  Chrome, summer and winter.
+- **Counts** (load-back matches):
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 43,763 | 18 | 2,938 |
+  | Winter | 32,185 | 19 | 2,938 |
+
 ## Third pass (2026-12-14): the climbing wall as leaning wedges
 
 Steven chose this direction after pass 2's side-by-side with the footage.
