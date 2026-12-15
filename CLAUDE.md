@@ -87,6 +87,9 @@ https://explore.buildthetunnelchicago.org/models/ lists the 3D models from `mode
 `models/img/<slug>/`, GLBs on R2 under `models/`). After any change to `models.json`, run `node models/build.mjs`: it
 writes the gallery's static cards and schema.org ItemList into `models/index.html`, a page per model at
 `models/<slug>/index.html`, and the models' entries in `sitemap.xml`. Commit its output; don't edit those by hand.
+For a new or renamed model (or a new first still), run `node models/og-cards.mjs [slug…]` first: it renders the
+1200x630 link-preview card `models/img/<slug>/og.jpg` (headless Chrome, the film's puppeteer-core) that the page's
+`og:image` uses; `ogStill` in `models.json` picks a still other than the first.
 `models/app.js` adds the search box and opens a model in a dialog (`#<slug>`).
 
 ## Faster-than-driving page (driving.html)
