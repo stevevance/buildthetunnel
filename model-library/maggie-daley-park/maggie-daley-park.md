@@ -1,5 +1,33 @@
 # Maggie Daley Park
 
+## Thirteenth pass (2026-12-15): the arborvitae's foliage
+
+Steven: the arborvitae read as a smooth green obelisk. A real one is soft and feathery: dense, flattened fans of
+scale-like sprays, a fuzzy edge, darker gaps between the sprays and lighter tips.
+
+- **Foliage texture:** one shared seeded canvas texture, **512 px**.
+  - About 1,100 overlapping fan-shaped sprays, each of 5-8 blades darker at the base and lighter at the tips, with a
+    dark gap under each spray and 4,000 specks of fine speckle.
+  - Every spray is also drawn wrapped, so the texture is seamless. It repeats twice around the tree and three times up.
+  - It is painted in near-neutral, slightly yellow greens, so the vertex colours still tint it: yellowish to olive
+    green in summer; in winter the coordinator's olive with a bronze tinge (0x4b5a2b to 0x707a3f), with snow on the
+    upward bulges.
+  - The tint is lifted by 1.45 when the texture is present, to keep the overall brightness.
+  - **Browser builds only:** the function returns null without a DOM, like the ground's plan. check.mjs and its Node
+    GLBs build untextured. The Chrome GLBs from scripts/export-glb.mjs embed it: both have 2 images (the ground plan
+    and the arborvitae sprays, PNG).
+- **Edge:** six sides instead of five, and stronger seeded radial (+-25%) and angular (+-0.17 of a side) noise on
+  every ring, for an irregular silhouette. The seam column is duplicated for the texture, with its normals averaged.
+  42 triangles per tree, up from 35.
+- **Unchanged:** the shape (narrow, broadest near the base, blunt top, foliage to the ground), the counts, the
+  positions and everything else.
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 56,115 | 27 | 3,204 |
+  | Winter | 57,629 | 27 | 2,447 |
+
 ## Twelfth pass (2026-12-15): the assumed spruce and arborvitae drawn as the real trees
 
 Steven: "draw the assumed trees better according to what those species look like." The two pines are unchanged. Tree

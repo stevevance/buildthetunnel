@@ -18,21 +18,21 @@
   "groundElevationNAVD88_m": 185.95,
   "axes": "x east, y up, z south; metres; y = 0 is street grade",
   "counts": {
-    "triangles": 55296,
+    "triangles": 56115,
     "materials": 27,
     "instances": 3204
   },
   "ownCounts": {
-    "triangles": 55296,
+    "triangles": 56115,
     "materials": 27,
     "instances": 3204
   },
   "loadedBack": {
-    "triangles": 55296,
+    "triangles": 56115,
     "materials": 27,
     "instances": 3204
   },
-  "buildMs": 434,
+  "buildMs": 477,
   "box": {
     "min": [
       -95.8,
