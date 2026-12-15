@@ -3117,14 +3117,14 @@
         {
           "src": "img/maggie-daley-park/06-winter-evergreens.jpg",
           "thumb": "img/maggie-daley-park/06-winter-evergreens-t.jpg",
-          "caption": "After snow: the park's four evergreens",
+          "caption": "After snow: evergreens (two named in the 2014 planting plans, two assumed)",
           "w": 1400,
           "h": 788
         }
       ],
       "glb": "maggie-daley-park.glb",
-      "glbBytes": 1316756,
-      "triangles": 54009,
+      "glbBytes": 1312464,
+      "triangles": 55296,
       "materials": 27,
       "sources": "OSM; Cook County LiDAR (2022); Steven Vance's photos and video; DNAinfo (2014) on the planting"
     }
