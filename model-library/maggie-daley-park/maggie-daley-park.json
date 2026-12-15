@@ -1,7 +1,10 @@
 {
   "model": "maggie-daley-park",
-  "module": "assets/maggie-daley-park.js",
+  "module": "model-library/maggie-daley-park/maggie-daley-park.js",
   "builder": "buildMaggieDaleyPark",
+  "options": {
+    "season": "summer"
+  },
   "origin": [
     -87.6195,
     41.8826
@@ -15,21 +18,21 @@
   "groundElevationNAVD88_m": 185.95,
   "axes": "x east, y up, z south; metres; y = 0 is street grade",
   "counts": {
-    "triangles": 41057,
-    "materials": 12,
-    "instances": 2548
+    "triangles": 43603,
+    "materials": 16,
+    "instances": 2938
   },
   "ownCounts": {
-    "triangles": 41057,
-    "materials": 12,
-    "instances": 2548
+    "triangles": 43603,
+    "materials": 16,
+    "instances": 2938
   },
   "loadedBack": {
-    "triangles": 41057,
-    "materials": 12,
-    "instances": 2548
+    "triangles": 43603,
+    "materials": 16,
+    "instances": 2938
   },
-  "buildMs": 270,
+  "buildMs": 55,
   "box": {
     "min": [
       -95.8,

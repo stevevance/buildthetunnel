@@ -1,0 +1,49 @@
+{
+  "model": "maggie-daley-park",
+  "module": "model-library/maggie-daley-park/maggie-daley-park.js",
+  "builder": "buildMaggieDaleyPark",
+  "options": {
+    "season": "winter"
+  },
+  "origin": [
+    -87.6195,
+    41.8826
+  ],
+  "bbox": [
+    -87.62066,
+    41.88098,
+    -87.61456,
+    41.88446
+  ],
+  "groundElevationNAVD88_m": 185.95,
+  "axes": "x east, y up, z south; metres; y = 0 is street grade",
+  "counts": {
+    "triangles": 32025,
+    "materials": 17,
+    "instances": 2938
+  },
+  "ownCounts": {
+    "triangles": 32025,
+    "materials": 17,
+    "instances": 2938
+  },
+  "loadedBack": {
+    "triangles": 32025,
+    "materials": 17,
+    "instances": 2938
+  },
+  "buildMs": 51,
+  "box": {
+    "min": [
+      -95.8,
+      -1.5,
+      -206.9
+    ],
+    "max": [
+      409.3,
+      19.88,
+      180.3
+    ]
+  },
+  "note": "Exported in Node (no canvas): the ground's painted plan texture is absent from this GLB; the map's browser build has it."
+}

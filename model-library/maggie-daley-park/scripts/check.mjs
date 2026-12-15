@@ -21,26 +21,32 @@ const mod = await import(path.join(MODEL, "maggie-daley-park.js"));
 const src = fs.readFileSync(path.join(MODEL, "maggie-daley-park.js"), "utf8");
 const D = JSON.parse(src.match(/const D = (\{.*\});\n/)[1]);
 
+const PALS = {
+  summer: [[110, 140, 72], [143, 140, 88], [77, 106, 60], [95, 154, 78], [169, 143, 108], [201, 195, 182], [79, 125, 92], [63, 106, 148], [211, 205, 193], [154, 163, 168], [228, 230, 228], [125, 122, 112]],
+  winter: [[238, 241, 244], [234, 238, 242], [228, 232, 236], [237, 240, 243], [230, 232, 234], [163, 171, 178], [238, 241, 244], [233, 237, 240], [154, 163, 171], [188, 211, 227], [245, 247, 249], [125, 122, 112], [111, 120, 128]],
+};
+for (const season of ["summer", "winter"]) {
+const SUF = season === "winter" ? "-winter" : "";
 const t0 = performance.now();
-const g = mod.buildMaggieDaleyPark({ THREE, origin: mod.MAGGIE_DALEY_PARK_CENTRE });
+const g = mod.buildMaggieDaleyPark({ THREE, origin: mod.MAGGIE_DALEY_PARK_CENTRE, season });
 const ms = performance.now() - t0;
 g.updateMatrixWorld(true);
 const count = (o) => { let t = 0, inst = 0; const mats = new Set(); o.traverse((x) => { if (x.isMesh) { const ge = x.geometry, n = x.isInstancedMesh ? x.count : 1; if (x.isInstancedMesh) inst += x.count; t += n * (ge.index ? ge.index.count : ge.attributes.position.count) / 3; mats.add(x.material.name); } }); return { triangles: Math.round(t), materials: mats.size, instances: inst }; };
 const built = count(g);
 const box = new THREE.Box3().setFromObject(g);
 const buf = await new GLTFExporter().parseAsync(g, { binary: true });
-fs.writeFileSync(path.join(OUT, "maggie-daley-park.glb"), Buffer.from(buf));
+fs.writeFileSync(path.join(OUT, `maggie-daley-park${SUF}.glb`), Buffer.from(buf));
 const back = await new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej));
 const loaded = count(back.scene);
 const side = {
   model: "maggie-daley-park", module: "model-library/maggie-daley-park/maggie-daley-park.js", builder: "buildMaggieDaleyPark",
-  origin: mod.MAGGIE_DALEY_PARK_CENTRE, bbox: mod.MAGGIE_DALEY_PARK_BBOX, groundElevationNAVD88_m: D.y0,
+  options: { season }, origin: mod.MAGGIE_DALEY_PARK_CENTRE, bbox: mod.MAGGIE_DALEY_PARK_BBOX, groundElevationNAVD88_m: D.y0,
   axes: "x east, y up, z south; metres; y = 0 is street grade", counts: built, ownCounts: g.userData.counts, loadedBack: loaded,
   buildMs: Math.round(ms), box: { min: box.min.toArray().map((v) => +v.toFixed(2)), max: box.max.toArray().map((v) => +v.toFixed(2)) },
   note: "Exported in Node (no canvas): the ground's painted plan texture is absent from this GLB; the map's browser build has it.",
 };
-fs.writeFileSync(path.join(OUT, "maggie-daley-park.json"), JSON.stringify(side, null, 2));
-console.log(JSON.stringify({ built, own: g.userData.counts, loaded, ms: Math.round(ms), box: side.box, bbox: side.bbox,
+fs.writeFileSync(path.join(OUT, `maggie-daley-park${SUF}.json`), JSON.stringify(side, null, 2));
+console.log(season, JSON.stringify({ built, own: g.userData.counts, loaded, ms: Math.round(ms), box: side.box, bbox: side.bbox,
   footprints: mod.maggieDaleyParkBuildingFootprints().length, site: mod.maggieDaleyParkSite().length }));
 
 // ---- The plan, as the module paints it: a class raster at 0.5 m ----
@@ -48,7 +54,7 @@ const PX = D.park.map((p) => p[0]), PZ = D.park.map((p) => p[1]);
 const BX0 = Math.min(...PX), BZ0 = Math.min(...PZ), RES = 0.5;
 const NW = Math.ceil((Math.max(...PX) - BX0) / RES) + 1, NH = Math.ceil((Math.max(...PZ) - BZ0) / RES) + 1;
 const plan = new Uint8Array(NW * NH);
-const PAL = [[110, 140, 72], [143, 140, 88], [77, 106, 60], [95, 154, 78], [169, 143, 108], [201, 195, 182], [79, 125, 92], [63, 106, 148], [211, 205, 193], [154, 163, 168], [228, 230, 228], [125, 122, 112]];
+const PAL = PALS[season];
 const fillPoly = (ring, c) => {
   for (let j = 0; j < NH; j++) {
     const z = BZ0 + j * RES, xs = [];
@@ -76,8 +82,8 @@ const stroke = (g, w, c) => {
 const F = D.f;
 (F.meadow || []).forEach((f) => fillPoly(f.g, 1)); (F.golf || []).forEach((f) => fillPoly(f.g, 3));
 (F.bed || []).forEach((f) => fillPoly(f.g, 2)); (F.play || []).forEach((f) => fillPoly(f.g, 4));
-(F.plaza || []).forEach((f) => fillPoly(f.g, 5)); (F.court || []).forEach((f) => fillPoly(f.g, 7));
-(F.path || []).forEach((f) => stroke(f.g, 3, 8)); (F.ribbon || []).forEach((f) => { stroke(f.g, 6.6, 10); stroke(f.g, 6, 9); });
+(F.plaza || []).forEach((f) => fillPoly(f.g, 5)); (D.rest || []).forEach((f) => fillPoly(f.g, 5)); (F.court || []).forEach((f) => fillPoly(f.g, 7));
+if (season === "winter") (F.path || []).forEach((f) => stroke(f.g, 3.5, 12)); (F.path || []).forEach((f) => stroke(f.g, 3, 8)); (F.ribbon || []).forEach((f) => { stroke(f.g, season === "winter" ? 7.6 : 6.6, 10); stroke(f.g, 6, 9); });
 (F.building || []).forEach((f) => fillPoly(f.g, 11));
 
 // ---- Software rasterizer ----
@@ -125,18 +131,22 @@ function render(file, cam, W, H) {
   g.traverse((o) => {
     if (!o.isMesh) return;
     const c = o.material.color, col = [c.r * 255, c.g * 255, c.b * 255].map((x) => Math.pow(x / 255, 1 / 2.2) * 255);
-    const pos = o.geometry.attributes.position, idx = o.geometry.index, n = o.isInstancedMesh ? o.count : 1;
+    const pos = o.geometry.attributes.position, idx = o.geometry.index, n = o.isInstancedMesh ? o.count : 1, vc = o.geometry.attributes.color;
+    const gam = (r, gg, b) => [r, gg, b].map((x) => Math.pow(x, 1 / 2.2) * 255), ic = new THREE.Color();
     const isGround = o.name.endsWith("-ground");
     for (let s = 0; s < n; s++) {
       if (o.isInstancedMesh) { o.getMatrixAt(s, m); m.premultiply(o.matrixWorld); } else m.copy(o.matrixWorld);
       const cnt = idx ? idx.count : pos.count;
       for (let t = 0; t < cnt; t += 3) {
         for (let r = 0; r < 3; r++) v[r].fromBufferAttribute(pos, idx ? idx.getX(t + r) : t + r).applyMatrix4(m);
-        drawTri(v[0].clone(), v[1].clone(), v[2].clone(), col, isGround);
+        let cc = col;
+        if (vc) { const k0 = idx ? idx.getX(t) : t; cc = gam(vc.getX(k0) * c.r, vc.getY(k0) * c.g, vc.getZ(k0) * c.b); }
+        else if (o.instanceColor) { o.getColorAt(s, ic); cc = gam(ic.r * c.r, ic.g * c.g, ic.b * c.b); }
+        drawTri(v[0].clone(), v[1].clone(), v[2].clone(), cc, isGround);
       }
     }
   });
-  fs.writeFileSync(path.join(STILLS, file), png(W, H, img));
+  fs.writeFileSync(path.join(STILLS, file.replace(".png", SUF + ".png")), png(W, H, img));
   console.log("wrote", file);
 }
 function png(W, H, rgb) {
@@ -153,9 +163,13 @@ const VIEWS = JSON.parse(process.env.VIEWS || "null") || [
   ["02-street-columbus-randolph.png", [-118, 1.7, -215], [0, 4, -110], 55],
   ["03-street-monroe-lsd.png", [200, 1.7, 205], [80, 4, 60], 55],
   ["04-detail-climbing-wall-fieldhouse.png", [70, 30, -40], [25, 3, -125], 45],
+  ["05-climbing-wall-from-ribbon.png", [-3, 4.4, -102], [-28, 7, -88], 60],
+  ["06-rest-area-north.png", [22, 3.6, -128], [13, 2.8, -147], 60],
+  ["07-rest-area-south.png", [34, 3.8, -66], [14, 2.9, -69], 60],
 ];
 for (const [file, p, l, fov] of VIEWS) {
   const W = 1400, H = 900, cam = new THREE.PerspectiveCamera(fov, W / H, 0.5, 3000);
   cam.position.set(...p); cam.lookAt(...l); cam.updateMatrixWorld(); cam.updateProjectionMatrix();
   render(file, cam, W, H);
+}
 }

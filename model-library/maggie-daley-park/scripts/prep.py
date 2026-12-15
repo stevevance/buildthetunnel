@@ -175,6 +175,54 @@ if "--emit" in sys.argv:
             "f": F, "trees": T}
     # tall-object clusters (DSM - DTM > 2.5 m, away from OSM trees): [x0, x1, z0, z1, top, base, cells], above grade
     data["clusters"] = data_cl
+
+    # ---- The climbing wall (OSM "Climbing Park", relation 5813084) and the rest areas beside the skating ribbon ----
+    # data/osm-rinks.json: relations 5514581 (the ice rink: the ribbon's outer and inner edges) and 5813084, from
+    # data/osm-rinks.ql. A second 2 m LiDAR grid (lidar-wall2.csv) covers the climbing park south of lidar-wall.csv.
+    rk = json.load(open(os.path.join(DATA, "osm-rinks.json")))["elements"]
+    rel = {e["id"]: e for e in rk}
+    mem = lambda r, role: [[loc(p) for p in m["geometry"]] for m in rel[r]["members"] if m["role"] == role]
+    CLIMB = [g[:-1] if g[0] == g[-1] else g for g in mem(5813084, "outer")]
+    RINK = mem(5514581, "outer")[0]
+    wall2 = fine("lidar-wall2.csv", -44, 52, -96, -72)
+    cells = {}
+    for r in FW["wall"] + wall2:
+        if r[2] is None or r[3] is None: continue
+        if not any(inside((r[0], r[1]), g) or any(inside((r[0] + dx, r[1] + dz), g) for dx, dz in ((2, 0), (-2, 0), (0, 2), (0, -2))) for g in CLIMB): continue
+        if r[3] - r[2] < 3 or min(((r[0] - a) ** 2 + (r[1] - b) ** 2) for a, b in tset) <= 9: continue
+        cells[(r[0], r[1])] = [r[0], r[1], round(r[3] - Y0, 1), round(r[2] - Y0, 1)]
+    hs2 = sorted(c[2] - c[3] for c in cells.values())
+    print("climbing cells", len(cells), "height above ground q50/q90/max", [round(hs2[int(len(hs2) * q)], 1) for q in (0.5, 0.9)], round(hs2[-1], 1))
+    # rest areas: where OSM's connector footways (north 1278682511, south 1278682510) meet the rink's outer edge, a
+    # paved pad along that edge 22 m long and 5 m deep (assumed), benches every 3 m along its back facing the ice
+    ring = RINK[:-1] if RINK[0] == RINK[-1] else RINK
+    dense = []
+    for i in range(len(ring)):
+        (x1, z1), (x2, z2) = ring[i], ring[(i + 1) % len(ring)]
+        n = max(1, int(math.hypot(x2 - x1, z2 - z1) / 0.5))
+        dense += [(x1 + (x2 - x1) * k / n, z1 + (z2 - z1) * k / n) for k in range(n)]
+    REST = []
+    for wid, name in ((1278682511, "north"), (1278682510, "south")):
+        w = els[("way", wid)]; g = wl(w)
+        end = min(g, key=lambda p: min((p[0] - a) ** 2 + (p[1] - b) ** 2 for a, b in dense))
+        k0 = min(range(len(dense)), key=lambda k: (dense[k][0] - end[0]) ** 2 + (dense[k][1] - end[1]) ** 2)
+        arc = [dense[(k0 + k) % len(dense)] for k in range(-22, 23, 2)]   # +-11 m at 0.5 m a step
+        def out(k):
+            a, b = arc[max(k - 1, 0)], arc[min(k + 1, len(arc) - 1)]
+            tx, tz = b[0] - a[0], b[1] - a[1]; L = math.hypot(tx, tz); nx, nz = -tz / L, tx / L
+            p = arc[k]
+            return (nx, nz) if not inside((p[0] + nx, p[1] + nz), ring) else (-nx, -nz)
+        N = [out(k) for k in range(len(arc))]
+        back = [(p[0] + n[0] * 5, p[1] + n[1] * 5) for p, n in zip(arc, N)]
+        poly = [list(map(lambda v: round(v, 1), p)) for p in arc + back[::-1]]
+        benches = []
+        for k in range(1, len(arc) - 1, 3):
+            p, n = arc[k], N[k]
+            benches.append([round(p[0] + n[0] * 4.2, 1), round(p[1] + n[1] * 4.2, 1), round(math.atan2(-n[0], -n[1]), 2)])
+        REST.append({"n": name, "way": wid, "g": poly, "benches": benches})
+        print("rest", name, "at", [round(v, 1) for v in end], "benches", len(benches))
+    data["climb"] = {"outlines": [simp(g) for g in CLIMB], "cells": sorted(cells.values())}
+    data["rest"] = REST
     path = os.path.join(MODEL, "maggie-daley-park.js")
     src = open(path).read()
     a = src.index("// <data>"); b = src.index("// </data>")
