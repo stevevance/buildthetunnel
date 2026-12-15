@@ -3,8 +3,9 @@
 // the film's viaduct pulled out as assets/chicago-halsted-viaducts.js: d, x, y, z, tangent x and z, every metre.
 //   node model-library/chicago-halsted-station/scripts/standalone-probe-viaduct.mjs > model-library/chicago-halsted-station/data/standalone-probe-viaduct.json
 import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { fileURLToPath } from "node:url";
-import puppeteer from "puppeteer-core";
+import { createRequire } from "node:module";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");   // the film folder
+const puppeteer = createRequire(path.join(ROOT, "tools/x.js"))("puppeteer-core");   // the film's (there's no node_modules here)
 const server = http.createServer((req, res) => {
   const file = path.join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname));
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; return res.end(); }

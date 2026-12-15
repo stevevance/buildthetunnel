@@ -1,6 +1,7 @@
-// Export the film's shareable pieces as glTF binary (.glb) files, with a preview PNG of each, into exports/:
+// Export the film's shareable pieces as glTF binary (.glb) files, with a preview PNG of each, into exports/ (a model that
+// has moved to model-library/<slug>/ gets its GLB in that folder and its PNG in its stills/, e.g. crosstowner-train):
 //   node tools/export-models.mjs [crosstowner-train] [flirt-powerpack] [ballys-chicago] [obama-center]
-// Each is built by its own module (assets/crosstowner-train.js, assets/flirt-powerpack.js, assets/ballys-chicago.js, assets/obama-center.js) in headless Chrome (they
+// Each is built by its own module (model-library/crosstowner-train/crosstowner-train.js, assets/flirt-powerpack.js, assets/ballys-chicago.js, assets/obama-center.js) in headless Chrome (they
 // paint their textures on <canvas>), then written out by three.js's GLTFExporter.
 import fs from "node:fs";
 import http from "node:http";

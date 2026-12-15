@@ -296,7 +296,7 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
   // diagonal panels (vertex colours), with holds (one InstancedMesh) and geodesic igloo domes at the west tower's base
   const holds = [], domes = [], towers = [];
   {
-    const cells = D.climb.cells, key = (x, z) => x + "," + z, at = new Map(cells.map((c) => [key(c[0], c[1]), c]));
+    const cells = D.climb?.cells || [], key = (x, z) => x + "," + z, at = new Map(cells.map((c) => [key(c[0], c[1]), c]));
     const seen = new Set(), comps = [];
     for (const c of cells) {
       if (seen.has(key(c[0], c[1]))) continue;
@@ -310,7 +310,7 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
       }
       comps.push(comp);
     }
-    // the cells joined across gaps of up to 4 m; each group cut into 10 m tiles, one flat-topped block each (3 or more
+    // the cells joined across gaps of up to 4 m; each group cut into 12 m slabs, one flat-topped block each (3 or more
     // cells, or 2 when 8 m or more tall), so that neighbouring blocks overlap and read as one mass
     const parts = [];
     comps.forEach((comp, ci) => {
@@ -392,13 +392,13 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
       return Math.hypot(x - bx - dx * f, z - bz - dz * f) > 2.3;
     }));
     const cand = [];
-    for (let i = -30; i <= 30; i++) for (let j = -30; j <= 30; j++) {
+    if (big) for (let i = -30; i <= 30; i++) for (let j = -30; j <= 30; j++) {
       const x = big.cx + i * 0.5, z = big.cz + j * 0.5, d = dRib(x, z);
-      if (d >= 5.3 && d < 7.2 && clear(x, z) && inRing(x, z, D.park)) cand.push([x, z, Math.hypot(x - big.cx, z - big.cz)]);
+      if (d >= 5.3 && d < 7.2 && clear(x, z) && inRing(x, z, D.park) && inRing(x, z, ribbon)) cand.push([x, z, Math.hypot(x - big.cx, z - big.cz)]);
     }
     cand.sort((a, b) => a[2] - b[2]);
     if (cand.length) domes.push(cand[0]);
-    while (domes.length < 3) {
+    while (domes.length && domes.length < 3) {
       const nx = cand.filter((c) => domes.every((d) => Math.hypot(d[0] - c[0], d[1] - c[1]) >= 3.8) && domes.some((d) => Math.hypot(d[0] - c[0], d[1] - c[1]) < 4.8));
       if (!nx.length) break;
       domes.push(nx[0]);
@@ -408,7 +408,9 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
     // others' over the nearest stretch of the ribbon
     const big0 = towers.reduce((a, b) => (b.h > a.h ? b : a), towers[0]);
     const faceDir = (ci, mx, mz) => {
-      const [tx, tz] = ci === big0.ci && domes.length ? [domes.reduce((a, d) => a + d[0], 0) / domes.length, domes.reduce((a, d) => a + d[1], 0) / domes.length] : nearRib(mx, mz);
+      const t = ci === big0.ci && domes.length ? [domes.reduce((a, d) => a + d[0], 0) / domes.length, domes.reduce((a, d) => a + d[1], 0) / domes.length] : nearRib(mx, mz);
+      if (!t) return [0, 1];   // no ribbon to face: south
+      const [tx, tz] = t;
       const L = Math.hypot(tx - mx, tz - mz) || 1;
       return [(tx - mx) / L, (tz - mz) / L];
     };
@@ -544,7 +546,7 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
     inst(hg, hm, holds, "maggie-daley-park-climbing-holds", (ob, [x, y, z, h], i) => { ob.position.set(x, y, z); ob.rotation.set(h * 6, hash(i) * 6, 0); ob.scale.set(1, 1, 1); });
     const hi = group.getObjectByName("maggie-daley-park-climbing-holds");
     if (hi) holds.forEach(([, , , h], i) => hi.setColorAt(i, HC[Math.floor(h * HC.length)]));
-    // a geodesic hemisphere: the twice-split icosahedron's upper half, flat-shaded
+    // a geodesic hemisphere: the once-split icosahedron's upper half, flat-shaded
     const dg = new THREE.IcosahedronGeometry(1, 1), dp = dg.attributes.position;
     for (let i = 0; i < dp.count; i++) dp.setY(i, Math.max(dp.getY(i), 0));
     dg.computeVertexNormals();

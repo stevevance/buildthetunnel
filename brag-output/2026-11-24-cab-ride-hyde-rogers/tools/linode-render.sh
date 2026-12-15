@@ -75,8 +75,11 @@ echo "Installing Node 22, ffmpeg and Chrome..."
   curl -fsSLo /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
   apt-get install -y -q nodejs ffmpeg rsync /tmp/chrome.deb >>/tmp/apt.log 2>&1'
 
+# --copy-unsafe-links: the film reaches the repo's model-library/ (and a model or two in assets/) through links that point
+# outside this folder; the server gets them as real files (none of model-library's private/, stills or GLBs)
+# (macOS's openrsync then follows node_modules, a link too, past a plain --exclude: hence node_modules/***)
 echo "Copying the project..."
-rsync -az -e "${SSH[*]}" --exclude node_modules --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git \
+rsync -az -e "${SSH[*]}" --copy-unsafe-links --exclude 'model-library/*/private' --exclude 'model-library/*/stills' --exclude 'model-library/*/*.glb' --exclude node_modules --exclude 'node_modules/***' --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git \
   --exclude .linode-token "$HERE"/ root@"$IP":/root/cab/
 "${SSH[@]}" root@"$IP" 'cd /root/cab && npm install --no-audit --no-fund >/dev/null 2>&1'
 
