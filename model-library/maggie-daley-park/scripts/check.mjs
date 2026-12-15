@@ -1,19 +1,24 @@
-// node refs/maggie-daley-park/check.mjs <project root> <out dir>
-// No Chrome on the models droplet, so this builds assets/maggie-daley-park.js in Node, counts it, exports the GLB (no
+// node model-library/maggie-daley-park/scripts/check.mjs [out dir]
+// The out dir defaults to the model's folder (the GLB and JSON there, the stills in stills/). three.js comes from the
+// cab-ride film's assets/vendor (set FILM to use another film folder).
+// No Chrome on the models droplet, so this builds maggie-daley-park.js in Node, counts it, exports the GLB (no
 // canvas, so the ground is untextured in the GLB built here; the map's build paints it), loads it back, writes the JSON
 // sidecar, and renders the stills with a small z-buffered software rasterizer (flat shading, the ground coloured from
 // the same plan the module paints).
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
-const [ROOT, OUT] = process.argv.slice(2);
-fs.mkdirSync(OUT, { recursive: true });
+import { fileURLToPath } from "node:url";
+const MODEL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const ROOT = process.env.FILM || path.resolve(MODEL, "../../brag-output/2026-11-24-cab-ride-hyde-rogers");
+const OUT = path.resolve(process.argv[2] || MODEL), STILLS = path.join(OUT, "stills");
+fs.mkdirSync(STILLS, { recursive: true });
 globalThis.FileReader = class { readAsArrayBuffer(b) { b.arrayBuffer().then((r) => { this.result = r; this.onloadend?.(); this.onload?.({ target: this }); }); } readAsDataURL(b) { b.arrayBuffer().then((r) => { this.result = "data:application/octet-stream;base64," + Buffer.from(r).toString("base64"); this.onloadend?.(); }); } };
 const THREE = await import(path.join(ROOT, "assets/vendor/three.module.js"));
 const { GLTFExporter } = await import(path.join(ROOT, "assets/vendor/addons/GLTFExporter.js"));
 const { GLTFLoader } = await import(path.join(ROOT, "assets/vendor/addons/GLTFLoader.js"));
-const mod = await import(path.join(ROOT, "assets/maggie-daley-park.js"));
-const src = fs.readFileSync(path.join(ROOT, "assets/maggie-daley-park.js"), "utf8");
+const mod = await import(path.join(MODEL, "maggie-daley-park.js"));
+const src = fs.readFileSync(path.join(MODEL, "maggie-daley-park.js"), "utf8");
 const D = JSON.parse(src.match(/const D = (\{.*\});\n/)[1]);
 
 const t0 = performance.now();
@@ -28,7 +33,7 @@ fs.writeFileSync(path.join(OUT, "maggie-daley-park.glb"), Buffer.from(buf));
 const back = await new Promise((res, rej) => new GLTFLoader().parse(buf, "", res, rej));
 const loaded = count(back.scene);
 const side = {
-  model: "maggie-daley-park", module: "assets/maggie-daley-park.js", builder: "buildMaggieDaleyPark",
+  model: "maggie-daley-park", module: "model-library/maggie-daley-park/maggie-daley-park.js", builder: "buildMaggieDaleyPark",
   origin: mod.MAGGIE_DALEY_PARK_CENTRE, bbox: mod.MAGGIE_DALEY_PARK_BBOX, groundElevationNAVD88_m: D.y0,
   axes: "x east, y up, z south; metres; y = 0 is street grade", counts: built, ownCounts: g.userData.counts, loadedBack: loaded,
   buildMs: Math.round(ms), box: { min: box.min.toArray().map((v) => +v.toFixed(2)), max: box.max.toArray().map((v) => +v.toFixed(2)) },
@@ -131,7 +136,7 @@ function render(file, cam, W, H) {
       }
     }
   });
-  fs.writeFileSync(path.join(OUT, file), png(W, H, img));
+  fs.writeFileSync(path.join(STILLS, file), png(W, H, img));
   console.log("wrote", file);
 }
 function png(W, H, rgb) {

@@ -1,4 +1,4 @@
-# python3 -I refs/maggie-daley-park/osm-summary.py <osm.json>: one line per OSM way/relation (id, tags, size, centre in
+# python3 -I model-library/maggie-daley-park/scripts/osm-summary.py <osm.json>: one line per OSM way/relation (id, tags, size, centre in
 # local metres about -87.6195, 41.8826), and a count of trees. For reading what OSM has in the park.
 import json, math, sys
 LON0, LAT0 = -87.6195, 41.8826

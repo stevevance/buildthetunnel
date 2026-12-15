@@ -1,4 +1,4 @@
-# python3 -I refs/maggie-daley-park/lidar-grid.py <out.csv> [step_m]
+# python3 -I model-library/maggie-daley-park/scripts/lidar-grid.py <out.csv, e.g. data/lidar-grid.csv> [step_m]
 # Samples the 2022 Cook County LiDAR (ISGS DTM and DSM image services) on a regular grid over Maggie Daley Park,
 # local metres about the park centre (-87.6195, 41.8826): x east, z south. Writes x,z,lon,lat,dtm_m,dsm_m.
 import json, math, sys, urllib.parse, urllib.request

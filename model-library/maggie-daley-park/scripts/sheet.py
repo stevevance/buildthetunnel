@@ -1,4 +1,4 @@
-# python3 -I refs/maggie-daley-park/sheet.py <dir> <out.png>: a 2x2 contact sheet, 1400 px wide, of the stills 01-04
+# python3 -I model-library/maggie-daley-park/scripts/sheet.py <dir, e.g. stills/> <out.png>: a 2x2 contact sheet, 1400 px wide, of the stills 01-04
 import glob, os, sys
 from PIL import Image
 fs = sorted(glob.glob(os.path.join(sys.argv[1], "0[1-4]-*.png")))[:4]

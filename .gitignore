@@ -88,3 +88,8 @@ analysis/vs_driving/work/
 analysis/data/lodes/
 # built artifact page (analysis/arlington_heights_x3/build.mjs)
 analysis/arlington_heights_x3/arlington-heights-x3.html
+
+# model-library/: each model's exported GLB and stills are generated (scripts/check.mjs or the film's tools) and stay
+# local, like the films' previews/ and exports/; private/ is already ignored above
+model-library/*/*.glb
+model-library/*/stills/
