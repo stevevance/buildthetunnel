@@ -14,7 +14,7 @@
 # The droplet bills while it exists: this destroys it at the end, and on any error (see the trap).
 #
 # Progress: everything is written, timestamped, to <output>.log beside the video as it happens (the render's own
-# "frame k / n (… frames/s, about … min left)" lines every 150 frames), and on the droplet to /root/cab/render.log.
+# "frame k / n (… frames/s, about … min left)" lines every 150 frames), and on the droplet to /root/btt/brag-output/<film>/render.log.
 #   tail -f <output>.log                     # follow it
 set -euo pipefail
 OUT=${1:?usage: tools/droplet-render.sh <output.mp4> [size] [region]}
@@ -23,6 +23,8 @@ REGION=${3:-tor1}
 KEY=${SSH_KEY_ID:-56210768}                 # SV-MacBook-Air-ed25519 (~/.ssh/id_ed25519)
 NAME=cab-render-$(date +%s)
 HERE=$(cd "$(dirname "$0")/.." && pwd)
+REPO=$(cd "$HERE/../.." && pwd)                   # the repo: the film reaches its model-library/ through a link
+R=/root/btt/brag-output/$(basename "$HERE")      # the film on the server, in the repo's layout
 SSH=(ssh -o StrictHostKeyChecking=accept-new -o BatchMode=yes -o ConnectTimeout=10)
 LOG="$HERE/${OUT%.mp4}.log"
 STARTED=$(date +%s)
@@ -53,18 +55,20 @@ echo "Installing Node 22, ffmpeg and Chrome..."
   curl -fsSLo /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
   apt-get install -y -q nodejs ffmpeg /tmp/chrome.deb >/tmp/apt.log 2>&1'
 
-# --copy-unsafe-links: the film reaches the repo's model-library/ (and a model or two in assets/) through links that point
-# outside this folder; the server gets them as real files (none of model-library's private/, stills or GLBs)
-# (macOS's openrsync then follows node_modules, a link too, past a plain --exclude: hence node_modules/***)
+# The repo's layout on the server: the film in /root/btt/brag-output/<film>, the model library beside it in
+# /root/btt/model-library, and links copied as links, so the film's model-library link resolves there as it does here
 echo "Copying the project..."
-rsync -az -e "${SSH[*]}" --copy-unsafe-links --exclude 'model-library/*/private' --exclude 'model-library/*/stills' --exclude 'model-library/*/*.glb' --exclude node_modules --exclude 'node_modules/***' --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git --exclude .linode-token \
-  "$HERE"/ root@"$IP":/root/cab/
-"${SSH[@]}" root@"$IP" 'cd /root/cab && npm install --no-audit --no-fund >/dev/null 2>&1'
+"${SSH[@]}" root@"$IP" "mkdir -p $R /root/btt/model-library"
+rsync -az -e "${SSH[*]}" --exclude private --exclude stills --exclude refs --exclude '*.glb' \
+  "$REPO"/model-library/ root@"$IP":/root/btt/model-library/
+rsync -az -e "${SSH[*]}" --exclude node_modules --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git --exclude .linode-token \
+  "$HERE"/ root@"$IP":"$R"/
+"${SSH[@]}" root@"$IP" "cd $R && npm install --no-audit --no-fund >/dev/null 2>&1"
 
 echo "Rendering ($(elapsed) in)..."
-"${SSH[@]}" root@"$IP" "set -o pipefail; cd /root/cab && export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json \
+"${SSH[@]}" root@"$IP" "set -o pipefail; cd $R && export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json \
   CHROME=/usr/bin/google-chrome CHROME_ARGS='--no-sandbox --use-angle=gl-egl' && node tools/direct-render.mjs --size ${FRAME:-4k} ${RENDER_ARGS:-} --output '$OUT' 2>&1 | tee render.log"
 
 echo "Copying $OUT back..."
-rsync -az -e "${SSH[*]}" root@"$IP":/root/cab/"$OUT" "$HERE"/"$OUT"
+rsync -az -e "${SSH[*]}" root@"$IP":"$R"/"$OUT" "$HERE"/"$OUT"
 echo "Done in $(elapsed): $HERE/$OUT"

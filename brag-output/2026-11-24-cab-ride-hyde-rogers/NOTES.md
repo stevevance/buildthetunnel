@@ -1748,7 +1748,7 @@ Steven, watching the tour: "are there really 3 elevators? usually cta would put 
 
 ### Maggie Daley Park (Development Map, standalone), 2026-12-13
 
-Moved 2026-12-14 to `model-library/maggie-daley-park/` (module, data, scripts, GLB, stills, notes and sources); `assets/maggie-daley-park.js` is a symlink to it.
+Moved 2026-12-14 to `model-library/maggie-daley-park/` (module, data, scripts, GLB, stills, notes and sources); `assets/maggie-daley-park.js` was a symlink to it until 2026-12-15 (now load `model-library/maggie-daley-park/maggie-daley-park.js`).
 
 - `assets/maggie-daley-park.js`: `buildMaggieDaleyPark`, `MAGGIE_DALEY_PARK_CENTRE`, `MAGGIE_DALEY_PARK_BBOX`,
   `maggieDaleyParkSite`, `maggieDaleyParkBuildingFootprints` (29 OSM footprints). Option `trees` (default true).

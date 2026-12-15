@@ -21,6 +21,8 @@ OUT=${1:?usage: tools/linode-render.sh <output.mp4> [type] [region]}
 TYPE=${2:-g2-gpu-rtx4000a1-m}
 REGION=${3:-us-ord}
 HERE=$(cd "$(dirname "$0")/.." && pwd)
+REPO=$(cd "$HERE/../.." && pwd)                   # the repo: the film reaches its model-library/ through a link
+R=/root/btt/brag-output/$(basename "$HERE")      # the film on the server, in the repo's layout
 TOKEN=$(tr -d ' \n\r\t' < "$HERE/.linode-token")
 PUBKEY=$(cat ~/.ssh/id_ed25519.pub)
 NAME=cab-render-$(date +%s)
@@ -75,18 +77,20 @@ echo "Installing Node 22, ffmpeg and Chrome..."
   curl -fsSLo /tmp/chrome.deb https://dl.google.com/linux/direct/google-chrome-stable_current_amd64.deb
   apt-get install -y -q nodejs ffmpeg rsync /tmp/chrome.deb >>/tmp/apt.log 2>&1'
 
-# --copy-unsafe-links: the film reaches the repo's model-library/ (and a model or two in assets/) through links that point
-# outside this folder; the server gets them as real files (none of model-library's private/, stills or GLBs)
-# (macOS's openrsync then follows node_modules, a link too, past a plain --exclude: hence node_modules/***)
+# The repo's layout on the server: the film in /root/btt/brag-output/<film>, the model library beside it in
+# /root/btt/model-library, and links copied as links, so the film's model-library link resolves there as it does here
 echo "Copying the project..."
-rsync -az -e "${SSH[*]}" --copy-unsafe-links --exclude 'model-library/*/private' --exclude 'model-library/*/stills' --exclude 'model-library/*/*.glb' --exclude node_modules --exclude 'node_modules/***' --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git \
-  --exclude .linode-token "$HERE"/ root@"$IP":/root/cab/
-"${SSH[@]}" root@"$IP" 'cd /root/cab && npm install --no-audit --no-fund >/dev/null 2>&1'
+"${SSH[@]}" root@"$IP" "mkdir -p $R /root/btt/model-library"
+rsync -az -e "${SSH[*]}" --exclude private --exclude stills --exclude refs --exclude '*.glb' \
+  "$REPO"/model-library/ root@"$IP":/root/btt/model-library/
+rsync -az -e "${SSH[*]}" --exclude node_modules --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git --exclude .linode-token \
+  "$HERE"/ root@"$IP":"$R"/
+"${SSH[@]}" root@"$IP" "cd $R && npm install --no-audit --no-fund >/dev/null 2>&1"
 
 echo "Rendering ($(elapsed) in)..."
-"${SSH[@]}" root@"$IP" "set -o pipefail; cd /root/cab && export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json \
+"${SSH[@]}" root@"$IP" "set -o pipefail; cd $R && export __EGL_VENDOR_LIBRARY_FILENAMES=/usr/share/glvnd/egl_vendor.d/10_nvidia.json \
   CHROME=/usr/bin/google-chrome CHROME_ARGS='--no-sandbox --use-angle=gl-egl' && node tools/direct-render.mjs --size ${FRAME:-720} ${RENDER_ARGS:-} --output '$OUT' 2>&1 | tee render.log"
 
 echo "Copying $OUT back..."
-rsync -az -e "${SSH[*]}" root@"$IP":/root/cab/"$OUT" "$HERE"/"$OUT"
+rsync -az -e "${SSH[*]}" root@"$IP":"$R"/"$OUT" "$HERE"/"$OUT"
 echo "Done in $(elapsed): $HERE/$OUT"

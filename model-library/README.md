@@ -44,8 +44,8 @@ A film file may import a moved model at any time.
 
 `_lib/` holds code shared by several models that isn't a model itself (today `people.js`).
 
-`FILM/assets/maggie-daley-park.js` is still a per-model link: another project imports that path. Remove it once
-nothing uses it.
+The film's render scripts (`tools/droplet-render.sh`, `tools/linode-render.sh`) copy the repo's layout to the server,
+this folder beside the film, so the link resolves there too.
 
 Reference images live in each model's `refs/` (openly licensed, listed in its `.md`) or `private/` (the rest).
 
