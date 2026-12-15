@@ -21,7 +21,7 @@
  * channel under the drive to Ogden Slip), DuSable Harbor, Ogden Slip and Lake Michigan, clipped to WATER_BOX (940 x
  * 780 m round the bridge); the land between them at grade (y -0.05, just under the neighbouring models' own ground);
  * concrete bank walls from the water up to the land; and a skirt round the box's edge, so it reads as a cut-out block.
- * The rings are made by refs/lake-shore-drive-bridge/water-ref.py. A still made with it needs model-views.mjs's plain
+ * The rings are made by model-library/lake-shore-drive-bridge/refs/water-ref.py. A still made with it needs model-views.mjs's plain
  * ground lowered under the skirt (--ground -8), or the ground hides the water.
  *
  * MEASURED
@@ -34,7 +34,7 @@
  *     span (+11.8 on the north approach, +11.3 on the south); the east lower-level trail +5.8 (taken as the lower deck
  *     level); all four bridge-house roofs +25.8 (+-0.1); the river -3.53; the river between the pier faces (bare
  *     earth falls to the water) from s = -33.5 to +33.5, a 67 m channel; upper deck edges a = +-15.6 (31.2 m).
- * FROM PHOTOS (HAER IL-54 photos 1 and 4, 1980s; Commons 2009-2022; see refs/lake-shore-drive-bridge/SOURCES.md)
+ * FROM PHOTOS (HAER IL-54 photos 1 and 4, 1980s; Commons 2009-2022; see model-library/lake-shore-drive-bridge/lake-shore-drive-bridge.md)
  *   - Warren trusses with verticals, the upper deck on their top chord and the lower deck on their bottom chord, painted
  *     a dark red-brown; a curved plate-girder soffit under the lower deck, deepest at the piers; buff stone piers that
  *     rise from the water to the upper deck, each with a bridge house at its two outer corners; square towers with
@@ -83,7 +83,7 @@
  *     parapets 1.05 m, lamps every 36 m; no OSM building ways on these structures (only man_made=bridge outlines),
  *     so lakeShoreDriveBridgeBuildingFootprints is unchanged.
  *
- * Sources: refs/lake-shore-drive-bridge/SOURCES.md. Counts (waterY 0, no preview water): 21,740 triangles (1,430
+ * Sources: model-library/lake-shore-drive-bridge/lake-shore-drive-bridge.md. Counts (waterY 0, no preview water): 21,740 triangles (1,430
  * instanced boxes among them), 14 materials, 27 meshes (v1: 7,676 / 12 / 17); group.userData.counts gives them for any
  * build, group.userData.plan the deck plans the site ring (SITE_REF) was made from. The v3 preview water (previewWater:
  * true) adds 538 triangles and 2 materials (water, land): 22,278 / 16 / 29 with waterY -3.53.
@@ -109,7 +109,7 @@ const HOUSES_LL = [
   [[-87.6137878, 41.8880052], [-87.6138012, 41.8879972], [-87.6138279, 41.8879966], [-87.6138399, 41.887997], [-87.6138573, 41.8879965], [-87.6138713, 41.8880061], [-87.6138738, 41.888064], [-87.6138595, 41.8880729], [-87.6138414, 41.8880732], [-87.6138261, 41.8880736], [-87.6137986, 41.8880741], [-87.6137896, 41.8880684], [-87.6137878, 41.8880052]],
 ];
 
-// v3 preview water and land (REF metres, made by refs/lake-shore-drive-bridge/water-ref.py from OSM; see the header).
+// v3 preview water and land (REF metres, made by model-library/lake-shore-drive-bridge/refs/water-ref.py from OSM; see the header).
 // Each ring has its water (or land) on the left of every edge; together they tile WATER_BOX [x0, z0, x1, z1].
 // water: 4 parts, 133 points; land: 2 parts, 135 points; box (-420, -380, 520, 400)
 const WATER_BOX = [-420, -380, 520, 400];
@@ -146,7 +146,7 @@ const OUTLINE = [[W_OUT - 0.6, -END], [E_OUT + 0.6, -END], [E_OUT + 0.6, END], [
 /*
  * These follow OSM's curving ways, so they are laid out in REF metres (x east, z south about REF), not the bridge frame.
  * Each run is a list of stations [x, z, deck top y]: the centreline from OSM, the height from the 2022 LiDAR DSM along
- * it (refs/lake-shore-drive-bridge/lidar-grid-approaches.py, 3 m grid). The first two (or last two) stations of a run
+ * it (model-library/lake-shore-drive-bridge/refs/lidar-grid-approaches.py, 3 m grid). The first two (or last two) stations of a run
  * that meets the bridge sit on the bridge's deck end and 2 m along its axis, so the joint is square to the bridge.
  */
 const HW = 8.4;                                   // half width of a 4-lane carriageway (assumed; LiDAR edges 8-9 m)

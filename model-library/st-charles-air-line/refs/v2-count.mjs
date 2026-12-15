@@ -1,7 +1,7 @@
 // v2: build the module in node (no browser), print triangle and material counts for both leaf states. Writes nothing.
-//   node refs/st-charles-air-line/v2-count.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildStCharlesAirLine, ST_CHARLES_AIR_LINE_CENTRE, stCharlesAirLineSite } from "../../assets/st-charles-air-line.js";
+//   node model-library/st-charles-air-line/refs/v2-count.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildStCharlesAirLine, ST_CHARLES_AIR_LINE_CENTRE, stCharlesAirLineSite } from "../st-charles-air-line.js";
 for (const opts of [{}, { southUp: true, northUp: false }]) {
   const t0 = performance.now();
   const g = buildStCharlesAirLine({ THREE, origin: ST_CHARLES_AIR_LINE_CENTRE, ...opts });

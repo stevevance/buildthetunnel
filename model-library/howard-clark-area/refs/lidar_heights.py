@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Heights of the buildings round Howard/Clark from the 2022 Cook County LiDAR (ISGS DSM and DTM).
-Reads refs/howard-clark-area/osm-corridor.json (OSM footprints from the film's city layer, metres from the station's
+Reads model-library/howard-clark-area/refs/osm-corridor.json (OSM footprints from the film's city layer, metres from the station's
 centre at the film origin's scale), writes heights.json: per building, roof median, roof max, ground, all in metres
 NAVD88, plus the footprint in station-local metres (cos taken at the station's latitude).
-    python3 -I refs/howard-clark-area/lidar_heights.py refs/howard-clark-area
+    python3 -I model-library/howard-clark-area/refs/lidar_heights.py refs/howard-clark-area
 """
 import json, math, sys, urllib.parse, urllib.request
 

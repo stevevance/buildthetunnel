@@ -1,13 +1,13 @@
-// McCormick Place: build assets/mccormick-place.js in Node (no browser on the droplet), count it, draw stills with a small
+// McCormick Place: build model-library/mccormick-place/mccormick-place.js in Node (no browser on the droplet), count it, draw stills with a small
 // software rasterizer (flat shading, sun + sky, z-buffer, 2x supersampled), and write the GLB and its sidecar.
-//   node refs/mccormick-place/views.mjs [--opts JSON] [--glb] <name>=cx,cy,cz@lx,ly,lz[@fov] ...
-// Stills go to previews/mccormick-place/<name>.png (1400 x 800); --glb writes previews/mccormick-place/mccormick-place.glb/.json.
+//   node model-library/mccormick-place/refs/views.mjs [--opts JSON] [--glb] <name>=cx,cy,cz@lx,ly,lz[@fov] ...
+// Stills go to model-library/mccormick-place/stills/<name>.png (1400 x 800); --glb writes model-library/mccormick-place/stills/mccormick-place.glb/.json.
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildMccormickPlace, MCCORMICK_PLACE_CENTRE, MCCORMICK_PLACE_GROUND_NAVD88, mccormickPlaceTracks } from "../../assets/mccormick-place.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildMccormickPlace, MCCORMICK_PLACE_CENTRE, MCCORMICK_PLACE_GROUND_NAVD88, mccormickPlaceTracks } from "../mccormick-place.js";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 const OUT = path.join(ROOT, "previews", "mccormick-place");
@@ -156,7 +156,7 @@ if (sheet && shots.length) {
 
 // ---- the GLB (one node per material: positions and normals) and its sidecar, then read back ----
 if (glb) {
-  const json = { asset: { version: "2.0", generator: "refs/mccormick-place/views.mjs" }, scene: 0, scenes: [{ name: "mccormick-place", nodes: [] }], nodes: [], meshes: [], materials: [], accessors: [], bufferViews: [], buffers: [] };
+  const json = { asset: { version: "2.0", generator: "model-library/mccormick-place/refs/views.mjs" }, scene: 0, scenes: [{ name: "mccormick-place", nodes: [] }], nodes: [], meshes: [], materials: [], accessors: [], bufferViews: [], buffers: [] };
   const bufs = []; let off = 0;
   const addView = (arr, target) => { const b = Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength); bufs.push(b); json.bufferViews.push({ buffer: 0, byteOffset: off, byteLength: b.length, target }); off += b.length; return json.bufferViews.length - 1; };
   for (const m of meshes) {
@@ -184,10 +184,10 @@ if (glb) {
   console.log(`GLB ${(g.length / 1e6).toFixed(2)} MB; read back: ${backTris} triangles, ${back.materials.length} materials (built: ${tris}, ${meshes.length})`);
   fs.writeFileSync(path.join(OUT, "mccormick-place.json"), JSON.stringify({
     name: "McCormick Place convention halls (North, South, West, Lakeside Center, Grand Concourse, Sky Bridge)",
-    module: "assets/mccormick-place.js", builder: "buildMccormickPlace", options: opts,
+    module: "model-library/mccormick-place/mccormick-place.js", builder: "buildMccormickPlace", options: opts,
     origin: MCCORMICK_PLACE_CENTRE, groundNAVD88_m: MCCORMICK_PLACE_GROUND_NAVD88,
     axes: "metres; x east, y up, z south (glTF -z is north); x = (lon - lon0)*111320*cos(lat0), z = (lat0 - lat)*111070",
     bbox: { min: box.min.toArray(), max: box.max.toArray() }, triangles: tris, materials: meshes.length,
-    sources: "OpenStreetMap contributors (ODbL); Cook County 2022 LiDAR (ISGS). See refs/mccormick-place/SOURCES.md",
+    sources: "OpenStreetMap contributors (ODbL); Cook County 2022 LiDAR (ISGS). See model-library/mccormick-place/mccormick-place.md",
   }, null, 1));
 }

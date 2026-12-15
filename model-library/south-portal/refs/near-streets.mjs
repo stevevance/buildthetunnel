@@ -1,5 +1,5 @@
 // List the city layer's named streets (assets/streets-named.js, from OSM) near the south ramp, in film-local metres.
-import streets from "../../assets/streets-named.js";
+import streets from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/streets-named.js";
 const [lon0, lat0] = [-87.620063, 41.863968], kx = 111320 * Math.cos((lat0 * Math.PI) / 180);
 for (const s of streets) {
   const pts = [];

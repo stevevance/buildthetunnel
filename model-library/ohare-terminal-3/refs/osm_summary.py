@@ -1,4 +1,4 @@
-# python3 refs/ohare-terminal-3/osm_summary.py <overpass json> : list terminal/building ways and G/H/K/L gates
+# python3 model-library/ohare-terminal-3/refs/osm_summary.py <overpass json> : list terminal/building ways and G/H/K/L gates
 import json, sys
 from collections import Counter
 d = json.load(open(sys.argv[1]))["elements"]

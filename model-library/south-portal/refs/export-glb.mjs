@@ -1,12 +1,12 @@
-// Export assets/south-portal.js as previews/south-portal/south-portal.glb with its .json sidecar (headless Chrome on Linux).
-//   node refs/south-portal/export-glb.mjs
+// Export model-library/south-portal/south-portal.js as model-library/south-portal/stills/south-portal.glb with its .json sidecar (headless Chrome on Linux).
+//   node model-library/south-portal/refs/export-glb.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const OUT = path.join(ROOT, "previews/south-portal");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
 const server = http.createServer((req, res) => {

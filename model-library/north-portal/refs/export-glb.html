@@ -1,11 +1,11 @@
 <!doctype html><html><body style="margin:0"><canvas id="c" width="1400" height="788"></canvas>
 <script type="module">
 // Exports the north portal (with its ground apron and stand-ins) as a GLB, renders a preview, and loads the GLB back to
-// count it. Driven by refs/north-portal/export-glb.mjs.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
-import { buildNorthPortal, NORTH_PORTAL_CENTRE } from "../../assets/north-portal.js";
+// count it. Driven by model-library/north-portal/refs/export-glb.mjs.
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js";
+import { buildNorthPortal, NORTH_PORTAL_CENTRE } from "../north-portal.js";
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
 const count = (root) => {

@@ -19,7 +19,7 @@
 //
 // Where the numbers come from (film frame metres, x east, z south, from [-87.620063, 41.863968]):
 //   - Measured, Cook County's 2022 LiDAR (ISGS IL_Cook_DSM_2022 / IL_Cook_DTM_2022, US survey feet x 0.3048006096), a
-//     3 m grid over the block (refs/ogilvie-500-west-madison/lidar_grid.py, lidar_grid.csv, lidar_read.py):
+//     3 m grid over the block (model-library/ogilvie-500-west-madison/refs/lidar_grid.py, lidar_grid.csv, lidar_read.py):
 //       street level 180.6 m NAVD88; Madison St's north curb z -2003, Washington St z -2130..-2146, Randolph St
 //       z -2268..-2285, Lake St z -2405..-2428 (the "L" over it at 11-12 m); the block x -1743..-1647 (96 m);
 //       the podium 15 m (its east and west edges); the slab x -1733..-1652, z -2053..-2016, DSM up to 171 m (glass gives
@@ -37,7 +37,7 @@
 //     glazing, the under-deck walls as plain storefronts.
 //   - Not drawn: the concourse's interior, the Clinton St and Canal St entrances' canopies, the pedway, the station's signs,
 //     trains, people, the switches and signals of the throat, the Lake St "L" (the city layer's).
-//   Sources: refs/ogilvie-500-west-madison/SOURCES.md. 5,022 triangles and 16 materials (counted on export).
+//   Sources: model-library/ogilvie-500-west-madison/ogilvie-500-west-madison.md. 5,022 triangles and 16 materials (counted on export).
 //
 //   import { buildOgilvie500WestMadison, ogilvie500WestMadisonSite } from "./ogilvie-500-west-madison.js";
 //   scene.add(buildOgilvie500WestMadison({ THREE, origin: city.origin }));

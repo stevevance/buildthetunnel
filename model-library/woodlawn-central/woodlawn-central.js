@@ -20,7 +20,7 @@
 //   - The church (sub area J, userData.phase = 0, existing: the plan keeps it): OpenStreetMap's footprint (way 183374137) as
 //     5 m wings, and the sanctuary as an octagon with a faceted roof rising to its high point at the north-east.
 //
-// Where the numbers come from (refs/woodlawn-central/SOURCES.md):
+// Where the numbers come from (model-library/woodlawn-central/woodlawn-central.md):
 //   - The sub areas: the PD's sub-area plan (Chicago YIMBY, 2026-01, "site plans for phase one", by Sherwood Design
 //     Engineers), scaled to OpenStreetMap's street centrelines (Kenwood x = -103, Dorchester x = 23-28, Kimbark x = -235,
 //     63rd z = -118, 64th z = 82 in this file's frame; 0.582 m per sheet pixel across, 0.597 down), then snapped to the
@@ -39,7 +39,7 @@
 //   except the 240 ft cap for the tallest, from Chicago YIMBY), all colors, the window-wall bay (4.5 m, three lites), the
 //   fin spacing (0.9 m), the deck's layout, the lobby canopies, the pocket park, the octagon's size and its roof's apex.
 //   Left out: anything outside the PD's sub areas (the streets, their sidewalks and street trees, the 63rd St viaduct and
-//   station, which is assets/station-63rd.js's), the church's parking lot (the city layer's ground), signs, people.
+//   station, which is model-library/station-63rd/station-63rd.js's), the church's parking lot (the city layer's ground), signs, people.
 //
 //   import * as THREE from "three";
 //   import { buildWoodlawnCentral, woodlawnCentralSite } from "./woodlawn-central.js";

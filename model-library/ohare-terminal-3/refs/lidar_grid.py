@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-3/lidar_grid.py <rings.json> <out.csv> [step_m] [service]
+# python3 -I model-library/ohare-terminal-3/refs/lidar_grid.py <rings.json> <out.csv> [step_m] [service]
 # Samples the ISGS 2022 Cook County DSM on a grid inside Terminal 3's OSM footprints, and the DTM on a coarser grid,
 # writes x,z,way,dsm_m,dtm_m (NAVD88 metres; dtm blank where not sampled). service: DSM (default) or DEM2018.
 import json, math, sys, urllib.parse, urllib.request

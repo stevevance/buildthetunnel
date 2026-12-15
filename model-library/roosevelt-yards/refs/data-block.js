@@ -1,4 +1,4 @@
-// ---- data: made by refs/roosevelt-yards/generate-data.py from OpenStreetMap and the 2022 Cook County LiDAR. Coordinates are
+// ---- data: made by model-library/roosevelt-yards/refs/generate-data.py from OpenStreetMap and the 2022 Cook County LiDAR. Coordinates are
 // flat lists of [dLon, dLat] in millionths of a degree from ROOSEVELT_YARDS_CENTRE. ----
 export const ROOSEVELT_YARDS_CENTRE = [-87.6371, 41.866];
 // the tracks: [class (0 main line, 1 Amtrak yard, 2 BNSF/Metra yard), 1 if inside a building, points]

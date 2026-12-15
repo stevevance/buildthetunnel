@@ -14,7 +14,7 @@
  *     the river 3 m below the dock; a 3 m lean-to on the north wall.
  *   - The stacks' centres: OpenStreetMap ways 1483938271 and 1483938272, 15.8 m apart, which the LiDAR confirms.
  *   - The river wall: OpenStreetMap way 1325476088 (man_made=quay), 3.8 m east of the east wall.
- * From photos (refs/union-station-power-plant/SOURCES.md): the lighter base and belt course; the strips of windows, nine in
+ * From photos (model-library/union-station-power-plant/union-station-power-plant.md): the lighter base and belt course; the strips of windows, nine in
  *   three threes on the long (east and west) walls and six in three pairs on the south wall, each under a stone block; the
  *   set-back attic above the coping; black banded stacks with almost no taper; two black flues on the north wall and a
  *   thin rust-coloured one on the west wall, all rising past the roof.
@@ -24,7 +24,7 @@
  * Left out: the "301 TAYLOR" letters on the south attic, the insulated steam pipe and its bridge to the yard, the yard's
  *   electrical gear, and the low growth along the river north of the building (LiDAR 3-7 m; not identified).
  *
- * Sources: refs/union-station-power-plant/SOURCES.md. Generator scripts: refs/union-station-power-plant/lidar-grid.py.
+ * Sources: model-library/union-station-power-plant/union-station-power-plant.md. Generator scripts: model-library/union-station-power-plant/refs/lidar-grid.py.
  * Counts: 9,728 triangles, 14 materials (10 merged meshes, 5 instanced); builds in about 12 ms.
  *
  * Coordinates are local metres, y up: x = (lon - lon0) * 111320 * cos(lat0), z = (lat0 - lat) * 111070. The model has

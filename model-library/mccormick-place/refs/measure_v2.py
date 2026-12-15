@@ -10,7 +10,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 C = (-87.6155, 41.8524); KX = 111320 * math.cos(math.radians(C[1])); KZ = 111070; G = 181.1; FT = 0.3048006096
 dsm = grab("IL_Cook_DSM_2022"); e = extent("IL_Cook_DSM_2022")
 dlon, dlat = (e["xmax"] - e["xmin"]) / NX, (e["ymax"] - e["ymin"]) / NY
-js = open(os.path.join(HERE, "..", "..", "assets", "mccormick-place.js")).read()
+js = open(os.path.join(HERE, "..", "..", "..", "brag-output", "2026-11-24-cab-ride-hyde-rogers", "model-library", "mccormick-place", "mccormick-place.js")).read()
 def ring(name):
     m = re.search(r"\b" + name + r": \[([-0-9.,]+)\]", js); a = [float(v) for v in m.group(1).split(",")]
     return list(zip(a[0::2], a[1::2]))

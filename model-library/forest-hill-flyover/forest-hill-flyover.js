@@ -7,7 +7,7 @@
  *
  * NOTE: the flyover carries CSX (freight), not Metra. Metra SWS stays at grade underneath (CREATE, Benesch, and
  * OpenStreetMap all agree). Modeled between 79th St (south) and the joint with GS19 (north): the line z = -742.5
- * (lat 41.764235), 46 m south of the 71st St bridge, where assets/gs19-71st-street.js takes over with the same
+ * (lat 41.764235), 46 m south of the 71st St bridge, where model-library/gs19-71st-street/gs19-71st-street.js takes over with the same
  * centreline, track spacing, top of rail, walls and materials. Both models run 2 m past that line (here to z = -744.5),
  * so the map's placement of each at its own centre (about 1 m apart there) leaves no gap; the overlap is all the same
  * level geometry and materials, so it doesn't show. The 79th St bridge is not modeled.
@@ -31,7 +31,7 @@
  *     and about 0.9% to +5.3 m at the north end, level for its last 60 m; smoothed. The ends are relative to the
  *     local ground there, as the map is flat: +5.3 m over 71st St's grade (184.0 m NAVD88) is 189.3 m NAVD88, GS19's
  *     top of rail over 71st St (it raises CSX about 3.9 m over the old crossing, 185.4 m, and lowers 71st St; the
- *     earlier +3.5 m guess was raised on 2026-12-03 to meet GS19; see assets/gs19-71st-street.js).
+ *     earlier +3.5 m guess was raised on 2026-12-03 to meet GS19; see model-library/gs19-71st-street/gs19-71st-street.js).
  *   - The two connection tracks (Metra SWS and CSX to the BRC) cross 71st St on GS19's bridge (OSM: bridge=yes,
  *     layer 1), so over their last 485 m they climb from the ground to +5.3 m on their own walled fill (inferred).
  *   - Spans: one 48 m span over the junction on two solid wall piers; about 26-28 m spans elsewhere on two-column
@@ -41,7 +41,7 @@
  *   - Rails 0.16 m, wood ties 2.6 m every 0.75 m; colours (painted grey steel, as in the Benesch aerial).
  *   - Bents shifted where a ground track would hit a column; riprap under the viaduct (Eric's photo).
  *
- * Sources: refs/forest-hill-flyover/SOURCES.md. 122,506 triangles (instanced ties included), 12 materials, no textures.
+ * Sources: model-library/forest-hill-flyover/forest-hill-flyover.md. 122,506 triangles (instanced ties included), 12 materials, no textures.
  */
 export const FOREST_HILL_FLYOVER_CENTRE = [-87.67855, 41.75755];
 // [west, south, east, north] covering the whole model

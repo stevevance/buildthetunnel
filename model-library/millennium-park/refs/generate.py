@@ -1,4 +1,4 @@
-# python3 -I generate.py <project root>: builds assets/millennium-park.js from refs/millennium-park/module.template.js
+# python3 -I generate.py <project root>: builds model-library/millennium-park/millennium-park.js from model-library/millennium-park/refs/module.template.js
 # and the measured data: OSM (osm-local.json, local metres about MILLENNIUM_PARK_CENTRE) and the 2022 Cook County
 # LiDAR grid (lidar-grid.csv, 4 m). Writes the data as one JSON block in place of /*DATA*/ and prints what it measured.
 import sys, os, json, csv, math, base64, struct, statistics
@@ -102,6 +102,6 @@ out["boardwalk"] = R(W["235492396"]["pts"])
 hs = [t[2] for t in T if t[2]]; log.append(f"trees {len(T)}, LiDAR heights for {len(hs)}: median {statistics.median(hs):.1f} max {max(hs):.1f}")
 data = json.dumps(out, separators=(",", ":"))
 tpl = open(os.path.join(D, "module.template.js")).read()
-open(os.path.join(ROOT, "assets/millennium-park.js"), "w").write(tpl.replace("/*DATA*/", data))
+open(os.path.join(ROOT, "model-library/millennium-park/millennium-park.js"), "w").write(tpl.replace("/*DATA*/", data))
 open(os.path.join(D, "measured.txt"), "w").write("\n".join(log) + "\n")
 print("\n".join(log))

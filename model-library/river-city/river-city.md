@@ -1,3 +1,23 @@
+- **River City** (`model-library/river-city/river-city.js`, 2026-12-04, tier L): Goldberg's 1986 S-shaped block at 800 S Wells, for the
+  planned aerial shot over the Clinton-Roosevelt river crossing (t about 136-150 s). Two curved slabs of rounded silo bays
+  (one round-cornered window per bay per floor) either side of the skylit River Road atrium, stepping 9 to 14 floors as the
+  2022 LiDAR shows them bay by bay, two plain 54 m towers at Polk St, the glazed base on flared columns, the 14 m plinth
+  with its roof park and pavilion, the marina's docks with boats, gardens and the surface lot (`parkingLots`). The S's
+  line is a hand trace refined against the LiDAR (model-library/river-city/refs/spine.py); OSM gives the plinth, docks and gardens.
+  Docks sit at the film's water level (-2.44 m; `waterLevel` option). 10,687 triangles, 14 materials. The site clears
+  city-wide boxes 35026, 38242, 38244, 38245, 38247 (the plinth, pavilion and OSM pieces); The Reed (35044, 147.6 m)
+  and 1010 S Wells (38238/9) stay. Sources: model-library/river-city/river-city.md.
+- **River City v2: the Wells St side** (2026-12-04, tier M): Steven: "river city's wells street elevation doesn't look like
+  this - refine it". The plain banded box is gone from the east side. Now: a rock-faced stone wall of round arches (wide
+  glazed arches every third 28 ft bay, narrow windows between) 2 m in front of the upper storey, a ledge with planters and
+  a railing, a strip of glass, a coved overhang, the park's fascia and railing, sidewalk trees; the north 18 m is a terrace
+  one storey lower (8.6 m, LiDAR) with an oval opening, open to the north on round columns; the park's edge onto it is
+  glazed. From David Wilson's 2004 photos (Commons), a 2014 aerial, Goldberg's east elevation (private) and the LiDAR.
+  Assumed: which bays have wide arches, the south end (no photo), heights between ledge and park. The wall starts at
+  y = 0, so it is 1.6 m taller than the real one (Wells St is 1.6 m above the site's ground). LiDAR "trees" that were the
+  terrace and ledge are dropped (TREES2). 11,886 triangles, 19 materials. API, exports, site and footprints unchanged
+  (the stone wall stands 2 m outside OSM's line). GLB: river-city-v2.glb. Mapillary was allowed but not reachable.
+
 # River City: sources
 
 Everything here is from the allowed list in MODELING.md. Nothing from Google Maps, YoChicago, Nearmap or Mapillary.
@@ -37,7 +57,7 @@ east at the north round the marina's harbour, 9 to 14 storeys, the facade pulled
 | lidar_grid.py | Fetches the 2022 Cook County LiDAR (ISGS `Elevation/IL_Cook_DSM_2022` and `IL_Cook_DTM_2022` image services, exportImage) as 1 m grids (cached in private/) and plots lidar-osm.png |
 | lidar-osm.png, lidar-zoom.png, lidar-hillshade.png | Height above ground with OSM outlines; contoured close-up; hillshade the spine was traced on |
 | spine.py, spine.json | The S's spine, half widths and slab heights, refined against the LiDAR band every ~2.6 m |
-| gen_data.py | Writes the data block in assets/river-city.js (spine, plinth, roof park, pavilion, docks, quay, gardens, lot, trees, site) |
+| gen_data.py | Writes the data block in model-library/river-city/river-city.js (spine, plinth, roof park, pavilion, docks, quay, gardens, lot, trees, site) |
 
 ## The Wells St side (v2, 2026-12-04)
 
@@ -59,4 +79,4 @@ Also looked at, not used: the other 28 Commons files listed in private/commons2.
 library pages (blocked by a bot check, not pursued); LoopNet and Crexi listings (not opened).
 New data: the 1 m LiDAR profiles along the Wells St edge (terrace 8.5-9.0 m from z = -54 to -37, the ledge at 8.5 m at
 x = 64.5, park 14 m south of it; the plinth's real south edge is about z = 32, 4 m north of OSM's, left as OSM has it).
-`export-glb.mjs` exports the GLB (adapted from refs/lake-shore-drive-bridge/export-glb.mjs).
+`export-glb.mjs` exports the GLB (adapted from model-library/lake-shore-drive-bridge/refs/export-glb.mjs).

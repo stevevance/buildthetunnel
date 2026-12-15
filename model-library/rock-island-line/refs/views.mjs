@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // Stills, counts and GLBs of the Rock Island line and its Metra train, and the clearances to the neighbours:
-//   node refs/rock-island-line/views.mjs <out-dir> [--glb]
+//   node model-library/rock-island-line/refs/views.mjs <out-dir> [--glb]
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const outDir = process.argv[2], wantGlb = process.argv.includes("--glb"), FILM = [-87.620063, 41.863968];
 fs.mkdirSync(outDir, { recursive: true });

@@ -1,12 +1,12 @@
-// Export assets/pickens-kane.js as previews/pickens-kane/pickens-kane.glb with its .json sidecar
-// (headless Chrome on Linux).   node refs/pickens-kane/export-glb.mjs
+// Export model-library/pickens-kane/pickens-kane.js as model-library/pickens-kane/stills/pickens-kane.glb with its .json sidecar
+// (headless Chrome on Linux).   node model-library/pickens-kane/refs/export-glb.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const OUT = path.join(ROOT, "previews/pickens-kane");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
 const server = http.createServer((req, res) => {

@@ -33,21 +33,21 @@
 //
 // Where the numbers come from:
 //   - Alignment, lanes and the structure's outline: OpenStreetMap (November 2026, through the Chicago Cityscape CLI;
-//     refs/ohio-feeder/osm-2026-11-27.json): eastbound ways 898010482, 23810482, 1315998481, 1013537658 (the river span,
+//     model-library/ohio-feeder/refs/osm-2026-11-27.json): eastbound ways 898010482, 23810482, 1315998481, 1013537658 (the river span,
 //     bridge=movable), 1315998484, 421091628, 435551676 (lanes=3, destination Ohio Street); westbound 1551242267,
 //     23810480, 1315998483, 1013537660, 1315998482, 639931327, 539193837, 26231842; the bridge outlines man_made=bridge
 //     952531424 (west of the river) and 1076443034 (east of it); the UP North's bridge over the feeder (990136520,
 //     railway ways 56630158/56630209/56630218/56630259); the yard and spur tracks under the first span (59196042-59196049,
 //     59196062, 1567709424-1567709429).
 //   - The cut: the 2022 LiDAR's DTM along both roadways and across the cut at -87.6474, -87.6482, -87.6490 and -87.6500,
-//     and along Halsted and Milwaukee over it (refs/ohio-feeder/lidar-x74*.csv, -x7500, -hal, -mil): the road 174.0-176.9 m,
+//     and along Halsted and Milwaukee over it (model-library/ohio-feeder/refs/lidar-x74*.csv, -x7500, -hal, -mil): the road 174.0-176.9 m,
 //     the south wall at 41.8923 (vertical, 4.5-6 m), the north side's foot ~41.8926-41.8927; Halsted's deck 182.15 m over
 //     41.89231-41.89257 (the street 182.0 at each end), Milwaukee's 182.2-182.9 m; the ground between 180.4-181.3 m.
 //     The river span re-checked across mid-river (-87.6420): the deck 190.9-191.0 m over 41.89239-41.89262, the water
 //     175.6 m, no sign of the bascule's leaves (they'd read far higher).
 //   - Heights and widths: Cook County's 2022 LiDAR (ISGS, IL_Cook_DSM_2022 and IL_Cook_DTM_2022, US survey feet x
 //     0.3048006096), profiles along both roadways every 4 m and cross-sections at -87.6455, -87.6435 and -87.6400
-//     (refs/ohio-feeder/lidar-*.csv). The deck's top from the DSM; the ground under it and the abutments (where the DTM
+//     (model-library/ohio-feeder/refs/lidar-*.csv). The deck's top from the DSM; the ground under it and the abutments (where the DTM
 //     steps from the fill's top to the ground) from the DTM. Street grade 179.5 m NAVD88 west of the river (the DTM
 //     beside the portal), 180.9 m east of it; the water 175.6 m. Deck tops (both roadways agree within 0.3 m): 185.9 m at
 //     the west abutment, 188.3 at -87.6440, 189.6 at -87.6435, 190.75 at the west bank, 191.0 at the crest, 190.35 at

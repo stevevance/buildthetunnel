@@ -5,8 +5,8 @@
 //
 // Where it stands: NOT in OpenStreetMap (no building way there as of 2026-12-08; only landuse=industrial) and so not
 // in the film's city layer either (assets/city-wide.js has no building within 45 m: nothing to skip). The footprint
-// is traced from the 2022 Cook County LiDAR (2 m grid of DSM minus DTM, refs/pickens-kane/lidar-grid.mjs) and
-// checked against a USDA NAIP aerial (refs/pickens-kane/ortho-NAIP.jpg).
+// is traced from the 2022 Cook County LiDAR (2 m grid of DSM minus DTM, model-library/pickens-kane/refs/lidar-grid.mjs) and
+// checked against a USDA NAIP aerial (model-library/pickens-kane/refs/ortho-NAIP.jpg).
 //
 // Dimensions (y = 0 is 180.4 m NAVD88, the LiDAR ground beside the building; Kinzie St reads 179.8 m):
 //   main block roof 17.5 m (DSM median of 2 m samples on the roof, both halves)            measured
@@ -19,9 +19,9 @@
 //   cream (buff) brick over a grey-painted base about 1.6 m tall                          Apple Maps Look Around, 410 N Milwaukee (Steven, 2026-12-08)
 //   four loading docks and a canopy on Kinzie St                                          assumed
 //   the signs' text, place and size (north wall to the tracks; the Milwaukee face)        assumed: no openly
-//     licensed photo of them was found (see refs/pickens-kane/SOURCES.md)
+//     licensed photo of them was found (see model-library/pickens-kane/pickens-kane.md)
 // The low buildings west of it (15 m and 8 m in the LiDAR, also missing from OSM) aren't drawn.
-// Sources: refs/pickens-kane/SOURCES.md.
+// Sources: model-library/pickens-kane/pickens-kane.md.
 // Counts: 2,477 triangles (instances counted), 11 materials; builds in under 1 s.
 //
 // Exports: buildPickensKane({ THREE, origin, ...options }), PICKENS_KANE_CENTRE [lon, lat], PICKENS_KANE_BBOX

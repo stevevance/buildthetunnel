@@ -2,7 +2,7 @@
 # McCormick Square: the LiDAR height above ground (DSM - 181.2 m) over the arena and hotels, 0-160 m as a colour ramp,
 # 2x upscaled, with the footprints.json outlines in red and a 50 m tick grid from the module's centre. Prints the
 # highest cells (local x, z from the centre) per 20 m block above 60 m.
-#   python3 -I refs/mccormick-square/plot.py
+#   python3 -I model-library/mccormick-square/refs/plot.py
 import json, os, struct, zlib, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 MP = os.path.join(HERE, "..", "mccormick-place")

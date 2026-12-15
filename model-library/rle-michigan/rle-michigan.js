@@ -22,7 +22,7 @@
 //     trees, people, a CTA bus at the shelters and one on the new street, and an 8-car 7000-series train stopped at the far
 //     (southbound) platform.
 //
-// Where the numbers come from (see refs/rle-michigan/SOURCES.md and refs/rle/DIMENSIONS.md):
+// Where the numbers come from (see model-library/rle-michigan/rle-michigan.md and refs/rle/DIMENSIONS.md):
 //   - Measured, CTA RLE Final EIS (August 2022), Appendix F plan and profile, sheets CT-1017 and CT-1018: top of rail 8.02
 //     to 8.96 m above the ground across the station and 8.44 m over Michigan Avenue (the profile, every 100 ft); the model
 //     stands on flat ground, so top of rail is 8.45 m throughout. The stationhouse's length, 136 ft (41.5 m; it was 160 ft
@@ -90,7 +90,7 @@
 // span, now centred on the real centre line, so they stand at X -105.05 ... 76.30 (24.49 and 50.39 either side of Michigan),
 // 2.7 m back from the curbs, 1.47 m clear of the stationhouse's tip.
 
-import { rleKit } from "./rle-kit.js";
+import { rleKit } from "../rle-kit/rle-kit.js";
 
 export const RLE_MICHIGAN_CENTRE = [-87.621052, 41.683564];       // the middle of the station, on the guideway's centre line
 

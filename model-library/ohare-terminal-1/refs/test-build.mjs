@@ -1,7 +1,7 @@
 // Build the module in Node (no canvas textures) and print counts, bounds and checks:
-//   node refs/ohare-terminal-1/test-build.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as M from "../../assets/ohare-terminal-1.js";
+//   node model-library/ohare-terminal-1/refs/test-build.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as M from "../ohare-terminal-1.js";
 const t0 = Date.now();
 const g = M.buildOhareTerminal1({ THREE });
 const ms = Date.now() - t0;

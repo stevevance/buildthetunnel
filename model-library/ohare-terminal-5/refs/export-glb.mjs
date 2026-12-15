@@ -1,6 +1,6 @@
-// node refs/ohare-terminal-5/export-glb.mjs <project root> <out.glb> <out.json> [options JSON]: builds
-// assets/ohare-terminal-5.js round its centre in headless Chrome (Linux), counts it (instances counted), exports a GLB,
-// loads it back, counts again, and writes the JSON sidecar. Adapted from refs/ohare-terminal-3/export-glb.mjs.
+// node model-library/ohare-terminal-5/refs/export-glb.mjs <project root> <out.glb> <out.json> [options JSON]: builds
+// model-library/ohare-terminal-5/ohare-terminal-5.js round its centre in headless Chrome (Linux), counts it (instances counted), exports a GLB,
+// loads it back, counts again, and writes the JSON sidecar. Adapted from model-library/ohare-terminal-3/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

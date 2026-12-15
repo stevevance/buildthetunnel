@@ -1,6 +1,6 @@
 # The Blue Line's island entrance at Chicago / Milwaukee / Ogden: sources
 
-For `assets/chicago-blue-entrance.js`.
+For `model-library/chicago-blue-entrance/chicago-blue-entrance.js`.
 
 | File | What | Source | License |
 |------|------|--------|---------|

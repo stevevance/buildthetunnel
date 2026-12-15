@@ -6,7 +6,7 @@
  * platform canopies over the south tracks between Jackson Blvd and Van Buren St. The tracks lie about 7.5 m below the
  * streets; north of Adams and under the plaza they are decked over, so no canopies show there from above.
  *
- * Measured (2022 Cook County LiDAR, ISGS DSM and DTM: refs/union-station-chicago/lidar-grid.py, heights above the
+ * Measured (2022 Cook County LiDAR, ISGS DSM and DTM: model-library/union-station-chicago/refs/lidar-grid.py, heights above the
  * ground beside the building, 182.7 m NAVD88 on Clinton, 184.5 m on Canal; the model's y = 0 is 183.6 m):
  *   - The footprint: OpenStreetMap ("Chicago Union Station", city-wide.js i = 1250), 93 x 115.5 m, turned 1.35 degrees
  *     from north; the LiDAR's plateau matches it to about a metre.
@@ -18,7 +18,7 @@
  *   - The concourse building east of Canal along Jackson, 84 x 36 m, 22 m; 222 S. Riverside Plaza north of it, 64 x 48 m,
  *     139 m; 300 S. Riverside Plaza, 42 x 108 m, 85-98 m; the canopies between Canal and 300 S. Riverside, Jackson to
  *     Van Buren, 1-4 m above the street with the track pits (7.5 m down) between them.
- * From photos (refs/union-station-chicago/SOURCES.md): the Canal St colonnade of giant Doric columns under an
+ * From photos (model-library/union-station-chicago/union-station-chicago.md): the Canal St colonnade of giant Doric columns under an
  *   entablature, pilasters and two tiers of windows on the base's other faces, the arched corner doorways, the office
  *   block's row of arched windows over the base's cornice and its four rows of square windows under a cornice and attic.
  * Assumed: the number and size of the columns (17, about 2 m across), the window spacing and sizes, the canopies' number
@@ -26,7 +26,7 @@
  * Left out: the "UNION STATION" lettering, the clock, the Great Hall's interior, the Adams St and Canal St entrances'
  *   canopies, the decks and buildings over the north tracks (10 and 120 S. Riverside), BMO Tower (320 S. Canal, OSM's).
  *
- * Sources: refs/union-station-chicago/SOURCES.md. Generator scripts: refs/union-station-chicago/.
+ * Sources: model-library/union-station-chicago/union-station-chicago.md. Generator scripts: model-library/union-station-chicago/refs/.
  * Counts: 19,488 triangles, 17 materials (with the towers and canopies on); builds in about 70 ms (SwiftShader).
  *
  * Coordinates are local metres, y up: x = (lon - lon0) * 111320 * cos(lat0), z = (lat0 - lat) * 111070. The headhouse

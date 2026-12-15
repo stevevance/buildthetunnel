@@ -3,15 +3,15 @@
 // north and down to the portal (d = 10280, about -87.62008, 41.86464), between Museum Park and the Metra Electric.
 // The trains run south to north, down the ramp and into the bore.
 //
-// There are no drawings: the design is ASSUMED, modelled on real cut-and-cover rail portals (refs/south-portal/SOURCES.md):
+// There are no drawings: the design is ASSUMED, modelled on real cut-and-cover rail portals (model-library/south-portal/south-portal.md):
 // a cast-in-place U section with a formliner finish, a parapet and anti-climb fence, walkways and drains inside, a sump and
 // pump house at the low end, egress stairs, and a portal face with a projecting collar round the bore and a name panel.
 //
 // Dimensions (m):
-//   the line (x, y, z every 4 m, baked from refs/south-portal/portal-geometry.json, cab-ride.js's own alignment) .. MEASURED (the film)
+//   the line (x, y, z every 4 m, baked from model-library/south-portal/refs/portal-geometry.json, cab-ride.js's own alignment) .. MEASURED (the film)
 //   bore R 5.3, centre 2.7 above the rail; trench half-width 5.65; trench floor slab top 0.15 below the rail ..... the film's constants
 //   grade at the line about 179.1 m NAVD88; Museum Park's ground about 181; the Metra Electric about 184.6 ......... MEASURED (2022 LiDAR, DTM)
-//   v2 (2026-12-08), from 19 photos of real portals (refs/portals/commons/; what each gave: refs/south-portal/NOTES-entry-v2.md): plain cast
+//   v2 (2026-12-08), from 19 photos of real portals (refs/portals/commons/; what each gave: model-library/south-portal/refs/NOTES-entry-v2.md): plain cast
 //   concrete with form-panel seams and tie holes, not v1's fractured-fin formliner (the Central Subway's, the DLR's,
 //   Crossrail's walls); expansion joints every 12 m up the faces; the parapet steps down 1.1 -> 0.8 -> 0.55 over the
 //   shallow end's two 12 m panels (Central Subway); the walkway's top as cable-trough lids, cables on brackets above it
@@ -33,7 +33,7 @@
 // No street crosses the ramp in the city layer (assets/streets-named.js; Columbus Dr turns off north of the portal), so
 // there's no bridge. Overpass and Cook County's imagery weren't reachable from the droplet (see SOURCES.md).
 //
-// Counts: v2 16,924 triangles, 23 materials (v1 11,340 / 22), built in about 0.85 s (refs/south-portal/export-glb.mjs).
+// Counts: v2 16,924 triangles, 23 materials (v1 11,340 / 22), built in about 0.85 s (model-library/south-portal/refs/export-glb.mjs).
 // Not drawn here (cab-ride.js draws them): the track, ties, ballast, the trench floor slab, the bore and the overhead wire.
 
 export const SOUTH_PORTAL_CENTRE = [-87.6199, 41.8641];
@@ -41,7 +41,7 @@ const FILM_ORIGIN = [-87.620063, 41.863968];
 const PORTAL = 10280, RAMP_START = 10083.5;
 const R = 5.3, CY = 2.7, TRENCH = 5.65, OFF = 2.15;
 
-// the line's centre at rail level, every 4 m from d = 10059.5 (film-local metres; refs/south-portal/bake-line.mjs)
+// the line's centre at rail level, every 4 m from d = 10059.5 (film-local metres; model-library/south-portal/refs/bake-line.mjs)
 const D0 = 10059.5, DSTEP = 4;
 const LINE = [47.616,0,140.103,46.722,0,136.204,45.831,0,132.304,44.942,0,128.404,44.055,0,124.504,43.169,-0.004,120.603,42.284,-0.02,116.702,41.4,-0.048,112.801,40.517,-0.087,108.9,39.635,-0.137,104.999,38.753,-0.198,101.098,37.87,-0.269,97.197,36.988,-0.351,93.297,36.106,-0.442,89.396,35.223,-0.542,85.496,34.341,-0.651,81.596,33.459,-0.769,77.696,32.577,-0.895,73.797,31.695,-1.03,69.898,30.813,-1.172,65.999,29.931,-1.322,62.1,29.049,-1.478,58.202,28.167,-1.641,54.303,27.286,-1.811,50.405,26.404,-1.987,46.508,25.522,-2.169,42.61,24.641,-2.356,38.713,23.759,-2.548,34.816,22.878,-2.745,30.92,21.996,-2.946,27.023,21.115,-3.151,23.127,20.233,-3.361,19.231,19.352,-3.574,15.335,18.471,-3.789,11.439,17.59,-4.008,7.544,16.709,-4.229,3.648,15.828,-4.453,-0.247,14.947,-4.678,-4.143,14.068,-4.905,-8.038,13.191,-5.133,-11.934,12.316,-5.361,-15.831,11.445,-5.591,-19.728,10.58,-5.82,-23.626,9.721,-6.05,-27.526,8.87,-6.279,-31.428,8.029,-6.507,-35.332,7.2,-6.735,-39.239,6.385,-6.96,-43.148,5.587,-7.185,-47.061,4.808,-7.407,-50.979,4.05,-7.626,-54.9,3.315,-7.843,-58.826,2.604,-8.057,-62.756,1.919,-8.268,-66.692,1.263,-8.475,-70.632,0.634,-8.678,-74.577,0.036,-8.877,-78.527,-0.532,-9.071,-82.482,-1.069,-9.26,-86.441,-1.575,-9.443,-90.405,-2.05,-9.622,-94.372,-2.494,-9.794,-98.344,-2.909,-9.96,-102.319,-3.295,-10.119,-106.297,-3.653,-10.271,-110.278,-3.985,-10.416,-114.261,-4.293,-10.554,-118.247,-4.577,-10.683,-122.235,-4.841,-10.804,-126.224,-5.085,-10.917,-130.215,-5.313,-11.021,-134.207,-5.527,-11.115,-138.201,-5.729,-11.2,-142.195,-5.921,-11.275,-146.189,-6.105,-11.34,-150.185,-6.282,-11.395,-154.18];
 

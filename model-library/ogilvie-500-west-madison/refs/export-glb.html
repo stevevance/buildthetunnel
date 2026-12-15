@@ -2,12 +2,12 @@
 <html><head><meta charset="utf-8"><title>export ogilvie-500-west-madison</title></head>
 <body style="margin:0;background:#c4d3e0">
 <script type="module">
-// Builds assets/ogilvie-500-west-madison.js round its centre, counts it, exports it as .glb, loads the .glb back and
-// counts that. Driven by refs/ogilvie-500-west-madison/export-glb.mjs.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
-import { buildOgilvie500WestMadison, OGILVIE_500_WEST_MADISON_CENTRE } from "../../assets/ogilvie-500-west-madison.js";
+// Builds model-library/ogilvie-500-west-madison/ogilvie-500-west-madison.js round its centre, counts it, exports it as .glb, loads the .glb back and
+// counts that. Driven by model-library/ogilvie-500-west-madison/refs/export-glb.mjs.
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js";
+import { buildOgilvie500WestMadison, OGILVIE_500_WEST_MADISON_CENTRE } from "../ogilvie-500-west-madison.js";
 const count = (obj) => {
   let tris = 0; const mats = new Set();
   obj.updateMatrixWorld(true);

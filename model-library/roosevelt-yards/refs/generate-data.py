@@ -1,4 +1,4 @@
-# Makes the data block of assets/roosevelt-yards.js (data-block.js) from OpenStreetMap (osm-raw.json) and the 2022 Cook
+# Makes the data block of model-library/roosevelt-yards/roosevelt-yards.js (data-block.js) from OpenStreetMap (osm-raw.json) and the 2022 Cook
 # County LiDAR (the DTM/DSM rasters lidar-survey.py cached), and a check plot (check-plan.jpg).
 #   python3 generate-data.py <cache-dir>
 # Note: ArcGIS exportImage keeps pixels square in the image's units (degrees here), so the rasters cover more latitude
@@ -185,7 +185,7 @@ def med(a, sel): return round(float(np.median([at(a, *ll(*g.interpolate(f, norma
 print('track bed DTM south of Roosevelt', med(dtm, lambda g: g.centroid.y < -40), 'north', med(dtm, lambda g: g.centroid.y > 190), '| Canal St', [round(at(dtm, -87.63915, la), 1) for la in (41.862, 41.864, 41.866, 41.869)], '| Roosevelt deck DSM', [round(at(dsm, lo, ROOS), 1) for lo in (-87.638, -87.637, -87.636)], 'water', round(at(dtm, -87.6349, 41.865), 1))
 # ---- the data block ----
 enc = lambda coords: '[' + ','.join('%d,%d' % (round((ll(x, y)[0] - C[0]) * 1e6), round((ll(x, y)[1] - C[1]) * 1e6)) for x, y in coords) + ']'
-out = ['// ---- data: made by refs/roosevelt-yards/generate-data.py from OpenStreetMap and the 2022 Cook County LiDAR. Coordinates are',
+out = ['// ---- data: made by model-library/roosevelt-yards/refs/generate-data.py from OpenStreetMap and the 2022 Cook County LiDAR. Coordinates are',
        '// flat lists of [dLon, dLat] in millionths of a degree from ROOSEVELT_YARDS_CENTRE. ----',
        'export const ROOSEVELT_YARDS_CENTRE = [%s, %s];' % C,
        '// the tracks: [class (0 main line, 1 Amtrak yard, 2 BNSF/Metra yard), 1 if inside a building, points]',

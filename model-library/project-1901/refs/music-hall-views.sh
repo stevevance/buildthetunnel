@@ -1,6 +1,6 @@
 #!/bin/bash
 cd ~/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/
-node tools/model-views.mjs "$1" assets/project-1901.js buildProject1901 --centre PROJECT_1901_CENTRE \
+node tools/model-views.mjs "$1" model-library/project-1901/project-1901.js buildProject1901 --centre PROJECT_1901_CENTRE \
   01-aerial-se=70,110,330@-81,8,146@45 \
   02-street-front-east=40,1.7,154@-24,11,154@58 \
   03-street-sw=-190,1.7,232@-90,11,150@55 \

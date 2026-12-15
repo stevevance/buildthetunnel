@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // tools/model-views.mjs for the Linux droplet (Chrome at /usr/bin/google-chrome, software WebGL instead of Metal), same
-// arguments: node refs/north-portal/views-linux.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
+// arguments: node model-library/north-portal/refs/views-linux.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

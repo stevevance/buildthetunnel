@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-3/commons.py <out dir> list|get <query-or-category> [n] [titles...]
+# python3 -I model-library/ohare-terminal-3/refs/commons.py <out dir> list|get <query-or-category> [n] [titles...]
 # list: search Commons (category if it starts with "Category:", else full text in File namespace) and print
 #       title, size, license, author, date. get: download the given titles at 1600 px into <out dir> and
 #       append their metadata to <out dir>/commons.json.

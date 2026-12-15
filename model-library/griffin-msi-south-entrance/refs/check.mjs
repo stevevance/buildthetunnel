@@ -1,6 +1,6 @@
-// node refs/griffin-msi-south-entrance/check.mjs  (from the project folder): counts, materials, bbox, origin check
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildGriffinMsiSouthEntrance as build, GRIFFIN_MSI_SOUTH_ENTRANCE_CENTRE as C, GRIFFIN_MSI_SOUTH_ENTRANCE_BBOX as B } from "../../assets/griffin-msi-south-entrance.js";
+// node model-library/griffin-msi-south-entrance/refs/check.mjs  (from the project folder): counts, materials, bbox, origin check
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildGriffinMsiSouthEntrance as build, GRIFFIN_MSI_SOUTH_ENTRANCE_CENTRE as C, GRIFFIN_MSI_SOUTH_ENTRANCE_BBOX as B } from "../griffin-msi-south-entrance.js";
 const t0 = performance.now();
 const g = build({ THREE });
 const ms = performance.now() - t0;

@@ -14,7 +14,7 @@
  *   - Footprint and parts: OpenStreetMap's building parts for "Old Chicago Post Office" (via the film's city layer,
  *     assets/city.js), x -11..96 m, z -162..77 m from (-87.6392, 41.8752): 107 x 239 m. The 2022 LiDAR's plateau
  *     matches to a grid cell (4 m).
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM; refs/old-post-office/lidar-text.txt), above the streets round it
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM; model-library/old-post-office/refs/lidar-text.txt), above the streets round it
  *     (Van Buren, Harrison and Canal read 183.0-184.0 m NAVD88; 183.5 taken as y = 0): main roof 55.5 m; corner towers
  *     67.5 m; river wing 32.5 m; its two small towers 36.5 m; the east pavilion 59 m; penthouses 5-8 m over the roof;
  *     the north light court's floor about 15 m.
@@ -23,7 +23,7 @@
  *     LiDAR's 40 m band (z -62 to -22); 32 m wide here.
  *   - The tracks: the LiDAR reads them 6 m below the streets just north of Van Buren at x -6..34 m and along the
  *     building's west wall; the undercroft is that strip, x -11..34 m.
- * From photos (refs/old-post-office/SOURCES.md): the massing (corner towers, central east pavilion, lower river wing),
+ * From photos (model-library/old-post-office/old-post-office.md): the massing (corner towers, central east pavilion, lower river wing),
  *   the window strips between continuous piers with dark spandrels, the plain base, and the low portal in the west face.
  * Assumed: the passage's clear height (7.5 m) and the undercroft's (6.5 m; the film draws the tracks at street level,
  *   the real ones are 6 m lower); the bay (3.05 m) and floor height (4.36 m, 11 floors over a 7.5 m base); the light
@@ -32,7 +32,7 @@
  * Left out: the 1990s-2000s structures south of Harrison St (a separate block, not part of the post office's), the
  *   lobby and interiors, signage, the river-level dock and riverwalk.
  *
- * Sources: refs/old-post-office/SOURCES.md. Generator scripts: refs/old-post-office/*.py.
+ * Sources: model-library/old-post-office/old-post-office.md. Generator scripts: model-library/old-post-office/refs/*.py.
  * Counts: 13,486 triangles, 14 materials (11 merged meshes, 4 instanced: 525 instances); builds in about 45 ms.
  *
  * Coordinates are local metres, y up: x = (lon - lon0) * 111320 * cos(lat0), z = (lat0 - lat) * 111070. The model has

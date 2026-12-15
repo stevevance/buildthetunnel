@@ -1,12 +1,12 @@
-// Stills and the GLB for ohare-terminal-2 on the droplet (after refs/ohare-global-terminal/views.mjs, Linux Chrome):
-//   node refs/ohare-terminal-2/views.mjs <out-dir> <phase> [--glb file.glb] name=cx,cy,cz@lx,ly,lz[@fov] ...
+// Stills and the GLB for ohare-terminal-2 on the droplet (after model-library/ohare-global-terminal/refs/views.mjs, Linux Chrome):
+//   node model-library/ohare-terminal-2/refs/views.mjs <out-dir> <phase> [--glb file.glb] name=cx,cy,cz@lx,ly,lz[@fov] ...
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
 const args = process.argv.slice(2);
 const gi = args.indexOf("--glb"); const glbFile = gi >= 0 ? args.splice(gi, 2)[1] : null;

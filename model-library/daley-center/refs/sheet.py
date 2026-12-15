@@ -1,4 +1,4 @@
-# python3 -I refs/daley-center/sheet.py out.jpg width height img1 img2 ...: a contact sheet, one row, each image fitted
+# python3 -I model-library/daley-center/refs/sheet.py out.jpg width height img1 img2 ...: a contact sheet, one row, each image fitted
 import sys
 from PIL import Image
 out, W, H, files = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), sys.argv[4:]

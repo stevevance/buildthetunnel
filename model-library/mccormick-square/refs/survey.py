@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
-# McCormick Square: list the OSM buildings round Wintrust Arena and the two hotels (from refs/mccormick-place/osm.json,
-# Overpass 2026-12-06) and measure each footprint in the 2022 Cook County LiDAR grids that refs/mccormick-place/lidar_grid.py
+# McCormick Square: list the OSM buildings round Wintrust Arena and the two hotels (from model-library/mccormick-place/refs/osm.json,
+# Overpass 2026-12-06) and measure each footprint in the 2022 Cook County LiDAR grids that model-library/mccormick-place/refs/lidar_grid.py
 # saved (1 m, NAVD88 metres): the DSM's 50/90/98th percentile over the footprint less the DTM's median beside it.
 # Writes footprints.json (rings in lon/lat) for the buildings of interest.
-#   python3 -I refs/mccormick-square/survey.py
+#   python3 -I model-library/mccormick-square/refs/survey.py
 import json, os, struct, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 MP = os.path.join(HERE, "..", "mccormick-place")

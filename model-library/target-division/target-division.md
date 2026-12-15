@@ -1,6 +1,6 @@
 # Target at Division and Larrabee: reference images
 
-The images behind `assets/target-division.js`: Target store T-2613, "Chicago Division", 1200 N Larrabee St (600 W Division St).
+The images behind `model-library/target-division/target-division.js`: Target store T-2613, "Chicago Division", 1200 N Larrabee St (600 W Division St).
 The module's own coordinates are meters from `TARGET_DIVISION_CENTRE` (-87.64424, 41.90427), x east and z south.
 
 **Removed on 2026-11-27.** The first version also used eight Google Street View captures (August 2026), a Google Maps

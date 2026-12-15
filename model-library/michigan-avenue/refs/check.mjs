@@ -1,7 +1,7 @@
-// node refs/michigan-avenue/check.mjs: builds assets/michigan-avenue.js in Node (no browser) and prints its counts,
+// node model-library/michigan-avenue/refs/check.mjs: builds model-library/michigan-avenue/michigan-avenue.js in Node (no browser) and prints its counts,
 // bounding box, the meshes, and the footprints/site sizes
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as M from "../../assets/michigan-avenue.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as M from "../michigan-avenue.js";
 const t0 = performance.now();
 const g = M.buildMichiganAvenue({ THREE });
 const ms = performance.now() - t0;

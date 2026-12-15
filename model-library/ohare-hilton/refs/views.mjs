@@ -1,7 +1,7 @@
-// Render the standard stills into previews/ohare-hilton/ and a 2x2 contact sheet:
-//   node refs/ohare-hilton/views.mjs [only-these-numbers,comma-separated]
+// Render the standard stills into model-library/ohare-hilton/stills/ and a 2x2 contact sheet:
+//   node model-library/ohare-hilton/refs/views.mjs [only-these-numbers,comma-separated]
 import { execFileSync } from "node:child_process";
-const HERE = new URL(".", import.meta.url).pathname, ROOT = HERE + "../../", OUT = ROOT + "previews/ohare-hilton/";
+const HERE = new URL(".", import.meta.url).pathname, ROOT = HERE + "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/", OUT = ROOT + "model-library/ohare-hilton/stills/";
 const VIEWS = [
   // 1: overview from the south-east, 35 degrees down
   ["01-overview-se", "165,160,195", "15,12,25", 40],

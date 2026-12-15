@@ -30,10 +30,10 @@
 //     No switches, signals, bridges (18th St) or stations.
 //   - The train: MP36PH-3S (20.7 m, 3.2 m wide, 4.7 m tall) and gallery cars (25.9 m, 3.0 m wide, 4.84 m tall) to
 //     their published sizes as remembered, not checked; shapes and livery from the photographs in
-//     refs/rock-island-line/SOURCES.md: dark blue locomotive with a red-orange stripe that drops to the nose, thin white
+//     model-library/rock-island-line/rock-island-line.md: dark blue locomotive with a red-orange stripe that drops to the nose, thin white
 //     and light blue stripes, "Metra" in white; fluted stainless cars with a low row of big windows and a high row of
 //     small ones, centre doors and a blue Metra plate; red and white diagonal stripes on the cab car's end.
-// Sources: refs/rock-island-line/SOURCES.md (OSM, the 2022 LiDAR, four Wikimedia Commons photographs).
+// Sources: model-library/rock-island-line/rock-island-line.md (OSM, the 2022 LiDAR, four Wikimedia Commons photographs).
 // Counts: the line 6,840 triangles and 3 materials; the train (6 cars) 2,092 triangles and 10 materials.
 // It needs a browser (or another DOM with <canvas>): the ties and the liveries are painted on canvas textures.
 const FILM_ORIGIN = [-87.620063, 41.863968];

@@ -1,6 +1,6 @@
 # 875 N Michigan Ave: reference images
 
-For `assets/875-north-michigan.js`. Downloaded November 27, 2026 from Wikimedia Commons, resized to 1600 px on the long side.
+For `model-library/875-north-michigan/875-north-michigan.js`. Downloaded November 27, 2026 from Wikimedia Commons, resized to 1600 px on the long side.
 
 | File | Source | Author | License | Date | What it shows | What the model took from it |
 |------|--------|--------|---------|------|---------------|-----------------------------|

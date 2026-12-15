@@ -93,3 +93,8 @@ analysis/arlington_heights_x3/arlington-heights-x3.html
 # local, like the films' previews/ and exports/; private/ is already ignored above
 model-library/*/*.glb
 model-library/*/stills/
+# the GLBs' JSON sidecars stay local too (Maggie Daley Park's were committed before this rule and stay tracked), as do
+# Python caches and logs
+model-library/*/*.json
+model-library/**/__pycache__/
+model-library/**/*.log

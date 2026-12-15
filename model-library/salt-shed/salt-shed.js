@@ -41,7 +41,7 @@
 //     contours over 63 m (fitted to 0.1-0.2 m rms): 10.16 degrees east of south. The ends: where the roof drops away along
 //     strips across it, both east-west, the north end 33.7 m and the south end 33.6 m from the center (+-0.5 m). The 2019
 //     NAIP aerial shows the same outline. OpenStreetMap's way 1316824002 has the west wall right but runs 10 m too far south
-//     at the north end and 30 m at the south end, over the parking lot (refs/salt-shed/lidar-plan-shed-frame.png).
+//     at the north end and 30 m at the south end, over the parking lot (model-library/salt-shed/refs/lidar-plan-shed-frame.png).
 //   - The trusses kept from the East Shed: the 2022 LiDAR's returns 6-11.7 m high over its south 8 m (t = 29-37 here), the
 //     East Shed's profile in the 2017 flight (walls 25.6 m apart, eaves 5.9 m, ridge 17.5 m), and the designation report.
 //   - Design and colors, from photographs: the roof's white panels and the sign's layout, font and colors from Chicago
@@ -73,7 +73,7 @@
 //     2025 orthophotos timed out twice; NAIP's services gave 2019 or refused). The audience's covered deck is the gallery above.
 //   Left out: the rest of the Packaging Buildings (north of z = -72.6) and the garage, the conveyor piers and the pedestrian
 //   bridge over the Fairgrounds, the stairs to the gallery, the Porches, the bars and food stands on the lawn.
-//   Reference images: refs/salt-shed/SOURCES.md.
+//   Reference images: model-library/salt-shed/salt-shed.md.
 //
 //   import * as THREE from "three";
 //   import { buildSaltShed, saltShedSite } from "./salt-shed.js";

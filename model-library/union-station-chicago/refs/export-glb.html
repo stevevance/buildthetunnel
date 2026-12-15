@@ -1,12 +1,12 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>export union-station-chicago</title></head>
 <body><script type="module">
-// Builds assets/union-station-chicago.js round its centre, counts it, exports it as .glb and loads that back to count
-// again. Driven by refs/union-station-chicago/export-glb.mjs.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
-import { buildUnionStationChicago, UNION_STATION_CHICAGO_CENTRE } from "../../assets/union-station-chicago.js";
+// Builds model-library/union-station-chicago/union-station-chicago.js round its centre, counts it, exports it as .glb and loads that back to count
+// again. Driven by model-library/union-station-chicago/refs/export-glb.mjs.
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js";
+import { buildUnionStationChicago, UNION_STATION_CHICAGO_CENTRE } from "../union-station-chicago.js";
 function count(obj) {
   let tris = 0; const mats = new Set();
   obj.traverse((o) => {

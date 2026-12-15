@@ -1,7 +1,7 @@
 // Build the model in Node and print its counts, world bounding box, bbox in lon/lat and footprints:
-//   node refs/larrabee-955/test-build.mjs (from the project folder)
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as H from "../../assets/larrabee-955.js";
+//   node model-library/larrabee-955/refs/test-build.mjs (from the project folder)
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as H from "../larrabee-955.js";
 
 const t0 = performance.now();
 const g = H.buildLarrabee955({ THREE });

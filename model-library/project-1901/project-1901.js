@@ -23,8 +23,8 @@
 // Not drawn: the rest of Phase 1 (the South Garage and its 233-room hotel, "Southeast Building (NIC)" on the September
 // 2026 site plan), every later phase, and any person, car or parking lot.
 //
-// A baked version (2026-12-13): refs/project-1901/bake.py bakes Cycles lighting (sky and sun from SUN, soft shadows, AO,
-// bevels, concrete noise, grime) into unlit textures, as assets/project-1901/project-1901-baked.glb, in the same local
+// A baked version (2026-12-13): model-library/project-1901/refs/bake.py bakes Cycles lighting (sky and sun from SUN, soft shadows, AO,
+// bevels, concrete noise, grime) into unlit textures, as model-library/project-1901/parts/project-1901-baked.glb, in the same local
 // axes and origin as this module built with { origin: PROJECT_1901_CENTRE }.
 //
 // The project: United Center Joint Venture (the Reinsdorf and Wirtz families); master plan and Phase 1 architect RIOS,
@@ -59,7 +59,7 @@
 //     39 ft tier 19 to 122 m from the west end and 31 to 114 m from the north end; the hall 31.5 to 105.5 m and 37 to
 //     108 m; the east block (66 ft) 105.5 to 122.5 m.
 //     Refined 2026-12-03 to the four elevations (the east one, page 32, added) and BrickVisual's two exterior
-//     renderings for RIOS (September 2026, published by the Sun-Times; refs/project-1901/private/), the latest
+//     renderings for RIOS (September 2026, published by the Sun-Times; model-library/project-1901/private/), the latest
 //     sources. Measured off the elevations (0.115-0.118 m a pixel): the east lobby's glass 7.5 to 14.4 m up (the
 //     model runs it from the terrace, 5.8 m) and 43.5 m wide, centred on the main doors' recess; the hall's top
 //     74 ft at its north and south walls, 78'-6" over the middle half (a hipped top, east elevation); the loading
@@ -85,7 +85,7 @@
 //     ground 181.0 m NAVD88): the roof's crown 42.3 m, arching north-south (42.3 - 0.00255 dz^2) and falling to the east
 //     and west ends beyond a middle part 60 m wide that stands about 1.6 m proud; the eaves 31-33 m; the four corner
 //     blocks 23.9 m; the atrium 21.5 m; the office building 25.9 m, its penthouse 31.3 m. The octagon the high roof
-//     covers (30 m chamfers) is from the same grid. The look is from Wikimedia Commons photographs (refs/project-1901/
+//     covers (30 m chamfers) is from the same grid. The look is from Wikimedia Commons photographs (model-library/project-1901/refs/
 //     SOURCES.md): warm grey precast, tall dark window strips in threes between white pipes, small square windows
 //     over them, a pale canopy band over a dark stone base, "UNITED CENTER" in blue under the eave, a white roof.
 //   - The ground: the September 2026 landscape roof plan (1" = 150'; 0.327 m a pixel at 140 dpi) for what is paved,
@@ -111,7 +111,7 @@
 //   trees' spacing (9 m) and their places 1.3-1.6 m in from the film's curbs, in 1.5 m grates; the terrace's planters
 //   (4 x 1.1 m, 0.55 m tall, 0.9 m in from the guard) and its seven trees' places; the paving's joints (2 m plazas,
 //   1.5 m sidewalks, 0.6 x 1.2 m terrace pavers).
-//   Reference images: refs/project-1901/SOURCES.md
+//   Reference images: model-library/project-1901/project-1901.md
 //   Size: 19,303 triangles (the trees' instances counted each), 39 materials (one mesh per material, the trees six
 //   instanced meshes on two; canvas textures of 1024 px at most). Before the landscaping (2026-12-13): 2,483 and 35;
 //   before the Music Hall's refinement (2026-12-03): 2,136 and 27.

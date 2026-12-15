@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-5/osm_summary.py refs/ohare-terminal-5/osm.json
+# python3 -I model-library/ohare-terminal-5/refs/osm_summary.py model-library/ohare-terminal-5/refs/osm.json
 # Lists M gates and the building / terminal ways and relations (id, tags, size, centroid) in the Terminal 5 bbox.
 import json, sys, math
 d = json.load(open(sys.argv[1]))

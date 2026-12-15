@@ -1,7 +1,7 @@
 # From a lidar-grid CSV: per longitude column, the deck (cells where the DSM stands > 2.5 m over the DTM) inside each
 # latitude window: centre latitude, width, median deck top (DSM) and ground (DTM) under it. Traces the Air Line and
 # B&OCT viaducts over the yards, where OSM is missing or off.
-#   python3 -I refs/st-charles-air-line/lidar-decks.py grid.csv lat0:lat1 [lat0:lat1 ...]
+#   python3 -I model-library/st-charles-air-line/refs/lidar-decks.py grid.csv lat0:lat1 [lat0:lat1 ...]
 import csv, sys, statistics as st
 from collections import defaultdict
 wins = [tuple(map(float, w.split(":"))) for w in sys.argv[2:]]

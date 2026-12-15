@@ -1,6 +1,6 @@
 # From lidar-grid.csv: for each longitude column, the latitude runs where the surface (DSM) stands well above the
 # column's low ground, with their DSM and DTM medians: the raised lines (embankments, viaducts) crossing that column.
-#   python3 -I refs/st-charles-air-line/lidar-strips.py lidar-grid.csv [every]
+#   python3 -I model-library/st-charles-air-line/refs/lidar-strips.py lidar-grid.csv [every]
 import csv, sys, statistics as st
 from collections import defaultdict
 cols = defaultdict(list)

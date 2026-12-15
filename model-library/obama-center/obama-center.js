@@ -25,7 +25,7 @@
 //   Assumed: the Forum's and the Library's glass walls, roof slabs and planted roofs; the terrace over the parking structure
 //   (2.5 m) that carries the vegetable garden and the garden pavilion; Home Court as a 15 m gymnasium box in metal panels
 //   beside an 8 m masonry wing; the trees (a grove along Stony Island, a ring round the Woman's Garden, the lawn's edges).
-//   Reference images: refs/obama-center/SOURCES.md
+//   Reference images: model-library/obama-center/obama-center.md
 //
 //   import * as THREE from "three";
 //   import { buildObamaCenter } from "./obama-center.js";

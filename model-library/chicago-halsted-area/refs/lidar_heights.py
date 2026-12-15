@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Heights of the buildings round Chicago/Halsted from the 2022 Cook County LiDAR (ISGS DSM and DTM), as
-refs/howard-clark-area/lidar_heights.py. Reads osm-city.json (city-layer OSM footprints, metres from the stop at the film
+model-library/howard-clark-area/refs/lidar_heights.py. Reads osm-city.json (city-layer OSM footprints, metres from the stop at the film
 origin's scale); writes heights.json: per building the roof median, 75th percentile and max of up to 25 DSM samples
 inside, the lowest DTM sample 3 m outside, all metres NAVD88. Also samples a 2 m DSM grid over WaterSaver's block
 (wsgrid.json) for its roof levels and rooftop units.
-    python3 -I refs/chicago-halsted-area/lidar_heights.py refs/chicago-halsted-area
+    python3 -I model-library/chicago-halsted-area/refs/lidar_heights.py refs/chicago-halsted-area
 """
 import json, math, sys, urllib.parse, urllib.request
 

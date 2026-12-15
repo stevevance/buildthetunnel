@@ -1,8 +1,8 @@
 """Merge the rail and street ways from the OSM extracts other models saved (Overpass was unreachable from the droplet),
-print what covers the Ogilvie embankment, and save refs/ogilvie-embankment/data/osm-merged.json."""
+print what covers the Ogilvie embankment, and save model-library/ogilvie-embankment/refs/data/osm-merged.json."""
 import json, sys, os
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.join(HERE, "..", "..", "..")
+ROOT = os.path.join(HERE, "..", "..", "..", "brag-output", "2026-11-24-cab-ride-hyde-rogers", "..")
 srcs = sys.argv[1:]
 ways = {}
 for s in srcs:

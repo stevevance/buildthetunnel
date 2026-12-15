@@ -1,5 +1,5 @@
 // Damen Green Line v2: export the GLB with tools/export-models.html in the droplet's Chrome, write its sidecar, and
-// read the GLB back for its counts. Run from the project root: node refs/damen-green-line/export-v2.mjs
+// read the GLB back for its counts. Run from the project root: node model-library/damen-green-line/refs/export-v2.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -37,7 +37,7 @@ for (const node of json.nodes || []) {
 }
 const counts = { triangles: tris, materials: (json.materials || []).length, meshes: (json.meshes || []).length, bytes: buf.length };
 fs.writeFileSync(path.join(OUT, `${NAME}.json`), JSON.stringify({
-  name: NAME, module: "assets/damen-green-line.js", builder: "buildDamenGreenLine", origin: [-87.677146, 41.884973],
+  name: NAME, module: "model-library/damen-green-line/damen-green-line.js", builder: "buildDamenGreenLine", origin: [-87.677146, 41.884973],
   groundNAVD88m: 181.6, axes: "metres; x east, y up, z south (glTF: +y up)", counts,
   heights: "v2 2026-12-08: rail 6.45 m and Damen Ave girders 7.3 m from the 2022 LiDAR; station parts stacked on the rail (assumed)",
 }, null, 2));

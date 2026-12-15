@@ -1,4 +1,4 @@
-# Sources: CTA Red Line Extension, 111th Street station (assets/rle-111th.js)
+# Sources: CTA Red Line Extension, 111th Street station (model-library/rle-111th/rle-111th.js)
 
 Everything in `private/` is not openly licensed (CTA renderings and documents, Nearmap screenshots). The folder is
 gitignored. Downloaded November 28, 2026.

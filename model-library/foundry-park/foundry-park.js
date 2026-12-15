@@ -57,7 +57,7 @@
 //   middle, 6 at its south end) and the podiums' heights (C 18 m, E 9 m, F.1 14 m, F.2 26 m) from the massing views;
 //   E.1's south part 4 floors lower; F.2's northeast strip about 80 m; the curved towers' bows (E.3 3 m, E.4 7 m); all
 //   facade proportions and colors; the pools' sizes; the trees; the paths.
-//   Reference images: refs/foundry-park/SOURCES.md
+//   Reference images: model-library/foundry-park/foundry-park.md
 //
 //   import * as THREE from "three";
 //   import { buildFoundryPark, foundryParkSite } from "./foundry-park.js";

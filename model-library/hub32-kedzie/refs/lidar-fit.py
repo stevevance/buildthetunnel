@@ -1,5 +1,5 @@
 # Fit the Lake St elevated's axis from lidar-grid.json, then sample heights in the line's frame (s along, t across).
-#   python3 -I refs/hub32-kedzie/lidar-fit.py refs/hub32-kedzie/lidar-grid.json
+#   python3 -I model-library/hub32-kedzie/refs/lidar-fit.py model-library/hub32-kedzie/refs/lidar-grid.json
 import json, math, sys
 d = json.load(open(sys.argv[1])); H = d["hgt"]; w, h = d["w"], d["h"]
 W, S, E, N = d["bbox"]

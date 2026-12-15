@@ -1,5 +1,5 @@
 # Make the module's data block from OSM: the four Terminal 2 rings (simplified to 0.5 m) and the gate nodes, in local
-# metres about REF (x east, z south), written to data.js.txt for splicing into assets/ohare-terminal-2.js.
+# metres about REF (x east, z south), written to data.js.txt for splicing into model-library/ohare-terminal-2/ohare-terminal-2.js.
 #   python3 -I make-data.py <dir> <overpass-gates.json>
 import json, math, sys
 

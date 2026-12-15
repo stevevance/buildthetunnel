@@ -16,7 +16,7 @@
  * (along Lake St), y up, z south. y = 0 is the street grade, 180.85 m NAVD88 (2022 Cook County LiDAR bare earth,
  * 180.7-181.0 m along Lake St). Lake St and the el run within 0.3 degrees of due east here, so no grid turn.
  *
- * MEASURED (2022 Cook County LiDAR, ISGS DSM/DTM services; OSM; refs/state-lake-station/lidar-*.csv, osm.json)
+ * MEASURED (2022 Cook County LiDAR, ISGS DSM/DTM services; OSM; model-library/state-lake-station/refs/lidar-*.csv, osm.json)
  *   - Top of the el's deck 6.5 m above grade along the whole 264 m profile (DSM - DTM, 6.3-6.6 m); the deck about 8 m
  *     wide east of the station (x +77).
  *   - Lake St 23.3 m between building faces (z -11.8 to +11.5); the el on its middle line (OSM tracks 1 and 2, lat
@@ -24,7 +24,7 @@
  *   - State St between building faces at the corners (LiDAR at z = +-14): x -17.05 to +17.05 south of Lake, -19.05 to
  *     +18.05 north (CENTRE is set midway); curbs about +-10 m from the DTM's step.
  *   - State St's posted clearance under the old structure 13 ft 4 in (OSM maxheight).
- * FROM THE DESIGN (CTA, SOM renderings June 2021, refs/state-lake-station/private/; CTA and ASCE texts)
+ * FROM THE DESIGN (CTA, SOM renderings June 2021, model-library/state-lake-station/private/; CTA and ASCE texts)
  *   - Canopy 480 ft long (ASCE Civil Engineering, Aug 2021): x -73.2 to +73.2, centred on State St.
  *   - Barrel vault over both platforms and tracks; the bowl at State St; frit glass on a rectangular grid of ribs with
  *     transverse ribs every 10 ft (the pre-built 10 ft sections, ASCE); a white tube along the eaves (renderings 3, 5).
@@ -45,8 +45,8 @@
  *     degrees at x +-(13.8-15.1); street elevators 2.2 m shafts on the Lake St sidewalks at x +-(18.4-20.6), z
  *     +-(8.3-10.5); the bridge 3 m wide at 11.5 m, x -8.6 to -5.6, with a stair and an elevator on each platform.
  *
- * Sources: refs/state-lake-station/SOURCES.md. Counts are on the group as userData.counts (and in
- * previews/state-lake-station/state-lake-station.json): 34,580 triangles (692 instances: ties, columns, plinths,
+ * Sources: model-library/state-lake-station/state-lake-station.md. Counts are on the group as userData.counts (and in
+ * model-library/state-lake-station/stills/state-lake-station.json): 34,580 triangles (692 instances: ties, columns, plinths,
  * posts, turnstiles), 11 materials, one 512 px canvas texture.
  * Lint: `node tools/scene-lint.mjs --query devmap-models=state-lake-station --station state-lake-station` (no
  * state-lake-station issues).

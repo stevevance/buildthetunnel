@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-3/sheet.py <out.jpg> <cols> <img> [<img> ...]: contact sheet at most 1400 px wide, labelled
+# python3 -I model-library/ohare-terminal-3/refs/sheet.py <out.jpg> <cols> <img> [<img> ...]: contact sheet at most 1400 px wide, labelled
 import sys, os
 from PIL import Image, ImageDraw
 out, cols, files = sys.argv[1], int(sys.argv[2]), sys.argv[3:]

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Copy of tools/model-views.mjs for the droplet (Linux Chrome, software GL; project root two levels up). Run from the
-// project root:  node refs/city-hall/views.mjs <out-dir> assets/city-hall.js buildCityHall --centre CITY_HALL_CENTRE <view> ...
+// project root:  node model-library/city-hall/refs/views.mjs <out-dir> model-library/city-hall/city-hall.js buildCityHall --centre CITY_HALL_CENTRE <view> ...
 //   view  name=cx,cy,cz@lx,ly,lz[@fov]  or  name=frame:dx,dy,dz   (local metres, x east, y up, z south)
 import fs from "node:fs";
 import http from "node:http";
@@ -8,7 +8,7 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { createRequire } from "node:module";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const puppeteer = createRequire(path.join(ROOT, "tools/x.js"))("puppeteer-core");
 const CHROME = fs.existsSync("/usr/bin/google-chrome") ? "/usr/bin/google-chrome" : "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 const GL = process.platform === "darwin" ? ["--use-angle=metal"] : ["--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--no-sandbox"];
@@ -16,7 +16,7 @@ const args = process.argv.slice(2);
 const take = (flag) => { const i = args.indexOf(flag); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };
 const centre = take("--centre"), opts = JSON.parse(take("--opts") || "{}"), groundY = +(take("--ground") ?? -0.05);
 const [outDir, module, fn, ...views] = args;
-if (!views.length) { console.error("usage: node refs/city-hall/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ..."); process.exit(1); }
+if (!views.length) { console.error("usage: node model-library/city-hall/refs/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ..."); process.exit(1); }
 fs.mkdirSync(outDir, { recursive: true });
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
 const server = http.createServer((req, res) => {

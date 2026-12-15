@@ -1,13 +1,13 @@
 #!/usr/bin/env node
 // tools/model-views.mjs adapted for the Linux droplet (Chrome path and software GL); same arguments.
-//   node refs/dusable-park/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
+//   node model-library/dusable-park/refs/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const CHROME = process.env.CHROME || ["/usr/bin/google-chrome", "/usr/bin/google-chrome-stable", "/usr/bin/chromium", "/usr/bin/chromium-browser", "/snap/bin/chromium"].find((p) => fs.existsSync(p));
 const args = process.argv.slice(2);
 const take = (flag) => { const i = args.indexOf(flag); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };

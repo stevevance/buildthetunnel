@@ -80,7 +80,7 @@
 //   size (10.7 x 2.55 x 3.95 m) and shapes. All colors are approximate (the color photos are at sunset). The river is drawn
 //   at the film's level (WATER_Y, 2.44 m below the street) rather than its real 4.15 m below the yard, and the west yard's
 //   1.5-2.5 m rise above the plant is left flat, since the film's ground is a plane.
-//   Reference images: refs/prairie-material/SOURCES.md
+//   Reference images: model-library/prairie-material/prairie-material.md
 //
 //   import * as THREE from "three";
 //   import { buildPrairieMaterial, prairieMaterialSite } from "./prairie-material.js";

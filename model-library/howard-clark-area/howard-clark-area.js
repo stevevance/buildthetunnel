@@ -1,4 +1,4 @@
-// The Howard/Clark area: the buildings round the CrossTowner's proposed Howard/Clark stop (assets/howard-clark.js) on the
+// The Howard/Clark area: the buildings round the CrossTowner's proposed Howard/Clark stop (model-library/howard-clark/howard-clark.js) on the
 // UP North at Howard St, the Chicago-Evanston line, where the cab-ride film ends (the train stands there about 323-338 s).
 // For the cab-ride film (brag-output/2026-11-24-cab-ride-hyde-rogers), as a shareable module like salt-shed.js. It draws
 // only the buildings: no ground, streets, line or station (howard-clark.js has those, and its site is kept clear).
@@ -12,10 +12,10 @@
 //
 // Where each dimension comes from:
 //   - Footprints, measured: OpenStreetMap (as of the film's city layer, assets/city-corridor.js, built from Overpass in
-//     November 2026). The names and OSM tags weren't available to this run (see refs/howard-clark-area/SOURCES.md), so
+//     November 2026). The names and OSM tags weren't available to this run (see model-library/howard-clark-area/howard-clark-area.md), so
 //     no building is named and each one's use is inferred from its size, height and street frontage.
 //   - Heights, measured: the 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 minus IL_Cook_DTM_2022), the median of up
-//     to 9 DSM samples on the roof less the lowest DTM sample 3 m outside the footprint (refs/howard-clark-area/
+//     to 9 DSM samples on the roof less the lowest DTM sample 3 m outside the footprint (model-library/howard-clark-area/refs/
 //     lidar_heights.py, heights.json). That's to the main roof, so it includes parapets; the gable houses' figure is
 //     taken as the ridge.
 //   - Ground, measured: the same DTM samples, relative to Howard St under the bridge (183.85 m NAVD88, howard-clark.js's
@@ -25,7 +25,7 @@
 //     brick colours (seeded from a palette of Chicago common, red, brown and buff brick), the big boxes' tan
 //     block and storefront bands. Facades weren't matched to photos: no open photo of these buildings was found in time.
 //
-// Sources: OpenStreetMap contributors (ODbL); ISGS / Cook County 2022 LiDAR (public). refs/howard-clark-area/SOURCES.md.
+// Sources: OpenStreetMap contributors (ODbL); ISGS / Cook County 2022 LiDAR (public). model-library/howard-clark-area/howard-clark-area.md.
 // Counts: 60,961 triangles (9,631 window and sill instances counted), 14 materials, built in about 90 ms.
 //
 //   import { buildHowardClarkArea, howardClarkAreaSite } from "./howard-clark-area.js";
@@ -34,7 +34,7 @@
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's): x = (lon - lon0)
 // 111320 cos(lat0), z = (lat0 - lat) 111070. Static parts are merged into one mesh per material; windows and sills are
 // InstancedMeshes. No textures, no Math.random (variation from a seed per building).
-import { BUILDINGS } from "./howard-clark-area/footprints.js";
+import { BUILDINGS } from "./parts/footprints.js";
 
 export const HOWARD_CLARK_AREA_CENTRE = [-87.6768795, 42.019417];  // as HOWARD_CLARK_CENTRE: the line on Howard's centreline
 const FILM_ORIGIN = [-87.620063, 41.863968];

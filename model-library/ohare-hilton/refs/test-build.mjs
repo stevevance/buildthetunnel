@@ -1,7 +1,7 @@
 // Build the module in Node, print its counts, the site's lon/lat bounds and the footprint rings' sizes:
-//   node refs/ohare-hilton/test-build.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as H from "../../assets/ohare-hilton.js";
+//   node model-library/ohare-hilton/refs/test-build.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as H from "../ohare-hilton.js";
 
 const t0 = performance.now();
 const g = H.buildOhareHilton({ THREE });

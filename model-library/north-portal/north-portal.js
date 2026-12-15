@@ -27,34 +27,34 @@
 //     grade beside the walls (doors on the walkways); a pump and equipment house and a signal bungalow on the tunnel's
 //     cover behind the headwall, in a fenced compound.
 //   No street crosses the ramp (the film's OSM streets come no nearer than 20 m), so no road bridge. The Low Line's legs
-//   join the film's surface tracks 40 m short of the portal (assets/low-line.js); nothing of theirs is drawn here.
+//   join the film's surface tracks 40 m short of the portal (model-library/low-line/low-line.js); nothing of theirs is drawn here.
 //
 // Where the numbers come from:
-//   - The line: the film's own alignment (refs/north-portal/portal-geometry.json, from tools/portal-geometry.mjs), baked in
-//     below by refs/north-portal/bake-line.mjs as [lon, lat, rail height] every 2 m; the portal at d = 15022.5, rail
+//   - The line: the film's own alignment (model-library/north-portal/refs/portal-geometry.json, from tools/portal-geometry.mjs), baked in
+//     below by model-library/north-portal/refs/bake-line.mjs as [lon, lat, rail height] every 2 m; the portal at d = 15022.5, rail
 //     8.72 m under grade there (the bore's crown 0.72 m under), grade reached at d = 15219. Bank (at most 5.5 degrees in
 //     the film's curves, none to speak of on this nearly straight ramp) is left out; the walls go 0.8 m under the rail
 //     and the drains sit 3 cm over the trench floor to take up a few cm. Measured (from the film's geometry).
-//   - Clearances: the Ohio feeder's girders are 5.5 m over the ground at the portal (NOTES.md, assets/ohio-feeder.js); the
+//   - Clearances: the Ohio feeder's girders are 5.5 m over the ground at the portal (NOTES.md, model-library/ohio-feeder/ohio-feeder.js); the
 //     tallest thing under it here is the pump house's roof units at 4.4 m. Its nearest bent is 36 m east and its west
 //     abutment 31 m west. The film's surface tracks run 10.5 m off the line, so nothing here goes past 8.6 m. Measured.
 //   - Everything else is assumed: there are no drawings of this portal, and no reference photos could be fetched on the
-//     droplet (Wikimedia Commons answered HTTP 429 twice; see refs/north-portal/SOURCES.md). The headwall, reveal,
+//     droplet (Wikimedia Commons answered HTTP 429 twice; see model-library/north-portal/north-portal.md). The headwall, reveal,
 //     formliner, struts, walkways, fencing and lights follow the general pattern of recent cut-and-cover rail portals
 //     (e.g. Crossrail's Pudding Mill Lane and Royal Oak portals, Toronto's Eglinton Crosstown portals), from memory, not
 //     checked against photos in this run; sizes are typical, not measured.
 //
-// v2 (2026-12-08), from 19 photos of real portals (refs/portals/commons/; what each gave: refs/south-portal/NOTES-entry-v2.md),
+// v2 (2026-12-08), from 19 photos of real portals (refs/portals/commons/; what each gave: model-library/south-portal/refs/NOTES-entry-v2.md),
 // to match the south portal's v2: plain cast concrete with form seams and tie holes, not the fractured-fin formliner;
 // expansion joints every 12 m; the parapet steps down to the shelf in three 8 m steps at the ramp's top; the walkway's top
 // as cable-trough lids with cables on brackets above it; the overhead's cantilevers off the walls (or masts beside them
 // where the walls are lower than the wire) between cab-ride.js's frames; v1's pump-house roof units removed (the feeder's
-// girders are 5.1-5.4 m up over the cover, not 5.5: refs/north-portal/clearance.mjs measures the modules themselves; the
+// girders are 5.1-5.4 m up over the cover, not 5.5: model-library/north-portal/refs/clearance.mjs measures the modules themselves; the
 // highest thing within 20 m of the portal is now the pump house's roof, 3.76 m); egress headhouses off by default
 // ({ egress: true }); and, { boundary: true } by default, a 1.8 m black picket fence on brick piers 13.2 m east of the
 // line with a hedge on Bally's side (the resort's nearest ground, the Jefferson St sidewalk, is 14 m off; nothing of it
 // stands within 23 m; nothing of it at all west of the line within 30 m). northPortalTrench() gives the film's ground hole.
-// Counts (node refs/north-portal/check.mjs): v2 17,774 triangles, 25 materials (v1 12,574 / 21), built in about 0.17 s;
+// Counts (node model-library/north-portal/refs/check.mjs): v2 17,774 triangles, 25 materials (v1 12,574 / 21), built in about 0.17 s;
 // with { apron: true } (the GLB) 18,198 and 27.
 //
 //   import { buildNorthPortal, northPortalSite, NORTH_PORTAL_CENTRE } from "./north-portal.js";
@@ -75,7 +75,7 @@ const WALL_OUT = 6.7, PARAPET = 1.1, SHELF = 0.15;            // the wall's back
 const HEAD_HALF = 8.4, HEAD_UP = 2.6, HEAD_UP_HALF = 6.6, HEAD_T = 1.2;   // the headwall
 const WALK_IN = 4.55, WALK_UP = 0.55;                        // walkway's track-side edge, and its top over the rail
 const FENCE_S = 6.3, FENCE_H = 2.4;
-// [lon, lat, rail height above grade] every 2 m from d = D0 (refs/north-portal/bake-line.mjs)
+// [lon, lat, rail height above grade] every 2 m from d = D0 (model-library/north-portal/refs/bake-line.mjs)
 const LINE = /*BAKE-START*/[
   [-87.6440646,41.8922334,-10.448], [-87.6440795,41.8922476,-10.378], [-87.6440943,41.8922618,-10.305], [-87.6441092,41.8922759,-10.231], [-87.6441241,41.8922900,-10.154], [-87.6441390,41.8923042,-10.076],
   [-87.6441540,41.8923183,-9.997], [-87.6441690,41.8923324,-9.915], [-87.6441840,41.8923465,-9.832], [-87.6441990,41.8923606,-9.748], [-87.6442140,41.8923746,-9.662], [-87.6442290,41.8923887,-9.574],
@@ -508,7 +508,7 @@ export function buildNorthPortal({ THREE, origin = FILM_ORIGIN, textures = true,
   }
 
   /* ---- the boundary on the resort's side (east, s > 0): Bally's grounds and the Jefferson St sidewalk start 14 m off the
-          line (refs/north-portal/clearance.mjs), beyond the film's surface track at 10.5 m. A 1.8 m black steel picket
+          line (model-library/north-portal/refs/clearance.mjs), beyond the film's surface track at 10.5 m. A 1.8 m black steel picket
           fence on brick piers every 7.5 m (like VTA's at Diridon), with a clipped hedge on the resort's side, from behind
           the compound to the ramp's top ---- */
   if (boundary) {

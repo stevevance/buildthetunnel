@@ -2,7 +2,7 @@ import sys, json, math, statistics
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, '/Users/stevevance/.claude/skills/cook-county-lidar/scripts')
 from lidar_profile import samples
-D = '/Users/stevevance/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/refs/rock-island-connection/data/'
+D = '/Users/stevevance/Sites/BuildTheTunnel/brag-output/2026-11-24-cab-ride-hyde-rogers/model-library/rock-island-connection/refs/data/'
 tr = {t['id']: t['p'] for t in json.load(open(D + 'tracks.json'))}
 K = 111320 * math.cos(math.radians(41.759)); M = 111070
 WAYS = {'NSs': 57708102, 'NSn': 57716946, 'BRC': 996157141, 'RI': 56237807, 'RIw': 57781902, 'cor': 57707991}

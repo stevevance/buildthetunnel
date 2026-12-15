@@ -1,5 +1,5 @@
 // Search Wikimedia Commons for openly licensed photos of the Hilton Chicago O'Hare and save 1600 px copies.
-// node refs/ohare-hilton/commons.mjs  -> refs/ohare-hilton/commons.json and wm-N.jpg
+// node model-library/ohare-hilton/refs/commons.mjs  -> model-library/ohare-hilton/refs/commons.json and wm-N.jpg
 import fs from "node:fs";
 const DIR = new URL(".", import.meta.url).pathname;
 const UA = { "User-Agent": "ChicagoCityscapeModels/1.0 (modeling refs; steven@chicagocityscape.com)" };

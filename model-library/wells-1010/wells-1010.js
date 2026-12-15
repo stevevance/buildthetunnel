@@ -25,7 +25,7 @@
  *     bronze soffit) or sit back, the stepped-out bays moving one bay along each floor; the fin screen, colours, ten columns under each cantilever, the
  *     podium-roof planters. No logos or signs.
  *
- * Sources: refs/wells-1010/SOURCES.md. 188 triangles, 9 materials, one mesh per material; two canvas textures
+ * Sources: model-library/wells-1010/wells-1010.md. 188 triangles, 9 materials, one mesh per material; two canvas textures
  * (facade 1024 px, fin screen 512 x 256). Matte glass and metal (roughness >= 0.5, metalness <= 0.2). No surface parking
  * on the site (the garage is in the podium), so there is no parking option.
  */

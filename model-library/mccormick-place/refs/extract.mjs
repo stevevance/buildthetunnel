@@ -1,9 +1,9 @@
-// List the city files' OSM buildings around McCormick Place, in lon/lat, to refs/mccormick-place/footprints.json
+// List the city files' OSM buildings around McCormick Place, in lon/lat, to model-library/mccormick-place/refs/footprints.json
 import fs from "node:fs";
 const files = ["city.js", "city-corridor.js", "city-wide.js"];
 const out = {};
 for (const f of files) {
-  const city = (await import(`../../assets/${f}`)).default;
+  const city = (await import(`../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/${f}`)).default;
   const [lon0, lat0] = city.origin || [-87.620063, 41.863968], kx = 111320 * Math.cos(lat0 * Math.PI / 180), kz = 111070;
   const ll = (x, z) => [+(lon0 + x / kx).toFixed(6), +(lat0 - z / kz).toFixed(6)];
   const list = [];

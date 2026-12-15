@@ -22,7 +22,7 @@
  *   - The site: Cook County parcels 17-10-221-085, -086 and -084 (parcel_2025); North Water St ends at its west edge.
  *   - Height 857 ft = 261.2 m to the top of the crown, 72 stories, crown 83 ft (25.3 m) above the highest occupied
  *     floor (SOM topping-out release, 2026-07-23). (OSM and Wikipedia's 875 ft / 267 m is the 2020 approval.)
- * ASSUMED (from photos: SOM/Dave Burk July 2026, Commons June 2026 and Dec 2025; see refs/lake-shore-400/SOURCES.md)
+ * ASSUMED (from photos: SOM/Dave Burk July 2026, Commons June 2026 and Dec 2025; see model-library/lake-shore-400/lake-shore-400.md)
  *   - Setbacks: the tower's east end steps back in 11 "cascading" tiers of 2.6 m (about two bays) every ~10 m from
  *     150 m up to the crown, so the top is about half the base's length; the west end rises straight. ENR: "stepped
  *     massing on the towers' eastern facades", in the upper half.
@@ -35,7 +35,7 @@
  *   - South tower placeholder: the north tower's plan turned 12 degrees, 22.9 m (75 ft) south, 233 m (765 ft,
  *     Wikipedia), simply tapered. Not a design.
  *
- * Sources: refs/lake-shore-400/SOURCES.md. 11,317 triangles (about 7,000 of them instanced bay fins and trees), 15 mesh
+ * Sources: model-library/lake-shore-400/lake-shore-400.md. 11,317 triangles (about 7,000 of them instanced bay fins and trees), 15 mesh
  * materials plus one line material (the placeholder's outline), one 512 px canvas texture (the curtain wall).
  */
 export const LAKE_SHORE_400_CENTRE = [-87.61488, 41.88987];

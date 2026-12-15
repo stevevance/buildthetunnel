@@ -3,7 +3,7 @@
  * the whole block bounded by Randolph St (north), Clark St (east), Washington St (south) and LaSalle St (west). City
  * Hall is the LaSalle half, the Cook County Building the Clark half, joined as one 11-storey neoclassical block of
  * light granite and limestone with colossal Corinthian columns on all four street faces. Made for Chicago Cityscape's
- * Real-Time Development Map; standalone, not in the film. The block north, across Randolph, is assets/thompson-center.js.
+ * Real-Time Development Map; standalone, not in the film. The block north, across Randolph, is model-library/thompson-center/thompson-center.js.
  *
  * Coordinates: local metres, x east, y up, z south, about CITY_HALL_CENTRE (the centre of the OSM footprints); correct
  * for any origin. y = 0 is street grade, 180.81 m NAVD88 (2022 Cook County LiDAR bare earth on the four streets,
@@ -12,7 +12,7 @@
  *
  * MEASURED
  *   - Outer walls, 2022 Cook County LiDAR (ISGS DSM; edges fitted where the surface crosses 30 m, every 4 m along each
- *     face; refs/city-hall/lidar-grid.csv, lidar-heights.png): LaSalle face u = -46.1, Clark face u = 47.3, Randolph
+ *     face; model-library/city-hall/refs/lidar-grid.csv, lidar-heights.png): LaSalle face u = -46.1, Clark face u = 47.3, Randolph
  *     face w = -56.3, Washington face w = 55.6 (93.4 m by 111.9 m), turned 1.1 degrees (fitted slopes 0.014-0.025).
  *     OSM ways 108240964 (City Hall) and 108240968 (Cook County Building) agree within about 2 m.
  *   - Heights above street grade (LiDAR DSM minus 180.81): County roof 61.8 (median), City Hall roof 62.7 (median,
@@ -22,7 +22,7 @@
  *     notches), checked against the LiDAR to within 2-3 m.
  *   - Curbs: from OSM sidewalk ways (1059356376, 1059356379, 1059356393, 1191288311) and crossings (1176352896,
  *     1059356383, 1191288326, 1059356389): LaSalle u = -53.5, Clark u = 52.0, Randolph w = -64.5, Washington w = 62.8.
- * ASSUMED (from the Commons photos in refs/city-hall/; see SOURCES.md)
+ * ASSUMED (from the Commons photos in model-library/city-hall/refs/; see SOURCES.md)
  *   - Colossal order: columns 22.9 m (75 ft, the brief) from 20.5 to 43.4 m, 2.3 m across, fluted, Corinthian
  *     capitals; 16 on each long face (LaSalle, Clark) and 13 on each short face (Randolph, Washington), between corner
  *     pavilions 8.6 m wide; bays about 6.3 m; the wall behind the columns set back 2.8 m.
@@ -33,7 +33,7 @@
  *   - Green roof (City Hall half only, 2001): planted beds 0.5-1.2 m deep in a grid with gravel paths between.
  *   - Sidewalks 0.15 m high with granite curbs; eight lamp posts per long face, six per short face.
  *
- * Sources: refs/city-hall/SOURCES.md. Counts are on the group as userData.counts (and in the city-hall.json
+ * Sources: model-library/city-hall/city-hall.md. Counts are on the group as userData.counts (and in the city-hall.json
  * sidecar): 30,530 triangles (2,241 instances: 58 columns as shafts and capitals, 1,653 windows, 6 entrance bays,
  * 410 modillions, 28 lamp posts and globes), 14 materials, seven canvas textures of at most 512 px.
  */

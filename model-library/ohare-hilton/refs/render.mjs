@@ -1,12 +1,12 @@
-// A small software renderer for the stills (the droplet has no Chrome), adapted from refs/ohare-terminal-1/render.mjs:
-// builds assets/ohare-hilton.js in Node, expands its instances, and rasterises with a z-buffer, sun + sky light, a
+// A small software renderer for the stills (the droplet has no Chrome), adapted from model-library/ohare-terminal-1/refs/render.mjs:
+// builds model-library/ohare-hilton/ohare-hilton.js in Node, expands its instances, and rasterises with a z-buffer, sun + sky light, a
 // shadow map and 2x supersampling. The curtain-wall canvas is drawn procedurally from the UVs, to the module's pattern.
-//   node refs/ohare-hilton/render.mjs <out.png> <cx,cy,cz> <lx,ly,lz> [fov=40] [width=1400] [height=900] [opts JSON]
+//   node model-library/ohare-hilton/refs/render.mjs <out.png> <cx,cy,cz> <lx,ly,lz> [fov=40] [width=1400] [height=900] [opts JSON]
 // Coordinates: local metres about OHARE_HILTON_CENTRE (x east, y up, z south).
 import fs from "node:fs";
 import zlib from "node:zlib";
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildOhareHilton } from "../../assets/ohare-hilton.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildOhareHilton } from "../ohare-hilton.js";
 
 const [out, camS, lookS, fovS = "40", wS = "1400", hS = "900", optS = "{}"] = process.argv.slice(2);
 const W = +wS, H = +hS, SS = 2, RW = W * SS, RH = H * SS;

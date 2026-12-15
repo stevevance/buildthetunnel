@@ -19,7 +19,7 @@
  * MEASURED
  *   - Footprint, OSM way 64888193 (208 South LaSalle Street), its outer rectangle in the grid frame: u -48.8 to 48.4,
  *     w -24.6 to 24.9, i.e. 97.2 m (Adams and Quincy) by 49.5 m (LaSalle and Wells).
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM on a 2.5 m grid; refs/jw-marriott/lidar-grid.csv):
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM on a 2.5 m grid; model-library/jw-marriott/refs/lidar-grid.csv):
  *     main roof 84.0 m (the four bars round the light court, medians 83.5-84.0); a raised block in the middle of the
  *     Adams bar to 88 m; two end blocks to 90.0 m (the LaSalle one flush with the LaSalle wall, the Wells one set
  *     back about 8 m); rooftop equipment to 93.2 m (the top return). Main cornice top about 80 m (0.4 m outside
@@ -29,7 +29,7 @@
  *   - Adams St hotel canopy: OSM way 1181800662 (building=roof) for its length, u -13.3 to 14.2; LiDAR for its top,
  *     4.3 m, and its reach, to w -29.2 (OSM's -30.2 reads bare sidewalk in the DSM).
  *   - The Wells and Quincy walls have no deep cornice: the DSM 0.1-0.7 m outside them reads low.
- * ASSUMED (from the Commons photos in refs/jw-marriott/; see SOURCES.md)
+ * ASSUMED (from the Commons photos in model-library/jw-marriott/refs/; see SOURCES.md)
  *   - Corner pavilions 9 m square, 0.15 m proud, at all four corners (two windows a storey on each face).
  *   - Bays: 7 of 4.5 m on LaSalle and Wells, 18 of 4.4 m on Adams and Quincy, between the pavilions; a 0.9 m pier
  *     on each bay line, and a 0.35 m mullion pier mid-bay on LaSalle and Adams.
@@ -40,7 +40,7 @@
  *     on Wells and Quincy), the top storey set back 0.9 m to the 84 m roof. Windows, spandrels and joints are canvas textures.
  *   - Rooftop units, the light court's skylight (a 1.2 m glazed lantern), lamp posts (4.4 m, about 20 m apart).
  *
- * Sources: refs/jw-marriott/SOURCES.md. Counts are on the group as userData.counts (and in previews/jw-marriott/
+ * Sources: model-library/jw-marriott/jw-marriott.md. Counts are on the group as userData.counts (and in model-library/jw-marriott/stills/
  * jw-marriott.json): 3,640 triangles (177 instances), 14 materials, 7 canvas textures (at most 1024 px).
  * Lint: `node tools/scene-lint.mjs --query devmap-models=jw-marriott --station jw-marriott` (no jw-marriott issues).
  */

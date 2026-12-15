@@ -10,7 +10,7 @@
 // stretch, taken to be the context's generalisation and left out.)
 //
 //   import * as THREE from "three";
-//   import { buildBallysResort } from "./ballys-resort/index.js";
+//   import { buildBallysResort } from "../model-library/ballys-resort/ballys-resort.js";   (from the film's assets/)
 //   const resort = buildBallysResort({ THREE });   // a THREE.Group; resort.userData.site: its outline, [x, z, ...]
 //   scene.add(resort);
 //

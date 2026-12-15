@@ -1,4 +1,4 @@
-// The Division/Orleans area: the buildings round the Brown Line station and tower that assets/division-orleans.js
+// The Division/Orleans area: the buildings round the Brown Line station and tower that model-library/division-orleans/division-orleans.js
 // proposes at Division St and the el (310 W Division), with the Jewel-Osco shopping centre at Division and Sedgwick.
 // For the cab-ride film (brag-output/2026-11-24-cab-ride-hyde-rogers: the hero 360 view at t = 231.65 s, 1.3 km west of
 // here and 380 m up) and the orbit round the station, and Chicago Cityscape's Development Map. It draws only buildings and
@@ -22,9 +22,9 @@
 //     cars, light poles and cart corrals.
 //
 // Where each dimension comes from:
-//   - Footprints, measured: OpenStreetMap (Overpass, 2026-12-10; refs/division-orleans-area/osm.json).
+//   - Footprints, measured: OpenStreetMap (Overpass, 2026-12-10; model-library/division-orleans-area/refs/osm.json).
 //   - Heights, measured: the 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 minus IL_Cook_DTM_2022, 2 ft rasters): the
-//     median of the roof pixels over 2 m, 0.6 m in from the walls (refs/division-orleans-area/make-footprints.py). Where a
+//     median of the roof pixels over 2 m, 0.6 m in from the walls (model-library/division-orleans-area/refs/make-footprints.py). Where a
 //     tall part stands over a low one the LiDAR's tall pixels give the tower's plate and height (The Venetian, The
 //     Neapolitan, 1225 Old Town...). Ground: the DTM's median, relative to 180.9 m NAVD88 (division-orleans.js's street);
 //     with { film: true } every building stands on y = 0, as the film's city does.
@@ -39,7 +39,7 @@
 //     parking layout (2.75 x 5.4 m stalls, 7.4 m aisles, rows east-west), the cars, poles and corrals.
 //
 // Sources: OpenStreetMap contributors (ODbL); ISGS / Cook County 2022 LiDAR (public); USDA NAIP 2019 (public domain);
-// Cook County parcels (77tz-riq7); City of Chicago PD 136 ordinance SO2019-5519. refs/division-orleans-area/SOURCES.md.
+// Cook County parcels (77tz-riq7); City of Chicago PD 136 ordinance SO2019-5519. model-library/division-orleans-area/division-orleans-area.md.
 // Counts: 68,143 triangles (instances counted: 21,502 windows, 438 cars), 17 materials, built in about 45 ms; without
 // parking 54,006 and 10 (userData.counts). Checked against its GLB, loaded back.
 //
@@ -49,7 +49,7 @@
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's): x = (lon - lon0)
 // 111320 cos(lat0), z = (lat0 - lat) 111070. Static parts are merged into one mesh per material; windows, cars, poles and
 // corrals are InstancedMeshes. One canvas texture (the signs, 1024 x 256). No Math.random (variation from a seed).
-import { BUILDINGS, PARKING, EASEMENT } from "./division-orleans-area/footprints.js";
+import { BUILDINGS, PARKING, EASEMENT } from "./parts/footprints.js";
 
 export const DIVISION_ORLEANS_AREA_CENTRE = [-87.6368, 41.9038];   // as DIVISION_ORLEANS_CENTRE: Division St, 22 m east of the el
 export const DIVISION_ORLEANS_AREA_BBOX = [-87.64101, 41.90061, -87.63311, 41.90657];   // [W, S, E, N], the footprints

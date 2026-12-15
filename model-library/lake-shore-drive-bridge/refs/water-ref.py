@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Print WATER_REF and LAND_REF for assets/lake-shore-drive-bridge.js: the water round the river mouth and the land
+"""Print WATER_REF and LAND_REF for model-library/lake-shore-drive-bridge/lake-shore-drive-bridge.js: the water round the river mouth and the land
 between it, in REF metres (x east, z south about REF), clipped to BOX, for the model's preview water (v3).
 
 Water is OpenStreetMap's: the Chicago River multipolygon (relation 13730103: ways 1253684270, 23565757, 1188399967,
@@ -8,7 +8,7 @@ which also takes in the inlet round DuSable Park and the channel under the drive
 faces are picked by the test points in LAKE_AT). Land is the box less the water. Each ring is oriented counter-clockwise
 in (x, z) with holes clockwise, so the water (or land) is always on the left of an edge; simplified to SIMPLIFY m.
 
-    python3 refs/lake-shore-drive-bridge/water-ref.py        # caches the Overpass answer in refs/lake-shore-drive-bridge/private/
+    python3 model-library/lake-shore-drive-bridge/refs/water-ref.py        # caches the Overpass answer in model-library/lake-shore-drive-bridge/private/
 
 Map data (c) OpenStreetMap contributors, ODbL.
 """

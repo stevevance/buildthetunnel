@@ -1,12 +1,12 @@
-"""Turn measure.py's LiDAR and OSM samples into the module's data and write assets/ogilvie-embankment.js from
+"""Turn measure.py's LiDAR and OSM samples into the module's data and write model-library/ogilvie-embankment/ogilvie-embankment.js from
 module-template.js.   python3 -I gen.py
 
-Heights are metres above 180.6 m NAVD88 (street level at Ogilvie, as assets/ogilvie-500-west-madison.js uses).
+Heights are metres above 180.6 m NAVD88 (street level at Ogilvie, as model-library/ogilvie-500-west-madison/ogilvie-500-west-madison.js uses).
 Offsets are metres to the right (east of a northbound line) of each strip's centreline, the same as measure.py's."""
 import json, os, statistics as st
 HERE = os.path.dirname(os.path.abspath(__file__))
 DATA = os.path.join(HERE, "..", "data")
-ROOT = os.path.join(HERE, "..", "..", "..")
+ROOT = os.path.join(HERE, "..", "..", "..", "brag-output", "2026-11-24-cab-ride-hyde-rogers", "..")
 G0 = 180.6
 H_ = json.load(open(os.path.join(DATA, "stations.json")))
 GN = json.load(open(os.path.join(DATA, "geneva.json")))
@@ -128,7 +128,7 @@ out = {"harvard": harvard, "geneva": geneva, "harvardBridges": HB, "genevaBridge
 json.dump(out, open(os.path.join(DATA, "model-data.json"), "w"))
 tpl = open(os.path.join(HERE, "module-template.js")).read()
 js = json.dumps(out, separators=(",", ":"))
-open(os.path.join(ROOT, "assets", "ogilvie-embankment.js"), "w").write(tpl.replace("/*@DATA@*/null", js))
+open(os.path.join(ROOT, "model-library", "ogilvie-embankment", "ogilvie-embankment.js"), "w").write(tpl.replace("/*@DATA@*/null", js))
 print("harvard", len(harvard), "geneva", len(geneva), "tracks", len(tracks), "track km", round(sum(
     sum(math.hypot(*(a - b for a, b in zip(xy(*p[:2]), xy(*q[:2])))) for p, q in zip(t, t[1:])) for t in tracks) / 1000, 2))
 for r in harvard[::10]: print(" H d %5.0f  H %.1f  top %6.1f..%5.1f  feet %6.1f..%5.1f" % (r[0], r[5], r[6], r[7], r[8], r[9]))

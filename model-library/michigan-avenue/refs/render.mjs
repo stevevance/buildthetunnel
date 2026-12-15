@@ -1,10 +1,10 @@
-// node refs/michigan-avenue/render.mjs <out-dir> name=cx,cy,cz@lx,ly,lz[@fov] ...
-// A software rasteriser (no browser here): builds assets/michigan-avenue.js round its centre, expands the instances,
+// node model-library/michigan-avenue/refs/render.mjs <out-dir> name=cx,cy,cz@lx,ly,lz[@fov] ...
+// A software rasteriser (no browser here): builds model-library/michigan-avenue/michigan-avenue.js round its centre, expands the instances,
 // draws every triangle with a z-buffer, flat sun-and-sky shading and 2x supersampling, on a plain ground, to 1400 px PNGs.
 import fs from "node:fs";
 import zlib from "node:zlib";
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as M from "../../assets/michigan-avenue.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as M from "../michigan-avenue.js";
 const [outDir, ...views] = process.argv.slice(2);
 const W = 1400, H = 900, SS = 2, w = W * SS, h = H * SS;
 const g = M.buildMichiganAvenue({ THREE });

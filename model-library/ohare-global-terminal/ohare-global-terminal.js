@@ -46,9 +46,9 @@
  *     edge parallel to Concourse D. The concourse is centred in it from east to west and runs south past it.
  *   - The Global Terminal's landside frontage and its ends: Terminal 2's landside wall, OSM way 163500141 (its
  *     north-west and east corners, 234 m apart); the Global Terminal stops 0.6 m short of each end.
- *   - Grades: 2022 LiDAR (ISGS DTM; refs/ohare-global-terminal/lidar-*.csv), as above. Scale for the design section:
+ *   - Grades: 2022 LiDAR (ISGS DTM; model-library/ohare-global-terminal/refs/lidar-*.csv), as above. Scale for the design section:
  *     the Hilton's roof, 31.5 m (DSM median 229.1 m less 197.65 m).
- * FROM THE DESIGN (renderings, section and descriptions; refs/ohare-global-terminal/SOURCES.md)
+ * FROM THE DESIGN (renderings, section and descriptions; model-library/ohare-global-terminal/ohare-global-terminal.md)
  *   - Concourse D: the vault (eaves 13.0 m, crown 21.5 m above its grade, scaled from the renderings against the
  *     150 ft width), the head's oculus dimple, crown skylights, the south curtain wall, 19 gates (one A380 gate at the
  *     south end), a lower apron level of dark panels under a glass gate level.
@@ -66,8 +66,8 @@
  *   - Glass gate levels from 6 m, a light slab band at 5.6-6.8 m (5.0-6.2 m on the Global Terminal), mullions every
  *     4-4.5 m, jet bridges 29 m long retracted along the walls, rooftop units on D's head and E's roof.
  *
- * Sources: refs/ohare-global-terminal/SOURCES.md. Counts are on the group as userData.counts (and in
- * previews/ohare-global-terminal/ohare-global-terminal.json): "built" 53,406 triangles, 10 materials, 868 instances
+ * Sources: model-library/ohare-global-terminal/ohare-global-terminal.md. Counts are on the group as userData.counts (and in
+ * model-library/ohare-global-terminal/stills/ohare-global-terminal.json): "built" 53,406 triangles, 10 materials, 868 instances
  * (49 jet bridges, 692 mullions, 98 skylights, 22 rooftop units, 7 tree columns); "today" 22,072 triangles,
  * 8 materials, 600 instances (33 jet bridges, 447 mullions, 98 skylights, 22 rooftop units). No textures.
  * Lint: `node tools/scene-lint.mjs --query devmap-models=ohare-global-terminal --station ohare-global-terminal`.

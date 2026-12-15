@@ -1,7 +1,7 @@
-// node refs/uchicago-cancer-pavilion/test-build.mjs: builds the module in Node (no canvas textures) and prints the
+// node model-library/uchicago-cancer-pavilion/refs/test-build.mjs: builds the module in Node (no canvas textures) and prints the
 // counts, the bounding box, the footprints and the bbox check
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as m from "../../assets/uchicago-cancer-pavilion.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as m from "../uchicago-cancer-pavilion.js";
 const g = m.buildUchicagoCancerPavilion({ THREE });
 const box = new THREE.Box3().setFromObject(g);
 console.log("counts", g.userData.counts);

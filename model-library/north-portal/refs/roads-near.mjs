@@ -1,7 +1,7 @@
 // Which of the film's streets (city-wide.js, from OSM) come near the north ramp: prints each road's name, width and its
 // nearest approach to the line between d = 14980 and 15240 (local metres, film origin).
 import fs from "node:fs";
-const city = (await import("../../assets/city-wide.js")).default;
+const city = (await import("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/city-wide.js")).default;
 const N = JSON.parse(fs.readFileSync(new URL("./portal-geometry.json", import.meta.url))).north.filter((s) => s.d >= 14980 && s.d <= 15240);
 const out = [];
 for (const rd of city.roads || []) {

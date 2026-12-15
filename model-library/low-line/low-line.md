@@ -1,6 +1,6 @@
 # Low Line references
 
-For `assets/low-line.js` (the old C&NW industrial track from the north portal junction to Kinzie St).
+For `model-library/low-line/low-line.js` (the old C&NW industrial track from the north portal junction to Kinzie St).
 
 | File | What it is | Source | License |
 |------|------------|--------|---------|

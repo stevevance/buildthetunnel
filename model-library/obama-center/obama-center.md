@@ -1,6 +1,6 @@
 # The Obama Presidential Center: reference images
 
-The sources behind `assets/obama-center.js`: the Obama Presidential Center in Jackson Park, 6001-6121 S Stony Island Ave
+The sources behind `model-library/obama-center/obama-center.js`: the Obama Presidential Center in Jackson Park, 6001-6121 S Stony Island Ave
 (Tod Williams Billie Tsien Architects with Interactive Design Architects; opened June 19, 2026). The module's coordinates
 are meters from the film's origin, or from `OBAMA_CENTRE` (-87.585879, 41.786262, the Museum tower) when that is passed:
 x east, z south.

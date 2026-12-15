@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Roosevelt Road bridge: the deck profile and the bent lines baked into assets/roosevelt-road-bridge.js.
+"""Roosevelt Road bridge: the deck profile and the bent lines baked into model-library/roosevelt-road-bridge/roosevelt-road-bridge.js.
   python3 gen_data.py <dir with centre.csv (lidar_profile.py along the centreline, 5 m) and osm2.json (Overpass, tracks)>
 Profile: LiDAR DSM along the centreline, median of 5 samples (takes out vehicles), minus 180.66 m NAVD88, every 15 m.
 Bents: the midpoints of the wider gaps between the yard tracks (OSM) at the deck's north and south edges."""

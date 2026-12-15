@@ -82,12 +82,12 @@
 // Where the numbers come from:
 //   - The el's alignment: OpenStreetMap (December 2026; ways 1217577704, 1217577711, "North Side Main Line", layer 2);
 //     its centre is the mean of the two ways (their spacing in OSM is 3.2-3.6 m; drawn 3.7 m apart, assumed).
-//   - Its height: Cook County 2022 LiDAR (ISGS IL_Cook_DSM_2022, IL_Cook_DTM_2022), refs/division-orleans/along.csv and
+//   - Its height: Cook County 2022 LiDAR (ISGS IL_Cook_DSM_2022, IL_Cook_DTM_2022), model-library/division-orleans/refs/along.csv and
 //     cross80.csv: the top of the deck (rails and ties) 5.6-5.8 m above the ground along all 260 m sampled (5.8 m at
 //     Division), MEASURED; the deck 7 m wide (a cross-section 80 m north of Division), MEASURED; the ground 180.6-181.1 m
 //     NAVD88 (180.9 at the site; DIVISION_ORLEANS_GROUND_NAVD88), MEASURED; no dip in Division St under the el.
 //     Top of rail taken as 5.6 m. Column spacing: not readable in the DSM at this resolution; 15 m, ASSUMED.
-//   - v3, the extension's height: the same LiDAR every 10 m along the whole centre line (refs/division-orleans/along-v3.csv,
+//   - v3, the extension's height: the same LiDAR every 10 m along the whole centre line (model-library/division-orleans/refs/along-v3.csv,
 //     .png): DSM minus DTM 6.5-6.6 m at the Chicago station, 6.0-6.3 on the S-curve, 5.5-6.0 from Chestnut to Elm, 5.6-5.9
 //     north of Division, 5.9-6.2 at Sedgwick; ground 180.4-181.7 m NAVD88; MEASURED. Drawn (TOR_KNOTS) less 0.2 m as at
 //     Division: top of rail 6.4 m at Chicago, 5.4-5.9 between, 5.8 at Sedgwick. The streets crossed (OSM centre lines):
@@ -106,7 +106,7 @@
 //   material and sign. Not checked against the zoning (the lot is in a PD-scale context; the tower needs a PD).
 // Research: whether the Northwestern Elevated (1900) had a station at Division St is unconfirmed (Chicago-L.org's station
 // index lists "Division" between Schiller and Oak, but its page is gone; no dates found); no CTA, City or CHA proposal for
-// an infill station here was found. Sources: refs/division-orleans/SOURCES.md.
+// an infill station here was found. Sources: model-library/division-orleans/division-orleans.md.
 //
 //   import * as THREE from "three";
 //   import { buildDivisionOrleans, divisionOrleansSite } from "./division-orleans.js";
@@ -115,7 +115,7 @@
 // Coordinates: local metres, x east, z south, y up (street level 0), from `origin` ([lon, lat]; by default the film's).
 // Pass { origin: DIVISION_ORLEANS_CENTRE } to build round the site. Needs a browser (canvas sign textures).
 // Checked by the coordinator (2026-12-10): the podium's footprint matches Cook County parcel 17-04-220-050 to within about
-// 1 m against the USDA NAIP aerial (refs/division-orleans/footprint-check-naip.png, made by footprint-check.py; OSM's
+// 1 m against the USDA NAIP aerial (model-library/division-orleans/refs/footprint-check-naip.png, made by footprint-check.py; OSM's
 // Division St centre line runs down the street's middle in the aerial, so the registration is good). Today the library
 // (about 37 x 36 m) fills the lot's east three quarters and the west 12 m is a paved lot with the shed in its north-west
 // corner; the podium, lot line to lot line, replaces both. North, the lot abuts the condo building on 17-04-220-059; east
@@ -163,7 +163,7 @@
 // v9 (2026-12-12): a maintenance walkway of steel grating between the tracks, the whole length drawn.
 // Counts (v3; v4-v9 add a few thousand boxes): 134,576 triangles (50,968 of them the six riders), 58 materials (9 of them sign textures); userData.counts.
 // With elSouth and elNorth off: 108,654 and 55. (v1: 129,610 and 50; v2: 134,962 and 55.)
-import { peopleKit } from "../model-library/_lib/people.js";
+import { peopleKit } from "../_lib/people.js";
 
 export const DIVISION_ORLEANS_CENTRE = [-87.6368, 41.9038];     // Division St's centre line, 22 m east of the el
 export const DIVISION_ORLEANS_BBOX = [-87.64040, 41.89490, -87.63545, 41.91060];   // [W, S, E, N]: the model, sidewalks to the el's ends (v3: Chicago to Sedgwick)
@@ -173,7 +173,7 @@ const FILM_ORIGIN = [-87.620063, 41.863968];
 // OpenStreetMap's two tracks (v3: Franklin St south of the Chicago station, round the S-curve at Chicago Ave and
 // Institute Pl, north on the alley west of Orleans, round the curve west at Sedgwick to Hudson Ave), south to north,
 // [lon, lat]: ways 1333501901, 1217577707, 1217577706, 1217577704, 59221035 and 1217577709, 33704092, 1217577691,
-// 1217577711, 1217577713 (refs/division-orleans/tracks-v3.mjs), clipped at 41.89495 and -87.6403
+// 1217577711, 1217577713 (model-library/division-orleans/refs/tracks-v3.mjs), clipped at 41.89495 and -87.6403
 const T_A = [[-87.6356477,41.8949500],[-87.6356536,41.8951846],[-87.6356819,41.8963070],[-87.6356827,41.8963571],[-87.6356852,41.8963864],[-87.6356950,41.8964453],[-87.6357381,41.8965588],[-87.6357711,41.8966117],[-87.6358135,41.8966684],[-87.6358802,41.8967294],[-87.6359222,41.8967629],[-87.6362928,41.8970589],[-87.6363337,41.8970915],[-87.6363675,41.8971218],[-87.6364339,41.8971870],[-87.6364713,41.8972337],[-87.6365012,41.8972849],[-87.6365210,41.8973315],[-87.6365324,41.8973662],[-87.6365447,41.8974286],[-87.6365538,41.8975476],[-87.6365581,41.8977157],[-87.6365724,41.8981037],[-87.6365848,41.8984351],[-87.6365989,41.8987797],[-87.6366453,41.8999962],[-87.6366839,41.9009615],[-87.6366929,41.9012461],[-87.6366938,41.9012762],[-87.6366918,41.9013361],[-87.6366849,41.9013899],[-87.6366767,41.9014511],[-87.6366626,41.9015212],[-87.6366316,41.9016239],[-87.6364767,41.9021152],[-87.6364652,41.9021717],[-87.6364591,41.9022176],[-87.6364578,41.9022838],[-87.6364642,41.9023462],[-87.6364737,41.9024024],[-87.6364918,41.9024649],[-87.6365208,41.9025309],[-87.6365583,41.9025968],[-87.6366502,41.9027178],[-87.6368047,41.9029190],[-87.6368812,41.9030195],[-87.6369192,41.9030764],[-87.6369481,41.9031278],[-87.6369714,41.9031775],[-87.6369954,41.9032474],[-87.6370100,41.9033050],[-87.6370204,41.9033570],[-87.6370245,41.9034363],[-87.6370366,41.9037031],[-87.6370946,41.9047139],[-87.6371053,41.9048817],[-87.6371111,41.9050519],[-87.6371290,41.9057356],[-87.6371314,41.9058218],[-87.6371443,41.9064426],[-87.6371721,41.9071152],[-87.6371982,41.9077036],[-87.6372235,41.9083496],[-87.6372459,41.9088658],[-87.6372707,41.9094357],[-87.6372784,41.9096350],[-87.6372881,41.9097913],[-87.6373102,41.9099018],[-87.6373243,41.9099551],[-87.6373670,41.9100507],[-87.6374059,41.9101104],[-87.6374408,41.9101534],[-87.6374819,41.9101954],[-87.6375212,41.9102297],[-87.6375957,41.9102842],[-87.6377008,41.9103397],[-87.6377978,41.9103768],[-87.6378786,41.9104001],[-87.6379339,41.9104129],[-87.6379958,41.9104229],[-87.6380481,41.9104300],[-87.6381012,41.9104335],[-87.6381845,41.9104343],[-87.6393016,41.9104184],[-87.6394484,41.9104204],[-87.6396303,41.9104283],[-87.6397639,41.9104326],[-87.6399412,41.9104382],[-87.6400923,41.9104360],[-87.6403000,41.9104329]];
 const T_B = [[-87.6356889,41.8949500],[-87.6356952,41.8951839],[-87.6356985,41.8953070],[-87.6357270,41.8963565],[-87.6357307,41.8964019],[-87.6357437,41.8964600],[-87.6357770,41.8965475],[-87.6357879,41.8965665],[-87.6358382,41.8966371],[-87.6359094,41.8967055],[-87.6359542,41.8967414],[-87.6363178,41.8970341],[-87.6363981,41.8970988],[-87.6364828,41.8971803],[-87.6365129,41.8972157],[-87.6365498,41.8972761],[-87.6365643,41.8973097],[-87.6365764,41.8973534],[-87.6365881,41.8974175],[-87.6365947,41.8975473],[-87.6365977,41.8976428],[-87.6366153,41.8981044],[-87.6366292,41.8984423],[-87.6366499,41.8989798],[-87.6366749,41.8996626],[-87.6367038,41.9003796],[-87.6367268,41.9009610],[-87.6367388,41.9012464],[-87.6367388,41.9012825],[-87.6367355,41.9013559],[-87.6367290,41.9014170],[-87.6367205,41.9014671],[-87.6367087,41.9015241],[-87.6366966,41.9015658],[-87.6366667,41.9016620],[-87.6365760,41.9019461],[-87.6365407,41.9020657],[-87.6365131,41.9021529],[-87.6365066,41.9021954],[-87.6365013,41.9022502],[-87.6365039,41.9023133],[-87.6365105,41.9023589],[-87.6365264,41.9024270],[-87.6365483,41.9024866],[-87.6365730,41.9025401],[-87.6366048,41.9025901],[-87.6367421,41.9027716],[-87.6369220,41.9030048],[-87.6369603,41.9030622],[-87.6369855,41.9031087],[-87.6370100,41.9031615],[-87.6370296,41.9032113],[-87.6370479,41.9032752],[-87.6370613,41.9033402],[-87.6370652,41.9033890],[-87.6370681,41.9034366],[-87.6370803,41.9037020],[-87.6370893,41.9039105],[-87.6370960,41.9040683],[-87.6371370,41.9047129],[-87.6371468,41.9048664],[-87.6371547,41.9050496],[-87.6371709,41.9057337],[-87.6371739,41.9058239],[-87.6371912,41.9064426],[-87.6372169,41.9071125],[-87.6372412,41.9077036],[-87.6372676,41.9083492],[-87.6372894,41.9088658],[-87.6373135,41.9094354],[-87.6373227,41.9096353],[-87.6373321,41.9097887],[-87.6373457,41.9098780],[-87.6373672,41.9099470],[-87.6374082,41.9100377],[-87.6374467,41.9100949],[-87.6374743,41.9101313],[-87.6375162,41.9101758],[-87.6375640,41.9102169],[-87.6376394,41.9102682],[-87.6377409,41.9103195],[-87.6378347,41.9103543],[-87.6379183,41.9103762],[-87.6379967,41.9103914],[-87.6381002,41.9104025],[-87.6381975,41.9104039],[-87.6382736,41.9104021],[-87.6392736,41.9103861],[-87.6394445,41.9103884],[-87.6397653,41.9104023],[-87.6399779,41.9104055],[-87.6400903,41.9104038],[-87.6403000,41.9104006]];
 // Cook County parcel 17-04-220-050 (the library's lot), [lon, lat]
@@ -209,7 +209,7 @@ const nearOn = (t, x, z) => {
   return best;
 };
 // the top of rail above the street (v3): the 2022 LiDAR's DSM minus DTM on the centre line every 10 m
-// (refs/division-orleans/along-v3.csv), less 0.2 m as at Division (v1 measured 5.8 there and drew the rail at 5.6), as
+// (model-library/division-orleans/refs/along-v3.csv), less 0.2 m as at Division (v1 measured 5.8 there and drew the rail at 5.6), as
 // [lat, m] knots; held at 5.6 m along the Division stretch (41.9030-41.9061) so its station is unchanged
 const TOR_KNOTS = [[41.8949, 6.4], [41.8966, 6.4], [41.8970, 5.9], [41.8982, 5.9], [41.8990, 5.6], [41.8996, 5.4], [41.9003, 5.5],
   [41.9012, 5.6], [41.9017, 5.75], [41.9022, 5.8], [41.90300, 5.6], [41.9061, 5.6], [41.9075, 5.65], [41.9090, 5.7], [41.9100, 5.75], [41.9104, 5.8], [42, 5.8]];
@@ -905,7 +905,7 @@ export function buildDivisionOrleans({ THREE, origin = FILM_ORIGIN, station = tr
     for (const z of [-16.2, -18.3, -20.4]) { box(DARK, 1.86, (GF - 0.55 + 2.75) / 2, z, 0.015, GF - 0.55 - 2.75, 0.015); pend.push(mtx(1.86, 2.62, z)); glow.push(mtx(1.86, 2.48, z)); }
     instanced(new THREE.CylinderGeometry(0.07, 0.22, 0.26, 18, 1, true), mat("pendant", 0x15a3bb, { roughness: 0.5, side: THREE.DoubleSide }), pend);
     instanced(new THREE.CylinderGeometry(0.2, 0.2, 0.01, 18), LAMP0(), glow);
-    // the menu: Chicago/Halsted's board (assets/chicago-halsted-station.js), its items and prices
+    // the menu: Chicago/Halsted's board (model-library/chicago-halsted-station/chicago-halsted-station.js), its items and prices
     const menu = lit(sign(2.4, 0.9, (c, W, H) => {
       const u = W / 1024;
       c.fillStyle = "#1d2a2e"; c.fillRect(0, 0, W, H); c.fillStyle = "#15a3bb"; c.fillRect(0, 0, W, 14 * u);

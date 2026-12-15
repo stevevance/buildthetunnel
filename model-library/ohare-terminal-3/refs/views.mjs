@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // tools/model-views.mjs adapted for the Linux droplet (Chrome at /usr/bin/google-chrome, software GL); same arguments:
-//   node refs/jw-marriott/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
+//   node model-library/jw-marriott/refs/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
 // view: name=cx,cy,cz@lx,ly,lz[@fov] or name=frame:dx,dy,dz. Uses tools/model-views.html unchanged.
 import fs from "node:fs";
 import http from "node:http";
@@ -8,7 +8,7 @@ import path from "node:path";
 import { createRequire } from "node:module";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const puppeteer = createRequire(path.join(ROOT, "tools/x.js"))("puppeteer-core");
 const CHROME = process.env.CHROME || "/usr/bin/google-chrome";
 const args = process.argv.slice(2);

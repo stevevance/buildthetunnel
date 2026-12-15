@@ -1,4 +1,4 @@
-// Terminal 1's OSM outlines in local metres: node refs/ohare-terminal-1/osm-t1.mjs <overpass.json> <out.json> [png]
+// Terminal 1's OSM outlines in local metres: node model-library/ohare-terminal-1/refs/osm-t1.mjs <overpass.json> <out.json> [png]
 // Keeps Concourse B (way 163500101), Concourse C (rel 13749364), Terminal 1 (rel 20666733), the unnamed terminal
 // way 163500130, Terminal 2 (way 163500141), the E/F link (163500105), the ATS-T1 station, the gates (B*, C*) and jet
 // bridges; prints each ring simplified to 1.5 m, and plots them to a PNG (if PIL-free: a PPM written by hand).

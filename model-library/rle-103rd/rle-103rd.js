@@ -44,7 +44,7 @@
 //     deck's edge, a train beside the near platform, a stair and a tower on each side), the towers' and stairs' places, the
 //     stationhouse's place and front, the two exit enclosures beside 103rd with their stairs rising south (VIS04, the
 //     newest), the plaza furniture, the screen, the bus and the train. The renderings were matched by camera (the side-by-
-//     sides are in refs/rle-103rd/SOURCES.md's list), so these positions are fitted to the pictures, not measured.
+//     sides are in model-library/rle-103rd/rle-103rd.md's list), so these positions are fitted to the pictures, not measured.
 //   - The site: OpenStreetMap (November 2026): the guideway's centre line is the middle of the RLE's two railway=construction
 //     ways 1125364745 and 1524103124 at 103rd St (no offset); the UP's ways 58060389 and 58064707 (20.6 and 24.6 m east of
 //     it); W 103rd St and S Eggleston Ave (its centre line 14.4 m west). The bearing (0.92 degrees east of south) follows the
@@ -95,7 +95,7 @@
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]). Pass { origin: RLE_103RD_CENTRE } to put
 // the guideway's centre line over the middle of 103rd St at (0, 0, 0). It needs a browser (or another DOM with <canvas>):
 // the textures are painted on canvas. Nothing is random.
-import { rleKit } from "./rle-kit.js";
+import { rleKit } from "../rle-kit/rle-kit.js";
 
 export const RLE_103RD_CENTRE = [-87.633411, 41.707051];         // the middle of OSM's two RLE ways, over the 103rd St centre line
 const FILM_ORIGIN = [-87.620063, 41.863968];

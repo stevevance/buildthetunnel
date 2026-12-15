@@ -1,6 +1,6 @@
 # Damen Green Line v2: heights of the Lake St "L" at Damen Ave from Cook County's 2022 LiDAR (ISGS DSM less DTM).
 # Samples in the module's own frame (s along the line toward the Loop, t square to it, toward the south), every 3 m
-# along each track and a cross-section every 6 m. Run: python3 -I refs/damen-green-line/lidar-v2.py > refs/damen-green-line/lidar-v2.txt
+# along each track and a cross-section every 6 m. Run: python3 -I model-library/damen-green-line/refs/lidar-v2.py > model-library/damen-green-line/refs/lidar-v2.txt
 import json, math, statistics as st, urllib.parse, urllib.request
 
 C = (-87.677146, 41.884973)

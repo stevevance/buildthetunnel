@@ -1,4 +1,4 @@
-# python3 -I refs/daley-center/render.py <tris.json> <out dir>: stills of the model without a browser (the models
+# python3 -I model-library/daley-center/refs/render.py <tris.json> <out dir>: stills of the model without a browser (the models
 # droplet has no Chrome). Flat-shaded triangles, painter's algorithm, drawn at 2x and downscaled to 1400 px.
 import json, math, os, sys
 from PIL import Image, ImageDraw

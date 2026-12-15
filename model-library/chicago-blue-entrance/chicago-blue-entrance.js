@@ -18,7 +18,7 @@
 //   - Which entrance and when: Chicago-L.org's station page (the island stairway closed for the kiosk February 6-24, 2020;
 //     the other two stairways got theirs the same winter) and CTA's "Your New Blue" improvements page ("new entry kiosks at
 //     each stair opening", granite treads and risers, glazed tile, lighting), with its rendering of a kiosk at Grand
-//     (refs/chicago-blue-entrance/cta-ynb-grand-rendering.jpg: a steel-framed glass kiosk, steel panels low on the sides,
+//     (model-library/chicago-blue-entrance/refs/cta-ynb-grand-rendering.jpg: a steel-framed glass kiosk, steel panels low on the sides,
 //     the station's sign high on the end).
 //   - Where: OpenStreetMap (November 2026): the railway=subway_entrance node 2162253293 (-87.6550095, 41.8961233) on the
 //     island, and its building, city-wide.js i = 9491. The station node is 736035818.
@@ -36,12 +36,12 @@
 // stairway (north side of Chicago Ave, i = 9492) and the west one (south-west corner, i = 9493), and at Grand's three
 // (521 N Milwaukee; on Halsted St north of Grand, i = 9490; north side of Grand, i = 9488; south side, i = 9489). Each from
 // the 2022 LiDAR in strips along its axis (3.4-3.5 m tall, 8.0-8.4 x 2.5 m, square to the street grid), the OSM
-// subway_entrance nodes, and Nearmap's vertical of March 9, 2026 (refs/chicago-blue-entrance/private/; with Steven's OK),
+// subway_entrance nodes, and Nearmap's vertical of March 9, 2026 (model-library/chicago-blue-entrance/private/; with Steven's OK),
 // which shows the kiosks' roofs blue (the island's too; the model's are gray, kept as first built) and the one on Halsted
 // darker. Each OSM node sits 0.4-1.3 m inside one end, the end away from the intersection: taken as the open end, the
 // stair running down toward the mezzanine under the intersection (assumed). By that rule the island kiosk would open to
 // the south-east (its node, 2162253293, is 0.1 m inside that end), not the north-west drawn here: unverified.
-//   Reference images: refs/chicago-blue-entrance/SOURCES.md.
+//   Reference images: model-library/chicago-blue-entrance/chicago-blue-entrance.md.
 //
 //   import * as THREE from "three";
 //   import { buildChicagoBlueEntrance, chicagoBlueEntranceSite, buildBlueLineKiosks, blueLineKiosksSite } from "./chicago-blue-entrance.js";

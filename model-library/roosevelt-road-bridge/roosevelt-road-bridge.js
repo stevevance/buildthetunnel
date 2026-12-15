@@ -24,7 +24,7 @@
  *
  * MEASURED
  *   - Deck heights: 2022 Cook County LiDAR (ISGS DSM), along the centreline every 5 m, median of 5 samples, every 15 m
- *     in PROFILE (refs/roosevelt-road-bridge/gen_data.py, lidar-centreline.csv): 0 at -87.63966, +0.8 at Canal St, +3.9
+ *     in PROFILE (model-library/roosevelt-road-bridge/refs/gen_data.py, lidar-centreline.csv): 0 at -87.63966, +0.8 at Canal St, +3.9
  *     at the west abutment, +5.4 to +5.8 over the yards, +6.3 to +7.2 on the bascule span, +7.2 to +8.0 from the river
  *     to the Rock Island bridge (7.4-8.0 along Roosevelt Collection), +6.8 at Clark St, 0 at -87.62772 (State St).
  *   - Deck edges: 33 LiDAR cross-sections: 33-34.5 m wide on the fill both sides of the river, 30 m over the yards,
@@ -42,7 +42,7 @@
  *     between two side ramps (8.5 and 9 m wide) that reach grade at 41.86506; north, a bridge from 41.86763 (+6.6) to
  *     41.86838 (+3.9), then fill to grade at 41.86927. Lumber St ramp: +6.1 at the deck to grade at 41.86648.
  *   - Yard tracks under the west viaduct: OSM, 32 tracks; the bents stand in the wider gaps between them (BENTS).
- * FROM PHOTOS (Commons, 2004-2023; refs/roosevelt-road-bridge/SOURCES.md)
+ * FROM PHOTOS (Commons, 2004-2023; model-library/roosevelt-road-bridge/roosevelt-road-bridge.md)
  *   - The bascule leaves are deck trusses, dark, deepest at the piers and shallow at mid-span, with a steel railing;
  *     stone piers with yellow fenders at the water; the bridge houses are round, battered limestone drums with a band
  *     of windows under a cornice and a low dome; small obelisks stand along the approaches.
@@ -77,15 +77,15 @@
  * eastbound traffic queued in two lanes at Clark, but its lane lines aren't legible, so none are drawn.
  *
  * V4 (2026-12-08, Steven: "use the true height of the roosevelt road viaduct"): re-measured at each bent and each gap
- * (refs/roosevelt-road-bridge/measure_v4.py, measure-v4.csv): deck top (DSM) +4.7 at bent 1, +5.4 to +5.8 at bents 2-12;
+ * (model-library/roosevelt-road-bridge/refs/measure_v4.py, measure-v4.csv): deck top (DSM) +4.7 at bent 1, +5.4 to +5.8 at bents 2-12;
  * the ground under the deck (DTM) -2.36 at bent 1 rising to -1.59 at bent 12 (and -1.51 at the west pier); the yard beside
  * it agrees within 0.2 m. The girders' and caps' undersides aren't seen by the LiDAR (first returns): 1.65 and 1.95 m below
  * the deck top (assumed), so the real clearance is 5.1 (bent 1), 5.5-5.8 (bents 2-12) to the caps and 0.3 m more to the
  * girders. The deck over the yards is now 1.7-2.5 m higher than the DSM (7.6-7.9); bent 1 and bent 12 come out 0.3 and 0.6 m
  * short of their real clearance (the eases). rooseveltRoadBents now gives each line's top and soffit
- * (refs/roosevelt-road-bridge/check_v4.mjs prints them against the real clearance).
+ * (model-library/roosevelt-road-bridge/refs/check_v4.mjs prints them against the real clearance).
  *
- * Sources: refs/roosevelt-road-bridge/SOURCES.md. Counts (refs/roosevelt-road-bridge/export-glb.mjs): 12,835 triangles counting
+ * Sources: model-library/roosevelt-road-bridge/roosevelt-road-bridge.md. Counts (model-library/roosevelt-road-bridge/refs/export-glb.mjs): 12,835 triangles counting
  * the 193 instances (lamp posts, obelisks, pilasters), 21 materials (22 with previewWater), one mesh per material, two
  * canvas textures of 1024 x 128; builds in about 15 ms. The same figures are in the group's userData.counts.
  */

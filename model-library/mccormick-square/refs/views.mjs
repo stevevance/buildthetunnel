@@ -1,14 +1,14 @@
-// McCormick Square (adapted from refs/mccormick-place/views.mjs): build assets/mccormick-square.js in Node (no browser on
+// McCormick Square (adapted from model-library/mccormick-place/refs/views.mjs): build model-library/mccormick-square/mccormick-square.js in Node (no browser on
 // the droplet), count it, draw stills with a small software rasterizer (flat shading, sun + sky, z-buffer, 2x
 // supersampled), optionally with the neighbouring McCormick Place halls for context (--context), and write the GLB.
-//   node refs/mccormick-square/views.mjs [--opts JSON] [--context] [--sheet NAME] [--glb] <name>=cx,cy,cz@lx,ly,lz[@fov] ...
-// Stills go to previews/mccormick-square/<name>.png (1400 x 800); --glb writes previews/mccormick-square/mccormick-square.glb/.json.
+//   node model-library/mccormick-square/refs/views.mjs [--opts JSON] [--context] [--sheet NAME] [--glb] <name>=cx,cy,cz@lx,ly,lz[@fov] ...
+// Stills go to model-library/mccormick-square/stills/<name>.png (1400 x 800); --glb writes model-library/mccormick-square/stills/mccormick-square.glb/.json.
 import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 import { fileURLToPath } from "node:url";
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildMccormickSquare as buildMccormickPlace, MCCORMICK_SQUARE_CENTRE as MCCORMICK_PLACE_CENTRE, MCCORMICK_SQUARE_GROUND_NAVD88 as MCCORMICK_PLACE_GROUND_NAVD88 } from "../../assets/mccormick-square.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildMccormickSquare as buildMccormickPlace, MCCORMICK_SQUARE_CENTRE as MCCORMICK_PLACE_CENTRE, MCCORMICK_SQUARE_GROUND_NAVD88 as MCCORMICK_PLACE_GROUND_NAVD88 } from "../mccormick-square.js";
 const mccormickPlaceTracks = () => ({});
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
@@ -27,7 +27,7 @@ const meshes = []; let tris = 0, below = 0;
 group.traverse((o) => { if (o.isMesh) meshes.push(o); });
 const drawn = [...meshes];
 if (flag("--context")) {                      // the convention halls beside it, drawn but not counted or exported
-  const { buildMccormickPlace: bmp } = await import("../../assets/mccormick-place.js");
+  const { buildMccormickPlace: bmp } = await import("../../mccormick-place/mccormick-place.js");
   const g2 = bmp({ THREE, origin: MCCORMICK_PLACE_CENTRE }); g2.traverse((o) => { if (o.isMesh) drawn.push(o); });
 }
 const tracksNear = new Set();
@@ -163,7 +163,7 @@ if (sheet && shots.length) {
 
 // ---- the GLB (one node per material: positions and normals) and its sidecar, then read back ----
 if (glb) {
-  const json = { asset: { version: "2.0", generator: "refs/mccormick-square/views.mjs" }, scene: 0, scenes: [{ name: "mccormick-square", nodes: [] }], nodes: [], meshes: [], materials: [], accessors: [], bufferViews: [], buffers: [] };
+  const json = { asset: { version: "2.0", generator: "model-library/mccormick-square/refs/views.mjs" }, scene: 0, scenes: [{ name: "mccormick-square", nodes: [] }], nodes: [], meshes: [], materials: [], accessors: [], bufferViews: [], buffers: [] };
   const bufs = []; let off = 0;
   const addView = (arr, target) => { const b = Buffer.from(arr.buffer, arr.byteOffset, arr.byteLength); bufs.push(b); json.bufferViews.push({ buffer: 0, byteOffset: off, byteLength: b.length, target }); off += b.length; return json.bufferViews.length - 1; };
   for (const m of meshes) {
@@ -191,10 +191,10 @@ if (glb) {
   console.log(`GLB ${(g.length / 1e6).toFixed(2)} MB; read back: ${backTris} triangles, ${back.materials.length} materials (built: ${tris}, ${meshes.length})`);
   fs.writeFileSync(path.join(OUT, "mccormick-square.json"), JSON.stringify({
     name: "McCormick Square: Wintrust Arena, Marriott Marquis Chicago, Hyatt Regency McCormick Place",
-    module: "assets/mccormick-square.js", builder: "buildMccormickSquare", options: opts,
+    module: "model-library/mccormick-square/mccormick-square.js", builder: "buildMccormickSquare", options: opts,
     origin: MCCORMICK_PLACE_CENTRE, groundNAVD88_m: MCCORMICK_PLACE_GROUND_NAVD88,
     axes: "metres; x east, y up, z south (glTF -z is north); x = (lon - lon0)*111320*cos(lat0), z = (lat0 - lat)*111070",
     bbox: { min: box.min.toArray(), max: box.max.toArray() }, triangles: tris, materials: meshes.length,
-    sources: "OpenStreetMap contributors (ODbL); Cook County 2022 LiDAR (ISGS); Wikimedia Commons photos (CC BY-SA). See refs/mccormick-square/SOURCES.md",
+    sources: "OpenStreetMap contributors (ODbL); Cook County 2022 LiDAR (ISGS); Wikimedia Commons photos (CC BY-SA). See model-library/mccormick-square/mccormick-square.md",
   }, null, 1));
 }

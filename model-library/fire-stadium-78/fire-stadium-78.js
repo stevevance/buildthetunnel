@@ -37,7 +37,7 @@
  *   - Left out: the Phase 1 parking garage, surface parking and ride-share lot north and south of the stadium, the
  *     riverfront activation west of Wells, and every later phase of The 78.
  *
- * Sources: refs/fire-stadium-78/SOURCES.md. Construction state: 8,724 triangles, 11 materials; designed: 10,588
+ * Sources: model-library/fire-stadium-78/fire-stadium-78.md. Construction state: 8,724 triangles, 11 materials; designed: 10,588
  * triangles, 16 materials; one mesh per material and frame; two canvas textures (facade 1024 px, pitch 1024 x 683) in
  * the designed state only.
  */

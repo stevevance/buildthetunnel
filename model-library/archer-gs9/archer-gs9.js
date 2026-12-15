@@ -39,7 +39,7 @@
  * apron round the cut hides its inside from lines of sight up to 70 degrees off vertical; it runs on
  * under the two buildings north of the cut, so that holds with or without them.
  *
- * Sources: refs/archer-gs9/SOURCES.md. 44,711 triangles, 37 materials, 38 meshes, no textures (32,676, 21, 21 without buildings).
+ * Sources: model-library/archer-gs9/archer-gs9.md. 44,711 triangles, 37 materials, 38 meshes, no textures (32,676, 21, 21 without buildings).
  */
 export const ARCHER_GS9_CENTRE = [-87.73804, 41.79945];
 const FT = 0.3048, UX = 0.979, UZ = -0.2038, VZ = 1.0214, Z0 = 0.16;

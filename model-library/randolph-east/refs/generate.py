@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Write the OSM rings into assets/randolph-east.js (between // RINGS-BEGIN and // RINGS-END) as local metres about
-RANDOLPH_EAST_CENTRE, and save the OSM ways used as refs/randolph-east/osm-buildings.json. Usage, from the project:
-  python3 -I refs/randolph-east/generate.py <overpass json from osm.ql>"""
+"""Write the OSM rings into model-library/randolph-east/randolph-east.js (between // RINGS-BEGIN and // RINGS-END) as local metres about
+RANDOLPH_EAST_CENTRE, and save the OSM ways used as model-library/randolph-east/refs/osm-buildings.json. Usage, from the project:
+  python3 -I model-library/randolph-east/refs/generate.py <overpass json from osm.ql>"""
 import json, math, re, sys
 
 C0, C1 = -87.6195, 41.8852
@@ -25,10 +25,10 @@ for k, wid in WAYS.items():
     for p in g: flat += [round((p["lon"] - C0) * KX, 2), round((C1 - p["lat"]) * KZ, 2)]
     lines.append(f"  {k}: [{', '.join(f'{v:g}' for v in flat)}], // way {wid} {e['tags'].get('name', '')}".rstrip())
 block = "// RINGS-BEGIN\nconst R = {\n" + "\n".join(lines) + "\n};\n// RINGS-END"
-path = "assets/randolph-east.js"
+path = "model-library/randolph-east/randolph-east.js"
 src = open(path).read()
 src = re.sub(r"// RINGS-BEGIN.*?// RINGS-END", lambda m: block, src, flags=re.S)
 open(path, "w").write(src)
-json.dump({"source": "OpenStreetMap contributors, ODbL; Overpass via overspan, refs/randolph-east/osm.ql",
-           "elements": keep}, open("refs/randolph-east/osm-buildings.json", "w"), indent=0)
+json.dump({"source": "OpenStreetMap contributors, ODbL; Overpass via overspan, model-library/randolph-east/refs/osm.ql",
+           "elements": keep}, open("model-library/randolph-east/refs/osm-buildings.json", "w"), indent=0)
 print(len(WAYS), "rings written")

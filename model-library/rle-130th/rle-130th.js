@@ -74,7 +74,7 @@
 //   the west wall's 4 m offset from the yard lead (the site plan draws no yard lead, so the buildings move 4 m west for
 //   it); the bus area, the lot, the plaza's layout, trees, lights, people and buses; the overpass's structure.
 //   Left out: the Kensington Branch east of the tracks, the forest preserve road, signals, fare equipment, the inside.
-//   Reference images: refs/rle-130th/SOURCES.md.
+//   Reference images: model-library/rle-130th/rle-130th.md.
 //
 //   import * as THREE from "three";
 //   import { buildRle130th, RLE_130TH_CENTRE } from "./rle-130th.js";
@@ -84,7 +84,7 @@
 // lakefront). Pass { origin: RLE_130TH_CENTRE } to put the frame's origin (version 3's island centre line at 293+40; since
 // version 4 the running tracks' centre line is at s = -3.375 and the stub end at t = -103.8) at (0, 0, 0), on the ground. (Version 1 put that point at OpenStreetMap's bumpers, 24 m further south-south-east.) It needs a
 // browser (or another DOM with <canvas>): the textures are painted on canvas, here and in the kit. Nothing random.
-import { rleKit } from "./rle-kit.js";
+import { rleKit } from "../rle-kit/rle-kit.js";
 
 export const RLE_130TH_CENTRE = [-87.593221, 41.656015];         // the frame's origin: v3's island centre line at 293+40
 const FILM_ORIGIN = [-87.620063, 41.863968];

@@ -28,7 +28,7 @@
  *   - Footprint: OSM relation 20178000 (Terminal 5 - International), its stitched outer ring, Douglas-Peucker 0.6 m
  *     (RING below); the garage (OSM relation 17707833) is a separate ring and is not included.
  *   - Gate positions: OSM aeroway=gate nodes M1-M40 (33 nodes; MARS pairs within 8 m merged, one bridge each).
- *   - Heights: 2022 Cook County LiDAR (ISGS DSM minus the DTM; refs/ohare-terminal-5/lidar-grid.csv on an 8 m grid,
+ *   - Heights: 2022 Cook County LiDAR (ISGS DSM minus the DTM; model-library/ohare-terminal-5/refs/lidar-grid.csv on an 8 m grid,
  *     lidar-cross.csv and lidar-frontage.csv sections at 1.5-2 m). Apron 198.19 m (DTM median outside the outline).
  *     Above the apron: concourse side roofs 8-9 m, spines 13 m (8 m wide, centred in the leg and at z 200.5 in the
  *     south concourse); headhouse block 13-14 m; departures hall 15 m at its ends to 21-22 m mid-length, about 23 m
@@ -37,7 +37,7 @@
  *     (east eaves), 15 m at the southeast corner; departures deck 4.6 m (the curb datum).
  *   - The pier's north end (north of z = 46) reads as open ground in the spring 2022 DSM: it was under construction.
  *     It is drawn to the OSM outline with the pier's roof continued (FROM THE DESIGN AND PHOTOS, not measured).
- * FROM THE PHOTOS (refs/ohare-terminal-5/SOURCES.md)
+ * FROM THE PHOTOS (model-library/ohare-terminal-5/ohare-terminal-5.md)
  *   - The glazed barrel-vault skylights over the concourse spines (wm-1), the hall's glazed landside wall and its
  *     two longitudinal skylights (wm-7), the white swept roof over the expansion's pier, tan lower walls on the
  *     expansion and white/grey panels with a glazing band on the original concourses (wm-4, wm-5, wm-11).
@@ -47,14 +47,14 @@
  *   - Jet bridges: rotunda 2.2 m radius 2.8 m off the wall, a 20.5 m tunnel 2.8 x 3.0 m, cab 3.5 m, floor about
  *     4 m above the apron, parked parallel to the wall. Rooftop units: sizes and spacing from a seed.
  *
- * Sources: refs/ohare-terminal-5/SOURCES.md. Counts are on the group as userData.counts (and in
- * previews/ohare-terminal-5/ohare-terminal-5.json): @COUNTS@
+ * Sources: model-library/ohare-terminal-5/ohare-terminal-5.md. Counts are on the group as userData.counts (and in
+ * model-library/ohare-terminal-5/stills/ohare-terminal-5.json): @COUNTS@
  */
 export const OHARE_TERMINAL_5_CENTRE = @CENTRE@;
 // [west, south, east, north]: the terminal's outline plus 30 m (the jet bridges)
 export const OHARE_TERMINAL_5_BBOX = @BBOX@;
 
-// ---- Data from refs/ohare-terminal-5/gen_module.py: flat [x, z, ...] local metres about the centre ----
+// ---- Data from model-library/ohare-terminal-5/refs/gen_module.py: flat [x, z, ...] local metres about the centre ----
 /*@DATA@*/
 const APRON = APRON_NAVD88 - CURB_NAVD88; // y of the apron
 const Y = (h) => APRON + h; // a height above the apron, as y

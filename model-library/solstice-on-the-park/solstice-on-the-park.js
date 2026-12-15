@@ -26,7 +26,7 @@
 //   the north face's tilt (0.9 m) and its stagger, copied from the south; the mullions, the panels and the slots on the
 //   ends; the crown's posts and rails (no diagonals) and the mechanical penthouse behind it; the green roof's extent; the
 //   link's and garage's walls (no photographs of them); the stair head at 13.6 m.
-// Reference images: refs/solstice-on-the-park/SOURCES.md
+// Reference images: model-library/solstice-on-the-park/solstice-on-the-park.md
 //
 //   import * as THREE from "three";
 //   import { buildSolstice, solsticeSite } from "./solstice-on-the-park.js";

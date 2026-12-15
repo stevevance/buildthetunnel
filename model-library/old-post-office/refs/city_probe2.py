@@ -2,7 +2,7 @@
 # python3 -I city_probe2.py <project root>: the city layer's roads (w, ends) and the film's route near the post office.
 import json, math, sys, os
 ROOT = sys.argv[1]
-d = json.load(open(os.path.join(ROOT, "refs/old-post-office/city-near.json")))["city-wide.js"]
+d = json.load(open(os.path.join(ROOT, "model-library/old-post-office/refs/city-near.json")))["city-wide.js"]
 for r in d["roads"]:
     p = r["p"]; print("R w%.1f n%d" % (r["w"], len(p) // 2), p[:4], "...", p[-4:])
 s = open(os.path.join(ROOT, "assets/city.js")).read()

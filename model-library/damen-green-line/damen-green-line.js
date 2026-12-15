@@ -35,9 +35,9 @@
 //     portal (1305844274), the sidewalks and the two streets' center lines. Everything is square to the line, which
 //     runs 2.85 degrees north of east here; the model is built in the line's own frame.
 //   - The structure's height: Cook County's 2022 LiDAR (ISGS IL_Cook_DSM_2022 less IL_Cook_DTM_2022; seven sections
-//     across the line and one along it, refs/damen-green-line/lidar-lake-st-structure.txt): its top 6.3 to 6.5 m
+//     across the line and one along it, model-library/damen-green-line/refs/lidar-lake-st-structure.txt): its top 6.3 to 6.5 m
 //     above the street along all 360 m sampled, 7 m wide, and cross girders reaching 7 m each side at the bents.
-//     v2 (2026-12-08; refs/damen-green-line/lidar-v2.py and lidar-v2.txt): 55 sections every 6 m and both tracks
+//     v2 (2026-12-08; model-library/damen-green-line/refs/lidar-v2.py and lidar-v2.txt): 55 sections every 6 m and both tracks
 //     every 3 m. Measured: the ties 6.30 m above Lake St along the platforms (DSM median on each track, 6.16 to 6.51),
 //     6.37 m beyond them; the top of rail 6.45 m (the DSM's 95th percentile across the tracks, 6.39 to 6.63); the
 //     street under the station 181.41 to 181.74 m NAVD88 (Damen Ave 0.2 m lower than Lake St, so the deck reads
@@ -49,7 +49,7 @@
 //     They are stacked from the measured rail (assumed): platforms 1.1 m above it (CTA's standard), canopies 3.4 m
 //     above the platforms, the bridge clear of the canopies (truss 5.5 to 9.7 m above the rail); the hall's roof
 //     (3.7 m above the rail), the fins (12.4 m) and the north tower (14.1 m) in proportion to those in Wikimedia
-//     Commons' photographs (refs/damen-green-line/SOURCES.md).
+//     Commons' photographs (model-library/damen-green-line/damen-green-line.md).
 //   - The look, from the same photographs (AlphaBeta135 and Kidfly182, CC BY 4.0, 2024 to 2026): the tan structure;
 //     white canopy frames with glass; the blue tactile strip at the platform's edge; board-formed grey concrete; the
 //     hall's glass on slim columns under a wood soffit with a silver fascia; the green truss; the translucent stair
@@ -61,7 +61,7 @@
 //   Left out: trains, people, cars, trees, the third rails, the stair and escalator inside the hall, bus shelters,
 //   bike racks, lights, the artwork on the hall's glass, and the CTA's logo, which the real
 //   station carries on the north tower's cap and on the portal: no logo or artwork is reproduced here.
-//   Reference images: refs/damen-green-line/SOURCES.md
+//   Reference images: model-library/damen-green-line/damen-green-line.md
 //   Size: 1,876 triangles, 21 materials (one mesh per material; canvas textures of 1024 px at most).
 //
 //   import * as THREE from "three";

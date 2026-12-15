@@ -1,6 +1,6 @@
 # Division/Orleans area: sources
 
-`assets/division-orleans-area.js` draws the buildings round the proposed Division/Orleans station (`assets/division-orleans.js`)
+`model-library/division-orleans-area/division-orleans-area.js` draws the buildings round the proposed Division/Orleans station (`model-library/division-orleans/division-orleans.js`)
 and the Jewel-Osco shopping centre at Division and Sedgwick, as they stand (2022 LiDAR), with Onni's towers from PD 136.
 Files here are our own analysis of public data. `private/` (gitignored) holds the LiDAR rasters and working crops.
 
@@ -12,8 +12,8 @@ Files here are our own analysis of public data. `private/` (gitignored) holds th
 | `parcels.json` | Cook County parcels, datacatalog.cookcountyil.gov 77tz-riq7 (`within_box`) | Cook County | Public data | Fetched 2026-12-10 | Parcels round the site | The library's lot (17-04-220-050) and the CTA right of way (17-04-500-*) kept clear; PD 136's parcel 17-04-451-009 (its north-west corner places the CTA easement) |
 | `overlay.py`, `overlay-330.png`, `private/onni.png`, `private/jewel.png`, `private/onni-east.png` | Ours: NAIP and the nDSM side by side, with OSM footprints, parcels and a 50 m grid | BuildTheTunnel | | 2026-12-10 | Checks | Onni's tower plates (the LiDAR holes): phase 1 x 114-179, z 49-70; phase 2 = OSM way 656606802; phase 3 x 46-99, z 145-168; the Jewel's raised spine (x -239 to -220) |
 | PD 136 ordinance SO2019-5519 (session scratchpad `pd136/`, pages 16-17) | City of Chicago, Plan Commission 2018-12-20, applicant Onni Atrium Apartments LP, Hartshorne Plunkard | City of Chicago | Public record | 2019 | Site plan; CTA easement areas | Atrium Village 9 stories, 79'-6"; phase 1 32 stories, 341'-8" (complete); phase 2 39 stories, 430'-0" (under construction); phase 3 41 stories, 447'-2" (proposed); the 30 x 100 ft "Future Transit Station" easement at the north-west corner |
-| `make-footprints.py` | Ours | BuildTheTunnel | | 2026-12-10 | Generator | Writes `assets/division-orleans-area/footprints.js` |
-| `export-glb.mjs` | Ours, after `refs/division-orleans/export-glb.mjs` | BuildTheTunnel | | 2026-12-10 | GLB exporter | |
+| `make-footprints.py` | Ours | BuildTheTunnel | | 2026-12-10 | Generator | Writes `model-library/division-orleans-area/parts/footprints.js` |
+| `export-glb.mjs` | Ours, after `model-library/division-orleans/refs/export-glb.mjs` | BuildTheTunnel | | 2026-12-10 | GLB exporter | |
 
 Not used: no photographs (none searched for, for time), Google Maps in any form, YoChicago, Nearmap, Mapillary.
 

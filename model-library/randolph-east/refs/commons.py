@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Fetch one openly licensed Wikimedia Commons photo (1600 px) per building category into refs/randolph-east/, with its
-licence metadata in commons.json. Usage: python3 -I refs/randolph-east/commons.py"""
+"""Fetch one openly licensed Wikimedia Commons photo (1600 px) per building category into model-library/randolph-east/refs/, with its
+licence metadata in commons.json. Usage: python3 -I model-library/randolph-east/refs/commons.py"""
 import json, re, time, urllib.parse, urllib.request
-OUT = "refs/randolph-east/"
+OUT = "model-library/randolph-east/refs/"
 UA = {"User-Agent": "BuildTheTunnel-models/1.0 (Chicago Cityscape dev map; contact via chicagocityscape.com)"}
 CATS = {"aon": "Aon Center (Chicago)", "pru2": "Two Prudential Plaza", "pru1": "One Prudential Plaza",
         "bcbs": "Blue Cross Blue Shield Tower", "p340": "340 on the Park", "buck": "The Buckingham (Chicago)",

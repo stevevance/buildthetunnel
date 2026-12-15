@@ -28,7 +28,7 @@
  *   - Footprint: OSM relation 20178000 (Terminal 5 - International), its stitched outer ring, Douglas-Peucker 0.6 m
  *     (RING below); the garage (OSM relation 17707833) is a separate ring and is not included.
  *   - Gate positions: OSM aeroway=gate nodes M1-M40 (33 nodes; MARS pairs within 8 m merged, one bridge each).
- *   - Heights: 2022 Cook County LiDAR (ISGS DSM minus the DTM; refs/ohare-terminal-5/lidar-grid.csv on an 8 m grid,
+ *   - Heights: 2022 Cook County LiDAR (ISGS DSM minus the DTM; model-library/ohare-terminal-5/refs/lidar-grid.csv on an 8 m grid,
  *     lidar-cross.csv and lidar-frontage.csv sections at 1.5-2 m). Apron 198.19 m (DTM median outside the outline).
  *     Above the apron: concourse side roofs 8-9 m, spines 13 m (8 m wide, centred in the leg and at z 200.5 in the
  *     south concourse); headhouse block 13-14 m; departures hall 15 m at its ends to 21-22 m mid-length, about 23 m
@@ -37,7 +37,7 @@
  *     (east eaves), 15 m at the southeast corner; departures deck 4.6 m (the curb datum).
  *   - The pier's north end (north of z = 46) reads as open ground in the spring 2022 DSM: it was under construction.
  *     It is drawn to the OSM outline with the pier's roof continued (FROM THE DESIGN AND PHOTOS, not measured).
- * FROM THE PHOTOS (refs/ohare-terminal-5/SOURCES.md)
+ * FROM THE PHOTOS (model-library/ohare-terminal-5/ohare-terminal-5.md)
  *   - The glazed barrel-vault skylights over the concourse spines (wm-1), the hall's glazed landside wall and its
  *     two longitudinal skylights (wm-7), the white swept roof over the expansion's pier, tan lower walls on the
  *     expansion and white/grey panels with a glazing band on the original concourses (wm-4, wm-5, wm-11).
@@ -47,8 +47,8 @@
  *   - Jet bridges: rotunda 2.2 m radius 2.8 m off the wall, a 20.5 m tunnel 2.8 x 3.0 m, cab 3.5 m, floor about
  *     4 m above the apron, parked parallel to the wall. Rooftop units: sizes and spacing from a seed.
  *
- * Sources: refs/ohare-terminal-5/SOURCES.md. Counts are on the group as userData.counts (and in
- * previews/ohare-terminal-5/ohare-terminal-5.json): 7,698 triangles (259 instances: 25 jet bridges in two InstancedMeshes, 146 hall mullion fins, 63 rooftop units),
+ * Sources: model-library/ohare-terminal-5/ohare-terminal-5.md. Counts are on the group as userData.counts (and in
+ * model-library/ohare-terminal-5/stills/ohare-terminal-5.json): 7,698 triangles (259 instances: 25 jet bridges in two InstancedMeshes, 146 hall mullion fins, 63 rooftop units),
  * 10 materials, 4 canvas textures (256 px). Lint: `node tools/scene-lint.mjs --query devmap-models=ohare-terminal-5
  * --station ohare-terminal-5` (no issues).
  */
@@ -56,7 +56,7 @@ export const OHARE_TERMINAL_5_CENTRE = [-87.887513, 41.975795];
 // [west, south, east, north]: the terminal's outline plus 30 m (the jet bridges)
 export const OHARE_TERMINAL_5_BBOX = [-87.893222, 41.973463, -87.881804, 41.978127];
 
-// ---- Data from refs/ohare-terminal-5/gen_module.py: flat [x, z, ...] local metres about the centre ----
+// ---- Data from model-library/ohare-terminal-5/refs/gen_module.py: flat [x, z, ...] local metres about the centre ----
 const RING = [-442.5, -224.3, -441.6, -221.6, -438.9, -219.8, -435.1, -211.8, -427.9, -194.8, -429.1, -194.3, -424.4, -184.5, -426.4, -183.7, -426.9, -184.8, -430.7, -183.0, -421.0, -158.8, -420.4, -159.1, -419.7, -157.7, -415.5, -159.5, -404.3, -134.7, -408.6, -132.8, -399.6, -112.6, -400.2, -112.3, -398.7, -108.8, -397.9, -109.0, -397.3, -107.6, -393.0, -109.5, -382.1, -84.6, -386.2, -82.6, -376.2, -58.6, -375.6, -59.0, -374.9, -57.4, -370.7, -59.3, -347.4, -6.8, -349.9, 14.9, -350.2, 35.6, -348.1, 54.7, -345.6, 67.8, -344.0, 71.3, -365.6, 93.2, -357.7, 113.7, -340.8, 144.4, -344.4, 147.6, -337.4, 157.1, -351.9, 174.6, -350.6, 176.0, -353.0, 179.0, -350.7, 180.9, -351.7, 182.0, -347.4, 186.0, -346.4, 185.0, -345.5, 185.8, -321.9, 209.9, -322.8, 210.8, -318.3, 215.1, -317.2, 213.9, -315.2, 215.9, -312.9, 213.9, -311.1, 215.0, -293.2, 201.2, -283.9, 207.8, -281.2, 204.0, -263.1, 214.7, -229.0, 229.0, -209.9, 210.6, -193.2, 213.6, -191.9, 216.1, -164.7, 220.8, -166.7, 217.9, -165.7, 217.1, -168.5, 213.2, -157.9, 213.6, -146.6, 212.4, -117.5, 207.9, -84.8, 207.5, -84.7, 212.2, -58.6, 212.9, -58.6, 212.1, -57.0, 212.1, -57.0, 207.5, -20.7, 207.3, -20.7, 211.9, 5.3, 212.7, 5.3, 212.1, 6.9, 212.1, 6.9, 207.3, 43.1, 207.3, 43.2, 211.9, 65.3, 211.9, 65.3, 212.6, 69.3, 212.6, 69.2, 211.9, 70.8, 211.9, 70.8, 207.2, 107.0, 207.1, 107.0, 211.8, 129.2, 211.8, 129.3, 212.5, 133.1, 212.6, 133.1, 211.7, 134.7, 211.7, 134.7, 207.0, 170.9, 207.0, 170.9, 211.7, 197.0, 211.7, 198.3, 214.4, 204.5, 216.1, 208.7, 215.0, 213.2, 212.1, 213.1, 206.3, 278.0, 205.9, 282.3, 212.8, 304.2, 212.5, 304.1, 205.4, 358.8, 205.1, 363.8, 212.5, 386.8, 212.3, 386.8, 205.2, 435.3, 205.0, 442.5, 196.5, 431.8, 149.2, 438.1, 147.6, 433.3, 125.8, 427.3, 123.5, 413.9, 69.1, 418.8, 62.2, 418.4, 59.5, 413.9, 41.3, 407.5, 42.7, 405.6, 35.1, 387.0, 58.4, 396.2, 97.5, 387.4, 99.7, 391.3, 116.2, 400.0, 113.8, 400.3, 119.7, 398.9, 123.6, 385.2, 140.8, 381.0, 137.4, 364.0, 158.8, 368.0, 162.0, 356.6, 177.0, 352.4, 180.3, 348.7, 181.8, 345.4, 182.1, 345.5, 174.0, 328.1, 174.0, 328.4, 182.4, 236.0, 182.8, 236.0, 174.1, 218.7, 174.3, 218.7, 182.8, 198.7, 182.8, 142.2, 189.8, -121.7, 190.3, -125.7, 186.4, -128.4, 185.6, -133.8, 186.4, -325.6, -4.7, -324.8, -7.1, -325.1, -11.8, -327.4, -15.4, -333.1, -17.8, -386.8, -140.2, -385.6, -140.8, -409.9, -193.8, -417.8, -190.2, -421.4, -197.8, -422.2, -197.4, -433.3, -221.7, -432.9, -224.7, -433.8, -227.1, -435.8, -228.7, -438.9, -229.0, -441.5, -227.4];
 // [ref, x, z]: OSM aeroway=gate nodes (refs M...), MARS pairs within 8 m merged into one position
 const GATES = [["M1/M2", -441.5, -227.4], ["M3", -426.3, -188.6], ["M4", -421.8, -160.6], ["M5/M6", -408.7, -144.6], ["M7", -399.5, -110.7], ["M8", -369.8, -57.2], ["M9", -355.1, -24.1], ["M10/M11", -348.2, 53.7], ["M14/15", -328.0, 161.8], ["M16/17", -298.9, 191.6], ["M18", -212.0, 212.3], ["M19", -147.7, 212.5], ["M20", -60.5, 212.8], ["M21", 3.4, 212.7], ["M24", 67.3, 212.6], ["M25", 131.2, 212.5], ["M26/M27", 205.5, 215.9], ["M28", 284.7, 212.8], ["M29", 302.3, 212.6], ["M30", 372.7, 212.4], ["M40", 406.7, 40.0], ["M39/M38", 416.9, 53.7], ["M32/M33", 424.6, 205.2], ["M37/M36", 437.0, 142.6], ["M35/M34", 440.5, 186.2]];

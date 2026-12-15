@@ -1,7 +1,7 @@
 #!/bin/sh
-# sh refs/uchicago-cancer-pavilion/fetch.sh: downloads the Chicago YIMBY renderings (CannonDesign) and construction
-# photos into refs/uchicago-cancer-pavilion/private/ (not openly licensed; used for shape, pattern and materials only)
-D=refs/uchicago-cancer-pavilion/private
+# sh model-library/uchicago-cancer-pavilion/refs/fetch.sh: downloads the Chicago YIMBY renderings (CannonDesign) and construction
+# photos into model-library/uchicago-cancer-pavilion/private/ (not openly licensed; used for shape, pattern and materials only)
+D=model-library/uchicago-cancer-pavilion/refs/private
 for i in 01 02 03 04 05 06; do
   curl -sfL -A "Mozilla/5.0" -o $D/UCHI-Cancer-$i.png https://chicagoyimby.com/wp-content/uploads/2023/03/UCHI-Cancer-$i.png || rm -f $D/UCHI-Cancer-$i.png
 done

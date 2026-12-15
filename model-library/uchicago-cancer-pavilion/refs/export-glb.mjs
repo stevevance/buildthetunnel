@@ -1,6 +1,6 @@
-// node refs/uchicago-cancer-pavilion/export-glb.mjs <project root> <out.glb> <out.json> [options JSON]: builds assets/uchicago-cancer-pavilion.js
+// node model-library/uchicago-cancer-pavilion/refs/export-glb.mjs <project root> <out.glb> <out.json> [options JSON]: builds model-library/uchicago-cancer-pavilion/uchicago-cancer-pavilion.js
 // round its centre in headless Chrome (Linux), counts it (instances counted), exports a GLB, loads it back, counts
-// again, and writes the JSON sidecar. Adapted from refs/jw-marriott/export-glb.mjs.
+// again, and writes the JSON sidecar. Adapted from model-library/jw-marriott/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

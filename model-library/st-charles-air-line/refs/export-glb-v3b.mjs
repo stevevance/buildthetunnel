@@ -1,12 +1,12 @@
-// Export assets/st-charles-air-line.js as previews/st-charles-air-line/st-charles-air-line-v3b.glb with its .json sidecar
-// (headless Chrome on Linux).   node refs/st-charles-air-line/export-glb.mjs
+// Export model-library/st-charles-air-line/st-charles-air-line.js as model-library/st-charles-air-line/stills/st-charles-air-line-v3b.glb with its .json sidecar
+// (headless Chrome on Linux).   node model-library/st-charles-air-line/refs/export-glb.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const OUT = path.join(ROOT, "previews/st-charles-air-line");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
 const server = http.createServer((req, res) => {

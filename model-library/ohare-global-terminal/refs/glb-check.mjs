@@ -1,11 +1,11 @@
 // Read the GLB back (its JSON chunk), count triangles (instanced nodes times their instances) and materials, and write
-// the sidecar previews/ohare-global-terminal/ohare-global-terminal.json.
-//   node refs/ohare-global-terminal/glb-check.mjs
+// the sidecar model-library/ohare-global-terminal/stills/ohare-global-terminal.json.
+//   node model-library/ohare-global-terminal/refs/glb-check.mjs
 import fs from "node:fs";
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as M from "../../assets/ohare-global-terminal.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as M from "../ohare-global-terminal.js";
 
-const file = "previews/ohare-global-terminal/ohare-global-terminal.glb";
+const file = "model-library/ohare-global-terminal/stills/ohare-global-terminal.glb";
 const buf = fs.readFileSync(file), len = buf.readUInt32LE(12);
 const gl = JSON.parse(buf.subarray(20, 20 + len).toString("utf8"));
 let tris = 0, inst = 0;
@@ -26,5 +26,5 @@ const sidecar = {
   counts: { built, today, glb: { triangles: tris, instances: inst, materials: gl.materials.length } },
   bytes: buf.length,
 };
-fs.writeFileSync("previews/ohare-global-terminal/ohare-global-terminal.json", JSON.stringify(sidecar, null, 2) + "\n");
+fs.writeFileSync("model-library/ohare-global-terminal/stills/ohare-global-terminal.json", JSON.stringify(sidecar, null, 2) + "\n");
 console.log("wrote sidecar,", buf.length, "bytes GLB");

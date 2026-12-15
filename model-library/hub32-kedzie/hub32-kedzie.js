@@ -9,7 +9,7 @@
 // winner (March 2023, then seven stories and 63 units), revised to five stories, 51 units, 3,800 sq ft of retail and a
 // 12-car garage off Lake St (City Council rezoning November 2025; Community Development Commission TIF funds, February
 // 2026). No construction start was reported. It is drawn from the revised rendering, site plan, east and west elevations
-// and 4th-floor plan (Chicago YIMBY, November 2025; kept in refs/hub32-kedzie/private/), on its lot: the city-owned
+// and 4th-floor plan (Chicago YIMBY, November 2025; kept in model-library/hub32-kedzie/private/), on its lot: the city-owned
 // vacant land between Lake St and Maypole Ave (the 2022 LiDAR reads only trees there).
 //
 // What it draws:
@@ -39,14 +39,14 @@
 //
 // Where the numbers come from (local metres, the street at y = 0 = 182.9 m NAVD88, measured):
 //   - Cook County's 2022 LiDAR (ISGS IL_Cook_DSM_2022 less IL_Cook_DTM_2022): a 1 m grid over 448 x 267 m
-//     (refs/hub32-kedzie/lidar-grid.py, lidar-fit.py, lidar-grid.png) and three point sections (lidar-*.csv). Measured:
+//     (model-library/hub32-kedzie/refs/lidar-grid.py, lidar-fit.py, lidar-grid.png) and three point sections (lidar-*.csv). Measured:
 //     the line's axis, 4.43 degrees south of east heading east, crossing Kedzie Ave's centre at 41.884367 N; the ties
 //     6.0 to 6.2 m above the street all 300 m; the two tracks' decks centred 5.8 m apart; the platforms 7.3 to 7.5 m up
 //     at their uncovered ends, from 52 m west of Kedzie Ave to 72 m east, their outer edges 8.9 m from the axis; the
 //     canopies 10.6 to 10.8 m up, from 32 m west to 56 m east; the roof over Kedzie Ave 12.1 to 12.7 m up, 24 m along
 //     and 20 m across; two towers 15.6 m up (NW of the roof and SE of it: taken as the lifts). Not measurable: undersides,
 //     girder depths, anything under the canopies. The Hub32 lot reads 0 m (vacant) in 2022.
-//   - The photos (refs/hub32-kedzie/commons/, see SOURCES.md): the canopy's form, columns and fittings, the railings,
+//   - The photos (model-library/hub32-kedzie/refs/commons/, see SOURCES.md): the canopy's form, columns and fittings, the railings,
 //     signs, benches, the coloured glass of the station house, the white tube trusses, the blue edge strip, the walkway
 //     and its pipe railing. Colours and proportions read from them, not measured.
 //   - Hub32 (assumed from the drawings, scaled by the plan's dimensions): the lot 195 ft (59.4 m) along Kedzie Ave and
@@ -63,7 +63,7 @@
 //   - OpenStreetMap could not be reached from the droplet in v1, and v2 did not retry: the plan is from the LiDAR and
 //     the Hub32 site plan.
 //   Left out: trains, people, cars, trees, the street, the platform's fare equipment and the turnstiles.
-//   Reference images: refs/hub32-kedzie/SOURCES.md
+//   Reference images: model-library/hub32-kedzie/hub32-kedzie.md
 //   Size: 65,396 triangles, 37 materials (v1: 3,324 and 17); one merged mesh per material per frame, InstancedMesh for
 //   repeated parts (ties, stiffeners, bracing, bents, insulators, posts, canopy parts, signs, benches, trusses, rooftop
 //   units), canvas textures at most 512 px. Builds in about 0.3 s (Node) to 0.9 s (headless Chrome, with textures).

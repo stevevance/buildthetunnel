@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Exports previews/north-portal/north-portal.glb and its .json sidecar (and a preview PNG) through Chrome, then checks the
-// GLB's counts against the built model's.   node refs/north-portal/export-glb.mjs
+// Exports model-library/north-portal/stills/north-portal.glb and its .json sidecar (and a preview PNG) through Chrome, then checks the
+// GLB's counts against the built model's.   node model-library/north-portal/refs/export-glb.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -29,9 +29,9 @@ try {
   fs.writeFileSync(path.join(OUT, "north-portal-v2.glb"), Buffer.from(r.glb, "base64"));
   fs.writeFileSync(path.join(OUT, "north-portal-v2-glb-preview.png"),Buffer.from(r.png.split(",")[1], "base64"));
   const side = {
-    name: "north-portal", model: "assets/north-portal.js (buildNorthPortal, apron: true)",
+    name: "north-portal", model: "model-library/north-portal/north-portal.js (buildNorthPortal, apron: true)",
     origin: r.centre, originNote: "[lon, lat] at the model's (0, 0, 0): the ramp's middle, d = 15102.5 on the film's line",
-    groundNAVD88: 179.5, groundNote: "street grade beside the portal, 2022 Cook County LiDAR DTM (as measured for assets/ohio-feeder.js); y = 0 is this grade",
+    groundNAVD88: 179.5, groundNote: "street grade beside the portal, 2022 Cook County LiDAR DTM (as measured for model-library/ohio-feeder/ohio-feeder.js); y = 0 is this grade",
     axes: "metres; x east, y up, z south", bbox: r.bbox,
     triangles: r.built.triangles, materials: r.built.materials, loadedBack: r.loaded,
     note: "Includes a ground apron and stand-ins for the trench floor and a 38 m stub of the bore, which the film draws itself.",

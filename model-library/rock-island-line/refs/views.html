@@ -1,14 +1,14 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>rock island line views</title>
-<script type="importmap">{"imports":{"three":"../../assets/vendor/three.module.js"}}</script></head>
+<script type="importmap">{"imports":{"three":"../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js"}}</script></head>
 <body style="margin:0;background:#c4d3e0">
 <canvas id="c" width="1400" height="788"></canvas>
 <script type="module">
 // The Rock Island line and its train with their neighbours, from set viewpoints, plus the counts and the two GLBs.
-// Driven by refs/rock-island-line/views.mjs.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import * as RI from "../../assets/rock-island-line.js";
+// Driven by model-library/rock-island-line/refs/views.mjs.
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import * as RI from "../rock-island-line.js";
 const FILM = [-87.620063, 41.863968];
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
@@ -34,7 +34,7 @@ window.run = async (wantGlb) => {
   out.counts = { line: count(lineObj), train: count(train), buildMs: [Math.round(t1 - t0), Math.round(t2 - t1)], trainLen: train.userData.len, vehicles: train.children.map((v) => v.userData) };
   const A = scene0(); A.add(lineObj);
   for (const [file, fn] of [["roosevelt-road-bridge.js", "buildRooseveltRoadBridge"], ["roosevelt-collection.js", "buildRooseveltCollection"], ["target-clark.js", "buildTargetClark"], ["fire-stadium-78.js", "buildFireStadium78"]]) {
-    try { const m = await import(`../../assets/${file}`); A.add(await m[fn]({ THREE, origin: FILM })); } catch (e) { out.log.push(file + ": " + e.message); }
+    try { const m = await import(`../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/${file}`); A.add(await m[fn]({ THREE, origin: FILM })); } catch (e) { out.log.push(file + ": " + e.message); }
   }
   const pts = RI.rockIslandTrack(FILM, "southbound");
   place(train, pts, pts.findIndex((p) => p[2] >= -170) * 5); A.add(train);

@@ -32,11 +32,11 @@
 //     398847067, the garage; way 218662509, the grounds). OSM draws the college as one outline; the parts inside it
 //     are from the LiDAR.
 //   - Heights and the parts: Cook County's 2022 LiDAR (ISGS IL_Cook_DSM_2022 over IL_Cook_DTM_2022, sampled on 4 m
-//     and 7 m grids; ground 180.8 m NAVD88; refs/malcolm-x-college/lidar-malcolm-x-college-4m-grid.txt). Every
+//     and 7 m grids; ground 180.8 m NAVD88; model-library/malcolm-x-college/refs/lidar-malcolm-x-college-4m-grid.txt). Every
 //     height above is a measured roof or parapet level.
 //   - Roofs (white membrane, planted roofs, the terrace, the garage's decks) and the plazas: the USGS NAIP Plus aerial
-//     (refs/malcolm-x-college/naip-malcolm-x-college.jpg).
-//   - Facades and colors: two Wikimedia Commons photographs (refs/malcolm-x-college/SOURCES.md): the tower and the
+//     (model-library/malcolm-x-college/refs/naip-malcolm-x-college.jpg).
+//   - Facades and colors: two Wikimedia Commons photographs (model-library/malcolm-x-college/malcolm-x-college.md): the tower and the
 //     podium from Jackson Blvd in June 2016 (glass with sunshade fins, ochre-brown stone ends, a tan stone podium, a
 //     brown entrance canopy, a louvered penthouse); the bar's west end from Damen Ave in August 2024 (glass in a dark
 //     brown stone frame; tan stone with rows of windows beyond).
@@ -46,7 +46,7 @@
 //   Jackson Blvd and Adams St, 2.5 m on Damen Ave) and the plazas' outlines, read off the 0.6 m aerial.
 //   Left out: the college's emblem (the signs carry the name as plain text), the slot in the low wing's roof, the
 //   paved lot north of the garage, trees, people, cars, lights and street furniture. The film's ground is flat.
-//   Reference images: refs/malcolm-x-college/SOURCES.md
+//   Reference images: model-library/malcolm-x-college/malcolm-x-college.md
 //   Size: 262 triangles, 20 materials (one mesh per material; canvas textures of 1024 px at most).
 //
 //   import * as THREE from "three";

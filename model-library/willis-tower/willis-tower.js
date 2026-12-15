@@ -99,7 +99,7 @@
 //   the 0.6 m shift of its outlines to the tower's measured center, its trees, the canopies' columns and the door canopies'
 //   4 m height; the flagpoles' 12 m; Lower Wacker Dr left out (covered); the blue mosaic on Jackson Blvd left out; all
 //   colors.
-//   Reference images: refs/willis-tower/SOURCES.md
+//   Reference images: model-library/willis-tower/willis-tower.md
 //
 //   import * as THREE from "three";
 //   import { buildWillisTower, willisTowerSite } from "./willis-tower.js";

@@ -1,5 +1,5 @@
 # python3 -I add-run2.py <refs dir> <module.js>: appends run 2's building entries (segment "monroe-congress") to BUILDINGS
-# in assets/michigan-avenue.js, with the OSM rings from footprints-run2.json and footprints-run2-rel.json. Heights are
+# in model-library/michigan-avenue/michigan-avenue.js, with the OSM rings from footprints-run2.json and footprints-run2-rel.json. Heights are
 # from lidar-run2.py (see the module header); styles from the Commons photos (SOURCES.md). Does nothing if already there.
 import json, sys
 D, MOD = sys.argv[1], sys.argv[2]

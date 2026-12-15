@@ -1,6 +1,6 @@
 # Export the 2022 Cook County LiDAR (ISGS DSM and DTM image services) over a box as 1 m rasters, and save
 # the height above the ground (DSM - DTM, metres) as a JSON grid and a false-colour PNG with a 20 m grid.
-#   python3 -I refs/hub32-kedzie/lidar-grid.py W S E N outprefix
+#   python3 -I model-library/hub32-kedzie/refs/lidar-grid.py W S E N outprefix
 import io, json, math, sys, urllib.parse, urllib.request
 from PIL import Image, ImageDraw
 W, S, E, N = map(float, sys.argv[1:5]); out = sys.argv[5]

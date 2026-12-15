@@ -1,4 +1,4 @@
-// node refs/millennium-park/stills.mjs <out dir> [options JSON]: the droplet has no Chrome, so this draws the model's
+// node model-library/millennium-park/refs/stills.mjs <out dir> [options JSON]: the droplet has no Chrome, so this draws the model's
 // stills with a small software rasteriser (z-buffer, Lambert shading from one sun plus ambient, material colours, no
 // textures or shadows) at 1400 x 900, and a 2 x 2 contact sheet of the first four. Views as name=cx,cy,cz@lx,ly,lz@fov.
 import fs from "node:fs";
@@ -7,7 +7,7 @@ import zlib from "node:zlib";
 import { register } from "node:module";
 register("./three-hooks.mjs", import.meta.url);
 const THREE = await import("three");
-const m = await import("../../assets/millennium-park.js");
+const m = await import("../millennium-park.js");
 const [OUT, OPTS = "{}", ...VIEWS] = process.argv.slice(2);
 const W = 1400, H = 900;
 const g = m.buildMillenniumPark({ THREE, origin: m.MILLENNIUM_PARK_CENTRE, ...JSON.parse(OPTS) });

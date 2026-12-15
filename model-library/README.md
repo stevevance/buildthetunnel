@@ -12,14 +12,22 @@ How a model is scoped, built and reported is still the cab-ride film's
 ```
 <slug>/
   <slug>.js      builder module: build<Name>({ THREE, origin, ...options }), <NAME>_CENTRE, <slug>Site(origin)
-  <slug>.json    GLB sidecar: origin, bbox, NAVD88 ground, axes, counts (tracked)
-  <slug>.glb     exported model (gitignored; the gallery's copy lives on R2)
   <slug>.md      notes (what was built, assumptions) and sources (every file, URL, license)
-  data/          inputs: OSM extracts and queries, LiDAR samples, other open data
-  scripts/       generators and checks (prep, LiDAR sampling, Node build + export)
+  <slug>.glb     exported model, and its <slug>.json sidecar (both gitignored; the gallery's GLB lives on R2)
+  refs/          the model's working folder, as it was in the film's refs/<slug>/: open reference images, OSM and
+                 LiDAR extracts, and its helper scripts (generators, views, exports)
+  parts/         modules and data the builder imports from its own folder (./parts/footprints.js), if any
   stills/        preview stills (gitignored)
   private/       agent-run logs and non-open reference images (gitignored)
 ```
+
+Maggie Daley Park, the pilot, splits `refs/` into `data/` and `scripts/` instead. The models moved in bulk on
+2026-12-15 keep `refs/` as one folder, so each script still finds its files beside it. `kiss-train` and
+`ballys-resort` keep their part files (`body.js`, `tower.js` …) beside the module.
+
+A model's helper scripts run from the film's folder, through its `model-library` link
+(`node model-library/<slug>/refs/<script>.mjs`), or from anywhere if they find the film themselves
+(`../../../brag-output/2026-11-24-cab-ride-hyde-rogers`).
 
 ## How the film loads models
 
@@ -43,6 +51,11 @@ So when models move, dependencies go first (`_lib`, then the models others impor
 A film file may import a moved model at any time.
 
 `_lib/` holds code shared by several models that isn't a model itself (today `people.js`).
+
+**One exception: three.js.** A model gets `THREE` from its caller and shouldn't import it. `kiss-train/batch.js`
+needs three.js's `BufferGeometryUtils` addon, so it imports it from the film's `vendor/`, by the URL the film uses
+(`../../assets/vendor/addons/BufferGeometryUtils.js`). That keeps one copy of three.js on the page. It works in the
+browser, where the train is built; Node can't follow it.
 
 The film's render scripts (`tools/droplet-render.sh`, `tools/linode-render.sh`) copy the repo's layout to the server,
 this folder beside the film, so the link resolves there too.

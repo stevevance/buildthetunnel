@@ -1,5 +1,5 @@
 // Sample the 2022 Cook County DSM and DTM (ISGS) on a grid; write a JSON and print a height map (m above the ground).
-//   node refs/pickens-kane/lidar-grid.mjs W S E N step out.json
+//   node model-library/pickens-kane/refs/lidar-grid.mjs W S E N step out.json
 import fs from "node:fs";
 const [w, s, e, n, step] = process.argv.slice(2, 7).map(Number);
 const out = process.argv[7];

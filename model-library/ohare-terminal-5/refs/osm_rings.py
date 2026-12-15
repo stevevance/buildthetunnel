@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-5/osm_rings.py <osm.json> <out dir>
+# python3 -I model-library/ohare-terminal-5/refs/osm_rings.py <osm.json> <out dir>
 # Pulls the Terminal 5 relation's outer ways (stitched), the T5 garage (to check it's excluded), OSM jet bridges and M
 # gates, converts to local metres about the T5 centre, writes rings.json and osm-plot.png.
 import json, sys, math, os

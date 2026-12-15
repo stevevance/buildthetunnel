@@ -1,5 +1,5 @@
 // Metra's Ogilvie embankment: the Union Pacific's fill out of the Ogilvie Transportation Center, from the end of the
-// station's stub north of Lake St (where assets/ogilvie-500-west-madison.js stops, film z -2440) north between Clinton
+// station's stub north of Lake St (where model-library/ogilvie-500-west-madison/ogilvie-500-west-madison.js stops, film z -2440) north between Clinton
 // and Canal streets to Kinzie St, then north-west over Grand, Ohio, Halsted, Chicago Ave and the rest to where the
 // cab-ride film's own UP North takes over, just north of Chicago/Halsted (Fry and Sangamon streets, 41.8978 N); and the
 // UP West (Geneva Subdivision) splitting off west along Kinzie St, over Jefferson St and the Low Line and over Desplaines
@@ -18,7 +18,7 @@
 //
 // Where the numbers come from:
 //   - Measured, Cook County's 2022 LiDAR (ISGS IL_Cook_DTM_2022 and IL_Cook_DSM_2022), cross-sections +-44 m every 2 m,
-//     every 10 m along both lines, and the centre every 2 m (refs/ogilvie-embankment/scripts/measure.py, analyse.py;
+//     every 10 m along both lines, and the centre every 2 m (model-library/ogilvie-embankment/refs/scripts/measure.py, analyse.py;
 //     data/stations.json, geneva.json): the bed (DSM over the tracks, median of five sections) 5.3 m over the street at
 //     Lake St, 6.4 at Carroll, 7.0 from Kinzie to Ohio, 6.8 at Halsted, 6.5 at Chicago Ave, 5.6 at the north end; the
 //     Geneva Subdivision 6.7-7.1. The top's edges and the feet (where the bare earth falls 1.2 m below the bed, and to
@@ -26,18 +26,18 @@
 //     -0.5, Carroll -0.9, Kinzie -0.6, Jefferson St and the Low Line -0.8 (7.8 m under the rail; the Low Line's own
 //     survey: 7.9), Desplaines 0.0, Grand -0.2, Union -0.3, Ohio -1.9 (8.9 m under the rail), Halsted at Erie -0.2,
 //     Green 0.0, Huron -0.1, Superior 0.1, Chicago 0.1, Fry and Sangamon -0.9; each bridge's length along the line.
-//   - From OpenStreetMap (the ways saved in refs/ohio-feeder/ and refs/chicago-halsted-viaducts/, November 2026; Overpass
+//   - From OpenStreetMap (the ways saved in model-library/ohio-feeder/refs/ and model-library/chicago-halsted-viaducts/refs/, November 2026; Overpass
 //     itself was unreachable from the droplet): the tracks, the crossovers, the Geneva Subdivision's line.
 //   - Assumed: the deck's depth (1.3 m to the soffit) and the girders' height over the rail (0.6 m); the bents and where
 //     they stand; that the abutments run parallel to their streets; the ten tracks over Lake St and how they merge; the
 //     streets' level across each bridge (one value, the lowest); the 2-m sampling of the edges (+-1 m).
 //   - Not drawn: signal bridges and signals (not checked against imagery), switches' frogs and points, the UP's
 //     buildings, trains. The streets themselves (the city layer's).
-//   Sources: refs/ogilvie-embankment/SOURCES.md. 51,488 triangles (19,646 merged, 15,921 instanced ties of 2) and 7
-//   materials (counted on export, refs/ogilvie-embankment/scripts/check.mjs). Generated: edit scripts/module-template.js
+//   Sources: model-library/ogilvie-embankment/ogilvie-embankment.md. 51,488 triangles (19,646 merged, 15,921 instanced ties of 2) and 7
+//   materials (counted on export, model-library/ogilvie-embankment/refs/scripts/check.mjs). Generated: edit scripts/module-template.js
 //   and rerun scripts/gen.py, don't edit this file by hand.
 //
-//   import { buildOgilvieEmbankment, ogilvieEmbankmentSite } from "./ogilvie-embankment.js";
+//   import { buildOgilvieEmbankment, ogilvieEmbankmentSite } from "../../../../brag-output/2026-11-24-cab-ride-hyde-rogers/model-library/ogilvie-embankment/refs/scripts/ogilvie-embankment.js";
 //   scene.add(buildOgilvieEmbankment({ THREE, origin: city.origin }));
 
 export const OGILVIE_EMBANKMENT_CENTRE = [-87.6455, 41.8915];

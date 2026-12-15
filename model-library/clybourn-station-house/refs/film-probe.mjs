@@ -1,10 +1,10 @@
 #!/usr/bin/env node
-// Read the film's alignment round Clybourn for assets/clybourn-station-house.js: the station's numbers, the GAPS (streets
+// Read the film's alignment round Clybourn for model-library/clybourn-station-house/clybourn-station-house.js: the station's numbers, the GAPS (streets
 // under the embankment) near it, UPNW_END and the line (x, y, z, tangent) every 2 m from CLY.d - 900 to CLY.d + 700.
-//   node refs/clybourn-station-house/film-probe.mjs > refs/clybourn-station-house/film-probe.json
+//   node model-library/clybourn-station-house/refs/film-probe.mjs > model-library/clybourn-station-house/refs/film-probe.json
 import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const server = http.createServer((req, res) => {
   const file = path.join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname));
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; return res.end(); }

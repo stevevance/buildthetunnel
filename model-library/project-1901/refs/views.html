@@ -3,13 +3,13 @@
 <body style="margin:0;background:#c4d3e0">
 <canvas id="c" width="1400" height="788"></canvas>
 <script type="module">
-// The 1901 Project on its own: the module (assets/project-1901.js) or a GLB of it (the baked one), from given
-// viewpoints, and the module exported as GLB. Driven by refs/project-1901/views.mjs. Lights, sky and tone mapping as
+// The 1901 Project on its own: the module (model-library/project-1901/project-1901.js) or a GLB of it (the baked one), from given
+// viewpoints, and the module exported as GLB. Driven by model-library/project-1901/refs/views.mjs. Lights, sky and tone mapping as
 // tools/model-views.html; the ground a light grey like the Development Map's.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
-import { buildProject1901, PROJECT_1901_CENTRE } from "../../assets/project-1901.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js";
+import { buildProject1901, PROJECT_1901_CENTRE } from "../project-1901.js";
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
@@ -28,7 +28,7 @@ const count = (obj) => {
 window.build = async (src, lights = true) => {
   const t0 = performance.now();
   const obj = src === "module" ? buildProject1901({ THREE, origin: PROJECT_1901_CENTRE })
-    : (await new GLTFLoader().loadAsync(`../../${src}`)).scene;
+    : (await new GLTFLoader().loadAsync(`../../../${src}`)).scene;
   const ms = performance.now() - t0;
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
   if (lights) {

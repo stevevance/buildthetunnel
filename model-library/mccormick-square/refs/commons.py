@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-# McCormick Square: search Wikimedia Commons and save 1600 px copies of chosen photos to refs/mccormick-square/,
+# McCormick Square: search Wikimedia Commons and save 1600 px copies of chosen photos to model-library/mccormick-square/refs/,
 # appending their metadata (url, author, license, date) to commons-meta.json.
-#   python3 -I refs/mccormick-square/commons.py search "<query>"
-#   python3 -I refs/mccormick-square/commons.py get "File:..." out.jpg
+#   python3 -I model-library/mccormick-square/refs/commons.py search "<query>"
+#   python3 -I model-library/mccormick-square/refs/commons.py get "File:..." out.jpg
 import json, os, sys, urllib.request, urllib.parse, re
 HERE = os.path.dirname(os.path.abspath(__file__))
 UA = {"User-Agent": "model-research/1.0"}

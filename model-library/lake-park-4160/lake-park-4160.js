@@ -19,10 +19,10 @@
 //     attic window in each gable; a brick chimney on the ridge.
 //   - The rear addition: one story, 3.0 m, flat roof, 8.0 m long off the west-south-west end, 6.0 m wide.
 //
-// Where the numbers come from (refs/lake-park-4160/SOURCES.md):
+// Where the numbers come from (model-library/lake-park-4160/lake-park-4160.md):
 //   - Footprint and axis: OpenStreetMap way 210913665 (building=yes, addr 4160-4162 South Lake Park Avenue), its oriented
 //     envelope 15.0 x 7.4 m, long axis at a bearing of 66 degrees (measured).
-//   - Heights: Cook County 2022 LiDAR (ISGS DSM minus DTM), refs/lake-park-4160/long.csv and short.csv: ground 182.3 m
+//   - Heights: Cook County 2022 LiDAR (ISGS DSM minus DTM), model-library/lake-park-4160/refs/long.csv and short.csv: ground 182.3 m
 //     NAVD88; ridge 10.2-10.4 m over 15 m of the long line, eaves 5.5-6.0 m on the cross line (measured). The rear
 //     addition 2.8-3.0 m, from 0.3 m to 8.3 m past the OSM footprint's west-south-west end (measured, along the ridge
 //     line only). The 5 m return 7-11 m in front of the facade is a tree (NAIP), so it is not drawn.

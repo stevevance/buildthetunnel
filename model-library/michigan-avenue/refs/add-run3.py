@@ -1,5 +1,5 @@
 # python3 -I add-run3.py <refs dir> <module.js>: appends run 3's building entries (segment "congress-roosevelt") to
-# BUILDINGS in assets/michigan-avenue.js, with the OSM rings from footprints-run3.json. Heights from lidar-run3.py (see the
+# BUILDINGS in model-library/michigan-avenue/michigan-avenue.js, with the OSM rings from footprints-run3.json. Heights from lidar-run3.py (see the
 # module header); the glass towers' from OSM height tags and CTBUH (the LiDAR has no returns on them); styles from the
 # Commons photos (SOURCES.md). The Standard Oil Building has no OSM way: its ring is read off the LiDAR. Does nothing if
 # already there.

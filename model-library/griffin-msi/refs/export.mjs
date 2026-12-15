@@ -1,5 +1,5 @@
-// Export assets/griffin-msi.js as a GLB (with its JSON sidecar) in headless Chrome, then load it back and count it.
-//   node refs/griffin-msi/export.mjs <out-dir>
+// Export model-library/griffin-msi/griffin-msi.js as a GLB (with its JSON sidecar) in headless Chrome, then load it back and count it.
+//   node model-library/griffin-msi/refs/export.mjs <out-dir>
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -35,7 +35,7 @@ const r = await page.evaluate(async () => {
   return { before, after, glb: btoa(s), centre: M.GRIFFIN_MSI_CENTRE, bbox: M.GRIFFIN_MSI_BBOX };
 });
 fs.writeFileSync(path.join(OUT, "griffin-msi.glb"), Buffer.from(r.glb, "base64"));
-const side = { model: "griffin-msi", module: "assets/griffin-msi.js", builder: "buildGriffinMsi", origin_lonlat: r.centre, bbox_wsen: r.bbox,
+const side = { model: "griffin-msi", module: "model-library/griffin-msi/griffin-msi.js", builder: "buildGriffinMsi", origin_lonlat: r.centre, bbox_wsen: r.bbox,
   ground_navd88_m: 178.7, axes: "x east, y up, z south (glTF -z is north), metres from the origin; y 0 = 178.7 m NAVD88",
   counts: r.before, reloaded_counts: r.after, bytes: Buffer.from(r.glb, "base64").length };
 fs.writeFileSync(path.join(OUT, "griffin-msi.json"), JSON.stringify(side, null, 2));

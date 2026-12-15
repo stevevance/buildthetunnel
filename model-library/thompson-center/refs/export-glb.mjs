@@ -1,6 +1,6 @@
-// node refs/thompson-center/export-glb.mjs <project root> <out.glb> [options JSON]: builds assets/thompson-center.js round its centre
+// node model-library/thompson-center/refs/export-glb.mjs <project root> <out.glb> [options JSON]: builds model-library/thompson-center/thompson-center.js round its centre
 // in headless Chrome, counts it (instances counted), exports a GLB, loads it back, counts again, and prints JSON.
-// Adapted from refs/division-orleans/export-glb.mjs.
+// Adapted from model-library/division-orleans/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

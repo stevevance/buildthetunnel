@@ -1,6 +1,6 @@
 # NewCity: reference images
 
-The images behind `assets/new-city.js`: NewCity, 1457 N Halsted St / 1500 N Clybourn Ave, Lincoln Park (OKW Architects,
+The images behind `model-library/new-city/new-city.js`: NewCity, 1457 N Halsted St / 1500 N Clybourn Ave, Lincoln Park (OKW Architects,
 opened 2014-15): the Residences at NewCity tower and its podium, the north building, the main block (Mariano's and the
 cinema) and the garage. Footprints are OpenStreetMap's (ways listed in the module's header); heights are the 2022 LiDAR.
 

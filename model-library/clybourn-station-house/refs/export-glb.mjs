@@ -1,6 +1,6 @@
-// node refs/clybourn-station-house/export-glb.mjs <project root> <out.glb>: builds the Clybourn station house, UP-NW fill and viaducts
+// node model-library/clybourn-station-house/refs/export-glb.mjs <project root> <out.glb>: builds the Clybourn station house, UP-NW fill and viaducts
 // in headless Chrome, counts it (instances counted), exports a GLB, loads it back, counts again, and prints JSON.
-// Adapted from refs/roosevelt-road-bridge/export-glb.mjs.
+// Adapted from model-library/roosevelt-road-bridge/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

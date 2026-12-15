@@ -1,9 +1,9 @@
 // The north portal with its neighbours, for stills only (tools/model-views.mjs): the portal and ramp, Bally's resort
 // (the casino) and the Ohio St feeder ramp, all built round the same origin as in the film. With { ground: true }, a
 // plain ground with the trench cut out of it, as the film's (run the harness with --ground -12 so its own plane is below).
-import { buildNorthPortal, northPortalTrench, NORTH_PORTAL_CENTRE } from "../../assets/north-portal.js";
-import { buildBallysResort } from "../../assets/ballys-resort/index.js";
-import { buildOhioFeeder } from "../../assets/ohio-feeder.js";
+import { buildNorthPortal, northPortalTrench, NORTH_PORTAL_CENTRE } from "../north-portal.js";
+import { buildBallysResort } from "../../ballys-resort/ballys-resort.js";
+import { buildOhioFeeder } from "../../ohio-feeder/ohio-feeder.js";
 export const CONTEXT_CENTRE = NORTH_PORTAL_CENTRE;
 export function buildNorthPortalContext({ THREE, origin = CONTEXT_CENTRE, ground = false }) {
   const g = new THREE.Group();

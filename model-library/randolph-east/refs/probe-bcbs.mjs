@@ -1,8 +1,8 @@
 // Hunts the white streak (2026-12-13): for every mass, as the builder clips and insets it, lists walls whose inset
 // edge reversed, tall walls under 0.6 m wide, and see-through slots (two masses' walls facing each other < 1 m apart).
-// Usage: node refs/randolph-east/probe-bcbs.mjs
+// Usage: node model-library/randolph-east/refs/probe-bcbs.mjs
 import fs from "node:fs";
-const src = fs.readFileSync(new URL("../../assets/randolph-east.js", import.meta.url), "utf8");
+const src = fs.readFileSync(new URL("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/model-library/randolph-east/randolph-east.js", import.meta.url), "utf8");
 const body = src.slice(src.indexOf("const [C0"), src.indexOf("// ---- Triangle soups"));
 const { pts, clean, inset, clip, BUILDINGS } = new Function("RANDOLPH_EAST_CENTRE", body +
   "; return { pts, clean, inset, clip, BUILDINGS };")([-87.6195, 41.8852]);

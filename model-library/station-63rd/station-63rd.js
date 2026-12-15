@@ -22,7 +22,7 @@
 //     bed 183.5-183.9, the ballast by the rails 183.9 (rail top taken as 184.05: RAIL 5.55), the platforms' deck 185.2-185.35
 //     (DSM; 1.25 m over the rail), the bridge deck 184.15-184.2. Across mid-platform: the top 4.5-4.7 m over the ground
 //     (179.2 west, 179.4 east). The DTM under the deck reads 179.5-182 (the piers, smeared): not used.
-//   - Look, from two open photos (Commons, refs/station-63rd/): timber platforms, weathered grey decking on timber posts
+//   - Look, from two open photos (Commons, model-library/station-63rd/refs/): timber platforms, weathered grey decking on timber posts
 //     with a dark fascia, a yellow edge, Metra's blue name signs on two posts, small glazed shelters with a blue band.
 //
 // Assumed (not measured): the bridge's girders 1.3 m deep (as the film draws them), so 4.1 m under it; steel columns
@@ -33,7 +33,7 @@
 // wires), the unexplained third tunnel stair between CN's tracks (OSM 1529201201), fare machines, people.
 //
 // Sources: OpenStreetMap contributors (ODbL); ISGS / Cook County 2022 LiDAR; the CrossTowner GTFS (this repo); Wikimedia
-// Commons photos by Zol87 and Adam Moss (CC BY-SA 2.0). refs/station-63rd/SOURCES.md.
+// Commons photos by Zol87 and Adam Moss (CC BY-SA 2.0). model-library/station-63rd/station-63rd.md.
 //
 //   import { buildStation63rd, station63rdSite } from "./station-63rd.js";
 //   scene.add(buildStation63rd({ THREE }));                              // with its setting: fill, tracks, bridge, street

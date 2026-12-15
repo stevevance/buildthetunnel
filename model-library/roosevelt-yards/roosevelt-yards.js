@@ -14,7 +14,7 @@
 // service roads; the buildings as extruded footprints with doors where tracks enter them; crew footbridges; lighting
 // towers; and (option `trains`) the trains standing in the yards: Amtrak Superliners, single-level cars and locomotives,
 // Metra gallery cars and locomotives, all instanced boxes with painted bands, and one detailed Amtrak train
-// (assets/amtrak-cardinal.js, unchanged) beside the Car Shop.
+// (model-library/amtrak-cardinal/amtrak-cardinal.js, unchanged) beside the Car Shop.
 //
 // Where the numbers come from (measured unless under "Assumed"):
 //   - Tracks, buildings' footprints and names, service roads, footbridges: OpenStreetMap (December 2026, through the
@@ -39,7 +39,7 @@
 //   Left out: the St. Charles Air Line's and B&OCT's viaducts and bridges at 16th St, Roosevelt Rd's viaduct (its own
 //   model; nothing but tracks and ground stands within 20 m of its centreline), the Union Station power plant (its own
 //   model, off the site), signals, switch stands, the wash racks' equipment, parked road vehicles.
-//   Reference images and plots: refs/roosevelt-yards/SOURCES.md.
+//   Reference images and plots: model-library/roosevelt-yards/roosevelt-yards.md.
 //
 // Counts: 55,575 triangles (instances counted), 29 materials with trains; 22,987 and 13 without.
 //
@@ -50,11 +50,11 @@
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's, Roosevelt Rd at
 // the lakefront). Options: trains (true): the standing trains; level (0.15): the yard ground's height.
 // It needs a browser (or another DOM with <canvas>): the ties and roof seams are painted on canvas textures.
-// This file is assembled from refs/roosevelt-yards/module-src.js and the data block that generate-data.py writes
-// (refs/roosevelt-yards/build-module.sh); change those, not this file.
-import { buildAmtrakCardinal } from "./amtrak-cardinal.js";
+// This file is assembled from model-library/roosevelt-yards/refs/module-src.js and the data block that generate-data.py writes
+// (model-library/roosevelt-yards/refs/build-module.sh); change those, not this file.
+import { buildAmtrakCardinal } from "../amtrak-cardinal/amtrak-cardinal.js";
 const FILM_ORIGIN = [-87.620063, 41.863968];
-// ---- data: made by refs/roosevelt-yards/generate-data.py from OpenStreetMap and the 2022 Cook County LiDAR. Coordinates are
+// ---- data: made by model-library/roosevelt-yards/refs/generate-data.py from OpenStreetMap and the 2022 Cook County LiDAR. Coordinates are
 // flat lists of [dLon, dLat] in millionths of a degree from ROOSEVELT_YARDS_CENTRE. ----
 export const ROOSEVELT_YARDS_CENTRE = [-87.6371, 41.866];
 // the tracks: [class (0 main line, 1 Amtrak yard, 2 BNSF/Metra yard), 1 if inside a building, points]

@@ -1,6 +1,6 @@
 // List the city layer's OSM buildings round Union Station (local metres, the film's origin), with their keys.
-// node refs/union-station-chicago/city-boxes.mjs [x0 z0 x1 z1] [--full name]
-import city from "../../assets/city-wide.js";
+// node model-library/union-station-chicago/refs/city-boxes.mjs [x0 z0 x1 z1] [--full name]
+import city from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/city-wide.js";
 const a = process.argv.slice(2);
 const full = a.includes("--full") ? a[a.indexOf("--full") + 1] : null;
 const [x0, z0, x1, z1] = a.length >= 4 && !a[0].startsWith("--") ? a.slice(0, 4).map(Number) : [-1900, -2050, -1450, -1350];

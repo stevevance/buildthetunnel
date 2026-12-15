@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // tools/model-views.mjs for the droplet (Linux Chrome, SwiftShader), unchanged otherwise; serves the project and
 // drives tools/model-views.html. Usage as there:
-//   node refs/randolph-east/views.mjs <out-dir> assets/randolph-east.js buildRandolphEast --centre RANDOLPH_EAST_CENTRE <view> ...
+//   node model-library/randolph-east/refs/views.mjs <out-dir> model-library/randolph-east/randolph-east.js buildRandolphEast --centre RANDOLPH_EAST_CENTRE <view> ...
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

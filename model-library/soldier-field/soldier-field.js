@@ -60,7 +60,7 @@
 //   building's storeys and bulge; the lower bowl under the overhang; the seats' navy; the north concourse building; the
 //   boards' sizes; the field's markings (no logos); the deck as one level (the real one has a sunken walk inside the south
 //   wall); the north plaza's edge (the real lawn runs on north toward the Field Museum).
-//   Reference images: refs/soldier-field/SOURCES.md
+//   Reference images: model-library/soldier-field/soldier-field.md
 //
 //   import * as THREE from "three";
 //   import { buildSoldierField, soldierFieldSite } from "./soldier-field.js";

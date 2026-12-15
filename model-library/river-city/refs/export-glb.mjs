@@ -1,6 +1,6 @@
-// node refs/river-city/export-glb.mjs <project root> <out.glb>: builds River City in headless Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from refs/lake-shore-drive-bridge/export-glb.mjs.
-// node refs/river-city/export-glb.mjs <project root> <out.glb>: builds River City in headless Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from refs/lake-shore-drive-bridge/export-glb.mjs.
-// node refs/river-city/export-glb.mjs <project root> <out.glb>: builds River City in headless Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from refs/lake-shore-drive-bridge/export-glb.mjs.
+// node model-library/river-city/refs/export-glb.mjs <project root> <out.glb>: builds River City in headless Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from model-library/lake-shore-drive-bridge/refs/export-glb.mjs.
+// node model-library/river-city/refs/export-glb.mjs <project root> <out.glb>: builds River City in headless Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from model-library/lake-shore-drive-bridge/refs/export-glb.mjs.
+// node model-library/river-city/refs/export-glb.mjs <project root> <out.glb>: builds River City in headless Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from model-library/lake-shore-drive-bridge/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

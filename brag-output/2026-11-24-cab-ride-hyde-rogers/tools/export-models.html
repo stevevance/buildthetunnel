@@ -8,15 +8,15 @@
 import * as THREE from "../assets/vendor/three.module.js";
 import { GLTFExporter } from "../assets/vendor/addons/GLTFExporter.js";
 import { buildCrossTowner } from "../model-library/crosstowner-train/crosstowner-train.js";
-import { buildBallys, BALLYS_CENTRE } from "../assets/ballys-chicago.js";
-import { buildPowerPack } from "../assets/flirt-powerpack.js";
-import { buildBallysResort } from "../assets/ballys-resort/index.js";
-import { buildKiss } from "../assets/kiss-train/index.js";
-import { buildObamaCenter, OBAMA_CENTRE } from "../assets/obama-center.js";
-import { buildMuseumPark, MUSEUM_PARK_CENTRE } from "../assets/museum-park.js";
-import { buildProject1901, PROJECT_1901_CENTRE } from "../assets/project-1901.js";
-import { buildMalcolmXCollege, MALCOLM_X_COLLEGE_CENTRE } from "../assets/malcolm-x-college.js";
-import { buildDamenGreenLine, DAMEN_GREEN_LINE_CENTRE } from "../assets/damen-green-line.js";
+import { buildBallys, BALLYS_CENTRE } from "../model-library/ballys-chicago/ballys-chicago.js";
+import { buildPowerPack } from "../model-library/flirt-powerpack/flirt-powerpack.js";
+import { buildBallysResort } from "../model-library/ballys-resort/ballys-resort.js";
+import { buildKiss } from "../model-library/kiss-train/kiss-train.js";
+import { buildObamaCenter, OBAMA_CENTRE } from "../model-library/obama-center/obama-center.js";
+import { buildMuseumPark, MUSEUM_PARK_CENTRE } from "../model-library/museum-park/museum-park.js";
+import { buildProject1901, PROJECT_1901_CENTRE } from "../model-library/project-1901/project-1901.js";
+import { buildMalcolmXCollege, MALCOLM_X_COLLEGE_CENTRE } from "../model-library/malcolm-x-college/malcolm-x-college.js";
+import { buildDamenGreenLine, DAMEN_GREEN_LINE_CENTRE } from "../model-library/damen-green-line/damen-green-line.js";
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;

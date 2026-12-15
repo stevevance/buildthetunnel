@@ -1,4 +1,4 @@
-// node refs/union-station-chicago/export-glb.mjs <out-dir>: writes union-station-chicago.glb and .json there
+// node model-library/union-station-chicago/refs/export-glb.mjs <out-dir>: writes union-station-chicago.glb and .json there
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -25,11 +25,11 @@ await page.waitForFunction(() => window.ready, { timeout: 60000 });
 const r = await page.evaluate(() => window.run());
 fs.writeFileSync(path.join(OUT, "union-station-chicago.glb"), Buffer.from(r.glb, "base64"));
 const meta = {
-  model: "union-station-chicago", module: "assets/union-station-chicago.js",
+  model: "union-station-chicago", module: "model-library/union-station-chicago/union-station-chicago.js",
   origin: [-87.640416, 41.878664], originNote: "the headhouse's middle (UNION_STATION_CHICAGO_CENTRE); y = 0 at 183.6 m NAVD88",
   groundNAVD88m: 183.6, axes: "x east, y up, z south; metres", units: "m",
   counts: { built: r.built, loadedBack: r.loaded }, bbox: r.box, buildMs: r.ms,
-  sources: "refs/union-station-chicago/SOURCES.md",
+  sources: "model-library/union-station-chicago/union-station-chicago.md",
 };
 fs.writeFileSync(path.join(OUT, "union-station-chicago.json"), JSON.stringify(meta, null, 2) + "\n");
 console.log(JSON.stringify({ ...meta, bytes: Buffer.from(r.glb, "base64").length }));

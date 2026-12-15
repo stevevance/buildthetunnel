@@ -60,7 +60,7 @@
 //   outline (OpenStreetMap's) and its plain black walls; the small rooftop masts; the antennas' widths and section
 //   breaks (+-1-2 m), the lattice's pattern, the beacons left out; the sunken court drawn at grade (the film's ground
 //   is flat at y = 0), its north-south length (40 m), the pool; the canopies' height (5.5 m) and columns; all colors.
-//   Reference images: refs/875-north-michigan/SOURCES.md
+//   Reference images: model-library/875-north-michigan/875-north-michigan.md
 //
 //   import * as THREE from "three";
 //   import { buildNorthMichigan875, northMichigan875Site } from "./875-north-michigan.js";

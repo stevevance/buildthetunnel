@@ -7,10 +7,10 @@
  *
  * Nothing of Terminal 2 has been demolished or closed off for the O'Hare Global Terminal yet: OpenStreetMap (as of
  * 2026-12-13) maps every part as standing, and the Global Terminal's construction starts about 2029, after the new
- * satellite Concourses D and E open (assets/ohare-global-terminal.js). So everything is drawn.
+ * satellite Concourses D and E open (model-library/ohare-global-terminal/ohare-global-terminal.js). So everything is drawn.
  *
  * Builder option `phase`: "today" (default: Terminal 2 drawn) or "built" (nothing drawn: the Global Terminal, in
- * assets/ohare-global-terminal.js, has replaced it). ohareTerminal2BuildingFootprints(origin, { phase }) honours it.
+ * model-library/ohare-global-terminal/ohare-global-terminal.js, has replaced it). ohareTerminal2BuildingFootprints(origin, { phase }) honours it.
  * Builder option `jetBridges` (default true): the 36 retracted jet bridges. The two lines up with the Global Terminal
  * where they touch: its landside wall runs between the north-west and east corners of the same OSM way (163500141)
  * that is this model's headhouse ring.
@@ -29,17 +29,17 @@
  * MEASURED
  *   - Footprints: OSM ways 163500141 (Terminal 2 (Building #4), the headhouse: 234 m along the landside wall, 50 m
  *     deep), 163500105 (Concourse E/F & E/F Link: the link and the triangular junction), 163500104 (Concourse E,
- *     about 165 m x 17 m) and 163500106 (Concourse F, 155 m x 20 m), simplified to 0.5 m (refs/ohare-terminal-2/
+ *     about 165 m x 17 m) and 163500106 (Concourse F, 155 m x 20 m), simplified to 0.5 m (model-library/ohare-terminal-2/refs/
  *     osm-local.json, make-data.py).
  *   - Gates: the 38 OSM aeroway=gate nodes (E2-E17, F4-F28). The two marked level 0 (F24, F25, boarding from the
  *     apron at the tip of F) get no bridge; the other 36 each get one.
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM, a 5 m grid of 10,088 points; refs/ohare-terminal-2/
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM, a 5 m grid of 10,088 points; model-library/ohare-terminal-2/refs/
  *     lidar-grid.csv, lidar-sections.txt), above the apron (199.0 m): the headhouse roof 12.3 m (DSM median 211.3 m),
  *     with a central monitor 15 m wide along its whole length at 17.0 m (216.0 m); the canopy over the departures
  *     curb, 10 m deep, at 11.1 m (210.1 m); Concourses E and F and the link 8.1 m (207.1 m); a raised block 21 m
  *     deep along the junction's south-west (apron) side at 12.3 m (211.3 m); Concourse E's centre spine 10.1 m
  *     (209.1 m); rooftop units to about 12 m on both concourses.
- * FROM PHOTOS (refs/ohare-terminal-2/SOURCES.md)
+ * FROM PHOTOS (model-library/ohare-terminal-2/ohare-terminal-2.md)
  *   - Glass walls with a white metal fascia on the headhouse and concourses; the ticketing hall lit by a glazed
  *     clerestory down its middle (the monitor); a white canopy over the departures curb; concourses with a dark
  *     apron level under a glass gate level; light grey jet bridges on round rotundas.
@@ -52,8 +52,8 @@
  *   - Jet bridges: rotunda at the gate door, tunnel 2.8 m wide at 3.6-6.3 m, up to 15 m long, retracted along the wall
  *     towards the larger free gap; cab 3.4 m wide; one wheel leg.
  *
- * Sources: refs/ohare-terminal-2/SOURCES.md. Counts are on the group as userData.counts (and in
- * previews/ohare-terminal-2/ohare-terminal-2.json): "today" 16,996 triangles, 7 materials, 1,179 instances (36 jet
+ * Sources: model-library/ohare-terminal-2/ohare-terminal-2.md. Counts are on the group as userData.counts (and in
+ * model-library/ohare-terminal-2/stills/ohare-terminal-2.json): "today" 16,996 triangles, 7 materials, 1,179 instances (36 jet
  * bridges in four parts, 975 mullions, 38 skylights, 22 rooftop units); "built" nothing. No textures.
  * Lint: `node tools/scene-lint.mjs --query devmap-models=ohare-terminal-2 --station ohare-terminal-2`.
  */

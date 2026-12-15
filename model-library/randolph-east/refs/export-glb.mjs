@@ -1,4 +1,4 @@
-// node refs/randolph-east/export-glb.mjs [out dir]: builds assets/randolph-east.js round its centre in plain Node (no
+// node model-library/randolph-east/refs/export-glb.mjs [out dir]: builds model-library/randolph-east/randolph-east.js round its centre in plain Node (no
 // canvas, so the facade textures are left out and each look's mean colour used), counts it, checks the matte rule
 // and the footprints' form, and with an out dir exports randolph-east.glb, loads it back, counts again and writes the
 // randolph-east.json sidecar.
@@ -13,9 +13,9 @@ globalThis.FileReader = class {
   readAsDataURL(b) { b.arrayBuffer().then((r) => this._done(`data:${b.type};base64,` + Buffer.from(r).toString("base64"))); }
 };
 const THREE = await import("three");
-const { GLTFExporter } = await import("../../assets/vendor/addons/GLTFExporter.js");
-const { GLTFLoader } = await import("../../assets/vendor/addons/GLTFLoader.js");
-const m = await import("../../assets/randolph-east.js");
+const { GLTFExporter } = await import("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js");
+const { GLTFLoader } = await import("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js");
+const m = await import("../randolph-east.js");
 const count = (o) => {
   let t = 0, inst = 0; const mats = new Set();
   o.traverse((x) => { if (x.isMesh) { const g = x.geometry, n = x.isInstancedMesh ? x.count : 1; if (x.isInstancedMesh) inst += x.count;
@@ -39,7 +39,7 @@ if (OUT) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "randolph-east.glb"), Buffer.from(buf));
   fs.writeFileSync(path.join(OUT, "randolph-east.json"), JSON.stringify({
-    model: "randolph-east", module: "assets/randolph-east.js", builder: "buildRandolphEast", options: {},
+    model: "randolph-east", module: "model-library/randolph-east/randolph-east.js", builder: "buildRandolphEast", options: {},
     origin: m.RANDOLPH_EAST_CENTRE, bbox: m.RANDOLPH_EAST_BBOX, groundElevationNAVD88: 181.0,
     groundNote: "y = 0 is the lower-level grade (Lower Randolph, Field Blvd, Harbor Dr); upper Randolph's deck is 9-12 m above it (2022 Cook County LiDAR)",
     axes: "x east, y up, z south; metres", counts: res.built, loadedBack: res.loaded, glbBytes: buf.byteLength,

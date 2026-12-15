@@ -1,8 +1,8 @@
-// node refs/daley-center/node-build.mjs <project root> <out dir> <tris.json>: builds assets/daley-center.js in plain Node
+// node model-library/daley-center/refs/node-build.mjs <project root> <out dir> <tris.json>: builds model-library/daley-center/daley-center.js in plain Node
 // (no Chrome on the models droplet), counts it with and without the Picasso, exports <out dir>/daley-center.glb and its
 // .json sidecar, loads the GLB back to check the counts, and writes every triangle (world metres, material colour) to
-// <tris.json> for refs/daley-center/render.py. The paving's canvas texture can't be drawn without a DOM, so the GLB carries
-// the paving as a flat granite colour; refs/daley-center/export-glb.mjs (Chrome) exports it textured on the Mac.
+// <tris.json> for model-library/daley-center/refs/render.py. The paving's canvas texture can't be drawn without a DOM, so the GLB carries
+// the paving as a flat granite colour; model-library/daley-center/refs/export-glb.mjs (Chrome) exports it textured on the Mac.
 import fs from "node:fs";
 import path from "node:path";
 import { pathToFileURL } from "node:url";
@@ -18,7 +18,7 @@ const imp = (p) => import(pathToFileURL(path.join(ROOT, p)).href);
 const THREE = await imp("assets/vendor/three.module.js");
 const { GLTFExporter } = await imp("assets/vendor/addons/GLTFExporter.js");
 const { GLTFLoader } = await imp("assets/vendor/addons/GLTFLoader.js");
-const m = await imp("assets/daley-center.js");
+const m = await imp("model-library/daley-center/daley-center.js");
 
 const count = (o) => {
   let t = 0, inst = 0; const mats = new Set();
@@ -64,7 +64,7 @@ const back = await new Promise((res, rej) => new GLTFLoader().parse(buf, "", res
 const loaded = count(back.scene);
 const box = new THREE.Box3().setFromObject(g);
 const sidecar = {
-  slug: "daley-center", module: "assets/daley-center.js", builder: "buildDaleyCenter", options: { picasso: true },
+  slug: "daley-center", module: "model-library/daley-center/daley-center.js", builder: "buildDaleyCenter", options: { picasso: true },
   origin: m.DALEY_CENTER_CENTRE, bbox: m.DALEY_CENTER_BBOX, groundNAVD88: 180.75,
   axes: "local metres about origin: x east, y up (0 = street grade), z south (glTF: the same, -z north)",
   counts: { ...built, own: g.userData.counts, loaded, withoutPicasso: noPic, buildMs: ms },

@@ -1,7 +1,7 @@
 // Survey: OSM footprints and the city layer's boxes at Roosevelt Collection, in local metres; writes an SVG plot.
-//   node refs/roosevelt-collection/generator/survey.mjs <out.svg>
+//   node model-library/roosevelt-collection/refs/generator/survey.mjs <out.svg>
 import fs from "node:fs";
-import city from "../../../assets/city-wide.js";
+import city from "../../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/city-wide.js";
 const osm = JSON.parse(fs.readFileSync(new URL("../osm.json", import.meta.url)));
 const C = [-87.63262, 41.8687];                      // provisional centre
 const FO = city.origin;

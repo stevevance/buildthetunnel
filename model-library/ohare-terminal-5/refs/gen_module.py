@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-5/gen_module.py <refs dir> <template.js> <out module.js>
+# python3 -I model-library/ohare-terminal-5/refs/gen_module.py <refs dir> <template.js> <out module.js>
 # Fills template.js's /*@DATA@*/ with the Terminal 5 OSM ring (relation 20178000, Douglas-Peucker 0.6 m), the M gates
 # (OSM aeroway=gate; MARS pairs within 8 m merged), the bbox and the measured curb datum, and writes the module.
 import json, math, csv, sys, os, statistics as st

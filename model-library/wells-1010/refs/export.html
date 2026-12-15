@@ -1,11 +1,11 @@
 <!doctype html>
 <html><head><meta charset="utf-8"><title>wells-1010 export</title></head>
 <body style="margin:0"><script type="module">
-// Exports assets/wells-1010.js as a GLB (built round its own centre), then loads it back and counts it. Driven by refs/wells-1010/export-glb.mjs.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
-import { buildWells1010, WELLS_1010_CENTRE } from "../../assets/wells-1010.js";
+// Exports model-library/wells-1010/wells-1010.js as a GLB (built round its own centre), then loads it back and counts it. Driven by model-library/wells-1010/refs/export-glb.mjs.
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js";
+import { buildWells1010, WELLS_1010_CENTRE } from "../wells-1010.js";
 const count = (o) => { let t = 0; const mats = new Set(); o.traverse((m) => { if (m.isMesh) { const g = m.geometry; t += (g.index ? g.index.count : g.attributes.position.count) / 3; [].concat(m.material).forEach((x) => mats.add(x.name)); } }); return { triangles: t, materials: mats.size }; };
 window.run = async () => {
   const obj = buildWells1010({ THREE, origin: WELLS_1010_CENTRE });

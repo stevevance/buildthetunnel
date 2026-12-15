@@ -1,6 +1,6 @@
 # Draw a lidar-grid CSV as a PNG height map (no matplotlib on the droplet): DTM on top, DSM below, 176-192 m NAVD88
 # from dark blue to white, with the OSM rail ways from osm-ways.json in red and a grid line every 0.001 degrees.
-#   python3 -I refs/st-charles-air-line/lidar-png.py grid.csv out.png [scale] [osm-ways.json]
+#   python3 -I model-library/st-charles-air-line/refs/lidar-png.py grid.csv out.png [scale] [osm-ways.json]
 import csv, sys, zlib, struct, json
 rows = list(csv.DictReader(open(sys.argv[1])))
 scale = int(sys.argv[3]) if len(sys.argv) > 3 else 3

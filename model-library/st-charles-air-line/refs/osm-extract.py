@@ -1,5 +1,5 @@
 # Pull the Air Line, B&OCT and bridge ways out of the neighbours' saved Overpass JSON (Overpass itself was refused).
-#   python3 -I refs/st-charles-air-line/osm-extract.py refs/roosevelt-yards/osm-raw.json refs/rock-island-line/osm-rail.json ...
+#   python3 -I model-library/st-charles-air-line/refs/osm-extract.py model-library/roosevelt-yards/refs/osm-raw.json model-library/rock-island-line/refs/osm-rail.json ...
 import json, sys, re
 
 pat = re.compile(r"St\.? ?Charles|Air Line|B&OCT|Baltimore|bascule|Chicago Terminal", re.I)

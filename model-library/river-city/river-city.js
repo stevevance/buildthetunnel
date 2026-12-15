@@ -24,8 +24,8 @@
 //   - Gardens to the south (OSM leisure=garden) and the surface lot (OSM "800 S Wells"; option parkingLots, on by default,
 //     which a map can turn off), and trees at the 2022 LiDAR's tree tops.
 //
-// Where the numbers come from (refs/river-city/; the generator scripts there make the data block below):
-//   - Measured, 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 / IL_Cook_DTM_2022, 1 m grids, refs/river-city/lidar_grid.py):
+// Where the numbers come from (model-library/river-city/refs/; the generator scripts there make the data block below):
+//   - Measured, 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 / IL_Cook_DTM_2022, 1 m grids, model-library/river-city/refs/lidar_grid.py):
 //     the S's line (the spine, refined every ~2.6 m from a hand trace on lidar-hillshade.png, spine.py), each side's edge
 //     (half widths 9.5-14 m), each bay's height (80th percentile of the DSM in the slab, snapped to whole floors), the two
 //     54 m towers, the atrium roof (35-39 m), the plinth's roof (14.0 m over 178.7 m NAVD88, the site's ground), the
@@ -33,7 +33,7 @@
 //   - OSM (December 2026): the plinth (way 1576810827), the roof park (1576810868), the pavilion (1007423270), the docks
 //     (man_made=pier areas), the quay (1004775756), the gardens and the lot (305815469). OSM's own outline of the tower
 //     (148788175, "River City Apartments") is a loose envelope; the LiDAR's band is used instead.
-//   - Photos (Wikimedia Commons, w_lemay, CC BY-SA 2.0, June 2024; refs/river-city/SOURCES.md): the silo bays and their
+//   - Photos (Wikimedia Commons, w_lemay, CC BY-SA 2.0, June 2024; model-library/river-city/river-city.md): the silo bays and their
 //     windows, the flared columns over the glazed base, the two flat towers at Polk St, the buff concrete, the boats.
 //   - Wikipedia ("River City (building)"): two 7- to 14-storey serpentine towers, the 10-storey skylit atrium, a 4-storey
 //     plinth, a 70-slip marina, 449 apartments.
@@ -66,7 +66,7 @@ const BASE = 7.7, FLOOR = 2.9, PARAPET = 0.6, ATRIUM = 3.0, BULGE = 1.1, BAY = 6
 const TER = 8.6, STONE = 8.0, GLZ = 11.6, FAS = 12.8, LEDGE = 2.0, ZT = -37;   // the plinth's Wells St side (see the header)
 const PODIUM_TOP = 14.0, ROT_TOP = 20.6, WATER = -2.44, TOWER_H = 51;
 
-// <data> written by refs/river-city/gen_data.py; local metres round RIVER_CITY_CENTRE, x east, z south
+// <data> written by model-library/river-city/refs/gen_data.py; local metres round RIVER_CITY_CENTRE, x east, z south
 // the spine every ~2.6 m: [x, z, half width left, right, LiDAR slab height left, middle (the atrium), right]
 const SPINE = [[-8.7, -37.4, 11.4, 11.1, 43.8, 48.6, 53.2], [-5.3, -37.8, 11.4, 11.1, 43.8, 48.6, 53.2], [-3.2, -38.1, 11.2, 10.7, 38.3, 39.6, 52.7], [-0.2, -38.1, 11.1, 10.4, 37.7, 37.0, 48.0], [2.8, -38.1, 11.1, 10.0, 40.1, 38.5, 48.1], [5.7, -37.4, 11.1, 10.2, 40.4, 38.5, 49.7], [8.5, -36.5, 11.3, 10.3, 37.8, 38.2, 53.6], [11.1, -35.5, 11.9, 10.3, 40.3, 41.0, 54.0], [13.5, -33.6, 12.4, 10.6, 40.4, 50.3, 54.5], [15.7, -31.6, 12.7, 11.5, 35.3, 39.5, 46.9], [17.5, -30.0, 13.1, 12.0, 36.4, 39.1, 45.8], [19.3, -29.0, 13.4, 12.5, 37.6, 38.5, 48.0], [20.8, -27.6, 13.5, 13.2, 37.7, 38.3, 47.9], [22.2, -25.3, 13.5, 13.5, 35.0, 38.3, 48.1], [23.3, -23.0, 13.7, 13.3, 35.2, 38.3, 48.0], [24.0, -20.8, 13.8, 13.4, 35.0, 38.2, 48.0], [24.4, -18.6, 13.9, 13.7, 35.0, 37.9, 48.0], [24.2, -15.9, 13.7, 13.9, 35.0, 38.3, 47.2], [23.8, -13.1, 13.5, 14.0, 34.9, 38.0, 43.2], [23.1, -10.8, 13.3, 14.0, 35.0, 38.0, 42.8], [22.0, -8.8, 13.1, 14.0, 35.3, 38.1, 43.5], [20.4, -7.0, 12.8, 14.0, 35.2, 38.1, 43.0], [18.7, -5.0, 12.6, 14.0, 35.1, 40.8, 46.1], [17.0, -3.5, 12.4, 14.0, 35.0, 42.3, 48.2], [15.4, -2.3, 12.2, 14.0, 35.0, 40.2, 48.1], [13.4, -1.4, 12.0, 14.0, 35.1, 38.6, 48.1], [11.0, -0.2, 11.9, 14.0, 35.1, 39.0, 46.3], [8.5, 1.0, 11.7, 13.8, 35.0, 39.0, 41.0], [6.2, 1.8, 11.7, 13.2, 35.0, 38.9, 40.8], [3.8, 2.2, 11.5, 12.7, 35.0, 39.1, 41.1], [1.2, 2.6, 11.3, 12.5, 37.6, 41.6, 42.9], [-1.8, 3.0, 11.4, 12.5, 37.5, 39.9, 42.8], [-4.8, 3.5, 11.4, 12.8, 37.3, 39.0, 41.2], [-8.0, 4.7, 11.0, 13.4, 37.6, 38.6, 42.8], [-10.2, 8.1, 10.7, 13.9, 36.0, 35.2, 41.2], [-12.5, 11.3, 11.4, 14.0, 40.2, 39.0, 42.8], [-14.6, 14.5, 11.8, 14.0, 40.2, 40.2, 42.8], [-17.4, 15.3, 12.3, 14.0, 42.8, 38.4, 42.8], [-19.6, 17.1, 13.3, 14.0, 42.7, 36.9, 40.3], [-21.2, 19.3, 14.0, 14.0, 42.7, 36.6, 40.6], [-22.4, 22.1, 14.0, 14.0, 42.8, 38.1, 40.8], [-23.3, 24.8, 14.0, 14.0, 43.1, 38.1, 42.7], [-23.5, 27.0, 14.0, 13.9, 43.2, 36.8, 40.4], [-23.1, 29.2, 14.0, 13.7, 43.1, 36.0, 40.6], [-22.0, 31.6, 14.0, 13.2, 42.0, 36.2, 40.3], [-21.1, 33.6, 14.0, 13.0, 40.2, 36.0, 40.5], [-20.1, 35.1, 14.0, 12.9, 40.7, 38.9, 40.6], [-18.8, 36.3, 14.0, 12.7, 42.3, 35.8, 40.4], [-17.0, 37.6, 13.9, 12.4, 40.8, 38.3, 40.4], [-14.9, 38.7, 13.4, 12.2, 48.0, 49.0, 40.7], [-13.0, 39.6, 12.9, 11.6, 48.7, 49.3, 40.5], [-11.0, 40.3, 12.2, 11.6, 48.7, 42.5, 40.3], [-8.5, 41.1, 11.7, 11.3, 47.7, 37.5, 40.2], [-5.8, 41.9, 11.2, 11.3, 44.3, 36.8, 40.5], [-3.3, 42.4, 11.2, 11.3, 43.0, 35.8, 40.4], [-0.6, 42.9, 11.1, 11.5, 43.5, 37.1, 42.3], [2.2, 42.9, 11.2, 11.3, 48.1, 41.6, 42.3], [4.3, 43.0, 11.3, 11.5, 48.0, 47.2, 40.5], [9.2, 43.3, 11.3, 11.5, 48.0, 47.2, 40.5]];
 const PODIUM = [[62.1, -54.5], [38.4, -45.0], [35.0, -43.6], [17.0, -36.4], [18.9, -30.2], [13.9, -12.5], [1.5, -5.8], [3.5, 13.4], [5.7, 34.1], [6.1, 38.3], [8.0, 38.4], [9.3, 38.4], [15.2, 38.1], [19.3, 38.0], [26.8, 37.7], [28.3, 37.6], [44.9, 37.0], [51.2, 36.9], [63.9, 36.6]];                 // OSM 1576810827 (River City Self Park)

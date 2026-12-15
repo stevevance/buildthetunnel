@@ -1,6 +1,6 @@
-// node refs/state-lake-station/export-glb.mjs <project root> <out.glb> [options JSON]: builds assets/state-lake-station.js
+// node model-library/state-lake-station/refs/export-glb.mjs <project root> <out.glb> [options JSON]: builds model-library/state-lake-station/state-lake-station.js
 // round its centre in headless Chrome, counts it (instances counted), exports a GLB, loads it back, counts again, and
-// prints JSON. Adapted from refs/city-hall/export-glb.mjs.
+// prints JSON. Adapted from model-library/city-hall/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

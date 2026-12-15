@@ -1,5 +1,5 @@
-// node refs/old-post-office/export-glb.mjs <project root> <out.glb>: builds the Old Main Post Office in headless Chrome,
-// counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from refs/river-city/export-glb.mjs.
+// node model-library/old-post-office/refs/export-glb.mjs <project root> <out.glb>: builds the Old Main Post Office in headless Chrome,
+// counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from model-library/river-city/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

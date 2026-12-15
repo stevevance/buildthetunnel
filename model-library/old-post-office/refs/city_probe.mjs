@@ -1,4 +1,4 @@
-// node refs/old-post-office/city_probe.mjs <project root>: lists the city layer's buildings, roads and railways near the
+// node model-library/old-post-office/refs/city_probe.mjs <project root>: lists the city layer's buildings, roads and railways near the
 // Old Main Post Office (OSM-derived), in metres from LON0/LAT0 (x east, z south). Writes city-near.json.
 import fs from "node:fs";
 import path from "node:path";
@@ -21,4 +21,4 @@ for (const f of ["city.js", "city-wide.js"]) {
   for (const k of Object.keys(d)) if (/rail|track/i.test(k)) console.log(" has", k);
   out[f] = { buildings: bs.map((b) => ({ ...b, p: loc(b.p) })), roads: rs.map((r) => ({ ...r, p: loc(r.p) })) };
 }
-fs.writeFileSync(path.join(ROOT, "refs/old-post-office/city-near.json"), JSON.stringify(out));
+fs.writeFileSync(path.join(ROOT, "model-library/old-post-office/refs/city-near.json"), JSON.stringify(out));

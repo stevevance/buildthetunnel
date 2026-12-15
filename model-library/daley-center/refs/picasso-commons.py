@@ -1,4 +1,4 @@
-# python3 -I refs/daley-center/picasso-commons.py: searches Wikimedia Commons for photos of the Chicago Picasso, keeps
+# python3 -I model-library/daley-center/refs/picasso-commons.py: searches Wikimedia Commons for photos of the Chicago Picasso, keeps
 # openly licensed ones, saves 1600 px copies as picasso-N.jpg and their metadata in picasso-commons.json, and a contact
 # sheet (picasso-sheet.jpg, not a reference) for choosing.
 import json, os, re, time, urllib.request, urllib.parse

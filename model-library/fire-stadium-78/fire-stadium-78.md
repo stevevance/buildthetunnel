@@ -1,6 +1,6 @@
 # fire-stadium-78: sources
 
-The Chicago Fire FC stadium (McDonald's Park) at The 78, 1331 S. Wells St. Module: `assets/fire-stadium-78.js`.
+The Chicago Fire FC stadium (McDonald's Park) at The 78, 1331 S. Wells St. Module: `model-library/fire-stadium-78/fire-stadium-78.js`.
 Counts: construction state (default) 8,724 triangles, 11 materials; designed state 10,588 triangles, 16 materials
 (GLB round trip matched both). Build time 13-20 ms.
 

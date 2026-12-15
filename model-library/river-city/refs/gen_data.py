@@ -1,4 +1,4 @@
-# River City: write the module's data block (between "// <data>" and "// </data>" in assets/river-city.js) from
+# River City: write the module's data block (between "// <data>" and "// </data>" in model-library/river-city/river-city.js) from
 # spine.json (LiDAR), osm-raw.json (OSM, November-December 2026) and the LiDAR grid (trees). python3 gen_data.py
 import re
 from lidar_grid import *
@@ -36,7 +36,7 @@ for i, j in zip(*np.where(pk)):
     if pp.contains_point((x, z)) and 16.5 < v < 27: trees.append([round(x, 1), round(z, 1), 14, round(v - 14, 1)])
     elif gp.contains_point((x, z)) and not pp.contains_point((x, z)) and 4 < v < 16 and x > -44: trees.append([round(x, 1), round(z, 1), 0, round(v, 1)])
 out = "\n".join([
-  "// <data> written by refs/river-city/gen_data.py; local metres round RIVER_CITY_CENTRE, x east, z south",
+  "// <data> written by model-library/river-city/refs/gen_data.py; local metres round RIVER_CITY_CENTRE, x east, z south",
   "// the spine every ~2.6 m: [x, z, half width left, right, LiDAR slab height left, middle (the atrium), right]",
   "const SPINE = " + json.dumps([[round(float(v), 1) for v in r] for r in sp]) + ";",
   "const PODIUM = " + json.dumps(r1(podium)) + ";                 // OSM 1576810827 (River City Self Park)",
@@ -49,7 +49,7 @@ out = "\n".join([
   "const TREES = " + json.dumps(trees) + ";                 // [x, z, base, height] from LiDAR peaks",
   "const SITE = " + json.dumps(r1(SITE)) + ";",
   "// </data>"])
-f = "../../assets/river-city.js"
+f = "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/model-library/river-city/river-city.js"
 src = open(f).read() if os.path.exists(f) else ""
 if "// <data>" in src: src = re.sub(r"// <data>.*?// </data>", lambda m: out, src, flags=re.S); open(f, "w").write(src)
 else: open("data-block.js", "w").write(out)

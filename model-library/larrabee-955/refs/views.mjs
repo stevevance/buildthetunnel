@@ -1,12 +1,12 @@
 // tools/model-views.mjs with this droplet's Chrome (/usr/bin/google-chrome, SwiftShader), same arguments:
-//   node refs/larrabee-955/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
+//   node model-library/larrabee-955/refs/views.mjs <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const CHROME = "/usr/bin/google-chrome";
 const args = process.argv.slice(2);
 const take = (flag) => { const i = args.indexOf(flag); if (i < 0) return null; const v = args[i + 1]; args.splice(i, 2); return v; };

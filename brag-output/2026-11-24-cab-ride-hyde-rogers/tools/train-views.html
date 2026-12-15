@@ -9,8 +9,8 @@
 // Driven by tools/train-views.mjs.
 import * as THREE from "../assets/vendor/three.module.js";
 import { buildCrossTowner, TRAIN_LENGTH } from "../model-library/crosstowner-train/crosstowner-train.js";
-import { BEMU_CONSIST } from "../assets/flirt-powerpack.js";
-import { buildKiss, KISS_LENGTH } from "../assets/kiss-train/index.js";
+import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.js";
+import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.js";
 
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.1;

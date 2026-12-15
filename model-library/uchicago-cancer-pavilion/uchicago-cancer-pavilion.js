@@ -22,7 +22,7 @@
  *     46.17 (66.4 x 95.7 m); OSM cuts the south-east corner on a diagonal from (32.39, 18.9) to (16.78, 33.7).
  *   - Parcel: OSM way 1213139373 (UChicago Cancer Center), u -36 to 41, w -51 to 49.4 (the skybridge stops at 49.4).
  *   - Streets (OSM centrelines): Maryland u -46, Drexel u 54, 57th w 62. Curbs ASSUMED 6-7 m off them.
- *   - Ground: 2022 DTM 180.3-180.5 m along 57th, 180.9 m at the north line (refs/uchicago-cancer-pavilion/lidar-*.csv).
+ *   - Ground: 2022 DTM 180.3-180.5 m along 57th, 180.9 m at the north line (model-library/uchicago-cancer-pavilion/refs/lidar-*.csv).
  *     The 2022 DSM shows the parking lot, so no building height is measured.
  * FROM THE DESIGN
  *   - Height 52.4 m (172 ft, Chicago YIMBY, 2023) to the top of the fin screen; "eight-story" (YIMBY) / "seven floors,
@@ -44,8 +44,8 @@
  *     57th St to the CCD); its position is a guess from rendering 04.
  *   - Rooftop units, exhaust stacks, the terrace planters, the lawns, gardens and trees (positions from a seed).
  *
- * Sources: refs/uchicago-cancer-pavilion/SOURCES.md. Counts are on the group as userData.counts (and in
- * previews/uchicago-cancer-pavilion/uchicago-cancer-pavilion.json): 10,796 triangles (399 instances), 13 materials,
+ * Sources: model-library/uchicago-cancer-pavilion/uchicago-cancer-pavilion.md. Counts are on the group as userData.counts (and in
+ * model-library/uchicago-cancer-pavilion/stills/uchicago-cancer-pavilion.json): 10,796 triangles (399 instances), 13 materials,
  * 3 canvas textures (at most 512 px).
  * Lint: `node tools/scene-lint.mjs --query devmap-models=uchicago-cancer-pavilion --station uchicago-cancer-pavilion`
  * (no issues).

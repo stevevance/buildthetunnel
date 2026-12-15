@@ -14,10 +14,10 @@
  * do from the lower streets; the map has no terrain, so nothing floats.
  *
  * MEASURED
- *   - Footprints: OSM ways (outlines and building:parts), refs/randolph-east/osm-buildings.json; the way per mass is
- *     in R below. Converted to local metres by refs/randolph-east/generate.py.
+ *   - Footprints: OSM ways (outlines and building:parts), model-library/randolph-east/refs/osm-buildings.json; the way per mass is
+ *     in R below. Converted to local metres by model-library/randolph-east/refs/generate.py.
  *   - Heights: 2022 Cook County LiDAR, ISGS DSM and DTM getSamples on a 4 m grid over the whole strip
- *     (refs/randolph-east/lidar-grid.csv, lidar-heights.txt, lidar-ascii.txt). Each roof is the mode of the DSM
+ *     (model-library/randolph-east/refs/lidar-grid.csv, lidar-heights.txt, lidar-ascii.txt). Each roof is the mode of the DSM
  *     inside its OSM ring, minus 181.0:
  *       One Pru: tower west of lon -87.62306 179.8 (published 601 ft), the tower's east end 164.8, the 1990 annex
  *       49.5, the base 16.0. Aon: roof 344.4 (published 1,136 ft), the central mechanical screen 351.0. BCBS: the
@@ -37,10 +37,10 @@
  *   - Aon's chevron piers: triangular in plan, 0.9 m wide, projecting 0.6 m, every 1.52 m on every face, from grade
  *     to the top of the screen. Storey heights and window proportions per building (LOOKS) from the building's
  *     storeys and its published height. Colours: Aon, Two Pru, BCBS (gray-blue glass, not black) and 340 on the Park
- *     from the Commons photos in refs/randolph-east/; One Pru, the Buckingham, Outer Drive East, North Harbor Tower
+ *     from the Commons photos in model-library/randolph-east/refs/; One Pru, the Buckingham, Outer Drive East, North Harbor Tower
  *     and Harbor Point assumed (no usable open photo found).
  *
- * Sources: refs/randolph-east/SOURCES.md. Counts are on the group as userData.counts (and in the randolph-east.json
+ * Sources: model-library/randolph-east/randolph-east.md. Counts are on the group as userData.counts (and in the randolph-east.json
  * sidecar): 2,499 triangles (109 instanced Aon piers), 16 materials, ten 512 px canvas facade textures.
  */
 export const RANDOLPH_EAST_CENTRE = [-87.6195, 41.8852];
@@ -54,7 +54,7 @@ function shift(origin) {
   return [(C0 - origin[0]) * 111320 * Math.cos(origin[1] * Math.PI / 180), (origin[1] - C1) * KZ];
 }
 
-// OSM rings, local metres about the centre, flat [x, z, ...], not closed (written by refs/randolph-east/generate.py)
+// OSM rings, local metres about the centre, flat [x, z, ...], not closed (written by model-library/randolph-east/refs/generate.py)
 // RINGS-BEGIN
 const R = {
   pru1Base: [-286.71, 3.99, -286.97, -3.61, -298.31, -3.87, -301.4, -3.98, -329.78, -3.63, -333.11, -3.61, -356.45, -3.44, -359.19, -3.31, -358.43, 40.14, -357.78, 64.81, -332.84, 64.44, -324.62, 49.9, -344.14, 50.07, -344.15, 43.07, -346.78, 43.01, -347.23, 27.56, -330.35, 27.11, -330.44, 11.56, -301.62, 11.11, -301.1, 26.92, -296.65, 26.86, -297.09, 4.23], // way 685493612

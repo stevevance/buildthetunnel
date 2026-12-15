@@ -1,4 +1,4 @@
-// node refs/millennium-park/export-glb.mjs <out dir> [options JSON]: builds assets/millennium-park.js round its centre
+// node model-library/millennium-park/refs/export-glb.mjs <out dir> [options JSON]: builds model-library/millennium-park/millennium-park.js round its centre
 // in plain Node (no Chrome here; the garden's canvas texture is left out, its plain green used), counts it, exports
 // millennium-park.glb, loads it back, counts again, writes the millennium-park.json sidecar and prints the counts.
 import fs from "node:fs";
@@ -12,9 +12,9 @@ globalThis.FileReader = class {
   readAsDataURL(b) { b.arrayBuffer().then((r) => this._done(`data:${b.type};base64,` + Buffer.from(r).toString("base64"))); }
 };
 const THREE = await import("three");
-const { GLTFExporter } = await import("../../assets/vendor/addons/GLTFExporter.js");
-const { GLTFLoader } = await import("../../assets/vendor/addons/GLTFLoader.js");
-const m = await import("../../assets/millennium-park.js");
+const { GLTFExporter } = await import("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js");
+const { GLTFLoader } = await import("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js");
+const m = await import("../millennium-park.js");
 const count = (o) => {
   let t = 0, inst = 0; const mats = new Set();
   o.traverse((x) => { if (x.isMesh) { const g = x.geometry, n = x.isInstancedMesh ? x.count : 1; if (x.isInstancedMesh) inst += x.count;
@@ -39,7 +39,7 @@ if (OUT) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "millennium-park.glb"), Buffer.from(buf));
   fs.writeFileSync(path.join(OUT, "millennium-park.json"), JSON.stringify({
-    model: "millennium-park", module: "assets/millennium-park.js", builder: "buildMillenniumPark", options: JSON.parse(OPTS),
+    model: "millennium-park", module: "model-library/millennium-park/millennium-park.js", builder: "buildMillenniumPark", options: JSON.parse(OPTS),
     origin: m.MILLENNIUM_PARK_CENTRE, bbox: m.MILLENNIUM_PARK_BBOX, groundElevationNAVD88: 181.5,
     groundNote: "y = 0 is Michigan Ave's sidewalk by the park; the park's own grade runs from y -3.6 to +14.3 (2022 Cook County LiDAR)",
     axes: "x east, y up, z south; metres", counts: res.built, loadedBack: res.loaded, glbBytes: buf.byteLength,

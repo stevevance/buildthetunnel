@@ -1,6 +1,6 @@
 # 400 Lake Shore (north tower) sources
 
-Model: `assets/lake-shore-400.js`. Fetched 2026-12-03.
+Model: `model-library/lake-shore-400/lake-shore-400.js`. Fetched 2026-12-03.
 
 | File | URL | Author / publisher | License | Date | Shows | Model took |
 |---|---|---|---|---|---|---|

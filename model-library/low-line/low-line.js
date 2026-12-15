@@ -32,13 +32,13 @@
 //     passing under it; Grand Ave's crossing reads 0.2 m above the track either side (the crossing's hump). The surface model
 //     reads 187.6 m (7.9 m over the track) for 40 m where Metra's Geneva and Harvard Subdivision bridges (OSM bridge=yes,
 //     layer 1) pass over it north of Kinzie St, and 188.0-188.7 m under the Ohio St feeder ramp: neither is the Low Line's
-//     (the film doesn't draw the Metra embankment here; the feeder ramp is assets/ohio-feeder.js).
+//     (the film doesn't draw the Metra embankment here; the feeder ramp is model-library/ohio-feeder/ohio-feeder.js).
 //   Assumed: the track's exact line between OSM's nodes (a smooth curve through them); the junction's split point and the
 //   legs' curves (OSM's tracks there are disused and broken up); the ballast's width and color; the crossing's panels; the
 //   bumping post's design and that the track ends 23 m short of Kinzie's center line (OSM's spur stops at the sidewalk).
 //   Left out: the branch south-east from Grand Ave to the Kinzie St railroad bridge (OSM 56630662, disused), the old yard
 //   tracks on the Bally's site, crossbuck signs at Grand Ave.
-//   Reference notes: refs/low-line/SOURCES.md.
+//   Reference notes: model-library/low-line/low-line.md.
 //
 //   import * as THREE from "three";
 //   import { buildLowLine, lowLineSite } from "./low-line.js";

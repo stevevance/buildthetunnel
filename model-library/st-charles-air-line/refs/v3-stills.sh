@@ -1,7 +1,7 @@
 #!/bin/bash
-# v3: compose the numbered stills in previews/st-charles-air-line/ from the renders in v3-r2/ (tools/model-views-linux.mjs),
+# v3: compose the numbered stills in model-library/st-charles-air-line/stills/ from the renders in v3-r2/ (tools/model-views-linux.mjs),
 # each photo match with the photo on the left. Never overwrites v1 or v2 files.
-#   bash refs/st-charles-air-line/v3-stills.sh
+#   bash model-library/st-charles-air-line/refs/v3-stills.sh
 cd "$(dirname "$0")"
 R=v3-r2 O=../../previews/st-charles-air-line C=commons
 pair() { convert "$1" -resize x"$3" "$2" -resize x"$3" +append -resize 1400x "$4"; }

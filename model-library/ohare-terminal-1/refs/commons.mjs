@@ -1,6 +1,6 @@
 // List (and optionally fetch at 1600 px) the files in Wikimedia Commons categories, with author, license and date:
-//   node refs/ohare-terminal-1/commons.mjs list "Category:..." [...]
-//   node refs/ohare-terminal-1/commons.mjs get <outdir> "File:..." [...]
+//   node model-library/ohare-terminal-1/refs/commons.mjs list "Category:..." [...]
+//   node model-library/ohare-terminal-1/refs/commons.mjs get <outdir> "File:..." [...]
 import fs from "node:fs";
 import path from "node:path";
 const API = "https://commons.wikimedia.org/w/api.php";

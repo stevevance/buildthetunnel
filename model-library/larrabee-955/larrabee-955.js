@@ -23,10 +23,10 @@
  *
  * MEASURED
  *   - The corner and the Larrabee and Oak lot lines: Cook County parcels 17-04-324-001 and -007 to -014
- *     (refs/larrabee-955/parcels.json); walls 0.3 m inside both lines.
- *   - Ground: 2022 DTM, 180.45 m NAVD88 (refs/larrabee-955/lidar-diag.csv).
+ *     (model-library/larrabee-955/refs/parcels.json); walls 0.3 m inside both lines.
+ *   - Ground: 2022 DTM, 180.45 m NAVD88 (model-library/larrabee-955/refs/lidar-diag.csv).
  *   - Height 24.1 m (79 ft) to the roof: the building permit.
- * FROM THE DESIGN (Pappageorge Haymes renderings, 2024-2025, via Chicago YIMBY; refs/larrabee-955/SOURCES.md)
+ * FROM THE DESIGN (Pappageorge Haymes renderings, 2024-2025, via Chicago YIMBY; model-library/larrabee-955/larrabee-955.md)
  *   - A rectangular bar, 16 window columns on Larrabee and 6 on Oak; the corner and the lobby at Oak and Larrabee.
  *   - Facade pattern: light precast with paired windows; dark recessed bays at Larrabee columns 3-4 and 13-14 and Oak
  *     columns 3-4; dark bands over the ground floor and under the sixth floor; dark panels on the top two floors;
@@ -41,7 +41,7 @@
  *     Oak; garage door on Oak. No site plan was read (the rezoning's plans, O2026-0028726, could not be opened here).
  *   - Window sizes: 2.3 x 1.95 m punched, 3.2 x 2.6 m in the dark bays; terrace planters from a seed.
  *
- * Sources: refs/larrabee-955/SOURCES.md. Counts are on the group as userData.counts (and in previews/larrabee-955/
+ * Sources: model-library/larrabee-955/larrabee-955.md. Counts are on the group as userData.counts (and in model-library/larrabee-955/stills/
  * larrabee-955.json): 6,244 triangles (378 instances), 11 materials, four 256 px canvas textures. Options: `rooftop`
  * and `terrace` (both on).
  * Lint: `node tools/scene-lint.mjs --query devmap-models=larrabee-955 --station larrabee-955` (no issues).

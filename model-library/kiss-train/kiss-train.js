@@ -5,10 +5,10 @@
 // the trains seen on the other lines and the other track: the UP North, the Metra Electric and the tunnel.
 //
 //   import * as THREE from "three";
-//   import { buildKiss, KISS_LENGTH } from "./kiss-train/index.js";
+//   import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.js";   (from the film's assets/)
 //   scene.add(buildKiss({ THREE, sign: "X1 South Chicago" }));   // 106.2 m over its couplers
 //
-// Like the CrossTowner FLIRT (assets/crosstowner-train.js) it is a group of cars, each with its origin on the rail
+// Like the CrossTowner FLIRT (model-library/crosstowner-train/crosstowner-train.js) it is a group of cars, each with its origin on the rail
 // midway between its two joints and +z toward the leading end, and userData { len, from, kind }: its length joint to
 // joint and how far its front joint is behind the train's front. (The model itself runs along +x.) `wire`: the contact
 // wire's height above the rail, for the raised pantograph (5.7 m in the open, 5.3 m in the tunnel). `lit`: the

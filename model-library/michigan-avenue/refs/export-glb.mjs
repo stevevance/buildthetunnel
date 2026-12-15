@@ -1,11 +1,11 @@
-// node refs/michigan-avenue/export-glb.mjs <out-dir>: builds assets/michigan-avenue.js round its centre in Node (no
+// node model-library/michigan-avenue/refs/export-glb.mjs <out-dir>: builds model-library/michigan-avenue/michigan-avenue.js round its centre in Node (no
 // browser on the droplet), exports michigan-avenue.glb with GLTFExporter, loads it back with GLTFLoader, counts both,
 // and writes the michigan-avenue.json sidecar (origin, ground, axes, counts).
 import fs from "node:fs";
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
-import * as M from "../../assets/michigan-avenue.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js";
+import * as M from "../michigan-avenue.js";
 // GLTFExporter reads its Blob back with FileReader, which Node lacks
 globalThis.FileReader ??= class { readAsArrayBuffer(b) { b.arrayBuffer().then((r) => { this.result = r; this.onloadend?.(); }); }
   readAsDataURL(b) { b.arrayBuffer().then((r) => { this.result = `data:${b.type};base64,` + Buffer.from(r).toString("base64"); this.onloadend?.(); }); } };

@@ -1,6 +1,17 @@
+### 955 N. Larrabee (547 W Oak), `larrabee-955` — 2026-12-14 (droplet, Dev Map)
+
+- `model-library/larrabee-955/larrabee-955.js`: the 7-storey, 78-unit CHA mixed-income building at Oak and Larrabee (Brinshore and Michaels;
+  architect Pappageorge Haymes Partners), as designed. Standalone; not in the film.
+- Bar 57.6 x 21.6 m along Larrabee from the Oak corner (16 x 6 window columns of 3.6 m, from the renderings), roof
+  24.1 m (permit), cornice to 25.0 m; one-storey garage wing (assumed 14 x 36 m) behind it on Oak with the 2nd-floor
+  terrace. Ground 180.45 m NAVD88 (2022 DTM). The rest of the CHA L stays empty.
+- 6,244 triangles, 11 materials; scene-lint clean. Stills, GLB and sidecar in model-library/larrabee-955/stills/.
+- To check: the rezoning's site plan (O2026-0028726, "Final Narrative and Plans") for the bar's exact size and the
+  garage wing; it could not be opened on the droplet.
+
 # 955 N. Larrabee (547 W Oak) — sources
 
-Model: `assets/larrabee-955.js`. Nothing outside MODELING.md's allowed list was used (no Google Maps in any form, no
+Model: `model-library/larrabee-955/larrabee-955.js`. Nothing outside MODELING.md's allowed list was used (no Google Maps in any form, no
 Nearmap, no Mapillary). No openly licensed photos exist of the building (under construction); none were searched
 beyond the news sources below.
 
@@ -19,7 +30,7 @@ beyond the news sources below.
 
 Notes:
 - The renderings were viewed through WebFetch, which kept them in the session's tool-results cache; this sandbox
-  refused copying them into `refs/larrabee-955/private/` (and refused `curl`), so `private/` was not created. They were
+  refused copying them into `model-library/larrabee-955/private/` (and refused `curl`), so `private/` was not created. They were
   used only for shape, facade pattern and colours.
 - Not read: the rezoning's site plan (`O2026-0028726 Final Narrative and Plans.pdf`,
   https://occprodstoragev1.blob.core.usgovcloudapi.net/matterattachmentspublic/70fd7b0c-71f5-4102-a58e-1db0f1fea03a.pdf).

@@ -1,4 +1,4 @@
-# python3 -I refs/uchicago-cancer-pavilion/osm_summary.py <osm.json>: one line per way (id, key tags, bounds)
+# python3 -I model-library/uchicago-cancer-pavilion/refs/osm_summary.py <osm.json>: one line per way (id, key tags, bounds)
 import json, sys
 # reads stdin when the argument is "-" and saves it to the second argument
 if sys.argv[1] == '-':

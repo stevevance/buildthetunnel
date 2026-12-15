@@ -1,4 +1,4 @@
-# python3 -I refs/uchicago-cancer-pavilion/sheet.py <out.jpg> <cols> <img> ...: a contact sheet at most 1400 px wide
+# python3 -I model-library/uchicago-cancer-pavilion/refs/sheet.py <out.jpg> <cols> <img> ...: a contact sheet at most 1400 px wide
 import sys
 from PIL import Image, ImageDraw
 out, cols, files = sys.argv[1], int(sys.argv[2]), sys.argv[3:]

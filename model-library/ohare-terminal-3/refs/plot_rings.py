@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-3/plot_rings.py <rings.json> <out.png> [x0 z0 x1 z1]: plot rings (local metres) with PIL
+# python3 -I model-library/ohare-terminal-3/refs/plot_rings.py <rings.json> <out.png> [x0 z0 x1 z1]: plot rings (local metres) with PIL
 import json, sys
 from PIL import Image, ImageDraw
 R = json.load(open(sys.argv[1]))

@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-3/osm_rings.py <overpass json> <out rings.json> <out plot.png>
+# python3 -I model-library/ohare-terminal-3/refs/osm_rings.py <overpass json> <out rings.json> <out plot.png>
 # Picks Terminal 3's ways (terminal / building / roof / jet_bridge, centroid in T3's box, minus excluded ones),
 # converts to local metres about ORIGIN, writes rings.json and a plot.
 import json, math, sys

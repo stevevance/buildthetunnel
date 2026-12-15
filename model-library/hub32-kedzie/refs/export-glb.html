@@ -1,11 +1,11 @@
 <!doctype html>
 <meta charset="utf-8">
 <script type="module">
-// Build assets/hub32-kedzie.js round its centre, count it, export it as GLB, and load the GLB back to count it again.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
-import { GLTFLoader } from "../../assets/vendor/addons/GLTFLoader.js";
-import { buildHub32Kedzie, HUB32_KEDZIE_CENTRE } from "../../assets/hub32-kedzie.js";
+// Build model-library/hub32-kedzie/hub32-kedzie.js round its centre, count it, export it as GLB, and load the GLB back to count it again.
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
+import { GLTFLoader } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js";
+import { buildHub32Kedzie, HUB32_KEDZIE_CENTRE } from "../hub32-kedzie.js";
 const count = (root) => {
   let tris = 0; const mats = new Set();
   root.updateMatrixWorld(true);

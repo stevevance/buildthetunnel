@@ -1,4 +1,4 @@
-# Contact sheet: python3 refs/hub32-kedzie/sheet.py out.jpg width img1 img2 [img3 img4]  (2x2 grid)
+# Contact sheet: python3 model-library/hub32-kedzie/refs/sheet.py out.jpg width img1 img2 [img3 img4]  (2x2 grid)
 import sys
 from PIL import Image
 out, W, files = sys.argv[1], int(sys.argv[2]), sys.argv[3:]

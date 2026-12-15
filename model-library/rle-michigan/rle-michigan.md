@@ -1,6 +1,6 @@
 # Michigan Avenue station (RLE), sources
 
-Model: `assets/rle-michigan.js` (`buildRleMichigan`, `RLE_MICHIGAN_CENTRE`, `rleMichiganSite`).
+Model: `model-library/rle-michigan/rle-michigan.js` (`buildRleMichigan`, `RLE_MICHIGAN_CENTRE`, `rleMichiganSite`).
 
 The CTA's renderings and boards aren't openly licensed, and neither are the Nearmap screenshots, so they are kept in
 `private/` (gitignored). Downloaded November 28, 2026.
@@ -42,7 +42,7 @@ sign) and the bus shelters.
 
 ## Version 2 (November 28, 2026): rebuilt from the RLE parts kit and CTA's drawings
 
-The model is now built from `assets/rle-kit.js` (guideway, piers, track, platforms, double canopy, towers, stairs,
+The model is now built from `model-library/rle-kit/rle-kit.js` (guideway, piers, track, platforms, double canopy, towers, stairs,
 stationhouse, furniture, trees, people, buses, a 7000-series train) with the dimensions below. The site (streets, the
 new street, the plaza and its paving, the "Roseland" sign, the utility building, the fascia roundel) is still the module's
 own.

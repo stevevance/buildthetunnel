@@ -1,6 +1,6 @@
 # 1840 N Marcey St: reference images and sources
 
-Used by `assets/marcey-1840.js`. Everything here is copyrighted, so it is all in `private/` (gitignored; the repo is public). No openly licensed image of the design was found (it is not built).
+Used by `model-library/marcey-1840/marcey-1840.js`. Everything here is copyrighted, so it is all in `private/` (gitignored; the repo is public). No openly licensed image of the design was found (it is not built).
 
 | File | Source (URL) | Author / publisher | License | Date | What it shows | What the model took from it |
 |------|--------------|--------------------|---------|------|---------------|-----------------------------|

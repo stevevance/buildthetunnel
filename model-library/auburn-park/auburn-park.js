@@ -22,12 +22,12 @@
  *   - Track positions, OSM: the Rock Island ways 57782139 / 57782143 (the two tracks' centreline 1.1 m west of the
  *     frame line, 4.1 m apart); Belt Railway 340721459, 996157141, 996157143 and NS 57680198 under the bridge; 79th St
  *     (z = 11.1 m) and Lowe Ave (x = -92.2 m) centrelines.
- *   - Heights, 2022 Cook County LiDAR (refs/auburn-park/lidar-*.csv/png, cross-*.csv/png): the track bed 9.1-10.8 m
+ *   - Heights, 2022 Cook County LiDAR (model-library/auburn-park/refs/lidar-*.csv/png, cross-*.csv/png): the track bed 9.1-10.8 m
  *     above grade (highest over 79th St); the street openings: 80th St at s = -225, 78th St at s = +191 (each about
  *     20 m), and one 142 m span (s = -43 to +99) over 79th St and the Belt Railway / NS fill; that fill's top 3.0 m
  *     above grade (183.4 m), its 79th St bridge deck 183.6 m; 79th St dips to 178.0 m under the bridges; embankment
  *     sides drawn as vertical concrete retaining walls (Steven, 2026-12-13).
- * FROM THE DESIGN (published descriptions and Metra's rendering; refs/auburn-park/SOURCES.md)
+ * FROM THE DESIGN (published descriptions and Metra's rendering; model-library/auburn-park/auburn-park.md)
  *   - Island platform 146.3 m (480 ft) spanning 79th St; polycarbonate canopy; two shelters; one stair and two
  *     elevators in a heated headhouse; plaza with benches, trees and a canopy; vendor building with storefronts; a
  *     living green wall on the retaining wall. The canopy's yellow wave, the headhouse at the south end, the white
@@ -48,7 +48,7 @@
  *     benches and lamps placed where the rendering shows planting.
  *   - The BRC/NS fill: 6.5 m past its outer tracks, vertical concrete sides, cut square at z = -150 and +100.
  *
- * Sources: refs/auburn-park/SOURCES.md. Counts are on the group as userData.counts (and in the auburn-park.json
+ * Sources: model-library/auburn-park/auburn-park.md. Counts are on the group as userData.counts (and in the auburn-park.json
  * sidecar): 45,754 triangles (3,564 instances: ties, pier columns, benches, lamps, trees), 21 materials, one 1024 px
  * canvas texture (the name signs). With `trains: true`: 45,874 triangles, 23 materials; with `beltRailway: false`: 31,748.
  * Lint: `node tools/scene-lint.mjs --query devmap-models=auburn-park --station auburn-park`.
@@ -67,7 +67,7 @@ const P = (s, y, t) => [t, y, -s];
 const PX = (x, y, z) => { const [s, t] = toST(x, z); return P(s, y, t); };
 
 // Track-bed (top of rail) height above the street grade (180.4 m NAVD88), every 10 m from s = -330 (2022 LiDAR DSM,
-// median over 16 m, trains removed; refs/auburn-park/gen-data.py)
+// median over 16 m, trains removed; model-library/auburn-park/refs/gen-data.py)
 const BED = [9.1, 9.15, 9.23, 9.28, 9.3, 9.36, 9.4, 9.47, 9.53, 9.58, 9.65, 9.7, 9.78, 9.84, 9.9, 9.97, 10.01, 10.09,
   10.15, 10.22, 10.27, 10.32, 10.34, 10.4, 10.44, 10.48, 10.5, 10.55, 10.57, 10.64, 10.69, 10.72, 10.78, 10.79, 10.79,
   10.8, 10.81, 10.81, 10.82, 10.79, 10.77, 10.73, 10.69, 10.64, 10.62, 10.53, 10.5, 10.53, 10.52, 10.48, 10.45, 10.41,

@@ -69,7 +69,7 @@
 // Local metres: x = (lon - lon0) * 111320 * cos(lat0) east, z = (lat0 - lat) * 111070 south, y up. Nothing is random: the kit
 // varies things through its seeded hash(), and its textures are drawn on canvas in code.
 
-import { rleKit, KIT_DEFAULTS } from "./rle-kit.js";
+import { rleKit, KIT_DEFAULTS } from "../rle-kit/rle-kit.js";
 
 export const RLE_111TH_CENTRE = [-87.632524, 41.69247];          // stations_cta gid 151: on 111th Street, at the guideway
 

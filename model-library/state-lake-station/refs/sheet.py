@@ -1,4 +1,4 @@
-# python3 refs/state-lake-station/sheet.py <out.jpg> <png> ...: a 2x2 contact sheet, 1400 px wide, of up to four stills
+# python3 model-library/state-lake-station/refs/sheet.py <out.jpg> <png> ...: a 2x2 contact sheet, 1400 px wide, of up to four stills
 import sys
 from PIL import Image
 out, files = sys.argv[1], sys.argv[2:6]

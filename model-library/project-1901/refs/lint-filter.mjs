@@ -1,6 +1,6 @@
 // Read scene-lint's --json output (file argument) and list project-1901's issues, leaving out the pairs of an object
 // with itself (the film adds this model already, cab-ride.js, and ?devmap-models adds it again: each part then lies on
-// its own copy).   node refs/project-1901/lint-filter.mjs lint.json
+// its own copy).   node model-library/project-1901/refs/lint-filter.mjs lint.json
 import fs from "node:fs";
 const raw = fs.readFileSync(process.argv[2], "utf8");
 const data = JSON.parse(raw.slice(raw.indexOf("[") < raw.indexOf("{") && raw.indexOf("[") >= 0 ? raw.indexOf("[") : raw.indexOf("{")));

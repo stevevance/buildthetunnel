@@ -1,6 +1,6 @@
-// node refs/roosevelt-yards/export-glb.mjs <project root> <out.glb>: builds the Roosevelt Rd yards in headless Chrome round
+// node model-library/roosevelt-yards/refs/export-glb.mjs <project root> <out.glb>: builds the Roosevelt Rd yards in headless Chrome round
 // their own centre, counts them (instances counted) with and without trains, exports a GLB, loads it back, counts again,
-// and prints JSON. Adapted from refs/lake-shore-drive-bridge/export-glb.mjs.
+// and prints JSON. Adapted from model-library/lake-shore-drive-bridge/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

@@ -24,7 +24,7 @@
 //   - Both leaves stood raised in the spring 2022 LiDAR (returns to 232 m and 226 m over the heels), as in the 2021
 //     and 2022 Commons photos; the Air Line's is normally down (2003-2019 photos), the B&OCT's always up.
 //   - Spans: Air Line leaf 71 m between OSM's ends (Wikipedia: 220 ft = 67 m since 1930), B&OCT leaf 53 m.
-// From the photos (refs/st-charles-air-line/SOURCES.md, v2 rows), scaled from the leaves' lengths, so approximate
+// From the photos (model-library/st-charles-air-line/st-charles-air-line.md, v2 rows), scaled from the leaves' lengths, so approximate
 //   - Air Line leaf: a through Warren truss with verticals, 7 panels, the top chord falling from 12 m to 8 m over
 //     the rail (2012 close-up and 2014 photos), a sloped end post at the toe; trusses 9.4 m apart. B&OCT leaf: parallel chords 9 m deep, 6 panels with
 //     crossed diagonals, a square toe, trusses 6.8 m apart.
@@ -70,7 +70,7 @@
 // Heights checked against the 2022 DSM (v2's samples): the B&OCT's raised leaf reads >= 56 m over its rail (model
 // 52 m), the frame 29-37 m over the Air Line's rail behind its heel with that leaf part-raised (~50 degrees) in
 // spring 2022 (model 33 m at that angle); so the size was about right and v2's photo-match camera was wrong.
-// Sources: refs/st-charles-air-line/SOURCES.md.
+// Sources: model-library/st-charles-air-line/st-charles-air-line.md.
 // Counts: v3 163,330 triangles (2,810 lacing bars instanced), 21 materials, either leaf state; v2 149,762 and 22;
 // v1 97,430 and 9.
 const FILM_ORIGIN = [-87.620063, 41.863968];

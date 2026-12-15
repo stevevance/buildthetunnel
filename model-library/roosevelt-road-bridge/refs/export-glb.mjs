@@ -1,6 +1,6 @@
-// node refs/lake-shore-drive-bridge/export-glb.mjs <project root> <out.glb> [waterY] [previewWater 0|1]: builds the Roosevelt Road bridge and viaduct
+// node model-library/lake-shore-drive-bridge/refs/export-glb.mjs <project root> <out.glb> [waterY] [previewWater 0|1]: builds the Roosevelt Road bridge and viaduct
 // in headless Chrome, counts it (instances counted), exports a GLB, loads it back, counts again, and prints JSON.
-// Adapted from refs/lake-shore-drive-bridge/export-glb.mjs.
+// Adapted from model-library/lake-shore-drive-bridge/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

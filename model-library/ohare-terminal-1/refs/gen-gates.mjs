@@ -1,4 +1,4 @@
-// Gates and their jet bridges for assets/ohare-terminal-1.js: node refs/ohare-terminal-1/gen-gates.mjs <osm-t1.json>
+// Gates and their jet bridges for model-library/ohare-terminal-1/ohare-terminal-1.js: node model-library/ohare-terminal-1/refs/gen-gates.mjs <osm-t1.json>
 // For each B/C gate node (duplicates within 5 m merged), the nearest point on its concourse's OSM outline is the
 // bridge's root; its heading is the OSM jet_bridge way nearest the gate (away from the wall) when one starts within
 // 12 m of the wall there, else the outline's outward normal. Also lists long OSM jet_bridge ways (> 35 m) that touch

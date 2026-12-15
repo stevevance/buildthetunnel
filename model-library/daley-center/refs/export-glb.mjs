@@ -1,6 +1,6 @@
-// node refs/daley-center/export-glb.mjs <project root> <out.glb> [options JSON]: builds assets/daley-center.js round its centre
+// node model-library/daley-center/refs/export-glb.mjs <project root> <out.glb> [options JSON]: builds model-library/daley-center/daley-center.js round its centre
 // in headless Chrome, counts it (instances counted), exports a GLB, loads it back, counts again, and prints JSON.
-// Adapted from refs/thompson-center/export-glb.mjs.
+// Adapted from model-library/thompson-center/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

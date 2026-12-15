@@ -48,7 +48,7 @@
 //   - Left out: fare machines, lighting columns, people, trees on the slopes, the Birchwood Ave bridge 170 m south.
 //
 // Sources: OpenStreetMap contributors (ODbL), via Overpass; ISGS / Cook County 2022 LiDAR (public); the CrossTowner GTFS
-// (this repo). refs/howard-clark/SOURCES.md.
+// (this repo). model-library/howard-clark/howard-clark.md.
 //
 //   import * as THREE from "three";
 //   import { buildHowardClark, howardClarkSite } from "./howard-clark.js";

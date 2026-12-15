@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # McCormick Square: run the cook-county-lidar skill's profile script along named lines and print the height above the
 # bare earth (DSM - DTM, m) every other sample with the local x/z (module centre -87.6195, 41.8528), compactly.
-#   python3 -I refs/mccormick-square/sections.py name=lon,lat;lon,lat ...
+#   python3 -I model-library/mccormick-square/refs/sections.py name=lon,lat;lon,lat ...
 import csv, math, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 S = os.path.expanduser("~/.claude/skills/cook-county-lidar/scripts/lidar_profile.py")

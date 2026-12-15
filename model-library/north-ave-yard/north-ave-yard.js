@@ -35,7 +35,7 @@
 //   Ave and a billboard at the yard's north-east corner), so its position, span and design are all assumed.
 //   Left out: the light tower and the billboard at the north-east corner, the yard's switch stands, and the leads north
 //   of North Ave (they cross it on their own bridges beside the main line's).
-//   Reference images: refs/north-ave-yard/SOURCES.md.
+//   Reference images: model-library/north-ave-yard/north-ave-yard.md.
 //
 //   import * as THREE from "three";
 //   import { buildNorthAveYard, northAveYardSite } from "./north-ave-yard.js";

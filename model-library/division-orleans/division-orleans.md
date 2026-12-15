@@ -1,6 +1,6 @@
 # Division/Orleans station and tower: sources
 
-`assets/division-orleans.js` draws a new CTA Brown Line station on the North Side Main Line at Division St and a 30-story
+`model-library/division-orleans/division-orleans.js` draws a new CTA Brown Line station on the North Side Main Line at Division St and a 30-story
 apartment tower over a new Near North Branch library on the library's lot (310 W Division St). No such project has been
 proposed: the design is ours (Steven, 2026-12-10), and every design dimension is assumed. Only the site is measured.
 
@@ -12,7 +12,7 @@ Files in this folder are our own analysis of public data. `private/` is not used
 | `along.csv`, `along.png` | Cook County 2022 LiDAR, ISGS `IL_Cook_DSM_2022` and `IL_Cook_DTM_2022` (https://data.isgs.illinois.edu/arcgis/rest/services/Elevation/), sampled with the `cook-county-lidar` skill | Our analysis; data ISGS / Cook County | Public data | Flown spring 2022; sampled 2026-12-10 | 260 m along the el's centre line, every 2 m, from the curve north past Division St | Top of the deck 5.5-5.8 m above the ground (5.8 m at Division St), taken as 5.6 m to the top of rail; the ground 180.6-181.1 m NAVD88; no dip in Division St under the el |
 | `cross80.csv`, `cross80.png` | The same | The same | The same | The same | A section across the el 80 m north of Division St, 45 m each side | The deck 7 m wide; an 11 m open strip (the alley) west of the deck, then 12.7 m apartments; 5 m east of it, then 12.5-15.9 m buildings: room for 3.7 m side platforms |
 | `parcels.json` | Cook County parcels, `datacatalog.cookcountyil.gov` dataset 77tz-riq7 (Socrata, `within_box`) | Cook County | Public data | Fetched 2026-12-10 | The parcels round the site | The library's lot, 17-04-220-050 (48.3 x 44.7 m; it takes in the shed, way 210680616); the CTA's right of way, 17-04-500-070 (21 m wide) and -068 north of it |
-| `export-glb.mjs` | Ours, after `refs/chicago-halsted-station/standalone-export-glb.mjs` | BuildTheTunnel | | 2026-12-10 | The GLB exporter for this model | |
+| `export-glb.mjs` | Ours, after `model-library/chicago-halsted-station/refs/standalone-export-glb.mjs` | BuildTheTunnel | | 2026-12-10 | The GLB exporter for this model | |
 | `footprint-check-naip.png`, `footprint-check.py` | USDA NAIP aerial (public domain), with Cook County parcels and OSM overlaid by `footprint-check.py`; made by the coordinator | Our analysis; imagery USDA FSA | Public domain (NAIP) | 2026-12-10 | Red the parcel, magenta the podium, orange the tower, yellow OSM's library and shed, cyan the CTA right of way, green OSM's Division St centre line | A check, no change: the podium's footprint matches parcel 17-04-220-050 to within about 1 m; OSM's Division St centre line runs down the street's middle in the aerial, so the registration is good. Today the library (about 37 x 36 m) fills the lot's east three quarters and the west 12 m is a paved lot with the shed in its north-west corner; the podium, lot line to lot line, replaces both. North, the lot abuts the condo building on 17-04-220-059; east is the vacant 17-04-220-022 |
 
 ## Read, nothing saved
@@ -28,7 +28,7 @@ Files in this folder are our own analysis of public data. `private/` is not used
   barriers stand 0.1 m inside each slab end, leaving 125.8 m of usable platform (at least 120 m was the requirement).
 - v2 (2026-12-10) added no new sources: the end caps, the moved stairs and elevators and the roof deck are our design,
   after the same CTA precedents.
-- `refs/damen-green-line/SOURCES.md` and `refs/chicago-halsted-station/SOURCES.md`, for CTA precedents (signs, guardrail
+- `model-library/damen-green-line/damen-green-line.md` and `model-library/chicago-halsted-station/chicago-halsted-station.md`, for CTA precedents (signs, guardrail
   mesh, glass elevator shafts, the tactile edge).
 
 ## Not found or not checked

@@ -1,5 +1,5 @@
 #!/bin/bash
-# v2: numbered contact sheets of the Commons photos (3 sheets of 6), into refs/st-charles-air-line/v2-sheets/
+# v2: numbered contact sheets of the Commons photos (3 sheets of 6), into model-library/st-charles-air-line/refs/v2-sheets/
 cd "$(dirname "$0")"
 mkdir -p v2-sheets
 i=0

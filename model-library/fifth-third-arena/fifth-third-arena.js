@@ -1,8 +1,8 @@
 // Fifth Third Arena, renamed the Blackhawks Ice Center in January 2026 (1801 W Jackson Blvd, Near West Side): the
 // Chicago Blackhawks' practice and community ice arena, as it stands at the end of 2026, for the cab-ride film
 // (brag-output/2026-11-24-cab-ride-hyde-rogers). It sits on the old Malcolm X College site between Jackson Blvd and the
-// Eisenhower, Damen Ave to Wood St, about 400 m south of the United Center (assets/project-1901.js) and across Jackson
-// Blvd from the new Malcolm X College (assets/malcolm-x-college.js).
+// Eisenhower, Damen Ave to Wood St, about 400 m south of the United Center (model-library/project-1901/project-1901.js) and across Jackson
+// Blvd from the new Malcolm X College (model-library/malcolm-x-college/malcolm-x-college.js).
 //
 // The building: the original arena (two rinks, opened 2017; McHugh Construction) and its $65 million expansion to the
 // west (Generator Studio, Kansas City; McHugh; about 135,000 sq ft; two more rinks: USG Arena, 2,000 seats at the west
@@ -35,7 +35,7 @@
 //                                        lot (219 spaces per the 2023 application, temporary) is placed and sized
 //                                        from the rendering, assumed. Drives from OSM (ways 1539349133, 1539349134)
 //
-// Sources: refs/fifth-third-arena/SOURCES.md. No openly licensed photo of this building was found (Wikimedia
+// Sources: model-library/fifth-third-arena/fifth-third-arena.md. No openly licensed photo of this building was found (Wikimedia
 // Commons' "Fifth Third Arena" category is the Cincinnati one).
 // Replaces city-wide.js i 33860, the city layer's 6 m box drawn from the same OSM outline.
 // Counts: see NOTES.md (triangles, materials, draw calls).

@@ -22,13 +22,13 @@
  *     Concourse H 163500108, Concourse K 163500110, Concourse L 682076016, Concourse L Stinger 675104517. Gates: OSM
  *     aeroway=gate nodes G1A-G21, H1A-H18, K1-K20, L1A-L28 (the gates OSM shows as built).
  *   - Heights: 2022 Cook County LiDAR, ISGS DSM on a 6 m grid inside the footprints (median, not peak) minus the DTM
- *     (refs/ohare-terminal-3/lidar-grid.csv, lidar-heights.png): concourse roofs 207.6-208.1 m (y 4.7-5.2) with a
+ *     (model-library/ohare-terminal-3/refs/lidar-grid.csv, lidar-heights.png): concourse roofs 207.6-208.1 m (y 4.7-5.2) with a
  *     raised centre spine to about 211.4 (y 8.5); L stinger connector 208.5 (y 5.6) and its gate block 211.2 (y 8.3);
  *     headhouse outer bays 211.3 (y 8.4) and its ridge 216.0 (y 13.1), about 14 m wide; Hall of Flags 211.0 (y 8.1)
  *     with a spine to 215.5; H/K Link 211.3 (y 8.4) and the high hall at the H/K junction to 219.5 (y 16.6); Rotunda
  *     ring 213-214.8 (y 10.1-11.9) round a lower centre (y about 9); Central ATAC 215.4 (y 12.5).
  *   - Ground: departures deck 202.9, lower roadway 197.4-198.1, apron 199.0-199.3 (DTM).
- * FROM PHOTOS (refs/ohare-terminal-3/SOURCES.md)
+ * FROM PHOTOS (model-library/ohare-terminal-3/ohare-terminal-3.md)
  *   - Concourse spines are glazed barrel vaults over a clerestory (the Concourse H photo); walls are light metal panel
  *     over a continuous ribbon of hold-room glazing, dark below at ramp level (the apron photo).
  * ASSUMED
@@ -40,8 +40,8 @@
  *   - The 2022 DSM reads ground along a strip of the headhouse's apron side near Concourse L (x 0-60, z -170 to -60);
  *     the 2018 DEM is bare earth there too. Drawn roofed, to the OSM footprint (not verified).
  *
- * Sources: refs/ohare-terminal-3/SOURCES.md. Counts are on the group as userData.counts (and in
- * previews/ohare-terminal-3/ohare-terminal-3.json): 14,985 triangles (230 instances: 81 jet bridges in two
+ * Sources: model-library/ohare-terminal-3/ohare-terminal-3.md. Counts are on the group as userData.counts (and in
+ * model-library/ohare-terminal-3/stills/ohare-terminal-3.json): 14,985 triangles (230 instances: 81 jet bridges in two
  * InstancedMeshes, and 68 rooftop units and roof skylights), 9 materials, 2 canvas textures (512 and 256 px).
  * Lint: `node tools/scene-lint.mjs --query devmap-models=ohare-terminal-3 --station ohare-terminal-3`.
  */

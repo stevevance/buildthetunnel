@@ -1,9 +1,9 @@
-# Resize the stills in previews/larrabee-955/ to 1400 px wide and make a 2x2 contact sheet of the first four:
-#   python3 refs/larrabee-955/sheet.py <sheet.jpg>
+# Resize the stills in model-library/larrabee-955/stills/ to 1400 px wide and make a 2x2 contact sheet of the first four:
+#   python3 model-library/larrabee-955/refs/sheet.py <sheet.jpg>
 import sys
 from PIL import Image
 
-d = "previews/larrabee-955/"
+d = "model-library/larrabee-955/stills/"
 names = ["1-overview-sw", "2-larrabee-front", "3-oak-front", "4-corner-nw", "5-terrace-ne"]
 for n in names:
     im = Image.open(d + n + ".png")

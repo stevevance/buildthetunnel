@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-5/lidar_grid.py <rings.json> <out dir> [step_m] [service]
+# python3 -I model-library/ohare-terminal-5/refs/lidar_grid.py <rings.json> <out dir> [step_m] [service]
 # Samples the ISGS 2022 Cook County DSM (or DEM2018) on a grid over Terminal 5's OSM footprint (+25 m), and the DTM on a
 # 3x coarser grid; writes lidar-grid[-<svc>].csv (x,z,in,dsm_m,dtm_m, NAVD88 metres) and lidar-heights[-<svc>].png
 # (DSM minus the median apron DTM, 0 m black .. 30 m white, footprint pixels tinted).

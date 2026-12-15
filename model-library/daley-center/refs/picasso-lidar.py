@@ -1,4 +1,4 @@
-# python3 -I refs/daley-center/picasso-lidar.py: samples the 2022 Cook County LiDAR (ISGS DSM and DTM, getSamples) on a
+# python3 -I model-library/daley-center/refs/picasso-lidar.py: samples the 2022 Cook County LiDAR (ISGS DSM and DTM, getSamples) on a
 # 1.5 m grid round the Chicago Picasso (OSM way 124865476) and prints DSM minus street grade (180.75 m NAVD88).
 import json, os, urllib.request, urllib.parse
 HERE = os.path.dirname(os.path.abspath(__file__))

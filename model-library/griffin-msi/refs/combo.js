@@ -1,7 +1,7 @@
 // For checking the seam: the museum and the south entrance model, each placed at its own CENTRE the way the
 // Development Map places them (111,195 m per degree of latitude there), in one scene round the museum's CENTRE.
-import { buildGriffinMsi, GRIFFIN_MSI_CENTRE } from "../../assets/griffin-msi.js";
-import { buildGriffinMsiSouthEntrance, GRIFFIN_MSI_SOUTH_ENTRANCE_CENTRE as S } from "../../assets/griffin-msi-south-entrance.js";
+import { buildGriffinMsi, GRIFFIN_MSI_CENTRE } from "../griffin-msi.js";
+import { buildGriffinMsiSouthEntrance, GRIFFIN_MSI_SOUTH_ENTRANCE_CENTRE as S } from "../../griffin-msi-south-entrance/griffin-msi-south-entrance.js";
 export function buildCombo({ THREE }) {
   const g = new THREE.Group(), C = GRIFFIN_MSI_CENTRE;
   g.add(buildGriffinMsi({ THREE }));

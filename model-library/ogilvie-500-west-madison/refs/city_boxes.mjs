@@ -1,6 +1,6 @@
 // List the city layer's OSM boxes round Ogilvie / 500 W Madison, in the film frame (x east, z south, m), with lon/lat.
-// node refs/ogilvie-500-west-madison/city_boxes.mjs
-import city from "../../assets/city-wide.js";
+// node model-library/ogilvie-500-west-madison/refs/city_boxes.mjs
+import city from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/city-wide.js";
 const O = city.origin, KX = 111320 * Math.cos(O[1] * Math.PI / 180), KY = 111070;
 const X = (lon) => (lon - O[0]) * KX, Z = (lat) => (O[1] - lat) * KY;
 const [x0, x1, z0, z1] = [X(-87.6420), X(-87.6385), Z(41.8862), Z(41.8808)];

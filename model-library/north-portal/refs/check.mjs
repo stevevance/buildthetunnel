@@ -1,7 +1,7 @@
-// Builds assets/north-portal.js in node (no textures) and prints its counts, its bounding box, the build time, and the
-// highest point within 20 m of the portal (against the Ohio feeder's girders, 5.5 m up).   node refs/north-portal/check.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildNorthPortal, northPortalSite, NORTH_PORTAL_CENTRE } from "../../assets/north-portal.js";
+// Builds model-library/north-portal/north-portal.js in node (no textures) and prints its counts, its bounding box, the build time, and the
+// highest point within 20 m of the portal (against the Ohio feeder's girders, 5.5 m up).   node model-library/north-portal/refs/check.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildNorthPortal, northPortalSite, NORTH_PORTAL_CENTRE } from "../north-portal.js";
 const t0 = performance.now();
 const g = buildNorthPortal({ THREE, textures: false });
 const ms = performance.now() - t0;

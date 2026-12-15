@@ -1,4 +1,4 @@
-# python3 -I refs/ohare-terminal-3/plot_lidar.py <lidar-grid.csv> <out.png> <base_m> [step] [x0 z0 x1 z1]
+# python3 -I model-library/ohare-terminal-3/refs/plot_lidar.py <lidar-grid.csv> <out.png> <base_m> [step] [x0 z0 x1 z1]
 # Paints each DSM sample as a cell coloured by height above base (0-20 m, banded every 1 m), with a 50 m grid.
 import csv, sys
 from PIL import Image, ImageDraw

@@ -2,9 +2,9 @@
 /*
  * Stills and GLBs of the 1901 Project, in headless Chrome (CHROME=..., default this droplet's /opt/google/chrome/chrome).
  *
- *   node refs/project-1901/views.mjs <out-dir> <src> [--nolights] [--glb name.glb] [--flat name.glb] <view> ...
+ *   node model-library/project-1901/refs/views.mjs <out-dir> <src> [--nolights] [--glb name.glb] [--flat name.glb] <view> ...
  *
- *   src     "module" (assets/project-1901.js, built about PROJECT_1901_CENTRE) or a GLB's path from the project root
+ *   src     "module" (model-library/project-1901/project-1901.js, built about PROJECT_1901_CENTRE) or a GLB's path from the project root
  *   --glb   write the built module as GLB (EXT_mesh_gpu_instancing for the trees) into out-dir
  *   --flat  write it as the bake's input: instances expanded, the module's painted shading dropped
  *   view    name=cx,cy,cz@lx,ly,lz[@fov], local metres about PROJECT_1901_CENTRE (x east, y up, z south)

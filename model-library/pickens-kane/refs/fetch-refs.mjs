@@ -1,5 +1,5 @@
 // Fetch orthophoto crops of the site (Cook County imagery) and search Wikimedia Commons / Flickr for photos.
-//   node refs/pickens-kane/fetch-refs.mjs
+//   node model-library/pickens-kane/refs/fetch-refs.mjs
 import fs from "node:fs";
 const DIR = "refs/pickens-kane";
 const UA = { "User-Agent": "BuildTheTunnel-modeler/1.0 (cab-ride film)" };

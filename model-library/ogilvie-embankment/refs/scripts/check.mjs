@@ -1,12 +1,12 @@
 // Build the Ogilvie embankment in Node (no browser on the droplet): count triangles and materials, check for NaNs,
-// export previews/ogilvie-embankment/ogilvie-embankment.glb with its .json sidecar, load it back, and dump a plan
-// (../data/plan.json) for plot.py.   node refs/ogilvie-embankment/scripts/check.mjs
+// export model-library/ogilvie-embankment/stills/ogilvie-embankment.glb with its .json sidecar, load it back, and dump a plan
+// (../data/plan.json) for plot.py.   node model-library/ogilvie-embankment/refs/scripts/check.mjs
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 const HERE = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(HERE, "..", "..", "..");
 const THREE = await import(pathToFileURL(path.join(ROOT, "assets/vendor/three.module.js")));
-const mod = await import(pathToFileURL(path.join(ROOT, "assets/ogilvie-embankment.js")));
+const mod = await import(pathToFileURL(path.join(ROOT, "model-library/ogilvie-embankment/ogilvie-embankment.js")));
 const C = mod.OGILVIE_EMBANKMENT_CENTRE, t0 = Date.now();
 const g = mod.buildOgilvieEmbankment({ THREE, origin: C });
 const ms = Date.now() - t0;

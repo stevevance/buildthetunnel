@@ -33,7 +33,7 @@
  *     lobes) and 4 layered conifers 9-12 m between the pavilions; species, sizes and tones assumed, from a seed.
  *     Positions are the named TREE_GROUPS, placed from the axonometric to about +-5 m; each base y = groundAt(),
  *     the top of the prism or mound mesh under it (checked in Node: 35/35 within 5 cm by a downward ray).
- * Sources: refs/dusable-park/SOURCES.md. Counts: 19,990 triangles (instances counted), 24 materials, 29 meshes.
+ * Sources: model-library/dusable-park/dusable-park.md. Counts: 19,990 triangles (instances counted), 24 materials, 29 meshes.
  */
 
 export const DUSABLE_PARK_CENTRE = [-87.6132, 41.88954];

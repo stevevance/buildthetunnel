@@ -1,4 +1,4 @@
-// node refs/auburn-park/export-glb.mjs [out dir]: builds assets/auburn-park.js round its centre in plain Node (no
+// node model-library/auburn-park/refs/export-glb.mjs [out dir]: builds model-library/auburn-park/auburn-park.js round its centre in plain Node (no
 // canvas, so the name signs are left without lettering), counts it, checks the matte rule
 // and the footprints' form, and with an out dir exports auburn-park.glb, loads it back, counts again and writes the
 // auburn-park.json sidecar.
@@ -13,9 +13,9 @@ globalThis.FileReader = class {
   readAsDataURL(b) { b.arrayBuffer().then((r) => this._done(`data:${b.type};base64,` + Buffer.from(r).toString("base64"))); }
 };
 const THREE = await import("three");
-const { GLTFExporter } = await import("../../assets/vendor/addons/GLTFExporter.js");
-const { GLTFLoader } = await import("../../assets/vendor/addons/GLTFLoader.js");
-const m = await import("../../assets/auburn-park.js");
+const { GLTFExporter } = await import("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js");
+const { GLTFLoader } = await import("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFLoader.js");
+const m = await import("../auburn-park.js");
 const count = (o) => {
   let t = 0, inst = 0; const mats = new Set();
   o.traverse((x) => { if (x.isMesh) { const g = x.geometry, n = x.isInstancedMesh ? x.count : 1; if (x.isInstancedMesh) inst += x.count;
@@ -39,7 +39,7 @@ if (OUT) {
   fs.mkdirSync(OUT, { recursive: true });
   fs.writeFileSync(path.join(OUT, "auburn-park.glb"), Buffer.from(buf));
   fs.writeFileSync(path.join(OUT, "auburn-park.json"), JSON.stringify({
-    model: "auburn-park", module: "assets/auburn-park.js", builder: "buildAuburnPark", options: {},
+    model: "auburn-park", module: "model-library/auburn-park/auburn-park.js", builder: "buildAuburnPark", options: {},
     origin: m.AUBURN_PARK_CENTRE, bbox: m.AUBURN_PARK_BBOX, groundElevationNAVD88: 180.4,
     groundNote: "y = 0 is street grade at 79th St and Lowe Ave, 180.4 m NAVD88 (2022 Cook County LiDAR bare earth); the Rock Island bed is 9.1-10.8 m above it",
     axes: "x east, y up, z south; metres", counts: res.built, loadedBack: res.loaded, glbBytes: buf.byteLength,

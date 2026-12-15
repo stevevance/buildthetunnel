@@ -1,4 +1,4 @@
-# Contact sheet: python3 -I refs/ohare-terminal-1/sheet.py <out.png> <cols> <cell_w> <img> [<img> ...]
+# Contact sheet: python3 -I model-library/ohare-terminal-1/refs/sheet.py <out.png> <cols> <cell_w> <img> [<img> ...]
 # Each image fitted into a cell (cell_w wide, 3:2), labelled with its index.
 import sys
 from PIL import Image, ImageDraw

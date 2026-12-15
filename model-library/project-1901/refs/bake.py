@@ -1,10 +1,10 @@
 """
 Bake the 1901 Project's light into a GLB: the "Blender look" of tools/blender-pano.py, for the Development Map.
 
-  blender -b -P refs/project-1901/bake.py -- <in.glb> <out.glb> [--size 2048] [--samples 96] [--atlases 5]
+  blender -b -P model-library/project-1901/refs/bake.py -- <in.glb> <out.glb> [--size 2048] [--samples 96] [--atlases 5]
                                              [--quality 85] [--exposure 0.0]
 
-<in.glb> is the module exported for the bake (refs/project-1901/views.mjs --flat: the trees' instances expanded, the
+<in.glb> is the module exported for the bake (model-library/project-1901/refs/views.mjs --flat: the trees' instances expanded, the
 module's painted-in shading dropped). The steps:
 
 1. Import; every mesh's transform applied, so its vertices are local metres about PROJECT_1901_CENTRE (three's x east,

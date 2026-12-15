@@ -12,12 +12,12 @@
  * 0.5 m below it. Footprints are OSM's rings as they are (the street grid here is within 0.3 degrees of true north).
  *
  * MEASURED (run 1)
- *   - Footprints: OSM, the way or relation on each entry (refs/michigan-avenue/footprints.json, osm*.ql, 2026-12-13).
+ *   - Footprints: OSM, the way or relation on each entry (model-library/michigan-avenue/refs/footprints.json, osm*.ql, 2026-12-13).
  *   - Heights: 2022 Cook County LiDAR, ISGS DSM minus the DTM on the sidewalk, sampled on a 3 m grid inside every
- *     footprint (refs/michigan-avenue/lidar-buildings.py, lidar-grid.csv, lidar-map.py). Each part's `top` is the
+ *     footprint (model-library/michigan-avenue/refs/lidar-buildings.py, lidar-grid.csv, lidar-map.py). Each part's `top` is the
  *     median of its roof cells, rounded to 0.5 m; where a building steps, the parts' outlines are read off the 3 m
  *     grid (+-2 m). Ridge tops are the highest roof returns.
- * ASSUMED (from the Commons photos in refs/michigan-avenue/ and published storey counts; see SOURCES.md)
+ * ASSUMED (from the Commons photos in model-library/michigan-avenue/refs/ and published storey counts; see SOURCES.md)
  *   - Storey counts, ground-storey heights, bay widths, mullions per bay, pier and cornice sizes, every material.
  *   - The Cultural Center's two domes (Tiffany, Healy & Millet) as low glass hipped skylight housings where the LiDAR
  *     reads 30-34 m over the 28 m roof; its light wells are roofed over. The 6 N Michigan tower top as a low hip.
@@ -29,7 +29,7 @@
  * Fine Arts annex, Fine Arts, the Auditorium (Michigan to Wabash, tower on Congress); and east of Michigan the Art
  * Institute (Allerton Building, the wings along and over the Metra tracks, the east wings round McKinlock Court, the
  * Modern Wing with its flying carpet) and its Columbus Drive building. 104 S (the Monroe Building) is run 1's.
- *   MEASURED: footprints from OSM (refs/michigan-avenue/footprints-run2*.json, osm-run2*.ql); every `top` from the 2022
+ *   MEASURED: footprints from OSM (model-library/michigan-avenue/refs/footprints-run2*.json, osm-run2*.ql); every `top` from the 2022
  *     LiDAR (lidar-run2.py: medians of 3-5 m DSM cells above the sidewalk; text height maps for the parts' outlines):
  *     e.g. Peoples Gas 83.0, Borg-Warner 83.5, Railway Exchange 74.0, Straus 87.5 with its tower's pyramid to 128 and
  *     beehive to 137 (LiDAR max 137.1), McCormick 81.0, Fine Arts 47.0, Auditorium 43.5 / 47.0 front / tower 71.0 and
@@ -102,14 +102,14 @@
  *   this wall leaves it out, cut exactly at that part's ring, its ends treated as party ends (slivers under 0.3 m go
  *   with it); corner blocks reach 0.5 m into the building, past every back plane; a run whose end piers meet has no
  *   band or spandrels; mullions on a ground part start 15 cm above the ground storey. New box kinds and extras follow
- *   the same rule. Check with `node refs/michigan-avenue/flicker-diag.mjs` (fast, local), then
+ *   the same rule. Check with `node model-library/michigan-avenue/refs/flicker-diag.mjs` (fast, local), then
  *   `node tools/scene-lint.mjs --query devmap-models=michigan-avenue --station michigan-avenue`.
  *   Looks are LOOKS keys; each becomes one shared material (matte: roughness >= 0.5, metalness <= 0.2).
  *   Repeated parts are instanced: KIT.box (unit box: piers, spandrels, mullions, cornices, bands), KIT.col (8-sided
  *   column), KIT.arch (round arch head with its opening), KIT.pin (pinnacle). Walls, roofs and roof forms are merged
  *   per material. Instance and triangle totals are on the group as userData.counts.
  *
- * Sources: refs/michigan-avenue/SOURCES.md. Counts (run 1, all of randolph-monroe): see userData.counts and the
+ * Sources: model-library/michigan-avenue/michigan-avenue.md. Counts (run 1, all of randolph-monroe): see userData.counts and the
  * michigan-avenue.json sidecar): 12 buildings, 30,112 triangles (2,101 instances), 17 materials, no textures.
  * Counts (runs 1 + 2, the default, both segments; michigan-avenue-run2.json): 27 buildings, 99,438 triangles (7,056
  * instances), 18 materials, no textures; run 2 alone adds 69,326 triangles and 1 material (aluminium).

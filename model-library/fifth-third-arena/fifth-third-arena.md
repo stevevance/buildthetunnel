@@ -1,6 +1,6 @@
 # Fifth Third Arena (Blackhawks Ice Center): sources
 
-Model: `assets/fifth-third-arena.js`. No openly licensed photo of this building was found: Wikimedia Commons'
+Model: `model-library/fifth-third-arena/fifth-third-arena.js`. No openly licensed photo of this building was found: Wikimedia Commons'
 "Category:Fifth Third Arena" is the Cincinnati arena. Everything in `private/` is a news photo or rendering, kept out
 of the public repo.
 

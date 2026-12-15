@@ -25,14 +25,14 @@
  *     line each side (8 x 4, 4 x 13 and 7 x 7 bays; the post office's wall sits 0.15 m out).
  *   - Street centrelines: OSM ways 435724035 / 932951022 (Clark), 1038761525-6 (Dearborn), 435724084 (Adams),
  *     48785305 / 615643981 (Jackson).
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM; refs/federal-plaza/lidar-*.png, lidar-*.csv,
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM; model-library/federal-plaza/refs/lidar-*.png, lidar-*.csv,
  *     lidar-grid.csv): Dirksen main roof 116.6 m (flat, dozens of returns), with a penthouse to 121.5 m about 16 m
  *     long (N-S) near the middle; the post office roof 9.9 m, flat edge to edge; Kluczynski roof 167 m, from sparse
  *     returns (the black glass gives few: 90 of 561 roof samples hit the roof, the mode 166.5-167.5 m; the published
  *     545 ft / 166 m agrees), with scattered hits to 172 m (rooftop equipment, not drawn).
  *   - Flamingo: LiDAR points above 1 m spread over about 16 x 13 m, centred 2-6 m east of the OSM node
  *     (1299823016), its top return 15.0 m, at the north-east end of the tallest arch.
- * ASSUMED (from the Commons photos in refs/federal-plaza/; see SOURCES.md)
+ * ASSUMED (from the Commons photos in model-library/federal-plaza/refs/; see SOURCES.md)
  *   - Storeys: the lobby 2 storeys, 8.0 m to the soffit; the rest equal (Kluczynski 43 at 3.70 m, Dirksen 28 at
  *     3.88 m); a 0.95 m black spandrel band at each floor; the top storey a black mechanical band.
  *   - Mullions: I-beams every sixth of a bay (1.42 m), 0.15 m flanges projecting 0.22 m from the glass, full height.
@@ -45,7 +45,7 @@
  *   - Flamingo: overall height 16.2 m (53 ft, published; LiDAR's top return 15.0 m); five arches placed on the LiDAR
  *     returns, plates 0.36 m thick, flaring from narrow feet; vermilion, flat and matte.
  *
- * Sources: refs/federal-plaza/SOURCES.md. Counts are on the group as userData.counts (and in the federal-plaza.json
+ * Sources: model-library/federal-plaza/federal-plaza.md. Counts are on the group as userData.counts (and in the federal-plaza.json
  * sidecar): 15,110 triangles (854 instances: 796 mullions, 58 columns), 7 materials, one 512 px canvas texture.
  * Without the Flamingo: 13,990 triangles, 6 materials (the Flamingo is 1,120 triangles).
  */

@@ -1,7 +1,7 @@
 // Build the module in Node for both phases: counts, NaN check, bounding box in lon/lat, footprints.
-//   node refs/ohare-global-terminal/check.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as M from "../../assets/ohare-global-terminal.js";
+//   node model-library/ohare-global-terminal/refs/check.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as M from "../ohare-global-terminal.js";
 
 const C = M.OHARE_GLOBAL_TERMINAL_CENTRE;
 for (const phase of ["today", "built"]) {

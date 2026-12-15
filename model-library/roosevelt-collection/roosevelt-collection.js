@@ -15,7 +15,7 @@
  *     levels), way 1483956902 (Lofts East, 10 levels), ways 401086004 and 401086007 (the pavilions on the deck), the
  *     Delano Court ways (182034544, 445359457, 1029341655/6, 1422967714/6, 1561934372), gardens 1483956912, 1483956952,
  *     1292665711 and playground 401085982. Simplified by hand to the vertices below (within about 1 m).
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus 180.66 m), on a 6 m grid (refs/roosevelt-collection/lidar-grid.txt):
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus 180.66 m), on a 6 m grid (model-library/roosevelt-collection/refs/lidar-grid.txt):
  *     the deck (Delano Court, the lawn) 8.4 m; the Roosevelt Road viaduct beside it 7.5-8 m; the north block 25 m and the
  *     cinema's auditoriums 28 m; the outer shop ranges along Wells St and the east side 20 m; both loft buildings 40 m,
  *     with a 45.5 m section across each (z 50-70); the ground in the open north-west corner and along Wells 0.
@@ -30,7 +30,7 @@
  *     Road, where the real deck meets the viaduct (the film's streets are flat).
  *   - No surface parking is drawn (the cars park under the deck), so there is no parking option to turn off.
  *
- * Sources: refs/roosevelt-collection/SOURCES.md. Counts (refs/roosevelt-collection/generator/export-glb.mjs): 3,203
+ * Sources: model-library/roosevelt-collection/roosevelt-collection.md. Counts (model-library/roosevelt-collection/refs/generator/export-glb.mjs): 3,203
  * triangles counting the trees' and rooftop units' instances, 15 materials, one mesh per material, 6 canvas textures of
  * 512 px or less; builds in about 10 ms.
  */

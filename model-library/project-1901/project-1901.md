@@ -1,6 +1,14 @@
+**2026-12-13 — The 1901 Project: lighter ground, landscaping, a bake script (droplet, Dev Map).** Steven's decisions of 2026-12-13.
+- Paving is now light concrete (#dedad2 for plazas, #e6e3dc for sidewalks, joints lighter), and only on the walks and plazas. The rest of the old lots is left undrawn. The Music Hall's roof is now a light membrane (#c4c2bd), and its terrace has pale pavers (#e2ded5), planters along the guard and seven multi-stem trees.
+- Landscaping, ASSUMED where the plans show none: lawns with mowing stripes, beds, shade-tree clusters in the West Park and the park between the garage and the Music Hall, street trees in grates every 9 m on all four streets, and a tree row down the Monroe St corridor. Three crown looks (at most 72 triangles each), instanced and seeded. `trees: false` leaves them out.
+- New exports: `PROJECT_1901_BBOX` and `project1901BuildingFootprints(origin)`. Size: 19,303 triangles and 39 materials (it was 2,483 and 35).
+- Fixed flicker: the atrium's walls in the arena's and the office's planes, the stair's steps and beds, and the east block's end in the hall's plane.
+- Linting this model with `--query devmap-models=project-1901` also loads the film's own copy (cab-ride.js:1528), so every part shows up as a FLICKER pair with itself. Only pairs of two different objects are real (`model-library/project-1901/refs/lint-filter.mjs`).
+- The Blender bake (`model-library/project-1901/refs/bake.py`) could not run on the droplet: this session's permissions refused `blender`. Run it on the Mac: `blender -b -P model-library/project-1901/refs/bake.py -- model-library/project-1901/stills/project-1901-bake-input.glb model-library/project-1901/parts/project-1901-baked.glb`, then `node model-library/project-1901/refs/views.mjs previews/project-1901 model-library/project-1901/parts/project-1901-baked.glb --nolights <views>` for the baked stills (with CHROME set to the Mac's Chrome). The script has not been tested.
+
 # The 1901 Project: reference images and sources
 
-`assets/project-1901.js` draws the United Center as it stands and the first two buildings of The 1901 Project, the Music Hall and the West Garage, as the City's file for Planned Development 522 shows them in its latest sheets (minor changes of May 28 and September 24, 2026). It also draws the ground between them: the sidewalks, the walks, the plazas and the West Park (Steven, 2026-11-28: "draw the sidewalks and walkways between buildings"). The rest of Phase 1 and the later phases are not drawn (Steven, 2026-11-28); the module's header lists them.
+`model-library/project-1901/project-1901.js` draws the United Center as it stands and the first two buildings of The 1901 Project, the Music Hall and the West Garage, as the City's file for Planned Development 522 shows them in its latest sheets (minor changes of May 28 and September 24, 2026). It also draws the ground between them: the sidewalks, the walks, the plazas and the West Park (Steven, 2026-11-28: "draw the sidewalks and walkways between buildings"). The rest of Phase 1 and the later phases are not drawn (Steven, 2026-11-28); the module's header lists them.
 
 Files in this folder are committed to the public repository: openly licensed photographs and our own analysis. Files in `private/` are kept on Steven's machine only (`private/` is gitignored) because they are the developer's and architects' drawings and renderings, even where the City publishes them.
 
@@ -57,7 +65,7 @@ Scripts added:
 - `views.html`, `views.mjs`: the stills (unbaked from the module; baked from the GLB, with no lights) and the GLB
   exports (`--glb` as is, `--flat` as the bake's input), in headless Chrome. A copy of `tools/model-views.mjs`'s
   harness that uses this droplet's Chrome.
-- `bake.py`: the Cycles bake (`blender -b -P refs/project-1901/bake.py -- previews/project-1901/project-1901-bake-input.glb assets/project-1901/project-1901-baked.glb`).
+- `bake.py`: the Cycles bake (`blender -b -P model-library/project-1901/refs/bake.py -- model-library/project-1901/stills/project-1901-bake-input.glb model-library/project-1901/parts/project-1901-baked.glb`).
   Its sky, sun, bevel, noise and grime are tools/blender-pano.py's, made for a bake.
 - `sheet.py`: contact sheets. `lint-filter.mjs`: lists the linter's JSON issues without the self-pairs (see NOTES-entry.md).
 

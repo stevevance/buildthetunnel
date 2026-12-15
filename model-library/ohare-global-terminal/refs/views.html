@@ -4,13 +4,13 @@
 <canvas id="c" width="1400" height="788"></canvas>
 <script type="module">
 // tools/model-views.html for this model on the droplet (lights and sky as there), plus a GLB export.
-import * as THREE from "../../assets/vendor/three.module.js";
-import { GLTFExporter } from "../../assets/vendor/addons/GLTFExporter.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { GLTFExporter } from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/addons/GLTFExporter.js";
 const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
 let built = null;
 window.build = async (opts) => {
-  const mod = await import(`../../assets/ohare-global-terminal.js?t=${Date.now()}`);
+  const mod = await import(`../../../brag-output/2026-11-24-cab-ride-hyde-rogers/model-library/ohare-global-terminal/ohare-global-terminal.js?t=${Date.now()}`);
   const obj = mod.buildOhareGlobalTerminal({ THREE, origin: mod.OHARE_GLOBAL_TERMINAL_CENTRE, ...opts });
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
   scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5));

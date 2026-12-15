@@ -1,4 +1,6 @@
-import { mergeGeometries } from '../vendor/addons/BufferGeometryUtils.js';
+// three.js's addon from the film's vendor/, by the URL the film uses (one copy of three.js on the page); see
+// model-library/README.md. Built in a browser only.
+import { mergeGeometries } from '../../assets/vendor/addons/BufferGeometryUtils.js';
 
 // Keep each car and equipment assembly addressable. Inside a static assembly
 // batch compatible opaque parts to avoid a draw call for every seam or bolt.

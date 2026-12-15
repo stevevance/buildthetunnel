@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-# python3 -I refs/old-post-office/city_probe.py <project root>: lists the city layer's buildings and roads near the Old
+# python3 -I model-library/old-post-office/refs/city_probe.py <project root>: lists the city layer's buildings and roads near the Old
 # Main Post Office (OSM-derived), in metres from LON0/LAT0 (x east, z south), and draws them over the LiDAR grid as a
 # text raster (lidar-text.txt). Writes city-near.json.
 import json, math, sys, os

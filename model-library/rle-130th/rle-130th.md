@@ -1,6 +1,6 @@
 # Reference sources: CTA Red Line Extension, 130th Street station
 
-For `assets/rle-130th.js`. Collected November 28, 2026. Everything in `private/` is gitignored, because none of it is
+For `model-library/rle-130th/rle-130th.js`. Collected November 28, 2026. Everything in `private/` is gitignored, because none of it is
 openly licensed (CTA and Walsh-VINCI renderings, Nearmap imagery).
 
 ## Design (CTA)

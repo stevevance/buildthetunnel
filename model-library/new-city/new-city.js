@@ -35,7 +35,7 @@
 //   Assumed: the prows' curve (OSM and the LiDAR give a straight chamfer; the photos show a curve), the balcony stacks'
 //   number and spacing, the garage's deck heights and column spacing, panel patterns, the penthouse's exact outline.
 //   Left out: signs, canopies, the plaza's fountain and planting, rooftop units, the garage's ramps and stair towers.
-//   Reference images: refs/new-city/SOURCES.md.
+//   Reference images: model-library/new-city/new-city.md.
 //
 //   import * as THREE from "three";
 //   import { buildNewCity, newCitySite } from "./new-city.js";

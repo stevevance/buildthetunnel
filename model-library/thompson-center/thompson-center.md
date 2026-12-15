@@ -1,6 +1,15 @@
+- **Thompson Center** (`model-library/thompson-center/thompson-center.js`, 2026-12-12, standalone for the Development Map). Built as it
+  stands (Google's renovation keeps the form). Footprint from OSM way 230926922: its south-east face is a true arc,
+  radius 114.1 m about a point 4 m east of the NW corner, and the LiDAR shows the sloped face is a cone about the
+  same point (114.1 m at the 11.5 m colonnade top to 90.7 m at the 72.5 m roof, terraces at 30.5/49.5/68.5 m), so
+  the model is the block's box cut by that cone. Rotunda 50 m across, cut by a plane falling SE from 93 to 76 m.
+  Built in a block frame turned 1.15 degrees. Exports `THOMPSON_CENTER_BBOX` and
+  `thompsonCenterBuildingFootprints()` (returns [lon, lat] rings, not local metres like lake-shore-400's). No
+  Dubuffet, no parking. 2,886 triangles, 12 materials. Curb lines assumed (roadway widths).
+
 # Thompson Center: sources
 
-James R. Thompson Center, 100 W Randolph St (model: `assets/thompson-center.js`). Nothing outside MODELING.md's
+James R. Thompson Center, 100 W Randolph St (model: `model-library/thompson-center/thompson-center.js`). Nothing outside MODELING.md's
 allowed list was used: no Google Maps in any form, no Nearmap, no Mapillary.
 
 ## Photos (Wikimedia Commons, about 1600 px)
@@ -20,6 +29,6 @@ allowed list was used: no Google Maps in any form, no Nearmap, no Mapillary.
 | osm.json, osm-streets.json | OpenStreetMap via `cli/overpass.php` (ODbL): way 230926922 and the street centrelines | Footprint (the arc fits a circle of 114.1 m, residual < 0.1 m), wall lengths, street centrelines |
 | lidar-grid.csv, lidar-heights.png | 2022 Cook County LiDAR, ISGS `IL_Cook_DTM_2022` and `IL_Cook_DSM_2022` image services, 2.5 m grid (`lidar-grid.py`) | Ground 180.8 m NAVD88; roof 72.5 m; rotunda 50 m across, 76-93 m |
 | lidar-radial.csv | Same services, 0.75 m steps along bearings 30/45/60 degrees from the arc centre | The sloped face's profile and the terraces at 30.5, 49.5 and 68.5 m |
-| export-glb.mjs | Adapted from refs/division-orleans/export-glb.mjs | GLB export and load-back count |
+| export-glb.mjs | Adapted from model-library/division-orleans/refs/export-glb.mjs | GLB export and load-back count |
 
 The Dubuffet sculpture in several photos is left out of the model (artwork).

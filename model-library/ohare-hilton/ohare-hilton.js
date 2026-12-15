@@ -22,11 +22,11 @@
  *   - Footprint: OSM way 163500121 (building=hotel, building:levels=10), the crescent as drawn, 223 m along its
  *     centreline, 17.6 m deep at the south-east end, about 19 m in the middle.
  *   - Main roof 31.5 m (2022 DSM median 229.1 m along three lines down the roof, minus the 197.6 m grade;
- *     refs/ohare-hilton/lidar-along*.csv, lidar-cross-*.csv).
+ *     model-library/ohare-hilton/refs/lidar-along*.csv, lidar-cross-*.csv).
  *   - The penthouse: the DSM rises to 231-234.4 m between about d 98 and 128 (to 33.5-36.8 m), so it is drawn there.
  *   - Main entrance canopy on the terminal side: the DSM reads 204.3 m (6.7 m) 6-12 m outside the south-west face for
  *     d about 66-84; the garage-side canopy reads 6.6 m 1 m outside the north-east face (cross-section at mid-length).
- * ASSUMED (from the Commons and Flickr photos in refs/ohare-hilton/; see SOURCES.md)
+ * ASSUMED (from the Commons and Flickr photos in model-library/ohare-hilton/refs/; see SOURCES.md)
  *   - Storeys: a 5.4 m lobby storey and nine of 2.9 m to the 31.5 m roof; parapet to 32.2 m (0.7 m).
  *   - Curtain wall: 1.5 m lites in a 3.0 m tile, a 0.8 m dark spandrel each storey (canvas texture, 256 px).
  *   - Lobby: glass set 1.6 m behind the facade on every side; cream columns (1.0 x 0.8 m) every 9 m on the facade line.
@@ -36,7 +36,7 @@
  *     red letters on both faces. Stair towers 4 m wide on the garage face at d 67 and 152 (0.3 m proud, to 32.6 m).
  *   - Rooftop units (sizes and places from a seed) and four 5 m masts at the north-west end.
  *
- * Sources: refs/ohare-hilton/SOURCES.md. Counts are on the group as userData.counts (and in previews/ohare-hilton/
+ * Sources: model-library/ohare-hilton/ohare-hilton.md. Counts are on the group as userData.counts (and in model-library/ohare-hilton/stills/
  * ohare-hilton.json): 3,516 triangles (80 instances), 9 materials, one 256 px canvas texture. Options: `canopies`
  * and `rooftop` (both on); the footprints function honours `canopies`.
  * Lint: `node tools/scene-lint.mjs --query devmap-models=ohare-hilton --station ohare-hilton` (no issues).

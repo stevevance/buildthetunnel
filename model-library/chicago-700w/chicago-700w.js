@@ -16,7 +16,7 @@
 //   - The middle-height block west of it, x -54 to -35, roof 15.5 m.
 //   - Rooftop air handlers in pairs with their duct elbows, and two round vents, on the main roof's dark membrane.
 //
-// Where the numbers come from (refs/chicago-700w/SOURCES.md):
+// Where the numbers come from (model-library/chicago-700w/chicago-700w.md):
 //   - Footprint: OpenStreetMap way 210307936 (November 2026), checked against the LiDAR's roof edges: the tall block's
 //     edges at z = 23.5 (x = 20) and 24 (x = -45), its east end at x = 57, the middle block's west end at x = -55, the
 //     main roof's north edge at z = -43 (x = -40) and -33.5 (x = 0). Measured.

@@ -1,4 +1,4 @@
-# python3 -I refs/uchicago-cancer-pavilion/osm_local.py <osm.json> <lon0> <lat0> <way id> ...: way nodes in local metres
+# python3 -I model-library/uchicago-cancer-pavilion/refs/osm_local.py <osm.json> <lon0> <lat0> <way id> ...: way nodes in local metres
 import json, sys, math
 d = json.load(open(sys.argv[1]))
 lon0, lat0 = float(sys.argv[2]), float(sys.argv[3])

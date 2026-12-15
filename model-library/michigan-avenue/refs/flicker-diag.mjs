@@ -1,9 +1,9 @@
-// node refs/michigan-avenue/flicker-diag.mjs [out.json]: builds assets/michigan-avenue.js round its centre and lists every
+// node model-library/michigan-avenue/refs/flicker-diag.mjs [out.json]: builds model-library/michigan-avenue/michigan-avenue.js round its centre and lists every
 // pair of same-facing faces (instanced boxes and the merged wall soups) that lie in one plane (within 5 mm) and overlap
 // by more than 0.0025 m², like tools/scene-lint.mjs's flicker check, with the building each sits in. Local metres.
 import fs from "node:fs";
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as M from "../../assets/michigan-avenue.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as M from "../michigan-avenue.js";
 
 const g = M.buildMichiganAvenue({ THREE });
 const faces = [];   // { look, n: [x,y,z], d, pts: [[x,y,z]...] }
@@ -59,7 +59,7 @@ function clip(subj, clipP) {
   return out;
 }
 const fp = M.michiganAvenueBuildingFootprints();
-const ids = fs.readFileSync(new URL("../../assets/michigan-avenue.js", import.meta.url), "utf8").match(/\{ id: "[^"]+"/g).map((s) => s.slice(7, -1));
+const ids = fs.readFileSync(new URL("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/model-library/michigan-avenue/michigan-avenue.js", import.meta.url), "utf8").match(/\{ id: "[^"]+"/g).map((s) => s.slice(7, -1));
 const near = (x, z) => { let best = -1, bd = 1e9; fp.forEach((r, bi) => { for (let i = 0; i < r.length; i += 2) { const d = Math.hypot(r[i] - x, r[i + 1] - z); if (d < bd) { bd = d; best = bi; } } }); return ids[best]; };
 // a face's extent: [xmin, xmax, ymin, ymax, zmin, zmax], centimetres
 const ext = (f) => [0, 1, 2].flatMap((k) => [Math.min(...f.pts.map((p) => p[k])), Math.max(...f.pts.map((p) => p[k]))]).map((x) => Math.round(x * 100));
@@ -84,7 +84,7 @@ const byKind = {}; for (const p of own) { const k = `${[p.a, p.b].sort().join("|
 console.log(Object.entries(byKind).sort((a, b) => b[1] - a[1]).slice(0, 30).map(([k, n]) => `${n}\t${k}`).join("\n"));
 const cross_ = own.filter((p) => !p.sameLook);
 for (const p of cross_.slice(0, +process.env.TOP || 40)) console.log(JSON.stringify(p));
-// the coordinator's list (refs/michigan-avenue/lint-remaining.json, world frame): which still has a cross-look pair within
+// the coordinator's list (model-library/michigan-avenue/refs/lint-remaining.json, world frame): which still has a cross-look pair within
 // 1.5 m. The scene's frame is this one moved by T (matched on McCormick's and 1000M's pairs)
 const T = [-404.56, 0, -2056.51];
 const LR = JSON.parse(fs.readFileSync(new URL("./lint-remaining.json", import.meta.url), "utf8")).issues;

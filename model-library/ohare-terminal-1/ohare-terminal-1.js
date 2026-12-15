@@ -31,7 +31,7 @@
  *     the headhouse), way 163500130 (the connector), simplified to 1.5 m; gates are the OSM aeroway=gate nodes, the
  *     bridges' headings the OSM aeroway=jet_bridge ways (45 of 50; 5 from the wall's normal). Fixed walkway to B22:
  *     way 1145441815.
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM; refs/ohare-terminal-1/lidar-sections.csv, 16 sections):
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM; model-library/ohare-terminal-1/refs/lidar-sections.csv, 16 sections):
  *     concourse flat roofs 207.55 (B and C alike) -> y 4.65; Concourse B's vault crest 213.85 -> y 10.95 south and
  *     north of the headhouse, 216.85 -> y 13.95 along it; Concourse C's crest 213.2 -> y 10.3 (one section; four
  *     others read 210.1, taken as returns through the glass); the stinger's crest 210.5 -> y 7.6; the headhouse vault
@@ -39,7 +39,7 @@
  *     south block 211.0 -> y 8.1; the connector 210.2 -> y 7.3. Centrelines of the B and C vaults from the crests in
  *     the sections (both 9.7 degrees west of north, parallel). The headhouse vault's rib rhythm (8 m) and B's rooftop
  *     units (3.05 m tall, every ~36 m, 5 m in from B's west wall) from the DSM along their axes.
- * FROM THE PHOTOS (refs/ohare-terminal-1/SOURCES.md)
+ * FROM THE PHOTOS (model-library/ohare-terminal-1/ohare-terminal-1.md)
  *   - White-painted steel throughout: the vault ribs, the framing lattice seen through the vault glass, mullions,
  *     fascias; blue-grey glass; light grey panels at apron level; the concourse vaults' lower bands opaque white.
  * ASSUMED
@@ -49,8 +49,8 @@
  *     glass from y 0.2 to 3.8 on the concourses; rooftop units 9 x 4 m; jet bridges: 2.8 x 3.0 m tunnel retracted to
  *     14 m, a 2.2 m rotunda 3.2 m off the wall, a 4.2 m cab, floor at y -0.6.
  *
- * Sources: refs/ohare-terminal-1/SOURCES.md. Counts are on the group as userData.counts (and in the
- * previews/ohare-terminal-1/ohare-terminal-1.json sidecar): 35,129 triangles (594 instances: 292 vault ribs, 31
+ * Sources: model-library/ohare-terminal-1/ohare-terminal-1.md. Counts are on the group as userData.counts (and in the
+ * model-library/ohare-terminal-1/stills/ohare-terminal-1.json sidecar): 35,129 triangles (594 instances: 292 vault ribs, 31
  * canopy columns, 15 rooftop units, 256 jet-bridge parts for 50 gates and the B22 walkway), 7 materials, two 256 px
  * canvas textures. With `jetBridges: false`: 29,777 triangles, 6 materials.
  */
@@ -118,7 +118,7 @@ const hallRing = (() => {
 const RTU_D = [24, 52, 88, 124, 160, 196, 224, 242, 270, 308, 344, 380, 416, 452, 490];
 const RTU_A = [-112, 225], RTU_B = [-28, -280];
 
-// [gate, x, z (root on the OSM wall), heading atan2(dx, dz), source] from refs/ohare-terminal-1/gen-gates.mjs;
+// [gate, x, z (root on the OSM wall), heading atan2(dx, dz), source] from model-library/ohare-terminal-1/refs/gen-gates.mjs;
 // B22 moved to the far end of the fixed walkway, B23 and B24 dropped (see the header)
 const GATES = [
   ["B1", -86.4, 219.2, 0.053], ["B2", -108.6, 230.5, -0.502], ["B3", -115.8, 213.2, -1.218], ["B4", -111.7, 189, -1.327],

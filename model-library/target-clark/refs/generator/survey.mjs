@@ -1,6 +1,6 @@
-// node refs/target-clark/generator/survey.mjs: the city layer's boxes (assets/city-wide.js) whose center is inside the site
-import city from "../../../assets/city-wide.js";
-import { targetClarkSite } from "../../../assets/target-clark.js";
+// node model-library/target-clark/refs/generator/survey.mjs: the city layer's boxes (assets/city-wide.js) whose center is inside the site
+import city from "../../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/city-wide.js";
+import { targetClarkSite } from "../../target-clark.js";
 const ring = targetClarkSite(city.origin)[0];
 const inside = (x, z) => { let c = false; for (let i = 0, j = ring.length - 2; i < ring.length; j = i, i += 2) { const xi = ring[i], zi = ring[i + 1], xj = ring[j], zj = ring[j + 1]; if ((zi > z) !== (zj > z) && x < (xj - xi) * (z - zi) / (zj - zi) + xi) c = !c; } return c; };
 const hit = [];

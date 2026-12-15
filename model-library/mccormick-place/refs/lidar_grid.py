@@ -2,7 +2,7 @@
 # McCormick Place: the 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 / IL_Cook_DTM_2022) over the whole complex as 1 m
 # grids (exportImage, uncompressed or deflate F32 TIFF, read with the standard library only), saved to private/*.f32,
 # plus lidar-ndsm.png (height above the median ground, 0-50 m, grey) with the city files' OSM outlines in red.
-#   python3 -I refs/mccormick-place/lidar_grid.py
+#   python3 -I model-library/mccormick-place/refs/lidar_grid.py
 import json, os, struct, urllib.request, urllib.parse, zlib, math
 HERE = os.path.dirname(os.path.abspath(__file__))
 W, S, E, N = -87.6245, 41.8460, -87.6080, 41.8575

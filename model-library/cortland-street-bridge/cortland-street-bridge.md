@@ -1,6 +1,6 @@
 # Cortland Street bridge: sources
 
-Model: `assets/cortland-street-bridge.js`. Collected 2026-12-10. All allowed sources (MODELING.md); nothing from Google
+Model: `model-library/cortland-street-bridge/cortland-street-bridge.js`. Collected 2026-12-10. All allowed sources (MODELING.md); nothing from Google
 Maps, YoChicago, Nearmap or Mapillary.
 
 | File | URL / service | Author or publisher | License | Date | Shows | Taken for the model |

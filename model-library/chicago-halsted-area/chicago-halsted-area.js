@@ -21,7 +21,7 @@
 //     Overpass, November 2026; Overpass itself was refused on the droplet for this run). WaterSaver's name, address,
 //     use and outline: OSM via Nominatim (way 210307938), which matches the city layer's i 4807 to 0.5 m.
 //   - Heights, measured: the 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 minus IL_Cook_DTM_2022), the median of up to
-//     25 DSM samples on the roof less the lowest DTM sample 3 m outside the footprint (refs/chicago-halsted-area/
+//     25 DSM samples on the roof less the lowest DTM sample 3 m outside the footprint (model-library/chicago-halsted-area/refs/
 //     lidar_heights.py, heights.json). To the main roof, so parapets are in. WaterSaver: main block 13.6 m (max 14.4),
 //     west wing 15.2 m with an 18.5 m strip along its east side (a 2 m DSM grid over the block, wsgrid.json); its 41
 //     rooftop-unit cells are the grid cells 0.8-5 m above the main roof, each drawn 2 x 2 m at its measured height.
@@ -38,7 +38,7 @@
 //     LiDAR's medians and maxima were taken per building, not mapped.
 //
 // Sources: OpenStreetMap contributors (ODbL); ISGS / Cook County 2022 LiDAR (public); USDA NAIP (public domain, for
-// checking footprints); WaterSaver Faucet Co.'s website. refs/chicago-halsted-area/SOURCES.md.
+// checking footprints); WaterSaver Faucet Co.'s website. model-library/chicago-halsted-area/chicago-halsted-area.md.
 // Counts: 31,441 triangles (12,627 window, joint, spandrel and door instances counted), 24 materials, built in 150-650 ms.
 //
 //   import { buildChicagoHalstedArea, chicagoHalstedAreaSite } from "./chicago-halsted-area.js";
@@ -47,7 +47,7 @@
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's): x = (lon - lon0)
 // 111320 cos(lat0), z = (lat0 - lat) 111070. Static parts are merged into one mesh per material; windows, panel joints,
 // spandrels and rooftop units are InstancedMeshes. One canvas texture (the sign, 512 px). No Math.random.
-import { BUILDINGS, WATERSAVER } from "./chicago-halsted-area/footprints.js";
+import { BUILDINGS, WATERSAVER } from "./parts/footprints.js";
 
 export const CHICAGO_HALSTED_AREA_CENTRE = [-87.647364, 41.895754];   // the Chicago/Halsted stop (CrossTowner GTFS)
 const FILM_ORIGIN = [-87.620063, 41.863968];

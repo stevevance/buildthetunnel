@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Fetch a Cook County orthophoto round a lon/lat box and draw the OSM footprints (osm-city.json) on it, labelled.
-    python3 -I refs/chicago-halsted-area/ortho.py <dir> <lon0> <lat0> <lon1> <lat1> <px> <out.jpg> [service]"""
+    python3 -I model-library/chicago-halsted-area/refs/ortho.py <dir> <lon0> <lat0> <lon1> <lat1> <px> <out.jpg> [service]"""
 import json, math, sys, urllib.parse, urllib.request, io
 from PIL import Image, ImageDraw
 

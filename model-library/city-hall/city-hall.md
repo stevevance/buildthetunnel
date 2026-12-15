@@ -1,6 +1,16 @@
+## City Hall-County Building see-through fix (`model-library/city-hall/city-hall.js`, 2026-12-14; Development Map)
+
+- Steven saw through the north light court to the Randolph St colonnade and the street (model-library/city-hall/refs/steven-see-through-2026-12-13.png).
+- Cause: the light-court walls faced into the solid, so back-face culling hid them. `prism()` maps the shape as (u, -w), which makes rect() a clockwise outline. ExtrudeGeometry reverses the holes only when it reverses the outline, and the OSM court rings were clockwise too, so they kept the wrong winding. The roof caps and the court-floor prisms (`clipU`) were fine.
+- Fix: `prism()` now sets the winding itself (outline counter-clockwise, holes clockwise in shape space). Geometry only; no DoubleSide materials.
+- Before and after at Steven's view: model-library/city-hall/stills/fix-before-1-steven.png, fix-after-1-steven.png; both courts from all four sides (fix-after-2..4, 06-09), and the four streets (02-05).
+- Unchanged: exports, options, footprints, bbox; 30,530 triangles, 14 materials (GLB reloads with the same counts).
+- Lint (droplet, Chrome): no city-hall issues. The two left are "(between stations)" in the film's facades.
+- model-library/city-hall/refs/views.mjs: a droplet copy of tools/model-views.mjs (Linux Chrome). export-glb.mjs now finds Linux Chrome too.
+
 # City Hall-County Building: sources
 
-Model: `assets/city-hall.js` (slug `city-hall`), for Chicago Cityscape's Development Map. Every source below is on
+Model: `model-library/city-hall/city-hall.js` (slug `city-hall`), for Chicago Cityscape's Development Map. Every source below is on
 MODELING.md's allowed list; nothing else was used (no Google Maps in any form, no Nearmap, no Mapillary).
 
 ## Photos (Wikimedia Commons, downscaled to 1600 px)
@@ -23,11 +33,11 @@ MODELING.md's allowed list; nothing else was used (no Google Maps in any form, n
 | lidar-grid.py, lidar-grid.csv | 2022 Cook County LiDAR, ISGS `Elevation/IL_Cook_DTM_2022` and `Elevation/IL_Cook_DSM_2022` ImageServers (`cook-county-lidar` skill) | 6,237 points on a 2 m grid about (-87.631668, 41.883847): ground, wall lines, roof, attic, penthouse and light-court heights |
 | lidar-heights.png | the same | height map with the fitted walls |
 | osm.json, osm-frame.mjs | OpenStreetMap via `cli/overpass.php` (ODbL) | footprints (ways 108240964 City Hall, 108240968 Cook County Building), street centrelines, sidewalks and crossings for the curbs |
-| export-glb.mjs | - | builds, counts, exports and reloads the GLB (adapted from refs/thompson-center/); Linux Chrome path added 2026-12-14 |
-| views.mjs | - | tools/model-views.mjs copied for the droplet (Linux Chrome, SwiftShader); renders the stills in previews/city-hall/ |
+| export-glb.mjs | - | builds, counts, exports and reloads the GLB (adapted from model-library/thompson-center/refs/); Linux Chrome path added 2026-12-14 |
+| views.mjs | - | tools/model-views.mjs copied for the droplet (Linux Chrome, SwiftShader); renders the stills in model-library/city-hall/stills/ |
 
 ## Bug reports
 
 | File | URL | Author or publisher | License | Date | What it shows | What the model took from it |
 |---|---|---|---|---|---|---|
-| steven-see-through-2026-12-13.png | - (phone screenshot of the Development Map) | Steven | own use, not for publication | 2026-12-13 | the model from about 55° pitch looking north over Washington St; through the north light court, the walls and roof read as transparent, and the Randolph St colonnade and the street show behind | the camera for previews/city-hall/fix-before-1 and fix-after-1; the court walls' winding fix |
+| steven-see-through-2026-12-13.png | - (phone screenshot of the Development Map) | Steven | own use, not for publication | 2026-12-13 | the model from about 55° pitch looking north over Washington St; through the north light court, the walls and roof read as transparent, and the Randolph St colonnade and the street show behind | the camera for model-library/city-hall/stills/fix-before-1 and fix-after-1; the court walls' winding fix |

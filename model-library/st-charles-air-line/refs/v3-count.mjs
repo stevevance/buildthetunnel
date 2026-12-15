@@ -1,8 +1,8 @@
 // v3: build the module in node (no browser), print triangle and material counts (instances counted) for both leaf
 // states, the bascules' share, and where the leaves and counterweight trunnions stand (for cameras). Writes nothing.
-//   node refs/st-charles-air-line/v3-count.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildStCharlesAirLine, ST_CHARLES_AIR_LINE_CENTRE } from "../../assets/st-charles-air-line.js";
+//   node model-library/st-charles-air-line/refs/v3-count.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildStCharlesAirLine, ST_CHARLES_AIR_LINE_CENTRE } from "../st-charles-air-line.js";
 for (const opts of [{}, { southUp: true, northUp: false }]) {
   const t0 = performance.now();
   const g = buildStCharlesAirLine({ THREE, origin: ST_CHARLES_AIR_LINE_CENTRE, ...opts });

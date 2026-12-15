@@ -1,12 +1,12 @@
-// Export assets/hub32-kedzie.js as previews/hub32-kedzie/hub32-kedzie.glb with its .json sidecar (headless Chrome on the Mac).
-//   node refs/hub32-kedzie/export-glb.mjs
+// Export model-library/hub32-kedzie/hub32-kedzie.js as model-library/hub32-kedzie/stills/hub32-kedzie.glb with its .json sidecar (headless Chrome on the Mac).
+//   node model-library/hub32-kedzie/refs/export-glb.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const OUT = path.join(ROOT, "previews/hub32-kedzie");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
 const server = http.createServer((req, res) => {
@@ -27,7 +27,7 @@ const buf = Buffer.from(r.glb, "base64");
 fs.writeFileSync(path.join(OUT, "hub32-kedzie-v3.glb"), buf);
 const side = {
   name: "hub32-kedzie", title: "Hub32 (132 N Kedzie, proposed) and the CTA Kedzie Green Line station",
-  origin: [-87.7063, 41.884367], groundNote: "y = 0 is street grade; see assets/hub32-kedzie.js",
+  origin: [-87.7063, 41.884367], groundNote: "y = 0 is street grade; see model-library/hub32-kedzie/hub32-kedzie.js",
   axes: "x east, y up, z south, metres (glTF: the same, so -z is north)", bbox: r.box,
   counts: { built: r.built, loadedBack: r.loaded }, buildMs: r.ms, bytes: buf.length,
 };

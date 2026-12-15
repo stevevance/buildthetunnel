@@ -36,7 +36,7 @@
  * (drawn like the baggage car). Every dimension not listed under CARDINAL_DIMENSIONS's sources is read from the photos.
  *
  * Use:
- *   import { buildAmtrakCardinal } from "./model/amtrak-cardinal.js";
+ *   import { buildAmtrakCardinal } from "../amtrak-cardinal/amtrak-cardinal.js";
  *   const train = buildAmtrakCardinal({ THREE });          // the locomotive and 6 cars
  *   train.position.set(x, railTop, z); train.rotation.y = heading; scene.add(train);
  *   train.userData.length                                    // metres, front coupler to rear coupler

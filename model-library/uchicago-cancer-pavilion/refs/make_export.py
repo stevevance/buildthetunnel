@@ -1,9 +1,9 @@
-# python3 -I refs/uchicago-cancer-pavilion/make_export.py: writes export-glb.mjs here from refs/jw-marriott/export-glb.mjs
-s = open('refs/jw-marriott/export-glb.mjs').read()
+# python3 -I model-library/uchicago-cancer-pavilion/refs/make_export.py: writes export-glb.mjs here from model-library/jw-marriott/refs/export-glb.mjs
+s = open('model-library/jw-marriott/refs/export-glb.mjs').read()
 for a, b in [
-    ("// node refs/jw-marriott/export-glb.mjs", "// node refs/uchicago-cancer-pavilion/export-glb.mjs"),
-    ("builds assets/jw-marriott.js", "builds assets/uchicago-cancer-pavilion.js"),
-    ("Adapted from refs/federal-plaza/export-glb.mjs.", "Adapted from refs/jw-marriott/export-glb.mjs."),
+    ("// node model-library/jw-marriott/refs/export-glb.mjs", "// node model-library/uchicago-cancer-pavilion/refs/export-glb.mjs"),
+    ("builds model-library/jw-marriott/jw-marriott.js", "builds model-library/uchicago-cancer-pavilion/uchicago-cancer-pavilion.js"),
+    ("Adapted from model-library/federal-plaza/refs/export-glb.mjs.", "Adapted from model-library/jw-marriott/refs/export-glb.mjs."),
     ("/assets/jw-marriott.js", "/assets/uchicago-cancer-pavilion.js"),
     ("m.buildJwMarriott({ THREE, origin: m.JW_MARRIOTT_CENTRE", "m.buildUchicagoCancerPavilion({ THREE, origin: m.UCHICAGO_CANCER_PAVILION_CENTRE"),
     ("centre: m.JW_MARRIOTT_CENTRE, bbox: m.JW_MARRIOTT_BBOX, footprints: m.jwMarriottBuildingFootprints(m.JW_MARRIOTT_CENTRE).length",
@@ -14,5 +14,5 @@ for a, b in [
 ]:
     assert a in s, a
     s = s.replace(a, b)
-open('refs/uchicago-cancer-pavilion/export-glb.mjs', 'w').write(s)
+open('model-library/uchicago-cancer-pavilion/refs/export-glb.mjs', 'w').write(s)
 print([l for l in s.splitlines() if 'jw' in l.lower() or 'marriott' in l.lower()])

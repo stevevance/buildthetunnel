@@ -1,6 +1,6 @@
-// node refs/jw-marriott/export-glb.mjs <project root> <out.glb> <out.json> [options JSON]: builds assets/jw-marriott.js
+// node model-library/jw-marriott/refs/export-glb.mjs <project root> <out.glb> <out.json> [options JSON]: builds model-library/jw-marriott/jw-marriott.js
 // round its centre in headless Chrome (Linux), counts it (instances counted), exports a GLB, loads it back, counts
-// again, and writes the JSON sidecar. Adapted from refs/federal-plaza/export-glb.mjs.
+// again, and writes the JSON sidecar. Adapted from model-library/federal-plaza/refs/export-glb.mjs.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

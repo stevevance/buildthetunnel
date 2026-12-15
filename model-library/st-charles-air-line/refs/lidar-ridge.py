@@ -1,6 +1,6 @@
 # From a lidar-grid CSV: per longitude column, the bare-earth ridge (highest DTM in the strip, its latitude and width
 # above base+2 m) and the surface (DSM) at the same place: traces an embankment (DTM high) or viaduct (DSM high only).
-#   python3 -I refs/st-charles-air-line/lidar-ridge.py grid.csv lat_lo lat_hi
+#   python3 -I model-library/st-charles-air-line/refs/lidar-ridge.py grid.csv lat_lo lat_hi
 import csv, sys
 from collections import defaultdict
 lo, hi = float(sys.argv[2]), float(sys.argv[3])

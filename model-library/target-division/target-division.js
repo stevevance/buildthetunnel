@@ -53,7 +53,7 @@
 //   - Colors and signs: NBC Chicago's photograph at the opening (October 2013): the red box and its extent on both
 //     streets, the glass box over the entrance, the red canopy, the gray ribbed panels on Larrabee and the dark garage
 //     opening under the red box there, the white pylon with the bullseye over "TARGET", the tan brick bays with tall
-//     windows (three in bay B) and the red fascia of Division's canopy. Reference images: refs/target-division/SOURCES.md.
+//     windows (three in bay B) and the red fascia of Division's canopy. Reference images: model-library/target-division/target-division.md.
 //   - History: Target's press release (October 18, 2012: about 190,000 sq ft, opening October 2013), DNAinfo (October 8,
 //     2013: "three-story"), NBC News (October 9, 2013), YoChicago (October 19, 2012: parking at ground level, Novak
 //     Construction), PD 1183 (July 28, 2011; applicant Target Corporation; 1200-1232 N Larrabee St and 600-646 W Division

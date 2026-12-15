@@ -7,15 +7,15 @@
  * Public Building Commission, N.D. Ill. 1970) stands in the plaza on its granite base, facing south toward Washington St;
  * option `picasso` (default true) draws it. There is no surface parking.
  *
- * THE PICASSO (refs/daley-center/picasso-*.jpg, picasso-lidar.json; see SOURCES.md)
+ * THE PICASSO (model-library/daley-center/refs/picasso-*.jpg, picasso-lidar.json; see SOURCES.md)
  *   - MEASURED, position: OSM way 124865476 ("Chicago Picasso", 10.4 m by 6.4 m), its centre local [26.6, 41.9]. The
- *     2022 LiDAR (DSM on a 1.5 m grid round it, refs/daley-center/picasso-lidar.py) puts the granite base 0.75 m east of
+ *     2022 LiDAR (DSM on a 1.5 m grid round it, model-library/daley-center/refs/picasso-lidar.py) puts the granite base 0.75 m east of
  *     that, 13.5 m (east-west) by 10.5 m, 0.45 m above the plaza (0.6 m above the street; the 2018 DEM agrees), and the
  *     steel 0.75 m east too, with the face plate about 1.5 m south of the OSM centre. The DSM's highest return is 11.8 m
  *     (thin plates fall between samples), so the height is the published 50 ft, 15.2 m above the base.
  *   - MEASURED, heading: square to the tower like the plaza (the photos show it facing Washington St head on).
  *   - FROM THE PHOTOS (Commons, scaled to the 15.2 m height; ASSUMED within about 0.5 m; revised 2026-12-13 from 18
- *     more, refs/daley-center/more/, after Steven's review): the face plate, a flat-topped brow 3.7 m wide with pointed
+ *     more, model-library/daley-center/refs/more/, after Steven's review): the face plate, a flat-topped brow 3.7 m wide with pointed
  *     ends, a straight nose 1.2 m wide to a rounded tip at 9.6 m, 0.45 m in front of the neck, with the eye (an almond
  *     ridge, two pupils) and two nostrils attached to it, not cut through; the neck in front view, a bell 3.8 m wide at
  *     the foot narrowing to a knobbed neck under the chin; the spine in side view, a bell 2.9 m deep and an upright 0.6 m
@@ -41,11 +41,11 @@
  *     Dearborn 320480951). Fountain: OSM 132454529, a 16.7 m square pool. Planting beds: OSM 1175466046 and -51 to -59,
  *     234041564. Trees: OSM nodes 10922954249-277 (18), plus four more where the LiDAR shows canopy and OSM has none.
  *     Pedway stairs in the plaza and sidewalks: OSM 231292986-8, 231293244 (position and run).
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM on a 2 m grid; refs/daley-center/lidar-grid.csv): main roof
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM on a 2 m grid; model-library/daley-center/refs/lidar-grid.csv): main roof
  *     192.7 m, flat (DSM median 373.45 m); two rooftop mechanical blocks 5.1 m higher (to 197.8 m; OSM says 197.5 m).
  *     The plaza is level, 0.1-0.15 m above the street (DTM 180.85-180.9 m), so the only steps are the curbs and the
  *     pedway stairs. Trees are 8-13 m (leaf-off DSM): about 9 m on Randolph, 12 m in the plaza's west beds.
- * ASSUMED (from the Commons photos in refs/daley-center/; see SOURCES.md)
+ * ASSUMED (from the Commons photos in model-library/daley-center/refs/; see SOURCES.md)
  *   - The frame: three bays on every side (about 26.7 m on the long sides, 14.9 m on the ends), Cor-Ten columns 1.2 m
  *     deep, half proud of the wall, tapering from 2.0 m wide (to 65 m) to 1.75 m (to 130 m) to 1.5 m.
  *   - Floors: a 8.9 m lobby (1.45 typical floors, from the plaza photo) and 30 floors of 6.13 m to the roof. Each floor
@@ -65,7 +65,7 @@
  * south). Their 24.4 m height and the flags' 1.75 x 2.9 m size are ASSUMED (the LiDAR misses thin poles); the Cook
  * County flag is simplified from Steven's photo. A fourth group by Clark St (with the Illinois flag) and the row south
  * of Washington St are not drawn.
- * Sources: refs/daley-center/SOURCES.md. Counts are on the group as userData.counts (and in the daley-center.json
+ * Sources: model-library/daley-center/daley-center.md. Counts are on the group as userData.counts (and in the daley-center.json
  * sidecar): 11,932 triangles (268 instances: 60 tower and 96 lobby mullions, 25 jets, 22 trees, 6 planters, 6 shrubs,
  * 5 benches, 26 Picasso rods), 21 materials in the GLB (2026-12-13, exported in Chrome), canvas textures for the
  * paving (512 px), the granite (256 px a metre) and the flags.
@@ -122,7 +122,7 @@ const FLAGPOLES = [
 ];
 const POLE_H = 24.4, POLE_R0 = 0.15, POLE_R1 = 0.08;   // ASSUMED: height, radius at the foot and at the top
 const FLAG_W = 2.9, FLAG_H = 1.75;                      // ASSUMED: about 6 by 10 ft, the size such a pole flies
-// Plate outlines in metres from the photos (refs/daley-center/picasso-*.jpg), heights above the base's top, the whole 15.2 m.
+// Plate outlines in metres from the photos (model-library/daley-center/refs/picasso-*.jpg), heights above the base's top, the whole 15.2 m.
 // Front-plane plates are [x east, y up]; side plates are [s back (north) from the spine, y up]. Mirrored where half is given.
 const PIC = {
   // The face (redrawn 2026-12-13 from the front views, Commons "Chicago Picasso, Loop" and "Picasso sculpture

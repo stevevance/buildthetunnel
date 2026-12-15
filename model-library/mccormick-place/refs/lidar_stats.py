@@ -2,7 +2,7 @@
 # Per-building roof heights from the 1 m LiDAR grids (lidar_grid.py) inside each OSM outline, the ground beside each,
 # a colour-banded close-up of the halls (lidar-halls.png: 2 m colour bands from 0 to 50 m over the ground), and the
 # film-frame local coordinates of the outlines and railways (osm-local.json; x east, z south, metres from the centre).
-#   python3 -I refs/mccormick-place/lidar_stats.py
+#   python3 -I model-library/mccormick-place/refs/lidar_stats.py
 import json, os, math, struct, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from lidar_grid import grab, png, W, S, E, N, NX, NY

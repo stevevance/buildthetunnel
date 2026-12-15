@@ -38,7 +38,7 @@
 //   Assumed: the storey heights; the window wall's grid and colours; the recess 2 m deep; the mechanical box 4.5 m tall
 //   and 1.5 m in from the slab's own roof; B's taller north block being the part north of the notch; where the drawn
 //   curve of the PD boundary and of B run between the points traced; the podium decks as planted roofs; no trees.
-//   Reference images: refs/marcey-1840/SOURCES.md
+//   Reference images: model-library/marcey-1840/marcey-1840.md
 //
 //   import * as THREE from "three";
 //   import { buildMarcey1840, marcey1840Site } from "./marcey-1840.js";

@@ -19,7 +19,7 @@
 //   tender's house   the city layer's footprint (OSM), about 4.6 x 4.0 m; top 5.8 m above the street (DSM). Measured.
 //                    Walls, hip roof and windows assumed (no photo of it saved).
 //   piers, floor     trunnion piers, floor beams and girders under the deck: assumed.
-// Sources: refs/cortland-street-bridge/SOURCES.md.
+// Sources: model-library/cortland-street-bridge/cortland-street-bridge.md.
 // Counts: 4,064 triangles (338 instanced boxes and a roof), 8 materials. Matte steel (roughness 0.7, metalness 0.15) for the
 // Development Map.
 

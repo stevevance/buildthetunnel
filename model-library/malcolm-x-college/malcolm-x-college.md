@@ -1,6 +1,6 @@
 # Malcolm X College: reference images and sources
 
-`assets/malcolm-x-college.js` draws Malcolm X College (City Colleges of Chicago, 1900 W Jackson Blvd; design architect CannonDesign, architect of record Moody Nolan; opened January 2016) as built: the tower, the bars and wings around its roof terrace, the podium, the parking garage and the walks on the college's block. It is a massing model: footprints from OpenStreetMap, every height from the 2022 LiDAR, roofs from the NAIP aerial, facades and colors from two photographs.
+`model-library/malcolm-x-college/malcolm-x-college.js` draws Malcolm X College (City Colleges of Chicago, 1900 W Jackson Blvd; design architect CannonDesign, architect of record Moody Nolan; opened January 2016) as built: the tower, the bars and wings around its roof terrace, the podium, the parking garage and the walks on the college's block. It is a massing model: footprints from OpenStreetMap, every height from the 2022 LiDAR, roofs from the NAIP aerial, facades and colors from two photographs.
 
 Every file in this folder is openly licensed or our own analysis, so all of it is committed to the public repository. There is no `private/` folder: nothing that is not openly licensed was saved.
 

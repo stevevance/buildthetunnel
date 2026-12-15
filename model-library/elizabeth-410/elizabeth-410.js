@@ -58,7 +58,7 @@
 //   hoist's place (the west face, toward the yard); the slab thickness (0.23 m), the column size (0.6 x 0.9 m), the core's
 //   lead (to level 8, forms to 28.2 m); how far up levels 2 to 4 the screen is hung (to level 5's slab, though the
 //   screen's second tier runs on to 71'-1"); the pattern of the perforations and of the frit; the containers.
-//   Reference images: refs/elizabeth-410/SOURCES.md
+//   Reference images: model-library/elizabeth-410/elizabeth-410.md
 //
 //   import * as THREE from "three";
 //   import { buildElizabeth410, elizabeth410Site } from "./elizabeth-410.js";

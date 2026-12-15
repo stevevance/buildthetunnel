@@ -1,6 +1,6 @@
 # Sample the 2022 Cook County LiDAR (ISGS DTM and DSM) on a lon/lat grid round 16th St and plot both as height maps,
 # to trace the Air Line and B&OCT structures where OSM is missing.
-#   python3 -I refs/st-charles-air-line/lidar-grid.py <out-prefix> lon0 lon1 lat0 lat1 dlon dlat
+#   python3 -I model-library/st-charles-air-line/refs/lidar-grid.py <out-prefix> lon0 lon1 lat0 lat1 dlon dlat
 import sys, json, csv, importlib.util
 from concurrent.futures import ThreadPoolExecutor
 

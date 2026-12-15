@@ -1,7 +1,7 @@
 // List pairs of box faces (static boxes and instances, in the building's own frame) that share a plane and overlap,
-// between different meshes: node refs/larrabee-955/coplanar.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import * as H from "../../assets/larrabee-955.js";
+// between different meshes: node model-library/larrabee-955/refs/coplanar.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import * as H from "../larrabee-955.js";
 
 const g = H.buildLarrabee955({ THREE });
 const inner = g.children[0];

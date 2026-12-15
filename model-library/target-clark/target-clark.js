@@ -16,8 +16,8 @@
 // Clark St's west ramp. It stays north of Roosevelt Rd's sidewalk (z = 163 in survey meters; the roadway belongs to
 // roosevelt-road-bridge.js).
 //
-// Where the numbers come from (refs/target-clark/SOURCES.md):
-//   - Measured, Cook County 2022 LiDAR (ISGS DSM and DTM, 2.5 m grid, 3,700 points, refs/target-clark/lidar-grid.csv):
+// Where the numbers come from (model-library/target-clark/target-clark.md):
+//   - Measured, Cook County 2022 LiDAR (ISGS DSM and DTM, 2.5 m grid, 3,700 points, model-library/target-clark/refs/lidar-grid.csv):
 //     grade 180.9 m (north drive, tracks); Roosevelt Rd 187.4 m at Clark, 188.3 m at the tracks; store roof 200.3 m (median of
 //     540 points); the east strip 200.6-201 m; rotunda rim 203.1 m; deck 187.2 m; its stair towers +4.4 m; vestibule block
 //     198.7 m; north-east block 201 m with a 203.2 m tower; north-west block 197.4 m; canopy 192 m; the deck ramp 184 m at
@@ -48,7 +48,7 @@
 // "survey meters": x east of lon -87.63185, z south of lat 41.86900 (the LiDAR grid's corner). Needs a DOM with <canvas>.
 export const TARGET_CLARK_CENTRE = [-87.63113, 41.868];
 export const TARGET_CLARK_GROUND_NAVD88 = 180.66;
-// city-wide.js boxes this site replaces (tools: refs/target-clark/generator/survey.mjs)
+// city-wide.js boxes this site replaces (tools: model-library/target-clark/refs/generator/survey.mjs)
 export const TARGET_CLARK_CITY_BOXES = [788, 796];                    // 788 the deck (70 x 57 m, 7.2 m), 796 the store (78 x 112 m, 10.8 m)
 const FILM_ORIGIN = [-87.620063, 41.863968];
 const SURVEY = [-87.63185, 41.869], KX0 = 111320 * Math.cos(41.868 * Math.PI / 180), KY = 111070;

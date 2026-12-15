@@ -1,17 +1,17 @@
 // The north portal's clearances to its neighbours: builds the Ohio feeder and Bally's resort in node (a stub canvas for
 // the resort's signs) and samples a grid across the portal and ramp (every 2 m along the line, every 0.5 m across, out to
-// 30 m) for what of theirs is overhead or underfoot.   node refs/north-portal/clearance.mjs
+// 30 m) for what of theirs is overhead or underfoot.   node model-library/north-portal/refs/clearance.mjs
 // Prints, per 10 m of line: the feeder's lowest point over the trench (and over the cover), the nearest thing of the
 // resort's to the line on each side (anything, and anything standing over 0.3 m), and any of the resort above the trench.
 import fs from "node:fs";
-import * as THREE from "../../assets/vendor/three.module.js";
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
 const stubCtx = new Proxy({}, { get: (t, k) => (k === "measureText" ? () => ({ width: 10 }) : k === "createLinearGradient" || k === "createRadialGradient" || k === "createPattern" ? () => ({ addColorStop() {} }) : k === "getImageData" ? () => ({ data: new Uint8ClampedArray(4) }) : () => {}), set: () => true });
 globalThis.document = { createElement: () => ({ width: 1, height: 1, getContext: () => stubCtx, style: {} }) };
-const { buildOhioFeeder } = await import("../../assets/ohio-feeder.js");
-const { buildBallysResort } = await import("../../assets/ballys-resort/index.js");
+const { buildOhioFeeder } = await import("../../ohio-feeder/ohio-feeder.js");
+const { buildBallysResort } = await import("../../ballys-resort/ballys-resort.js");
 
 // the line, from the module's baked samples [lon, lat, rail] every 2 m from d = 14982.5
-const src = fs.readFileSync(new URL("../../assets/north-portal.js", import.meta.url), "utf8");
+const src = fs.readFileSync(new URL("../../../brag-output/2026-11-24-cab-ride-hyde-rogers/model-library/north-portal/north-portal.js", import.meta.url), "utf8");
 const LINE = JSON.parse(src.split("/*BAKE-START*/")[1].split("/*BAKE-END*/")[0]);
 const O = [-87.620063, 41.863968], KX = 111320 * Math.cos(O[1] * Math.PI / 180), KY = 111070, D0 = 14982.5;
 const P = LINE.map(([lo, la, y]) => [(lo - O[0]) * KX, (O[1] - la) * KY, y]);

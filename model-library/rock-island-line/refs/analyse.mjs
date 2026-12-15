@@ -2,7 +2,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-const HERE = path.dirname(fileURLToPath(import.meta.url)), A = (f) => pathToFileURL(path.join(HERE, "../../assets", f)).href;
+const HERE = path.dirname(fileURLToPath(import.meta.url)), A = (f) => pathToFileURL(path.join(HERE, "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets", f)).href;
 const O = [-87.620063, 41.863968], KX = 111320 * Math.cos(O[1] * Math.PI / 180), KZ = 111070;
 const loc = (lon, lat) => [(lon - O[0]) * KX, (O[1] - lat) * KZ];
 const osm = JSON.parse(fs.readFileSync(path.join(HERE, "osm-rail.json"), "utf8")).elements.filter((e) => e.tags.operator === "Metra");

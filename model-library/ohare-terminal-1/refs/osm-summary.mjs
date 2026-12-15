@@ -1,4 +1,4 @@
-// Summarise the Overpass result for Terminal 1: node refs/ohare-terminal-1/osm-summary.mjs <overpass.json> [out.json]
+// Summarise the Overpass result for Terminal 1: node model-library/ohare-terminal-1/refs/osm-summary.mjs <overpass.json> [out.json]
 // Prints each way (id, tags, node count, bbox) and the gates; writes the trimmed ways and gates to out.json if given.
 import fs from "node:fs";
 const [src, out] = process.argv.slice(2);

@@ -1,7 +1,7 @@
 ## South portal v2 (2026-12-08, droplet, run "portals")
 
 Refined from 19 photos of real portals (refs/portals/commons/, licences in commons.json; contact sheets
-refs/south-portal/v2-photos-{a,b,c}.jpg). The north portal got the same treatment (refs/north-portal/NOTES-entry-v2.md).
+model-library/south-portal/refs/v2-photos-{a,b,c}.jpg). The north portal got the same treatment (model-library/north-portal/refs/NOTES-entry-v2.md).
 
 What each photo gave:
 - SF Central Subway, 4th St (June 2017 north side, June 2021 x2, Nov 2022 x2, the "4th Street portal" under the Bay
@@ -23,8 +23,8 @@ What each photo gave:
   along the wall, vertical joints in the walls.
 
 Dropped: v1's egress stair head houses (no photo shows any; `{ egress: true }` restores them). Flare now 0 by default.
-Counts: 16,924 triangles, 23 materials (v1 11,340 / 22). GLB: previews/south-portal/south-portal-v2.glb (+ .json).
-Stills: previews/south-portal/v2-1-aerial ... v2-8-ramp-cab (v2-7 close headwall, v2-8 along the ramp at cab height;
+Counts: 16,924 triangles, 23 materials (v1 11,340 / 22). GLB: model-library/south-portal/stills/south-portal-v2.glb (+ .json).
+Stills: model-library/south-portal/stills/v2-1-aerial ... v2-8-ramp-cab (v2-7 close headwall, v2-8 along the ramp at cab height;
 v2-4, -6, -7, -8 with `{ standins: true }` and the harness's ground at -12 m).
 
 The film's hole (cab-ride.js trenchOutline(TRENCH1), exactly 5.65 m each side): v2's walls stay inside it. With

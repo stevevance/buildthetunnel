@@ -27,14 +27,14 @@
  * Coordinates: built in the film's frame (x east, z south, metres from FILM_ORIGIN; y up, 0 the film's ground, taken as
  * 178.7 m NAVD88 so that the bed at the station, 183.73 m, is the film's 5.0 m) and shifted so the group's origin is
  * CLYBOURN_STATION_HOUSE_CENTRE; the builder places it at the centre's offset from `origin`. The film's alignment, the UP-NW
- * centreline, the street crossings, OSM's platforms and shelters: assets/clybourn-station-house/data.js, made by
- * refs/clybourn-station-house/make-data.py from the film (film-probe.mjs), OSM and the LiDAR.
+ * centreline, the street crossings, OSM's platforms and shelters: model-library/clybourn-station-house/parts/data.js, made by
+ * model-library/clybourn-station-house/refs/make-data.py from the film (film-probe.mjs), OSM and the LiDAR.
  * Measured: the UP-NW's line (OSM), bed (LiDAR, 4.5-5.3 m over the film's ground), streets under it (OSM; under-bed depths
  * 4.6-5.2 m, LiDAR), the platforms' places (OSM). Assumed: the station house and everything on it, the fill's slopes, the
  * girders, bents and their spacing, street widths (as the film's GAPS), platform shelters' size.
- * Sources: refs/clybourn-station-house/SOURCES.md. Counts: 75,174 triangles (4,294 instances), 24 materials; builds in about 25 ms (userData.counts).
+ * Sources: model-library/clybourn-station-house/clybourn-station-house.md. Counts: 75,174 triangles (4,294 instances), 24 materials; builds in about 25 ms (userData.counts).
  */
-import { DATA } from "./clybourn-station-house/data.js";
+import { DATA } from "./parts/data.js";
 
 export const CLYBOURN_STATION_HOUSE_CENTRE = [-87.668152, 41.917096];   // the CrossTowner GTFS stop
 export const CLYBOURN_STATION_HOUSE_GROUND_NAVD88 = 178.7;

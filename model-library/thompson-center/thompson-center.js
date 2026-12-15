@@ -15,7 +15,7 @@
  *     99.5 m, the Clark wall 62.0 m, and the curved south-east face, a true circular arc (fit residual under 0.1 m) of
  *     radius 114.1 m centred 4 m east of the building's north-west corner. Street centrelines: OSM ways 48785109
  *     (LaSalle), 48785112 / 435706056 (Clark), 1028896248-50 (Randolph), 1137194392 (Lake).
- *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM; refs/thompson-center/lidar-heights.png and lidar-*.csv):
+ *   - Heights, 2022 Cook County LiDAR (ISGS DSM minus DTM; model-library/thompson-center/refs/lidar-heights.png and lidar-*.csv):
  *     main roof 72.5 m, flat; the sloped south-east face is concentric with the footprint arc at every height
  *     (radius 114.1 m at the colonnade top, 107.9 at 30.5 m, 99.6 at 49.5 m, 92.2 at 68.5 m, 90.7 at the roof),
  *     about 72 degrees from horizontal, with narrow terraces (0.7-1.3 m deep) at 30.5, 49.5 and 68.5 m; the
@@ -23,7 +23,7 @@
  *     steps back with it, as the LiDAR shows (2-3 m off near that corner; noted below).
  *   - Rotunda: a cylinder 50 m across (LiDAR, both axes), centred 12 m east and 33 m north of the map dot, cut by a
  *     plane that falls toward Clark & Randolph from 93 m (north-west edge) to 76 m (south-east edge).
- * ASSUMED (from the Commons photos in refs/thompson-center/; see SOURCES.md)
+ * ASSUMED (from the Commons photos in model-library/thompson-center/refs/; see SOURCES.md)
  *   - 17 storeys at 4.26 m (72.5 / 17). The curtain wall: 1.5 m vertical ribs, a 1.0 m opaque spandrel per floor in
  *     white and pale blue panels with a few salmon ones, blue-grey vision glass with lighter panels.
  *   - Colonnade: round salmon-red columns 1.1 m across, 9 m tall, about every 9 m along the arc, LaSalle and Clark;
@@ -33,7 +33,7 @@
  *   - Curbs (OSM centrelines, roadway widths assumed): LaSalle 16 m, Clark 11.6 m, Randolph 17 m, Lake 13 m. The
  *     plaza and sidewalks are one granite-grid paving; nine square concrete planters with shrubs ring the plaza.
  *
- * Sources: refs/thompson-center/SOURCES.md. Counts are on the group as userData.counts (and in the
+ * Sources: model-library/thompson-center/thompson-center.md. Counts are on the group as userData.counts (and in the
  * thompson-center.json sidecar): 2,886 triangles (48 instances: 30 columns, 9 planters, 9 shrubs), 12 materials,
  * six canvas textures of at most 512 px.
  */

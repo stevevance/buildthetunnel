@@ -1,6 +1,18 @@
+### JW Marriott Chicago, 208 S LaSalle (2026-12-13, droplet, Dev Map; standalone, not in the film)
+
+- `model-library/jw-marriott/jw-marriott.js`: `buildJwMarriott`, `JW_MARRIOTT_CENTRE`, `JW_MARRIOTT_BBOX`, `jwMarriottSite`,
+  `jwMarriottBuildingFootprints` (camelCase: a hyphen isn't legal in a JS name). The former Continental and Commercial
+  National Bank (Burnham / Graham, Burnham, 1914), the whole half block LaSalle-Adams-Wells-Quincy, 97.2 x 49.5 m (OSM).
+- LiDAR 2022: main roof 84.0 m, end blocks 90.0 m, equipment 93.2 m, cornice about 80 m, light court 47.5 x 15 m over
+  the banking hall's roof at about 25 m. Grade 180.87 m NAVD88. Grid turned 1.1 degrees clockwise.
+- Detailed on LaSalle and Adams (giant colonnade in a loggia, pavilions, piers and mullions, attic colonnade, 1.2 m
+  cornice); Wells and Quincy plainer (no photos; LiDAR shows no deep cornice). Adams hotel canopy from OSM + LiDAR.
+- 3,640 triangles (177 instances), 14 materials, 7 canvas textures. Lint: no jw-marriott issues (2 runs).
+- Sources and every assumption: model-library/jw-marriott/jw-marriott.md and the module header.
+
 # JW Marriott Chicago (208 S LaSalle St), sources
 
-Model: `assets/jw-marriott.js`. All photos below are openly licensed (public domain or CC BY-SA) and were fetched at
+Model: `model-library/jw-marriott/jw-marriott.js`. All photos below are openly licensed (public domain or CC BY-SA) and were fetched at
 1600 px on the long side through the Wikimedia Commons API (no HTTP 429 this time). Nothing outside the allowed list
 was used: no Google Maps in any form, no Nearmap, no Mapillary. No news photos (nothing in `private/`).
 

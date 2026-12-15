@@ -5,7 +5,7 @@
 // terrace with an outdoor cafe, a glass elevator from the plaza, and the glass wall behind the columns. The museum itself
 // stays the basemap's OSM extrusion (no footprints function on purpose). Standalone: not in the cab-ride film.
 //
-// Where the numbers come from (refs/griffin-msi-south-entrance/SOURCES.md):
+// Where the numbers come from (model-library/griffin-msi-south-entrance/griffin-msi-south-entrance.md):
 //   Measured
 //   - The portico's width (33.0 m) and front line: OpenStreetMap way 24826230 (the museum), the south projection between
 //     lon -87.58311 and -87.58271 at lat 41.790016-41.790022; the arm's wings step back to lat 41.790055 (z = -17.2 here).
@@ -29,7 +29,7 @@
 // Coordinates are local metres, x east, y up, z south, from `origin` ([lon, lat]; by default the CENTRE below):
 // x = (lon - lon0) * 111320 * cos(lat0), z = (lat0 - lat) * 111070. y = 0 is the plaza grade; the map has no terrain.
 // Plain geometry, no textures or DOM: runs in node too. Matte throughout (roughness >= 0.5, metalness <= 0.2).
-// Counts (refs/griffin-msi-south-entrance/check.mjs): see NOTES-entry.md; 8 materials, one merged mesh per material.
+// Counts (model-library/griffin-msi-south-entrance/refs/check.mjs): see NOTES-entry.md; 8 materials, one merged mesh per material.
 export const GRIFFIN_MSI_SOUTH_ENTRANCE_CENTRE = [-87.58291, 41.7899];
 // [W, S, E, N]: x -22..22, z -18.6..8.6 from the CENTRE
 export const GRIFFIN_MSI_SOUTH_ENTRANCE_BBOX = [-87.583175, 41.789823, -87.582645, 41.790067];

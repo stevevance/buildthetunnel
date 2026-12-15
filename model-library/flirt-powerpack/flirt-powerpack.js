@@ -3,16 +3,16 @@
 // 9.3 m joint to joint (scaled from the sheet's elevation). No windows: three tall panels a side, drawn as louvred
 // grilles (assumed: the drawing shows only their outlines), ribbed posts at its ends, fairings sloping up from the cars'
 // roofs either side to its own, equipment slung underneath, and the pantograph. Built with the same parts as the
-// CrossTowner train (assets/crosstowner-train.js), which leaves it out; kept for later.
+// CrossTowner train (model-library/crosstowner-train/crosstowner-train.js), which leaves it out; kept for later.
 //
 //   import * as THREE from "three";
-//   import { buildCrossTowner } from "../model-library/crosstowner-train/crosstowner-train.js";
+//   import { buildCrossTowner } from "../crosstowner-train/crosstowner-train.js";
 //   import { buildPowerPack, BEMU_CONSIST } from "./flirt-powerpack.js";
 //   scene.add(buildPowerPack({ THREE, bogies: true }));         // on its own, on the two bogies it shares with the cars
 //   scene.add(buildCrossTowner({ THREE, consist: BEMU_CONSIST }));   // the whole BEMU, 84.1 m, with it in the middle
 //
 // Its origin is on the rail at its middle, +z forward (its pantograph is toward the front), y up, in metres.
-import { flirtKit, section, arcs, vLeftOf, BODY, END, CONSIST } from "../model-library/crosstowner-train/crosstowner-train.js";
+import { flirtKit, section, arcs, vLeftOf, BODY, END, CONSIST } from "../crosstowner-train/crosstowner-train.js";
 
 export const PACK = { b: 0.8, hb: 1.46, hs: 1.49, ys: 3.98, T: 4.2, n: 5 };   // its cross-section: 2.98 m wide, 4.2 m to the roof
 export const PACK_LEN = 9.3;

@@ -1,5 +1,5 @@
 # Print a LiDAR CSV (from lidar_profile.py) as runs of DSM-above-DTM, every N rows.
-#   python3 -I refs/hub32-kedzie/lidar-read.py file.csv [every]
+#   python3 -I model-library/hub32-kedzie/refs/lidar-read.py file.csv [every]
 import csv, sys
 rows = list(csv.DictReader(open(sys.argv[1])))
 every = int(sys.argv[2]) if len(sys.argv) > 2 else 2

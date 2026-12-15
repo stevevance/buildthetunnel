@@ -1,6 +1,6 @@
 # Solstice on the Park: reference images
 
-Used for `assets/solstice-on-the-park.js`. All three are from Wikimedia Commons (Category:Solstice on the Park), downsized to 1600 px on the long side. `private/` is empty.
+Used for `model-library/solstice-on-the-park/solstice-on-the-park.js`. All three are from Wikimedia Commons (Category:Solstice on the Park), downsized to 1600 px on the long side. `private/` is empty.
 
 | File | Source | Author | License | Date | What it shows | What the model took from it |
 |------|--------|--------|---------|------|---------------|-----------------------------|

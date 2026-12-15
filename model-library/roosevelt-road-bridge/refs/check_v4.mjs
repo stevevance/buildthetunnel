@@ -1,8 +1,8 @@
 // v4 check: each yard bent's cap soffit over the film's flat yard (tracks at y = 0.15) against the real clearance (LiDAR,
 // measure-v4.csv: deck top - 1.95 m - the DTM under it), the deck's steepest grade, and the build's counts.
-// node refs/roosevelt-road-bridge/check_v4.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import { rooseveltRoadBents, rooseveltRoadDeck, buildRooseveltRoadBridge, ROOSEVELT_ROAD_BRIDGE_CENTRE as C } from "../../assets/roosevelt-road-bridge.js";
+// node model-library/roosevelt-road-bridge/refs/check_v4.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { rooseveltRoadBents, rooseveltRoadDeck, buildRooseveltRoadBridge, ROOSEVELT_ROAD_BRIDGE_CENTRE as C } from "../roosevelt-road-bridge.js";
 const G = [-2.36, -2.2, -2.17, -2.15, -2.11, -1.99, -1.95, -1.89, -1.76, -1.71, -1.63, -1.59];       // DTM under the deck at each bent
 const D = [4.67, 5.43, 5.54, 5.55, 5.59, 5.63, 5.67, 5.68, 5.73, 5.74, 5.79, 5.83];                 // DSM deck top at each bent
 const OLD = [4.51, 5.42, 5.51, 5.57, 5.57, 5.63, 5.66, 5.68, 5.72, 5.75, 5.79, 5.84];               // v3's deck top there (PROFILE)

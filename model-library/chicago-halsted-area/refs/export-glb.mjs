@@ -1,5 +1,5 @@
-// node refs/chicago-halsted-area/export-glb.mjs <project root> <out.glb>: builds the Chicago/Halsted area in headless
-// Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from refs/howard-clark-area/.
+// node model-library/chicago-halsted-area/refs/export-glb.mjs <project root> <out.glb>: builds the Chicago/Halsted area in headless
+// Chrome, counts it, exports a GLB, loads it back, counts again, prints JSON. Adapted from model-library/howard-clark-area/refs/.
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";

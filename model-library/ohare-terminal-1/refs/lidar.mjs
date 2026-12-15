@@ -1,5 +1,5 @@
 // Sample the 2022 Cook County LiDAR (ISGS DSM and DTM, NAVD88 ftUS -> m) along sections given in local metres about
-// [-87.9060, 41.9790] (x east, z south): node refs/ohare-terminal-1/lidar.mjs <sections.json> <out.csv> [service-year]
+// [-87.9060, 41.9790] (x east, z south): node model-library/ohare-terminal-1/refs/lidar.mjs <sections.json> <out.csv> [service-year]
 // sections.json: [{ name, a: [x, z], b: [x, z], step }]. Prints, per section, the ground (DTM 10th-percentile) and the
 // DSM above it every ~3 m, so the vault and ridge profiles can be read off; writes every sample to out.csv.
 import fs from "node:fs";

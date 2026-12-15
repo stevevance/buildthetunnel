@@ -1,6 +1,6 @@
 # North Ave yard: sources
 
-Reference images for `assets/north-ave-yard.js`, Union Pacific's yard on the east side of the UP North (Harvard
+Reference images for `model-library/north-ave-yard/north-ave-yard.js`, Union Pacific's yard on the east side of the UP North (Harvard
 Subdivision) between Division St and North Ave. Fetched November 27, 2026. Steven's Apple Maps screenshot was used
 only to know which site he meant, not for details. No Google Maps or YoChicago imagery was used.
 
@@ -8,7 +8,7 @@ only to know which site he meant, not for details. No Google Maps or YoChicago i
 - **Source:** USGS, The National Map, NAIP Plus image service,
   https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer, `exportImage` in Web Mercator
   (EPSG:3857) at about 0.6 m a pixel; north up. The service didn't report the tile's date here. The Salt Shed next door
-  comes from tile m_4108703_se_16_060_20190802 in the same service (refs/salt-shed/SOURCES.md), so this is probably
+  comes from tile m_4108703_se_16_060_20190802 in the same service (model-library/salt-shed/salt-shed.md), so this is probably
   the same August 2, 2019 flight (unverified).
 - **Author / license:** USDA Farm Service Agency, National Agriculture Imagery Program; public domain (US government).
 - **What it shows:** the Kennedy Expressway, the UP's four main tracks, and the yard fanning out east of them from

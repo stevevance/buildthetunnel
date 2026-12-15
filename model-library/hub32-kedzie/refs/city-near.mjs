@@ -1,6 +1,6 @@
 // List what the city layer (assets/city-wide.js) and tracks.js draw near Lake St and Kedzie Ave, with their indices.
-//   node refs/hub32-kedzie/city-near.mjs
-import city from "../../assets/city-wide.js";
+//   node model-library/hub32-kedzie/refs/city-near.mjs
+import city from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/city-wide.js";
 const LON = -87.7063, LAT = 41.8847;
 const [lon0, lat0] = city.origin;
 const kx = 111320 * Math.cos(lat0 * Math.PI / 180), kz = 111070;

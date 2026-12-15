@@ -1,14 +1,14 @@
-// Export assets/hub32-kedzie.js (v2) as previews/hub32-kedzie/hub32-kedzie-v2.glb with its .json sidecar (headless Chrome
-// on Linux, as refs/south-portal/export-glb.mjs). Uses refs/hub32-kedzie/export-glb.html, which builds, exports and
+// Export model-library/hub32-kedzie/hub32-kedzie.js (v2) as model-library/hub32-kedzie/stills/hub32-kedzie-v2.glb with its .json sidecar (headless Chrome
+// on Linux, as model-library/south-portal/refs/export-glb.mjs). Uses model-library/hub32-kedzie/refs/export-glb.html, which builds, exports and
 // loads the GLB back to count it again.
-//   node refs/hub32-kedzie/export-glb-v2.mjs
+//   node model-library/hub32-kedzie/refs/export-glb-v2.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
 
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");
 const OUT = path.join(ROOT, "previews/hub32-kedzie");
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
 const server = http.createServer((req, res) => {

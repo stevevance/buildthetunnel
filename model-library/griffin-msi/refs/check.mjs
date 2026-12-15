@@ -1,7 +1,7 @@
-// Build assets/griffin-msi.js in node (no DOM: plain colours) and print its counts and lon/lat bbox.
-//   node refs/griffin-msi/check.mjs
-import * as THREE from "../../assets/vendor/three.module.js";
-import { buildGriffinMsi, GRIFFIN_MSI_CENTRE as C, griffinMsiBuildingFootprints } from "../../assets/griffin-msi.js";
+// Build model-library/griffin-msi/griffin-msi.js in node (no DOM: plain colours) and print its counts and lon/lat bbox.
+//   node model-library/griffin-msi/refs/check.mjs
+import * as THREE from "../../../brag-output/2026-11-24-cab-ride-hyde-rogers/assets/vendor/three.module.js";
+import { buildGriffinMsi, GRIFFIN_MSI_CENTRE as C, griffinMsiBuildingFootprints } from "../griffin-msi.js";
 const t0 = performance.now();
 const g = buildGriffinMsi({ THREE });
 const ms = performance.now() - t0;

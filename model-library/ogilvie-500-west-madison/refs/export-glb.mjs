@@ -1,5 +1,5 @@
-// Export assets/ogilvie-500-west-madison.js as previews/ogilvie-500-west-madison/ogilvie-500-west-madison.glb with its
-// .json sidecar, after loading the .glb back to check the counts:  node refs/ogilvie-500-west-madison/export-glb.mjs
+// Export model-library/ogilvie-500-west-madison/ogilvie-500-west-madison.js as model-library/ogilvie-500-west-madison/stills/ogilvie-500-west-madison.glb with its
+// .json sidecar, after loading the .glb back to check the counts:  node model-library/ogilvie-500-west-madison/refs/export-glb.mjs
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -33,7 +33,7 @@ const side = {
   axes: "glTF: x east, y up, z south (metres), origin at `origin` [lon, lat], y = 0 at street level",
   triangles: r.built.triangles, materials: r.built.materials, bbox: r.built.bbox,
   reloaded: r.back, buildMs: r.buildMs, bytes: buf.length,
-  sources: "refs/ogilvie-500-west-madison/SOURCES.md",
+  sources: "model-library/ogilvie-500-west-madison/ogilvie-500-west-madison.md",
 };
 fs.writeFileSync(path.join(OUT, "ogilvie-500-west-madison.json"), JSON.stringify(side, null, 2) + "\n");
 console.log(JSON.stringify({ built: r.built, back: r.back, buildMs: r.buildMs, MB: +(buf.length / 1e6).toFixed(2) }));

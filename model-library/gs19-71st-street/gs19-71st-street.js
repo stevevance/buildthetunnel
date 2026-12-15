@@ -5,7 +5,7 @@
  * Construction began October 2022; by July 2026 the bridge, its stone-faced walls and the raised tracks were in place
  * and 71st St ran under it at a temporary grade; the final lowering of the road follows (CREATE fact sheet, July 2026;
  * 75th St CIP quarterly updates 2025). Standalone (not in the film); made for Chicago Cityscape's Real-Time
- * Development Map, beside assets/forest-hill-flyover.js.
+ * Development Map, beside model-library/forest-hill-flyover/forest-hill-flyover.js.
  *
  * THE JOINT WITH FOREST HILL: this model starts on the line z = 58.31 (lat 41.764235, local z = -742.5 in the Forest
  * Hill model), 46 m south of the bridge, where Forest Hill now ends. There the two CSX mains (centreline [0.95, 58.31],
@@ -43,7 +43,7 @@
  *   - Bridge: one span, six plate girders under a ballasted deck (as Forest Hill's viaduct), grey paint.
  *   - Colours; the lane markings; the ground apron (6 m beside the dip, so the flat map can't show the pit through it).
  *
- * Sources: refs/gs19-71st-street/SOURCES.md. 22,078 triangles (8,868 of them instanced ties), 15 materials (one canvas texture,
+ * Sources: model-library/gs19-71st-street/gs19-71st-street.md. 22,078 triangles (8,868 of them instanced ties), 15 materials (one canvas texture,
  * 512 px, on the stone walls).
  */
 export const GS19_71ST_STREET_CENTRE = [-87.67863, 41.76476];

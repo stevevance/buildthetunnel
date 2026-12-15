@@ -57,7 +57,7 @@
 //   from every side, the top a central block under half its size); the hotel's level 12 set back 1.4 m; the materials'
 //   colors; the trees;
 //   the site as level (y 0 is the terrace; Halsted St at its north end and the riverwalk are about 3.7 m lower).
-//   Reference images: refs/halsted-pointe/SOURCES.md
+//   Reference images: model-library/halsted-pointe/halsted-pointe.md
 //
 //   import * as THREE from "three";
 //   import { buildHalstedPointe, halstedPointeSite } from "./halsted-pointe.js";

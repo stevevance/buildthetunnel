@@ -1,5 +1,5 @@
-# python3 -I refs/auburn-park/gen-data.py: turns the LiDAR profile along the Rock Island (lidar-ri-centre.csv) and
-# the OSM ways (osm.json) into the constants pasted into assets/auburn-park.js: the track frame (bearing, centre),
+# python3 -I model-library/auburn-park/refs/gen-data.py: turns the LiDAR profile along the Rock Island (lidar-ri-centre.csv) and
+# the OSM ways (osm.json) into the constants pasted into model-library/auburn-park/auburn-park.js: the track frame (bearing, centre),
 # the bed profile every 10 m, the Belt Railway / Norfolk Southern tracks under the bridge, and the street lines.
 import csv, json, math, os, statistics
 D = os.path.dirname(os.path.abspath(__file__))

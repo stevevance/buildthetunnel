@@ -1,4 +1,4 @@
-# Howard/Clark (assets/howard-clark.js): sources
+# Howard/Clark (model-library/howard-clark/howard-clark.js): sources
 
 The station is proposed (CrossTowner X1, UP North line) and has no plans or renderings; its design is assumed (listed in
 the module's header). Only the setting is measured.
