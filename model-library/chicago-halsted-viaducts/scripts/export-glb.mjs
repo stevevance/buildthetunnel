@@ -1,4 +1,4 @@
-// node refs/chicago-halsted-viaducts/export-glb.mjs <project root> <out.glb>: builds the Chicago Ave and Halsted St viaducts
+// node model-library/chicago-halsted-viaducts/scripts/export-glb.mjs <film folder> <out.glb>: builds the Chicago Ave and Halsted St viaducts
 // in headless Chrome, counts it (instances counted), exports a GLB, loads it back, counts again, and prints JSON.
 // Adapted from refs/roosevelt-road-bridge/export-glb.mjs.
 import fs from "node:fs";
@@ -25,7 +25,7 @@ const r = await page.evaluate(async (waterY, previewWater) => {
   const THREE = await import("/assets/vendor/three.module.js");
   const { GLTFExporter } = await import("/assets/vendor/addons/GLTFExporter.js");
   const { GLTFLoader } = await import("/assets/vendor/addons/GLTFLoader.js");
-  const m = await import("/assets/chicago-halsted-viaducts.js");
+  const m = await import("/model-library/chicago-halsted-viaducts/chicago-halsted-viaducts.js");
   const count = (o) => { let t = 0, inst = 0; const mats = new Set(); o.traverse((x) => { if (x.isMesh) { const g = x.geometry, n = x.isInstancedMesh ? x.count : 1; if (x.isInstancedMesh) inst += x.count; t += n * (g.index ? g.index.count : g.attributes.position.count) / 3; mats.add(x.material.name || x.material.uuid); } }); return { triangles: Math.round(t), materials: mats.size, instances: inst }; };
   const t0 = performance.now(); const g = m.buildChicagoHalstedViaducts({ THREE, origin: m.CHICAGO_HALSTED_VIADUCTS_CENTRE }); const ms = performance.now() - t0;
   const built = count(g); const box = new THREE.Box3().setFromObject(g);

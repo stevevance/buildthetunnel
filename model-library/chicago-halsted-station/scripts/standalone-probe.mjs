@@ -1,10 +1,10 @@
 #!/usr/bin/env node
 // Read the film's alignment at Chicago/Halsted (debug.at) for assets/chicago-halsted-station.js: the centreline every
 // metre over the platforms, its right vector (bank included), and where lines at given laterals meet the viaduct's edge.
-//   node refs/chicago-halsted-station/standalone-probe.mjs > refs/chicago-halsted-station/standalone-probe.json
+//   node model-library/chicago-halsted-station/scripts/standalone-probe.mjs > model-library/chicago-halsted-station/data/standalone-probe.json
 import fs from "node:fs"; import http from "node:http"; import path from "node:path"; import { fileURLToPath } from "node:url";
 import puppeteer from "puppeteer-core";
-const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "../../../brag-output/2026-11-24-cab-ride-hyde-rogers");   // the film folder
 const server = http.createServer((req, res) => {
   const file = path.join(ROOT, decodeURIComponent(new URL(req.url, "http://x").pathname));
   if (!file.startsWith(ROOT) || !fs.existsSync(file) || fs.statSync(file).isDirectory()) { res.statusCode = 404; return res.end(); }

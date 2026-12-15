@@ -103,7 +103,7 @@
 // For the glTF export: everything is MeshStandardMaterial except the people, whose matcap materials the exporter swaps for
 // standard ones (tools/export-models.mjs does). Trees are plain meshes with vertex colours (glTF COLOR_0).
 
-import { peopleKit } from "./people.js";
+import { peopleKit } from "../model-library/_lib/people.js";
 
 // ---- the shared palette (sRGB hex) ----
 export const PALETTE = {

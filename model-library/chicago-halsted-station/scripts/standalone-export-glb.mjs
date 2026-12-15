@@ -1,4 +1,4 @@
-// node refs/chicago-halsted-station/standalone-export-glb.mjs <project root> <out.glb> [options JSON] [station|viaducts]: builds the station (or the viaducts)
+// node model-library/chicago-halsted-station/scripts/standalone-export-glb.mjs <film folder> <out.glb> [options JSON] [station|viaducts]: builds the station (or the viaducts)
 // in headless Chrome, counts it (instances counted), exports a GLB, loads it back, counts again, and prints JSON.
 // Adapted from refs/chicago-halsted-viaducts/export-glb.mjs.
 import fs from "node:fs";
@@ -25,7 +25,7 @@ const r = await page.evaluate(async (opts, which) => {
   const THREE = await import("/assets/vendor/three.module.js");
   const { GLTFExporter } = await import("/assets/vendor/addons/GLTFExporter.js");
   const { GLTFLoader } = await import("/assets/vendor/addons/GLTFLoader.js");
-  const m = await import(`/assets/chicago-halsted-${which}.js`);
+  const m = await import(`/model-library/chicago-halsted-${which}/chicago-halsted-${which}.js`);
   const count = (o) => { let t = 0, inst = 0; const mats = new Set(); o.traverse((x) => { if (x.isMesh) { const g = x.geometry, n = x.isInstancedMesh ? x.count : 1; if (x.isInstancedMesh) inst += x.count; t += n * (g.index ? g.index.count : g.attributes.position.count) / 3; mats.add(x.material.name ? x.material.name + JSON.stringify(x.material.color) + (x.material.map ? x.material.map.uuid : "") : x.material.uuid); } }); return { triangles: Math.round(t), materials: mats.size, instances: inst }; };
   const t0 = performance.now(); const g = which === "station" ? m.buildChicagoHalstedStation({ THREE, ...opts }) : m.buildChicagoHalstedViaducts({ THREE, ...opts }); const ms = performance.now() - t0;
   const built = count(g); const box = new THREE.Box3().setFromObject(g);

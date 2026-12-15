@@ -34,13 +34,13 @@
 // is where planStart would be along the plan, so a point s metres along the straight is D0 + s.
 import { ME_LINE, JOIN_SIGMA, ME_SIDES, UPN_LINE, BROWN_LINE, BROWN_ADDISON } from "./tracks.js";
 import { buildRiverBridge } from "./webster-bridge.js";
-import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "./crosstowner-train.js";
+import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "../model-library/crosstowner-train/crosstowner-train.js";
 import { BEMU_CONSIST } from "./flirt-powerpack.js";
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { buildKiss, KISS_LENGTH } from "./kiss-train/index.js";
 import { ballysPlan } from "./ballys-chicago.js";
 import { buildBallysResort } from "./ballys-resort/index.js";
-import { peopleKit } from "./people.js";
+import { peopleKit } from "../model-library/_lib/people.js";
 import { buildObamaCenter, obamaSite } from "./obama-center.js";
 import { buildMSI, msiSite } from "./msi.js";
 import { LAKE_SHORE } from "./lake.js";

@@ -28,8 +28,10 @@ await page.goto(`http://127.0.0.1:${server.address().port}/tools/export-models.h
 await page.waitForFunction(() => window.ready, { timeout: 60000 });
 for (const name of names) {
   const { png, glb } = await page.evaluate((n) => window.exportModel(n), name);
-  fs.writeFileSync(path.join(OUT, `${name}.glb`), Buffer.from(glb, "base64"));
-  fs.writeFileSync(path.join(OUT, `${name}.png`), Buffer.from(png.split(",")[1], "base64"));
+  const lib = path.join(ROOT, "model-library", name), dir = fs.existsSync(lib) ? lib : OUT, pngDir = fs.existsSync(lib) ? path.join(lib, "stills") : OUT;   // a model in model-library/ exports into its own folder
+  fs.mkdirSync(pngDir, { recursive: true });
+  fs.writeFileSync(path.join(dir, `${name}.glb`), Buffer.from(glb, "base64"));
+  fs.writeFileSync(path.join(pngDir, `${name}.png`), Buffer.from(png.split(",")[1], "base64"));
   console.log(`${name}.glb ${(Buffer.from(glb, "base64").length / 1e6).toFixed(1)} MB, ${name}.png`);
 }
 await browser.close();

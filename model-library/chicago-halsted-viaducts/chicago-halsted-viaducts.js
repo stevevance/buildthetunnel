@@ -22,7 +22,7 @@
  *   - Spans wherever the deck is 4.6 m or more up and over the whole railway; piers about 28 m apart, their columns kept off
  *     the tracks, platforms and stairs; over the railway a skewed line of columns 14 m out each side of the line.
  *   - The rail corridor and its tracks, the station's platforms and the overhead's frame posts that the piers keep clear of,
- *     from the film's alignment (refs/chicago-halsted-station/standalone-probe-viaduct.mjs, .json).
+ *     from the film's alignment (model-library/chicago-halsted-station/scripts/standalone-probe-viaduct.mjs, .json).
  *   - Halsted's east parapet opens where the Chicago/Halsted station's mezzanine meets it (stationOpening).
  * No surface parking lots in the model. Counts: see userData.counts.
  */

@@ -158,12 +158,16 @@ different from the Mac:
 
 - **Overpass:** `sudo /usr/local/bin/overspan < query.ql` (Overpass QL in, JSON out), not `cli/overpass.php`.
   There's no Cityscape checkout and no database.
-- **Stills and the GLB:** save them in `previews/<slug>/` in this folder, not the scratchpad or the Desktop.
-- **Notes:** write the entry to `refs/<slug>/NOTES-entry.md`, not `NOTES.md`. The coordinator merges it.
+- **A model in `model-library/<slug>/`** (the repo root's model library, reachable here as `model-library/<slug>/`
+  through this folder's `model-library` link; its import rules are in `model-library/README.md`): work only in that folder. Stills go in its `stills/`, the GLB and sidecar beside the module, the notes in
+  `<slug>.md`. Only that folder (minus `private/`) comes back; files written to the old paths below are moved into it.
+- **Any other model:**
+  - **Stills and the GLB:** save them in `previews/<slug>/` in this folder, not the scratchpad or the Desktop.
+  - **Notes:** write the entry to `refs/<slug>/NOTES-entry.md`, not `NOTES.md`. The coordinator merges it.
+  - **Only these files come back:** `assets/<slug>.js`, `assets/<slug>/`, `refs/<slug>/` (minus `private/`), and
+    `exports/` or `previews/` files named for the slug. Anything else the agent changes stays on the droplet.
 - **Film hook:** don't edit `assets/cab-ride.js`. Put the import, `scene.add(...)` line and `MODEL_SITES` entry in
   the report, and the coordinator adds them on the Mac.
-- **Only these files come back:** `assets/<slug>.js`, `assets/<slug>/`, `refs/<slug>/` (minus `private/`), and
-  `exports/` or `previews/` files named for the slug. Anything else the agent changes stays on the droplet.
 - **Dev-map rules** for any model shown on Chicago Cityscape's Development Map:
   - Bridges and abutments where streets pass under embankments, and one continuous track profile.
   - Clean, square model edges.

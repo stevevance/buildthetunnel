@@ -14,7 +14,7 @@ const MODS = [["north-portal", "northPortalSite"], ["ohio-feeder", "ohioFeederSi
   ["foundry-park", "foundryParkSite"], ["low-line", "lowLineSite"], ["pickens-kane", "pickensKaneSite"], ["ogilvie-embankment", "ogilvieEmbankmentSite"],
   ["chicago-halsted-viaducts", "chicagoHalstedViaductsSite"], ["chicago-halsted-viaducts", "chicagoHalstedViaductsBuildingFootprints"]];
 for (const [f, fn] of MODS) {
-  try { const m = await import(`../../assets/${f}.js`); const s = m[fn](FILM); const rings = (Array.isArray(s[0]) ? s : [s]).map(flat); sites.push(...rings.map((r) => ({ f, r }))); console.log(f, fn, rings.length, "rings"); }
+  try { const m = await import(fs.existsSync(new URL(`../../model-library/${f}/${f}.js`, import.meta.url)) ? `../../model-library/${f}/${f}.js` : `../../assets/${f}.js`); const s = m[fn](FILM); const rings = (Array.isArray(s[0]) ? s : [s]).map(flat); sites.push(...rings.map((r) => ({ f, r }))); console.log(f, fn, rings.length, "rings"); }
   catch (e) { console.log("site failed", f, e.message.slice(0, 80)); }
 }
 { // Bally's: the casino site and the Phase 1 employee car park, as cab-ride.js clears them (its SITE, from ballysPlan)

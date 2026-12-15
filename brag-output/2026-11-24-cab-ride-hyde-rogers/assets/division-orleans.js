@@ -163,7 +163,7 @@
 // v9 (2026-12-12): a maintenance walkway of steel grating between the tracks, the whole length drawn.
 // Counts (v3; v4-v9 add a few thousand boxes): 134,576 triangles (50,968 of them the six riders), 58 materials (9 of them sign textures); userData.counts.
 // With elSouth and elNorth off: 108,654 and 55. (v1: 129,610 and 50; v2: 134,962 and 55.)
-import { peopleKit } from "./people.js";
+import { peopleKit } from "../model-library/_lib/people.js";
 
 export const DIVISION_ORLEANS_CENTRE = [-87.6368, 41.9038];     // Division St's centre line, 22 m east of the el
 export const DIVISION_ORLEANS_BBOX = [-87.64040, 41.89490, -87.63545, 41.91060];   // [W, S, E, N]: the model, sidewalks to the el's ends (v3: Chicago to Sedgwick)

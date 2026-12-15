@@ -21,14 +21,33 @@ How a model is scoped, built and reported is still the cab-ride film's
   private/       agent-run logs and non-open reference images (gitignored)
 ```
 
-## The film still loads models from FILM/assets/
+## How the film loads models
 
-The film and FILM's tools (`tools/model-views.mjs`, `stills.mjs`, `export-models.mjs`, `scene-lint.mjs`) serve only
-files under FILM, so `FILM/assets/<slug>.js` is a relative symlink into this folder. Their servers follow symlinks,
-and the browser resolves a module's `./` imports by URL, so they resolve in `FILM/assets/`.
+The film and FILM's tools (`tools/model-views.mjs`, `stills.mjs`, `direct-render.mjs`, `export-models.mjs`,
+`scene-lint.mjs`) serve only files under FILM. So FILM has one directory link, `FILM/model-library` →
+`../../model-library`, and the film imports a model as `../model-library/<slug>/<slug>.js` (from `assets/`).
 
-Node does not: it follows the symlink first, so a module's `./people.js` would be looked for here. A model with
-relative imports can't be loaded in Node through the symlink (pass `--preserve-symlinks`, or see the migration plan).
+The browser resolves imports by URL and Node by the real file, and through the one directory link the two layouts
+match, so every import below resolves the same way in both.
+
+**Imports, from a model's `<slug>.js`:**
+
+| To | Write |
+|---|---|
+| Its own parts | `./<file>.js` (kept in its folder) |
+| Another model | `../<other>/<other>.js` |
+| A shared kit (`people.js`) | `../_lib/<file>.js` |
+| Anything in the film (`FILM/assets/`) | Never: the path would leave the served folder. Move that file here first. |
+
+So when models move, dependencies go first (`_lib`, then the models others import), then the models that import them.
+A film file may import a moved model at any time.
+
+`_lib/` holds code shared by several models that isn't a model itself (today `people.js`).
+
+`FILM/assets/maggie-daley-park.js` is still a per-model link: another project imports that path. Remove it once
+nothing uses it.
+
+Reference images live in each model's `refs/` (openly licensed, listed in its `.md`) or `private/` (the rest).
 
 ## Build, check and export
 
@@ -43,10 +62,14 @@ node model-library/maggie-daley-park/scripts/check.mjs <out-dir>  # somewhere el
 Stills of the browser build, through FILM's harness (run in FILM):
 
 ```
-node tools/model-views.mjs <out-dir> assets/<slug>.js build<Name> --centre <NAME>_CENTRE se=frame:1,0.6,1
+node tools/model-views.mjs <out-dir> model-library/<slug>/<slug>.js build<Name> --centre <NAME>_CENTRE se=frame:1,0.6,1
 ```
+
+Models that paint canvas textures (most of them) build only in a browser, not in Node.
 
 ## Chicago Cityscape's copies
 
-The Development Map's modules are copies in the Cityscape repo's `js/models/`. `_tools/sync-cityscape.sh` shows which
-differ (dry run by default); `--apply` copies them. It only updates modules that Cityscape already has.
+The Development Map's modules are copies in the Cityscape repo's flat `js/models/`. `_tools/sync-cityscape.sh` shows
+which differ (dry run by default); `--apply` copies them. When copying, it rewrites imports for that flat folder
+(`../<slug>/<slug>.js` and `../_lib/<f>.js` become `./<slug>.js` and `./<f>.js`). It only updates modules that
+Cityscape already has.

@@ -16,7 +16,7 @@
  *
  * FROM THE FILM
  *   - The line: the film's alignment here (from the CrossTowner GTFS's stop and OSM's spur), read from the running film
- *     with refs/chicago-halsted-station/standalone-probe.mjs (standalone-probe.json), every 4 m over the platforms. Level
+ *     with scripts/standalone-probe.mjs (standalone-probe.json), every 4 m over the platforms. Level
  *     and unbanked here.
  *   - Halsted's east edge: the film's (OSM's centreline, 8 m each side), its sidewalk 8.55 m up (the film's deck, 8.4 m,
  *     ASSUMED: the 2022 LiDAR reads about 6.2 m), and the mezzanine level with it.
@@ -32,11 +32,11 @@
  *   - train: true stands a CrossTowner X1 (assets/crosstowner-train.js, the FLIRT) at the northbound (left-hand) platform,
  *     its cab where the film's stops.
  *
- * Sources: refs/chicago-halsted-station/SOURCES.md (the Ede-Wageningen roof references). Counts (userData.counts; checked
- * by refs/chicago-halsted-station/standalone-export-glb.mjs): 24,364 triangles, 37 materials, 752 instances; with the
+ * Sources: chicago-halsted-station.md (the Ede-Wageningen roof references). Counts (userData.counts; checked
+ * by scripts/standalone-export-glb.mjs): 24,364 triangles, 37 materials, 752 instances; with the
  * train 48,752 triangles and 55 materials. No surface parking lots in the model.
  */
-import { buildCrossTowner } from "./crosstowner-train.js";
+import { buildCrossTowner } from "../crosstowner-train/crosstowner-train.js";
 
 export const CHICAGO_HALSTED_STATION_CENTRE = [-87.64730, 41.89551];
 export const CHICAGO_HALSTED_STATION_GROUND_NAVD88 = 180.5;
@@ -414,7 +414,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       const da = s0(la) + i / n * (s1(la) - s0(la)), db = s0(lb) + i / n * (s1(lb) - s0(lb));
       return [atV(da, la, yf(da, la)).p, atV(db, lb, yf(db, lb)).p];
     }, n, mat);
-    // the roof, after Ede-Wageningen's (refs/chicago-halsted-station/ede-wageningen/): flat, its soffit a deep lattice of
+    // the roof, after Ede-Wageningen's (refs/ede-wageningen/): flat, its soffit a deep lattice of
     // pale glulam beams in three directions at 60 degrees (laid square to Halsted); a wide sloping edge of light grey
     // standing-seam metal with the CrossTowner's teal line along its foot; dark steel girders along its sides
     const ROOF = Y + HF, metal = std(0xb7bcbe, 0.55), seamMat = std(0x8d8f8e, 0.55);
