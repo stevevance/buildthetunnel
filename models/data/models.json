@@ -1667,7 +1667,7 @@
       "name": "Freedom Center North (700 W Chicago Ave)",
       "kind": "existing",
       "film": "hp",
-      "status": "Existing",
+      "status": "Exists",
       "where": "700-756 W Chicago Ave, between the North Branch and Halsted St",
       "line": "The Chicago Tribune's 2002 north wing of its Freedom Center printing plant: a brick box with a tall block along Chicago Ave and an empty truck court on the north; disused. Heights from the 2022 LiDAR; window spacing, doors and rooftop units assumed.",
       "stills": [
@@ -3069,6 +3069,64 @@
       "triangles": 30530,
       "materials": 14,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA, public domain)"
+    },
+    {
+      "slug": "maggie-daley-park",
+      "name": "Maggie Daley Park",
+      "kind": "existing",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "Randolph St to Monroe St, Columbus Dr to DuSable Lake Shore Dr, the Loop",
+      "line": "The rolling park on the Millennium Lakeside Garage's roof: the skating ribbon, the climbing wall and its domes, the play garden and 1,240 trees, with a winter version under snow.",
+      "stills": [
+        {
+          "src": "img/maggie-daley-park/01-aerial.jpg",
+          "thumb": "img/maggie-daley-park/01-aerial-t.jpg",
+          "caption": "Aerial from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/maggie-daley-park/02-climbing-wall.jpg",
+          "thumb": "img/maggie-daley-park/02-climbing-wall-t.jpg",
+          "caption": "The climbing wall and its domes, from the skating ribbon",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/maggie-daley-park/03-wall-overhang.jpg",
+          "thumb": "img/maggie-daley-park/03-wall-overhang-t.jpg",
+          "caption": "The climbing wall's overhanging faces",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/maggie-daley-park/04-rest-area-north.jpg",
+          "thumb": "img/maggie-daley-park/04-rest-area-north-t.jpg",
+          "caption": "The north rest area beside the ribbon",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/maggie-daley-park/05-winter-aerial.jpg",
+          "thumb": "img/maggie-daley-park/05-winter-aerial-t.jpg",
+          "caption": "After snow: aerial from the south-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/maggie-daley-park/06-winter-climbing-wall.jpg",
+          "thumb": "img/maggie-daley-park/06-winter-climbing-wall-t.jpg",
+          "caption": "After snow: the climbing wall from the ribbon",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "maggie-daley-park.glb",
+      "glbBytes": 1141360,
+      "triangles": 43517,
+      "materials": 16,
+      "sources": "OSM; Cook County LiDAR (2022); Steven Vance's video of the climbing wall"
     }
   ]
 }

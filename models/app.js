@@ -196,7 +196,11 @@ function dialogHtml(m) {
       <button type="button" class="btn-close" aria-label="Close" id="model-close"></button>
     </header>
     <p class="md-line">${esc(m.line)}</p>
-    <p class="small mb-1"><a href="${esc(m.slug)}/">This model's own page</a> (to link to or share)</p>
+    <p class="md-share small mb-1">
+      <button type="button" class="btn btn-outline-crcl btn-sm" id="copy-link">Copy link</button>
+      <a href="${esc(m.slug)}/">This model's own page</a> <span class="text-secondary">(its link shows the model in previews)</span>
+      <span class="md-copied text-secondary" id="copy-msg" role="status"></span>
+    </p>
     ${m.credit ? `<p class="md-sources">${esc(m.credit)}</p>` : ""}
     ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}
     ${viewerBlock(m)}
@@ -211,6 +215,12 @@ function openModel(slug) {
   body.innerHTML = dialogHtml(m);
   document.title = `${m.name} | Cab ride models | Build the Tunnel`;
   document.getElementById("model-close").addEventListener("click", () => closeModel());
+  // Copy the model's own page, not this #<slug> address: a link preview never sees the #, so it would show the gallery
+  document.getElementById("copy-link").addEventListener("click", async () => {
+    const url = new URL(`${m.slug}/`, location.href.split(/[?#]/)[0]).href, msg = document.getElementById("copy-msg");
+    try { await navigator.clipboard.writeText(url); msg.textContent = "Copied"; setTimeout(() => { msg.textContent = ""; }, 2500); }
+    catch { msg.textContent = url; getSelection().selectAllChildren(msg); }   // no clipboard: show it, selected, to copy by hand
+  });
   const load = document.getElementById("viewer-load");
   if (load) {
     const box = document.getElementById("viewer");

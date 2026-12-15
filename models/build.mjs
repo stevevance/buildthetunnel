@@ -4,6 +4,7 @@
  *
  *   node models/build.mjs
  *
+ * (Run `node models/og-cards.mjs` first for new or renamed models: it makes their link-preview cards.)
  * Writes:
  *  - models/index.html, between its <!-- build:… --> markers: the cards as plain HTML (so search engines and readers
  *    without JavaScript see every model; app.js redraws the same cards and adds search), and a schema.org ItemList.
@@ -86,7 +87,10 @@ const NAV = [["../../", "Home"], ["../../planner/", "Trip planner"], ["../../pop
   ["../../driving.html", "Faster than driving"], ["../../analysis.html", "Analysis"], ["../../videos.html", "Videos"],
   ["../", "Models"], ["../../signup.html", "Get updates"]];
 function page(m) {
-  const url = `${SITE}/models/${m.slug}/`, img = `${SITE}/models/${m.stills[0].src}`, title = `${m.name}: 3D model | Build the Tunnel`;
+  // og:image: the link-preview card from og-cards.mjs, or the first still until it has one
+  const card = fs.existsSync(path.join(DIR, "img", m.slug, "og.jpg"));
+  const s0 = m.stills[0], url = `${SITE}/models/${m.slug}/`, img = card ? `${SITE}/models/img/${m.slug}/og.jpg` : `${SITE}/models/${s0.src}`;
+  const [ogW, ogH] = card ? [1200, 630] : [s0.w, s0.h], title = `${m.name}: 3D model | Build the Tunnel`;
   const film = FILM[m.film] ? FILM[m.film] : "In the Hyde Park–Rogers Park cab ride";
   const lic = cc0(m) ? `<a class="lic" href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0</a>` : (m.license ? `<span class="lic">${esc(m.license)}</span>` : "");
   const glbHref = m.glb ? MEDIA + m.glb : "";
@@ -120,7 +124,11 @@ function page(m) {
 <meta property="og:description" content="${esc(describe(m))}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${img}">
+<meta property="og:image:width" content="${ogW}">
+<meta property="og:image:height" content="${ogH}">
+<meta property="og:image:alt" content="${esc(`A rendering of the 3D model of ${m.name}, with its name and location`)}">
 <meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="${img}">
 ${jsonLd(ld)}
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
