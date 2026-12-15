@@ -1,5 +1,39 @@
 # Maggie Daley Park
 
+## Eleventh pass (2026-12-15): a fourth evergreen, American arborvitae
+
+From Steven, after pass 10 (committed as a2f9ed4).
+
+- **American arborvitae** (Thuja occidentalis) is **ASSUMED**, like the spruce: it is not in the 2014 report, and OSM
+  has no species tags.
+- **Which trees:** about a quarter of the seeded conifer share, taken from the middle heights (the 30th-80th
+  percentile of the conifers' LiDAR heights, half of those from the seed). They are evergreen in both seasons. These
+  trees come off the two pines; the summer broadleaf count (757) and the winter spruces are unchanged.
+- **Look:** a narrow, dense column about 3.6 times as tall as wide, tapering to a soft blunt top, mid-to-dark
+  yellowish green (#4f6a2a to #6e8a38). It is six-sided and indexed, so its normals are smooth, with a light snow
+  dusting on its upper faces in winter.
+- **Triangles:** 18 each, as cheap as a white pine and 7 fewer than a Himalayan pine. Its open foot, 0.1 of the height
+  up, sits just above the trunk and can't be seen from skater height. Winter fell from 57,471 to 57,037 triangles.
+- **Species counts:**
+
+  | Species | Count | Seasons | Source |
+  |---|---|---|---|
+  | Himalayan pine | 176 | both | documented |
+  | Blue Japanese white pine | 190 | both | documented |
+  | American arborvitae | 117 | both | assumed |
+  | Tiered spruce | 757 | winter (leafy crowns in summer) | assumed |
+
+- **Counts:**
+
+  | Season | Triangles | Materials | Instances |
+  |---|---|---|---|
+  | Summer | 54,009 | 27 | 3,321 |
+  | Winter | 57,037 | 27 | 3,321 |
+
+| Source | URL | Publisher | Date | What the model took from it |
+|---|---|---|---|---|
+| (none: assumed) | | | | American arborvitae and the tiered spruce are assumed species, not in the 2014 DNAinfo report; nothing about them (positions, shares, size) is sourced |
+
 ## Tenth pass (2026-12-15): real bulbs, lamps on their wires, simpler mast tops
 
 From Steven: the bulb must look like a light bulb; each pendant must attach to the wires; and there was too much on
