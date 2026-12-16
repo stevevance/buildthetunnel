@@ -51,6 +51,8 @@
  * Essex, Essex on the Park, East-West University (816 S), Johnson Publishing (820 S), Crane Co. (836 S), the Standard
  * Oil Building (900 block), 1000M, the Graphic Arts Building (1006 S), Columbia's Music Center (1014 S), the Grant Park
  * Hotel (1100 S), 1130 S Michigan (Eleven Thirty), 1142 S, the Columbian. 20 buildings.
+ *   1000M (1000 S Michigan, OSM way 1013794039) is its own model now, model-library/1000m-thousand-m/ (2026-12-15): its entry
+ *     is gone from BUILDINGS, so this module no longer draws it, trims walls against it or hides OSM for it.
  *   MEASURED: footprints from OSM (footprints-run3.json from osm-run3.json via osm-run3.py); tops from the 2022 LiDAR
  *     (lidar-run3.py, 3-4 m DSM cells above the sidewalk DTM, which reads 180.59-181.08 m NAVD88 here, up to 0.6 m
  *     below y = 0; not modelled): Congress Plaza 46.5 north / 55.5 south / 42.0, 19.5, 14.5 and courts, from its 4 m
@@ -432,12 +434,6 @@ const BUILDINGS = [
             { top: 43.0, rect: [-87624960, 41870236, -87624719, 41870308] },
             { top: 16.5, rect: [-87624960, 41870116, -87624719, 41870236] }],
     style: { stone: "whiteTerracotta", base: "whiteTerracotta", floors: 20, ground: 6.0, bay: 4.0, mullions: 1, cornice: [1.6, 1.2], frieze: 1.2 } },
-  { id: "thousand-m", seg: "congress-roosevelt", osm: "way 1013794039",
-    name: "1000M (Helmut Jahn / JAHN, completed 2023), 1000 S Michigan: podium from the 2022 LiDAR, tower to OSM's height (it was still rising when the LiDAR was flown)",
-    ring: [[-87625277,41870067],[-87625273,41869950],[-87625261,41869754],[-87624857,41869760],[-87624728,41869762],[-87624726,41869718],[-87624391,41869722],[-87624391,41869766],[-87624392,41869789],[-87624394,41869924],[-87624398,41870083],[-87624436,41870083],[-87624454,41870110],[-87624651,41870081],[-87624693,41870080]],
-    parts: [{ top: 13.0 },
-            { y0: 13.0, top: 240.0, rect: [-87624800, 41869790, -87624430, 41870080] }],
-    style: { stone: "aluminium", base: "aluminium", party: "glass", floors:73, ground: 6.5, bay: 3.0, pier: [0.2, 0.25], spandrel: 0.25, cornice: null } },
   { id: "graphic-arts", seg: "congress-roosevelt", osm: "way 150720482",
     name: "Graphic Arts Building, 1006 S Michigan",
     ring: [[-87624853,41869548],[-87624857,41869760],[-87624728,41869762],[-87624391,41869766],[-87624391,41869722],[-87624390,41869627],[-87624389,41869558]],

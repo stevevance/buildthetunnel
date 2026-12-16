@@ -1,0 +1,326 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-16T05:42:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 150720481,
+  "bounds": {
+    "minlat": 41.8693895,
+    "minlon": -87.6252752,
+    "maxlat": 41.8697186,
+    "maxlon": -87.6248886
+  },
+  "geometry": [
+    { "lat": 41.8693895, "lon": -87.6252668 },
+    { "lat": 41.8693905, "lon": -87.6249510 },
+    { "lat": 41.8693906, "lon": -87.6249225 },
+    { "lat": 41.8693907, "lon": -87.6248940 },
+    { "lat": 41.8693907, "lon": -87.6248886 },
+    { "lat": 41.8697186, "lon": -87.6248963 },
+    { "lat": 41.8697129, "lon": -87.6252752 },
+    { "lat": 41.8696418, "lon": -87.6252734 },
+    { "lat": 41.8693895, "lon": -87.6252668 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "72",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "East 11th Street",
+    "addr:street:name": "11th",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "amenity": "theatre",
+    "building": "university",
+    "building:levels": "6",
+    "chicago:building_id": "369590",
+    "name": "Getz Theater",
+    "operator": "Columbia College",
+    "wikidata": "Q97693339"
+  }
+},
+{
+  "type": "way",
+  "id": 150720482,
+  "bounds": {
+    "minlat": 41.8695482,
+    "minlon": -87.6248573,
+    "maxlat": 41.8697657,
+    "maxlon": -87.6243891
+  },
+  "geometry": [
+    { "lat": 41.8695482, "lon": -87.6248528 },
+    { "lat": 41.8697605, "lon": -87.6248573 },
+    { "lat": 41.8697623, "lon": -87.6247276 },
+    { "lat": 41.8697657, "lon": -87.6243911 },
+    { "lat": 41.8697224, "lon": -87.6243906 },
+    { "lat": 41.8696273, "lon": -87.6243897 },
+    { "lat": 41.8695578, "lon": -87.6243891 },
+    { "lat": 41.8695482, "lon": -87.6248528 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1006",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "alt_name": "Lightner Building",
+    "building": "office",
+    "building:colour": "#c5c8c2",
+    "building:levels": "8",
+    "chicago:building_id": "369520",
+    "name": "Graphic Arts Building",
+    "start_date": "1904"
+  }
+},
+{
+  "type": "way",
+  "id": 150720486,
+  "bounds": {
+    "minlat": 41.8693890,
+    "minlon": -87.6248528,
+    "maxlat": 41.8695578,
+    "maxlon": -87.6243764
+  },
+  "geometry": [
+    { "lat": 41.8693890, "lon": -87.6248502 },
+    { "lat": 41.8693959, "lon": -87.6245858 },
+    { "lat": 41.8694014, "lon": -87.6243764 },
+    { "lat": 41.8695378, "lon": -87.6243783 },
+    { "lat": 41.8695578, "lon": -87.6243786 },
+    { "lat": 41.8695578, "lon": -87.6243891 },
+    { "lat": 41.8695482, "lon": -87.6248528 },
+    { "lat": 41.8693890, "lon": -87.6248502 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1014-1016",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "addr:street:name": "Michigan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "college",
+    "building:levels": "4",
+    "building:material": "brick",
+    "chicago:building_id": "814992",
+    "name": "Columbia College Music Center",
+    "roof:material": "asphalt",
+    "roof:shape": "mansard",
+    "wikidata": "Q97704272"
+  }
+},
+{
+  "type": "way",
+  "id": 1013794039,
+  "bounds": {
+    "minlat": 41.8697185,
+    "minlon": -87.6252773,
+    "maxlat": 41.8701096,
+    "maxlon": -87.6243906
+  },
+  "geometry": [
+    { "lat": 41.8700669, "lon": -87.6252773 },
+    { "lat": 41.8699499, "lon": -87.6252728 },
+    { "lat": 41.8697536, "lon": -87.6252612 },
+    { "lat": 41.8697605, "lon": -87.6248573 },
+    { "lat": 41.8697623, "lon": -87.6247276 },
+    { "lat": 41.8697185, "lon": -87.6247256 },
+    { "lat": 41.8697224, "lon": -87.6243906 },
+    { "lat": 41.8697657, "lon": -87.6243911 },
+    { "lat": 41.8697889, "lon": -87.6243915 },
+    { "lat": 41.8699240, "lon": -87.6243943 },
+    { "lat": 41.8700829, "lon": -87.6243976 },
+    { "lat": 41.8700827, "lon": -87.6244361 },
+    { "lat": 41.8701096, "lon": -87.6244535 },
+    { "lat": 41.8700806, "lon": -87.6246507 },
+    { "lat": 41.8700797, "lon": -87.6246927 },
+    { "lat": 41.8700669, "lon": -87.6252773 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1000",
+    "addr:postcode": "60605",
+    "addr:state": "IL",
+    "addr:street": "South Michigan Avenue",
+    "architect": "Jahn/",
+    "building": "apartments",
+    "building:flats": "738",
+    "building:levels": "74",
+    "height": "240",
+    "layer": "1",
+    "name": "1000M",
+    "start_date": "2024",
+    "wikidata": "Q21609042",
+    "wikipedia": "en:1000M"
+  }
+},
+{
+  "type": "way",
+  "id": 1269033035,
+  "bounds": {
+    "minlat": 41.8704451,
+    "minlon": -87.6240026,
+    "maxlat": 41.8704806,
+    "maxlon": -87.6239838
+  },
+  "geometry": [
+    { "lat": 41.8704803, "lon": -87.6240026 },
+    { "lat": 41.8704451, "lon": -87.6240016 },
+    { "lat": 41.8704454, "lon": -87.6239838 },
+    { "lat": 41.8704806, "lon": -87.6239848 },
+    { "lat": 41.8704803, "lon": -87.6240026 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "building": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1302109987,
+  "bounds": {
+    "minlat": 41.8693590,
+    "minlon": -87.6249510,
+    "maxlat": 41.8693907,
+    "maxlon": -87.6248924
+  },
+  "geometry": [
+    { "lat": 41.8693905, "lon": -87.6249510 },
+    { "lat": 41.8693590, "lon": -87.6249502 },
+    { "lat": 41.8693596, "lon": -87.6248924 },
+    { "lat": 41.8693907, "lon": -87.6248940 },
+    { "lat": 41.8693906, "lon": -87.6249225 },
+    { "lat": 41.8693905, "lon": -87.6249510 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1433561727,
+  "bounds": {
+    "minlat": 41.8697536,
+    "minlon": -87.6252728,
+    "maxlat": 41.8699583,
+    "maxlon": -87.6247276
+  },
+  "geometry": [
+    { "lat": 41.8699499, "lon": -87.6252728 },
+    { "lat": 41.8699583, "lon": -87.6247526 },
+    { "lat": 41.8699260, "lon": -87.6247541 },
+    { "lat": 41.8698799, "lon": -87.6247541 },
+    { "lat": 41.8698396, "lon": -87.6247474 },
+    { "lat": 41.8697958, "lon": -87.6247371 },
+    { "lat": 41.8697623, "lon": -87.6247276 },
+    { "lat": 41.8697605, "lon": -87.6248573 },
+    { "lat": 41.8697536, "lon": -87.6252612 },
+    { "lat": 41.8699499, "lon": -87.6252728 }
+  ],
+  "tags": {
+    "building:levels": "8",
+    "building:part": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1433561728,
+  "bounds": {
+    "minlat": 41.8699499,
+    "minlon": -87.6252773,
+    "maxlat": 41.8700797,
+    "maxlon": -87.6246927
+  },
+  "geometry": [
+    { "lat": 41.8699499, "lon": -87.6252728 },
+    { "lat": 41.8700669, "lon": -87.6252773 },
+    { "lat": 41.8700797, "lon": -87.6246927 },
+    { "lat": 41.8700570, "lon": -87.6247196 },
+    { "lat": 41.8700332, "lon": -87.6247345 },
+    { "lat": 41.8699952, "lon": -87.6247443 },
+    { "lat": 41.8699583, "lon": -87.6247526 },
+    { "lat": 41.8699499, "lon": -87.6252728 }
+  ],
+  "tags": {
+    "building:levels": "10",
+    "building:material": "glass",
+    "building:part": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1433561729,
+  "bounds": {
+    "minlat": 41.8697623,
+    "minlon": -87.6247541,
+    "maxlat": 41.8701096,
+    "maxlon": -87.6243911
+  },
+  "geometry": [
+    { "lat": 41.8697623, "lon": -87.6247276 },
+    { "lat": 41.8697657, "lon": -87.6243911 },
+    { "lat": 41.8697889, "lon": -87.6243915 },
+    { "lat": 41.8699240, "lon": -87.6243943 },
+    { "lat": 41.8700829, "lon": -87.6243976 },
+    { "lat": 41.8700827, "lon": -87.6244361 },
+    { "lat": 41.8701096, "lon": -87.6244535 },
+    { "lat": 41.8700806, "lon": -87.6246507 },
+    { "lat": 41.8700797, "lon": -87.6246927 },
+    { "lat": 41.8700570, "lon": -87.6247196 },
+    { "lat": 41.8700332, "lon": -87.6247345 },
+    { "lat": 41.8699952, "lon": -87.6247443 },
+    { "lat": 41.8699583, "lon": -87.6247526 },
+    { "lat": 41.8699260, "lon": -87.6247541 },
+    { "lat": 41.8698799, "lon": -87.6247541 },
+    { "lat": 41.8698396, "lon": -87.6247474 },
+    { "lat": 41.8697958, "lon": -87.6247371 },
+    { "lat": 41.8697623, "lon": -87.6247276 }
+  ],
+  "tags": {
+    "building:levels": "74",
+    "building:material": "glass",
+    "building:part": "yes",
+    "height": "240"
+  }
+},
+{
+  "type": "way",
+  "id": 1433561730,
+  "bounds": {
+    "minlat": 41.8697185,
+    "minlon": -87.6247276,
+    "maxlat": 41.8697657,
+    "maxlon": -87.6243906
+  },
+  "geometry": [
+    { "lat": 41.8697623, "lon": -87.6247276 },
+    { "lat": 41.8697185, "lon": -87.6247256 },
+    { "lat": 41.8697224, "lon": -87.6243906 },
+    { "lat": 41.8697657, "lon": -87.6243911 },
+    { "lat": 41.8697623, "lon": -87.6247276 }
+  ],
+  "tags": {
+    "building:levels": "74",
+    "building:material": "glass",
+    "building:min_level": "12",
+    "building:part": "yes",
+    "height": "240"
+  }
+}
+
+  ]
+}
+
