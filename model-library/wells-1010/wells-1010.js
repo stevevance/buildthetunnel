@@ -57,7 +57,9 @@ export function wells1010Site(origin = FILM_ORIGIN) {
 }
 // For the dev map's `replaces`: the OSM building this model stands for, as [x, z] pairs round origin
 export function wells1010BuildingFootprints(origin = WELLS_1010_CENTRE) {
-  return [OSM_OUTLINE.map(toLocal(origin))];
+  // Flat closed rings [x0, z0, x1, z1, ..., x0, z0], the format ml_addModelsLayer()'s `replaces` reads
+  const r = OSM_OUTLINE.map(toLocal(origin)).flat();
+  return [[...r, r[0], r[1]]];
 }
 
 // ---------- textures ----------

@@ -320,6 +320,9 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-12-13 | O'Hare Terminal 5 (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($5.53) | no |
 | 2026-12-13 | O'Hare Terminal 2 (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($3.34) | no |
 | 2026-12-13 | Hilton Chicago O'Hare (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($2.28) | no |
+| 2026-12-15 | Field Museum (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($3.22) | no |
+| 2026-12-15 | Shedd Aquarium (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($3.03) | no; not linted (the droplet's loader looks only in assets/) |
+| 2026-12-15 | Adler Planetarium (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($2.40) | no |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.
