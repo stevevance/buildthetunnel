@@ -103,8 +103,10 @@ export function buildOgilvie500WestMadison({ THREE, origin = FILM_ORIGIN } = {})
   root.name = "ogilvie-500-west-madison";
   const [sx, sz] = shift(origin);
 
+  // No specular term on any material (specularIntensity 0): the Development Map's camera puts the eye at the model's
+  // origin, so a specular highlight flares in a cone on large flat roofs (seen on the Shedd Aquarium, 2026-12-16)
   const mat = (name, color, roughness = 0.85, metalness = 0, extra = {}) =>
-    Object.assign(new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra }), { name: `ogilvie-${name}` });
+    Object.assign(new THREE.MeshPhysicalMaterial({ color, roughness, metalness, specularIntensity: 0, ...extra }), { name: `ogilvie-${name}` });
   const tex = wallTexture(THREE);
   const M = {
     granite: mat("granite", 0x9c918a, 0.8), graniteDark: mat("granite-dark", 0x5e5651, 0.75),

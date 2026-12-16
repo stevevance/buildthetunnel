@@ -190,7 +190,12 @@ export function willisTowerSite(origin = FILM_ORIGIN) {
   return [[...r, r[0], r[1]]];
 }
 
-export function buildWillisTower({ THREE, origin = FILM_ORIGIN }) {
+/*
+ * matte (off for the film): for Chicago Cityscape's Development Map, every material gets no specular term and at least
+ * 0.5 roughness, at most 0.2 metalness. The map's camera puts the eye at the model's origin, so shiny or specular
+ * materials there flare in cones and white streaks; the film's own camera doesn't, so it keeps the shinier look.
+ */
+export function buildWillisTower({ THREE, origin = FILM_ORIGIN, matte = false }) {
   const L = local(origin), [cx, cz] = L(...WILLIS_TOWER_CENTRE), g = new THREE.Group();
   g.name = "willis-tower";
   g.position.set(cx, 0, cz); g.rotation.y = TURN;                     // everything below is in the tower's frame (x = u, z = -n)
@@ -371,7 +376,11 @@ export function buildWillisTower({ THREE, origin = FILM_ORIGIN }) {
   }, false);
 
   const EI = 0.5;                                                     // how much sky the glass reflects
-  const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, vertexColors: true, side: THREE.DoubleSide, ...o });
+  // One material constructor for every look; with `matte`, no specular and no shine (see buildWillisTower's note)
+  const make = (o) => matte
+    ? new THREE.MeshPhysicalMaterial({ ...o, roughness: Math.max(o.roughness ?? 0.85, 0.5), metalness: Math.min(o.metalness ?? 0, 0.2), specularIntensity: 0 })
+    : new THREE.MeshStandardMaterial(o);
+  const std = (o) => make({ roughness: 0.85, metalness: 0, vertexColors: true, side: THREE.DoubleSide, ...o });
   const MAT = {
     facade: std({ map: facadeD, emissive: 0xffffff, emissiveMap: facadeE, emissiveIntensity: EI, roughness: 0.5, metalness: 0.2 }),
     bands: std({ map: bandsD, emissive: 0xffffff, emissiveMap: bandsE, emissiveIntensity: EI, roughness: 0.55, metalness: 0.2 }),
@@ -380,7 +389,7 @@ export function buildWillisTower({ THREE, origin = FILM_ORIGIN }) {
     roofG: std({ color: 0x797771, roughness: 0.9 }),                   // the 90th and the main roof deck
     white: std({ color: 0xf2f3ef, roughness: 0.45, emissive: 0xe8eaec, emissiveIntensity: 0.16 }),   // the antennas, the masts, the Ledge's frames, the flagpoles
     metal: std({ color: 0x8b9196, roughness: 0.7, metalness: 0.05 }),  // the antennas' equipment rings and beacon fixtures, the lattice
-    glass: new THREE.MeshStandardMaterial({ color: 0xcfe6ee, transparent: true, opacity: 0.28, roughness: 0.1, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }),
+    glass: make({ color: 0xcfe6ee, transparent: true, opacity: 0.28, roughness: 0.1, metalness: 0.1, side: THREE.DoubleSide, depthWrite: false }),
     pod: std({ map: podD, emissive: 0xffffff, emissiveMap: podE, emissiveIntensity: 0.22, roughness: 0.35, metalness: 0.15 }),
     pav: std({ map: pav, emissive: 0xffffff, emissiveMap: pav, emissiveIntensity: 0.12, roughness: 0.25, metalness: 0.1 }),
     glassRoof: std({ color: 0xcddce7, roughness: 0.3, metalness: 0.1 }),
