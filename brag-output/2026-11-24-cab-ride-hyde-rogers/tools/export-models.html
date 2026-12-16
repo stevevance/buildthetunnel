@@ -3,12 +3,11 @@
 <body style="margin:0;background:#c4d3e0">
 <canvas id="c" width="1600" height="900"></canvas>
 <script type="module">
-// Builds the shareable pieces (assets/crosstowner-train.js, assets/flirt-powerpack.js, assets/ballys-chicago.js, assets/obama-center.js) on their own, renders a preview
+// Builds the shareable pieces (assets/crosstowner-train.js, assets/flirt-powerpack.js, assets/obama-center.js) on their own, renders a preview
 // of each and exports each as glTF binary (.glb). Driven by tools/export-models.mjs.
 import * as THREE from "../assets/vendor/three.module.js";
 import { GLTFExporter } from "../assets/vendor/addons/GLTFExporter.js";
 import { buildCrossTowner } from "../model-library/crosstowner-train/crosstowner-train.js";
-import { buildBallys, BALLYS_CENTRE } from "../model-library/ballys-chicago/ballys-chicago.js";
 import { buildPowerPack } from "../model-library/flirt-powerpack/flirt-powerpack.js";
 import { buildBallysResort } from "../model-library/ballys-resort/ballys-resort.js";
 import { buildKiss } from "../model-library/kiss-train/kiss-train.js";
@@ -25,7 +24,6 @@ const MODELS = {
   "flirt-powerpack": { make: () => buildPowerPack({ THREE, bogies: true }), cam: [9, 4.5, 11], look: [0, 2.4, 0] },
   "kiss-train": { make: () => buildKiss({ THREE, layout: true }), cam: [10, 4.5, 15], look: [0, 2.0, -22] },   // (from ahead and to the side of its leading cab; the cars strung out along -z, as the FLIRT)
   "ballys-resort": { make: () => buildBallysResort({ THREE }), frame: [-0.9, 0.55, 1.1] },   // (framed on its bounding box, from the south-west)
-  "ballys-chicago": { make: () => buildBallys({ THREE, origin: BALLYS_CENTRE }), cam: [-260, 140, 220], look: [0, 20, 0] },
   "obama-center": { make: () => buildObamaCenter({ THREE, origin: OBAMA_CENTRE }), cam: [-250, 150, 250], look: [15, 20, 55] },   // from over Stony Island, south-west of the tower
   "museum-park": { make: () => buildMuseumPark({ THREE, origin: MUSEUM_PARK_CENTRE }), cam: [430, 220, 400], look: [0, 95, -10] },   // from over the Metra Electric, south-east
   "museum-park-north": { make: () => buildMuseumPark({ THREE, origin: MUSEUM_PARK_CENTRE }), cam: [-120, 160, -560], look: [10, 100, 30] },   // from over Grant Park, north (preview only; the same model)

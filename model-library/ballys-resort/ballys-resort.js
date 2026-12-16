@@ -25,6 +25,26 @@ const FILM_ORIGIN = [-87.620063, 41.863968];
 const TURN = -2.501 * Math.PI / 180;                              // the fit, as a complex multiplier's angle (three.js turns the other way)
 const SHIFT = [-2100.33, -3444.43];                              // ...and where the model's datum lands, in the film's metres
 
+// ballysPlan() moved here from the retired model-library/ballys-chicago/ (2026-12-16), the earlier, rougher Bally's
+// model, which this one replaced; the cab-ride film still uses it for the employee car park north of the tracks.
+// The site plan is drawn with north to the right; ballysPlan(origin) turns its pixels into local metres, fitted to
+// three street corners (Chicago & Halsted, Grand & Halsted, Chicago & Larrabee) from OpenStreetMap.
+export function ballysPlan(origin = [-87.620063, 41.863968]) {
+  const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
+  const P = [[1003, 14, -87.64782, 41.896403], [147, 14, -87.647627, 41.891194], [1003, 603, -87.642948, 41.896481]];   // [px, py, lon, lat]
+  const solve = (k) => {                                          // v = a px + b py + c through the three corners
+    const [[x1, y1], [x2, y2], [x3, y3]] = P, [v1, v2, v3] = P.map((q) => q[k]);
+    const det = x1 * (y2 - y3) - y1 * (x2 - x3) + (x2 * y3 - x3 * y2);
+    return [(v1 * (y2 - y3) - y1 * (v2 - v3) + (v2 * y3 - v3 * y2)) / det, (x1 * (v2 - v3) - v1 * (x2 - x3) + (x2 * v3 - x3 * v2)) / det,
+      (x1 * (y2 * v3 - y3 * v2) - y1 * (x2 * v3 - x3 * v2) + v1 * (x2 * y3 - x3 * y2)) / det];
+  };
+  const LON = solve(2), LAT = solve(3);
+  return (px, py) => {
+    const lon = LON[0] * px + LON[1] * py + LON[2], lat = LAT[0] * px + LAT[1] * py + LAT[2];
+    return [(lon - origin[0]) * KX, (origin[1] - lat) * KY];
+  };
+}
+
 export function buildBallysResort({ THREE, origin = FILM_ORIGIN }) {
   const model = new THREE.Group();
   model.name = "Bally's Chicago";

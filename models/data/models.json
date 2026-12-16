@@ -896,29 +896,6 @@
       "license": ""
     },
     {
-      "slug": "ballys-chicago",
-      "name": "Bally's Chicago (earlier model)",
-      "kind": "proposed",
-      "film": "earlier",
-      "status": "Under construction",
-      "where": "Chicago Ave at the North Branch, River West",
-      "line": "The film's first Bally's: the casino hall, the drum and the hotel, from the 2022 Plan Commission site plan. No longer in the film.",
-      "stills": [
-        {
-          "src": "img/ballys-chicago/01-ballys-chicago.jpg",
-          "thumb": "img/ballys-chicago/01-ballys-chicago-t.jpg",
-          "caption": "Ballys chicago",
-          "w": 1400,
-          "h": 788
-        }
-      ],
-      "glb": "ballys-chicago.glb",
-      "glbBytes": 68044,
-      "triangles": 332,
-      "materials": 6,
-      "sources": "Plan Commission site plan, PD 1426 amendment (Dec 2022); renderings"
-    },
-    {
       "slug": "obama-center",
       "name": "Obama Presidential Center",
       "kind": "existing",

@@ -1,6 +1,6 @@
 // The Obama Presidential Center, in Jackson Park between Stony Island Ave and the West Lagoon just south of the Midway
 // Plaisance (opened 2026), for the cab-ride film (brag-output/2026-11-24-cab-ride-hyde-rogers/assets/cab-ride.js), as a
-// shareable module like ballys-chicago.js. The 59th St Metra station, where the film opens, is 300 m to the north-west.
+// shareable module like ballys-resort.js. The 59th St Metra station, where the film opens, is 300 m to the north-west.
 //
 // Where the numbers come from:
 //   - Footprints and positions: OpenStreetMap, November 2026, through the Chicago Cityscape CLI (the Museum, way 1434240394;

@@ -18,7 +18,7 @@ for (const [f, fn] of MODS) {
   catch (e) { console.log("site failed", f, e.message.slice(0, 80)); }
 }
 { // Bally's: the casino site and the Phase 1 employee car park, as cab-ride.js clears them (its SITE, from ballysPlan)
-  const PLAN = (await import("../../ballys-chicago/ballys-chicago.js")).ballysPlan(FILM);
+  const PLAN = (await import("../../ballys-resort/ballys-resort.js")).ballysPlan(FILM);
   sites.push({ f: "ballys", r: [[1003, 15], [520, 15], [520, 300], [490, 300], [490, 470], [560, 470], [626, 402], [1003, 400]].flatMap(([a, b]) => PLAN(a, b)) });
   console.log("ballys site ll:", JSON.stringify(sites.at(-1).r.reduce((o, v, i, r) => i % 2 ? o : [...o, [(FILM[0] + v / KF).toFixed(5), (FILM[1] - r[i + 1] / 111070).toFixed(5)]], [])));
 }

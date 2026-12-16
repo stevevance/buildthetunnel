@@ -38,8 +38,7 @@ import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "../model-lib
 import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.js";
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.js";
-import { ballysPlan } from "../model-library/ballys-chicago/ballys-chicago.js";
-import { buildBallysResort } from "../model-library/ballys-resort/ballys-resort.js";
+import { buildBallysResort, ballysPlan } from "../model-library/ballys-resort/ballys-resort.js";
 import { peopleKit } from "../model-library/_lib/people.js";
 import { buildObamaCenter, obamaSite } from "../model-library/obama-center/obama-center.js";
 import { buildMSI, msiSite } from "./msi.js";

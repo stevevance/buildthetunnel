@@ -1,7 +1,7 @@
 // Export the film's shareable pieces as glTF binary (.glb) files, with a preview PNG of each, into exports/ (a model that
 // has moved to model-library/<slug>/ gets its GLB in that folder and its PNG in its stills/, e.g. crosstowner-train):
-//   node tools/export-models.mjs [crosstowner-train] [flirt-powerpack] [ballys-chicago] [obama-center]
-// Each is built by its own module (model-library/crosstowner-train/crosstowner-train.js, assets/flirt-powerpack.js, assets/ballys-chicago.js, assets/obama-center.js) in headless Chrome (they
+//   node tools/export-models.mjs [crosstowner-train] [flirt-powerpack] [ballys-resort] [obama-center]
+// Each is built by its own module (model-library/crosstowner-train/crosstowner-train.js, assets/flirt-powerpack.js, assets/obama-center.js) in headless Chrome (they
 // paint their textures on <canvas>), then written out by three.js's GLTFExporter.
 import fs from "node:fs";
 import http from "node:http";
@@ -11,7 +11,7 @@ import puppeteer from "puppeteer-core";
 
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
-const names = process.argv.slice(2).length ? process.argv.slice(2) : ["crosstowner-train", "flirt-powerpack", "ballys-chicago", "obama-center"];
+const names = process.argv.slice(2).length ? process.argv.slice(2) : ["crosstowner-train", "flirt-powerpack", "ballys-resort", "obama-center"];
 const OUT = path.join(ROOT, "exports");
 fs.mkdirSync(OUT, { recursive: true });
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript" };
