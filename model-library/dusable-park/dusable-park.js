@@ -11,7 +11,11 @@
  *   - The park outline: OSM way 30503627 (landuse=construction, name=DuSable Park), lightly simplified along the
  *     Lake Shore Drive bridge piers. About 113 m east-west by 160 m north-south, 1.4 ha (= 3.5 acres).
  *   - Lake Shore Drive's bridge (OSM 59427920 / man_made=bridge 751520462) lies west of x = -57 m; the Navy Pier
- *     Flyover (OSM 267163766) passes north of the park. The park stays east of the drive, clear of 400 Lake Shore.
+ *     Flyover (OSM 756335277) runs north along the park's west strip at x -45.9 (4.9 m wide, OSM outline 927021733),
+ *     then its branch (OSM 267163766) turns east over Ogden Slip. The park stays east of the drive, clear of 400 Lake Shore.
+ *   - The flyover's deck top beside the park: 183.9 m NAVD88, 4.5 m above grade (2022 Cook County LiDAR DSM, cross-
+ *     sections at z -30, -45, -58; the Lake Shore Drive bridge model's FLY run gives 4.56). Ogden Slip north of the
+ *     park reads water (175.7 m) to z about -97, so the old bridge (due north to z -78) ended over open water.
  * FROM PERMITS (451 N Lake Shore Dr): 101077431 hills, seating, signage, lighting, a 20 ft (6.1 m) open steel
  *   pavilion/trellis; 101082662 a pedestrian bridge to the existing flyover trail.
  * FROM RENDERINGS (Urbanize Chicago 2025-04, credited Ross Barney Architects and Brook Architecture), placed by eye:
@@ -25,7 +29,12 @@
  * ASSUMED
  *   - Every position and size inside the outline (from the axonometric, about +-5 m); hill heights 1.4-3.4 m; portal
  *     6.1 m to the ridge (the permit's 20 ft), 4.2 m wide; boardwalk 4 m wide; seawall cap 0.7 m wide, 0.45 m high.
- *   - The flyover bridge deck rises to 6.5 m where it meets the flyover (the flyover itself is not drawn).
+ *   - The bridge (v3, 2026-12-17): leaves the top of the hill's steps (13, -29) at the hill's height and runs W 13 deg N,
+ *     57.9 m, to the flyover's east edge (-43.45, -42); 3.6 m deck, posts every 4 m, top and mid rails; the white arch
+ *     springs from a 1.6 m footing 1 m short of the flyover and from the hill's west flank (where it is 1.2 m high).
+ *     The route is read from renderings 3 and 7, not from the permit drawings (not published). With flyoverLanding
+ *     (default true) it lands on an 18 m piece of the flyover (deck, one column, railings) because the map's Lake Shore
+ *     Drive bridge copy has no flyover; pass false once the map's copy is v2, which draws the flyover there.
  *   - The statue of Jean Baptiste Point DuSable (no design published): a 2.7 m bronze figure on a 1.2 m granite
  *     plinth in the entry plaza.
  *   - Grade = 179.4 m NAVD88 as on the 400 Lake Shore site next door (not measured on the peninsula).
@@ -33,7 +42,7 @@
  *     lobes) and 4 layered conifers 9-12 m between the pavilions; species, sizes and tones assumed, from a seed.
  *     Positions are the named TREE_GROUPS, placed from the axonometric to about +-5 m; each base y = groundAt(),
  *     the top of the prism or mound mesh under it (checked in Node: 35/35 within 5 cm by a downward ray).
- * Sources: model-library/dusable-park/dusable-park.md. Counts: 19,990 triangles (instances counted), 24 materials, 29 meshes.
+ * Sources: model-library/dusable-park/dusable-park.md. Counts: 19,224 triangles (instances counted), 23 materials, 28 meshes.
  */
 
 export const DUSABLE_PARK_CENTRE = [-87.6132, 41.88954];
@@ -49,12 +58,18 @@ const OUTLINE = [
 ];
 // water's edge for the boardwalk: river (south) then lake (east)
 const SHORE = [[-57.9, 103.0], [-42.8, 87.6], [46.5, 67.7], [41.7, -53.0], [34.5, -59.0]];
-const BRIDGE_N = -78; // the flyover bridge's north end
+/*
+ * The pedestrian bridge (permit 101082662): from the top of the north-east hill's steps (BRIDGE_S) to the Navy Pier
+ * Flyover's east edge beside the drive (BRIDGE_E). The flyover there (OSM 756335277) is centred on x -45.9 and 4.9 m
+ * wide (OSM outline 927021733; the Lake Shore Drive bridge model's FLY run), so its east edge is x -43.45; its deck
+ * top is 4.55 m above grade (2022 LiDAR DSM 183.9 m NAVD88 at z -30 to -58, 4.5 m over 179.4).
+ */
+const BRIDGE_S = [13, -29], BRIDGE_E = [-43.45, -42], FLY_X = [-48.35, -43.45], FLY_Y = 4.55;
 
 const toLL = (x, z) => [REF[0] + x / kOf(REF[1]), REF[1] - z / 111070];
 const r5 = (v) => Math.round(v * 1e6) / 1e6;
 export const DUSABLE_PARK_BBOX = (() => {
-  const xs = OUTLINE.map((p) => p[0]), zs = OUTLINE.map((p) => p[1]).concat([BRIDGE_N]);
+  const xs = OUTLINE.map((p) => p[0]), zs = OUTLINE.map((p) => p[1]); // the bridge and its landing lie inside these
   const [w, n] = toLL(Math.min(...xs), Math.min(...zs)), [e, s] = toLL(Math.max(...xs), Math.max(...zs));
   return [r5(w), r5(s), r5(e), r5(n)];
 })();
@@ -81,7 +96,7 @@ export function dusableParkBuildingFootprints(origin = DUSABLE_PARK_CENTRE) {
 // deterministic random
 function rng(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
-export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewWater = false } = {}) {
+export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewWater = false, flyoverLanding = true } = {}) {
   const [ox, oz] = shift(origin);
   const group = new THREE.Group();
   group.name = "dusable-park";
@@ -138,7 +153,6 @@ export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewW
     leaf2: M("leaf-dark", 0x5f9440),
     conifer: M("conifer", 0x2f5a35),
     shrub: M("shrub", 0x4f8a34),
-    dark: M("fixture-dark", 0x333333, { roughness: 0.6, metalness: 0.2 }),
   };
 
   // ---------- geometry helpers: collect triangles per material, merge at the end ----------
@@ -247,26 +261,53 @@ export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewW
     box(mat.stone, 6 - t * 1.5, Math.max(0.3, y + 0.05), 1.8, x, 0, z, 0.35);
   }
 
-  // ---------- the pedestrian bridge to the Navy Pier Flyover (permit 101082662; rendering 7) ----------
+  // ---------- the pedestrian bridge to the Navy Pier Flyover (permit 101082662; renderings 3 and 7) ----------
+  /*
+   * From the top of the stone steps on the north-east hill, west-north-west across the north promenade to the
+   * flyover's east edge where it runs along the drive (rendering 7: the bridge leaves the stair top and crosses to the
+   * flyover beside the drive and the mural wall; rendering 3 puts the joint near the flyover's turn east). Laid out in
+   * the bridge's own frame (u along it from the hilltop, v across), then turned into place. The deck top rises
+   * evenly from the hill to the flyover's 4.55 m (LiDAR); the white arch springs from a footing at the flyover's foot
+   * and from the hill's west flank, and rises to meet the deck's underside, as in rendering 7.
+   */
   {
-    const x0 = 17, z0 = -33, y0 = hNE(17, -33), z1 = BRIDGE_N, y1 = 6.5, w = 3.6, L = z0 - z1, n = 12;
+    const [sx, sz] = BRIDGE_S, [ex, ez] = BRIDGE_E, y0 = hNE(sx, sz), y1 = FLY_Y, w = 3.6, n = 14;
+    const L = Math.hypot(ex - sx, ez - sz), th = Math.atan2(-(ez - sz), ex - sx);
+    const deckY = (u) => y0 + ((y1 - y0) * u) / L;
+    // one box from (u0, ya) to (u1, yb) at v across, h tall and d wide, in the bridge frame, then placed
+    const seg = (m, u0, ya, u1, yb, v, h, d) => {
+      const len = Math.hypot(u1 - u0, yb - ya), g = new THREE.BoxGeometry(len, h, d);
+      g.rotateZ(Math.atan2(yb - ya, u1 - u0)); g.translate((u0 + u1) / 2, (ya + yb) / 2, v);
+      g.rotateY(th); g.translate(sx + ox, 0, sz + oz); add(m, g);
+    };
     for (let i = 0; i < n; i++) {
-      const za = z0 - (L * i) / n, zb = z0 - (L * (i + 1)) / n, ya = y0 + ((y1 - y0) * i) / n, yb = y0 + ((y1 - y0) * (i + 1)) / n;
-      const len = Math.hypot(za - zb, yb - ya), g = new THREE.BoxGeometry(w, 0.45, len);
-      g.rotateX(Math.atan2(yb - ya, za - zb)); g.translate(x0 + ox, (ya + yb) / 2 - 0.22, (za + zb) / 2 + oz); add(mat.bridge, g);
-      // rails: posts and a top rail each side
-      for (const s of [-1, 1]) {
-        box(mat.rail, 0.08, 1.1, 0.08, x0 + s * (w / 2 - 0.1), ya, za);
-        const r = new THREE.BoxGeometry(0.08, 0.08, len); r.rotateX(Math.atan2(yb - ya, za - zb));
-        r.translate(x0 + s * (w / 2 - 0.1) + ox, (ya + yb) / 2 + 1.1, (za + zb) / 2 + oz); add(mat.rail, r);
+      const ua = (L * i) / n, ub = (L * (i + 1)) / n, ya = deckY(ua), yb = deckY(ub);
+      seg(mat.bridge, ua, ya - 0.225, ub, yb - 0.225, 0, 0.45, w); // deck slab, top at deckY
+      for (const s of [-1, 1]) { // rails: a post every 4 m, a top rail and a mid rail each side
+        const v = s * (w / 2 - 0.1);
+        seg(mat.rail, ua, ya + 0.55, ua + 0.08, ya + 0.55, v, 1.1, 0.08);
+        seg(mat.rail, ua, ya + 1.1, ub, yb + 1.1, v, 0.08, 0.08);
+        seg(mat.rail, ua, ya + 0.55, ub, yb + 0.55, v, 0.05, 0.05);
       }
     }
-    // the white arch under the span
-    const pts = []; const zs = z0 - 4, ze = z1 + 2, A = 32;
-    for (let i = 0; i <= A; i++) { const t = i / A, z = zs + (ze - zs) * t, deck = y0 + ((y1 - y0) * (z0 - z)) / L; pts.push([z, Math.max(0, deck - 0.5 - (1 - Math.sin(Math.PI * t)) * (deck - 0.6))]); }
-    for (let i = 0; i < A; i++) {
-      const [za, ya] = pts[i], [zb, yb] = pts[i + 1], len = Math.hypot(zb - za, yb - ya), g = new THREE.BoxGeometry(0.9, 0.5, len + 0.05);
-      g.rotateX(-Math.atan2(yb - ya, zb - za)); g.translate(x0 + ox, (ya + yb) / 2 + 0.3, (za + zb) / 2 + oz); add(mat.bridge, g);
+    // the white arch: its east foot where the hill's west flank is about 1.2 m high, its west foot on a footing 1 m
+    // short of the flyover's edge; sin^0.6 lifts it steeply off its feet and runs it just under the deck mid-span
+    const at = (u) => [sx + (u * (ex - sx)) / L, sz + (u * (ez - sz)) / L];
+    let uE = 0; while (uE < L && (hNE(...at(uE)) ?? 0) > 1.2) uE += 0.5;
+    const yE = hNE(...at(uE)) ?? 0, uW = L - 1, A = 28, pts = [];
+    for (let i = 0; i <= A; i++) {
+      const t = i / A, u = uW + (uE - uW) * t, base = yE * t, top = deckY(u) - 0.45 - 0.25;
+      pts.push([u, base + (top - base) * Math.pow(Math.sin(Math.PI * t), 0.6)]);
+    }
+    for (let i = 0; i < A; i++) seg(mat.bridge, pts[i][0], pts[i][1], pts[i + 1][0], pts[i + 1][1], 0, 0.5, 0.9);
+    { const [fx, fz] = at(uW); box(mat.plaza, 1.6, 0.5, 1.6, fx, 0, fz, th); } // the arch's footing
+    // a short piece of the flyover for the bridge to arrive on (the map's Lake Shore Drive bridge copy has no flyover)
+    if (flyoverLanding) {
+      const [x0, x1] = FLY_X, cx = (x0 + x1) / 2, z0 = ez - 9, z1 = ez + 9, gap = w / 2 / Math.cos(th) + 0.2;
+      box(mat.plaza, x1 - x0, 0.9, z1 - z0, cx, FLY_Y - 0.9, ez);
+      box(mat.plaza, 0.9, FLY_Y - 0.9, 0.9, cx, 0, ez); // one column
+      box(mat.rail, 0.08, 1.1, z1 - z0, x0 + 0.1, FLY_Y, ez); // west railing
+      for (const [za, zb] of [[z0, ez - gap], [ez + gap, z1]]) box(mat.rail, 0.08, 1.1, zb - za, x1 - 0.1, FLY_Y, (za + zb) / 2);
     }
   }
   // prairie tufts (instanced) so the wetland reads as tall grass, not a lawn
@@ -336,7 +377,7 @@ export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewW
     for (const s of [-1, 1]) fig(new THREE.CylinderGeometry(0.08, 0.07, 0.95, 6).rotateZ(s * 0.25).translate(s * 0.45, y + 1.85, 0));
   }
 
-  // ---------- seating and lighting (permit 101077431) ----------
+  // ---------- seating (permit 101077431; the 1 m black bollards round the oval lawn were removed 2026-12-17) ----------
   const inst = (geo, m, list, name) => {
     const im = new THREE.InstancedMesh(geo, m, list.length); im.name = name; const o = new THREE.Object3D();
     list.forEach(([x, y, z, ry = 0, s = 1], i) => { o.position.set(x + ox, y, z + oz); o.rotation.set(0, ry, 0); o.scale.setScalar(s); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
@@ -345,9 +386,6 @@ export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewW
   const benchSpots = [[-28, 0.1, 22, 0.2], [-2, 0.1, 18, 0.5], [6, 0.1, -6, 0.35], [-30, 0.1, -20, 1.4], [26, 0.1, 10, 1.6], [34, 0.1, 30, 1.6],
     [33, 0.1, -10, 1.6], [-50 + 12, 0.1, 70, 0.2], [-14, 0.1, 70, 0.2], [24, 0.1, 64, 0.2], [-38, 0.1, -36, 1.57], [-20, 0.1, -38, 0]];
   inst(new THREE.BoxGeometry(2.0, 0.45, 0.6).translate(0, 0.225, 0), mat.deck, benchSpots, "benches");
-  const lights = [];
-  for (let i = 0; i < 26; i++) { const t = i / 26, a = t * Math.PI * 2; lights.push([-6 + Math.cos(a) * 34, 0.1, 12 + Math.sin(a) * 40]); }
-  inst(new THREE.CylinderGeometry(0.1, 0.1, 1.0, 8).translate(0, 0.5, 0), mat.dark, lights.filter(([x, , z]) => Math.abs(hOval(x, z) - 0.12) < 0.01), "bollards");
 
   // ---------- trees (instanced): deciduous shade trees, layered conifers between the pavilions, shrubs on the hills ----------
   /*
@@ -358,9 +396,9 @@ export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewW
    * None stands on a path, the boardwalk, a plaza, a pavilion, the bridge or an open lawn top.
    */
   const TREE_GROUPS = {
-    lakeShoreDriveBed: { kind: "shade", at: [[-44.5, -35], [-43, -25], [-45, -15], [-43, -5], [-44.5, 4]] },
+    lakeShoreDriveBed: { kind: "shade", at: [[-43, -25], [-45, -15], [-43, -5], [-44.5, 4]] },
     northBed: { kind: "shade", at: [[-41, -51.5], [-32, -53], [-23, -51.5], [-14, -53], [-5, -51.5], [4, -53], [28, -51.5], [33.5, -51]] },
-    bigHillFlanks: { kind: "shade", at: [[-1.5, -31.7], [29.5, -20.3], [25, -32.3]] },
+    bigHillFlanks: { kind: "shade", at: [[-3, -22], [29.5, -20.3], [25, -32.3]] },
     lakePromenade: { kind: "shade", at: [[35, -40], [36, -6], [36.5, 9], [37.5, 50]] },
     riverPromenade: { kind: "shade", at: [[-16, 72], [32, 61]] },
     statuePlazaFrame: { kind: "shade", at: [[-21, 52], [-20, 64], [-44, 15], [-34, 17]] },
@@ -431,6 +469,8 @@ export function buildDusablePark({ THREE, origin = DUSABLE_PARK_CENTRE, previewW
   for (let i = 0; i < 70; i++) { // shrubs on the north-east hill's flanks and along the north bed
     const a = rand() * Math.PI * 2, r = 0.45 + rand() * 0.5, x = 14 + Math.cos(a) * 22 * r, z = -26 + Math.sin(a) * 15 * r;
     if (Math.abs(x - 12) < 4.5 && z > -28 && z < -8) continue; // keep the steps clear
+    { const [sx, sz] = BRIDGE_S, [ex, ez] = BRIDGE_E, dx = ex - sx, dz = ez - sz, t = Math.max(0, Math.min(1, ((x - sx) * dx + (z - sz) * dz) / (dx * dx + dz * dz)));
+      if (Math.hypot(x - sx - t * dx, z - sz - t * dz) < 3.2) continue; } // and the bridge deck, which runs just above the hill
     shrubs.push([x, hNE(x, z) - 0.2, z, rand() * 6, 0.9 + rand() * 0.8]);
   }
   for (let x = -44; x < 30; x += 4) shrubs.push([x + rand() * 2, 0.1, -52 + rand() * 3, rand() * 6, 0.9 + rand() * 0.5]);

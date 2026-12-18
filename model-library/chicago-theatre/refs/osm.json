@@ -1,0 +1,713 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-18T01:57:34Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 108240979,
+  "bounds": {
+    "minlat": 41.8846076,
+    "minlon": -87.6272027,
+    "maxlat": 41.8850729,
+    "maxlon": -87.6264657
+  },
+  "geometry": [
+    { "lat": 41.8846119, "lon": -87.6264667 },
+    { "lat": 41.8846117, "lon": -87.6265018 },
+    { "lat": 41.8846113, "lon": -87.6265662 },
+    { "lat": 41.8846104, "lon": -87.6266976 },
+    { "lat": 41.8846100, "lon": -87.6267653 },
+    { "lat": 41.8846096, "lon": -87.6268284 },
+    { "lat": 41.8846091, "lon": -87.6268981 },
+    { "lat": 41.8846087, "lon": -87.6269670 },
+    { "lat": 41.8846081, "lon": -87.6270648 },
+    { "lat": 41.8846079, "lon": -87.6271273 },
+    { "lat": 41.8846078, "lon": -87.6271495 },
+    { "lat": 41.8846076, "lon": -87.6272016 },
+    { "lat": 41.8847529, "lon": -87.6272027 },
+    { "lat": 41.8850528, "lon": -87.6272023 },
+    { "lat": 41.8850674, "lon": -87.6272023 },
+    { "lat": 41.8850683, "lon": -87.6270857 },
+    { "lat": 41.8850729, "lon": -87.6264657 },
+    { "lat": 41.8850570, "lon": -87.6264658 },
+    { "lat": 41.8849865, "lon": -87.6264661 },
+    { "lat": 41.8848862, "lon": -87.6264670 },
+    { "lat": 41.8848632, "lon": -87.6264670 },
+    { "lat": 41.8848122, "lon": -87.6264671 },
+    { "lat": 41.8847950, "lon": -87.6264671 },
+    { "lat": 41.8847491, "lon": -87.6264657 },
+    { "lat": 41.8846969, "lon": -87.6264661 },
+    { "lat": 41.8846298, "lon": -87.6264666 },
+    { "lat": 41.8846119, "lon": -87.6264667 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "20-32",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "East Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "amenity": "parking",
+    "building": "garage",
+    "building:levels": "11",
+    "chicago:building_id": "353759",
+    "name": "Wabash-Randolph Parking Garage",
+    "operator": "InterPark",
+    "parking": "multi-storey"
+  }
+},
+{
+  "type": "way",
+  "id": 124865486,
+  "bounds": {
+    "minlat": 41.8858715,
+    "minlon": -87.6272340,
+    "maxlat": 41.8862555,
+    "maxlon": -87.6264940
+  },
+  "geometry": [
+    { "lat": 41.8862520, "lon": -87.6272340 },
+    { "lat": 41.8862522, "lon": -87.6270252 },
+    { "lat": 41.8862555, "lon": -87.6264982 },
+    { "lat": 41.8861526, "lon": -87.6264970 },
+    { "lat": 41.8858760, "lon": -87.6264940 },
+    { "lat": 41.8858743, "lon": -87.6267717 },
+    { "lat": 41.8858738, "lon": -87.6268626 },
+    { "lat": 41.8858732, "lon": -87.6269554 },
+    { "lat": 41.8858715, "lon": -87.6272313 },
+    { "lat": 41.8858845, "lon": -87.6272314 },
+    { "lat": 41.8859776, "lon": -87.6272320 },
+    { "lat": 41.8862520, "lon": -87.6272340 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "30",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "East Lake Street",
+    "addr:street:name": "Lake",
+    "addr:street:prefix": "East",
+    "addr:street:type": "Street",
+    "building": "college",
+    "building:levels": "10",
+    "name": "Harold Washington College"
+  }
+},
+{
+  "type": "way",
+  "id": 124873919,
+  "bounds": {
+    "minlat": 41.8851816,
+    "minlon": -87.6277184,
+    "maxlat": 41.8856477,
+    "maxlon": -87.6268894
+  },
+  "geometry": [
+    { "lat": 41.8856477, "lon": -87.6269016 },
+    { "lat": 41.8851816, "lon": -87.6268894 },
+    { "lat": 41.8851822, "lon": -87.6269938 },
+    { "lat": 41.8851847, "lon": -87.6273938 },
+    { "lat": 41.8851850, "lon": -87.6274449 },
+    { "lat": 41.8851846, "lon": -87.6274977 },
+    { "lat": 41.8851858, "lon": -87.6277181 },
+    { "lat": 41.8852667, "lon": -87.6277182 },
+    { "lat": 41.8853475, "lon": -87.6277184 },
+    { "lat": 41.8853480, "lon": -87.6274756 },
+    { "lat": 41.8856455, "lon": -87.6274823 },
+    { "lat": 41.8856457, "lon": -87.6274324 },
+    { "lat": 41.8856459, "lon": -87.6273902 },
+    { "lat": 41.8856477, "lon": -87.6269016 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "175",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "amenity": "theatre",
+    "building": "commercial",
+    "building:levels": "6",
+    "chicago:building_id": "814343",
+    "ele": "182",
+    "gnis:feature_id": "1826013",
+    "heritage": "yes",
+    "historic": "building",
+    "image": "https://commons.wikimedia.org/wiki/File:Chicago_Theatre_blend.jpg",
+    "name": "Chicago Theatre",
+    "name:en": "Chicago Theatre",
+    "old_name": "Balaban and Katz Chicago Theatre",
+    "ref:nrhp": "79000822",
+    "source": "USGS Geonames",
+    "start_date": "1921-10-26",
+    "website": "https://www.thechicagotheatre.com",
+    "wikidata": "Q642866",
+    "wikipedia": "en:Chicago Theatre"
+  }
+},
+{
+  "type": "way",
+  "id": 124873930,
+  "bounds": {
+    "minlat": 41.8853475,
+    "minlon": -87.6277202,
+    "maxlat": 41.8856455,
+    "maxlon": -87.6274756
+  },
+  "geometry": [
+    { "lat": 41.8856455, "lon": -87.6274823 },
+    { "lat": 41.8853480, "lon": -87.6274756 },
+    { "lat": 41.8853475, "lon": -87.6277184 },
+    { "lat": 41.8853879, "lon": -87.6277185 },
+    { "lat": 41.8854283, "lon": -87.6277187 },
+    { "lat": 41.8854529, "lon": -87.6277188 },
+    { "lat": 41.8856109, "lon": -87.6277201 },
+    { "lat": 41.8856259, "lon": -87.6277199 },
+    { "lat": 41.8856438, "lon": -87.6277202 },
+    { "lat": 41.8856455, "lon": -87.6274823 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "177-191",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "commercial",
+    "chicago:building_id": "353183",
+    "ele": "182",
+    "gnis:feature_id": "1832584",
+    "heritage": "yes",
+    "name": "Page Brothers Building",
+    "ref:nrhp": "75000649",
+    "source": "USGS Geonames",
+    "wikidata": "Q7124227",
+    "wikipedia": "en:Page Brothers Building"
+  }
+},
+{
+  "type": "way",
+  "id": 124873943,
+  "bounds": {
+    "minlat": 41.8846108,
+    "minlon": -87.6277100,
+    "maxlat": 41.8850700,
+    "maxlon": -87.6272978
+  },
+  "geometry": [
+    { "lat": 41.8850651, "lon": -87.6277100 },
+    { "lat": 41.8850670, "lon": -87.6275593 },
+    { "lat": 41.8850700, "lon": -87.6273077 },
+    { "lat": 41.8850111, "lon": -87.6273065 },
+    { "lat": 41.8849138, "lon": -87.6273043 },
+    { "lat": 41.8846157, "lon": -87.6272978 },
+    { "lat": 41.8846142, "lon": -87.6274188 },
+    { "lat": 41.8846126, "lon": -87.6275573 },
+    { "lat": 41.8846114, "lon": -87.6276499 },
+    { "lat": 41.8846108, "lon": -87.6277001 },
+    { "lat": 41.8850651, "lon": -87.6277100 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "8",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "East Randolph Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "architect": "Booth Hansen",
+    "building": "apartments",
+    "chicago:building_id": "844182",
+    "name": "Joffrey Tower",
+    "start_date": "2008",
+    "wikidata": "Q931979",
+    "wikipedia": "en:Joffrey Tower"
+  }
+},
+{
+  "type": "way",
+  "id": 144846550,
+  "bounds": {
+    "minlat": 41.8859764,
+    "minlon": -87.6275011,
+    "maxlat": 41.8862520,
+    "maxlon": -87.6272320
+  },
+  "geometry": [
+    { "lat": 41.8862520, "lon": -87.6272340 },
+    { "lat": 41.8862517, "lon": -87.6272861 },
+    { "lat": 41.8862515, "lon": -87.6273471 },
+    { "lat": 41.8862512, "lon": -87.6274241 },
+    { "lat": 41.8862509, "lon": -87.6275011 },
+    { "lat": 41.8859764, "lon": -87.6274991 },
+    { "lat": 41.8859770, "lon": -87.6273598 },
+    { "lat": 41.8859776, "lon": -87.6272320 },
+    { "lat": 41.8862520, "lon": -87.6272340 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "10",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "East Lake Street",
+    "building": "power_substation",
+    "name": "CTA East Lake Substation",
+    "operator": "Chicago Transit Authority",
+    "source": "http://www.chicagorailfan.com/ctasscta.html;survey"
+  }
+},
+{
+  "type": "way",
+  "id": 144846552,
+  "bounds": {
+    "minlat": 41.8858688,
+    "minlon": -87.6287864,
+    "maxlat": 41.8867232,
+    "maxlon": -87.6281907
+  },
+  "geometry": [
+    { "lat": 41.8866481, "lon": -87.6282132 },
+    { "lat": 41.8866715, "lon": -87.6282199 },
+    { "lat": 41.8866819, "lon": -87.6282277 },
+    { "lat": 41.8866923, "lon": -87.6282356 },
+    { "lat": 41.8867088, "lon": -87.6282589 },
+    { "lat": 41.8867194, "lon": -87.6282876 },
+    { "lat": 41.8867232, "lon": -87.6283193 },
+    { "lat": 41.8867197, "lon": -87.6283518 },
+    { "lat": 41.8867091, "lon": -87.6283814 },
+    { "lat": 41.8866924, "lon": -87.6284053 },
+    { "lat": 41.8866710, "lon": -87.6284213 },
+    { "lat": 41.8866470, "lon": -87.6284279 },
+    { "lat": 41.8866286, "lon": -87.6284284 },
+    { "lat": 41.8866102, "lon": -87.6284290 },
+    { "lat": 41.8866099, "lon": -87.6284397 },
+    { "lat": 41.8866088, "lon": -87.6284838 },
+    { "lat": 41.8866076, "lon": -87.6285296 },
+    { "lat": 41.8865820, "lon": -87.6285295 },
+    { "lat": 41.8865812, "lon": -87.6285816 },
+    { "lat": 41.8865804, "lon": -87.6286310 },
+    { "lat": 41.8865536, "lon": -87.6286312 },
+    { "lat": 41.8865293, "lon": -87.6286315 },
+    { "lat": 41.8865288, "lon": -87.6286652 },
+    { "lat": 41.8865281, "lon": -87.6287130 },
+    { "lat": 41.8865271, "lon": -87.6287864 },
+    { "lat": 41.8863257, "lon": -87.6287831 },
+    { "lat": 41.8861031, "lon": -87.6287794 },
+    { "lat": 41.8859591, "lon": -87.6287769 },
+    { "lat": 41.8858688, "lon": -87.6287758 },
+    { "lat": 41.8858694, "lon": -87.6286909 },
+    { "lat": 41.8858702, "lon": -87.6285946 },
+    { "lat": 41.8858710, "lon": -87.6284982 },
+    { "lat": 41.8858708, "lon": -87.6284159 },
+    { "lat": 41.8858798, "lon": -87.6284152 },
+    { "lat": 41.8858818, "lon": -87.6281907 },
+    { "lat": 41.8859355, "lon": -87.6281939 },
+    { "lat": 41.8859998, "lon": -87.6281948 },
+    { "lat": 41.8860812, "lon": -87.6281962 },
+    { "lat": 41.8864644, "lon": -87.6282094 },
+    { "lat": 41.8865024, "lon": -87.6282102 },
+    { "lat": 41.8865219, "lon": -87.6282106 },
+    { "lat": 41.8865401, "lon": -87.6282109 },
+    { "lat": 41.8866481, "lon": -87.6282132 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "West Wacker Drive",
+    "addr:street:name": "Wacker",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Drive",
+    "brand": "Renaissance",
+    "brand:wikidata": "Q2143252",
+    "building": "hotel",
+    "building:levels": "27",
+    "chicago:building_id": "814268",
+    "designation": "1 West Wacker Drive, Chilcago, IL 60601",
+    "name": "Renaissance Chicago Downtown Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 144846553,
+  "bounds": {
+    "minlat": 41.8858711,
+    "minlon": -87.6277458,
+    "maxlat": 41.8862509,
+    "maxlon": -87.6274985
+  },
+  "geometry": [
+    { "lat": 41.8862481, "lon": -87.6277458 },
+    { "lat": 41.8862497, "lon": -87.6275910 },
+    { "lat": 41.8862509, "lon": -87.6275011 },
+    { "lat": 41.8859764, "lon": -87.6274991 },
+    { "lat": 41.8859122, "lon": -87.6274988 },
+    { "lat": 41.8858855, "lon": -87.6274986 },
+    { "lat": 41.8858846, "lon": -87.6274986 },
+    { "lat": 41.8858818, "lon": -87.6274985 },
+    { "lat": 41.8858752, "lon": -87.6274985 },
+    { "lat": 41.8858739, "lon": -87.6275743 },
+    { "lat": 41.8858711, "lon": -87.6277349 },
+    { "lat": 41.8859163, "lon": -87.6277362 },
+    { "lat": 41.8859495, "lon": -87.6277372 },
+    { "lat": 41.8859827, "lon": -87.6277381 },
+    { "lat": 41.8862161, "lon": -87.6277448 },
+    { "lat": 41.8862481, "lon": -87.6277458 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "201",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "building": "hotel",
+    "building:levels": "26",
+    "height": "91 m",
+    "name": "The Wit Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 145208573,
+  "bounds": {
+    "minlat": 41.8851555,
+    "minlon": -87.6287782,
+    "maxlat": 41.8856511,
+    "maxlon": -87.6281654
+  },
+  "geometry": [
+    { "lat": 41.8856403, "lon": -87.6287782 },
+    { "lat": 41.8856485, "lon": -87.6287781 },
+    { "lat": 41.8856487, "lon": -87.6287265 },
+    { "lat": 41.8856491, "lon": -87.6286403 },
+    { "lat": 41.8856499, "lon": -87.6284461 },
+    { "lat": 41.8856511, "lon": -87.6281733 },
+    { "lat": 41.8856220, "lon": -87.6281728 },
+    { "lat": 41.8856019, "lon": -87.6281712 },
+    { "lat": 41.8855278, "lon": -87.6281706 },
+    { "lat": 41.8855071, "lon": -87.6281693 },
+    { "lat": 41.8851617, "lon": -87.6281655 },
+    { "lat": 41.8851573, "lon": -87.6281654 },
+    { "lat": 41.8851555, "lon": -87.6284249 },
+    { "lat": 41.8854772, "lon": -87.6284290 },
+    { "lat": 41.8854772, "lon": -87.6287757 },
+    { "lat": 41.8856403, "lon": -87.6287782 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "190",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "amenity": "studio",
+    "building": "office",
+    "building:levels": "13",
+    "chicago:building_id": "353189",
+    "name": "ABC Building",
+    "old_name": "State-Lake Building",
+    "studio": "television",
+    "wikidata": "Q3050972",
+    "wikipedia": "en:WLS-TV"
+  }
+},
+{
+  "type": "way",
+  "id": 145208574,
+  "bounds": {
+    "minlat": 41.8846066,
+    "minlon": -87.6286069,
+    "maxlat": 41.8849092,
+    "maxlon": -87.6281498
+  },
+  "geometry": [
+    { "lat": 41.8848077, "lon": -87.6286069 },
+    { "lat": 41.8848081, "lon": -87.6284498 },
+    { "lat": 41.8848836, "lon": -87.6284495 },
+    { "lat": 41.8848828, "lon": -87.6282655 },
+    { "lat": 41.8849063, "lon": -87.6282656 },
+    { "lat": 41.8849092, "lon": -87.6281520 },
+    { "lat": 41.8848815, "lon": -87.6281519 },
+    { "lat": 41.8846364, "lon": -87.6281512 },
+    { "lat": 41.8846095, "lon": -87.6281498 },
+    { "lat": 41.8846090, "lon": -87.6281801 },
+    { "lat": 41.8846068, "lon": -87.6284229 },
+    { "lat": 41.8846066, "lon": -87.6284436 },
+    { "lat": 41.8846817, "lon": -87.6284446 },
+    { "lat": 41.8846815, "lon": -87.6284577 },
+    { "lat": 41.8846813, "lon": -87.6284709 },
+    { "lat": 41.8846795, "lon": -87.6286018 },
+    { "lat": 41.8847509, "lon": -87.6286031 },
+    { "lat": 41.8848077, "lon": -87.6286069 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "150",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "dormitory",
+    "building:levels": "17",
+    "chicago:building_id": "874125",
+    "name": "Art Institute Dormitory"
+  }
+},
+{
+  "type": "way",
+  "id": 145208576,
+  "bounds": {
+    "minlat": 41.8848828,
+    "minlon": -87.6284656,
+    "maxlat": 41.8851035,
+    "maxlon": -87.6281520
+  },
+  "geometry": [
+    { "lat": 41.8848836, "lon": -87.6284495 },
+    { "lat": 41.8848836, "lon": -87.6284630 },
+    { "lat": 41.8849758, "lon": -87.6284656 },
+    { "lat": 41.8849775, "lon": -87.6284201 },
+    { "lat": 41.8851035, "lon": -87.6284221 },
+    { "lat": 41.8851033, "lon": -87.6281554 },
+    { "lat": 41.8850463, "lon": -87.6281544 },
+    { "lat": 41.8849589, "lon": -87.6281529 },
+    { "lat": 41.8849092, "lon": -87.6281520 },
+    { "lat": 41.8849063, "lon": -87.6282656 },
+    { "lat": 41.8848828, "lon": -87.6282655 },
+    { "lat": 41.8848836, "lon": -87.6284495 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "162",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "residential",
+    "building:levels": "16",
+    "chicago:building_id": "814392",
+    "name": "Butler Building"
+  }
+},
+{
+  "type": "way",
+  "id": 147397536,
+  "bounds": {
+    "minlat": 41.8851816,
+    "minlon": -87.6269016,
+    "maxlat": 41.8856558,
+    "maxlon": -87.6264621
+  },
+  "geometry": [
+    { "lat": 41.8856477, "lon": -87.6269016 },
+    { "lat": 41.8856542, "lon": -87.6269014 },
+    { "lat": 41.8856546, "lon": -87.6268104 },
+    { "lat": 41.8856551, "lon": -87.6267584 },
+    { "lat": 41.8856552, "lon": -87.6267065 },
+    { "lat": 41.8856551, "lon": -87.6266531 },
+    { "lat": 41.8856557, "lon": -87.6265092 },
+    { "lat": 41.8856558, "lon": -87.6264754 },
+    { "lat": 41.8855066, "lon": -87.6264712 },
+    { "lat": 41.8854481, "lon": -87.6264696 },
+    { "lat": 41.8853936, "lon": -87.6264680 },
+    { "lat": 41.8853363, "lon": -87.6264673 },
+    { "lat": 41.8852813, "lon": -87.6264650 },
+    { "lat": 41.8852187, "lon": -87.6264631 },
+    { "lat": 41.8851826, "lon": -87.6264621 },
+    { "lat": 41.8851817, "lon": -87.6268417 },
+    { "lat": 41.8851816, "lon": -87.6268894 },
+    { "lat": 41.8856477, "lon": -87.6269016 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "180",
+    "addr:postcode": "60601",
+    "addr:state": "IL",
+    "addr:street": "North Wabash Avenue",
+    "addr:street:name": "Wabash",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "office",
+    "building:levels": "8",
+    "chicago:building_id": "814342"
+  }
+},
+{
+  "type": "way",
+  "id": 1176482809,
+  "bounds": {
+    "minlat": 41.8853947,
+    "minlon": -87.6281089,
+    "maxlat": 41.8854682,
+    "maxlon": -87.6280807
+  },
+  "geometry": [
+    { "lat": 41.8854677, "lon": -87.6281089 },
+    { "lat": 41.8854680, "lon": -87.6280954 },
+    { "lat": 41.8854682, "lon": -87.6280829 },
+    { "lat": 41.8853951, "lon": -87.6280807 },
+    { "lat": 41.8853949, "lon": -87.6280937 },
+    { "lat": 41.8853947, "lon": -87.6281068 },
+    { "lat": 41.8854677, "lon": -87.6281089 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1176843042,
+  "bounds": {
+    "minlat": 41.8856455,
+    "minlon": -87.6274827,
+    "maxlat": 41.8856920,
+    "maxlon": -87.6273902
+  },
+  "geometry": [
+    { "lat": 41.8856455, "lon": -87.6274823 },
+    { "lat": 41.8856916, "lon": -87.6274827 },
+    { "lat": 41.8856920, "lon": -87.6273906 },
+    { "lat": 41.8856459, "lon": -87.6273902 },
+    { "lat": 41.8856457, "lon": -87.6274324 },
+    { "lat": 41.8856455, "lon": -87.6274823 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1176843044,
+  "bounds": {
+    "minlat": 41.8849626,
+    "minlon": -87.6278073,
+    "maxlat": 41.8850323,
+    "maxlon": -87.6277817
+  },
+  "geometry": [
+    { "lat": 41.8849632, "lon": -87.6278073 },
+    { "lat": 41.8849626, "lon": -87.6277945 },
+    { "lat": 41.8849632, "lon": -87.6277821 },
+    { "lat": 41.8850322, "lon": -87.6277817 },
+    { "lat": 41.8850322, "lon": -87.6277945 },
+    { "lat": 41.8850323, "lon": -87.6278069 },
+    { "lat": 41.8849632, "lon": -87.6278073 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1176843051,
+  "bounds": {
+    "minlat": 41.8851857,
+    "minlon": -87.6278145,
+    "maxlat": 41.8853475,
+    "maxlon": -87.6277181
+  },
+  "geometry": [
+    { "lat": 41.8853474, "lon": -87.6278145 },
+    { "lat": 41.8851857, "lon": -87.6278142 },
+    { "lat": 41.8851858, "lon": -87.6277181 },
+    { "lat": 41.8852667, "lon": -87.6277182 },
+    { "lat": 41.8853475, "lon": -87.6277184 },
+    { "lat": 41.8853474, "lon": -87.6278145 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1176843052,
+  "bounds": {
+    "minlat": 41.8851706,
+    "minlon": -87.6274977,
+    "maxlat": 41.8851850,
+    "maxlon": -87.6273932
+  },
+  "geometry": [
+    { "lat": 41.8851846, "lon": -87.6274977 },
+    { "lat": 41.8851711, "lon": -87.6274977 },
+    { "lat": 41.8851706, "lon": -87.6273932 },
+    { "lat": 41.8851847, "lon": -87.6273938 },
+    { "lat": 41.8851850, "lon": -87.6274449 },
+    { "lat": 41.8851846, "lon": -87.6274977 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1177936132,
+  "bounds": {
+    "minlat": 41.8858434,
+    "minlon": -87.6269554,
+    "maxlat": 41.8858743,
+    "maxlon": -87.6267717
+  },
+  "geometry": [
+    { "lat": 41.8858732, "lon": -87.6269554 },
+    { "lat": 41.8858439, "lon": -87.6269541 },
+    { "lat": 41.8858434, "lon": -87.6267717 },
+    { "lat": 41.8858743, "lon": -87.6267717 },
+    { "lat": 41.8858738, "lon": -87.6268626 },
+    { "lat": 41.8858732, "lon": -87.6269554 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1177936133,
+  "bounds": {
+    "minlat": 41.8859163,
+    "minlon": -87.6277963,
+    "maxlat": 41.8860176,
+    "maxlon": -87.6277362
+  },
+  "geometry": [
+    { "lat": 41.8859827, "lon": -87.6277381 },
+    { "lat": 41.8860176, "lon": -87.6277963 },
+    { "lat": 41.8859382, "lon": -87.6277949 },
+    { "lat": 41.8859163, "lon": -87.6277362 },
+    { "lat": 41.8859495, "lon": -87.6277372 },
+    { "lat": 41.8859827, "lon": -87.6277381 }
+  ],
+  "tags": {
+    "building": "roof",
+    "layer": "1"
+  }
+}
+
+  ]
+}
+
