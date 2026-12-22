@@ -226,6 +226,9 @@ different from the Mac:
   - Clean, square model edges.
   - Run the check with `--devmap`.
   - Matte glass and metal (roughness ≥ 0.5, metalness ≤ 0.2), or MapLibre shows white streaks.
+  - Ground below its surroundings shows on the map: its flat ground doesn't hide what's under y = 0 (tested with the ore walls,
+    3 m down, 2026-12-21). Draw it at its real depth, with level ground round it.
+  - Plants drawn as crossed cards read as crosses from above. Give them a top, or enough blades to look full from there.
   - No surface parking lots: a builder option that's on by default, which the map turns off. Baked meshes can't be
     hidden by name.
   - Export the centre, a bbox, and a footprints function for `replaces`.
