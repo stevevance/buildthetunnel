@@ -129,8 +129,8 @@ export function buildStateLakeStation({ THREE, origin = STATE_LAKE_STATION_CENTR
     if (m4) g.applyMatrix4(m4);
     if (!g.attributes.normal) g.computeVertexNormals();
     const s = S[k], uv = g.attributes.uv;
-    s.p.push(...g.attributes.position.array); s.n.push(...g.attributes.normal.array);
-    if (uv) s.u.push(...uv.array); else for (let i = 0; i < g.attributes.position.count; i++) s.u.push(0, 0);
+    for (const v of g.attributes.position.array) s.p.push(v); for (const v of g.attributes.normal.array) s.n.push(v);
+    if (uv) for (const v of uv.array) s.u.push(v); else for (let i = 0; i < g.attributes.position.count; i++) s.u.push(0, 0);
   };
   const box = (k, x0, x1, y0, y1, z0, z1) => {
     const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0);
