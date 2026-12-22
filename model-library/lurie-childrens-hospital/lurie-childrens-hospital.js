@@ -63,10 +63,11 @@ export function buildLurieChildrensHospital({ THREE, origin } = {}) {
   /* ---- materials: one per look ---- */
   const std = (name, color, extra = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...extra }); m.name = name; return m; };
   const M = {
-    precast: std("precast", 0xffffff, { vertexColors: true }),
-    joint: std("precast joint", 0x9d978a),
+    precast: std("precast", 0xffffff, { vertexColors: true, emissive: 0x7d7a71 })   /* (a faint glow: the Chicago Ave side is in the map light's shade) */,
+    joint: std("precast joint", 0xaaa498),
     reveal: std("window reveal", 0x9a8f7c),
-    glass: std("glass", 0xffffff, { roughness: 0.55, metalness: 0.05, emissive: 0x16262b }),
+    glass: std("glass", 0xffffff, { roughness: 0.55, metalness: 0.05, emissive: 0x3d626d }),
+    glassCalm: std("glass, dark and gray", 0xffffff, { roughness: 0.55, metalness: 0.05, emissive: 0x1a2428 }),   // (no bright glow)
     mullion: std("window mullion", 0xc9ced0),
     blind: std("blind", 0xb9cdca),
     grayBar: std("gray panel bars", 0xc3c6ca),
@@ -159,8 +160,8 @@ export function buildLurieChildrensHospital({ THREE, origin } = {}) {
   const mix = (a, b, t) => { const p = new THREE.Color(a), q = new THREE.Color(b); return p.lerp(q, t).getHex(); };
   const precastTint = () => mix(0xf8f5ee, 0xebe6dc, rnd());
   /* Window glass: blue-green, a little lighter with height, with the odd pale or deep pane. */
-  const windowTint = (h) => { const r = rnd(), t = 0.25 + 0.3 * h / 120 + (rnd() - 0.5) * 0.3; return r > 0.93 ? mix(0xa6cdd5, 0xbcdce1, rnd()) : mix(0x4f7b84, 0x9cc4cd, Math.max(0, Math.min(1, t))); };
-  const curtainTint = (h, spandrel) => mix(spandrel ? 0x548a93 : 0x62989f, spandrel ? 0x7fb0ba : 0xa0cad3, Math.max(0, Math.min(1, h / 150 + (rnd() - 0.35) * 0.55)));
+  const windowTint = (h) => { const r = rnd(), t = 0.25 + 0.3 * h / 120 + (rnd() - 0.5) * 0.3; return r > 0.93 ? mix(0xa6cdd5, 0xbcdce1, rnd()) : mix(0x5b8a94, 0xaad2db, Math.max(0, Math.min(1, t))); };
+  const curtainTint = (h, spandrel) => mix(spandrel ? 0x5f98a2 : 0x6ea7b0, spandrel ? 0x8dc0ca : 0xaed7df, Math.max(0, Math.min(1, h / 150 + (rnd() - 0.35) * 0.55)));
   const darkTint = () => mix(0x283137, 0x343f46, rnd());
 
   const DEPTH = 0.9, BAR = 1.15;    // window recess, and the width of the precast bars
@@ -206,7 +207,7 @@ export function buildLurieChildrensHospital({ THREE, origin } = {}) {
         if (covered.has(`${c},${rows - 1 - r}`)) continue;
         const lo = levels[r] + BAR, hi = levels[r + 1], isDark = rows - 1 - r < dark, h = hi - lo;
         f.plane("reveal", M.reveal, a, b, lo, hi, -0.8);
-        f.plane("glass", M.glass, a + 0.16, b - 0.16, lo + 0.1, hi - 0.16, -0.74, isDark ? darkTint() : windowTint(lo));
+        f.plane(isDark ? "glass-calm" : "glass", isDark ? M.glassCalm : M.glass, a + 0.16, b - 0.16, lo + 0.1, hi - 0.16, -0.74, isDark ? darkTint() : windowTint(lo));
         const m = side > 0 ? b - 0.16 - (b - a) * 0.3 : a + 0.16 + (b - a) * 0.3;
         f.bar("mullion", M.mullion, m - 0.05, m + 0.05, lo + 0.1, hi - 0.16, -0.735, -0.66);
         f.bar("mullion", M.mullion, a + 0.16, b - 0.16, lo + h * 0.7, lo + h * 0.7 + 0.06, -0.735, -0.68);
@@ -220,7 +221,7 @@ export function buildLurieChildrensHospital({ THREE, origin } = {}) {
       const a = u0 + c * pitch + BAR, b = u0 + (c + 2) * pitch, lo = levels[rows - r - 2] + BAR, hi = levels[rows - r];
       f.plane("reveal", M.reveal, a, b, lo, hi, -0.6);
       const pw = (b - a) / 4, ph = (hi - lo) / 4;
-      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) f.plane("glass", M.glass, a + i * pw + 0.03, a + (i + 1) * pw - 0.03, lo + j * ph + 0.03, lo + (j + 1) * ph - 0.03, -0.5, mix(0x737a86, 0x959aa3, rnd()));
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) f.plane("glass-calm", M.glassCalm, a + i * pw + 0.03, a + (i + 1) * pw - 0.03, lo + j * ph + 0.03, lo + (j + 1) * ph - 0.03, -0.5, mix(0x737a86, 0x959aa3, rnd()));
       for (let i = 0; i <= 4; i++) f.bar("grayBar", M.grayBar, a + i * pw - (i ? i === 4 ? 0.1 : 0.05 : 0), a + i * pw + (i === 4 ? 0 : i ? 0.05 : 0.1), lo, hi, -0.6, i === 2 ? -0.34 : -0.42);
       for (let j = 0; j <= 4; j++) f.bar("grayBar", M.grayBar, a, b, lo + j * ph - (j ? j === 4 ? 0.1 : 0.05 : 0), lo + j * ph + (j === 4 ? 0 : j ? 0.05 : 0.1), -0.6, j === 2 ? -0.36 : -0.44);
     }
@@ -231,7 +232,8 @@ export function buildLurieChildrensHospital({ THREE, origin } = {}) {
     const n = Math.max(1, Math.round((u1 - u0) / 1.55)), w = (u1 - u0) / n, m = Math.max(1, Math.round((h1 - h0) / row)), rh = (h1 - h0) / m;
     for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) {
       const c = look === "dark" ? darkTint() : look === "screen" ? mix(0x58757f, 0x6f8e98, rnd()) : look === "metal" ? mix(0x7b8388, 0x868e92, rnd()) : curtainTint(h0 + j * rh, j % 2 === 0);
-      f.plane("glass", M.glass, u0 + i * w, u0 + (i + 1) * w, h0 + j * rh, h0 + (j + 1) * rh, d, c);
+      const calm = look === "dark" || look === "screen" || look === "metal";
+      f.plane(calm ? "glass-calm" : "glass", calm ? M.glassCalm : M.glass, u0 + i * w, u0 + (i + 1) * w, h0 + j * rh, h0 + (j + 1) * rh, d, c);
     }
     const k = n * 2, s = (u1 - u0) / k, mat = look === "glass" ? M.fin : M.finDark;
     for (let i = 0; i <= k; i++) { const u = Math.min(u1 - 0.03, Math.max(u0 + 0.03, u0 + i * s)); f.bar(look === "glass" ? "fin" : "finDark", mat, u - 0.03, u + 0.03, h0, h1, d + 0.01, d + out); }

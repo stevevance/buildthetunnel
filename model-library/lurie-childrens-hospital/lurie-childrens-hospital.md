@@ -111,3 +111,5 @@ Two hospital names and logo at the base, the research institute's name, the hand
 | `private/architects/ad-*.jpg` | Nick Merrick, Hedrich Blessing, and the architects' plans, on ArchDaily (909319); private | Northeast view, plans, stacking diagram, sky garden plan |
 
 City street centerlines and permits were read from Chicago Cityscape's copies because the City's data portal did not answer. News and trade pages were used only through search summaries for facts.
+
+**2026-12-22:** brightened at the user's request (whiter precast, lighter glass, a faint glow on both), because the Chicago Ave front is in the map light's shade.
