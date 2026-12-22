@@ -51,7 +51,7 @@
  *   --query q     added to the page's address (index.html?size=...&web&q), e.g. --query walkthrough for the
  *                 Division/Orleans walkthrough's people
  *
- * Exits 1 when it finds anything, 0 when the scene is clean.
+ * Exits 1 when it finds anything, 0 when the scene is clean, 2 when it couldn't check (a model that didn't load, say).
  */
 import fs from "node:fs";
 import http from "node:http";
@@ -97,6 +97,9 @@ try {
   log("scene-lint: building the scene ...");
   await page.waitForFunction(() => !!window.__cabRide, { timeout: 300000, polling: 1000 });
   log(`scene-lint: built in ${((Date.now() - T0) / 1000).toFixed(0)} s; checking ...`);
+  // A model asked for with --query devmap-models=... that didn't load would leave nothing to find: not a pass
+  const failed = await page.evaluate(() => window.__cabRide.devmapFailed || []);
+  if (failed.length) throw new Error(`these models didn't load, so nothing was checked:\n  ${failed.join("\n  ")}`);
   const result = await page.evaluate(lint, opts);
   const issues = result.issues;
   if (SHOTS) {
@@ -111,6 +114,7 @@ try {
   if (JSON_OUT) console.log(JSON.stringify({ seconds: +secs.toFixed(0), stats: result.stats, issues }, null, 1));
   else report(issues, result.stats, secs);
   code = issues.length ? 1 : 0;
+} catch (e) { console.error(`scene-lint: ${e.message}`); code = 2;
 } finally { await browser.close(); server.close(); }
 process.exit(code);
 
