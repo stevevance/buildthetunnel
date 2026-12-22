@@ -36,31 +36,33 @@ The coordinator picks a tier before launching. Budgets are caps, not targets.
   `high` only for a model whose `medium` run fell short, and log it.
 - **Above L needs Steven's OK.** A limit Steven gives for a particular model overrides the tier.
 
-## Splitting a model into jobs
+## One agent per model
 
-Small jobs do better than one long run. Split tier L, and tier M when its grounds are large, among agents that each own
-one file. Keep S, XS and a plain M in one agent: every agent spends tokens reading the same spec and sources.
-(On trial from 2026-12-21; `MODELING-LOG.md` has the results.)
+One agent builds a whole model, whatever its tier. Splitting one among agents (structure, facade, grounds, then a checker) was
+tried on the ore walls on 2026-12-21: it looked slightly better to Steven without labels, and cost $9.20 against $3.18. Not worth
+it, he decided. An XS fix may still go to a fresh agent.
 
-| Order | Job | Tier | Owns |
-|---|---|---|---|
-| 1 | `structure`: finds the sources, measures, builds the massing and the module's exports | M | `<slug>.js`, `parts/dims.js` |
-| 2, at the same time | `facade`: walls, windows, doors, entrances, roof | S | `parts/facade.js` |
-| 2, at the same time | `grounds`: paving, planting, trees, furniture | S | `parts/grounds.js` |
-| 3 | `checker`: a fresh agent that didn't build it; runs the check, compares with the photos, lists what to fix | XS | nothing |
+## The detail list
 
-- **Measure once.** `structure` writes every shared dimension to `parts/dims.js` (each marked measured or assumed) and
-  leaves `facade.js` and `grounds.js` as stubs that return an empty group, already called from `<slug>.js`.
-- **Write only what you own.** Something wrong in another job's file goes in your report.
-- The tier's triangles and materials are for the whole model: the brief gives each job its share. Shared materials are
-  made in `<slug>.js` and passed to the parts.
-- The checker's findings go back to the job that owns the file, as an XS run each.
+Steven approves what gets drawn before anything is built.
+
+1. Research and measure as usual (phase 1).
+2. **Propose 8-12 specific details**, most telling first. For each: what it is, its material and condition, where it goes, and
+   the photo or drawing that shows it, or "assumed". "Rusted steel channels on the north wall's end block (ssw-1.jpg)", not
+   "metal details". Give the measured dimensions with it.
+3. **Stop and report the list.** The coordinator takes it to Steven, with lists from other models waiting at the same time.
+4. Build once the approved list comes back, and say in the report what became of each item.
+
+- On the Mac the coordinator resumes the same agent with the approved list. On the droplet an agent can't wait, so it's two
+  runs: `models-run <slug> <brief> --job research`, which leaves its measurements and the list in `<slug>.md`, then a build
+  run with the approved list in its brief. The tier's budget covers both.
+- An XS fix needs no list.
 
 ## Phases and checkpoints
 
 | Phase | Share of the budget | Done when |
 |---|---|---|
-| 1. Research and measure | 25% | References saved, and the dimensions written down, each marked measured or assumed |
+| 1. Research and measure | 25% | References saved, the dimensions written down, each marked measured or assumed, and the detail list approved |
 | 2. Build | 40% | The module builds without errors, within the tier's triangles and materials |
 | 3. Check | 25% | `--check` passes ("The check", below), in at most 3 rounds |
 | 4. Hook, notes, export, report | 10% | Everything under "Deliverables" |
@@ -83,12 +85,20 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 - **Look into each warning** (size, floating pieces, reach past the bbox, stair-stepped ground edges). Fix it, or say in
   the report why it's right.
 - **Look at `stills/check-sheet.png`**, not at single stills. Its last view has the Development Map's own light.
+- **Add your own close-ups** (`name=cx,cy,cz@lx,ly,lz@fov`) for a long or thin model, which the sheet's fixed views show badly.
+  `--map-light`, without `--check`, draws them in the Development Map's light.
 - **Use `--ref`** to put a photo or rendering beside the model from the same viewpoint, and fix what differs.
 - **Don't write your own** views, count, check or GLB script. If the tool lacks something, say so in the report.
 
 ## Look and invention
 
 - **Make visuals look better.** Aim for a polished model, not the simplest one that fits the brief.
+- **From above and from the street, equally.** Roofs and top floors get as much detail as entrances, storefronts and sidewalks.
+  Look at both on the contact sheet. If the tier can't hold both, tell the coordinator, who moves the model up a tier rather
+  than dropping one.
+- **Light aging on every existing building:** slight color variation and grime, listed as assumed where no photo shows it.
+  Stronger wear (rust, stains, patched brick) only where a photo shows it. Proposed and brand-new buildings look new.
+- **Match colors to photos in daylight.** Compare with `--ref` before settling a wall's base color.
 - **The building needs a source:** its shape, height, facade and entrances come from a photo, drawing or measurement.
 - **Small things may be invented** where they're plausible and no source shows them: planting, street furniture, rooftop
   units. List each one under "assumed" in `<slug>.md`. Never invent signs, names or artwork. (Steven, 2026-12-21)
@@ -97,7 +107,8 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 
 - **Never read `assets/cab-ride.js` whole** (about 4,700 lines). Grep for the hook points and read about 40 lines around
   each.
-- **One example module at most** for conventions: `assets/chicago-blue-entrance.js` (small) or `assets/salt-shed.js`.
+- **One example module at most** for conventions: `model-library/chicago-blue-entrance/chicago-blue-entrance.js` (small) or
+  `model-library/salt-shed/salt-shed.js`.
   For any other module, read only its header comment.
 - **Look at the check's contact sheet**, not one image at a time. Don't look again at
   a still that hasn't changed.
@@ -241,8 +252,10 @@ What Steven said: "<his words>"
 Where: <lon, lat>. In view: <t = ... | not in view>.
 What the scene has there now: <generic city box | nothing | an older model>.
 What to build: <bullets>
-Your job: <the whole model | structure | facade | grounds | checker>; you own <files> and write nothing else.
-Make visuals look better. Plausible planting, furniture and rooftop units are fine without a source, listed as assumed.
+This run: <research, ending with the detail list | build, with the approved list below>
+Approved details: <the list, once Steven has approved it>
+Make visuals look better, from above and from the street. Plausible planting, furniture and rooftop units are fine without a
+source, listed as assumed. Light aging if the building exists; new if it's proposed.
 Sources known so far: <renderings, drawings, refs/ folders>
 Slug: <slug>
 Running at the same time: <other agents or sessions, and the files they edit>

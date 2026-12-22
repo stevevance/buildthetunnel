@@ -9,6 +9,16 @@ A split model has a row per job. "Peak context" is what a tier's token cap means
 
 | Date | Run | Model, effort | Minutes | Tool calls | Peak context | Cost | Result |
 |---|---|---|---|---|---|---|---|
+| 2026-12-21 | Ore walls, one agent (tier M) | claude-opus-5-6, medium | 12.9 | 48 | 256k | $3.18 | passes |
+| 2026-12-21 | Ore walls split: structure, and its fixes | claude-opus-5-6, medium | 9.7 | 36 | 250k | $4.09 | passes |
+| 2026-12-21 | Ore walls split: facade, and its fixes | claude-opus-5-6, medium | 4.7 | 18 | 171k | $1.66 | passes |
+| 2026-12-21 | Ore walls split: grounds, and its fixes | claude-opus-5-6, medium | 6.9 | 26 | 203k | $2.31 | passes |
+| 2026-12-21 | Ore walls split: checker | claude-opus-5-6, medium | 1.8 | 17 | 175k | $1.14 | 10 fixes found |
+
+**The trial:** one agent $3.18; split $9.20. Steven, shown both without labels, liked the split one slightly better and decided
+it isn't worth three times the cost. The two agreed closely on the walls' length, height and thickness. Not a pure test of
+splitting: the split version's agent also used Park District and WTTW photos, which the single agent left out, reading them as
+outside the allowed sources, and it had a round of fixes. (Split runs' minutes leave out the wait between rounds.)
 
 ## Library scan, 2026-12-21
 
