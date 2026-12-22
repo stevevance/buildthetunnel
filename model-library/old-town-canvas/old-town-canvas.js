@@ -91,7 +91,7 @@ export function buildOldTownCanvas({ THREE, origin = OLD_TOWN_CANVAS_CENTRE } = 
   const paneTex = paint(128, 256, (g, w, h) => {
     const s = g.createLinearGradient(0, 0, w * 0.35, h); s.addColorStop(0, "#ffffff"); s.addColorStop(0.45, "#dfe5e8"); s.addColorStop(1, "#b9c2c8");
     g.fillStyle = s; g.fillRect(0, 0, w, h);
-    g.fillStyle = "rgba(255,255,255,.22)"; g.beginPath(); g.moveTo(w * 0.1, h); g.lineTo(w * 0.62, 0); g.lineTo(w * 0.95, 0); g.lineTo(w * 0.43, h); g.fill();
+    g.fillStyle = "rgba(255,255,255,.34)"; g.beginPath(); g.moveTo(w * 0.1, h); g.lineTo(w * 0.62, 0); g.lineTo(w * 0.95, 0); g.lineTo(w * 0.43, h); g.fill();
     g.fillStyle = "#6d6660"; g.fillRect(0, h * 0.74, w, 5);
     g.strokeStyle = "#5e554f"; g.lineWidth = 10; g.strokeRect(0, 0, w, h);
   }, false);
@@ -203,9 +203,21 @@ export function buildOldTownCanvas({ THREE, origin = OLD_TOWN_CANVAS_CENTRE } = 
   // ======================== the tower's window wall ========================
   const panes = [], panels = [], finsL = [], finsR = [], coolL = [], coolR = [];         // [matrix, color]
   const mtx = (O, d, n, sx, sy, sz) => new THREE.Matrix4().makeBasis(new THREE.Vector3(...d).multiplyScalar(sx), new THREE.Vector3(0, sy, 0), new THREE.Vector3(...n).multiplyScalar(sz)).setPosition(...O);
-  const WARM = ["#ea9a36", "#f2b545", "#dd7a34", "#f5cc62", "#e88d33", "#dda545"], COOL = ["#74bd97", "#98d0ae", "#4f9c8a", "#6ba0ba", "#b3dcc5", "#83c2b6"];
-  const GREENS = ["#93c0a5", "#a8cfb4", "#79ab95", "#bcd9c8", "#88b7a8", "#b2c9c0", "#8fb2c0"], DARK = ["#24312f", "#2b3a4c", "#1f2b33"];
+  // the renderings' colors, dulled a little: each is moved a quarter of the way to the gray of its own brightness
+  const dull = (hex, k = 0.26) => { const c = C(hex), g = 0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b; return c.lerp(new THREE.Color(g, g, g), k); };
+  const WARM = ["#ea9a36", "#f2b545", "#dd7a34", "#f5cc62", "#e88d33", "#dda545"].map((h) => dull(h)), COOL = ["#74bd97", "#98d0ae", "#4f9c8a", "#6ba0ba", "#b3dcc5", "#83c2b6"].map((h) => dull(h));
+  const GREENS = ["#93c0a5", "#a8cfb4", "#79ab95", "#bcd9c8", "#88b7a8", "#b2c9c0", "#8fb2c0"].map((h) => dull(h)), DARK = ["#5d7a6c", "#567068", "#5a6f70"];
   const GLASS = ["#aebfc7", "#a2b5c0", "#bac8cd", "#98acb8", "#b5c1c3", "#a9bcbf"];
+  /* What the glass reflects, painted, since the Development Map takes real shine off every model: a sky that pales with
+     height and has soft clouds, over the dark, stepped outline of the buildings across the street. */
+  const soft = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), e = (t) => t * t * (3 - 2 * t), a = e(x - i), b = e(y - j), h = (p, q) => hash(i + p, j + q, z); return (h(0, 0) * (1 - a) + h(1, 0) * a) * (1 - b) + (h(0, 1) * (1 - a) + h(1, 1) * a) * b; };
+  const SKYLO = C("#86a3b6"), SKYHI = C("#cfe0eb"), CLOUD = C("#f4f7f8"), CITY = C("#566b78");
+  const reflection = (s, y, id) => {
+    const line = 24 + 30 * hash(Math.floor(s / 8.5 + id * 0.37), id, 90) ** 1.5, c = SKYLO.clone().lerp(SKYHI, Math.min(1, y / 112));
+    const cloud = 0.65 * soft(s / 17 + y / 60, y / 13, 91 + id) + 0.35 * soft(s / 7, y / 6, 95 + id);
+    c.lerp(CLOUD, 0.8 * Math.min(1, Math.max(0, (cloud - 0.46) / 0.24)));
+    return y < line ? c.lerp(CITY, 0.72) : c;
+  };
   // each side: right-handed along d (s from 0 to len), n outward; `mirror` puts the warm side of a fin on its far side
   const SIDES = {
     S: { O: [TW, TS], d: [1, 0, 0], n: [0, 0, 1], len: TE - TW, bays: 33, lead: 0.36, mirror: false, id: 1 },
@@ -228,6 +240,7 @@ export function buildOldTownCanvas({ THREE, origin = OLD_TOWN_CANVAS_CENTRE } = 
         if (screen) { quad("clear", at(p, y0, 0), at(q, y0, 0), at(q, y1, 0), at(p, y1, 0), "#cfe0e2"); return; }
         const r = hash(i, f, S.id * 10), c = r > 0.94 ? C("#c6c5ba") : C(pick(GLASS, i, f, S.id));
         c.multiplyScalar(0.9 + 0.16 * hash(i, f, 40 + S.id)); if (garage) c.lerp(C("#7b8a8a"), 0.7).multiplyScalar(0.86);
+        c.lerp(reflection((p + q) / 2, (y0 + y1) / 2, S.id), garage ? 0.22 : 0.6);
         panes.push([mtx(at((p + q) / 2, (y0 + y1) / 2, 0), S.d, S.n, q - p, h, 1), c]);
       };
       pane(0, S.lead * P, 0);
@@ -236,8 +249,8 @@ export function buildOldTownCanvas({ THREE, origin = OLD_TOWN_CANVAS_CENTRE } = 
         const p = pos((a + b) / 2); if (!inside(p, p)) continue;
         // the narrow panel: greens, with dark ones scattered in runs of two or three floors; navy among them on Wells
         const run = Math.floor((f + 3 * hash(i, S.id, 5)) / (2 + (hash(i, S.id, 6) * 2 | 0))), dk = hash(i, run, S.id + 60) < (garage ? 0.05 : 0.085);
-        let c = dk ? C(pick(DARK, i, run, 61)) : C(pick(GREENS, i, f, 62 + S.id)).multiplyScalar(0.86 + 0.2 * hash(i, f, 63));
-        if (!dk && S.id === 4 && hash(i, run, 64) < 0.3) c = C("#31506e");
+        let c = dk ? C(pick(DARK, i, run, 61)) : pick(GREENS, i, f, 62 + S.id).clone().multiplyScalar(0.86 + 0.2 * hash(i, f, 63));
+        if (!dk && S.id === 4 && hash(i, run, 64) < 0.3) c = C("#5b7689");
         if (garage && !dk) c.multiplyScalar(0.82);
         panels.push([mtx(at(p, (y0 + y1) / 2, 0.0), S.d, S.n, PANEL, h, 1), c]);
         // the fin at its near edge, the warm side with the front edge, and the cool side toward the panel. It keeps its colors for
@@ -246,8 +259,8 @@ export function buildOldTownCanvas({ THREE, origin = OLD_TOWN_CANVAS_CENTRE } = 
         if (!first) continue;
         let e = f; while (e + 1 < to && Math.floor((e + 1 + (hash(i, S.id, 71) * 3 | 0)) / fr) === g) e++;
         const Y0 = lv(f), Y1 = lv(e + 1), swap = hash(i, g, 72 + S.id) < (S.id === 1 && f < 9 ? 0.45 : 0.1);
-        const warm = C(swap ? pick(COOL, i, g, 73) : pick(WARM, i, g, 74 + S.id)), cool = C(hash(i, g, 75) < 0.1 ? pick(WARM, i, g, 76) : pick(COOL, i, g, 77 + S.id));
-        warm.lerp(C("#b65a26"), swap ? 0 : 0.4 * (1 - k)); if (garage) cool.multiplyScalar(0.85);
+        const warm = (swap ? pick(COOL, i, g, 73) : pick(WARM, i, g, 74 + S.id)).clone(), cool = (hash(i, g, 75) < 0.1 ? pick(WARM, i, g, 76) : pick(COOL, i, g, 77 + S.id)).clone();
+        warm.lerp(dull("#b65a26"), swap ? 0 : 0.4 * (1 - k)); if (garage) cool.multiplyScalar(0.85);
         const lw = S.mirror ? 1 : -1, fs = pos(a), mk = (list, dir, cc) => list.push([mtx(at(fs, (Y0 + Y1) / 2, FIN_D / 2), S.d, S.n, FIN_T, Y1 - Y0, FIN_D), cc]);
         mk(lw < 0 ? finsL : finsR, lw, warm); mk(lw < 0 ? coolR : coolL, -lw, cool);
       }
@@ -259,7 +272,7 @@ export function buildOldTownCanvas({ THREE, origin = OLD_TOWN_CANVAS_CENTRE } = 
     const w = S.id === 1 ? wall("S", TS) : S.id === 2 ? wall("N", TN) : S.id === 3 ? wall("E", TE) : wall("W", TW);
     const [b0] = S.id === 1 || S.id === 2 ? [TW] : [TS];
     for (let i = 0; i < n; i++) {
-      const a = s0 + (s1 - s0) * i / n, b = s0 + (s1 - s0) * (i + 1) / n, c = C("#74402c").lerp(C("#cf7a30"), Math.min(1, k * 0.95 + 0.3 * (hash(i, f, 80 + S.id) - 0.4)));
+      const a = s0 + (s1 - s0) * i / n, b = s0 + (s1 - s0) * (i + 1) / n, c = C("#74402c").lerp(dull("#cf7a30"), Math.min(1, k * 0.95 + 0.3 * (hash(i, f, 80 + S.id) - 0.4)));
       const e0 = i ? 0 : s0 === 0 ? D : 0, e1 = i < n - 1 ? 0 : s1 === S.len ? D : 0;
       // the long sides run past the corners; the short ones stop at them
       const g0 = S.id < 3 ? e0 : 0, g1 = S.id < 3 ? e1 : 0;
@@ -281,7 +294,7 @@ export function buildOldTownCanvas({ THREE, origin = OLD_TOWN_CANVAS_CENTRE } = 
   // corner posts, so the four walls meet in a solid edge
   for (const [u, v, y0] of [[TW, TS, lv(2)], [TE, TS, lv(2)], [TW, TN, lv(5)], [TE, TN, POD - 0.4]]) {
     const du = u === TW ? -1 : 1, dv = v === TS ? -1 : 1;
-    box("metal", Math.min(u, u + du * 0.12), Math.max(u, u + du * 0.12), y0, TOP, Math.min(v, v + dv * 0.12), Math.max(v, v + dv * 0.12), "#b0672f");
+    box("metal", Math.min(u, u + du * 0.12), Math.max(u, u + du * 0.12), y0, TOP, Math.min(v, v + dv * 0.12), Math.max(v, v + dv * 0.12), dull("#b0672f"));
   }
   floorLine(SIDES.N, 8, 0, SIDES.N.len, POD - 0.02);
 
