@@ -1,0 +1,86 @@
+{
+ "what": "Outer edge of concord-1229's riverwalk, north to south. concord-1229 draws the deck, its concrete edge beam and the railing inside this line; the river model draws everything outside and below it.",
+ "frame": "xz: metres, x east, z south, from -87.6600, 41.9132 (same as bank-segments.json); y = 0 is 179.3 m NAVD88",
+ "deck_y": -1.6,
+ "deck_NAVD88_m": 177.7,
+ "edge_beam_bottom_y": -2.0500000000000003,
+ "water_y": -3.71,
+ "note": "Edge read from the 2025 county orthophoto, +-0.5 m. Deck height: LiDAR 177.9 m near the path (2022, unfinished), drawn at 177.7. The edge beam's outer face stands on the line, from y -2.05 to -1.6. Start the planted slope at y -1.75 on the line; the overlook's sheet pile stands 0.05 m inside the line under the beam.",
+ "edge": [
+  {
+   "name": "north end of the riverwalk, meets segment W9's grass bank",
+   "uv": [
+    120.6,
+    0
+   ],
+   "xz": [
+    144.9,
+    -34.01
+   ],
+   "lonlat": [
+    -87.6582509,
+    41.9135062
+   ]
+  },
+  {
+   "name": "inner corner where the overlook starts",
+   "uv": [
+    115.7,
+    25.7
+   ],
+   "xz": [
+    152.88,
+    -9.09
+   ],
+   "lonlat": [
+    -87.6581545,
+    41.9132818
+   ]
+  },
+  {
+   "name": "overlook, north-east corner",
+   "uv": [
+    119.4,
+    26.9
+   ],
+   "xz": [
+    156.7,
+    -9.81
+   ],
+   "lonlat": [
+    -87.6581084,
+    41.9132883
+   ]
+  },
+  {
+   "name": "overlook, south-east corner",
+   "uv": [
+    115.7,
+    38.2
+   ],
+   "xz": [
+    158.85,
+    1.89
+   ],
+   "lonlat": [
+    -87.6580824,
+    41.913183
+   ]
+  },
+  {
+   "name": "south end, where the riverwalk meets the terrace wall",
+   "uv": [
+    105.6,
+    37.9
+   ],
+   "xz": [
+    149.84,
+    6.45
+   ],
+   "lonlat": [
+    -87.6581912,
+    41.9131419
+   ]
+  }
+ ]
+}
