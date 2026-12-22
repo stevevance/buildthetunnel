@@ -3,37 +3,267 @@
 <body style="margin:0;background:#c4d3e0">
 <canvas id="c" width="1600" height="900"></canvas>
 <script type="module">
-// Renders any one of the film's model modules on its own, from given viewpoints, for checking a design without the
-// film. Driven by tools/model-views.mjs (lights and sky as in tools/export-models.html, plus a plain ground).
+// Renders any one of the film's model modules on its own, from given viewpoints, and checks it (tools/model-views.mjs
+// --check), without the film. Driven by tools/model-views.mjs (lights and sky as in tools/export-models.html, plus a plain ground).
 import * as THREE from "../assets/vendor/three.module.js";
+import { lintScene } from "./vendor/scene-linter.js";
 
-const renderer = new THREE.WebGLRenderer({ canvas: document.getElementById("c"), antialias: true, preserveDrawingBuffer: true });
+const canvas = document.getElementById("c");
+const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
 renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
 let built = null;
-// module: path from the project root ("assets/soldier-field.js"); fn: its builder; centre: the name of its exported
-// [lon, lat] to build round (or null for the module's default origin); opts: more options for the builder
+
+// an object's size in numbers: triangles and instances (each instance counted), meshes, and distinct materials
+const count = (root) => {
+  let triangles = 0, instances = 0, meshes = 0; const mats = new Set();
+  root.traverse((o) => {
+    if (!o.isMesh) return;
+    const g = o.geometry, n = o.isInstancedMesh ? o.count : 1; meshes++;
+    if (o.isInstancedMesh) instances += o.count;
+    triangles += n * (g.index ? g.index.count : g.attributes.position?.count || 0) / 3;
+    for (const m of [o.material].flat()) mats.add(m.uuid);
+  });
+  return { triangles: Math.round(triangles), materials: mats.size, instances, meshes };
+};
+
+// module: path from the project root ("assets/soldier-field.js"), or a data: URL (the self-test's); fn: its builder; centre:
+// the name of its exported [lon, lat] to build round (or null for the module's default origin); opts: more options for the builder
 window.build = async (module, fn, centre, opts, groundY = -0.05) => {
-  const mod = await import(`../${module}?t=${Date.now()}`);
+  const mod = await import(module.startsWith("data:") ? module : `../${module}?t=${Date.now()}`);
+  const t0 = performance.now();
   const obj = await mod[fn]({ THREE, ...(centre ? { origin: mod[centre] } : {}), ...opts });
+  const ms = Math.round(performance.now() - t0);
   const scene = new THREE.Scene(); scene.background = new THREE.Color(0xc4d3e0);
-  scene.add(new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5));
-  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(300, 500, 300); scene.add(sun);
+  const lights = [new THREE.HemisphereLight(0xdfe9f3, 0x5a5f5c, 1.5), new THREE.DirectionalLight(0xffffff, 2.2)];
+  lights[1].position.set(300, 500, 300);
   const ground = new THREE.Mesh(new THREE.PlaneGeometry(6000, 6000), new THREE.MeshLambertMaterial({ color: 0x9a9c98 }));
-  ground.rotation.x = -Math.PI / 2; ground.position.y = groundY; scene.add(ground);   // (model-views.mjs --ground)
-  scene.add(obj);
+  ground.rotation.x = -Math.PI / 2; ground.position.y = groundY;   // (model-views.mjs --ground)
+  scene.add(...lights, ground, obj);
+  scene.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(obj);
-  built = { scene, obj };
-  return { min: box.min.toArray().map((v) => +v.toFixed(1)), max: box.max.toArray().map((v) => +v.toFixed(1)) };
+  built = { scene, obj, mod, ground, lights, box, centre: centre ? mod[centre] : null };
+  const r = (v) => +v.toFixed(1);
+  return { min: box.min.toArray().map(r), max: box.max.toArray().map(r), ms };
 };
-// a view: { cam: [x, y, z], look: [x, y, z], fov } or { frame: [dx, dy, dz] } (from that direction, framed on the model)
-window.view = (v) => {
-  const cam = new THREE.PerspectiveCamera(v.fov || 40, 16 / 9, 0.1, 8000);
-  if (v.frame) {
-    const box = new THREE.Box3().setFromObject(built.obj), c = box.getCenter(new THREE.Vector3()), r = box.getSize(new THREE.Vector3()).length() * 0.62;
-    cam.position.copy(c).add(new THREE.Vector3(...v.frame).normalize().multiplyScalar(r)); cam.lookAt(c);
+
+/*
+ * A view: { cam: [x, y, z], look: [x, y, z], fov }, { frame: [dx, dy, dz] } (from that direction, framed on the model), or
+ * { street: [dx, dz] } (eye level, outside the model's box on that side, looking at it).
+ */
+const camera = (v, aspect = 16 / 9) => {
+  const cam = new THREE.PerspectiveCamera(v.fov || 40, aspect, 0.1, 8000), c = built.box.getCenter(new THREE.Vector3()), s = built.box.getSize(new THREE.Vector3());
+  if (v.frame) { cam.position.copy(c).add(new THREE.Vector3(...v.frame).normalize().multiplyScalar(s.length() * (v.far || 0.62))); cam.lookAt(c); }
+  else if (v.street) {
+    const [dx, dz] = v.street, back = Math.min(Math.max(s.y * 1.2, 25), 120);
+    cam.position.set(c.x + dx * (s.x / 2 + back), 1.7, c.z + dz * (s.z / 2 + back)); cam.fov = 60;
+    cam.lookAt(c.x, Math.min(Math.max(s.y * 0.35, 3), 40), c.z); cam.updateProjectionMatrix();
   } else { cam.position.set(...v.cam); cam.lookAt(...v.look); }
-  renderer.render(built.scene, cam);
-  return renderer.domElement.toDataURL("image/png");
+  return cam;
 };
+window.view = (v) => { renderer.render(built.scene, camera(v)); return canvas.toDataURL("image/png"); };
+
+/*
+ * The look of Chicago Cityscape's Development Map (js/map.maplibre.place-src.js, ml_modelsLoadOne() and ml_modelsMatte()):
+ * its sky light and south-west sun, no tone mapping, and every lit material without shine. Changes the model's
+ * materials, so it's drawn last. Keep it in step with that file.
+ */
+const mapLook = () => {
+  const done = new Map(), matte = (m) => {
+    if (!m || !m.isMeshStandardMaterial) return m;
+    if (done.has(m)) return done.get(m);
+    let p = m;
+    if (!m.isMeshPhysicalMaterial) { p = new THREE.MeshPhysicalMaterial(); const d = p.defines; THREE.MeshStandardMaterial.prototype.copy.call(p, m); p.defines = d; }
+    p.specularIntensity = 0; p.roughness = Math.max(p.roughness, 0.5); p.metalness = Math.min(p.metalness, 0.2);
+    done.set(m, p); return p;
+  };
+  built.obj.traverse((o) => { if (o.isMesh) o.material = Array.isArray(o.material) ? o.material.map(matte) : matte(o.material); });
+  built.scene.remove(...built.lights);
+  const sun = new THREE.DirectionalLight(0xffffff, 2.2); sun.position.set(-0.6, 1, 0.8);
+  built.lights = [new THREE.HemisphereLight(0xffffff, 0x8a8478, 1.6), sun]; built.scene.add(...built.lights);
+  built.scene.background = new THREE.Color(0xf2f1ee); built.ground.material.color.set(0xe9e7e2);
+  renderer.toneMapping = THREE.NoToneMapping;
+};
+
+// One picture of several views, two across, each labelled; a view with map: true is drawn in the Development Map's look
+window.sheet = async (views) => {
+  const W = 700, H = 394, out = document.createElement("canvas"); out.width = W * 2; out.height = H * Math.ceil(views.length / 2);
+  const x = out.getContext("2d"); x.font = "16px Helvetica Neue, Arial, sans-serif";
+  views.forEach((v, i) => {
+    if (v.map) mapLook();
+    renderer.render(built.scene, camera(v));
+    const X = (i % 2) * W, Y = Math.floor(i / 2) * H;
+    x.drawImage(canvas, X, Y, W, H); x.fillStyle = "rgba(0,0,0,.6)"; x.fillRect(X, Y, x.measureText(v.name).width + 16, 26);
+    x.fillStyle = "#fff"; x.fillText(v.name, X + 8, Y + 18);
+  });
+  return out.toDataURL("image/png");
+};
+// A reference photo beside the model from a matching viewpoint
+window.compare = async (photo, v) => {
+  const img = new Image(); img.src = photo; await img.decode();
+  const H = 520, W = Math.round(H * img.width / img.height), aspect = img.width / img.height;
+  renderer.setSize(W * 2, H * 2, false); renderer.render(built.scene, camera(v, aspect));
+  const out = document.createElement("canvas"); out.width = W * 2; out.height = H;
+  const x = out.getContext("2d"); x.drawImage(img, 0, 0, W, H); x.drawImage(canvas, W, 0, W, H);
+  renderer.setSize(1600, 900, false);
+  return out.toDataURL("image/png");
+};
+
+/*
+ * The model's connected pieces, each as a box: [x0, y0, z0, x1, y1, z1]. Triangles sharing a corner (to 1 cm) are one
+ * piece; each instance of an InstancedMesh is one piece. Also the edges of flat ground surfaces, for stairSteps().
+ */
+const pieces = () => {
+  const boxes = [], stairs = { runs: 0, at: null }, v = new THREE.Vector3(), M = new THREE.Matrix4();
+  built.obj.traverse((o) => {
+    if (!o.isMesh || !o.geometry.attributes.position) return;
+    const g = o.geometry, P = g.attributes.position, I = g.index, n = I ? I.count : P.count;
+    if (!n) return;
+    if (o.isInstancedMesh) {
+      if (!g.boundingBox) g.computeBoundingBox();
+      for (let i = 0; i < o.count; i++) {
+        o.getMatrixAt(i, M); if (Math.abs(M.determinant()) < 1e-12) continue;      // scaled to nothing: hidden
+        const b = g.boundingBox.clone().applyMatrix4(M).applyMatrix4(o.matrixWorld);
+        boxes.push([b.min.x, b.min.y, b.min.z, b.max.x, b.max.y, b.max.z]);
+      }
+      return;
+    }
+    const ids = new Map(), pts = [], up = [], tri = new Int32Array(n);
+    const find = (a) => { while (up[a] !== a) a = up[a] = up[up[a]]; return a; };
+    for (let i = 0; i < n; i++) {
+      v.fromBufferAttribute(P, I ? I.getX(i) : i).applyMatrix4(o.matrixWorld);
+      const k = `${Math.round(v.x * 100)},${Math.round(v.y * 100)},${Math.round(v.z * 100)}`;
+      let id = ids.get(k); if (id === undefined) { id = pts.length; ids.set(k, id); pts.push([v.x, v.y, v.z]); up.push(id); }
+      tri[i] = id;
+    }
+    for (let i = 0; i < n; i += 3) { const a = find(tri[i]); up[find(tri[i + 1])] = a; up[find(tri[i + 2])] = find(a); }
+    const by = new Map();
+    pts.forEach((p, i) => {
+      const r = find(i); let b = by.get(r); if (!b) by.set(r, b = [Infinity, Infinity, Infinity, -Infinity, -Infinity, -Infinity]);
+      for (let c = 0; c < 3; c++) { b[c] = Math.min(b[c], p[c]); b[c + 3] = Math.max(b[c + 3], p[c]); }
+    });
+    boxes.push(...by.values());
+    stairSteps(tri, pts, stairs);
+  });
+  return { boxes, stairs };
+};
+/*
+ * Stair-stepped outlines (a surface built from grid cells): along the open edge of a flat surface near the ground, square
+ * turns that go left, right, left, right with short sides. A box's top turns the same way at every corner, so it doesn't count.
+ */
+const stairSteps = (tri, pts, stairs) => {
+  const open = new Map();
+  for (let i = 0; i < tri.length; i += 3) {
+    const t = [tri[i], tri[i + 1], tri[i + 2]], [a, b, c] = t.map((k) => pts[k]);
+    const ny = (b[2] - a[2]) * (c[0] - a[0]) - (b[0] - a[0]) * (c[2] - a[2]), len = Math.hypot((b[1] - a[1]) * (c[2] - a[2]) - (b[2] - a[2]) * (c[1] - a[1]), ny, (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]));
+    if (ny < 0.95 * len || len < 1e-9 || Math.max(a[1], b[1], c[1]) > 4) continue;
+    for (let e = 0; e < 3; e++) { const p = t[e], q = t[(e + 1) % 3]; if (!open.delete(`${q},${p}`)) open.set(`${p},${q}`, [p, q]); }
+  }
+  const next = new Map(); for (const [p, q] of open.values()) next.set(p, q);
+  const turn = (p) => {                                         // +1 or -1 for a square corner between two short sides, else 0
+    const q = next.get(p), r = next.get(q); if (r === undefined) return 0;
+    const ax = pts[q][0] - pts[p][0], az = pts[q][2] - pts[p][2], bx = pts[r][0] - pts[q][0], bz = pts[r][2] - pts[q][2], la = Math.hypot(ax, az), lb = Math.hypot(bx, bz);
+    if (la > 2.5 || lb > 2.5 || la < 0.1 || lb < 0.1) return 0;
+    const cross = (ax * bz - az * bx) / (la * lb); return Math.abs(cross) > 0.998 ? Math.sign(cross) : 0;
+  };
+  for (const p of next.keys()) {
+    const q = next.get(p), a = turn(p); if (!a || turn(q) !== -a) continue;
+    stairs.runs++; stairs.at ||= [pts[q][0], pts[q][2]].map((k) => +k.toFixed(1));
+  }
+};
+// Pieces that nothing holds up: not reached from the ground through pieces whose boxes come within 10 cm of each other
+const floating = (boxes) => {
+  const C = 10, gap = 0.1, cells = new Map(), big = [], seen = new Uint8Array(boxes.length), queue = [];
+  const span = (b) => [b[0] - gap, b[2] - gap, b[3] + gap, b[5] + gap].map((k) => Math.floor(k / C));
+  boxes.forEach((b, i) => {
+    const [x0, z0, x1, z1] = span(b);
+    if ((x1 - x0 + 1) * (z1 - z0 + 1) > 64) big.push(i);
+    else for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) { const k = `${x},${z}`; if (!cells.has(k)) cells.set(k, []); cells.get(k).push(i); }
+    if (b[1] <= 0.3) { seen[i] = 1; queue.push(i); }
+  });
+  const touch = (a, b) => a[0] <= b[3] + gap && b[0] <= a[3] + gap && a[1] <= b[4] + gap && b[1] <= a[4] + gap && a[2] <= b[5] + gap && b[2] <= a[5] + gap;
+  const reach = (i, list) => { for (const k of list) if (!seen[k] && touch(boxes[i], boxes[k])) { seen[k] = 1; queue.push(k); } };
+  const all = boxes.map((_, i) => i);
+  while (queue.length) {
+    const i = queue.pop(), [x0, z0, x1, z1] = span(boxes[i]);
+    if ((x1 - x0 + 1) * (z1 - z0 + 1) > 64) { reach(i, all); continue; }
+    reach(i, big); for (let x = x0; x <= x1; x++) for (let z = z0; z <= z1; z++) reach(i, cells.get(`${x},${z}`) || []);
+  }
+  const loose = all.filter((i) => !seen[i]).sort((a, b) => boxes[a][1] - boxes[b][1]);
+  return { n: loose.length, first: loose.slice(0, 3).map((i) => boxes[i].map((k) => +k.toFixed(1))) };
+};
+
+/*
+ * Flicker (z-fighting) someone could see. The public linter finds the pairs of meshes with surfaces in one plane. Its own
+ * picture test needs small separate objects: a model's meshes are merged by material, so two of them can cross all over a
+ * picture without ever fighting. So each pair is tested by moving one mesh 1 cm out of the plane, then 1 cm in: where the
+ * picture changes, which one is drawn depends on a hair. The cameras stand outside the model, all round and above, zoomed in
+ * on the pair's biggest overlap and then on the whole model, so surfaces hidden inside it don't count.
+ */
+const flicker = () => {
+  const { scene, ground, obj, box } = built, diag = box.getSize(new THREE.Vector3()).length(), mid = box.getCenter(new THREE.Vector3());
+  scene.remove(ground);
+  const meshes = [], names = [];                                // (the linter names objects, so each mesh's name is its number for now)
+  obj.traverse((o) => { if (o.isMesh) { names.push(o.name); o.name = `#${meshes.length}#`; meshes.push(o); } });
+  const label = (k) => names[k] || `${meshes[k].material.type || "mesh"} ${meshes[k].material.color ? "#" + meshes[k].material.color.getHexString() : ""}`.trim();
+  try {
+    const lint = lintScene({ THREE, scene, areas: [{ name: "model", min: box.min.toArray(), max: box.max.toArray() }], options: { only: ["flicker"] } });
+    const W = 640, H = 360, small = document.createElement("canvas"); small.width = W; small.height = H;
+    const sx = small.getContext("2d", { willReadFrequently: true }), cam = new THREE.PerspectiveCamera(40, 16 / 9, 1, 10), eyes = [];
+    for (const up of [0.25, 0.9]) for (let k = 0; k < 8; k++) eyes.push(new THREE.Vector3(Math.sin(k * Math.PI / 4 + 0.2), up, Math.cos(k * Math.PI / 4 + 0.2)).normalize());
+    eyes.push(new THREE.Vector3(0.02, 1, 0.02).normalize());
+    const aim = (at, eye, width) => {                           // from outside the model's box, showing `width` metres at the target
+      const dist = diag * 1.2 + 20; cam.position.copy(at).addScaledVector(eye, dist); cam.lookAt(at);
+      cam.near = Math.max(dist - diag * 1.1, 1); cam.far = dist + diag * 1.1; cam.fov = 2 * Math.atan(width * H / W / 2 / dist) * 180 / Math.PI; cam.updateProjectionMatrix();
+    };
+    const shot = () => { renderer.render(scene, cam); sx.drawImage(canvas, 0, 0, W, H); return sx.getImageData(0, 0, W, H).data; };
+    scene.matrixWorldAutoUpdate = false;                        // so a nudged world matrix stays as set
+    const seen = [];
+    for (const is of lint.issues) {
+      const [a, b] = is.objects.map((s) => +(s.match(/#(\d+)#/)?.[1] ?? -1)); if (a < 0 || b < 0) continue;
+      const at = new THREE.Vector3(is.at.x, is.at.y, is.at.z), out = new THREE.Vector3(...is.cam.from).sub(new THREE.Vector3(...is.cam.to)).normalize().multiplyScalar(0.015);
+      const o = meshes[b], home = o.matrixWorld.clone(), nudge = (k) => { o.matrixWorld.copy(home); o.matrixWorld.elements[12] += out.x * k; o.matrixWorld.elements[13] += out.y * k; o.matrixWorld.elements[14] += out.z * k; };
+      let best = { px: 0 };
+      for (const [target, width] of [[at, Math.min(Math.max(Math.sqrt(is.amount) * 2, 6), 60)], [mid, diag]]) {
+        for (const eye of eyes) {
+          aim(target, eye, width);
+          const differ = (p, q) => { let n = 0; for (let k = 0; k < p.length; k += 4) if (Math.abs(p[k] - q[k]) + Math.abs(p[k + 1] - q[k + 1]) + Math.abs(p[k + 2] - q[k + 2]) > 60) n++; return n; };
+          nudge(1); const p = shot(); nudge(-1); let px = differ(p, shot());
+          if (px <= best.px || px < 60) continue;
+          nudge(3); px -= differ(p, shot());                    // (what as big a move changes with no plane crossed: edges and fine textures)
+          if (px > best.px) best = { px, area: +(px * (width / W) ** 2).toFixed(2), eye: eye.toArray().map((v) => +v.toFixed(2)), target: target.toArray().map((v) => +v.toFixed(1)), width: +width.toFixed(0) };
+        }
+        if (best.px >= 60) break;
+      }
+      o.matrixWorld.copy(home);
+      if (best.px >= 60) seen.push({ at: is.at, a: label(a), b: label(b), ...best });   // (fewer pixels: the edges' own 1 cm shift)
+    }
+    return { triangles: lint.stats.triangles, pairs: lint.issues.length, seen: seen.sort((p, q) => q.area - p.area) };
+  } catch (e) { return { error: e.message, seen: [] }; }        // (a model of millions of triangles can outgrow the linter)
+  finally { scene.matrixWorldAutoUpdate = true; meshes.forEach((o, k) => { o.name = names[k]; }); scene.add(ground); }
+};
+// Everything the checks need to know, measured in one go. bbox: the name of the exported [west, south, east, north]
+window.inspect = ({ bbox }) => {
+  const { obj, box, mod, centre } = built, out = { counts: count(obj), size: null };
+  if (box.isEmpty()) return out;
+  out.size = box.getSize(new THREE.Vector3()).toArray().map((v) => +v.toFixed(2));
+  out.top = +box.max.y.toFixed(2);
+  if (bbox && centre) {                                         // how far the model reaches past its bbox, metres
+    const kx = 111320 * Math.cos(centre[1] * Math.PI / 180), kz = 111070, [w, s, e, n] = mod[bbox];
+    out.outside = +Math.max((w - centre[0]) * kx - box.min.x, box.max.x - (e - centre[0]) * kx, (centre[1] - n) * kz - box.min.z, box.max.z - (centre[1] - s) * kz).toFixed(1);
+  }
+  const { boxes, stairs } = pieces();
+  out.pieces = boxes.length; out.floating = floating(boxes); out.stairs = stairs;
+  out.flicker = flicker();
+  return out;
+};
+// Export the model as a GLB, load it back, and count both
+window.glb = async () => {
+  const { GLTFExporter } = await import("../assets/vendor/addons/GLTFExporter.js"), { GLTFLoader } = await import("../assets/vendor/addons/GLTFLoader.js");
+  const buf = await new GLTFExporter().parseAsync(built.obj, { binary: true, maxTextureSize: 1024 });
+  const back = await new Promise((res, rej) => new GLTFLoader().parse(buf.slice(0), "", res, rej));
+  let s = ""; const u8 = new Uint8Array(buf); for (let i = 0; i < u8.length; i += 32768) s += String.fromCharCode(...u8.subarray(i, i + 32768));
+  return { glb: btoa(s), counts: count(built.obj), loadedBack: count(back.scene), centre: built.centre };
+};
+window.exportsOf = async (module) => { const m = await import(module.startsWith("data:") ? module : `../${module}`); return Object.fromEntries(Object.entries(m).map(([k, v]) => [k, typeof v === "function" ? "function" : v])); };
 window.ready = true;
 </script></body></html>
