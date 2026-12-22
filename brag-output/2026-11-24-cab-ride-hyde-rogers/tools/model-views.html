@@ -58,6 +58,10 @@ const camera = (v, aspect = 16 / 9) => {
     cam.position.set(c.x + dx * (s.x / 2 + back), 1.7, c.z + dz * (s.z / 2 + back)); cam.fov = 60;
     cam.lookAt(c.x, Math.min(Math.max(s.y * 0.35, 3), 40), c.z); cam.updateProjectionMatrix();
   } else { cam.position.set(...v.cam); cam.lookAt(...v.look); }
+  // The nearest thing drawn is the model or the ground: start the view halfway to it. From a fixed 0.1 m the depth buffer is too
+  // coarse for a wide view, and ground 4 cm apart broke into patches (the ore walls, 770 m long, 2026-12-21)
+  cam.near = Math.max(0.1, 0.5 * Math.min(built.box.distanceToPoint(cam.position), Math.abs(cam.position.y - built.ground.position.y)));
+  cam.updateProjectionMatrix();
   return cam;
 };
 window.view = (v) => { renderer.render(built.scene, camera(v)); return canvas.toDataURL("image/png"); };
