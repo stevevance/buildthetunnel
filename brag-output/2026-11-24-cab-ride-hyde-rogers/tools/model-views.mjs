@@ -15,6 +15,7 @@
  *   --glb     export <slug>.glb and its <slug>.json sidecar into the model's folder, and load the GLB back
  *   --ref     a reference photo beside the model from a matching view, as ref-1.png, ref-2.png ... (repeatable)
  *   --opts    options for the builder, as JSON; --ground  the plain ground's height (default -0.05)
+ *   --map-light  draw the views you name in the Development Map's light and matte materials
  *   --json    print the result as JSON
  *   view      name=cx,cy,cz@lx,ly,lz[@fov]   camera at (cx, cy, cz) looking at (lx, ly, lz), local metres (x east,
  *             y up, z south); or name=frame:dx,dy,dz   from that direction, framed on the model's bounding box
@@ -48,11 +49,12 @@ const die = (m) => { console.error(m); process.exit(2); };
 const args = process.argv.slice(2);
 const take = (flag) => { const i = args.indexOf(flag); if (i < 0) return null; const v = args[i + 1]; if (v === undefined) die(`${flag} needs a value`); args.splice(i, 2); return v; };
 const has = (flag) => { const i = args.indexOf(flag); if (i < 0) return false; args.splice(i, 1); return true; };
-const slug = take("--model"), check = has("--check"), selfTest = has("--self-test"), wantGlb = has("--glb"), devmap = has("--devmap"), asJson = has("--json");
+const slug = take("--model"), check = has("--check"), selfTest = has("--self-test"), wantGlb = has("--glb"), devmap = has("--devmap"), asJson = has("--json"), mapLight = has("--map-light");
 const tier = take("--tier")?.toUpperCase(), expect = take("--expect"), refs = []; for (let r; (r = take("--ref"));) refs.push(r);
 let centre = take("--centre"), fn = take("--builder"), outDir = take("--out"), module = null;
 const opts = JSON.parse(take("--opts") || "{}"), groundY = +(take("--ground") ?? -0.05);
 if (tier && !TIERS[tier]) die(`--tier must be one of ${Object.keys(TIERS).join(", ")}`);
+if (mapLight && check) die("--map-light is for named views: run it without --check");
 if (slug && !/^[a-z0-9][a-z0-9-]*$/.test(slug)) die("--model takes a slug");
 const lib = slug && path.join(ROOT, "model-library", slug);
 if (slug) {
@@ -217,6 +219,7 @@ try {
           const url = `data:${TYPES[path.extname(file).toLowerCase()] || "image/jpeg"};base64,${fs.readFileSync(file).toString("base64")}`;
           save(path.join(outDir, `ref-${i + 1}.png`), await page.evaluate((u, v) => window.compare(u, v), url, parseView(ref.slice(k + 1))));
         }
+        if (mapLight && !check) await page.evaluate(() => window.mapLook());      // (the contact sheet does this itself, last)
         for (const s of views) { const k = s.indexOf("="); save(path.join(outDir, `${s.slice(0, k)}.png`), await page.evaluate((v) => window.view(v), parseView(s.slice(k + 1)))); }
         if (check && !asJson) save(path.join(outDir, "check-sheet.png"), await page.evaluate((v) => window.sheet(v), [
           { name: "from the south-east", frame: [1, 0.6, 1], far: 0.9 }, { name: "from the north-west", frame: [-1, 0.6, -1], far: 0.9 },

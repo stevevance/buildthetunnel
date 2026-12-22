@@ -88,6 +88,8 @@ const mapLook = () => {
   renderer.toneMapping = THREE.NoToneMapping;
 };
 
+window.mapLook = () => mapLook();
+
 // One picture of several views, two across, each labelled; a view with map: true is drawn in the Development Map's look
 window.sheet = async (views) => {
   const W = 700, H = 394, out = document.createElement("canvas"); out.width = W * 2; out.height = H * Math.ceil(views.length / 2);
