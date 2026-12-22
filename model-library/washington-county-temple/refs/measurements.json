@@ -1,0 +1,222 @@
+{
+ "slug": "washington-county-temple",
+ "measured": "2026-12-22",
+ "frame": {
+  "origin_lonlat": [
+   -87.6302,
+   41.88286
+  ],
+  "axes": "x east, y up, z south, metres; x=(lon-lon0)*111320*cos(lat0), z=(lat0-lat)*111070"
+ },
+ "ground": {
+  "y0_NAVD88_m": 180.8,
+  "washington_curb": 180.76,
+  "court": 181.0,
+  "clark": 180.7,
+  "dearborn": 180.95,
+  "neighbours": {
+   "daley-center": 180.75,
+   "city-hall": 180.81
+  },
+  "source": "2022 DTM"
+ },
+ "placement": "LiDAR walls sit about 1.4 m east and 1 m south of OSM's outlines. Build on the LiDAR walls; use the OSM outlines only to hide map buildings.",
+ "county": {
+  "osm_way": 124865434,
+  "levels": 35,
+  "published_height_m": 144.8,
+  "architect": "Skidmore, Owings & Merrill (Bruce Graham, Myron Goldsmith; engineer Fazlur Khan)",
+  "built": "1962-65 (SOM: completed 1965; Wikipedia: 1962-64)",
+  "tower_walls_xz": [
+   -4.2,
+   -25.9,
+   48.6,
+   9.9
+  ],
+  "girder_ledge_walls_xz": [
+   -5.9,
+   -27.4,
+   49.7,
+   11.4
+  ],
+  "roof_y": 144.7,
+  "parapet_y": 145.3,
+  "girder_top_y": 15.5,
+  "girder_depth_m": [
+   7.3,
+   7.8
+  ],
+  "girder_underside_y": 7.9,
+  "bays": {
+   "washington": 18,
+   "dearborn": 12,
+   "spacing_m": 2.845,
+   "note": "counted; spacing is 52.8 m less a corner column over 18, about 9 ft 4 in"
+  },
+  "window_rows": 31,
+  "floor_to_floor_m": 3.84,
+  "mechanical_crown_m": 10.9,
+  "piers": {
+   "across_washington": 4,
+   "on_dearborn": 3,
+   "spacing_m": 17.07,
+   "width_m": 2.3,
+   "total_perimeter": 10,
+   "note": "4 seen on Washington (som-1); 3 on Dearborn is inferred from 12 bays"
+  },
+  "flare": "tower columns curve out about 1.5 m over the lowest rows onto the girder; exact curve from photos",
+  "roof_fan_well_xz": [
+   -3,
+   -22,
+   7,
+   8
+  ],
+  "fans": 4,
+  "rooftop_unit": {
+   "xz": [
+    28,
+    -8,
+    36,
+    0
+   ],
+   "top_y": 146.0
+  },
+  "annex": {
+   "walls_xz": [
+    1.8,
+    11.4,
+    42.3,
+    28.6
+   ],
+   "roof_y": 38.6,
+   "window_rows_east": 6,
+   "bays_east": 5
+  },
+  "court_link": {
+   "walls_xz": [
+    -15.5,
+    14,
+    1,
+    20
+   ],
+   "roof_y": 6.0,
+   "canopy": {
+    "xz": [
+     -15.5,
+     12,
+     3,
+     14
+    ],
+    "top_y": 3.9
+   },
+   "note": "use unknown, no photo"
+  },
+  "colors_assumed_from_photos": {
+   "concrete": "#d8caa4 (buff, daylight)",
+   "girder_panels": "#c9b9a4",
+   "crown_panels": "#22262e",
+   "glass": "#3b444c",
+   "piers": "#c8c2b4 travertine-like",
+   "roof": "#dcd6c8"
+  }
+ },
+ "temple": {
+  "osm_way": 137060374,
+  "levels": 23,
+  "published_height_m": 173.1,
+  "architect": "Holabird & Roche",
+  "built": "1922-24; Sky Chapel 1952",
+  "walls_xz": [
+   -45.5,
+   -27.1,
+   -20.2,
+   29.2
+  ],
+  "roofs": {
+   "south": 82.5,
+   "middle_block": {
+    "xz": [
+     -43.5,
+     -3.3,
+     -29.5,
+     11.5
+    ],
+    "y": 90.2,
+    "note": "not in the 1974 photo; later addition"
+   },
+   "crown_terrace": 91.0,
+   "south_parapet": 89.3
+  },
+  "light_court": {
+   "xz": [
+    -28,
+    -6.8,
+    -20.2,
+    12.8
+   ],
+   "floor_y": 18.2
+  },
+  "spire": {
+   "centre_xz": [
+    -34.6,
+    -16.5
+   ],
+   "gallery_y": 117.5,
+   "gallery_radius": 4.8,
+   "cone_radius_by_y": {
+    "121.3": 4.3,
+    "127.5": 3.8,
+    "133.5": 3.1,
+    "140.8": 2.5,
+    "147.7": 1.9,
+    "154.5": 1.3
+   },
+   "lower_gallery_y": 103,
+   "lower_radius": 6.5,
+   "pinnacle_tops_y": [
+    97,
+    111
+   ],
+   "dsm_max_y": {
+    "2022": 160.1,
+    "2018": 164.45
+   },
+   "cone_tip_extrapolated_y": 168.5,
+   "cross_top_y": 173.1
+  },
+  "north_face_windows_per_floor": "2 narrow, 1, 3 wide, 1, 1 narrow at the corner",
+  "clark_upper_windows": "5 pairs of arched windows between end windows",
+  "colors_assumed_from_photos": {
+   "limestone": "#b9ad9b",
+   "crown_shadow_grime": "#7d766b",
+   "spire": "#e4dfcc",
+   "south_wall": "#5a4a42",
+   "window_frames": "#e6e2d6",
+   "glass": "#2f3a42",
+   "cross": "#c9a23a"
+  }
+ },
+ "court": {
+  "xz": [
+   -20.2,
+   -27.4,
+   -5.9,
+   14
+  ],
+  "width_m": 14.3,
+  "y": 0.2,
+  "leave_out": "Miro's Chicago, OSM way 145625872, 1981, at about [-14.7,-23.2]"
+ },
+ "hide": {
+  "osm_ways": [
+   124865434,
+   137060374
+  ]
+ },
+ "bbox_lonlat": [
+  -87.63079,
+  41.88258,
+  -87.62957,
+  41.88312
+ ]
+}

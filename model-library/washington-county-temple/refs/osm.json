@@ -1,0 +1,743 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-22T06:01:18Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 13196100903,
+  "lat": 41.8833774,
+  "lon": -87.6298290,
+  "tags": {
+    "artwork_type": "sculpture",
+    "blind": "yes",
+    "name": "Chicago Picasso Braille Model",
+    "tourism": "artwork",
+    "wikidata": "Q5095736",
+    "wikipedia": "en:Chicago Picasso"
+  }
+},
+{
+  "type": "way",
+  "id": 64888429,
+  "bounds": {
+    "minlat": 41.8821095,
+    "minlon": -87.6301411,
+    "maxlat": 41.8825583,
+    "maxlon": -87.6295674
+  },
+  "geometry": [
+    { "lat": 41.8823194, "lon": -87.6300234 },
+    { "lat": 41.8823100, "lon": -87.6300104 },
+    { "lat": 41.8822869, "lon": -87.6300097 },
+    { "lat": 41.8822791, "lon": -87.6299968 },
+    { "lat": 41.8822791, "lon": -87.6299706 },
+    { "lat": 41.8822618, "lon": -87.6299508 },
+    { "lat": 41.8822439, "lon": -87.6299572 },
+    { "lat": 41.8822337, "lon": -87.6299452 },
+    { "lat": 41.8822341, "lon": -87.6299121 },
+    { "lat": 41.8822264, "lon": -87.6298982 },
+    { "lat": 41.8822003, "lon": -87.6298969 },
+    { "lat": 41.8821937, "lon": -87.6298883 },
+    { "lat": 41.8821938, "lon": -87.6298564 },
+    { "lat": 41.8821868, "lon": -87.6298452 },
+    { "lat": 41.8821638, "lon": -87.6298426 },
+    { "lat": 41.8821551, "lon": -87.6298255 },
+    { "lat": 41.8821549, "lon": -87.6298009 },
+    { "lat": 41.8821417, "lon": -87.6297882 },
+    { "lat": 41.8821220, "lon": -87.6297889 },
+    { "lat": 41.8821095, "lon": -87.6297737 },
+    { "lat": 41.8821098, "lon": -87.6296582 },
+    { "lat": 41.8821101, "lon": -87.6295686 },
+    { "lat": 41.8822581, "lon": -87.6295698 },
+    { "lat": 41.8823032, "lon": -87.6295674 },
+    { "lat": 41.8823002, "lon": -87.6298631 },
+    { "lat": 41.8825583, "lon": -87.6298678 },
+    { "lat": 41.8825582, "lon": -87.6301227 },
+    { "lat": 41.8823711, "lon": -87.6301149 },
+    { "lat": 41.8823484, "lon": -87.6301411 },
+    { "lat": 41.8823213, "lon": -87.6301391 },
+    { "lat": 41.8823194, "lon": -87.6300234 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "70",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Madison Street",
+    "addr:street:name": "Madison",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:use": "office",
+    "chicago:building_id": "356148",
+    "height": "16",
+    "name": "Three First National Plaza",
+    "wikidata": "Q1787391",
+    "wikipedia": "en:Three First National Plaza"
+  }
+},
+{
+  "type": "way",
+  "id": 108240968,
+  "bounds": {
+    "minlat": 41.8833424,
+    "minlon": -87.6316940,
+    "maxlat": 41.8843551,
+    "maxlon": -87.6310968
+  },
+  "geometry": [
+    { "lat": 41.8833480, "lon": -87.6310968 },
+    { "lat": 41.8838481, "lon": -87.6311053 },
+    { "lat": 41.8838864, "lon": -87.6311060 },
+    { "lat": 41.8843551, "lon": -87.6311140 },
+    { "lat": 41.8843500, "lon": -87.6316551 },
+    { "lat": 41.8843499, "lon": -87.6316703 },
+    { "lat": 41.8841061, "lon": -87.6316661 },
+    { "lat": 41.8841093, "lon": -87.6313288 },
+    { "lat": 41.8839919, "lon": -87.6313268 },
+    { "lat": 41.8839913, "lon": -87.6313922 },
+    { "lat": 41.8839232, "lon": -87.6313911 },
+    { "lat": 41.8839222, "lon": -87.6314976 },
+    { "lat": 41.8839522, "lon": -87.6314981 },
+    { "lat": 41.8839505, "lon": -87.6316732 },
+    { "lat": 41.8837471, "lon": -87.6316696 },
+    { "lat": 41.8837486, "lon": -87.6315160 },
+    { "lat": 41.8837762, "lon": -87.6315165 },
+    { "lat": 41.8837765, "lon": -87.6314910 },
+    { "lat": 41.8836941, "lon": -87.6314896 },
+    { "lat": 41.8836952, "lon": -87.6313818 },
+    { "lat": 41.8837103, "lon": -87.6313820 },
+    { "lat": 41.8837109, "lon": -87.6313214 },
+    { "lat": 41.8835956, "lon": -87.6313194 },
+    { "lat": 41.8835920, "lon": -87.6316940 },
+    { "lat": 41.8833424, "lon": -87.6316897 },
+    { "lat": 41.8833432, "lon": -87.6316123 },
+    { "lat": 41.8833480, "lon": -87.6310968 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "118",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North Clark Street",
+    "addr:street:name": "Clark",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "public",
+    "building:levels": "12",
+    "chicago:building_id": "837879",
+    "government": "administrative",
+    "name": "Cook County Building",
+    "office": "government",
+    "operator": "Cook County",
+    "wikidata": "Q295396",
+    "wikipedia": "en:City Hall-County Building"
+  }
+},
+{
+  "type": "way",
+  "id": 124865434,
+  "bounds": {
+    "minlat": 41.8826125,
+    "minlon": -87.6302871,
+    "maxlat": 41.8831139,
+    "maxlon": -87.6296194
+  },
+  "geometry": [
+    { "lat": 41.8831111, "lon": -87.6302871 },
+    { "lat": 41.8831109, "lon": -87.6300347 },
+    { "lat": 41.8831117, "lon": -87.6299181 },
+    { "lat": 41.8831121, "lon": -87.6298697 },
+    { "lat": 41.8831125, "lon": -87.6298156 },
+    { "lat": 41.8831129, "lon": -87.6297539 },
+    { "lat": 41.8831139, "lon": -87.6296196 },
+    { "lat": 41.8827713, "lon": -87.6296194 },
+    { "lat": 41.8827730, "lon": -87.6297461 },
+    { "lat": 41.8827567, "lon": -87.6297454 },
+    { "lat": 41.8827562, "lon": -87.6297049 },
+    { "lat": 41.8827288, "lon": -87.6297009 },
+    { "lat": 41.8826125, "lon": -87.6297007 },
+    { "lat": 41.8826137, "lon": -87.6301999 },
+    { "lat": 41.8827554, "lon": -87.6302038 },
+    { "lat": 41.8827556, "lon": -87.6301613 },
+    { "lat": 41.8827747, "lon": -87.6301619 },
+    { "lat": 41.8827742, "lon": -87.6302848 },
+    { "lat": 41.8831111, "lon": -87.6302871 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "69",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Washington Street",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "public",
+    "building:levels": "35",
+    "chicago:building_id": "355581",
+    "ele": "182",
+    "gnis:feature_id": "1826462",
+    "government": "administrative",
+    "name": "George W. Dunne Cook County Administration Building",
+    "name:etymology:wikidata": "Q5538680",
+    "name:etymology:wikipedia": "en:George Dunne",
+    "office": "government",
+    "polling_station": "yes",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 124865476,
+  "bounds": {
+    "minlat": 41.8835941,
+    "minlon": -87.6300418,
+    "maxlat": 41.8836515,
+    "maxlon": -87.6299164
+  },
+  "geometry": [
+    { "lat": 41.8836508, "lon": -87.6300418 },
+    { "lat": 41.8836515, "lon": -87.6299170 },
+    { "lat": 41.8835949, "lon": -87.6299164 },
+    { "lat": 41.8835941, "lon": -87.6300412 },
+    { "lat": 41.8836508, "lon": -87.6300418 }
+  ],
+  "tags": {
+    "area": "yes",
+    "artist_name": "Pablo Picasso",
+    "artwork_type": "sculpture",
+    "material": "metal",
+    "name": "Chicago Picasso",
+    "start_date": "1967",
+    "tourism": "artwork",
+    "wheelchair": "yes",
+    "wheelchair:description": "Braille explanation",
+    "wikidata": "Q5095736",
+    "wikipedia": "en:Chicago Picasso"
+  }
+},
+{
+  "type": "way",
+  "id": 124865494,
+  "bounds": {
+    "minlat": 41.8833293,
+    "minlon": -87.6293261,
+    "maxlat": 41.8843975,
+    "maxlon": -87.6280955
+  },
+  "geometry": [
+    { "lat": 41.8843907, "lon": -87.6293261 },
+    { "lat": 41.8843967, "lon": -87.6282349 },
+    { "lat": 41.8843975, "lon": -87.6281195 },
+    { "lat": 41.8838537, "lon": -87.6281101 },
+    { "lat": 41.8833414, "lon": -87.6280955 },
+    { "lat": 41.8833348, "lon": -87.6284501 },
+    { "lat": 41.8833345, "lon": -87.6284982 },
+    { "lat": 41.8833293, "lon": -87.6292784 },
+    { "lat": 41.8833797, "lon": -87.6292797 },
+    { "lat": 41.8833798, "lon": -87.6293015 },
+    { "lat": 41.8836001, "lon": -87.6293054 },
+    { "lat": 41.8836544, "lon": -87.6293073 },
+    { "lat": 41.8836906, "lon": -87.6293086 },
+    { "lat": 41.8836948, "lon": -87.6291157 },
+    { "lat": 41.8836809, "lon": -87.6291137 },
+    { "lat": 41.8836826, "lon": -87.6290159 },
+    { "lat": 41.8837126, "lon": -87.6290169 },
+    { "lat": 41.8838327, "lon": -87.6290207 },
+    { "lat": 41.8838500, "lon": -87.6290200 },
+    { "lat": 41.8839085, "lon": -87.6290227 },
+    { "lat": 41.8839030, "lon": -87.6293096 },
+    { "lat": 41.8840307, "lon": -87.6293143 },
+    { "lat": 41.8841726, "lon": -87.6293171 },
+    { "lat": 41.8843907, "lon": -87.6293261 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "108",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "alt_name": "Block 37",
+    "building": "retail",
+    "chicago:building_id": "847027",
+    "name": "Block 37 Shops",
+    "shop": "mall",
+    "wikidata": "Q4546763",
+    "wikipedia": "en:Block 37"
+  }
+},
+{
+  "type": "way",
+  "id": 124873920,
+  "bounds": {
+    "minlat": 41.8826097,
+    "minlon": -87.6317884,
+    "maxlat": 41.8831158,
+    "maxlon": -87.6310505
+  },
+  "geometry": [
+    { "lat": 41.8830863, "lon": -87.6310527 },
+    { "lat": 41.8826354, "lon": -87.6310505 },
+    { "lat": 41.8826184, "lon": -87.6310615 },
+    { "lat": 41.8826128, "lon": -87.6310848 },
+    { "lat": 41.8826097, "lon": -87.6317477 },
+    { "lat": 41.8826162, "lon": -87.6317714 },
+    { "lat": 41.8826343, "lon": -87.6317796 },
+    { "lat": 41.8827042, "lon": -87.6317810 },
+    { "lat": 41.8830747, "lon": -87.6317881 },
+    { "lat": 41.8830930, "lon": -87.6317884 },
+    { "lat": 41.8831062, "lon": -87.6317810 },
+    { "lat": 41.8831125, "lon": -87.6317643 },
+    { "lat": 41.8831158, "lon": -87.6310930 },
+    { "lat": 41.8831068, "lon": -87.6310652 },
+    { "lat": 41.8830863, "lon": -87.6310527 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "111",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Washington Street",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "22",
+    "chicago:building_id": "355584",
+    "ele": "181",
+    "gnis:feature_id": "1826090",
+    "height": "91",
+    "name": "Burnham Center",
+    "ref:nrhp": "84000988",
+    "wikidata": "Q18589155",
+    "wikipedia": "en:Burnham Center"
+  }
+},
+{
+  "type": "way",
+  "id": 124873932,
+  "bounds": {
+    "minlat": 41.8821117,
+    "minlon": -87.6292668,
+    "maxlat": 41.8825623,
+    "maxlon": -87.6280830
+  },
+  "geometry": [
+    { "lat": 41.8821117, "lon": -87.6292568 },
+    { "lat": 41.8825429, "lon": -87.6292665 },
+    { "lat": 41.8825571, "lon": -87.6292668 },
+    { "lat": 41.8825614, "lon": -87.6290236 },
+    { "lat": 41.8825623, "lon": -87.6280837 },
+    { "lat": 41.8821295, "lon": -87.6280830 },
+    { "lat": 41.8821216, "lon": -87.6286069 },
+    { "lat": 41.8821182, "lon": -87.6288272 },
+    { "lat": 41.8821117, "lon": -87.6292568 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North Dearborn Street",
+    "addr:street:name": "Dearborn",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "17",
+    "chicago:building_id": "356119",
+    "ele": "182",
+    "gnis:feature_id": "1836808",
+    "name": "State-Madison Building",
+    "source": "USGS Geonames",
+    "website": "https://1northdearborn.com/",
+    "wikipedia": "en:One North Dearborn"
+  }
+},
+{
+  "type": "way",
+  "id": 137060374,
+  "bounds": {
+    "minlat": 41.8826067,
+    "minlon": -87.6307704,
+    "maxlat": 41.8831117,
+    "maxlon": -87.6304588
+  },
+  "geometry": [
+    { "lat": 41.8831096, "lon": -87.6307704 },
+    { "lat": 41.8831117, "lon": -87.6304648 },
+    { "lat": 41.8827473, "lon": -87.6304604 },
+    { "lat": 41.8826087, "lon": -87.6304588 },
+    { "lat": 41.8826067, "lon": -87.6307644 },
+    { "lat": 41.8831096, "lon": -87.6307704 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "77",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Washington Street",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "alt_name": "Chicago Temple Building",
+    "amenity": "place_of_worship",
+    "building": "office",
+    "building:levels": "23",
+    "building:name": "Chicago Temple Building",
+    "chicago:building_id": "355586",
+    "denomination": "methodist",
+    "denomination:wikidata": "Q14687499",
+    "denomination:wikipedia": "en:First United Methodist Church of Chicago",
+    "ele": "181",
+    "name": "First United Methodist Church of Chicago",
+    "religion": "christian",
+    "wikidata": "Q14687499",
+    "wikipedia": "en:First United Methodist Church of Chicago"
+  }
+},
+{
+  "type": "way",
+  "id": 145080934,
+  "bounds": {
+    "minlat": 41.8820905,
+    "minlon": -87.6313375,
+    "maxlat": 41.8825147,
+    "maxlon": -87.6310395
+  },
+  "geometry": [
+    { "lat": 41.8825090, "lon": -87.6313375 },
+    { "lat": 41.8825147, "lon": -87.6310474 },
+    { "lat": 41.8820974, "lon": -87.6310395 },
+    { "lat": 41.8820905, "lon": -87.6313260 },
+    { "lat": 41.8825090, "lon": -87.6313375 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "10-20",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North Clark Street",
+    "addr:street:name": "Clark",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "36",
+    "chicago:building_id": "356188",
+    "height": "122",
+    "name": "Avondale Center"
+  }
+},
+{
+  "type": "way",
+  "id": 145625872,
+  "bounds": {
+    "minlat": 41.8830488,
+    "minlon": -87.6304044,
+    "maxlat": 41.8830883,
+    "maxlon": -87.6303506
+  },
+  "geometry": [
+    { "lat": 41.8830876, "lon": -87.6304044 },
+    { "lat": 41.8830883, "lon": -87.6303515 },
+    { "lat": 41.8830495, "lon": -87.6303506 },
+    { "lat": 41.8830488, "lon": -87.6304035 },
+    { "lat": 41.8830876, "lon": -87.6304044 }
+  ],
+  "tags": {
+    "area": "yes",
+    "artist_name": "Joan Miro",
+    "artwork_type": "sculpture",
+    "name": "Miro's Chicago",
+    "tourism": "artwork",
+    "wheelchair": "yes",
+    "wheelchair:description": "Braille explanation",
+    "wikidata": "Q3054192",
+    "wikipedia": "en:Miró's Chicago"
+  }
+},
+{
+  "type": "way",
+  "id": 145625876,
+  "bounds": {
+    "minlat": 41.8826126,
+    "minlon": -87.6292719,
+    "maxlat": 41.8831175,
+    "maxlon": -87.6289887
+  },
+  "geometry": [
+    { "lat": 41.8831175, "lon": -87.6289942 },
+    { "lat": 41.8831069, "lon": -87.6292719 },
+    { "lat": 41.8827267, "lon": -87.6292642 },
+    { "lat": 41.8826676, "lon": -87.6292631 },
+    { "lat": 41.8826126, "lon": -87.6292620 },
+    { "lat": 41.8826171, "lon": -87.6290236 },
+    { "lat": 41.8826181, "lon": -87.6289905 },
+    { "lat": 41.8827606, "lon": -87.6289887 },
+    { "lat": 41.8831175, "lon": -87.6289942 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "33",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North Dearborn Street",
+    "addr:street:name": "Dearborn",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "25",
+    "chicago:building_id": "355522",
+    "name": "33 North Dearborn Building"
+  }
+},
+{
+  "type": "way",
+  "id": 145625877,
+  "bounds": {
+    "minlat": 41.8826084,
+    "minlon": -87.6289942,
+    "maxlat": 41.8831203,
+    "maxlon": -87.6280824
+  },
+  "geometry": [
+    { "lat": 41.8829675, "lon": -87.6280879 },
+    { "lat": 41.8826102, "lon": -87.6280824 },
+    { "lat": 41.8826084, "lon": -87.6282873 },
+    { "lat": 41.8826262, "lon": -87.6282876 },
+    { "lat": 41.8826215, "lon": -87.6288427 },
+    { "lat": 41.8827618, "lon": -87.6288449 },
+    { "lat": 41.8827606, "lon": -87.6289887 },
+    { "lat": 41.8831175, "lon": -87.6289942 },
+    { "lat": 41.8831203, "lon": -87.6283962 },
+    { "lat": 41.8829662, "lon": -87.6283950 },
+    { "lat": 41.8829675, "lon": -87.6280879 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "20",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North State Street",
+    "addr:street:name": "State",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "hotel",
+    "building:levels": "15",
+    "chicago:building_id": "814515",
+    "height": "61.5 m",
+    "name": "Reliance Building",
+    "ref:nrhp": "70000237",
+    "wikidata": "Q786387",
+    "wikipedia": "en:Reliance Building"
+  }
+},
+{
+  "type": "way",
+  "id": 686200364,
+  "bounds": {
+    "minlat": 41.8820956,
+    "minlon": -87.6307539,
+    "maxlat": 41.8825582,
+    "maxlon": -87.6301149
+  },
+  "geometry": [
+    { "lat": 41.8825582, "lon": -87.6301227 },
+    { "lat": 41.8825524, "lon": -87.6307539 },
+    { "lat": 41.8823256, "lon": -87.6307504 },
+    { "lat": 41.8820956, "lon": -87.6307490 },
+    { "lat": 41.8820977, "lon": -87.6306567 },
+    { "lat": 41.8821031, "lon": -87.6304256 },
+    { "lat": 41.8821159, "lon": -87.6304102 },
+    { "lat": 41.8821392, "lon": -87.6304106 },
+    { "lat": 41.8821522, "lon": -87.6303979 },
+    { "lat": 41.8821539, "lon": -87.6303729 },
+    { "lat": 41.8821632, "lon": -87.6303573 },
+    { "lat": 41.8821807, "lon": -87.6303582 },
+    { "lat": 41.8821905, "lon": -87.6303425 },
+    { "lat": 41.8821906, "lon": -87.6303137 },
+    { "lat": 41.8822015, "lon": -87.6302961 },
+    { "lat": 41.8822243, "lon": -87.6302977 },
+    { "lat": 41.8822329, "lon": -87.6302856 },
+    { "lat": 41.8822318, "lon": -87.6302561 },
+    { "lat": 41.8822410, "lon": -87.6302441 },
+    { "lat": 41.8822634, "lon": -87.6302435 },
+    { "lat": 41.8822765, "lon": -87.6302301 },
+    { "lat": 41.8822767, "lon": -87.6302004 },
+    { "lat": 41.8822881, "lon": -87.6301875 },
+    { "lat": 41.8823059, "lon": -87.6301882 },
+    { "lat": 41.8823145, "lon": -87.6301798 },
+    { "lat": 41.8823152, "lon": -87.6301562 },
+    { "lat": 41.8823213, "lon": -87.6301391 },
+    { "lat": 41.8823484, "lon": -87.6301411 },
+    { "lat": 41.8823711, "lon": -87.6301149 },
+    { "lat": 41.8825582, "lon": -87.6301227 }
+  ],
+  "tags": {
+    "building": "yes",
+    "building:levels": "57",
+    "height": "234"
+  }
+},
+{
+  "type": "way",
+  "id": 686200366,
+  "bounds": {
+    "minlat": 41.8821031,
+    "minlon": -87.6304256,
+    "maxlat": 41.8823213,
+    "maxlon": -87.6297737
+  },
+  "geometry": [
+    { "lat": 41.8823213, "lon": -87.6301391 },
+    { "lat": 41.8823152, "lon": -87.6301562 },
+    { "lat": 41.8823145, "lon": -87.6301798 },
+    { "lat": 41.8823059, "lon": -87.6301882 },
+    { "lat": 41.8822881, "lon": -87.6301875 },
+    { "lat": 41.8822767, "lon": -87.6302004 },
+    { "lat": 41.8822765, "lon": -87.6302301 },
+    { "lat": 41.8822634, "lon": -87.6302435 },
+    { "lat": 41.8822410, "lon": -87.6302441 },
+    { "lat": 41.8822318, "lon": -87.6302561 },
+    { "lat": 41.8822329, "lon": -87.6302856 },
+    { "lat": 41.8822243, "lon": -87.6302977 },
+    { "lat": 41.8822015, "lon": -87.6302961 },
+    { "lat": 41.8821906, "lon": -87.6303137 },
+    { "lat": 41.8821905, "lon": -87.6303425 },
+    { "lat": 41.8821807, "lon": -87.6303582 },
+    { "lat": 41.8821632, "lon": -87.6303573 },
+    { "lat": 41.8821539, "lon": -87.6303729 },
+    { "lat": 41.8821522, "lon": -87.6303979 },
+    { "lat": 41.8821392, "lon": -87.6304106 },
+    { "lat": 41.8821159, "lon": -87.6304102 },
+    { "lat": 41.8821031, "lon": -87.6304256 },
+    { "lat": 41.8821086, "lon": -87.6300975 },
+    { "lat": 41.8821095, "lon": -87.6297737 },
+    { "lat": 41.8821220, "lon": -87.6297889 },
+    { "lat": 41.8821417, "lon": -87.6297882 },
+    { "lat": 41.8821549, "lon": -87.6298009 },
+    { "lat": 41.8821551, "lon": -87.6298255 },
+    { "lat": 41.8821638, "lon": -87.6298426 },
+    { "lat": 41.8821868, "lon": -87.6298452 },
+    { "lat": 41.8821938, "lon": -87.6298564 },
+    { "lat": 41.8821937, "lon": -87.6298883 },
+    { "lat": 41.8822003, "lon": -87.6298969 },
+    { "lat": 41.8822264, "lon": -87.6298982 },
+    { "lat": 41.8822341, "lon": -87.6299121 },
+    { "lat": 41.8822337, "lon": -87.6299452 },
+    { "lat": 41.8822439, "lon": -87.6299572 },
+    { "lat": 41.8822618, "lon": -87.6299508 },
+    { "lat": 41.8822791, "lon": -87.6299706 },
+    { "lat": 41.8822791, "lon": -87.6299968 },
+    { "lat": 41.8822869, "lon": -87.6300097 },
+    { "lat": 41.8823100, "lon": -87.6300104 },
+    { "lat": 41.8823194, "lon": -87.6300234 },
+    { "lat": 41.8823213, "lon": -87.6301391 }
+  ],
+  "tags": {
+    "building": "yes",
+    "building:levels": "10"
+  }
+},
+{
+  "type": "way",
+  "id": 686325215,
+  "bounds": {
+    "minlat": 41.8833293,
+    "minlon": -87.6293073,
+    "maxlat": 41.8836711,
+    "maxlon": -87.6284501
+  },
+  "geometry": [
+    { "lat": 41.8836711, "lon": -87.6284610 },
+    { "lat": 41.8833348, "lon": -87.6284501 },
+    { "lat": 41.8833345, "lon": -87.6284982 },
+    { "lat": 41.8833293, "lon": -87.6292784 },
+    { "lat": 41.8833797, "lon": -87.6292797 },
+    { "lat": 41.8833798, "lon": -87.6293015 },
+    { "lat": 41.8836001, "lon": -87.6293054 },
+    { "lat": 41.8836544, "lon": -87.6293073 },
+    { "lat": 41.8836602, "lon": -87.6290140 },
+    { "lat": 41.8836711, "lon": -87.6284610 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "22",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "West Washington Street",
+    "amenity": "studio",
+    "building:levels": "17",
+    "building:part": "yes",
+    "name": "CBS 2 Broadcast Center",
+    "studio": "television",
+    "wikidata": "Q7947005",
+    "wikipedia": "en:WBBM-TV"
+  }
+},
+{
+  "type": "way",
+  "id": 941930055,
+  "bounds": {
+    "minlat": 41.8823002,
+    "minlon": -87.6298678,
+    "maxlat": 41.8825613,
+    "maxlon": -87.6295674
+  },
+  "geometry": [
+    { "lat": 41.8825583, "lon": -87.6298678 },
+    { "lat": 41.8825587, "lon": -87.6298310 },
+    { "lat": 41.8825613, "lon": -87.6295720 },
+    { "lat": 41.8824686, "lon": -87.6295704 },
+    { "lat": 41.8823943, "lon": -87.6295690 },
+    { "lat": 41.8823032, "lon": -87.6295674 },
+    { "lat": 41.8823002, "lon": -87.6298631 },
+    { "lat": 41.8825583, "lon": -87.6298678 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "10",
+    "addr:postcode": "60602",
+    "addr:state": "IL",
+    "addr:street": "North Dearborn Street",
+    "building": "office",
+    "name": "Ten North Dearborn"
+  }
+},
+{
+  "type": "way",
+  "id": 1175442377,
+  "bounds": {
+    "minlat": 41.8831721,
+    "minlon": -87.6305427,
+    "maxlat": 41.8832010,
+    "maxlon": -87.6302090
+  },
+  "geometry": [
+    { "lat": 41.8832001, "lon": -87.6305427 },
+    { "lat": 41.8831721, "lon": -87.6305425 },
+    { "lat": 41.8831731, "lon": -87.6302090 },
+    { "lat": 41.8832010, "lon": -87.6302091 },
+    { "lat": 41.8832001, "lon": -87.6305427 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+}
+
+  ]
+}
+
