@@ -112,10 +112,12 @@ function painted(THREE) {
     southA: pavers(72, 125, 8, 8, 1, wave), southB: pavers(72, 125, 8, 8, 12, (i, j) => wave(i, j + 125)), middle: pavers(76, 196, 5, 5, 2, lace), north: pavers(62, 130, 7, 7, 3, wing),
     concrete: plain("#bcb9b0", 4, "rgba(120,115,105,.025)", "rgba(235,232,222,.03)", (g, w, h) => { g.fillStyle = "rgba(95,92,86,.55)"; for (const k of [0, 256]) { g.fillRect(k, 0, 2, h); g.fillRect(0, k, w, 2); } }),
     // light warm asphalt: fine mottling, a few square patches, long seams and thin sealed cracks
-    asphalt: plain("#a8a59e", 14, "rgba(120,116,108,.07)", "rgba(200,197,188,.07)", (g, w, h) => {
-      const r = seeded(15); for (let i = 0; i < 5; i++) { g.fillStyle = r() < .6 ? "rgba(128,125,118,.22)" : "rgba(188,185,177,.22)"; g.fillRect(20 + r() * 380, 20 + r() * 380, 30 + r() * 70, 24 + r() * 60); }
-      g.fillStyle = "rgba(112,109,102,.28)"; g.fillRect(0, 170, w, 2); g.fillRect(0, 425, w, 2); g.strokeStyle = "rgba(104,101,95,.3)"; g.lineWidth = 1.5; for (let i = 0; i < 4; i++) { let x = 60 + r() * 380, y = 40 + r() * 200; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 7; k++) g.lineTo(x += r() * 16 - 8, y += 10 + r() * 14); g.stroke(); }
+    asphalt: plain("#cbc9c3", 14, "rgba(150,146,138,.07)", "rgba(224,221,213,.07)", (g, w, h) => {
+      const r = seeded(15); for (let i = 0; i < 5; i++) { g.fillStyle = r() < .6 ? "rgba(160,157,150,.20)" : "rgba(222,220,213,.25)"; g.fillRect(20 + r() * 380, 20 + r() * 380, 30 + r() * 70, 24 + r() * 60); }
+      g.fillStyle = "rgba(140,137,130,.26)"; g.fillRect(0, 170, w, 2); g.fillRect(0, 425, w, 2); g.strokeStyle = "rgba(134,131,124,.28)"; g.lineWidth = 1.5; for (let i = 0; i < 4; i++) { let x = 60 + r() * 380, y = 40 + r() * 200; g.beginPath(); g.moveTo(x, y); for (let k = 0; k < 7; k++) g.lineTo(x += r() * 16 - 8, y += 10 + r() * 14); g.stroke(); }
     }),
+    // the soft shadow a bus stands in: dark under the body, fading out past its sides
+    busShade: make(256, 96, (g, w, h) => { for (let i = 0; i < 22; i++) { g.fillStyle = "rgba(38,36,34,.062)"; const d = 1 + i * 1.05, e = d * .95; g.beginPath(); g.roundRect(d, e, w - 2 * d, h - 2 * e, 24 - i * .7); g.fill(); } }),
     // the buses' destination signs, amber on dark: route 56 above, route 76 below
     signs: make(512, 160, (g) => { g.fillStyle = "#23211d"; g.fillRect(0, 0, 512, 160); g.fillStyle = "#ffb02e"; g.font = "bold 56px 'Helvetica Neue', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("56 Milwaukee", 256, 42, 480); g.fillText("76 Diversey", 256, 122, 480); }),
     // dark stone-look slabs, 0.9 x 0.45 m in running bond; the drawing is turned 45 degrees on the ground
@@ -135,7 +137,7 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
   const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .9, metalness: 0, ...o }), tex = (map) => std(0xffffff, { map });
   const M = {
     concrete: tex(T.concrete), slabs: tex(T.slabs), southA: tex(T.southA), southB: tex(T.southB), middle: tex(T.middle), north: tex(T.north), stage: tex(T.stage), grate: tex(T.grate), roof: tex(T.roof), pale: tex(T.pale), soil: tex(T.soil),
-    asphalt: tex(T.asphalt), pad: std(0xe4e2dc, { map: T.concrete }), yellow: std(0xd9b24a), coach: std(0xeeede8, { roughness: .7 }), band: std(0x27479c, { roughness: .7 }), stripe: std(0xc23a40, { roughness: .7 }), pane: std(0x56646d, { roughness: .55 }), signs: std(0xffffff, { map: T.signs, emissive: 0xffffff, emissiveMap: T.signs, emissiveIntensity: .35 }),
+    asphalt: tex(T.asphalt), busShade: std(0xffffff, { map: T.busShade, transparent: true, depthWrite: false }), pad: std(0xe4e2dc, { map: T.concrete }), yellow: std(0xd9b24a), coach: std(0xeeede8, { roughness: .7 }), band: std(0x27479c, { roughness: .7 }), stripe: std(0xc23a40, { roughness: .7 }), pane: std(0x56646d, { roughness: .55 }), signs: std(0xffffff, { map: T.signs, emissive: 0xffffff, emissiveMap: T.signs, emissiveIntensity: .35 }),
     rim: std(0xc3c0b7), seat: std(0x9d9d97), stain: std(0xa48a6b), redlane: std(0x8a453d), green: std(0x4f9a52), line: std(0xe2e2dc),
     black: std(0x26282a, { roughness: .7 }), steel: std(0x9ea3a5, { roughness: .6, metalness: .1 }), blue: std(0x2079bd, { roughness: .7 }), white: std(0xdfddd3), under: std(0xd2cfc4),
     glass: std(0x9fb4b8, { transparent: true, opacity: .38, roughness: .55, depthWrite: false, side: THREE.DoubleSide }), frost: std(0x8f9a9b, { roughness: .6 }),
@@ -407,6 +409,7 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
     const q = (m, d, a, b, e, g, uv) => { const s = (i) => b[i] - a[i], t = (i) => e[i] - a[i], n = [s(1) * t(2) - s(2) * t(1), s(2) * t(0) - s(0) * t(2), s(0) * t(1) - s(1) * t(0)], P = [a, b, e, g], ok = n[0] * d[0] + n[1] * d[1] + n[2] * d[2] > 0, k = ok ? [0, 1, 2, 3] : [0, 3, 2, 1], W = P.map(F), U = uv && new Map(W.map((w, i) => [w, uv[i]])); quad(m, ...k.map((i) => W[i]), U && ((w) => { for (const [key, val] of U) if (key.every((x, i) => Math.abs(x - w[i]) < 1e-9)) return val; return [0, 0]; })); };
     const block = (m, u0, v0, z0, u1, v1, z1) => { const p = (u, v, z) => [u ? u1 : u0, v ? v1 : v0, z ? z1 : z0]; for (const [d, a] of [[[1, 0, 0], [[1, 0, 0], [1, 1, 0], [1, 1, 1], [1, 0, 1]]], [[-1, 0, 0], [[0, 0, 0], [0, 1, 0], [0, 1, 1], [0, 0, 1]]], [[0, 1, 0], [[0, 1, 0], [1, 1, 0], [1, 1, 1], [0, 1, 1]]], [[0, -1, 0], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]]], [[0, 0, 1], [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]]], [[0, 0, -1], [[0, 0, 0], [1, 0, 0], [1, 1, 0], [0, 1, 0]]]]) q(m, d, ...a.map((t) => p(...t))); };
     const V = 1.3, front = [...arc(5.55, .75, .5, 70, 0, 5, .55), [6.1, .35], [6.1, -.35], ...arc(5.55, -.75, .5, 0, -70, 5, .55)].map(([u, v]) => [u, Math.max(-V, Math.min(V, v))]), nose = [[5.4, V], ...front, [5.4, -V]], tail = [[-5.95, -V], [-6.1, -1.15], [-6.1, 1.15], [-5.95, V]];
+    q(M.busShade, [0, 0, 1], [-6.95, -2.05, .035], [6.95, -2.05, .035], [6.95, 2.05, .035], [-6.95, 2.05, .035], [[0, 0], [1, 0], [1, 1], [0, 1]]);   // its shadow on the road
     // a strip round the nose or tail between two heights, pushed in by `d`
     const wrap = (m, path, z0, z1, d = 0) => { const p = d ? path.map(([u, v]) => [u - Math.sign(u) * d, v * (1 - d / V)]) : path; for (let i = 0; i + 1 < p.length; i++) { const a = p[i], b = p[i + 1]; q(m, [(a[0] + b[0]) / 2 - Math.sign(a[0]) * 4.6, (a[1] + b[1]) / 2, 0], [...a, z0], [...b, z0], [...b, z1], [...a, z1]); } };
     // a strip along one side, with gaps; s is 1 for the left, -1 for the right
@@ -414,7 +417,7 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
     const axles = [3.85, -3.2], arch = axles.map((u) => [u - .62, u + .62]), doors = [[4.5, 5.36], [-.75, .65]];
     for (const s of [1, -1]) {
       const D = s < 0 ? doors : [];
-      strip(M.steel, s, .32, .72, [...arch, ...D]); strip(M.coach, s, .72, .98, [...arch, ...D]); strip(M.stripe, s, .98, 1.06, D); strip(M.band, s, 1.06, 1.3, D); strip(M.coach, s, 1.3, 1.38, D);
+      strip(M.steel, s, .24, .72, [...arch, ...D]); strip(M.coach, s, .72, .98, [...arch, ...D]); strip(M.stripe, s, .98, 1.06, D); strip(M.band, s, 1.06, 1.3, D); strip(M.coach, s, 1.3, 1.38, D);
       strip(M.pane, s, 1.42, 2.46, D, V - .04); strip(M.black, s, 1.38, 1.44, D); strip(M.black, s, 2.42, 2.5, D); strip(M.coach, s, 2.5, 2.84);
       for (const u of [-5.95, -4.6, -3.3, -2, -.85, .72, 2, 3.2, 4.38, 5.3]) if (!D.some(([a, b]) => u > a - .02 && u + .1 < b)) block(M.black, u, s * (V - .06), 1.44, u + .1, s * V - s * .002, 2.42);
       for (const [a, b] of D) {                                                                                    // two leaves, glass set into dark frames
@@ -422,21 +425,21 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
         for (const u of [a, m - .04, b - .08]) block(M.black, u, s * (V - .07), .36, u + .08, s * (V - .025), 2.5); for (const z of [.34, 1.2, 2.42]) block(M.black, a + .08, s * (V - .07), z, b - .08, s * (V - .032), z + (z > 2 ? .08 : z > 1 ? .05 : .16));
       }
       axles.forEach((u, i) => {                                                                                    // wheel wells, tires and hubs
-        const [a, b] = arch[i], w = s * .92, o = s * V; q(M.shadow, [0, s, 0], [a, w, .32], [b, w, .32], [b, w, .98], [a, w, .98]); q(M.shadow, [0, 0, -1], [a, w, .98], [b, w, .98], [b, o, .98], [a, o, .98]); q(M.shadow, [1, 0, 0], [a, w, .32], [a, o, .32], [a, o, .98], [a, w, .98]); q(M.shadow, [-1, 0, 0], [b, w, .32], [b, o, .32], [b, o, .98], [b, w, .98]);
+        const [a, b] = arch[i], w = s * .92, o = s * V; q(M.shadow, [0, s, 0], [a, w, .24], [b, w, .24], [b, w, .98], [a, w, .98]); q(M.shadow, [0, 0, -1], [a, w, .98], [b, w, .98], [b, o, .98], [a, o, .98]); q(M.shadow, [1, 0, 0], [a, w, .24], [a, o, .24], [a, o, .98], [a, w, .98]); q(M.shadow, [-1, 0, 0], [b, w, .24], [b, o, .24], [b, o, .98], [b, w, .98]);
         const ringAt = (r, v) => Array.from({ length: 18 }, (_, k) => [u + Math.cos(k / 9 * Math.PI) * r, v, .485 + Math.sin(k / 9 * Math.PI) * r]), T0 = ringAt(.485, s * .95), T1 = ringAt(.485, s * 1.25), H1 = ringAt(.29, s * 1.25), H2 = ringAt(.24, s * 1.2);
         for (let k = 0; k < 18; k++) { const j = (k + 1) % 18, out = [T1[k][0] - u, 0, T1[k][2] - .485]; q(M.black, out, T0[k], T0[j], T1[j], T1[k]); q(M.black, [0, s, 0], T1[k], T1[j], H1[j], H1[k]); q(M.steel, [0, s, 0], H1[k], H1[j], H2[j], H2[k]); if (k % 2 === 0) q(M.steel, [0, s, 0], H2[k], H2[j], H2[(k + 2) % 18], [u, s * 1.2, .485]); }
       });
     }
     // nose: bumper, white panel with the two bands, windshield set in, sign box over it
-    wrap(M.black, nose, .3, .68); wrap(M.coach, nose, .68, .98); wrap(M.stripe, nose, .98, 1.06); wrap(M.band, nose, 1.06, 1.22); wrap(M.black, nose, 1.22, 1.28); wrap(M.pane, nose, 1.26, 2.46, .04); wrap(M.black, nose, 2.42, 2.5); wrap(M.black, nose, 2.5, 2.84); block(M.black, 6.05, -.03, 1.28, 6.1, .03, 2.42);
+    wrap(M.black, nose, .23, .68); wrap(M.coach, nose, .68, .98); wrap(M.stripe, nose, .98, 1.06); wrap(M.band, nose, 1.06, 1.22); wrap(M.black, nose, 1.22, 1.28); wrap(M.pane, nose, 1.26, 2.46, .04); wrap(M.black, nose, 2.42, 2.5); wrap(M.black, nose, 2.5, 2.84); block(M.black, 6.05, -.03, 1.28, 6.1, .03, 2.42);
     for (const s of [1, -1]) { block(M.black, 5.4, s * 1.24, 1.28, 5.47, s * 1.297, 2.42); block(M.lamp, 6, s * .72 - .13, .76, 6.1, s * .72 + .13, .92); block(M.black, 5.45, s * 1.24 - .02, 2.36, 6.35, s * 1.24 + .02, 2.4); block(M.black, 6.24, s * 1.34 - .13, 1.8, 6.34, s * 1.34 + .13, 2.43); block(M.stripe, -6.12, s * 1 - .09, 1.35, -6.05, s * 1 + .09, 1.75); }
     const v0 = row ? 0 : .5, sign = [[0, v0 + .02], [1, v0 + .02], [1, v0 + .48], [0, v0 + .48]];                  // read from ahead, and from the curb
     q(M.signs, [1, 0, 0], [6.13, -.95, 2.52], [6.13, .95, 2.52], [6.13, .95, 2.82], [6.13, -.95, 2.82], sign); q(M.signs, [0, -1, 0], [2.98, -V - .025, 2.14], [4.3, -V - .025, 2.14], [4.3, -V - .025, 2.4], [2.98, -V - .025, 2.4], sign);
     // tail: engine door, high window
-    wrap(M.black, tail, .3, .62); wrap(M.coach, tail, .62, .98); wrap(M.stripe, tail, .98, 1.06); wrap(M.band, tail, 1.06, 1.3); wrap(M.coach, tail, 1.3, 2.84); block(M.steel, -6.13, -.75, .66, -6.06, .75, .94); block(M.pane, -6.13, -.85, 1.95, -6.06, .85, 2.5);
+    wrap(M.black, tail, .23, .62); wrap(M.coach, tail, .62, .98); wrap(M.stripe, tail, .98, 1.06); wrap(M.band, tail, 1.06, 1.3); wrap(M.coach, tail, 1.3, 2.84); block(M.steel, -6.13, -.75, .66, -6.06, .75, .94); block(M.pane, -6.13, -.85, 1.95, -6.06, .85, 2.5);
     // rounded roof and what stands on it
     const plan = ccw([...nose, ...tail]), r1 = beside(plan, .1, true), r2 = beside(plan, .32, true); plan.forEach((a, i) => { const j = (i + 1) % plan.length, d = [(a[0] + plan[j][0]) / 2 > 5 ? 1 : (a[0] + plan[j][0]) / 2 < -5.9 ? -1 : 0, Math.sign(a[1] + plan[j][1]), 2]; q(M.coach, d, [...a, 2.84], [...plan[j], 2.84], [...r1[j], 2.99], [...r1[i], 2.99]); q(M.coach, d, [...r1[i], 2.99], [...r1[j], 2.99], [...r2[j], 3.06], [...r2[i], 3.06]); });
-    flat(M.coach, r2.map(([u, v]) => F([u, v, 0]).slice(0, 2)), 3.06 + y0); flat(M.shadow, plan.map(([u, v]) => F([u, v, 0]).slice(0, 2)), .32 + y0, undefined, [], true);
+    flat(M.coach, r2.map(([u, v]) => F([u, v, 0]).slice(0, 2)), 3.06 + y0); flat(M.shadow, plan.map(([u, v]) => F([u, v, 0]).slice(0, 2)), .24 + y0, undefined, [], true);
     block(M.coach, -5.3, -.82, 3, -3.1, .82, 3.3); block(M.steel, -5, -.62, 3.24, -3.4, .62, 3.34); block(M.coach, -1.9, -.9, 3, 1.5, .9, 3.24); block(M.steel, 2.6, -.4, 3, 3.4, .4, 3.14); block(M.steel, -2.8, -.35, 3, -2.2, .35, 3.12);
     // the bike rack, folded up against the nose
     const bar = (a, b) => tube(M.black, F(a), F(b), .022, .022, 4); for (const u of [6.2, 6.34]) { bar([u, -.8, .62], [u, .8, .62]); bar([u, -.8, 1.12], [u, .8, 1.12]); for (const v of [-.8, 0, .8]) bar([u, v, .62], [u, v, 1.12]); } for (const v of [-.5, .5]) bar([6.05, v, .55], [6.34, v, .62]);
