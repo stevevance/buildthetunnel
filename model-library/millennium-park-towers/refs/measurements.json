@@ -1,0 +1,59 @@
+{
+ "_note": "Metres above the local sidewalk unless marked. local_xz = metres east, south of [-87.6250, 41.8830] (x = dlon*111320*cos(41.8830), z = -dlat*111070). status: M measured (LiDAR/OSM), D from a City planned development drawing, S published source, P read off a photo, A assumed.",
+ "legacy-millennium-park": {
+  "address": "60 E Monroe St", "centre": [-87.625664, 41.881328], "ground_navd88_m": {"v": 181.15, "status": "M"},
+  "architect": "Solomon Cordwell Buenz", "completed": "2009 (sources vary: 2009-2010)", "storeys": "72 (CTBUH lists 73)",
+  "osm": {"building": 147478372, "parts": [147478375, 1179837736, 1179837738, 1179837739, 1178245971, 1178245973, 1179837735]},
+  "hide_osm": [147478372, 147478375, 1179837736, 1179837738, 1179837739, 1178245971, 1178245973, 1179837735],
+  "footprint_m": {"ew": 54.1, "ns": 49.9, "area_m2": 2536, "status": "M"},
+  "levels_m": {
+   "wedge_top": {"v": 249.3, "status": "S", "note": "CTBUH 249.3; PD drawing 822'-3\" = 250.6; 2018 LiDAR max 246.9"},
+   "wedge_low_edge": {"v": 247.6, "status": "D"}, "north_half_parapet": {"v": 241.5, "status": "D"}, "north_half_roof": {"v": 236.2, "status": "D"},
+   "top_residential": {"v": 230.7, "status": "D"}, "level_60_terrace_southwest": {"v": 191.5, "status": "D", "note": "OSM 194.4"},
+   "level_42_terrace_northwest": {"v": 136.5, "status": "D", "note": "OSM 133"}, "level_15_podium_roof": {"v": 53.8, "status": "M", "note": "PD 53.5"},
+   "level_13": {"v": 45.8, "status": "D"}, "low_roof_behind_wabash_facades": {"v": [24.5, 27.0], "status": "M"}, "wabash_facade_top_north_pair": {"v": 28.3, "status": "D"}},
+  "floor_to_floor_m": {"v": 3.07, "status": "D", "note": "levels 15-42 and 42-60"},
+  "wabash_facades_north_to_south": [
+   {"address": "21-23 S Wabash", "width_m": 11.9, "storeys": 6, "bays": 3, "note": "storefront, tall 2nd floor, two floors of arched windows (1872, Frederick Baumann), two flatter floors above, small cornice"},
+   {"address": "25-27 S Wabash", "width_m": 12.3, "storeys": 6, "bays": 4, "note": "storefront, wide 2nd floor window, four floors of four windows between dark piers, cornice with a small pediment and ball (c. 1872, refaced later)"},
+   {"address": "29-35 S Wabash", "width_m": 24.6, "storeys": 5, "bays": 4, "note": "light wall, four bays of three-part Chicago windows on four floors, deep bracketed cornice, about 3 m lower than the other two"}],
+  "wabash_facade_status": "D: proportions scaled from the 2005 west elevation; colours A",
+  "colors": {"glass": "#5f86ad", "glass_in_sun": "#c0d5e8", "spandrel": "#3f5c78", "balcony_slots": "#1b2126", "status": "P/A"}
+ },
+ "heritage-millennium-park": {
+  "address": "130 N Garland Ct", "centre": [-87.625763, 41.884001], "ground_navd88_m": {"v": 181.12, "status": "M"},
+  "architect": "Solomon Cordwell Buenz", "completed": 2005, "storeys": "57, plus two mechanical floors (builder says 59)",
+  "osm": {"building": 147397547, "parts": [686199648, 686199649, 686199650]}, "hide_osm": [147397547, 686199648, 686199649, 686199650],
+  "footprint_m": {"ew": 51.2, "ns": 87.1, "area_m2": 4290, "status": "M"},
+  "levels_m": {"mechanical_penthouse_top": {"v": 192.0, "status": "M"}, "main_penthouse_roof": {"v": 190.0, "status": "M"}, "tower_roof": {"v": 181.3, "status": "M"},
+   "south_wing_terrace": {"v": 90.3, "status": "M", "note": "LiDAR 2018 and 2022 agree; PD level 28 = 285'-6\" = 87.0"}, "south_wing_stair_block": {"v": 94.0, "status": "M"},
+   "podium_roof_west": {"v": 33.3, "status": "M"}, "podium_pool_house": {"v": 38.2, "status": "M"}, "podium_level_9": {"v": 32.6, "status": "D"}},
+  "local_xz": {"tower": "x -71..-38, z -152..-107", "penthouse": "x -60..-41, z -150..-115", "south_wing": "x -61..-38, z -107..-73.5", "pool_house": "x -87..-65, z -81..-67.6"},
+  "floor_to_floor_m": {"v": 3.0, "status": "D"},
+  "belts": {"curved_faces_every_floors": 6, "straight_faces_every_floors": 3, "status": "P"},
+  "wabash_front_north_to_south": [
+   {"name": "new north pavilion", "width_m": 14.5, "bays": 3, "note": "scored precast, tall windows, stone base"},
+   {"name": "historic A", "width_m": 14.3, "bays": 6, "arched_floors": 4, "note": "buff stone, round-arched windows, bracketed cornice; photographed"},
+   {"name": "historic B", "width_m": 14.8, "bays": 6, "arched_floors": 4, "note": "arched windows in slender columns; not photographed"},
+   {"name": "historic C", "width_m": 14.0, "bays": 6, "note": "three floors of flat-headed windows over three wide openings; not photographed"},
+   {"name": "historic D", "width_m": 14.8, "note": "two giant columns, one narrow and one very wide bay, five floors; tallest and newest looking; not photographed"},
+   {"name": "new south pavilion", "width_m": 13.8, "note": "scored precast, tall window, curved pool-house roof above"}],
+  "wabash_front_status": "D: scaled from the 2001 west base elevation; which name and year belongs to which facade was not found",
+  "colors": {"concrete_light": "#cfc3b3", "infill_brown": "#5b4a45", "bay_grey_brown": "#6b655b", "glass": "#4f7f80", "podium_precast": "#8f8670", "historic_A_stone": "#a08f72", "status": "P, by eye except the podium (#867c63) and stone (#876563 to #a08f72) samples"}
+ },
+ "smurfit-stone-building": {
+  "address": "150 N Michigan Ave", "centre": [-87.624972, 41.884826], "ground_navd88_m": {"v": 181.24, "status": "M", "note": "Randolph; Michigan side 181.50"},
+  "architect": "Sheldon Schlegman, A. Epstein and Sons", "completed": "1983 (CTBUH, first occupancy) or 1984 (Wikipedia, OSM)", "storeys": "39 tenant floors (CTBUH counts 41)",
+  "osm": {"building": 210671717, "parts": [284816227, 284816228, 284816229]}, "hide_osm": [210671717, 284816227, 284816228, 284816229],
+  "footprint_m": {"ew": 39.3, "ns": 46.2, "area_m2": 1686, "status": "M"},
+  "roof_planes": {"_note": "height above 181.2 m NAVD88 = a*x + b*z + c, local_xz; fitted to the 2018 LiDAR within 0.8 m",
+   "southwest_half": {"a": -0.996, "b": -0.916, "c": -39.10, "inliers": "76 of 148"}, "northeast_half": {"a": -0.993, "b": -0.940, "c": -50.61, "inliers": "96 of 194", "check_2022": [-1.020, -0.947, -51.84]},
+   "slope_deg": 53.6, "faces": "southeast", "plane_offset_m": 6.5},
+  "levels_m": {"tips": {"v": 177.4, "status": "S", "note": "planes reach 178 at both tips"}, "flat_main_roof_behind_the_slopes": {"v": 150, "status": "M"}, "west_corner_southwest_half": {"v": 142, "status": "M"}, "northeast_corner": {"v": 141, "status": "M"},
+   "low_edge_northeast_half": {"v": 111, "status": "M"}, "low_tip_southwest_half": {"v": 104, "status": "M"}},
+  "slot": {"width_m": 5.4, "length_m": 13.4, "status": "M", "note": "OSM part 284816227, open to the northwest above the flat roof"},
+  "floor_to_floor_m": {"v": 3.85, "status": "A", "note": "150 m over 39 floors"},
+  "colors": {"panel": "#e9ebe8", "window": "#1f2a38", "diamond_glass": "#233052", "plaza_granite": "#7b5548", "status": "P"}
+ },
+ "position_check": {"_note": "centreline (m_chicago_roads) to OSM wall; LiDAR wall edges agree within one 2 m cell", "wabash_to_legacy_m": 16.5, "wabash_to_heritage_m": [14.5, 15.2], "randolph_to_heritage_m": 12, "randolph_to_150n_m": 13.4, "michigan_to_150n_m": 22}
+}

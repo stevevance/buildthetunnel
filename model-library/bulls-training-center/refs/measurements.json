@@ -1,0 +1,34 @@
+{
+ "slug": "bulls-training-center",
+ "researched": "2026-12-22",
+ "origin_lonlat": [-87.6711, 41.88102],
+ "axes": "local metres: x east, y up, z south; y 0 = groundElevationNAVD88_m",
+ "groundElevationNAVD88_m": 181.15,
+ "ground_by_place_NAVD88_m": {"wood_st_roadway": 180.87, "wood_st_east_sidewalk": 180.96, "madison_st_roadway": 181.15, "madison_st_south_sidewalk": 181.14, "south_walk": 181.19},
+ "heights_m": {
+  "source": "ISGS IL_Cook_DSM_2022 less 181.15 (medians)",
+  "court_roof_edges": 12.9, "court_roof_ridge": 13.3, "lower_roof": 9.5, "green_roof": 4.9, "terrace": 4.9, "small_building_roof": 5.1,
+  "mechanical_screen_top": 12.6,
+  "screen_note": "95th percentile inside the rooftop unit's enclosure; approximate"
+ },
+ "design_heights_2013_ft": {"upper_parapet": 44, "upper_roof": 42, "lower_parapet": 32, "lower_roof": 30.42, "level_two": 16, "source": "360 Architecture elevations, PD 522 file pages 149-151"},
+ "plan_m": {
+  "source": "LiDAR roof edges, about 0.3 m",
+  "court_roof": {"west": "sawtooth", "east": 4.35, "north": -17.55, "south": 22.1},
+  "lower_roof": {"west_north_bay": -39.9, "west_south_bay": -38.9, "east": 15.0, "north": -29.2, "south": 30.4, "se_bay_east": 24.4, "se_bay_north": 20.9},
+  "se_bay_north_source": "OpenStreetMap",
+  "green_roof": {"west": 15.0, "east": 36.9, "north": -29.2, "south_east_part": 13.1, "south_west_part": 20.1, "step_x": 25.8},
+  "small_building": {"west": 52.1, "east": 73.2, "north": -30.2, "south": -9.2, "notch_west": 58.6, "notch_z": -17.4, "notch": "south-west corner cut away"},
+  "sawtooth": {"teeth": 4, "tips_x": -42.4, "roots_x": -40.9, "steps_z": [-17.3, -7.3, 2.6, 12.3], "south_end_z": 22.2, "note": "each tooth sticks out most at its north end, where a short face looks north. Steps' z from OpenStreetMap; x from LiDAR, which blurs the tips (OpenStreetMap has tips at -43.5 to -44.1)"}
+ },
+ "osm": {
+  "main_way": 325930649, "small_building_way": 554566682,
+  "main_outline_xz": [[-41.34,-28.16],[36.29,-29.37],[36.95,12.55],[25.75,12.73],[25.88,20.89],[23.31,20.93],[23.46,30.2],[-39.52,31.2],[-39.8,22.13],[-41.62,22.27],[-43.54,12.31],[-41.79,12.34],[-43.65,2.65],[-42.16,2.57],[-44.02,-7.21],[-42.42,-7.33],[-44.14,-17.23],[-41.02,-17.54]],
+  "small_outline_xz": [[51.36,-29.59],[72.68,-29.98],[73.06,-9.1],[57.96,-8.83],[57.8,-17.45],[51.59,-17.34]],
+  "check": "east, north and south walls within about 1 m of the LiDAR; the west wall is about 1.1 m too far west. Use the LiDAR's west edge."
+ },
+ "street_centerlines": {"source": "m_chicago_roads", "wood_x": -53.0, "madison_z": -42.0, "note": "the LiDAR's roadway on Wood St is centered near x -51.5, read off the plot, so agreement is about 1.5 m"},
+ "neighbors": {"project_1901_east_limit_x": -54.9, "elevated_track_x": [78, 84]},
+ "sidewalk_trees": {"madison_xz": [[-27,-31],[-12,-32],[-4.5,-31],[3,-32],[11,-32],[18.5,-31.5],[26,-31.5]], "south_walk_xz": [[-32,37],[-24,36],[-16,35],[-8,35],[0,35],[8,35],[15,35],[24,35],[31.5,34.5]], "wood_xz": [[-46,-16],[-46,-8],[-46,0],[-46,7],[-46,13]], "source": "read off lidar-heights.png, about 1 m"},
+ "suggested": {"tier": "M", "triangles_max": 25000, "materials_max": 25}
+}
