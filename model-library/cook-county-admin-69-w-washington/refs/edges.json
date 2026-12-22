@@ -1,0 +1,7 @@
+{
+ "frame": "local metres round [-87.6302, 41.88286]; x east, z south; y = 0 is 180.80 m NAVD88",
+ "court_west_edge": {"x": -20.2, "z": [-31.7, 29.3], "y_sidewalk": 0.1, "y_court": 0.2, "court_starts_z": -28.1,
+  "note": "the Chicago Temple's east wall line; this model draws nothing west of it. The Temple model's Washington sidewalk should meet x = -20.2 at y 0.1"},
+ "washington_south_curb_z": -31.7, "dearborn_west_curb_x": 57.0, "south_edge_z": 29.3,
+ "source": "2022 LiDAR: the gutter's low point is at z -32.1 (-0.14 m) and x 58.0 (-0.15 m)"
+}

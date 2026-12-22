@@ -1,0 +1,19 @@
+{
+ "slug":"sheridan-2800","units":"feet unless the key says m","date":"2026-12-22",
+ "frame":{"E_N":"feet from the south lot's SW corner; E along the Diversey lot line, N along Sheridan; Level 1 = 0","rotation_deg_ccw_from_true_east":1.48,
+  "anchor":"south lot SE corner (Diversey and Sheridan lot lines)","anchor_lonlat":[-87.6394748,41.9330065],"anchor_E_N":[193.25,0],
+  "note":"County parcels run about 3 to 4 ft wider than the printed lot lines. Size from the printed lines, anchored on the Sheridan side (ASSUMED); check against the west neighbor's wall and an orthophoto."},
+ "ground_NAVD88_m":{"level1_assumed":181.05,"sheridan_sidewalk_dtm":[180.8,181.1],"diversey_dtm_west_to_east":[180.54,181.11],"site_dtm":[180.8,181.4],"west_edge_raw":[180.25,181.66],"source":"ISGS IL_Cook_DTM_2022, refs/lidar-*.csv"},
+ "lot":{"south_width":193.25,"north_width":196.02,"overall_depth_on_sheridan":314.0,"south_lot_depth_scaled":150,"alley_between_lots_scaled":16,"north_lot_depth_scaled":148,"nw_public_alley":"on the north lot's west side","alley_clear_between_buildings_printed":22,"subarea_A_net_sf":61061,"source":"PD property line map, O2026-0027091 (July 2026); scaled values from deck p22"},
+ "tower_outline_E_N_levels3_up":[[15.8,73.0],[86.3,97.4],[116.6,123.7],[131.1,149.3],[192.6,113.8],[161.1,59.2],[154.7,63.2],[105.4,22.4],[100.0,27.8],[40.2,6.2]],
+ "tower_volumes":{"southwest":{"top":330,"front":[[40.2,6.2],[100.0,27.8]]},"middle":{"top":314,"front":[[105.4,22.4],[154.7,63.2]]},"northeast":{"top":298,"front":[[161.1,59.2],[192.6,113.8]]},"source":"outline scaled from deck p22/p24 (about +/-1 ft); 330 printed; 314 and 298 scaled from p25"},
+ "level28":{"indoor_outline_E_N":[[15.8,73.0],[86.3,97.4],[116.6,123.7],[140,105],[133,98],[107,75],[92,48],[99.9,27.8],[40.2,6.2]],"note":"indoor edge approximate; open terrace with a large and a small pool on the northeast and front-middle part"},
+ "levels_printed":{"L1":0,"L2":19.5,"L2_north_end_of_garage":24.25,"L2_5":29.0,"L2_5_north_end":33.75,"L3_tower":42.0,"L3_fitness":44.5,"L5_fitness":60.5,"roof":330},
+ "slab_bands_scaled_p25":[51.3,70.7,89.7,109.2,128.6,149.8,169.2,188.3,208.1,227.1,248.4,270],
+ "floor_to_floor":"about 9.7 (bands every two floors, 19.0 to 21.7); the top bay above 270 is one tall unbanded bay",
+ "south_podium":{"front_N":8,"front_E":[0,158],"curved_end":{"center_E_N":[158,37.5],"outer_radius":29.5,"level2_glass_radius":19.4},"level1_band_top":20,"cornice_top":38.3,"dog_run":"open deck at Level 2 along the west lot line"},
+ "north_building":{"levels3_5_E":[7.7,191.1],"levels3_5_N":[172.5,301.5],"low_strip_N":[301.5,311.7],"low_strip_top":40.8,"cornice_top":74.5,"level2_band":20,"level3_band":39.6,"rooftop_room_top":84,"dropoff_recess":"under the building at the southeast corner, about 31 deep by 90 long, open to the vacated alley","E_note":"level 1-2 west wall aligns; E measured from the south lot's west line"},
+ "connector_over_alley":{"E":[8.8,160.8],"underside":19,"top":42.7,"roof":"green roof"},
+ "existing_building":{"osm_way":210686959,"osm_tag":"building=construction (levels 6)","roof_above_ground_ft":85.6,"action":"hide"},
+ "neighbors_osm":{"west":[210326473,210326499],"north":[210687006],"northwest":[210327108],"east":[210686844,210686843]}
+}
