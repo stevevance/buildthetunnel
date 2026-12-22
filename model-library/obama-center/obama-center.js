@@ -7,25 +7,25 @@
 //     the Forum 1434240395; the Library 1531754627 and its roof garden 1528631087; the Nancy Pelosi Garden Pavilion
 //     1510607941; Home Court 1463249421 and its Main Court 1531768697; the Woman's Garden 1530944181; the Great Lawn
 //     1510670285; the plaza is the gap OSM leaves between the Museum, the Forum, the Library and the street).
-//   - Heights: Planned Development 1409 as revised February 10, 2021 (sheets PD-07.1 to 07.8 in the April 29, 2021
-//     minor-change section of gisapps.chicago.gov/gisimages/zoning_pds/PD1409.pdf): the Museum 219 ft to its roof (the 2018
-//     approval allowed 235 ft; ASCE gives a "225-foot main tower", which must be to the top of the letter screen), the Forum 22 ft, the
-//     Library 36 ft, the Program, Athletic and Activity Center ("Home Court") 50 ft at most.
-//   - The Museum's shape: the PD's four elevations at 1" = 50', which show every face widest about 83 ft up (the
-//     "representative tower level plan" is 120 ft square) and leaning in to about 97 ft at the roof and 105-109 ft at the
-//     ground, with sculptural facets at the corners; checked against photographs of the finished tower on Wikimedia Commons
-//     (April-June 2026). The corner facets, the stepped volume at the north-east corner and the sunken courtyards are left out.
-//   - The letter screen ("Words of Hope", Pentagram with Tod Williams Billie Tsien): 103 words of Obama's 2015 Selma speech in
-//     458 letters 4 ft 4 in tall (Pentagram; the Foundation says 5 ft), cast in concrete, wrapping the upper south-west corner,
-//     two elevations each about 84 ft tall and 67 ft wide (ASCE Civil Engineering Source, June 8, 2026). The words are the
-//     Foundation's (obama.org/visit/museum/exterior), split into the 19 lines the photographs show.
-//   - The stone: heavily figured grey granite, most pieces 9 ft 4 in tall (ASCE), drawn as courses of that height. The ribbed bas-relief at the south-east
-//     corner, the frosted light-box slot over the plaza entrance and the punched windows are placed from the photographs.
-//   - Cook County's 2022 LiDAR predates the buildings (that spring the site was an excavation), so nothing here is measured.
-//   Assumed: the Forum's and the Library's glass walls, roof slabs and planted roofs; the terrace over the parking structure
-//   (2.5 m) that carries the vegetable garden and the garden pavilion; Home Court as a 15 m gymnasium box in metal panels
-//   beside an 8 m masonry wing; the trees (a grove along Stony Island, a ring round the Woman's Garden, the lawn's edges).
-//   Reference images: model-library/obama-center/obama-center.md
+//   - Heights: Planned Development 1409 as revised February 10, 2021 (sheets PD-07.1 to 07.8): the Museum 219 ft to its roof, the
+//     Forum 22 ft, the Library 36 ft, the Program, Athletic and Activity Center ("Home Court") 50 ft at most.
+//   - The Museum's form (rebuilt 2026-12-22): scaled off the PD's four elevations (0.25 ft to a pixel) and checked by fitting the
+//     camera of five photographs to its corners (refs/fit_photos.py: the two best agree to 3 and 5 pixels in 1500): 118 ft square
+//     at the crease 84 ft up, leaning in 3.4 m to the roof and 1 m to the ground; the facet and wall across the south-west corner;
+//     the small north-west facet; the cut and ledge at the south-east; the square notch at the north-east (its rim 44.6 m up, from
+//     the photographs: the drawings have it at 46 m); every opening. Panels share corner points, so faces are flat and edges close.
+//   - The letter screen ("Words of Hope", Pentagram with Tod Williams Billie Tsien): the words are the Foundation's, in the 19 lines
+//     the photographs show; about 84 ft tall and 63-70 ft wide on each face, a foot deep. Each capital is drawn here from a few
+//     strokes stretched to fill its line (not a font), standing in front of a dark recess.
+//   - The stone: figured grey granite in courses of 2.845 m (9 ft 4 in, ASCE), painted here from a seed. The ribs up the
+//     south-east side are real wedges, one row to a course.
+//   - The plaza: features and rough places from the photographs (from the tower's top and from the ground), give or take a few metres.
+//   Assumed: how deep the openings are set (0.7-1.9 m), the roof's plant boxes and hatch path, the interior behind the letters, the
+//   exact places of planters, trees, tables, benches, lamp posts, low walls, the beds west and north of the tower, the stair and
+//   bank beside the Library, the berm's slope beyond the tower (its 7 m height at the east face is on the drawings). The sunken
+//   courtyards are left out: the glass there stops at the plaza's level. The low buildings and Home Court keep their earlier, simpler
+//   shapes (glass walls, roof slabs, planted roofs, the 2.5 m terrace, a 15 m gymnasium box and an 8 m wing).
+//   About 59,500 triangles, 22 materials. Reference images: model-library/obama-center/obama-center.md
 //
 //   import * as THREE from "three";
 //   import { buildObamaCenter } from "./obama-center.js";
@@ -33,7 +33,7 @@
 //
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's, Roosevelt Rd at the
 // lakefront). Pass your own origin, or { origin: OBAMA_CENTRE } to have the Museum tower at about (0, 0, 0). It needs a
-// browser (or another DOM with <canvas>): the granite, the glass, the paving and the lettering are painted on canvas textures.
+// browser (or another DOM with <canvas>): the granite, the art glass, the paving, the soil and the leaves are painted on canvas textures.
 
 export const OBAMA_CENTRE = [-87.585879, 41.786262];                 // the Museum tower
 const FILM_ORIGIN = [-87.620063, 41.863968];
@@ -49,6 +49,9 @@ export function obamaSite(origin = FILM_ORIGIN) {                   // the same 
 }
 // The same site as a list of rings, the form Chicago Cityscape's development map takes (its "replaces" option)
 export function obamaSiteRings(origin = FILM_ORIGIN) { return [obamaSite(origin)]; }
+// The names the Development Map's checks look for: the campus as [west, south, east, north], and the rings again
+export const OBAMA_BBOX = [-87.5868, 41.7823, -87.584, 41.788];
+export function obamaBuildingFootprints(origin = FILM_ORIGIN) { return obamaSiteRings(origin); }
 const localiser = (origin) => {
   const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
   return (lon, lat) => [(lon - origin[0]) * KX, (origin[1] - lat) * KY];
@@ -67,7 +70,6 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   const group = new THREE.Group();
   group.name = "obama-center";
   const L = localiser(origin);
-  const SUN = new THREE.Vector3(0.42, 0.78, 0.46).normalize();     // from the south-east, high (the film's)
   const hash = (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
   const canvas = (w, h) => { const cv = document.createElement("canvas"); cv.width = w * res; cv.height = h * res; const c = cv.getContext("2d"); c.scale(res, res); return [cv, c]; };
   const texture = (cv, repeat = true) => {
@@ -76,7 +78,7 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
     t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     return t;
   };
-  const lit = (nx, nz) => 0.58 + 0.42 * Math.max(0, nx * SUN.x + nz * SUN.z);
+  const lit = () => 1;                                             // (the low buildings take the scene's light now, like the tower)
 
   // the granite: figured grey stone in panels one course tall, painted over w x h metres starting at seed s
   const granite = (c, w, h, s, course = 2.85) => {
@@ -100,7 +102,7 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
     for (let y = course; y < h; y += course) c.fillRect(0, y - 0.02, w, 0.04);   // the joints between courses
   };
   // the tiled facades: one tile covers TILE.w x TILE.h metres
-  const TILE = { stone: [4, 2.85], glass: [4, 4], concrete: [4, 4], green: [8, 8], paving: [24, 24], metal: [4, 15], masonry: [4, 4], soffit: [4, 4], roof: [8, 8] };
+  const TILE = { stone: [4, 2.85], glass: [4, 4], concrete: [4, 4], green: [8, 8], metal: [4, 15], masonry: [4, 4], soffit: [4, 4], roof: [8, 8] };
   const PAINT = {
     stone: (c) => granite(c, 4, 2.85, 7.3),
     glass: (c) => {                                                 // dark glass behind bronze mullions
@@ -111,11 +113,6 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
     green: (c) => {                                                 // a planted roof or lawn, mottled
       c.fillStyle = "#6c9a4e"; c.fillRect(0, 0, 8, 8);
       for (let i = 0; i < 90; i++) { c.fillStyle = hash(i * 0.7) < 0.5 ? "#5f8c44" : "#7aa65a"; c.beginPath(); c.arc(8 * hash(i * 0.31), 8 * hash(i * 0.53), 0.3 + 0.5 * hash(i * 0.77), 0, 7); c.fill(); }
-    },
-    paving: (c) => {                                                // the plaza: a checkerboard of grey granite slabs in three tones
-      c.fillStyle = "#b4b6b8"; c.fillRect(0, 0, 24, 24);
-      const TONES = ["#c6c8ca", "#a9acae", "#8d9195", "#bcbfc1"];
-      for (let y = 0; y < 24; y += 3) for (let x = 0, i = 0; x < 24; i++) { const w = 2 + 4 * hash(y * 1.7 + i * 0.41); c.fillStyle = TONES[Math.floor(4 * hash(y * 2.3 + i * 0.67))]; c.fillRect(x, y, w - 0.04, 2.96); x += w; }
     },
     metal: (c) => {                                                 // the gymnasium's ribbed panels, the full 15 m, with a clerestory band near the top
       c.fillStyle = "#b9bcbe"; c.fillRect(0, 0, 4, 15); c.fillStyle = "#9da1a4"; for (let x = 0; x < 4; x += 0.5) c.fillRect(x, 0, 0.05, 15);
@@ -159,94 +156,421 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   const sides = (dx, dz) => (Math.abs(dx) > Math.abs(dz) ? "glass" : "stone");
   const WHITE = [1, 1, 1], STONE = [0.96, 0.96, 0.95];
 
-  /* ---- the Museum tower: a 120 ft square at its widest, 83 ft up, leaning in toward the ground and the roof ---- */
-  const [cx, cz] = L(...OBAMA_CENTRE), HALF = 18.3, H = 66.8;      // 120 ft, 219 ft
-  // the faces' insets from the 120 ft square at each knot height (metres; from the PD elevations, 2021)
-  const KNOTS = [0, 25.3, 41.1, H];
-  const INSET = { N: [2.2, 0, 0.6, 3.2], S: [1.0, 0, 0.3, 3.0], E: [2.4, 0, 0.6, 3.2], W: [1.5, 0, 0.3, 3.0] };
-  const insetAt = (f, y) => { let i = 0; while (y > KNOTS[i + 1]) i++; const t = (y - KNOTS[i]) / (KNOTS[i + 1] - KNOTS[i]); return INSET[f][i] + (INSET[f][i + 1] - INSET[f][i]) * t; };
-  const xW = (y) => cx - HALF + insetAt("W", y), xE = (y) => cx + HALF - insetAt("E", y);
-  const zN = (y) => cz - HALF + insetAt("N", y), zS = (y) => cz + HALF - insetAt("S", y);
-  // each face's corners at height y, left to right as seen from outside: west (left = north), south (left = west),
-  // east (left = south), north (left = east)
-  const FACE = {
-    W: { at: (y) => [[xW(y), y, zN(y)], [xW(y), y, zS(y)]], n: [-1, 0] },
-    S: { at: (y) => [[xW(y), y, zS(y)], [xE(y), y, zS(y)]], n: [0, 1] },
-    E: { at: (y) => [[xE(y), y, zS(y)], [xE(y), y, zN(y)]], n: [1, 0] },
-    N: { at: (y) => [[xE(y), y, zN(y)], [xW(y), y, zN(y)]], n: [0, -1] },
+  /* ---- the new work (2026-12-22): everything from here to the low buildings is in metres from the tower's centre ---- */
+  const [cx, cz] = L(...OBAMA_CENTRE), core = new THREE.Group();
+  core.name = "museum-and-plaza"; core.position.set(cx, 0, cz); group.add(core);
+  // One mesh per material: triangles are collected here with their own colour (hex) and texture coordinates
+  const buckets = {}, bucket = (k) => (buckets[k] ||= { pos: [], col: [], uvs: [], nor: null });
+  const colours = new Map(), rgb = (hex) => { if (hex.isColor) return hex; if (!colours.has(hex)) colours.set(hex, new THREE.Color(hex)); return colours.get(hex); };
+  const tri = (k, a, b, c, hex, ua = [0, 0], ub = [0, 0], uc = [0, 0]) => {
+    const G = bucket(k), t = rgb(hex); G.pos.push(...a, ...b, ...c); G.uvs.push(...ua, ...ub, ...uc); for (let i = 0; i < 3; i++) G.col.push(t.r, t.g, t.b);
   };
-  // What is on each face, in metres from its left edge (seen from outside) and from the ground: [x, y, w, h, kind].
-  // dark: a window; frost: the light box over the plaza entrance; glass: the glazed base; ribs: the bas-relief; screen: the
-  // dark glazing behind the letter screen (the letters are their own mesh).
-  const SCREEN_W = 19.0, SCREEN_Y = H - 25.6;                       // 67 ft wide on each face, 84 ft tall, to the roof
-  const FEATURES = {
-    W: [[2 * HALF - SCREEN_W, SCREEN_Y, SCREEN_W, H - SCREEN_Y, "screen"], [7, 48, 3, 3, "dark"], [9.5, 0, 2.4, 7, "dark"], [26, 0, 10, 6, "glass"]],
-    S: [[0, SCREEN_Y, SCREEN_W, H - SCREEN_Y, "screen"], [14, 8, 4.5, 28, "frost"], [0, 0, 21, 5, "glass"], [28.6, 0, 8, 45, "ribs"], [24, 52, 2.5, 2.5, "dark"]],
-    E: [[0, 0, 11, 42, "ribs"], [5, 20, 3, 3, "dark"], [6, 8, 2, 2, "dark"], [15, 44, 2.5, 2.5, "dark"], [22, 44, 3, 3, "dark"], [29, 46, 6, 3, "dark"]],
-    N: [[16, 10, 4, 22, "stained"], [4, 50, 4, 5, "dark"], [10, 46, 2.5, 2.5, "dark"], [3, 40, 2, 2, "dark"], [26, 0, 8, 5, "glass"]],
+  const four = (k, a, b, c, d, hex, u = [[0, 0], [1, 0], [1, 1], [0, 1]]) => { tri(k, a, b, c, hex, u[0], u[1], u[2]); tri(k, a, c, d, hex, u[0], u[2], u[3]); };
+  // an upright block: x0..x1, y0..y1, z0..z1 (no underside when it stands on something)
+  const block = (k, x0, x1, y0, y1, z0, z1, hex, under = false) => {
+    const p = (x, y, z) => [x, y, z], side = (a, b) => four(k, p(a[0], y0, a[1]), p(b[0], y0, b[1]), p(b[0], y1, b[1]), p(a[0], y1, a[1]), hex, [[(a[0] + a[1]) / 8, y0 / 8], [(b[0] + b[1]) / 8, y0 / 8], [(b[0] + b[1]) / 8, y1 / 8], [(a[0] + a[1]) / 8, y1 / 8]]);
+    side([x0, z1], [x1, z1]); side([x1, z1], [x1, z0]); side([x1, z0], [x0, z0]); side([x0, z0], [x0, z1]);
+    for (const y of under ? [y0, y1] : [y1]) four(k, p(x0, y, z1), p(x1, y, z1), p(x1, y, z0), p(x0, y, z0), hex, [[x0 / 8, z1 / 8], [x1 / 8, z1 / 8], [x1 / 8, z0 / 8], [x0 / 8, z0 / 8]]);
   };
-  const tower = new THREE.Group(); tower.name = "museum";
-  for (const f of Object.keys(FACE)) {
-    const [cv, c] = canvas(512, 1024), W = 2 * HALF;
-    c.scale(512 / W, 1024 / H); c.translate(0, H); c.scale(1, -1);  // metres, y up from the ground
-    granite(c, W, H, { W: 1.1, S: 2.2, E: 3.3, N: 4.4 }[f]);
-    for (const [x, y, w, h, kind] of FEATURES[f]) {
-      if (kind === "ribs") { for (let r = 0; r < w; r += 0.5) { c.fillStyle = "#9ca0a4"; c.fillRect(x + r, y, 0.25, h); c.fillStyle = "#c4c7ca"; c.fillRect(x + r + 0.25, y, 0.25, h); } continue; }
-      c.fillStyle = { dark: "#1f262c", frost: "#d9e7ef", glass: "#2b3a46", stained: "#4e5f72", screen: "#23262a" }[kind];
-      c.fillRect(x, y, w, h);
-      if (kind === "frost" || kind === "stained") { c.fillStyle = kind === "frost" ? "#e9f1f5" : "#8a9bad"; for (let yy = y + 2.8; yy < y + h; yy += 2.85) c.fillRect(x, yy, w, 0.12); }
-      if (kind === "glass") { c.fillStyle = "#5a4a38"; for (let xx = x + 1.5; xx < x + w; xx += 1.5) c.fillRect(xx, y, 0.08, h); }
-      if (kind === "dark") { c.fillStyle = "#d4d7d9"; c.fillRect(x - 0.15, y - 0.15, w + 0.3, 0.15); c.fillRect(x - 0.15, y - 0.15, 0.15, h + 0.3); }   // a pale reveal
+
+  /* ---- the Museum tower ---- */
+  /*
+   * Its form, from the PD's four elevations (scaled off the sheets: 1 px = 0.25 ft): a square 118 ft (36 m) wide at the crease,
+   * 84 ft up; from there each face leans in 3.4 m to the roof, 219 ft up, and about 1 m to the ground. Four corners are cut:
+   * the south-west below the crease (a flat wall across the corner, with the big triangular facet hanging over it), the
+   * north-west near the roof (a narrow triangle), the south-east at the roof (a wall across the corner, with a small
+   * triangular ledge under it) and the north-east (the square notch).
+   */
+  const HALF = 18.02, C = 25.6, H = 66.75, FT = 0.3048;
+  const off = (y) => (y < C ? HALF - 1.0 * (1 - y / C) : HALF - 3.4 * (y - C) / (H - C));   // from the middle to each face, at height y
+  // A place on a face: s metres right of its middle (seen from outside), y up, d metres in from the stone
+  const flat = {
+    S: (s, y, d = 0) => [s, y, off(y) - d], W: (s, y, d = 0) => [-off(y) + d, y, s],
+    E: (s, y, d = 0) => [off(y) - d, y, -s], N: (s, y, d = 0) => [-s, y, -off(y) + d],
+  };
+  // the wall across the south-west corner below the crease: s runs 0..CUT from its west end to its south end
+  const CUTW = 12.22, CUTS = -6.72, CUT = Math.hypot(CUTS + HALF, HALF - CUTW), slope = (HALF - CUTW) / (CUTS + HALF);
+  flat.SW = (s, y, d = 0) => {
+    const o = off(y), x0 = -o, z0 = o - (CUTS + o) * slope, t = s / CUT, nx = -(HALF - CUTW) / CUT, nz = (CUTS + HALF) / CUT;
+    return [x0 + (CUTS - x0) * t - nx * d, y, z0 + (o - z0) * t - nz * d];
+  };
+  const SHADE = { S: 0, W: 5.3, E: 9.1, N: 13.7, SW: 3.1 };          // where each face starts on the granite, so they don't repeat
+  const TW = 17.07;                                                // the granite canvas covers six 2.845 m courses
+  // a flat outline on a face, [s, y] corners in order, with holes
+  const panel = (f, k, pts, holes, hex, d = 0) => {
+    const v = (a) => a.map(([s, y]) => new THREE.Vector2(s, y)), all = [...pts, ...holes.flat()];
+    const depth = typeof d === "function" ? d : () => d;
+    for (const t of THREE.ShapeUtils.triangulateShape(v(pts), holes.map(v))) {
+      const q = t.map((i) => all[i]);
+      tri(k, ...q.map(([s, y]) => flat[f](s, y, depth(y))), hex, ...q.map(([s, y]) => [(s + SHADE[f]) / TW, (y - C) / TW]));
     }
-    const G = { pos: [], col: [], uvs: [] }, k = lit(...FACE[f].n);
-    for (let i = 0; i + 1 < KNOTS.length; i++) {
-      const [A, B] = FACE[f].at(KNOTS[i]), [D, C] = FACE[f].at(KNOTS[i + 1]);
-      quad(G, A, B, C, D, [k * 0.9, k * 0.9, k * 0.9], [k, k, k], 0, 1, KNOTS[i] / H, KNOTS[i + 1] / H);
+  };
+  const rect = ([a, b, lo, hi]) => [[a, lo], [b, lo], [b, hi], [a, hi]];
+  const feet = (a, b, lo, hi) => [a * FT - HALF, b * FT - HALF, lo * FT, hi * FT];   // from the drawings: feet from the face's left edge at the crease
+  // The sides of an opening, from its edge in the stone (outer) to a smaller or equal one behind (inner) at depth d
+  const reveal = (f, outer, inner, d, hex, k = "paint", sill = true) => {
+    const [a, b, lo, hi] = outer, [ia, ib, ilo, ihi] = inner, dd = typeof d === "function" ? d : () => d, P = flat[f];
+    const tone = (m) => rgb(hex).clone().multiplyScalar(m);
+    const cuts = lo < C && hi > C ? [[lo, C], [C, hi]] : [[lo, hi]];
+    for (const [y0, y1] of cuts) {
+      const i0 = y0 === lo ? ilo : y0, i1 = y1 === hi ? ihi : y1;
+      four(k, P(a, y0), P(ia, i0, dd(i0)), P(ia, i1, dd(i1)), P(a, y1), tone(0.82));
+      four(k, P(ib, i0, dd(i0)), P(b, y0), P(b, y1), P(ib, i1, dd(i1)), tone(0.9));
     }
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(G.pos, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(G.col, 3));
-    g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uvs, 2));
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, map: texture(cv, false), side: THREE.DoubleSide }));
-    m.name = "face-" + f;
-    tower.add(m);
+    four(k, P(ia, ihi, dd(ihi)), P(ib, ihi, dd(ihi)), P(b, hi), P(a, hi), tone(0.6));
+    if (sill) four(k, P(a, lo), P(b, lo), P(ib, ilo, dd(ilo)), P(ia, ilo, dd(ilo)), tone(1.08));
+  };
+  // Calm glass: every pane is one deep blue-grey with a soft painted sky on it, paler higher up, with slow clouds
+  const ease = (t) => t * t * (3 - 2 * t);
+  const soft = (x, y, z) => { const i = Math.floor(x), j = Math.floor(y), a = ease(x - i), b = ease(y - j), h = (m, n) => hash((i + m) * 1.37 + (j + n) * 7.91 + z); return (h(0, 0) * (1 - a) + h(1, 0) * a) * (1 - b) + (h(0, 1) * (1 - a) + h(1, 1) * a) * b; };
+  const GLASS = new THREE.Color(0x33444e), SKY_LOW = new THREE.Color(0x6d8a99), SKY_HIGH = new THREE.Color(0xa3bfcd);
+  const calm = (s, y) => GLASS.clone().lerp(SKY_LOW.clone().lerp(SKY_HIGH, Math.min(1, y / H)), 0.22 + 0.4 * ease(Math.min(1, Math.max(0, soft(s / 5, y / 6, 3) * 1.5 - 0.35))));
+  // Glazing in an opening: n panes across at the given heights, bronze bars between; tone(s, y) gives each pane's colour
+  const BRONZE = 0x4a3a2c;
+  const glaze = (f, [a, b, lo, hi], d, n, rows, { tone = calm, bar = 0.09, frame = BRONZE, k = "glass" } = {}) => {
+    const dd = typeof d === "function" ? d : () => d, P = flat[f], ys = [lo, ...rows.filter((y) => y > lo + 0.2 && y < hi - 0.2), hi], w = (b - a) / n;
+    for (let j = 0; j + 1 < ys.length; j++) for (let i = 0; i < n; i++) {
+      const s0 = a + i * w, s1 = s0 + w, y0 = ys[j], y1 = ys[j + 1], G = bucket(k), at = [[s0, y0], [s1, y0], [s1, y1], [s0, y0], [s1, y1], [s0, y1]];
+      for (const [s, y] of at) { const t = tone(s, y); G.pos.push(...P(s, y, dd(y))); G.col.push(t.r, t.g, t.b); G.uvs.push((s - a) / (b - a), (y - lo) / (hi - lo)); }
+    }
+    const strip = (s0, s1, y0, y1, o) => {                        // a bar standing 6 cm off the glass, with its two long sides
+      const F = (s, y, e) => P(s, y, dd(y) - e), t = rgb(frame);
+      four("paint", F(s0, y0, o), F(s1, y0, o), F(s1, y1, o), F(s0, y1, o), t);
+      if (y1 - y0 > s1 - s0) { four("paint", F(s0, y0, 0), F(s0, y0, o), F(s0, y1, o), F(s0, y1, 0), t); four("paint", F(s1, y0, o), F(s1, y0, 0), F(s1, y1, 0), F(s1, y1, o), t); }
+      else { four("paint", F(s0, y0, 0), F(s1, y0, 0), F(s1, y0, o), F(s0, y0, o), t); four("paint", F(s0, y1, o), F(s1, y1, o), F(s1, y1, 0), F(s0, y1, 0), t); }
+    };
+    if (bar) { for (let i = 0; i <= n; i++) { const s = Math.min(b - bar, Math.max(a, a + i * w - bar / 2)); strip(s, s + bar, lo, hi, 0.07); }
+      ys.forEach((y) => { const q = Math.min(hi - bar, Math.max(lo, y - bar / 2)); strip(a, b, q, q + bar, 0.1); }); }
+  };
+  const UP = 0xffffff, LOW = 0xfafbfb, PALE = 0xbcc0c1;             // tints of the two stones, and the honed stone inside the openings
+  const SCREEN = { y: 40.9, W: -4.6, S: 2.38, deep: 1.7 };          // the letter screen: its foot, and its inner end on each face (84 ft tall, 63-70 ft wide)
+  const NOTCH = { y: 44.6, x: 4.99, z: -8.73, head: 55.8 };           // the north-east notch: its rim, its two walls, the top of its glass
+  const NW = { y: 51.9, w: -10.62, n: 13.1 };                       // the north-west facet: its foot on the corner, its ends at the roof on W and N
+  const SE = { corner: 55.8, y: 58, s: 11.16, e: -6.52 };           // the south-east cut
+  const SEZ = off(H) - (off(H) - SE.s) * (off(SE.y) + SE.e) / (off(SE.y) - SE.s);   // where that cut meets the roof on the east face (its wall stays flat)
+  const o = off;
+  // openings, in feet off the drawings: [the edge in the stone, the glass at its back]
+  const PUNCHED = {
+    N: [[feet(60.25, 75.5, 168.75, 183.75), feet(66.5, 74.7, 175.5, 183)], [feet(76.5, 87.5, 149.5, 160.5), feet(77.2, 83.2, 154.2, 159.8)], [feet(95.2, 102.8, 153, 160.5), feet(98, 102.2, 156, 160)]],
+    E: [[feet(31.7, 38.7, 153.5, 161), feet(32.3, 37.5, 155.5, 160.5)], [feet(50, 65, 146.2, 161.2), feet(51, 59.2, 151.7, 160.4)], [feet(25.2, 38, 93.2, 106), feet(31.2, 37.4, 99, 105.2)]],
+    W: [[feet(18.2, 29.7, 148.5, 159.7), feet(19.2, 26.2, 152.6, 159.1)]], S: [],
+  };
+  const LOWWIN = [feet(14.2, 26.5, 43.5, 56.2), feet(15.4, 21.6, 49.4, 55.4)];       // the east face's low one
+  const LIGHT = [-3.1, 2.38, 8.6, 31.9], ART = [2.25, 9.87, 11.4, 36.7];              // the tall glass on the south, the art glass on the north
+  const ENTRY = [8.1 - HALF, 22.3 - HALF, 0, 14.0], DOOR = [8.4 - HALF, 10.6 - HALF, 0, 7.4];
+  const NGLASS = feet(5.5, 37, 0, 27), SDOOR = [8.8, 11.0, 0, 3.4];
+  const inner = (r) => rect(r);
+  // the four faces above the crease
+  panel("W", "stone", [[-HALF, C], [CUTW, C], [o(32.1), 32.1], [o(SCREEN.y), SCREEN.y], [SCREEN.W, SCREEN.y], [SCREEN.W, H], [NW.w, H], [-o(NW.y), NW.y]], PUNCHED.W.map((w) => inner(w[0])), UP);
+  panel("S", "stone", [[CUTS, C], [LIGHT[0], C], [LIGHT[0], LIGHT[3]], [LIGHT[1], LIGHT[3]], [LIGHT[1], C], [HALF, C], [o(SE.corner), SE.corner], [SE.s, SE.y], [SE.s, H], [SCREEN.S, H], [SCREEN.S, SCREEN.y], [-o(SCREEN.y), SCREEN.y], [-o(32.1), 32.1]], [], UP);
+  panel("E", "stone", [[-HALF, C], [HALF, C], [o(NOTCH.y), NOTCH.y], [-NOTCH.z, NOTCH.y], [-NOTCH.z, H], [-SEZ, H], [SE.e, SE.y], [-o(SE.corner), SE.corner]], PUNCHED.E.map((w) => inner(w[0])), UP);
+  panel("N", "stone", [[-HALF, C], [ART[0], C], [ART[0], ART[3]], [ART[1], ART[3]], [ART[1], C], [HALF, C], [o(NW.y), NW.y], [NW.n, H], [-NOTCH.x, H], [-NOTCH.x, NOTCH.y], [-o(NOTCH.y), NOTCH.y]], PUNCHED.N.map((w) => inner(w[0])), UP);
+  // and below it, where the stone is smoother
+  const w0 = flat.SW(0, 0)[2];
+  panel("W", "stone-low", [[-o(0), 0], [ENTRY[0], 0], [ENTRY[0], ENTRY[3]], [ENTRY[1], ENTRY[3]], [ENTRY[1], 0], [w0, 0], [CUTW, C], [-HALF, C]], [], LOW);
+  panel("S", "stone-low", [[CUTS, 0], [LIGHT[0], 0], [LIGHT[0], C], [CUTS, C]], [], LOW);
+  panel("S", "stone-low", [[LIGHT[1], 0], [SDOOR[0], 0], [SDOOR[0], SDOOR[3]], [SDOOR[1], SDOOR[3]], [SDOOR[1], 0], [o(0), 0], [HALF, C], [LIGHT[1], C]], [], LOW);
+  panel("E", "stone-low", [[-o(0), 0], [o(0), 0], [HALF, C], [-HALF, C]], [inner(LOWWIN[0])], LOW);
+  panel("N", "stone-low", [[-o(0), 0], [o(0), 0], [HALF, C], [ART[1], C], [ART[1], ART[2]], [ART[0], ART[2]], [ART[0], C], [-HALF, C]], [], LOW);
+  const SWGLASS = [CUT * 0.27, CUT * 0.97, 0.25, 8.6];
+  // (the wall across the corner narrows toward the ground with the faces, and flat.SW follows it: s stays 0..CUT)
+  panel("SW", "stone-low", [[0, 0], [CUT, 0], [CUT, C], [0, C]], [inner(SWGLASS)], LOW);
+  // the facets: plain triangles, and the south-east cut
+  const facet = (k, pts, hex, turn = 0) => {                       // a flat piece in any plane, with the granite laid on it upright
+    const [a, b] = pts, u = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]).normalize(), n = new THREE.Vector3(pts[2][0] - a[0], pts[2][1] - a[1], pts[2][2] - a[2]).cross(u).normalize(), v = u.clone().cross(n);
+    const uv = pts.map((p) => { const q = new THREE.Vector3(p[0] - a[0], p[1] - a[1], p[2] - a[2]); return [(q.dot(u) + turn) / TW, q.dot(v) / TW]; });
+    for (let i = 1; i + 1 < pts.length; i++) tri(k, pts[0], pts[i], pts[i + 1], hex, uv[0], uv[i], uv[i + 1]);
+  };
+  facet("stone", [flat.W(CUTW, C), flat.S(CUTS, C), flat.W(o(32.1), 32.1)], 0xdfe1e2, 2);
+  facet("stone", [flat.N(NW.n, H), flat.W(NW.w, H), flat.W(-o(NW.y), NW.y)], UP, 6);
+  facet("stone", [flat.S(SE.s, SE.y), flat.E(SE.e, SE.y), flat.E(-SEZ, H), flat.S(SE.s, H)], UP, 9);
+  facet("stone", [flat.S(SE.s, SE.y), flat.E(-o(SE.corner), SE.corner), flat.E(SE.e, SE.y)], UP, 4);
+
+  // the punched windows: slanted, honed stone from the edge in the face to a small pane set well back
+  for (const [f, list] of [...Object.entries(PUNCHED), ["E", [LOWWIN]]]) for (const [out, back] of list) { reveal(f, out, back, 1.05, PALE); glaze(f, back, 1.05, 1, [], { bar: 0.12 }); }
+  // the tall glass on the south: a milky, sea-green light box between bronze edges, over the plaza entrance
+  const plane = (at) => (y) => o(y) - at;                          // a truly upright plane, `at` metres from the tower's middle
+  const milky = (s, y) => new THREE.Color(0xa9c6c3).lerp(new THREE.Color(0xc6dbd9), ease(Math.min(1, Math.max(0, (y - 8) / 24))) * 0.8 + 0.2 * soft(s / 3, y / 5, 9));
+  const S0 = [LIGHT[0], LIGHT[1], 0, LIGHT[3]], back = plane(16.15), INS = [LIGHT[0], LIGHT[1], 0, LIGHT[3]];
+  reveal("S", S0, INS, back, 0x77736c, "paint", false);
+  glaze("S", LIGHT, back, 1, [11.5, 14.4, 17.3, 20.2, 23.1, 26, 28.9], { tone: milky, frame: 0x8fa9a8, bar: 0.05, k: "milk" });
+  glaze("S", [LIGHT[0], LIGHT[1], 5.4, 8.6], back, 3, []);
+  four("paint", flat.S(LIGHT[0], 0, back(0)), flat.S(LIGHT[1], 0, back(0)), flat.S(LIGHT[1], 5.4, back(5.4)), flat.S(LIGHT[0], 5.4, back(5.4)), 0x6d5842);
+  glaze("S", [-1.9, 1.2, 0, 3.3], plane(16.2), 3, [2.5], { bar: 0.1 });
+  reveal("S", SDOOR, SDOOR, plane(16.4), 0x8d9092, "paint", false); glaze("S", SDOOR, plane(16.4), 2, [2.6]);
+  // the art-glass window on the north: a calm abstract of soft colours, no artwork copied
+  const nb = plane(16.3);
+  reveal("N", ART, ART, nb, 0x8f9496); glaze("N", ART, nb, 5, [14.6, 17.7, 20.8, 23.9, 27, 30.1, 33.2], { tone: () => rgb(0xffffff), k: "art", bar: 0.05, frame: 0x39404a });
+  // the ground-floor glass: on the wall across the south-west corner, and at the north entrance
+  reveal("SW", SWGLASS, SWGLASS, 0.7, 0x8f9496); glaze("SW", SWGLASS, 0.7, 6, [3, 5.8], { bar: 0.1 });
+  {                                                               // (the north entrance is a dark-framed glass box standing out from the wall)
+    const [a, b] = NGLASS, h = 7.4, z = -20.6;
+    flat.nf = (s, y, d = 0) => [-s, y, z + d]; flat.ne = (s, y, d = 0) => [-a - d, y, -s]; flat.nw = (s, y, d = 0) => [-b + d, y, s];
+    glaze("nf", [a, b, 0, h], 0.12, 6, [2.7, 5.1], { bar: 0.1 }); glaze("ne", [16.9, -z, 0, h], 0.12, 2, [2.7, 5.1], { bar: 0.1 }); glaze("nw", [z, -16.9, 0, h], 0.12, 2, [2.7, 5.1], { bar: 0.1 });
+    block("paint", -b - 0.15, -a + 0.15, h, h + 0.4, z - 0.15, -16.8, 0x2b2d2f, true); block("paint", -b + 0.2, -a - 0.2, h + 0.4, h + 0.44, z + 0.2, -16.8, 0xc9cccc);
   }
-  {                                                               // the roof: flat, with the skylight over the Sky Room
-    const [cv, c] = canvas(128, 128);
-    c.fillStyle = "#8d9094"; c.fillRect(0, 0, 128, 128); c.fillStyle = "#c7d4de"; c.fillRect(30, 50, 40, 40); c.fillStyle = "#7d8185"; c.fillRect(84, 20, 24, 18);
-    const g = new THREE.BufferGeometry(), G = { pos: [], col: [], uvs: [] };
-    quad(G, [xW(H), H, zS(H)], [xE(H), H, zS(H)], [xE(H), H, zN(H)], [xW(H), H, zN(H)], [1.05, 1.05, 1.05], [1.05, 1.05, 1.05], 0, 1, 0, 1);
-    g.setAttribute("position", new THREE.Float32BufferAttribute(G.pos, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(G.col, 3));
-    g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uvs, 2));
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, map: texture(cv, false), side: THREE.DoubleSide }));
-    m.name = "roof"; tower.add(m);
+  // the west entrance: a tall upright panel set into the leaning face, bronze under its head, the doors at its north end
+  const pb = plane(16.62), po = plane(16.1);
+  reveal("W", ENTRY, ENTRY, pb, 0x9b8f84, "paint", false);
+  panel("W", "stone-low", [[ENTRY[0], 0], [DOOR[0], 0], [DOOR[0], DOOR[3]], [DOOR[1], DOOR[3]], [DOOR[1], 0], [ENTRY[1], 0], [ENTRY[1], ENTRY[3]], [ENTRY[0], ENTRY[3]]], [], 0xf4f5f5, pb);
+  for (const [a, b, c, d] of [[[DOOR[0], 0], [DOOR[0], DOOR[3]]], [[DOOR[1], 0], [DOOR[1], DOOR[3]]], [[DOOR[0], DOOR[3]], [DOOR[1], DOOR[3]]]].map(([p, q]) => [flat.W(...p, pb(p[1])), flat.W(...q, pb(q[1])), flat.W(...q, po(q[1])), flat.W(...p, po(p[1]))])) four("paint", a, b, c, d, BRONZE);
+  glaze("W", [DOOR[0], DOOR[1], 5, DOOR[3]], po, 2, []);
+  four("paint", flat.W(DOOR[0], 0, po(0)), flat.W(DOOR[1], 0, po(0)), flat.W(DOOR[1], 5, po(5)), flat.W(DOOR[0], 5, po(5)), 0x7a5a3c); glaze("W", [DOOR[0] + 0.25, DOOR[1] - 0.25, 0.1, 2.6], plane(16.17), 2, []);
+
+  // the north-east notch: a terrace behind a stone rim, its two inner walls dark glass below and stone above
+  {
+    const { x, z, y, head } = NOTCH, T = 0.55, fl = y - 1.05, e = (h) => o(h), IN = 0.5;
+    // the rim's top, its inner side, and the terrace of dark stone
+    four("stone", [x, y, -e(y)], [e(y), y, -e(y)], [e(y) - T, y, -e(y) + T], [x, y, -e(y) + T], 0xd9dbdc, [[0, 0], [0.6, 0], [0.6, 0.03], [0, 0.03]]);
+    four("stone", [e(y), y, -e(y)], [e(y), y, z], [e(y) - T, y, z], [e(y) - T, y, -e(y) + T], 0xd9dbdc, [[0, 0], [0.6, 0], [0.6, 0.03], [0, 0.03]]);
+    four("paint", [x - IN, fl, -e(y) + T], [e(y) - T, fl, -e(y) + T], [e(y) - T, y, -e(y) + T], [x - IN, y, -e(y) + T], 0x8b9093);
+    four("paint", [e(y) - T, fl, -e(y) + T], [e(y) - T, fl, z + IN], [e(y) - T, y, z + IN], [e(y) - T, y, -e(y) + T], 0x9a9fa1);
+    four("paint", [x - IN, fl, z + IN], [e(y) - T, fl, z + IN], [e(y) - T, fl, -e(y) + T], [x - IN, fl, -e(y) + T], 0x3a3f45);
+    // stone over the glass, each wall out to the leaning face; and the dark head the glass runs up under
+    const st = (p) => p.map((q) => [(q[0] + q[2]) / TW, (q[1] - C) / TW]);
+    const wx = [[x, head, -e(head)], [x, head, z], [x, H, z], [x, H, -e(H)]], wz = [[x, head, z], [e(head), head, z], [e(H), H, z], [x, H, z]];
+    four("stone", ...wx, 0xe6e8e9, st(wx)); four("stone", ...wz, 0xe6e8e9, st(wz));
+    const J = -14.7, K = 12.8, jx = [[x, fl, -e(fl)], [x, fl, J], [x, head, J], [x, head, -e(head)]], jz = [[K, fl, z], [e(fl), fl, z], [e(head), head, z], [K, head, z]];   // and a stone jamb at the outer end of each
+    four("stone", ...jx, 0xe6e8e9, st(jx)); four("stone", ...jz, 0xe6e8e9, st(jz));
+    four("paint", [x, head, J], [x, head, z], [x - IN, head, z + IN], [x - IN, head, J], 0x33363a);
+    four("paint", [x, head, z], [K, head, z], [K, head, z + IN], [x - IN, head, z + IN], 0x33363a);
+    // the stone's own cut ends beside the glass
+    four("stone", [x, fl, J], [x - IN, fl, J], [x - IN, head, J], [x, head, J], 0xd0d3d4);
+    four("stone", [K, fl, z], [K, fl, z + IN], [K, head, z + IN], [K, head, z], 0xd0d3d4);
+    // the glass, six bays by three rows on each wall, with bronze bars
+    flat.nx = (s, h, d = 0) => [x - IN - d, h, J + s]; flat.nz = (s, h, d = 0) => [x - IN + s, h, z + IN - 0.03 + d];
+    glaze("nx", [0.02, z - J + IN - 0.03, fl, head], 0, 4, [49, 52.4], { bar: 0.11 }); glaze("nz", [0.08, K - x + IN - 0.03, fl, head], 0, 5, [49, 52.4], { bar: 0.11 });
   }
-  {                                                               // the letter screen: the 19 lines, the left of each on the west face, the rest on the south
-    const [cv, c] = canvas(1024, 640);
-    c.fillStyle = "#1c1f23"; c.fillRect(0, 0, 1024, 640);
-    const LH = 640 / WORDS.length;                                 // the letters fill their line, as built
-    c.fillStyle = "#d6d8da"; c.textBaseline = "alphabetic"; c.font = `700 ${LH * 0.86}px "Helvetica Neue", Helvetica, Arial, sans-serif`;
-    WORDS.forEach(([w, s], i) => {
-      const y = LH * (i + 0.84);
-      for (const [text, x0] of [[w, 0], [s, 512]]) {               // each half stretched to its face's 512 px
-        const tw = c.measureText(text).width;
-        c.save(); c.translate(x0, y); c.scale(500 / tw, 1); c.fillText(text, 6, 0); c.restore();
+
+  // the ribbed stone up the south-east corner: every course is a row of upright wedges, each leaning out to a stepped top
+  const COURSE = 2.845, RIB = 0.6, lay = (f, from, way, skip) => {   // ribs every 60 cm from the panel's inner edge out to the corner
+    for (let j = -5; j < 7; j++) {
+      const y0 = C + j * COURSE, y1 = y0 + COURSE, edge = Math.min(o(y0), o(y1)) - 0.03;
+      for (let i = 0; Math.abs(from) + i * RIB < edge - 0.2; i++) {
+        const s0 = from + way * i * RIB, s1 = way * Math.min(edge, Math.abs(from) + (i + 1) * RIB), l = Math.min(s0, s1), r = Math.max(s0, s1), w = r - l;
+        const q = hash(i * 1.9 + j * 5.7 + from), m = l + w * (0.25 + 0.4 * hash(i * 0.77) + 0.12 * q), d0 = 0.17 + 0.08 * q, d1 = 0.24 + 0.16 * hash(i * 2.9 + j), P = flat[f];
+        // a rib runs the whole course, or stops at a window's edge and starts again above it
+        const cut = skip.find(([p0, p1, q0, q1]) => r > p0 && l < p1 && y1 > q0 && y0 < q1), gap = 0.02 + 0.12 * hash(i * 3.1 + j * 2.3);
+        for (const [lo, hi] of cut ? [[y0, cut[2]], [cut[3], y1 - gap]] : [[y0, y1 - gap]]) {
+          if (hi - lo < 0.15) continue;
+          const u = (x) => (x + SHADE[f]) / TW, v = (y) => (y - C) / TW, uv = [[u(l), v(lo)], [u(m), v(lo)], [u(m), v(hi)], [u(l), v(hi)]], uv2 = [[u(m), v(lo)], [u(r), v(lo)], [u(r), v(hi)], [u(m), v(hi)]], k = j < 0 ? "stone-low" : "stone";
+          four(k, P(l, lo), P(m, lo, -d0), P(m, hi, -d1), P(l, hi), 0xffffff, uv); four(k, P(m, lo, -d0), P(r, lo), P(r, hi), P(m, hi, -d1), 0xdde0e1, uv2);
+          tri(k, P(l, hi), P(m, hi, -d1), P(r, hi), 0xf6f6f6); tri(k, P(l, lo), P(r, lo), P(m, lo, -d0), 0xb9bcbd);
+        }
       }
-    });
-    const tex = texture(cv, false), G = { pos: [], col: [], uvs: [] }, OUT = 0.18;   // the panels stand a little proud of the stone
-    const kW = lit(-1, 0), kS = lit(0, 1), y0 = SCREEN_Y;
-    // west face: from SCREEN_W north of the corner to the corner; south face: from the corner SCREEN_W east
-    quad(G, [xW(y0) - OUT, y0, zS(y0) - SCREEN_W], [xW(y0) - OUT, y0, zS(y0)], [xW(H) - OUT, H, zS(H)], [xW(H) - OUT, H, zS(H) - SCREEN_W], [kW, kW, kW], [kW, kW, kW], 0, 0.5, 0, 1);
-    quad(G, [xW(y0), y0, zS(y0) + OUT], [xW(y0) + SCREEN_W, y0, zS(y0) + OUT], [xW(H) + SCREEN_W, H, zS(H) + OUT], [xW(H), H, zS(H) + OUT], [kS, kS, kS], [kS, kS, kS], 0.5, 1, 0, 1);
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute(G.pos, 3));
-    g.setAttribute("color", new THREE.Float32BufferAttribute(G.col, 3));
-    g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uvs, 2));
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, map: tex, side: THREE.DoubleSide }));
-    m.name = "letter-screen"; tower.add(m);
+    }
+  };
+  lay("S", 11.55, 1, []); lay("E", -6.5, -1, [PUNCHED.E[2][0], LOWWIN[0]]);
+
+  /*
+   * The letter screen: real letters, a foot deep, standing in front of a dark recess that wraps the corner. The capitals
+   * are drawn as thin strokes that fill their line from edge to edge, so each touches its neighbours and the line above,
+   * as cast; each stroke is a front and its two sides. The left end of each line is on the west face, the rest on the south.
+   */
+  const arc = (x, y, rx, ry, a0, a1, n) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [x + rx * Math.cos(a), y + ry * Math.sin(a)]; });
+  const LETTERS = {                                                // [width against its height, strokes in a 0-1 box]
+    A: [1.05, [[0, 0], [0.5, 1], [1, 0]], [[0.17, 0.3], [0.83, 0.3]]], B: [0.8, [[0, 0], [0, 1], [0.62, 1], ...arc(0.62, 0.76, 0.3, 0.24, 90, -90, 5), [0, 0.52]], [[0.62, 0.52], ...arc(0.66, 0.26, 0.34, 0.26, 90, -90, 5), [0, 0]]],
+    C: [1.05, arc(0.5, 0.5, 0.5, 0.5, 42, 318, 12)], D: [0.98, [[0, 0], [0, 1], [0.45, 1], ...arc(0.45, 0.5, 0.55, 0.5, 90, -90, 8), [0, 0]]], E: [0.78, [[1, 1], [0, 1], [0, 0], [1, 0]], [[0, 0.5], [0.9, 0.5]]],
+    F: [0.75, [[1, 1], [0, 1], [0, 0]], [[0, 0.5], [0.9, 0.5]]], G: [1.08, [...arc(0.5, 0.5, 0.5, 0.5, 42, 345, 12), [0.98, 0.45], [0.56, 0.45]]], H: [0.95, [[0, 0], [0, 1]], [[1, 0], [1, 1]], [[0, 0.5], [1, 0.5]]], I: [0.02, [[0.5, 0], [0.5, 1]]],
+    J: [0.6, [[1, 1], [1, 0.35], ...arc(0.5, 0.33, 0.5, 0.33, 0, -150, 6)]], K: [0.9, [[0, 0], [0, 1]], [[1, 1], [0.05, 0.42]], [[0.32, 0.6], [1, 0]]], L: [0.72, [[0, 1], [0, 0], [1, 0]]], M: [1.2, [[0, 0], [0.06, 1], [0.5, 0.12], [0.94, 1], [1, 0]]],
+    N: [1.0, [[0, 0], [0, 1], [1, 0], [1, 1]]], O: [1.18, arc(0.5, 0.5, 0.5, 0.5, 90, 450, 16)], P: [0.78, [[0, 0], [0, 1], [0.6, 1], ...arc(0.6, 0.72, 0.4, 0.28, 90, -90, 6), [0, 0.44]]], R: [0.85, [[0, 0], [0, 1], [0.6, 1], ...arc(0.6, 0.72, 0.38, 0.28, 90, -90, 6), [0, 0.44]], [[0.5, 0.44], [1, 0]]],
+    S: [0.78, [...arc(0.5, 0.75, 0.46, 0.25, 25, 270, 8), ...arc(0.5, 0.25, 0.5, 0.25, 90, -155, 8).slice(1)]], T: [0.9, [[0, 1], [1, 1]], [[0.5, 1], [0.5, 0]]], U: [0.95, [[0, 1], [0, 0.42], ...arc(0.5, 0.42, 0.5, 0.42, 180, 360, 8), [1, 1]]], V: [1.0, [[0, 1], [0.5, 0], [1, 1]]],
+    W: [1.5, [[0, 1], [0.26, 0], [0.5, 0.95], [0.74, 0], [1, 1]]], Y: [1.0, [[0, 1], [0.5, 0.45], [1, 1]], [[0.5, 0.45], [0.5, 0]]], Z: [0.85, [[0, 1], [1, 1], [0, 0], [1, 0]]],
+  };
+  const FACE_ = 0xe6e6e1, SIDE = 0xa3a4a0, THICK = 0.21, ROW = (H - SCREEN.y - 0.1) / WORDS.length;
+  // one stroke along the points q (s, y) on face f, its joints mitred, its front `lift` metres behind the stone's face
+  const stroke = (f, q, lift) => {
+    const n = q.length, closed = Math.hypot(q[0][0] - q[n - 1][0], q[0][1] - q[n - 1][1]) < 1e-6, dir = (a, b) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [(b[0] - a[0]) / l, (b[1] - a[1]) / l]; }, L_ = [], R_ = [];
+    for (let i = 0; i < n; i++) {
+      const p = i ? dir(q[i - 1], q[i]) : closed ? dir(q[n - 2], q[0]) : dir(q[0], q[1]), r = i < n - 1 ? dir(q[i], q[i + 1]) : closed ? dir(q[0], q[1]) : p;
+      let mx = -(p[1] + r[1]), my = p[0] + r[0]; const ml = Math.hypot(mx, my) || 1; mx /= ml; my /= ml;
+      const k = Math.min(1.7, 1 / Math.max(0.3, mx * -p[1] + my * p[0])) * THICK / 2;
+      L_.push([q[i][0] + mx * k, q[i][1] + my * k]); R_.push([q[i][0] - mx * k, q[i][1] - my * k]);
+    }
+    const P = (a, d) => flat[f](a[0], a[1], d), back = 0.34;
+    for (let i = 0; i + 1 < n; i++) {
+      four("paint", P(R_[i], lift), P(R_[i + 1], lift), P(L_[i + 1], lift), P(L_[i], lift), FACE_);
+      four("paint", P(L_[i], lift), P(L_[i + 1], lift), P(L_[i + 1], back), P(L_[i], back), SIDE); four("paint", P(R_[i], back), P(R_[i + 1], back), P(R_[i + 1], lift), P(R_[i], lift), SIDE);
+    }
+    if (!closed) for (const i of [0, n - 1]) four("paint", P(R_[i], lift), P(L_[i], lift), P(L_[i], back), P(R_[i], back), SIDE);
+  };
+  WORDS.forEach((line, i) => ["W", "S"].forEach((f, side) => {
+    const y1 = H - 0.06 - i * ROW, y0 = y1 - ROW * 0.985, mid = o((y0 + y1) / 2) - 0.1, a = side ? -mid : SCREEN.W + 0.05, b = side ? SCREEN.S - 0.05 : mid, word = [...line[side]];
+    const GAP = 0.03, free = b - a - word.length * (THICK + GAP) + GAP, k = free / word.reduce((t, c) => t + LETTERS[c][0], 0);   // the bare strokes keep their width; the shapes stretch to fill the line
+    let s = a;
+    for (const c of word) {
+      const [w, ...strokes] = LETTERS[c], x0 = s + THICK / 2, ww = w * k, lo = y0 + THICK / 2, hh = y1 - y0 - THICK;
+      strokes.forEach((q, m) => stroke(f, q.map(([u, v]) => [x0 + u * ww, lo + v * hh]), 0.02 + 0.025 * m));
+      s += ww + THICK + GAP;
+    }
+  }));
+  {                                                               // the dark recess behind the letters, with a few dim panes in its back wall
+    const { y, deep } = SCREEN, DARK = 0x1b1f24, d = (h) => o(h) - deep, w = flat.W, s = flat.S, top = H - 0.25;
+    four("paint", w(SCREEN.W, y, deep), w(d(y), y, deep), w(d(top), top, deep), w(SCREEN.W, top, deep), DARK);
+    four("paint", s(-d(y), y, deep), s(SCREEN.S, y, deep), s(SCREEN.S, top, deep), s(-d(top), top, deep), DARK);
+    four("paint", w(SCREEN.W, y), w(SCREEN.W, y, deep), w(SCREEN.W, top, deep), w(SCREEN.W, top), 0x3a3f43); four("paint", s(SCREEN.S, y, deep), s(SCREEN.S, y), s(SCREEN.S, top), s(SCREEN.S, top, deep), 0x3a3f43);
+    four("paint", w(SCREEN.W, y), w(o(y), y), w(d(y), y, deep), w(SCREEN.W, y, deep), 0x74797c); four("paint", w(o(y), y), s(SCREEN.S, y), s(SCREEN.S, y, deep), s(-d(y), y, deep), 0x74797c);
+    for (const [f, a] of [["W", SCREEN.W], ["S", -d(48)]]) for (const [u, h] of [[2.2, 44], [8.4, 50.5], [13.2, 44], [4.6, 58]]) four("paint", ...rect([a + u, a + u + 2.6, h, h + 2.4]).map(([p, q]) => flat[f](p, q, deep - 0.05)), 0x2d3d4a);
   }
-  group.add(tower);
+
+  // the roof: a stone coping round a sunken deck, the long skylight over the Sky Room, and two plant boxes
+  {
+    const e = o(H), out = [[-e, e], [SE.s, e], [e, SEZ], [e, NOTCH.z], [NOTCH.x, NOTCH.z], [NOTCH.x, -e], [-NW.n, -e], [-e, NW.w]], wide = [1.75, 0.7, 0.7, 0.7, 0.7, 0.7, 0.7, 1.75], n = out.length, deck = H - 0.9;
+    const line = (i) => { const [a, b] = [out[i], out[(i + 1) % n]], l = Math.hypot(b[0] - a[0], b[1] - a[1]), dx = (b[0] - a[0]) / l, dz = (b[1] - a[1]) / l; return [a[0] + dz * wide[i], a[1] - dx * wide[i], dx, dz]; };
+    const into = out.map((_, i) => { const [ax, az, adx, adz] = line((i + n - 1) % n), [bx, bz, bdx, bdz] = line(i), t = ((bx - ax) * bdz - (bz - az) * bdx) / (adx * bdz - adz * bdx); return [ax + adx * t, az + adz * t]; });
+    const p = ([x, z], y) => [x, y, z], uv = ([x, z]) => [x / TW, z / TW];
+    for (let i = 0; i < n; i++) {
+      const j = (i + 1) % n;
+      four("stone", p(out[i], H), p(out[j], H), p(into[j], H), p(into[i], H), 0xe4e6e6, [uv(out[i]), uv(out[j]), uv(into[j]), uv(into[i])]);
+      four("paint", p(into[i], deck), p(into[j], deck), p(into[j], H), p(into[i], H), 0x9ba0a2);
+    }
+    for (const t of THREE.ShapeUtils.triangulateShape(into.map(([x, z]) => new THREE.Vector2(x, z)), [])) tri("paint", ...t.map((i) => p(into[i], deck)), 0xa9adae);
+    block("paint", -8.6, 4.2, deck, H + 0.45, -5.6, 5.2, 0xc6cacb);   // the skylight, 42 ft long on the elevations
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) { const x = -8.2 + i * 3.05, z = -5.2 + j * 3.4; four("glass", [x, H + 0.49, z + 3.2], [x + 2.85, H + 0.49, z + 3.2], [x + 2.85, H + 0.49, z], [x, H + 0.49, z], new THREE.Color(0x8fa9b6).lerp(new THREE.Color(0xb7ccd5), hash(i * 3.3 + j))); }
+    for (const [x, z, w, l, h] of [[6.3, 0.4, 5, 3.4, 1.2], [6.6, 5.2, 3.2, 2.6, 0.9], [-7.4, -11.6, 4.4, 2.6, 1]]) { block("paint", x, x + w, deck, deck + h, z, z + l, 0xb4b8b9); for (let q = 0; q < 3; q++) block("paint", x + 0.4 + q * (w - 1) / 3, x + 0.4 + q * (w - 1) / 3 + 0.7, deck + h, deck + h + 0.18, z + 0.5, z + l - 0.5, 0x6d7274); }
+    for (let i = 0; i < 9; i++) block("paint", -8.4 + i * 1.6, -7.7 + i * 1.6, deck, deck + 0.05, 7.6, 8.4, 0x8f9496);   // pavers to the hatch
+  }
+
+  /* ---- the ground round the tower ---- */
+  // the planted berm: 23 ft up the east face, falling to the park, held by a low concrete wall on each side
+  const rise = (x) => 7 * (1 - ease(Math.min(1, Math.max(0, (x - 21) / 34)))), zn = (x) => -17.4 - 0.42 * (x - 16.9), zs = () => 16.9;
+  {
+    const G = { p: [], uv: [], ix: [] }, at = (x, v) => { const z = zn(x) + (zs(x) - zn(x)) * v; return [x, 0.02 + rise(x) * (1 - 0.1 * Math.sin(v * Math.PI * 2.3 + x * 0.1) * Math.sin(v * Math.PI)), z]; };
+    const lawn = (NX, NZ, f) => {
+      const n = G.p.length / 3;
+      for (let i = 0; i <= NX; i++) for (let j = 0; j <= NZ; j++) { const q = f(i / NX, j / NZ); G.p.push(...q); G.uv.push(q[0] / 12, q[2] / 12); }
+      for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const a = n + i * (NZ + 1) + j, b = a + NZ + 1; G.ix.push(a, a + 1, b, b, a + 1, b + 1); }
+    };
+    lawn(20, 10, (u, v) => at(16.9 + 38.1 * u, v));
+    // on the north side the lawn climbs from the entrance's level up to the wall, and dies away toward the park
+    lawn(14, 6, (u, v) => { const x = 21 + 38 * u, z1 = zn(Math.min(x, 55)) - 0.35; return [x, 0.02 + 3.6 * ease(Math.min(1, u * 2.4)) * ease(Math.min(1, (1 - u) * 1.7)) * ease(v), z1 - 20 * (1 - v)]; });
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uv, 2)); g.setIndex(G.ix); g.computeVertexNormals(); buckets.grass = { geometry: g };
+    for (const [f, sgn] of [[zn, -1], [zs, 1]]) for (let i = 0; i < 12; i++) {   // the walls, a hand's width above the planting
+      const x0 = 16.9 + 38.1 * i / 12, x1 = 16.9 + 38.1 * (i + 1) / 12, z0 = f(x0), z1 = f(x1), h0 = rise(x0) + 0.4, h1 = rise(x1) + 0.4, t = sgn * 0.4;
+      four("paint", [x0, 0, z0 + t], [x1, 0, z1 + t], [x1, h1, z1 + t], [x0, h0, z0 + t], i % 2 ? 0xc3c4c1 : 0xc8c9c6); four("paint", [x0, h0, z0 + t], [x1, h1, z1 + t], [x1, h1, z1], [x0, h0, z0], 0xd6d6d2);
+      four("paint", [x0, h0 - 1.2, z0], [x1, h1 - 1.2, z1], [x1, h1, z1], [x0, h0, z0], 0xb4b6b3);
+      if (i === 11) four("paint", [x1, 0, z1 + t], [x1, 0, z1], [x1, h1, z1], [x1, h1, z1 + t], 0xc0c1be);
+    }
+    for (let j = 0; j < 14; j++) {                                 // the stone kerb between the planting by the tower and the lawn
+      const x = (v) => 25.5 + 2.2 * Math.sin(v * 2.6 + 0.4), v0 = j / 14, v1 = (j + 1) / 14, p = (v, dx, h) => { const q = at(x(v) + dx, v); return [q[0], q[1] + h, q[2]]; };
+      four("paint", p(v0, 0.45, -0.3), p(v1, 0.45, -0.3), p(v1, 0.45, 0.3), p(v0, 0.45, 0.3), 0xb9bcbc); four("paint", p(v0, 0.45, 0.3), p(v1, 0.45, 0.3), p(v1, 0, 0.35), p(v0, 0, 0.35), 0xcfd1d0); four("paint", p(v0, 0, -0.3), p(v1, 0, -0.3), p(v1, 0, 0.35), p(v0, 0, 0.35), 0xb0b3b3);
+    }
+  }
+  const trees = [], shrubs = [];                                   // [x, y, z, size]
+  const scatter = (n, seed, at) => { for (let i = 0; i < n; i++) { const p = at(hash(seed + i * 0.31), hash(seed + i * 0.73), i); if (p) shrubs.push([...p, 0.5 + 0.7 * hash(seed + i * 0.53)]); } };
+  scatter(46, 3, (u, v) => { const x = 18 + 6.4 * u, z = zn(x) + 1.4 + (zs(x) - zn(x) - 2.8) * v; return [x, rise(x) * 0.95, z]; });
+  for (const [u, v, s] of [[20, -13, 0.7], [22, -2, 1.05], [21, 8, 0.6], [23.5, 13, 0.7], [23.5, -17, 0.75], [34, -14, 0.8], [40, 6, 0.85], [33, 11, 0.7]]) trees.push([u, rise(u) * 0.93, v, s]);
+  // planting beds on the west and north sides, behind low stone walls
+  const bed = (x0, x1, z0, z1, h = 0.55) => { block("paint", x0, x1, 0, h, z0, z1, 0xc3c5c4); four("mulch", [x0 + 0.35, h + 0.03, z1 - 0.35], [x1 - 0.35, h + 0.03, z1 - 0.35], [x1 - 0.35, h + 0.03, z0 + 0.35], [x0 + 0.35, h + 0.03, z0 + 0.35], UP, [[x0 / 4, z1 / 4], [x1 / 4, z1 / 4], [x1 / 4, z0 / 4], [x0 / 4, z0 / 4]]);
+    scatter(Math.round((x1 - x0) * (z1 - z0) / 4.2), x0 + z0, (u, v) => [x0 + 0.9 + (x1 - x0 - 1.8) * u, h, z0 + 0.9 + (z1 - z0 - 1.8) * v]); };
+  bed(-32, -27.6, -17, 13.5); bed(-23.2, -18.6, -4.4, 10.5); bed(-16, -1.5, -23.4, -18.6);
+  trees.push([-29.8, 0.5, -13, 0.75], [-29.6, 0.5, -3, 0.65], [-30, 0.5, 7.5, 0.8], [-20.8, 0.5, 1.5, 0.6], [-21, 0.5, 8, 0.7], [-12.5, 0.5, -21, 0.7], [-5, 0.5, -21, 0.8]);
+
+  /* ---- the plaza ---- */
+  // the whole floor, pale granite in long bands; in it a darker field of mixed greys for the tables, inside a black line
+  const PLAZA = [-37.4, 47.3, 17.4, 100.28], FIELD = [-15, 4, 59, 88];
+  const paved = (k, [x0, x1, z0, z1], y, t) => four(k, [x0, y, z1], [x1, y, z1], [x1, y, z0], [x0, y, z0], UP, [[x0 / t, -z1 / t], [x1 / t, -z1 / t], [x1 / t, -z0 / t], [x0 / t, -z0 / t]]);
+  paved("paving", PLAZA, 0.04, 24); block("paint", PLAZA[0], PLAZA[1], -0.04, 0.015, PLAZA[2], PLAZA[3], 0xb6b8b8);
+  paved("field", FIELD, 0.09, 19);
+  for (const [a, b, c, d] of [[FIELD[0] - 0.22, FIELD[1] + 0.22, FIELD[2] - 0.22, FIELD[2]], [FIELD[0] - 0.22, FIELD[1] + 0.22, FIELD[3], FIELD[3] + 0.22], [FIELD[0] - 0.22, FIELD[0], FIELD[2], FIELD[3]], [FIELD[1], FIELD[1] + 0.22, FIELD[2], FIELD[3]]]) block("paint", a, b, 0.04, 0.11, c, d, 0x2c2f33);
+  // the apron from the plaza round to the west entrance
+  paved("paving", [-27.6, -5, 10.5, 17.4], 0.04, 24); paved("paving", [-27.6, -23.2, -17, 10.5], 0.04, 24); paved("paving", [-23.2, -16.2, -17, -4.4], 0.04, 24);
+  // the round planters: a thick pale granite ring, dark soil heaped inside, shrubs and trees
+  const planter = (x, z, r, n, seed) => {
+    const N = 32, y = 0.52, w = 0.42, c = (R, i, h) => [x + R * Math.cos(i / N * 2 * Math.PI), h, z + R * Math.sin(i / N * 2 * Math.PI)];
+    for (let i = 0; i < N; i++) {
+      const q = i / N * 4;
+      four("paint", c(r, i, 0.02), c(r, i + 1, 0.02), c(r - 0.07, i + 1, y), c(r - 0.07, i, y), i % 4 ? 0xc2c0bb : 0xb8b6b2); four("paint", c(r - 0.07, i, y), c(r - 0.07, i + 1, y), c(r - w, i + 1, y), c(r - w, i, y), 0xd3d1cc);
+      four("paint", c(r - w, i, y), c(r - w, i + 1, y), c(r - w, i + 1, y - 0.12), c(r - w, i, y - 0.12), 0xa3a19c);
+      four("mulch", c(r - w, i, y - 0.1), c(r - w, i + 1, y - 0.1), c(r * 0.5, i + 1, y + 0.12), c(r * 0.5, i, y + 0.12), UP, [[q, 0], [q + 0.12, 0], [q + 0.12, 0.6], [q, 0.6]]);
+      tri("mulch", c(r * 0.5, i, y + 0.12), c(r * 0.5, i + 1, y + 0.12), [x, y + 0.2, z], UP, [q, 0.6], [q + 0.12, 0.6], [q, 1]);
+    }
+    scatter(Math.round(r * r * 1.2), seed, (u, v) => { const a = u * 2 * Math.PI, R = (r - 1) * Math.sqrt(v); return [x + R * Math.cos(a), y, z + R * Math.sin(a)]; });
+    for (let i = 0; i < n; i++) { const a = seed + i / n * 2 * Math.PI, R = n > 1 ? r * 0.52 : 0; trees.push([x + R * Math.cos(a), 0.45, z + R * Math.sin(a), 0.85 + 0.35 * hash(seed + i)]); }
+  };
+  planter(-28, 72, 5.4, 3, 1.2); planter(-20.5, 57, 4, 2, 2.6); planter(-29.5, 51.5, 3.6, 2, 3.9); planter(-20.5, 87, 4.2, 2, 5.1); planter(-24.5, 36, 4.4, 3, 6.3); planter(-31, 90.5, 3.6, 2, 7.7); planter(-31, 27, 3.2, 1, 8.8);
+  // trees standing straight in the paving, in square dark grates
+  for (const [x, z] of [[-14.5, 30], [-13.5, 46], [7, 56], [7.2, 34], [-15.4, 95.5]]) { block("paint", x - 0.7, x + 0.7, 0.04, 0.075, z - 0.7, z + 0.7, 0x4a453f); trees.push([x, 0.03, z, 0.75 + 0.2 * hash(x)]); }
+  // benches: long slatted seats of red-brown wood on stone feet
+  const bench = (x0, x1, z0, z1) => {
+    const along = x1 - x0 > z1 - z0, n = 4; for (let i = 0; i < n; i++) { const t = (along ? z1 - z0 : x1 - x0) / n; along ? block("paint", x0, x1, 0.4, 0.48, z0 + i * t + 0.02, z0 + (i + 1) * t - 0.02, i % 2 ? 0x8a5a41 : 0x7e513a, true) : block("paint", x0 + i * t + 0.02, x0 + (i + 1) * t - 0.02, 0.4, 0.48, z0, z1, i % 2 ? 0x8a5a41 : 0x7e513a, true); }
+    const len = along ? x1 - x0 : z1 - z0; for (let q = 0.5; q < len; q += (len - 1) / Math.max(1, Math.round(len / 3))) along ? block("paint", x0 + q - 0.12, x0 + q + 0.12, 0.05, 0.4, z0 + 0.08, z1 - 0.08, 0x8f918f) : block("paint", x0 + 0.08, x1 - 0.08, 0.05, 0.4, z0 + q - 0.12, z0 + q + 0.12, 0x8f918f);
+  };
+  bench(-13.8, -12.9, 64, 82); bench(8.4, 9.3, 38, 49); bench(8.4, 9.3, 60, 74); bench(-15.4, -8.4, 21.6, 22.5); bench(-34.5, -33.7, 60, 68);
+  // low granite walls: by the tower's south-west corner, along the street side, and before the Library's garden
+  for (const [x0, x1, z0, z1, h] of [[-15.4, -8.2, 22.7, 23.1, 0.75], [-34.4, -33.9, 32, 46, 0.6], [-34.4, -33.9, 76, 86, 0.6], [-19.2, -10.9, 100.3, 100.8, 2.1]]) { block("paint", x0, x1, 0.03, h, z0, z1, 0xc9cac8); block("paint", x0 - 0.04, x1 + 0.04, h, h + 0.09, z0 - 0.04, z1 + 0.04, 0xdcdcd9); }
+  // the steps up beside the Library, between cheek walls, to the planted bank at its west end
+  for (let i = 0; i < 13; i++) block("paint", -22.8, -19.6, 0, 0.16 * (i + 1), 100.9 + i * 0.36, i < 12 ? 100.9 + (i + 1) * 0.36 : 108.5, i % 2 ? 0xcfd0cd : 0xc7c8c5);
+  for (const x of [-23.2, -19.6]) block("paint", x, x + 0.4, 0, 2.75, 100.85, 108.55, 0xc4c5c3);
+  block("paint", -19.18, -10.9, 0, 1.75, 100.85, 108.5, 0xb9bbb9); paved("mulch", [-19.1, -11, 100.95, 108.4], 1.79, 4); scatter(26, 9.4, (u, v) => [-18.4 + 6.8 * u, 1.75, 101.6 + 6 * v]); trees.push([-16.8, 1.72, 104.5, 0.6], [-13, 1.72, 105.5, 0.65]);
+  // the slender stainless arch near the Library, tapering a little toward its crown, on two round pads
+  {
+    const A = [1.4, 92.4], B = [-11.4, 95.4], N = 40, M = 10, up = 9.6, rr = (t) => 0.3 - 0.1 * Math.sin(t * Math.PI), G = { p: [], ix: [] }, ux = (B[0] - A[0]) / Math.hypot(B[0] - A[0], B[1] - A[1]), uz = (B[1] - A[1]) / Math.hypot(B[0] - A[0], B[1] - A[1]), half = Math.hypot(B[0] - A[0], B[1] - A[1]) / 2, mx = (A[0] + B[0]) / 2, mz = (A[1] + B[1]) / 2;
+    for (let i = 0; i <= N; i++) {
+      const t = i / N, a = Math.PI * (1 - t), ca = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.8, sa = Math.sin(a) ** 0.9, e = 1e-3, a2 = a - e, dx = -half * (Math.sign(Math.cos(a2)) * Math.abs(Math.cos(a2)) ** 0.8 - ca), dy = up * (Math.max(0, Math.sin(a2)) ** 0.9 - sa), l = Math.hypot(dx, dy) || 1, end = i === 0 || i === N;
+      const nx = i === 0 ? 1 : i === N ? -1 : dy / l, ny = end ? 0 : dx / l;            // across the tube, in its own plane
+      for (let j = 0; j < M; j++) { const b = j / M * 2 * Math.PI, r = rr(t), c = r * Math.cos(b), s = r * Math.sin(b), h = half * ca + c * nx; G.p.push(mx + ux * h - uz * s, Math.max(0.05, up * sa + c * ny), mz + uz * h + ux * s); }
+    }
+    for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const a = i * M + j, b = i * M + (j + 1) % M; G.ix.push(a, b, a + M, b, b + M, a + M); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(G.p, 3)); g.setIndex(G.ix); g.computeVertexNormals(); buckets.steel = { geometry: g };
+    for (const [x, z] of [A, B]) for (let i = 0; i < 24; i++) { const c = (k, y) => [x + 1.1 * Math.cos(k / 24 * 2 * Math.PI), y, z + 1.1 * Math.sin(k / 24 * 2 * Math.PI)]; tri("paint", c(i, 0.075), c(i + 1, 0.075), [x, 0.075, z], 0xaebccb); }
+  }
+  // lamp posts and the steel bollards along the street
+  for (const [x, z] of [[-34, 22], [-34.6, 55.5], [-16.6, 65.5], [-34.6, 97], [6.8, 95.5], [5.8, 50]]) { block("paint", x - 0.09, x + 0.09, 0.04, 9.2, z - 0.09, z + 0.09, 0x24272a); block("paint", x - 0.2, x + 0.2, 0.04, 0.5, z - 0.2, z + 0.2, 0x24272a); for (const y of [7.9, 8.5, 9.05]) block("paint", x - 0.62, x + 0.62, y, y + 0.12, z - 0.13, z + 0.13, 0x2d3033, true); }
+  for (let i = 0; i < 12; i++) { const z = 58 + i * 1.55, x = -36.6, N = 8; for (let j = 0; j < N; j++) { const c = (k, y) => [x + 0.14 * Math.cos(k / N * 2 * Math.PI), y, z + 0.14 * Math.sin(k / N * 2 * Math.PI)]; four("paint", c(j, 0.04), c(j + 1, 0.04), c(j + 1, 0.95), c(j, 0.95), j % 2 ? 0xaeb2b4 : 0x9da1a4); tri("paint", c(j, 0.95), c(j + 1, 0.95), [x, 0.97, z], 0xc3c6c7); } }
+
+  /* ---- the materials, all matte ---- */
+  const canvasOf = (w, h, W, D, paint) => { const [cv, c] = canvas(w, h); c.scale(w / W, h / D); paint(c); return texture(cv); };
+  /*
+   * The granite: six courses of tall slabs, each with its own shade, its own lie of the grain, and its own swirl of pale
+   * and dark bands. `bold` is how strong the figure is: full above the crease, softer on the smooth stone below.
+   */
+  const figured = (bold, base, seed) => (c) => {
+    c.fillStyle = `rgb(${base},${base + 2},${base + 4})`; c.fillRect(0, 0, TW, TW);
+    for (let r = 0, n = seed; r < 6; r++) {
+      const y = r * COURSE, ws = Array.from({ length: 13 }, (_, i) => 0.75 + 0.9 * hash(seed + r * 13 + i)), sum = ws.reduce((a, b) => a + b, 0);
+      for (let i = 0, x = 0; i < 13; i++, n++) {
+        const w = ws[i] * TW / sum, g = Math.round(base - 9 + 20 * hash(n * 1.7)), turn = (hash(n * 2.9) < 0.5 ? 1 : -1) * (0.7 + 0.85 * hash(n * 0.7));
+        c.save(); c.beginPath(); c.rect(x, y, w, COURSE); c.clip(); c.fillStyle = `rgb(${g},${g + 2},${g + 4})`; c.fillRect(x, y, w, COURSE);
+        c.translate(x + w / 2, y + COURSE / 2); c.rotate(turn); const bend = (hash(n * 4.3) - 0.5) * 2.4;
+        for (let q = 0, v = -2; v < 2; q++) {
+          const light = hash(n * 3.3 + q * 2.1) < 0.55, t = 0.02 + (light ? 0.34 : 0.16) * hash(n * 9.1 + q * 1.3) ** 2.4, a = bold * (light ? 1.25 : 1) * (0.3 + 0.6 * hash(n * 5.9 + q * 0.9)), k = 0.35 * (hash(n + q * 0.41) - 0.5);
+          c.strokeStyle = light ? `rgba(244,245,243,${a})` : `rgba(122,128,133,${a * 0.75})`; c.lineWidth = t;
+          const e = v * 0.45, m = 0.35 * Math.sin(v * 2.1 + n);          // folds open and close from band to band, so slabs look marbled, not combed
+          c.beginPath(); c.moveTo(-2.2, v + k); c.bezierCurveTo(-1.2, v + bend * 0.5 + k, -0.9 + e, v - bend * 0.5 + m, -0.3, v + 0.1 * bend + m); c.bezierCurveTo(0.1, v + bend * 0.4 + m, 0.5 - e, v - bend * 0.4 - m, 0.9, v + k); c.bezierCurveTo(1.3, v + bend * 0.3, 1.7, v - k, 2.2, v + bend * 0.2); c.stroke();
+          v += t + 0.05 + 0.16 * hash(n * 6.7 + q);
+        }
+        c.restore(); c.fillStyle = "rgba(70,74,78,0.55)"; c.fillRect(x, y, 0.022, COURSE); x += w;
+      }
+      c.fillStyle = "rgba(66,70,74,0.6)"; c.fillRect(0, y, TW, 0.03);
+    }
+  };
+  // stone paving in rows of long slabs; tones is a list of [grey, how often]
+  const slabs = (W, rows, tones, seed) => (c) => {
+    const d = W / rows; for (let r = 0; r < rows; r++) for (let x = -2 * hash(seed + r * 3.7), i = 0; x < W; i++) {
+      const w = 1.1 + 2.1 * hash(seed + r * 1.9 + i * 0.67); let q = hash(seed + r * 5.3 + i * 0.93), t = 0; while (q > tones[t][1] && t < tones.length - 1) { q -= tones[t][1]; t++; }
+      const g = tones[t][0] + Math.round(8 * (hash(seed + r + i * 2.3) - 0.5)); c.fillStyle = `rgb(${g},${g + 1},${g + 1})`; c.fillRect(x, r * d, Math.min(w, W - x), d);
+      for (let k = 0; k < 7; k++) { c.fillStyle = k % 2 ? "rgba(255,255,255,0.10)" : "rgba(60,64,68,0.09)"; c.fillRect(x + (w - 0.7) * hash(r * 7 + i * 3 + k), r * d + d * hash(r + i * 5 + k * 1.7), 0.7, 0.05); }
+      c.fillStyle = "rgba(80,82,84,0.5)"; c.fillRect(x, r * d, 0.025, d); x += w;
+    }
+    c.fillStyle = "rgba(80,82,84,0.45)"; for (let r = 0; r < rows; r++) c.fillRect(0, r * d, W, 0.025);
+  };
+  const dots = (W, base, list, n, r0, r1, seed) => (c) => { c.fillStyle = base; c.fillRect(0, 0, W, W); for (let i = 0; i < n; i++) { const x = W * hash(seed + i * 0.31), y = W * hash(seed + i * 0.57), r = r0 + (r1 - r0) * hash(seed + i * 0.83); c.fillStyle = list[i % list.length]; for (const dx of [-W, 0, W]) for (const dy of [-W, 0, W]) { c.beginPath(); c.ellipse(x + dx, y + dy, r, r * 0.6, i, 0, 7); c.fill(); } } };
+  const std = (more) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, side: THREE.DoubleSide, ...more });
+  const MATERIAL = {
+    stone: () => std({ map: canvasOf(1024, 1024, TW, TW, figured(0.66, 203, 4)) }), "stone-low": () => std({ map: canvasOf(1024, 1024, TW, TW, figured(0.58, 201, 31)) }),
+    paint: () => std({}), glass: () => std({ roughness: 0.6 }), milk: () => std({ roughness: 0.7 }), steel: () => std({ vertexColors: false, color: 0xb9bdbf, roughness: 0.55, metalness: 0.15 }),
+    art: () => std({ roughness: 0.7, map: canvasOf(256, 1024, 7.6, 25.3, (c) => {   // soft patches of blue, violet, rose and gold
+      c.fillStyle = "#5d6c86"; c.fillRect(0, 0, 7.6, 25.3); const T = ["112,136,170", "142,128,168", "176,140,152", "196,176,140", "92,124,148", "150,172,186", "84,92,128"];
+      for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${T[Math.floor(hash(i * 1.1) * T.length)]},0.34)`; c.save(); c.translate(7.6 * hash(i * 0.37), 25.3 * hash(i * 0.71)); c.rotate(3 * hash(i * 0.9)); c.beginPath(); c.ellipse(0, 0, 0.3 + 1.3 * hash(i * 0.53), 0.2 + 0.6 * hash(i * 0.67), 0, 0, 7); c.fill(); c.restore(); } }) }),
+    paving: () => std({ map: canvasOf(1024, 1024, 24, 24, slabs(24, 24, [[197, 0.5], [186, 0.27], [206, 0.13], [166, 0.07], [148, 0.03]], 2)) }), field: () => std({ map: canvasOf(1024, 1024, 19, 19, slabs(19, 21, [[172, 0.3], [150, 0.25], [126, 0.2], [96, 0.15], [74, 0.1]], 8)) }),
+    mulch: () => std({ map: canvasOf(256, 256, 4, 4, dots(4, "#4b3a2f", ["#5a4738", "#3d2f27", "#65513f", "#55663c"], 420, 0.03, 0.1, 5)) }), grass: () => std({ vertexColors: false, map: canvasOf(512, 512, 12, 12, dots(12, "#6f8f4c", ["#789856", "#658645", "#7f9c5c", "#6b8b49"], 900, 0.06, 0.4, 6)) }),
+  };
+  for (const [k, G] of Object.entries(buckets)) {
+    let g = G.geometry;
+    if (!g) { g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(G.pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(G.col, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uvs, 2)); g.computeVertexNormals(); }
+    const m = new THREE.Mesh(g, MATERIAL[k]()); m.name = `museum-${k}`; m.castShadow = m.receiveShadow = true; core.add(m);
+  }
 
   /* ---- the low buildings: granite ends, glass sides, a deep roof slab with a planted roof on top ---- */
   // the Forum, east of the plaza (22 ft): its outline is OSM's; the slab overhangs on every side, most toward the plaza
@@ -261,7 +585,7 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   extrude(shrink(LIB, 1.06), 10.2, 11.0, "concrete", "roof", STONE);
   extrude(shrink(LIB, 0.96), 11.0, 11.6, "concrete", "green", STONE, WHITE);
   const TERRACE = box(-87.585913, -87.585386, 41.784813, 41.785162);
-  extrude(TERRACE, 0, 2.5, "concrete", "green", STONE, WHITE);
+  extrude(TERRACE.map((v, i) => (i % 2 ? v + 0.05 : v)), 0, 2.5, "concrete", "green", STONE, WHITE);
   const PAV = box(-87.585659, -87.585316, 41.785005, 41.785108);
   extrude(PAV, 2.5, 6.0, "glass", null, WHITE);
   extrude(shrink(PAV, 1.08), 6.0, 6.6, "soffit", "roof", WHITE);
@@ -269,10 +593,6 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   const HOME = ring([[-87.585357, 41.783237], [-87.585344, 41.782891], [-87.586086, 41.782877], [-87.5861, 41.783224]]);
   extrude(HOME, 0, 8, "masonry", "roof", WHITE);
   extrude(box(-87.585963, -87.585344, 41.782879, 41.783147), 0, 15, "metal", "roof", WHITE);
-  // the plaza, granite-paved, from the street to the Forum between the Museum and the Library (the Forum stands on it)
-  const PLAZA = box(-87.586330, -87.585309, 41.785359, 41.786105);
-  extrude(PLAZA, 0, 0.03, "concrete", "paving", WHITE);
-
   for (const [k, G] of Object.entries(groups)) {
     if (!G.pos.length) continue;
     const g = new THREE.BufferGeometry();
@@ -282,28 +602,56 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
     const [cv, c] = canvas(256, 256);
     c.scale(256 / TILE[k][0], 256 / TILE[k][1]);
     PAINT[k](c);
-    const mesh = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ vertexColors: true, map: texture(cv), side: THREE.DoubleSide }));
+    const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, map: texture(cv), roughness: 0.95, side: THREE.DoubleSide }));
     mesh.name = k;
     group.add(mesh);
   }
 
-  /* ---- trees: the grove along Stony Island, a ring round the Woman's Garden north of the Museum, the Great Lawn's edges ---- */
-  const spots = [];
-  const row = (a, b, every) => { const [ax, az] = L(...a), [bx, bz] = L(...b), n = Math.floor(Math.hypot(bx - ax, bz - az) / every); for (let i = 0; i <= n; i++) spots.push([ax + (bx - ax) * i / n, az + (bz - az) * i / n]); };
-  row([-87.586300, 41.785380], [-87.586300, 41.786090], 8); row([-87.586235, 41.785420], [-87.586235, 41.786050], 8);
-  row([-87.586300, 41.786250], [-87.586300, 41.787500], 10);     // on north along the street to the Midway
+  /* ---- trees and shrubs: a branching trunk under clumps of leaves, cut to a ragged edge; a full one and a light one ---- */
+  const spots = trees.map(([x, y, z, k]) => [x + cx, y, z + cz, k, true]);
+  const row = (a, b, every) => { const [ax, az] = L(...a), [bx, bz] = L(...b), n = Math.floor(Math.hypot(bx - ax, bz - az) / every); for (let i = 0; i <= n; i++) spots.push([ax + (bx - ax) * i / n, 0, az + (bz - az) * i / n, 0.85 + 0.35 * hash(i + a[1] * 1e4), false]); };
+  row([-87.586302, 41.785400], [-87.586302, 41.786090], 9.5);     // along Stony Island beside the plaza
+  row([-87.586300, 41.786250], [-87.586300, 41.787500], 10);      // on north along the street to the Midway
   const [wx, wz] = L(-87.585742, 41.787039);
-  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; spots.push([wx + 46 * Math.cos(a), wz + 44 * Math.sin(a)]); }
+  for (let i = 0; i < 14; i++) { const a = i / 14 * Math.PI * 2; spots.push([wx + 46 * Math.cos(a), 0, wz + 44 * Math.sin(a), 0.85 + 0.35 * hash(i * 1.3), false]); }
   row([-87.584600, 41.783250], [-87.584600, 41.784330], 12); row([-87.585560, 41.783300], [-87.585560, 41.784300], 14);
-  const trunk = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.18, 0.24, 3.2, 8), new THREE.MeshStandardMaterial({ color: 0x5a4632, roughness: 1 }), spots.length);
-  const crown = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(2.8, 1), new THREE.MeshStandardMaterial({ color: 0x4f7d3a, roughness: 1, flatShading: true }), spots.length);
-  const dummy = new THREE.Object3D();
-  spots.forEach(([x, z], i) => {
-    const k = 0.8 + 0.4 * hash(i + 0.37);
-    dummy.position.set(x, 1.6, z); dummy.rotation.set(0, 0, 0); dummy.scale.set(1, k, 1); dummy.updateMatrix(); trunk.setMatrixAt(i, dummy.matrix);
-    dummy.position.set(x, 3.2 + 2.4 * k, z); dummy.rotation.set(0, hash(i) * 6, 0); dummy.scale.set(k, k * 0.9, k); dummy.updateMatrix(); crown.setMatrixAt(i, dummy.matrix);
-  });
-  trunk.name = "tree-trunks"; crown.name = "tree-crowns";
-  group.add(trunk, crown);
+  const clump = (list, mid = 5.4) => {                                       // [x, y, z, radius] balls of leaves as one shape, shaded as one soft crown
+    const pos = [], nor = [], uv = [], col = [];
+    list.forEach(([x, y, z, r], n) => {
+      const g = new THREE.IcosahedronGeometry(1, 0), p = g.attributes.position, t = g.attributes.uv;
+      for (let i = 0; i < p.count; i++) {
+        const v = new THREE.Vector3().fromBufferAttribute(p, i), k = r * (0.85 + 0.35 * hash(Math.round(v.x * 40) * 0.17 + Math.round(v.y * 40) * 0.29 + Math.round(v.z * 40) * 0.41 + n)), q = [x + v.x * k, y + v.y * k * 0.8, z + v.z * k], m = v.multiplyScalar(0.5).add(new THREE.Vector3(x, y - mid, z).multiplyScalar(0.3)).add(new THREE.Vector3(0, 0.25, 0)).normalize(), s = 0.78 + 0.05 * Math.min(6, Math.max(0, q[1] - 2.6));
+        pos.push(...q); nor.push(m.x, m.y, m.z); uv.push(t.getX(i) * 5 + n * 0.37, t.getY(i) * 3 + n * 0.21); col.push(s, s, s);
+      }
+    });
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.setAttribute("color", new THREE.Float32BufferAttribute(col, 3)); return g;
+  };
+  const wood = (list) => {                                        // square limbs [x0, y0, z0, x1, y1, z1, thickness at the foot, at the tip]
+    const pos = []; for (const [x0, y0, z0, x1, y1, z1, a, b] of list) for (let i = 0; i < 4; i++) { const c = (k) => Math.cos(k * Math.PI / 2 + 0.4), s = (k) => Math.sin(k * Math.PI / 2 + 0.4), p = (k, u) => (u ? [x1 + b * c(k), y1, z1 + b * s(k)] : [x0 + a * c(k), y0, z0 + a * s(k)]); pos.push(...p(i, 0), ...p(i + 1, 0), ...p(i + 1, 1), ...p(i, 0), ...p(i + 1, 1), ...p(i, 1)); }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g;
+  };
+  const leafy = (() => { const [cv, c] = canvas(256, 256); for (let i = 0; i < 520; i++) { const g = 150 + Math.round(75 * hash(i * 0.9)); c.fillStyle = `rgb(${g - 18},${g},${g - 60})`; c.save(); c.translate(256 * hash(i * 0.31), 256 * hash(i * 0.57)); c.rotate(6 * hash(i * 0.7)); c.beginPath(); c.ellipse(0, 0, 8.5, 4.5, 0, 0, 7); c.fill(); c.restore(); } return texture(cv); })();
+  const LEAF = new THREE.MeshStandardMaterial({ map: leafy, alphaTest: 0.5, vertexColors: true, roughness: 1, side: THREE.DoubleSide }), BARK = new THREE.MeshStandardMaterial({ color: 0x6b5c4c, roughness: 1, side: THREE.DoubleSide });
+  const FULL = [[0, 8, 0.1, 0.85], [0.5, 6.7, 0.4, 1.15], [0.1, 6.1, -0.9, 1.1], [-0.9, 4.8, -0.7, 1.15], [1.2, 4.9, -0.3, 1.15], [0.3, 4.6, 1.2, 1.15]], LIGHT_ = [[0, 7.3, 0, 1.15], [0.8, 5.8, 0.4, 1.45], [-0.8, 5.5, 0.6, 1.45], [0, 5.3, -0.9, 1.45], [0.2, 4.3, 0.2, 1.4]];
+  const LIMBS = [[0, -0.1, 0, 0, 3, 0, 0.15, 0.1], [0, 3, 0, 0.05, 7.9, 0, 0.1, 0.03], [0, 2.4, 0, 1.1, 5.4, 0.2, 0.07, 0.03], [0, 2.6, 0, -0.8, 5.6, 0.5, 0.07, 0.03], [0, 2.8, 0, 0.2, 5.6, -0.9, 0.07, 0.03]];
+  const dummy = new THREE.Object3D(), tint = new THREE.Color();
+  const plant = (name, geometry, material, list, put, colour) => {
+    const m = new THREE.InstancedMesh(geometry, material, list.length); m.name = name;
+    list.forEach((p, i) => { put(p, i); dummy.updateMatrix(); m.setMatrixAt(i, dummy.matrix); if (colour) m.setColorAt(i, colour(i)); }); m.castShadow = true; group.add(m);
+  };
+  const stand = ([x, y, z, k], i) => { dummy.position.set(x, y, z); dummy.rotation.set(0, hash(i * 1.7) * 6.28, 0); dummy.scale.set(k, k * (0.92 + 0.2 * hash(i * 0.6)), k); };
+  const greens = (i) => tint.setHSL(0.24 + 0.05 * hash(i * 2.3), 0.34, 0.6 + 0.14 * hash(i * 3.1));
+  for (const [near, name, crown] of [[true, "plaza", FULL], [false, "street", LIGHT_]]) { const list = spots.filter((p) => p[4] === near); plant(`${name}-tree-trunks`, wood(near ? LIMBS : LIMBS.slice(0, 2)), BARK, list, stand); plant(`${name}-tree-crowns`, clump(crown), LEAF, list, stand, greens); }
+  plant("shrubs", clump([[0, 0.4, 0, 0.75], [0.45, 0.3, 0.3, 0.5]], 0), LEAF, shrubs.map(([x, y, z, k]) => [x + cx, y, z + cz, k]), stand, (i) => tint.setHSL(0.17 + 0.12 * hash(i * 1.9), 0.3, 0.66 + 0.2 * hash(i * 2.7)));
+
+  /* ---- the plaza's tables and chairs: dark metal, on the darker field and a few beyond it ---- */
+  const parts = (list) => { const pos = []; for (const [x0, x1, y0, y1, z0, z1, leg] of list) { const g = new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0).toNonIndexed(), p = g.attributes.position; for (let i = 0; i < p.count; i++) if (!leg || i < 12 || i > 23) pos.push(p.getX(i) + (x0 + x1) / 2, p.getY(i) + (y0 + y1) / 2, p.getZ(i) + (z0 + z1) / 2); } const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals(); return g; };
+  const tables = [], chairs = [];
+  const setOut = (x, z, n, i) => { tables.push([x, 0, z, 0.2 * (hash(i) - 0.5)]); for (let q = 0; q < n; q++) { const a = q * Math.PI / (n > 2 ? 2 : 1) + 0.25 * (hash(i * 3 + q) - 0.5), R = 0.72 + 0.12 * hash(i * 5 + q); chairs.push([x + R * Math.sin(a), 0, z + R * Math.cos(a), a]); } };
+  for (let r = 0; r < 8; r++) for (let c = 0; c < 4; c++) if (hash(r * 4.1 + c * 1.7) > 0.08) setOut(-9.8 + c * 3.5 + 0.3 * (hash(r + c * 7) - 0.5), 61.6 + r * 3.35 + 0.3 * (hash(r * 5 + c) - 0.5), hash(r * 2.7 + c) < 0.6 ? 2 : 4, r * 4 + c);
+  for (const [x, z, i] of [[6.6, 78, 40], [6.4, 82.5, 41]]) setOut(x, z, 2, i);
+  const DARK = new THREE.MeshStandardMaterial({ color: 0x4a443e, roughness: 0.9 }), sit = ([x, , z, a]) => { dummy.position.set(x + cx, 0.08, z + cz); dummy.rotation.set(0, a, 0); dummy.scale.set(1, 1, 1); };
+  plant("tables", parts([[-0.42, 0.42, 0.7, 0.75, -0.42, 0.42], [-0.04, 0.04, 0.02, 0.7, -0.04, 0.04, 1], [-0.28, 0.28, 0, 0.03, -0.28, 0.28]]), DARK, tables, sit);
+  plant("chairs", parts([[-0.22, 0.22, 0.42, 0.46, -0.22, 0.22], [-0.22, 0.22, 0.6, 0.86, 0.2, 0.23], ...[[-1, -1], [1, -1], [-1, 1], [1, 1]].map(([u, v]) => [u * 0.2 - 0.018, u * 0.2 + 0.018, 0, v > 0 ? 0.6 : 0.42, v * 0.2 - 0.018, v * 0.2 + 0.018, 1])]), DARK, chairs, sit);
   return group;
 }

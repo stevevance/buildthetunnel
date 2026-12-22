@@ -18,6 +18,40 @@ the shell under construction (February 18, 2026), and Another Believer's series 
 Everything without an open license (the PD ordinance file and the ASCE article's photographs and diagram) is in
 `private/` (gitignored).
 
+## Notes: the tower and plaza rebuilt (December 22, 2026)
+
+Only the Museum tower, the plaza and the trees are new. The Forum, the Library, the terrace, the garden pavilion and Home Court
+keep their shapes; they now take the scene's light (they used to be painted with fixed light), and the terrace moved 5 cm off the
+Library's wall, which it flickered against. The older notes below say what the first version took from each source.
+
+**From the drawings** (PD-07.2 to 07.5, scaled at 0.25 ft to a pixel): 118 ft square at the crease, 84 ft up; 3.4 m of lean to the
+roof (219 ft) and 1 m to the ground; the south-west facet (its peak 105 ft up; 19 ft and 37 ft along the crease) and the wall across
+the corner under it; the north-west facet; the south-east cut and ledge; the north-east notch; every window, the tall south glass,
+the art-glass window, the ribbed panels, the west entrance panel, the ground-floor glass; the berm's height at the east face (23 ft).
+
+**Checked against photos.** `refs/fit_photos.py` works out a photo's camera from corners of the tower. Root-mean-square misfit, in photos
+1125-1500 px wide: from the south-west plaza 3 px, from the south 5, from the north-east 9, from the west 17, from the east 17 (866 px
+wide; read off a small copy). From the photos rather than the drawings: the notch's rim, 1.4 m lower (44.6 m); the ribs running the
+full height of their panels; the north entrance as a glass box standing out from the wall; the lower part's stone close in tone.
+
+**The letters** are the 19 lines in `WORDS`, 24 capitals drawn from strokes and stretched to fill each line, 34 cm deep, over a recess
+1.7 m deep. Real words are an exception the user approved, because the letters are the architecture.
+
+**Assumed:** how deep the openings are; the bronze doors' divisions; the roof's plant boxes and hatch path (the skylight is on the
+drawings, its panes aren't); dim panes behind the letters; the exact places and sizes of planters, trees, tables, chairs, benches,
+lamp posts, bollards, low walls and paving slabs (a few metres either way); the beds west and north of the tower; the stair and bank
+beside the Library, simplified; the berm's slope, walls and kerb away from the tower; the shrubs. The art glass is a plain abstract
+of soft patches, not the artwork. The ground's elevation in the sidecar (179.0 m NAVD88) comes from "+8'-0\" CCD" on the drawings.
+
+**Left out:** the sunken courtyards, a small door and a louvre on the drawings' north and east faces, signs, the paths in the park.
+
+**The user's own photos** (May 25 to November 8, 2026), in `private/photos/`, were for looking only: o1, o3, o7-o10, o18, o19, o24-o26,
+o32, o33, o36, o38. Nothing from them is copied here.
+
+**Stills:** the file names in `stills/` date from the first version, and the views changed: 01 from the north-west, 02 the notch, 03
+a planter and the arch, 04 the plaza from the tower's top, 05 the letters and the facet, 06 the south face from the plaza, 07 the
+aerial from the south-west, 08 the south-east side. The `in-film-*`, `export-preview`, `obama-center` and `sheet` pictures show the old model.
+
 ## Openly licensed (in this folder)
 
 All six are Wikimedia Commons originals reduced to 1600 px on the long side (from Commons' 1920 px thumbnails).
@@ -91,7 +125,7 @@ All six are Wikimedia Commons originals reduced to 1600 px on the long side (fro
   part of the face; four punched windows of different sizes; the stepped volume at the north-east corner at the top
   right; the lean; the granite.
 - **Taken for the model:** the bas-relief's extent at the south-east corner; the punched windows' places; the stepped
-  volume (which the model leaves out).
+  volume (added December 2026).
 
 ### fridkin-2026-04-18-from-japanese-garden.jpg
 - **Source:** Wikimedia Commons, "File:Barack Obama Presidential Center from a distance.jpg",
