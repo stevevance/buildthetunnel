@@ -5,18 +5,44 @@
   along Kinzie St. The bed is 5.3 m over the street at Lake St, 7.0 m from Kinzie to Ohio, 6.5 m at Chicago Ave and 5.7 m
   at the north end. There are 14 street bridges on the Harvard Sub and 2 on the Geneva Sub (each over Jefferson St and the
   Low Line, 7.8 m under the rail). The sides are retaining walls or slopes, depending on the LiDAR. It has all of OSM's
-  tracks, and no wires. 51,488 triangles and 7 materials. The film's own fill and UP Northwest tracks should start where
+  tracks, and no wires. 57,998 triangles and 6 materials. The film's own fill and UP Northwest tracks should start where
   it ends, and the film's `EMB` is 5-6 m too low between Chicago/Halsted and the join (see the report).
+
+## The south end's true position (2026-12-22)
+
+- **The fault.** From Lake St to Carroll Ave the ten tracks were invented: evenly spaced 4.4 m either side of a straight
+  line, easing to OpenStreetMap's six at z -2643. No aerial had been fetched, and the saved OSM extracts stopped at Carroll
+  Ave, so it wasn't a squashed aerial. The fill was sized to those tracks and stood on the old power house's site.
+- **How far off.** At the joint (z -2442.6) the west track was 11.6 m too far west and the east one 2.8 m. At z -2502
+  the west one was 9.7 m too far west and the east one 2.1 m too far east; at z -2562, 5.3 m west and 0. The fill's west edge was 10.7 m too far west at the joint, 12 m at z -2502.
+- **A second, smaller error.** OSM's own tracks lie 1.2 m west of the 2025 aerial at Lake St, up to 1.65 m by Kinzie St,
+  about 1 m where the Geneva Subdivision splits off and nothing by Desplaines St. The 2022 LiDAR agrees with the aerial (the
+  power house's wall, the fill's walls, the girders between the tracks), so the tracks follow the aerial.
+- **Now.** Twelve lines at the joint, six by about z -2490, with OSM's crossovers. Measured against the aerial from
+  Lake St to past Desplaines St (z -2443 to -2950): within about 0.2 m. The edges come from the LiDAR, 0.5 m surface.
+- **Left as they were:** everything north of z -2960. There the tracks lie about 0.5 to 1 m to the right (north-east) of the aerial from
+  Ohio St on; they weren't moved because the far end has to meet the film's own line, which is drawn from OSM.
+- **Gaps closed:** two tracks broke off for 14 to 18 m over Kinzie St, and one for 16 m over Grand Ave. The girders now stand 4 cm
+  outside the walls, which ends a flicker at Grand Ave that the first version had too.
+- **Assumed:** by the old power house (z -2461 to -2497) the fill runs up to OSM's wall line, up to 1.3 m past the
+  measured edge, so no gap shows. Two of the lines at the joint are old sidings that keep only their ties in places; they're
+  drawn with rails. The signal bridge at z -2634 isn't drawn.
+- `refs/scripts/correct.py` writes the module's data; `gen.py`, `module-template.js` and `check.mjs` are superseded.
+  `refs/joint-view.js` draws this model and Ogilvie together, for `tools/model-views.mjs`.
 
 # Ogilvie embankment: sources
 
-No images were saved: there was no time left to fetch the Cook County ortho, and nothing from Nearmap (not tried).
+No images are saved here. The first version used no aerial; the correction measured against CookOrtho2025.
 
 | File | Source | Author / publisher | License | Date | What it shows | What the model took |
 |---|---|---|---|---|---|---|
 | data/stations.json, data/geneva.json | ISGS `Elevation/IL_Cook_DTM_2022` and `IL_Cook_DSM_2022` ImageServers, `getSamples` (scripts/measure.py) | Illinois State Geological Survey, Cook County 2022 LiDAR | public | sampled 2026-12-08 | cross-sections ±44 m every 2 m, every 10 m along the Harvard Sub (Lake St to Division) and the Geneva Sub (500 m west from the split); centre profiles every 2 m | bed height, top edges, feet, wall or slope, the streets under it and their levels |
 | data/osm-merged.json | OpenStreetMap ways saved by other models: `model-library/ohio-feeder/refs/osm-2026-11-27.json`, `model-library/chicago-halsted-viaducts/refs/osm.json` (scripts/osm_merge.py) | OpenStreetMap contributors | ODbL | November 2026 | Harvard and Geneva Subdivision tracks, crossovers, the Low Line, streets | the tracks drawn, the centrelines, the bundle widths |
-| data/model-data.json | scripts/gen.py | this model | | 2026-12-08 | the module's data | |
+| data/model-data-2026-12-08.json | the first version's data | this model | | 2026-12-08 | the module's data before the correction | everything north of z -2960 |
+| data/osm-lake-carroll-2026-12-22.json | Overpass, 2026-12-22 | OpenStreetMap contributors | ODbL | 2026-12-22 | the tracks and switches from Lake St to Kinzie St | the tracks at the south end |
+| (not saved) | [CookOrtho2025](https://gis.cookcountyil.gov/imagery/rest/services/CookOrtho2025/ImageServer), asked for in imageSR 3857 at the box's own proportions | Cook County | public data | 2025 | the tracks and walls from straight above | where the tracks really are, the fill's edges |
+| (not saved) | ISGS `IL_Cook_DSM_2022` and `IL_Cook_DTM_2022`, `exportImage`, 0.25 to 0.5 m | Illinois State Geological Survey | public | LiDAR 2022 | the fill's walls, the power house | the fill's edges, a check on the aerial |
+| data/model-data.json | scripts/correct.py | this model | | 2026-12-22 | the module's data | |
 
 Tried and failed (2026-12-08): Overpass through `sudo overspan` (not permitted in this session), overpass-api.de (the droplet's IP
 is banned), overpass.private.coffee (non-JSON reply); Cook County's `CookDEM2017` ImageServer (timed out after 20 s).
