@@ -1,0 +1,230 @@
+{
+ "center_lonlat": [
+  -87.62203,
+  41.89626
+ ],
+ "axes": "local metres from center, x east, y north; heights above ground 180.6 m NAVD88",
+ "ground_NAVD88_m": {
+  "model_zero": 180.6,
+  "chicago_ave_roadway": 180.6,
+  "superior_st_roadway": 180.4,
+  "by_north_wall": 180.75,
+  "by_south_wall": 180.7
+ },
+ "osm_ids_to_hide": {
+  "hospital": "way 47055764",
+  "upper overhang (building:part)": "way 1284384388",
+  "bridge to parking garage over Superior": "way 1081288681 (path 357501763)",
+  "lower bridge to Prentice": "way 1081288683 (path 543521311)",
+  "upper bridge to Prentice": "way 1081288685 (path 1267691603)",
+  "helipad": "way 551130418"
+ },
+ "neighbors_keep": {
+  "ADA Building": "way 159142387",
+  "Prentice": "way 47055762",
+  "Huron-Superior garage": "way 47055766",
+  "bridge to ADA Building": "way 1284384390 (path 1284384389)"
+ },
+ "outline": {
+  "source": "OSM way 47055764, matches the 2025 orthophoto's roof edges to about 1 m",
+  "north_wing_x": [
+   -15.5,
+   40.9
+  ],
+  "north_wing_y": [
+   -3.3,
+   42.3
+  ],
+  "south_wing_x": [
+   -44.7,
+   45.2
+  ],
+  "south_wing_y": [
+   -42.3,
+   -3.3
+  ],
+  "upper_north_tower_x": [
+   -9,
+   47.5
+  ],
+  "upper_north_tower_y": [
+   -3,
+   42
+  ],
+  "upper_south_tower_x": [
+   -30.5,
+   25.5
+  ],
+  "upper_south_tower_y": [
+   -41.5,
+   -2.5
+  ],
+  "west_lower_wing_x": [
+   -44.5,
+   -30.5
+  ],
+  "sky_garden_box_x": [
+   31.5,
+   45.5
+  ],
+  "sky_garden_box_y": [
+   -42,
+   -10
+  ]
+ },
+ "floors": {
+  "occupied": "levels 1-12 and 14-22 (no 13); mechanical level 10 and a mechanical story above 22",
+  "count": "22 by the architects and CTBUH, 23 publicly, 24 in OSM",
+  "source": "private/architects/ad-Lurie_Section_Plans_3.jpg"
+ },
+ "heights_m": {
+  "core_top": {
+   "v": 136.0,
+   "src": "LiDAR; CTBUH lists 447 ft (136.2 m)"
+  },
+  "core_north_part": {
+   "v": 131.9,
+   "src": "LiDAR"
+  },
+  "helipad_deck": {
+   "v": 125.4,
+   "src": "LiDAR"
+  },
+  "glass_top_parapet": {
+   "v": 122.9,
+   "src": "LiDAR, noisy at edges (303.0-304.0)"
+  },
+  "main_roof_deck": {
+   "v": 118.7,
+   "src": "LiDAR"
+  },
+  "cooling_tower_tops": {
+   "v": 123.9,
+   "src": "LiDAR"
+  },
+  "precast_top_east_ledge": {
+   "v": 115.4,
+   "src": "LiDAR; photo scale gives 116"
+  },
+  "upper_precast_bottom_north": {
+   "v": 68.9,
+   "src": "scaled from the architect's front view, private/architects/scb-063293_040.jpg; +/- 1 m"
+  },
+  "sky_box_NE_top": {
+   "v": 69.0,
+   "src": "scaled from the architect's front view, private/architects/scb-063293_040.jpg; +/- 1 m"
+  },
+  "sky_box_NE_bottom": {
+   "v": 55.7,
+   "src": "scaled from the architect's front view, private/architects/scb-063293_040.jpg; +/- 1 m"
+  },
+  "sky_garden_roof": {
+   "v": 70.4,
+   "src": "LiDAR"
+  },
+  "green_ledge_beside_garden": {
+   "v": 69.0,
+   "src": "LiDAR"
+  },
+  "lower_precast_top_7_columns": {
+   "v": 60.8,
+   "src": "scaled from the architect's front view, private/architects/scb-063293_040.jpg; +/- 1 m"
+  },
+  "lower_precast_top_single_column": {
+   "v": 52.0,
+   "src": "scaled from the architect's front view, private/architects/scb-063293_040.jpg; +/- 1 m"
+  },
+  "west_wing_green_roof": {
+   "v": 60.1,
+   "src": "LiDAR"
+  },
+  "west_wing_north_end": {
+   "v": 65.8,
+   "src": "LiDAR"
+  },
+  "base_top_first_precast": {
+   "v": 11.0,
+   "src": "scaled from the architect's front view, private/architects/scb-063293_040.jpg; +/- 1 m"
+  },
+  "west_setback_podium": {
+   "v": 12.8,
+   "src": "LiDAR, x -15.5 to -9"
+  },
+  "bridge_Superior_roof": {
+   "v": 11.3,
+   "src": "LiDAR"
+  },
+  "bridge_Prentice_lower_roof": {
+   "v": 11.1,
+   "src": "LiDAR"
+  },
+  "bridge_Prentice_upper_roof": {
+   "v": 26.5,
+   "src": "LiDAR"
+  },
+  "_check": {
+   "precast_top_by_photo": 115.4,
+   "by_LiDAR": 115.4
+  }
+ },
+ "grid": {
+  "north_upper": {
+   "main": "9 columns x 10 rows",
+   "single_strip_at_west": "1 x 10",
+   "glass_slot_between": true,
+   "gray_panels": "2 x 2 panels, each 2 columns x 2 rows of the grid and 4 x 4 panes; columns 5-8, rows 5-8 from upper left (east)"
+  },
+  "north_lower": {
+   "main": "7 columns x 10 rows",
+   "single_strip_at_east": "1 x 8",
+   "gray_panels": "2 x 2 panels, columns 2-5 from the left, rows 6-9",
+   "dark_windows": "top 3 rows (mechanical level) and the top window of the single strip"
+  },
+  "south_upper": {
+   "main": "9 x 10",
+   "single_strip_at_west": "1 x 10",
+   "gray_panels": "2 x 2 panels, columns 2-5 from the left (west), rows 5-8"
+  },
+  "east_of_south_tower_upper": "7 x 10, then a glass corner",
+  "south_lower": "1 x 10 at the west, a narrow glass slot, 12 x 10 (gray panels in columns 8-11, rows 6-9), a glass slot with gray metal above, 3 x 8 at the east",
+  "east_of_north_tower_upper": "from the north: 8 x 10, a glass slot, 1 x 10",
+  "west_of_north_tower_upper": "7 x 10, then glass to the core",
+  "west_of_south_tower": "8 x 10",
+  "west_of_north_tower_lower": "5 x 10, then glass; a white bay beside the core with 1 x 7 windows facing north",
+  "west_wing_west": "3 of 8 columns visible, 10 rows; 8 from the spacing",
+  "south_of_north_tower_upper": "4 x 10, east of the south tower",
+  "north_of_south_tower_upper": "3 x 10, then glass to the core",
+  "counts_source": "Nearmap angled views (looking only) and the architects' photographs, December 22, 2026"
+ },
+ "colors_hex_from_photo": {
+  "light": "overcast, December 2026",
+  "precast": "#c8c1be",
+  "precast_shaded": "#beb6b5",
+  "glass_reflecting_sky": "#a8c8d2",
+  "window_blue": "#82a6c8",
+  "window_teal_dark": "#233436",
+  "gray_panel": "#8c8d8f to #6a7889",
+  "setback_glass": "#67747e",
+  "dark_louver_band": "#1f272d",
+  "column": "#a8a8a7"
+ },
+ "streets": {
+  "city_centerline_y_at_x0": {
+   "Chicago Ave": 56.2,
+   "Superior St": -54.6
+  },
+  "osm_centerline_y_at_x0": {
+   "Chicago Ave": 55.9,
+   "Superior St": -54.1
+  },
+  "mies_van_der_rohe_x": {
+   "city": 16.7,
+   "osm": 15.8
+  },
+  "curb_estimates_from_shaded_ortho": {
+   "Chicago south curb y": 49.6,
+   "Superior north curb y": -48.9,
+   "accuracy_m": 0.7
+  }
+ }
+}
