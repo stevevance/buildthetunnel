@@ -133,8 +133,8 @@ that source out and names it in its report.
 
 | | Sources |
 |---|---|
-| Allowed | OpenStreetMap; the 2022 Cook County LiDAR (`cook-county-lidar` skill); Cook County orthophotos (e.g. `CookOrtho2025`); USDA NAIP; openly licensed Wikimedia Commons photos; Flickr photos under generous licenses (CC0, Public Domain Mark, CC BY, CC BY-SA; prefer these over news photos); Daniel Schell's photos; public documents from the City, Cook County, CTA, Metra and Plan Commission (decks, PD ordinances, landmark reports, drawings); news photos and renderings (kept in `private/`) |
-| Ask the user first | Nearmap, Mapillary (license notes: `refs/MAPILLARY.md`), anything else not listed. An approval covers that one task only |
+| Allowed | OpenStreetMap; the 2022 Cook County LiDAR (`cook-county-lidar` skill); Cook County orthophotos (e.g. `CookOrtho2025`); USDA NAIP; openly licensed Wikimedia Commons photos; Flickr photos under generous licenses (CC0, Public Domain Mark, CC BY, CC BY-SA; prefer these over news photos); Daniel Schell's photos; Chicago Park District photos (kept in `private/`); public documents from the City, Cook County, CTA, Metra and Plan Commission (decks, PD ordinances, landmark reports, drawings) and the renderings in them (kept in `private/` unless openly licensed) |
+| Ask the user first | Local news sites' photos and renderings (WTTW, Block Club, Chicago YIMBY and the like; reading an article for facts is fine), Nearmap, Mapillary (license notes: `refs/MAPILLARY.md`), anything else not listed. An approval covers that one task only |
 | Never | Google Maps in any form (Street View, satellite, 3D), YoChicago |
 
 - Run Overpass only through `php ~/Sites/"Chicago Cityscape"/cli/overpass.php --json`, with the query on stdin and stderr
