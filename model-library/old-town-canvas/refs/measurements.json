@@ -1,0 +1,387 @@
+{
+ "slug": "old-town-canvas",
+ "origin_lonlat": [
+  -87.6339,
+  41.91142
+ ],
+ "frame": "x east, z south, metres from origin; y up from grade",
+ "ground_NAVD88_m": {
+  "value": 181.9,
+  "basis": "ISGS IL_Cook_DTM_2022, sampled every 5 m",
+  "samples": {
+   "Wells St sidewalk line": "181.81-181.93",
+   "LaSalle side, lon -87.63322, lat 41.91128-41.91185": "181.89-181.97",
+   "yard just north of the site": "182.09-182.26"
+  }
+ },
+ "site_outline_estimated": {
+  "basis": "lot lengths printed on the deck's ground plan, hung on the southwest corner of OSM way 31250247 (Walgreens, assumed to sit on the lot corner) and turned to its south wall, about 1 degree. Not checked against parcels.",
+  "corner_SW": [
+   -56.6,
+   11.3
+  ],
+  "corner_SE": [
+   44.3,
+   9.6
+  ],
+  "south_ft": 331.22,
+  "west_ft": 87.42,
+  "north_west_part_ft": 228.56,
+  "step_ft": 15.42,
+  "north_east_part_ft": 102.77,
+  "east_ft": 72.0
+ },
+ "footprint": {
+  "tower_length_EW": {
+   "ft": 214,
+   "m": 65.23,
+   "basis": "dimension printed on drawing (deck; the ordinance site plan prints 210 ft plus 2 ft each end)"
+  },
+  "tower_depth_NS": {
+   "ft": 68,
+   "m": 20.73,
+   "basis": "scaled from drawing, about +/-1 ft; deck plan gives 67.3, east elevation 69.6"
+  },
+  "west_wing_width": {
+   "ft": 42,
+   "m": 12.8,
+   "basis": "dimension printed on drawing"
+  },
+  "east_wing_width": {
+   "ft": 75.25,
+   "m": 22.94,
+   "basis": "dimension printed on drawing"
+  },
+  "wing_setback_from_North_Ave": {
+   "ft": 8,
+   "m": 2.44,
+   "basis": "dimension printed on drawing (deck; ordinance prints 7 ft 2 in)"
+  },
+  "tower_setback_from_North_Ave": 0,
+  "garage_band_north_of_tower": {
+   "ft": 19.4,
+   "m": 5.91,
+   "basis": "scaled from drawing, about +/-1 ft"
+  }
+ },
+ "levels_from_grade": [
+  {
+   "level": 1,
+   "ft": 0,
+   "m": 0.0
+  },
+  {
+   "level": 2,
+   "ft": 15.4,
+   "m": 4.69
+  },
+  {
+   "level": 3,
+   "ft": 25.8,
+   "m": 7.86
+  },
+  {
+   "level": 4,
+   "ft": 35.6,
+   "m": 10.85
+  },
+  {
+   "level": 5,
+   "ft": 45.8,
+   "m": 13.96
+  },
+  {
+   "level": 6,
+   "ft": 55.6,
+   "m": 16.95
+  },
+  {
+   "level": 7,
+   "ft": 65.8,
+   "m": 20.06
+  },
+  {
+   "level": 8,
+   "ft": 79.0,
+   "m": 24.08
+  },
+  {
+   "level": 9,
+   "ft": 88.7,
+   "m": 27.04
+  },
+  {
+   "level": 10,
+   "ft": 98.2,
+   "m": 29.93
+  },
+  {
+   "level": 11,
+   "ft": 107.8,
+   "m": 32.86
+  },
+  {
+   "level": 12,
+   "ft": 117.6,
+   "m": 35.84
+  },
+  {
+   "level": 13,
+   "ft": 127.5,
+   "m": 38.86
+  },
+  {
+   "level": 14,
+   "ft": 137.1,
+   "m": 41.79
+  },
+  {
+   "level": 15,
+   "ft": 146.9,
+   "m": 44.78
+  },
+  {
+   "level": 16,
+   "ft": 155.9,
+   "m": 47.52
+  },
+  {
+   "level": 17,
+   "ft": 165.7,
+   "m": 50.51
+  },
+  {
+   "level": 18,
+   "ft": 175.3,
+   "m": 53.43
+  },
+  {
+   "level": 19,
+   "ft": 185.0,
+   "m": 56.39
+  },
+  {
+   "level": 20,
+   "ft": 194.7,
+   "m": 59.34
+  },
+  {
+   "level": 21,
+   "ft": 204.5,
+   "m": 62.33
+  },
+  {
+   "level": 22,
+   "ft": 214.1,
+   "m": 65.26
+  },
+  {
+   "level": 23,
+   "ft": 224.0,
+   "m": 68.28
+  },
+  {
+   "level": 24,
+   "ft": 233.8,
+   "m": 71.26
+  },
+  {
+   "level": 25,
+   "ft": 243.4,
+   "m": 74.19
+  },
+  {
+   "level": 26,
+   "ft": 252.7,
+   "m": 77.02
+  },
+  {
+   "level": 27,
+   "ft": 262.5,
+   "m": 80.01
+  },
+  {
+   "level": 28,
+   "ft": 272.2,
+   "m": 82.97
+  },
+  {
+   "level": 29,
+   "ft": 285.1,
+   "m": 86.9
+  },
+  {
+   "level": 30,
+   "ft": 295.7,
+   "m": 90.13
+  },
+  {
+   "level": 31,
+   "ft": 306.6,
+   "m": 93.45
+  },
+  {
+   "level": 32,
+   "ft": 317.3,
+   "m": 96.71
+  },
+  {
+   "level": 33,
+   "ft": 327.7,
+   "m": 99.88
+  },
+  {
+   "level": 34,
+   "ft": 338.7,
+   "m": 103.24
+  },
+  {
+   "level": 35,
+   "ft": 351.2,
+   "m": 107.05
+  },
+  {
+   "level": 36,
+   "ft": 365.4,
+   "m": 111.37
+  },
+  {
+   "level": 37,
+   "ft": 379.0,
+   "m": 115.52
+  }
+ ],
+ "levels_basis": "0, 79 and 379 ft printed; the rest scaled by pixel from the deck's south elevation (3.45 px per ft)",
+ "heights": {
+  "roof": {
+   "ft": 379,
+   "m": 115.52,
+   "basis": "dimension printed on drawing"
+  },
+  "mechanical_screen_top": {
+   "ft": 387.4,
+   "m": 118.08,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "elevator_overrun_top": {
+   "ft": 391.7,
+   "m": 119.39,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "podium_level_8": {
+   "ft": 79,
+   "m": 24.08,
+   "basis": "dimension printed on drawing"
+  },
+  "west_wing_top": {
+   "ft": 48.4,
+   "m": 14.75,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "east_wing_brick_top": {
+   "ft": 68.7,
+   "m": 20.94,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "tower_underside": {
+   "ft": 15.4,
+   "m": 4.69,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "arch_crowns": {
+   "ft": 23.2,
+   "m": 7.07,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "LaSalle_screen_wall_top": {
+   "ft": 25.2,
+   "m": 7.68,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "garage_elevator_overrun_top": {
+   "ft": 84.3,
+   "m": 25.69,
+   "basis": "scaled from drawing, about +/-1 ft"
+  }
+ },
+ "facade": {
+  "south_bays": 33,
+  "bay_width": {
+   "ft": 6.5,
+   "m": 1.98,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "narrow_colored_panel_width": {
+   "ft": 1.6,
+   "m": 0.49,
+   "basis": "scaled from drawing, about +/-1 ft"
+  },
+  "south_arches": 4,
+  "east_arches": 3,
+  "screen_wall_arches": 3
+ },
+ "rooftop": {
+  "level_35": "west and southwest terrace with pool",
+  "level_36": "east terrace",
+  "level_37": "roof, mechanical screen, elevator overrun, green roof",
+  "pool_ft": [
+   50,
+   14
+  ],
+  "pool_basis": "scaled from roof plan, about +/-2 ft"
+ },
+ "colors_estimated_from_renderings": {
+  "sunlit_brick": "#d5a88d",
+  "bronze_panel": "#65433a",
+  "note": "One averaged sample each, in rendered light; re-match with --ref"
+ },
+ "hide_osm_ways": [
+  31250247
+ ],
+ "keep_osm_ways": {
+  "198549082": "1615 N Wells",
+  "210684923": "1615 N Wells rear, shares the Walgreens north edge",
+  "173393275": "1617 N Wells",
+  "210684927": "1617 N Wells rear",
+  "210684931": "1620 N LaSalle, marked to remain"
+ },
+ "walgreens_osm_outline": [
+  [
+   -57.1,
+   -14.6
+  ],
+  [
+   -23.6,
+   -15.3
+  ],
+  [
+   2.5,
+   -15.6
+  ],
+  [
+   12.6,
+   -15.8
+  ],
+  [
+   13.1,
+   10.1
+  ],
+  [
+   -56.6,
+   11.3
+  ]
+ ],
+ "site_outline_checked": {
+  "date": "2026-12-22",
+  "basis": "Cook County 2025 parcels (table parcel_2025) and City street centerlines (m_chicago_roads); lot lengths as printed",
+  "corner_SW": [
+   -55.5,
+   11.65
+  ],
+  "turn_degrees": 1.17,
+  "moved_from_estimate_m": [
+   1.1,
+   0.35
+  ]
+ }
+}
