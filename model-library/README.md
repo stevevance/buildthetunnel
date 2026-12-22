@@ -64,6 +64,17 @@ Reference images live in each model's `refs/` (openly licensed, listed in its `.
 
 ## Build, check and export
 
+Any model, in one command (run in FILM; on the Mac or the models droplet):
+
+```
+node tools/model-views.mjs --model <slug> --check [--tier M] [--devmap] [--glb]
+```
+
+It builds the model alone, tests it (flicker, floating pieces, size, triangles and materials, exports, unsafe code), draws
+one contact sheet into `stills/check-sheet.png`, and with `--glb` writes the GLB and its sidecar. See "The check" in
+MODELING.md. New models don't get their own check, views or export scripts; the ones in older models' `refs/` are kept as
+a record.
+
 Maggie Daley Park (no Chrome needed; builds in Node, exports the GLB, loads it back, writes the sidecar and
 software-rendered stills):
 
@@ -82,7 +93,7 @@ Models that paint canvas textures (most of them) build only in a browser, not in
 
 ## Chicago Cityscape's copies
 
-The Development Map's modules are copies in the Cityscape repo's flat `js/models/`. `_tools/sync-cityscape.sh` shows
-which differ (dry run by default); `--apply` copies them. When copying, it rewrites imports for that flat folder
-(`../<slug>/<slug>.js` and `../_lib/<f>.js` become `./<slug>.js` and `./<f>.js`). It only updates modules that
+The Development Map's modules are copies in the Cityscape repo's `js/models/`. `_tools/sync-cityscape.sh` shows
+which differ (dry run by default); `--apply` copies them. When copying, it rewrites imports
+to wherever Cityscape keeps each file: `js/models/<slug>.js`, or a folder `js/models/<slug>/` for a model with `parts/`. It only updates modules that
 Cityscape already has.
