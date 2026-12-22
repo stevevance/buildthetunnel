@@ -1,0 +1,38 @@
+{
+ "source": "ISGS IL_Cook DSM/DTM 2022: roof heights in metres above the ground at the walls; OSM ways 209884195, 209884757, 209884828",
+ "heights": {
+  "tower": {
+   "main": 21.75,
+   "north_box": 24.32,
+   "south_box": 24.32,
+   "centre": 24.52,
+   "penthouse": 29.46
+  },
+  "s101": {
+   "main": 18.1,
+   "stair_head": 20.89,
+   "south_box": 20.78,
+   "south_wing": 15.24,
+   "entrance_bay": 18.08,
+   "north_bay": 15.27,
+   "nw_wing": 12.32,
+   "ne_wing": 9.4,
+   "east_strip": 3.49,
+   "west_strip": 3.47
+  },
+  "s03": {
+   "main": 9.63,
+   "raised": 12.33,
+   "link": 12.36,
+   "corner_box": 12.58,
+   "nw_box": 12.56,
+   "sw_box": 12.35
+  },
+  "octagon_at_-35.8_-105": 2.83
+ },
+ "ground_navd88_m": {
+  "tower": 179.49,
+  "s101": 179.74,
+  "s03": 180.18
+ }
+}
