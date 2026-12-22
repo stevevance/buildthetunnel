@@ -46,10 +46,13 @@ def tidy(parts,seed):
             out.append((h,Polygon(ring)))
     return out
 # the new building: PD 1315's plan and elevations (metres above the walk; 3-, 4- and 5-story parts and the elevator tower)
-N3,N4,N5,NE=10.5,13.7,16.6,18.2
-new=[(N4,box(-34,-137.1,-24.7,-135)),(NE,box(10.8,-139.6,18.0,-133.3)),(N5,box(17.9,-147.9,25.8,-138.1).difference(box(10.8,-139.6,18.0,-133.3))),
-     (N4,box(1.4,-170.6,12.6,-155.7)),(N3,box(12.6,-170.6,17.9,-155.7))]
-main=unary_union([box(-34,-155.7,17.9,-137.1),box(-24.7,-137.2,19.6,-133.3)]).difference(unary_union([p for _,p in new]))
+N3,N4,N5,NE=10.25,13.3,16.25,17.7      # roofs; the parapet and coping add 0.47
+# read off exhibit 5 at 0.0704 m a pixel, in agreement with exhibits 5A-5D: the bar, the west end's four-story south strip, the elevator tower
+# and the entrance bay on Hoyne, the four-story north wing, and the three-story front east of it
+TOWER=box(12.1,-141.7,19.8,-133.45)
+new=[(N4,box(-33.2,-137.46,-23.5,-135)),(NE,TOWER),(N5,box(17.9,-147.53,25.8,-138.8).difference(TOWER)),
+     (N4,box(1.7,-170.41,12.7,-155.77)),(N3,box(12.7,-168.44,17.9,-155.77))]
+main=box(-33.2,-155.77,17.9,-137.46).difference(TOWER)
 new+=[(N5,q) for q in polys(clean(main))]
 def walls(parts):
     """Every stretch of outside wall: from the neighbouring part's roof (or the ground) up to its own."""
@@ -100,7 +103,10 @@ walk=[box(-53.5,-208.4,-17.5,-176.6).difference(box(-51.3,-206.2,-19.7,-178.8)),
   ln(2,(-41,-204),(-41.8,-212)),ln(2,(-29.5,-204),(-26.5,-215)),
   ln(1.8,(-66.2,-236),(-66.2,-242)),ln(1.8,(-5.1,-237),(-5.1,-243)),ln(1.8,(-89,-211.4),(-96.6,-211.4)),ln(1.8,(-85,-143.5),(-87.2,-143.5)),
   ln(1.8,(-82.5,-176.5),(-82.5,-172.5),(-91.5,-172.5)),ln(1.8,(-72,-174.8),(-74,-172.5),(-82.5,-172.5)),ln(1.8,(-70.5,-152),(-73,-154.5),(-73,-172.5)),
-  ln(1.8,(18.5,-213.4),(E,-213.4)),ln(1.8,(25.5,-197),(E,-197)),ln(3,(25.6,-143),(E,-143)),ln(2,(-38.5,-157.5),(0,-157.5)),
+  ln(1.8,(18.5,-213.4),(E,-213.4)),ln(1.8,(25.5,-197),(E,-197)),ln(3,(25.6,-143.2),(E,-143.2)),ln(2,(-38.5,-157.5),(0,-157.5)),
+  # to S-102's other doors: the front wing's, the south one by the tower, the two on the north side, the north wing's
+  ln(1.8,(17.8,-159.6),(E,-159.6)),ln(2,(10,-137.6),(10,-130.9)),ln(1.4,(-3.7,-155.6),(-3.7,-157)),ln(1.4,(-22.9,-155.6),(-22.9,-157)),
+  ln(1.6,(1.9,-167.3),(-1.4,-167.3),(-1.4,-157.5)),
   ln(1.8,(E,-78.6),(-23.5,-78.6)),ln(1.8,(E,-53.2),(25,-53.2)),ln(1.8,(E,-37.5),(8,-37.5)),ln(1.8,(E,-25.9),(-5.5,-25.9),(-23.5,-25.9)),
   ln(1.8,(E,-19),(25,-19)),ln(1.8,(E,-5.4),(26,-5.4)),ln(1.8,(E,8.4),(25,8.4)),ln(1.8,(E,17),(-8.5,17)),
   ln(1.8,(E,75.5),(24,75.5)),ln(1.8,(E,69.4),(-7,69.4)),ln(1.8,(E,90),(32,90)),ln(1.8,(E,105.5),(26,105.5)),ln(1.8,(9,129),(9,140)),
@@ -136,6 +142,7 @@ dsm=np.array(Image.open('private/DSM.tif')).astype(float)*FT; dtm=np.array(Image
 H=dsm-dtm; ph,pw=H.shape; T=[]
 bad=unary_union([solid.buffer(2.2),unary_union(lots),unary_union(drive),court.buffer(-2),walk.buffer(.2)]); old=unary_union([foot[209884810],foot[209884242],foot[209883612]]).buffer(1)
 roofs=unary_union([foot[k] for k in CUT]).buffer(1.0)      # a roof isn't a tree
+s102=unary_union([p for _,p in new])
 cand=[(H[i,j],i,j) for i in range(3,ph-3,3) for j in range(3,pw-3,3) if 6<H[i,j]<26]
 for h,i,j in sorted(cand,reverse=True):
     x,z=loc((W+(j+.5)/pw*(Ea-W),No-(i+.5)/ph*(No-S))); q=Point(x,z)
@@ -147,6 +154,7 @@ for h,i,j in sorted(cand,reverse=True):
         near=[c for c in near if site.contains(Point(c)) and not bad.contains(Point(c))]
         if not near: continue
         x,z=near[0]
+    if s102.distance(Point(x,z))<5: continue       # too close to S-102 to outlast its construction
     T.append((round(x,1),round(z,1),round(float(h),1),round(solid.distance(Point(x,z)),1)))
 json_=lambda o:json.dumps(o,separators=(',',':')).replace('.0,',',').replace('.0]',']')
 rings=[[round(v,2) for c in foot[k].exterior.coords for v in c] for k in foot]

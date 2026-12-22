@@ -24,7 +24,7 @@ S- numbers are the City's (permits and PD 1315). Footprints are OpenStreetMap; h
 ## New building, S-102
 
 From PD 1315 exhibits 5 and 5A-5D (Jan. 31, 2025). Architect of record on the permit: Thomas Kerwin (bKL).
-- L-shaped: 121 ft 4 in along Hoyne, about 196 ft deep (scaled). Footprint in `refs/measurements.json` traced by eye, good to about 2 m.
+- L-shaped: 121 ft 4 in along Hoyne, about 194 ft deep (scaled). Footprint in `refs/measurements.json` traced by eye, good to about 1 m (redone 2026-12-22).
 - Floor levels: 0, 14'-1", 23'-9", 33'-5", 43'-1"; roof slab 52'-9"; 59'-7" is labelled top of brick at parapet, but scaled it matches the elevator overrun. Scaled: main parapet about 54-55 ft, the north part steps down to a fourth floor at about 45 ft, which looks set back behind a three-story front about 34 ft high (read from exhibit 5A).
 - Labels: multi-tone brick blend; brick with projected courses; limestone or cast stone entry frame; aluminum windows; aluminum storefront entry door; solid brick screen.
 - Unknown: brick and window colors, roof surface and equipment. The drawings are black and white and predate the permit by 18 months.
@@ -71,7 +71,7 @@ model only. They're in `private/` (gitignored): looked at, never copied into the
 ## The model (2026-12-21)
 
 `lathrop-1c.js` builds it from `parts/plan.js`, which `refs/make_parts.py` writes (needs shapely, numpy and Pillow): each footprint split into parts by roof
-height, the walls that show, door places, grounds and tree places. Edit the script, not the data. About 142,000 triangles, 16 materials, tier L.
+height, the walls that show, door places, grounds and tree places. Edit the script, not the data. About 141,000 triangles, 16 materials, tier L.
 
 - `buildLathrop1c({ THREE, origin, parking = true, powerhouse = true })`. The Development Map passes `parking: false`: the two lots, their drives and
   the lots' trees go, and lawn shows instead.
@@ -80,17 +80,29 @@ height, the walls that show, door places, grounds and tree places. Edit the scri
 - Not drawn: S-03, S-101, the senior tower on Leavitt, streets and public sidewalks.
 
 Measured: the 1938 and powerhouse outlines (OSM); roofs at 5.7, 9.8 and 12.5 m, stair boxes, the powerhouse's roofs at 5.3, 17 and 19.3 m, and the places
-and heights of 127 trees (2022 LiDAR; tops above 6 m, trunks nudged off walls and walks). From PD 1315's drawings: S-102's outline (about 2 m), floor
+and heights of 120 trees (2022 LiDAR; tops above 6 m, trunks nudged off walls and walks). From PD 1315's drawings: S-102's outline (about 1 m), window columns, roof steps, floor
 levels, belt course at the fourth floor, stepped roofs, elevator tower at 18.2 m, the square lawn, courts and lots (scaled by eye).
 
 Assumed:
 - **1938 buildings:** window columns about 2.75 m apart and their sizes; which bays have doors; that a banded entrance bay stands under each stair box that
   touches a wall (S-08's two entrances have no stair box); balconies on 10 of the 17 entrances; roof railings on S-01, S-02, S-06 and S-08 (the photos
   show them on finished buildings of earlier phases); door pairs about every 10 m on the two-story rows; grime and repair patches; white roof patches' shapes.
-- **S-102:** brick, stone and window colors (like S-101); a 3-story front with the fourth floor set back on the north wing (exhibits 5A and 5B can be read
-  two ways); window spacing; white roof and all rooftop units; brick screens in some ground-floor openings; the south door.
+- **S-102:** brick, stone and window colors (like S-101); how far windows are set back; doors' look; white roof and all rooftop units.
 - **Powerhouse:** 57 m stack, scaled from two photos to about 3 m (LiDAR gives at least 52 m); window sizes and counts on the north and west walls;
   openings drawn glazed, no graffiti; garage door.
 - **Grounds:** most walks' exact lines, shrubs, young trees, benches, lamps, lot stripes and islands, pavers.
 
 Private photos and drawings were looked at beside the model, never copied into it. Brick, windows, doors, roofs and leaves are painted in code.
+
+## S-102 redone from the elevations (2026-12-22)
+
+The first version spaced S-102's windows by rule and had its south side inside out. It now follows exhibits 5 and 5A-5D column by column (`FACES` in the
+module, the boxes under `N3,N4,N5,NE` in `refs/make_parts.py`):
+- **Roof steps:** five-story bar (top 16.7 m); four-story strip along the south of the west end, 9.7 m wide and 2.5 m deep (13.8 m); four-story north wing,
+  11 m wide (13.8 m); three-story front east of it, 5.2 m deep (10.7 m); elevator tower, 7.7 x 8.3 m (18.2 m).
+- **South side:** the elevator tower and the west end stand forward; the long wall between them is set back 4 m and 2.5 m from them.
+- **East side:** the five-story part right of the entrance bay is 8.2 m wide with one column and a pair; one brick screen, under the single column.
+- **Site plan against elevations:** the massing agrees within about 0.3 m. They differ on doors: the plan has an entry on the west side of the north wing,
+  where 5C faintly shows a wide window (drawn as a glazed door, from the plan); 5B has a door in the north side near the wing that the plan doesn't mark (drawn).
+- **Still approximate:** 5B, 5C and 5D print the walls that stand back very faintly, so their windows are good to about 0.2 m, and glazing bars are simplified.
+- Trees the LiDAR shows within 5 m of the new walls are left out.

@@ -68,15 +68,15 @@ for o in out:
             area_m2=round(a,1),ew_m=round((c1-c0+1)*CX,1),ns_m=round((r1-r0+1)*CY,1),height_m=round(float(np.median(hh[g[:,0],g[:,1]])),2)))
 # --- New building S-102, traced by eye from the City's site plan (PD 1315, Feb. 2025, exhibit 5) ------------------
 # Pixels on the sheet at 110 dpi (1 in = 100 ft, so 1.086 px = 1 ft): +px is south, +py is west. Anchored on S-02's
-# north wall (px 297) and its east wall on Hoyne (py 350). Good to about 2 m.
+# north wall (px 297) and its east wall on Hoyne (py 350). Good to about 1 m.
 s02=[o for o in out if o['building']=='S-02'][0]['footprint_lonlat']; top=max(p[1] for p in s02); east=max(p[0] for p in s02)
 PX=.3048/1.086
-tr=[(617,350),(652,350),(652,372),(669,372),(669,530),(663,530),(663,563),(589,563),(589,437),(536,437),(536,378),(617,378)]
-new=[[round(east-(py-350)*PX/KX,7),round(top-(px-297)*PX/KY,7)] for px,py in tr]
+# Redone from an enlarged exhibit 5 and exhibits 5A-5D: the south wall between the elevator tower and the west end stands back 2.5-4 m.
+new=[[-87.6797009, 41.9314024], [-87.6792795, 41.9314024], [-87.6792795, 41.9315343], [-87.6791467, 41.9315343], [-87.6791467, 41.9315165], [-87.6790839, 41.9315165], [-87.6790839, 41.9313283], [-87.6789885, 41.9313283], [-87.6789885, 41.9312497], [-87.6790609, 41.9312497], [-87.6790609, 41.9312015], [-87.6791539, 41.9312015], [-87.6791539, 41.9312376], [-87.6795838, 41.9312376], [-87.6795838, 41.9312154], [-87.6797009, 41.9312154]]
 lv=dict(ground=0,level2=14+1/12,level3=23.75,level4=33+5/12,level5=43+1/12,roof_slab=52.75,label_top_of_brick_at_parapet_or_overrun=59+7/12)
 json.dump(dict(source='OSM building ways; ISGS IL_Cook DSM/DTM 2022; City of Chicago PD 1315 (Feb. 6, 2025), exhibits 5 and 5A-5D; heights in metres above ground next to the walls',
   buildings=out,new_building=dict(name='S-102',address='2740 N Hoyne',storeys=5,units=59,levels_m={k:round(v*.3048,2) for k,v in lv.items()},
-  footprint_traced_lonlat=new,footprint_accuracy_m=2)),open('refs/measurements.json','w'),indent=1)
+  footprint_traced_lonlat=new,footprint_accuracy_m=1)),open('refs/measurements.json','w'),indent=1)
 d.line([((x-W)/(E-W)*PW,(N-y)/(N-S)*PH) for x,y in new+new[:1]],fill=(255,0,90),width=2); im.save('refs/lidar-height-2022.png')
 for o in out:
     if 'raised_parts' in o: print(o['building'],[(q['area_m2'],q['ew_m'],q['ns_m'],q['height_m']) for q in o['raised_parts']])

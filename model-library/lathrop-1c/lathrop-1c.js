@@ -3,7 +3,7 @@
 //
 // Measured: the 1938 outlines and the powerhouse's (OpenStreetMap); roof heights 5.7, 9.8 and 12.5 m, stair boxes, the powerhouse's
 //   roofs (5.3, 17 and 19.3 m) and the big trees' places and heights (2022 Cook County LiDAR, ISGS). S-102's outline is traced from PD 1315
-//   exhibit 5, good to about 2 m, its floor levels and heights from exhibits 5A-5D (Jan. 31, 2025).
+//   exhibit 5, good to about 1 m, its floor levels, roof steps, window columns and heights from exhibits 5A-5D (Jan. 31, 2025).
 // Assumed: window spacing, which bays have doors and balconies, brick patches, S-102's colors (like S-101 next door), the stack's height
 //   (57 m, scaled from photos to about 3 m; LiDAR gives at least 52), planting, furniture and rooftop units. The full list and the sources are in lathrop-1c.md.
 //
@@ -18,7 +18,7 @@ export const LATHROP_1C_CENTRE = [-87.6793, 41.9300];
 export const LATHROP_1C_BBOX = [-87.68056, 41.92835, -87.67832, 41.93222];
 const KX = 111320 * Math.cos(LATHROP_1C_CENTRE[1] * Math.PI / 180), KY = 111070;
 const shift = (o) => [(LATHROP_1C_CENTRE[0] - o[0]) * 111320 * Math.cos(o[1] * Math.PI / 180), (o[1] - LATHROP_1C_CENTRE[1]) * KY];
-const S102 = [-34, -155.7, 1.4, -155.7, 1.4, -170.6, 17.9, -170.6, 17.9, -147.9, 25.8, -147.9, 25.8, -138.1, 19.6, -138.1, 19.6, -133.3, -24.7, -133.3, -24.7, -135, -34, -135, -34, -155.7];
+const S102 = [-33.2, -155.77, 1.7, -155.77, 1.7, -170.41, 12.7, -170.41, 12.7, -168.44, 17.9, -168.44, 17.9, -147.53, 25.8, -147.53, 25.8, -138.8, 19.8, -138.8, 19.8, -133.45, 12.1, -133.45, 12.1, -137.46, -23.5, -137.46, -23.5, -135, -33.2, -135, -33.2, -155.77];
 
 const moved = (rings, origin) => { const [ox, oz] = shift(origin); return rings.map((r) => r.map((v, i) => +(v + (i % 2 ? oz : ox)).toFixed(2))); };
 /* The ground the model draws, as closed rings [x, z, ...]: clears a city layer's trees and buildings. */
@@ -81,14 +81,14 @@ const CELL = { single: 0, singleBlind: 1, wide: 2, wideBlind: 3, base: 4, tall: 
 function atlas(g) {
   const cell = (k) => [(k % 4) * 256, (k >> 2) * 256];
   /* Glass with a sky-to-room gradient, a frame and glazing bars. blind: how far a shade is drawn, 0 to 1. */
-  const win = (k, cols, rows, { frame = 14, bar = 5, blind = 0, meet = 0, col = "#23211f", top = "#a9c0d4", bot = "#3d4c58" } = {}) => {
+  const win = (k, cols, rows, { frame = 14, bar = 5, blind = 0, meet = 0, mull = 0, col = "#23211f", top = "#a9c0d4", bot = "#3d4c58" } = {}) => {
     const [x, y] = cell(k), q = g.createLinearGradient(x, y, x + 60, y + 256); q.addColorStop(0, top); q.addColorStop(.55, "#6f879a"); q.addColorStop(1, bot);
     g.fillStyle = q; g.fillRect(x, y, 256, 256);
     if (blind) { g.fillStyle = "rgba(214,205,186,.78)"; g.fillRect(x, y, 256, 256 * blind); g.fillStyle = "rgba(60,50,40,.5)"; g.fillRect(x, y + 256 * blind, 256, 4); }
     g.fillStyle = col; const w = 256 - 2 * frame;
     for (let i = 1; i < cols; i++) g.fillRect(x + frame + w * i / cols - bar / 2, y, bar, 256);
     for (let i = 1; i < rows; i++) g.fillRect(x, y + frame + w * i / rows - bar / 2, 256, bar);
-    if (meet) g.fillRect(x, y + 256 * meet - 6, 256, 12);
+    if (meet) g.fillRect(x, y + 256 * meet - 6, 256, 12); if (mull) g.fillRect(x + 128 - mull / 2, y, mull, 256);
     g.fillRect(x, y, 256, frame); g.fillRect(x, y + 256 - frame, 256, frame); g.fillRect(x, y, frame, 256); g.fillRect(x + 256 - frame, y, frame, 256);
     g.strokeStyle = "rgba(120,112,102,.6)"; g.lineWidth = 2; g.strokeRect(x + frame, y + frame, w, w);
   };
@@ -96,8 +96,8 @@ function atlas(g) {
   win(2, 4, 4, { frame: 12, bar: 6, meet: .5 }); win(3, 4, 4, { frame: 12, bar: 6, meet: .5, blind: .3 });
   win(4, 3, 2, { frame: 18, bar: 8, top: "#8296a5" }); win(5, 4, 8, { frame: 10, bar: 6 });
   const nc = "#2a2827";
-  win(8, 2, 3, { frame: 16, bar: 8, meet: .5, col: nc }); win(9, 2, 3, { frame: 16, bar: 8, meet: .5, blind: .35, col: nc });
-  win(10, 4, 3, { frame: 11, bar: 6, meet: .5, col: nc }); win(11, 4, 3, { frame: 11, bar: 6, meet: .5, blind: .5, col: nc });
+  win(8, 3, 4, { frame: 16, bar: 8, meet: .5, col: nc }); win(9, 3, 4, { frame: 16, bar: 8, meet: .5, blind: .35, col: nc });
+  win(10, 6, 4, { frame: 9, bar: 4, mull: 12, meet: .5, col: nc }); win(11, 6, 4, { frame: 9, bar: 4, mull: 12, meet: .5, blind: .5, col: nc });
   // a dark paneled door with a small light at the top
   let [x, y] = cell(6); g.fillStyle = "#2d2724"; g.fillRect(x, y, 256, 256); g.strokeStyle = "#171412"; g.lineWidth = 6; g.strokeRect(x + 5, y + 3, 246, 253);
   g.fillStyle = "#5b6c79"; g.fillRect(x + 52, y + 26, 152, 62); g.fillStyle = "#2d2724"; g.fillRect(x + 100, y + 26, 7, 62); g.fillRect(x + 150, y + 26, 7, 62);
@@ -381,28 +381,57 @@ export function buildLathrop1c({ THREE, origin = LATHROP_1C_CENTRE, parking = tr
   }
 
   /* ---- the new building, 2740 N Hoyne ---- */
+  /* Its window columns, read off exhibits 5A-5D: the side a wall faces, where the wall stands (x for east and west, z for north and south), then
+   * columns [place along it, width, ground floor]. Ground floor: g window, q small square window, x brick screen, d door, s glazed double door, - nothing.
+   * A column runs up every floor its wall has. tiny: the elevator tower's small windows. */
+  const FACES = [
+    { n: E, at: 25.8, cols: [[-140.5, 1.28, "q"], [-143.2, 1.28, "s"], [-145.9, 1.28, "q"]] },
+    { n: E, at: 19.8, tiny: 1, cols: [[-136, .98, "g"]] },
+    { n: E, at: 17.9, cols: [[-149.9, 1.33, "x"], [-152.72, 1.1, "g"], [-154.42, 1.1, "g"], [-157, 1.15, "g"], [-159.6, 1.3, "s"], [-162.12, 1.08, "g"], [-163.78, 1.08, "g"], [-166.32, 1.3, "g"]] },
+    { n: E, at: 12.7, cols: [[-158, .98, "-"], [-162.6, .98, "-"], [-167.1, .98, "-"]] },
+    { n: N, at: -170.41, cols: [[10.9, 1.08, "g"], [7.5, 1.08, "g"], [4.05, 1.08, "g"]] },
+    { n: N, at: -168.44, cols: [[15.27, 1.2, "g"]] },
+    { n: N, at: -155.77, cols: [[15.27, 1.2, "g"], [8.1, 2.1, "g"], [4.1, 1.08, "g"], [.2, 2.1, "g"], [-3.7, 1.2, "d"], [-7.1, 1.15, "g"], [-11.3, 2.1, "g"], [-15.1, 1.2, "g"], [-19.07, 2.1, "g"], [-22.9, 1.2, "d"], [-26.4, 1.2, "g"], [-30.3, 2.1, "g"]] },
+    { n: N, at: -147.53, cols: [[24.4, 1.15, "-"], [21.8, 1.15, "g"]] },
+    { n: Wt, at: 1.7, cols: [[-167.4, 2, "s"], [-161.6, 1.25, "g"], [-157.5, 2, "g"]] },
+    { n: Wt, at: -33.2, cols: [[-152.67, 1.12, "g"], [-150, 1.12, "g"], [-146.5, 1.12, "g"], [-143.75, 1.12, "g"], [-140.97, 1.12, "g"], [-136.65, 1.12, "g"]] },
+    { n: S, at: -135, cols: [[-31.2, 1.2, "g"], [-28.6, 1.2, "g"], [-25.9, 1.2, "g"]] },
+    { n: S, at: -137.46, cols: [[-31.2, 1.2, "-"], [-28.6, 1.2, "-"], [-25.9, 1.2, "-"], [-21.8, 1.22, "g"], [-18.85, 1.05, "g"], [-16.9, 1, "g"], [-14, 1.22, "g"], [-11.1, 1.02, "g"], [-9.1, 1.02, "g"], [-7, 1.08, "g"], [-4.95, 1.08, "g"], [-2, 1.25, "g"], [.84, 1.05, "-"], [2.75, 1.05, "g"], [4.9, 1.05, "g"], [6.97, 1.05, "-"], [9.95, 1.28, "d"]] },
+    { n: S, at: -133.45, cols: [[15.4, 1.22, "g"]] },
+    { n: S, at: -138.8, cols: [[21.3, 1.18, "g"], [23.95, 1.18, "g"]] },
+  ];
+  const doors102 = [];
   for (const p of BUILDINGS["S-102"]) {
     flat("newroof", [p.ring], p.top, 24); coping(p.walls, p.top, .35, "brickNew", "stone", [.8, .8, .8]);
     for (const s of p.walls) {
-      const W = frame(...s), from = s[4], y1 = p.top + .35, ops = [], front = from === 0 && W.n[0] > .9 && W.x > 25, tower = p.top > 18;
-      if (p.top - from > 2.6 && W.L > 2.4) for (const [u, i, n] of columns(W.L, [], front ? 2.75 : 3.05, front ? 1.5 : 1.7)) {
-        const big = !front && !tower && n > 2 && i % 4 === 1, w = big ? 1.8 : 1.05, c = (f) => (big ? CELL.new2 : CELL.new1) + (hash(u + W.x, f, W.z) > .65);
-        if (from === 0 && !(front && i === 1)) ops.push(op(u, w, 1.15, 2.95, i % 5 === 3 && !front ? CELL.screen : c(0)));
-        [4.29, 7.24, 10.19, 13.13].forEach((y, f) => { if (y + .8 > from + .45 && y + 2.75 < p.top + .2) ops.push(op(u, w, y + .72, y + 2.45, c(f + 1))); });
+      const W = frame(...s), from = s[4], y1 = p.top + .35, ops = [], frames = [], skip = [], ew = Math.abs(W.n[0]) > .5;
+      const F = FACES.find((f) => f.n[0] * W.n[0] + f.n[1] * W.n[1] > .9 && Math.abs(f.at - (ew ? W.x : W.z)) < .05);
+      for (const [c, w, g] of F ? F.cols : []) {
+        const u = ew ? (c - W.z) * W.d[1] : (c - W.x) * W.d[0]; if (u < w / 2 + .1 || u > W.L - w / 2 - .1) continue;
+        const cell = (f) => (w > 1.6 ? CELL.new2 : CELL.new1) + (hash(c, f, F.at) > .68);
+        if (from === 0) {
+          if (g === "g") ops.push(op(u, w, F.tiny ? 1.05 : .85, F.tiny ? 2.05 : 2.7, cell(0)));
+          if (g === "q") ops.push(op(u, 1.1, .8, 2.1, CELL.new1)); if (g === "x") ops.push(op(u, w, .86, 2.1, CELL.screen));
+          if (g === "d") ops.push(op(u, 1.05, .06, 2.3, CELL.door, false)); if (g === "s") { ops.push(op(u, 1.9, .06, 2.35, CELL.store, false)); if (W.n[0] > .9) frames.push(u); }
+          if (g === "d" || g === "s") doors102.push([W.x + W.d[0] * u, W.z + W.d[1] * u]);
+        }
+        [4.29, 7.24, 10.19, 13.13].forEach((f, i) => { const o = F.tiny ? op(u, w, f + 1, f + 2.05, CELL.new1) : op(u, w, f + .5, f + 2.4, cell(i + 1)); if (o.y0 > from + .3 && o.y1 < p.top + .1) ops.push(o); });
       }
-      if (front) { ops.push(op(W.L / 2, 1.9, .06, 2.5, CELL.store, false)); surround(W, W.L / 2, 1.9, .06, 2.5, { post: .42, lintel: .7, out: .28, step: false }); }
-      if (W.n[1] > .9 && W.L > 30) { const o = ops.filter((q) => q.y0 < 2)[5]; if (o) { Object.assign(o, { u0: (o.u0 + o.u1) / 2 - 1, u1: (o.u0 + o.u1) / 2 + 1, y0: .06, y1: 2.5, cell: CELL.store, sill: false }); } }
-      wall(W, from ? from : -.3, y1, ops, { mat: "brickNew", aged: 0, deep: .2, shade: from === 0 ? 4.2 : 0 });
-      if (from === 0) bands(W, 0, W.L, .25, 4.1, front ? [...ops, op(W.L / 2, 3.1, 0, 3.5, 0)] : ops, { mat: "brickNew", aged: 0, step: .3, h: .15 });
-      if (from === 0 && W.x > 17.7 && p.top > 16 && W.z < -138 && W.z > -148.1) bands(W, 0, W.L, 4.5, 10, ops, { mat: "brickNew", aged: 0, step: .45, h: .15 });
-      if (from < 10 && p.top > 11) strip("stone", W, 0, W.L, 10.28, 10.46, .06, WHITE, false);
+      // the pale frame round the main entry, and a pale lintel over the front wing's door
+      for (const u of frames) if (W.x > 25) { surround(W, u, 1.9, .06, 2.35, { post: .4, lintel: .4, out: .28, step: false }); skip.push(op(u, 3, 0, 2.95, 0)); }
+        else { strip("stone", W, u - 1.15, u + 1.15, 2.37, 2.8, .1, WHITE); skip.push(op(u, 2.4, 2.3, 2.9, 0)); }
+      const bay = from === 0 && (W.x > 25 || (!ew && W.x > 17.8 && W.x < 26 && (F && (F.at === -138.8 || F.at === -147.53))));
+      wall(W, from ? from : -.3, y1, ops, { mat: "brickNew", aged: 0, deep: .2, shade: from === 0 ? 3.9 : 0 });
+      if (from === 0) bands(W, 0, W.L, .25, bay ? 10.2 : 3.9, [...ops, ...skip], { mat: "brickNew", aged: 0, step: .3, h: .15 });   // the entrance bay is striped to the belt
+      if (from < 10 && p.top > 11) strip("stone", W, 0, W.L, 10.36, 10.56, .06, WHITE, false);
+      if (from === 0 && p.top > 17) strip("stone", W, 0, W.L, 16.5, 16.7, .06, WHITE, false);                       // the main coping's line carried across the tower
       strip("brickNew", W, 0, W.L, y1 - .36, y1 - .2, .04, [.86, .84, .82], false);
     }
   }
   // its rooftop: two big units, rows of small condensers, a hatch
-  for (const [x, z] of [[-18, -146], [-4, -146]]) { box("zinc", x, z, 2.6, 1.15, 16.8, 18.3); box("metal", x, z, 2.4, .95, 16.6, 16.8, [1, 0], null, "fklr"); for (const k of [-1.3, 0, 1.3]) box("metal", x + k, z, .45, .45, 18.3, 18.36); }
-  for (let i = 0; i < 11; i++) for (const z of [-152, -141]) { const x = -28 + i * 3.1; box("zinc", x, z, .42, .42, 16.68, 17.55, [1, 0], [.8, .82, .84]); box("metal", x, z, .3, .3, 17.55, 17.58, [1, 0], null, "t"); }
-  box("zinc", 7, -163, 1.6, .9, 13.9, 14.9); box("conc", 7, -142, .7, .7, 16.6, 17);
+  for (const [x, z] of [[-18, -146], [-4, -146]]) { box("zinc", x, z, 2.6, 1.15, 16.45, 17.95); box("metal", x, z, 2.4, .95, 16.25, 16.45, [1, 0], null, "fklr"); for (const k of [-1.3, 0, 1.3]) box("metal", x + k, z, .45, .45, 17.95, 18.01); }
+  for (let i = 0; i < 11; i++) for (const z of [-152, -142.5]) { const x = -28 + i * 3.1; box("zinc", x, z, .42, .42, 16.25, 17.2, [1, 0], [.8, .82, .84]); box("metal", x, z, .3, .3, 17.2, 17.23, [1, 0], null, "t"); }
+  box("zinc", 7, -163, 1.6, .9, 13.3, 14.3); box("conc", 7, -142, .7, .7, 16.25, 16.65);
 
   /* ---- grounds ---- */
   for (const r of GROUND.lawn) flat("lawn", r, .05, 22);
@@ -509,7 +538,7 @@ export function buildLathrop1c({ THREE, origin = LATHROP_1C_CENTRE, parking = tr
   }
   const trees = [...TREES]; if (parking) for (const x of [-10, -3, 4, 11]) trees.push([x, -113, 5.2]); if (parking) for (const z of [35, 43, 51]) trees.push([6.5, z, 5.2]);
   for (const [x, z] of [[-49, -204], [-22, -204], [-49, -181], [-22, -181]]) trees.push([x, z, 6]);
-  for (const z of [-166, -157, -150, -134, -122, -112]) trees.push([30, z, 5.5]);
+  for (const z of [-166, -155, -134, -122, -112]) trees.push([30, z, 5.5]);
   const one = trees.map(([x, z, h, room = 9]) => { const t = .88 + .24 * hash(x, z, 1), w = h < 7 ? h * .3 : Math.min(5.4, h * .31, Math.max(2, room * .95));       // a crown stops at the wall beside it
     return { x, z, h, w, r: hash(z, x, 2) * 6.3, c: [t * (.95 + .2 * hash(x, z, 3)), t, t * .95] }; });
   const A = crown([[0, .1, 0, .8], [.45, -.18, .3, .55], [-.42, -.12, -.35, .56]], 1), B = crown([[.1, .15, -.1, .72], [-.45, -.15, .3, .58], [.4, -.2, .32, .5]], 5);
@@ -518,7 +547,7 @@ export function buildLathrop1c({ THREE, origin = LATHROP_1C_CENTRE, parking = tr
   const trunk = new THREE.CylinderGeometry(.55, 1, 1, 7, 1, true); trunk.translate(0, .5, 0);
   many(trunk, bark, one.map((t) => [t.x, 0, t.z, t.r, .06 + t.h * .017, t.h * .6, .06 + t.h * .017]), "trunks");
   // shrubs and grasses in beds along the walls, clear of doors and basement windows' middles
-  const shrubs = [], bushAt = (n, parts) => { for (const p of parts) for (const s of p.walls) { if (s[4] !== 0) continue; const W = frame(...s); if (W.L < 7) continue; for (let u = 1.2; u < W.L - 1; u += 2.6) { const k = hash(u + s[0], s[1], 6); if (k > n) continue; const q = at(W, u, 0, 1.05), r = .4 + k * .5; if ((s[6] || []).some((d) => Math.abs(d - u) < 1.9) || !clear(q[0], q[2])) continue; shrubs.push([q[0], .25 + r * .4, q[2], k * 6, r, r * .85, r, [.85 + .3 * k, 1, .9]]); } } };
+  const shrubs = [], bushAt = (n, parts) => { for (const p of parts) for (const s of p.walls) { if (s[4] !== 0) continue; const W = frame(...s); if (W.L < 7) continue; for (let u = 1.2; u < W.L - 1; u += 2.6) { const k = hash(u + s[0], s[1], 6); if (k > n) continue; const q = at(W, u, 0, 1.05), r = .4 + k * .5; if ((s[6] || []).some((d) => Math.abs(d - u) < 1.9) || !clear(q[0], q[2]) || doors102.some((d) => Math.hypot(d[0] - q[0], d[1] - q[2]) < 1.9)) continue; shrubs.push([q[0], .25 + r * .4, q[2], k * 6, r, r * .85, r, [.85 + .3 * k, 1, .9]]); } } };
   /* Is a point on planted ground: inside a lawn shape and outside its holes. */
   const within = (r, x, z) => { let k = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if ((r[i + 1] > z) !== (r[j + 1] > z) && x < (r[j] - r[i]) * (z - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) k = !k; return k; };
   const onLawn = (x, z) => GROUND.lawn.some(([o, ...h]) => within(o, x, z) && !h.some((q) => within(q, x, z)));
