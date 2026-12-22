@@ -1,8 +1,12 @@
 # python3 -I generate.py <project root>: builds model-library/millennium-park/millennium-park.js from model-library/millennium-park/refs/module.template.js
 # and the measured data: OSM (osm-local.json, local metres about MILLENNIUM_PARK_CENTRE) and the 2022 Cook County
 # LiDAR grid (lidar-grid.csv, 4 m). Writes the data as one JSON block in place of /*DATA*/ and prints what it measured.
+# The ground and the Lurie Garden come from garden.py, so run it with a Python that has shapely 2.1+, numpy and Pillow:
+#   python3 -m venv <somewhere> && <somewhere>/bin/pip install shapely numpy pillow
 import sys, os, json, csv, math, base64, struct, statistics
-ROOT = sys.argv[1]; D = os.path.join(ROOT, "refs/millennium-park")
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import garden
+ROOT = sys.argv[1]; D = os.path.join(ROOT, "model-library/millennium-park/refs")
 BASE = 181.5                      # y = 0, NAVD88 m: Michigan Ave's sidewalk by the park (LiDAR bare earth 181.3-182.6)
 o = json.load(open(os.path.join(D, "osm-local.json")))
 W = {w["id"]: w for w in o["ways"]}
@@ -47,17 +51,11 @@ for nm in ("Michigan Avenue", "East Randolph Street", "North Columbus Drive", "S
     if p: log.append(f"{nm}: mean x {statistics.mean(q[0] for q in p):.1f} z {statistics.mean(q[1] for q in p):.1f} (n {len(p)})")
 S = 2.5; nx, nz = int((site[2] - site[0]) / S), int((site[3] - site[1]) / S)
 H = [int(round((dtm(site[0] + i * S, site[1] + j * S) - BASE) * 100)) for j in range(nz + 1) for i in range(nx + 1)]
-CLS = [(3, [115914077, 173332716]), (4, [126945427, 126945430, 126945433, 126945438]), (5, [764578897]), (6, [575059867])]
-polys = {k: [pts(i) for i in ids] for k, ids in CLS}
-cells = []
-for j in range(nz):
-    for i in range(nx):
-        p = (site[0] + (i + .5) * S, site[1] + (j + .5) * S); k = 2 if inside(p, park) else 1
-        for cl, ps in polys.items():
-            if any(inside(p, q) for q in ps): k = cl
-        cells.append(str(k))
-out["terrain"] = {"x0": site[0], "z0": site[1], "step": S, "nx": nx, "nz": nz,
-                  "h": base64.b64encode(struct.pack(f"<{len(H)}h", *H)).decode(), "cls": "".join(cells)}
+out["terrain"] = {"x0": site[0], "z0": site[1], "step": S, "nx": nx, "nz": nz, "h": garden.ints(H[k] - (H[k - 1] if k % (nx + 1) else 0) - (H[k - nx - 1] if k > nx else 0) + (H[k - nx - 2] if k > nx and k % (nx + 1) else 0) for k in range(len(H)))}
+def hAt(x, z):                    # the same bilinear ground as hAt() in the module
+    fx, fz = (x - site[0]) / S, (z - site[1]) / S; i, j = math.floor(fx), math.floor(fz); u, w = fx - i, fz - j
+    hv = lambda a, b: H[max(0, min(nz, b)) * (nx + 1) + max(0, min(nx, a))] / 100
+    return (hv(i, j) * (1 - u) + hv(i + 1, j) * u) * (1 - w) + (hv(i, j + 1) * (1 - u) + hv(i + 1, j + 1) * u) * w
 log.append(f"terrain {nx}x{nz} cells, y {min(H)/100:.2f}..{max(H)/100:.2f}")
 # ---- buildings: OSM outlines, roofs from the LiDAR surface (90th percentile)
 B = {"pavilion": 126978545, "exelonNW": 234847963, "exelonNE": 234847961, "exelonSW": 126977943, "exelonSE": 126977944,
@@ -97,8 +95,9 @@ for x, z in o["trees"]:
     if not (site[0] < x < site[2] and site[1] < z < site[3]) or any(inside((x, z), pts(i)) for i in (126978545, 234847963, 234847961, 126977943, 126977944)): continue
     h = dsm_max(x, z) - dtm(x, z)
     T.append([round(x, 1), round(z, 1), round(h if 3 <= h <= 28 else 0, 1)])
-out["trees"] = T
-out["boardwalk"] = R(W["235492396"]["pts"])
+edge = [site[0], site[1], site[0] + nx * S, site[1] + nz * S]
+g, glog = garden.build({w["id"]: w for w in o["ways"]}, hAt, edge, T, D); log += glog
+out["b"]["rink"]["pts"] = g.pop("rink"); T = g.pop("trees"); out["trees"] = T; out["garden"] = g
 hs = [t[2] for t in T if t[2]]; log.append(f"trees {len(T)}, LiDAR heights for {len(hs)}: median {statistics.median(hs):.1f} max {max(hs):.1f}")
 data = json.dumps(out, separators=(",", ":"))
 tpl = open(os.path.join(D, "module.template.js")).read()
