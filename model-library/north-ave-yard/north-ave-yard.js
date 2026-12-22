@@ -136,7 +136,7 @@ export function buildNorthAveYard({ THREE, origin = FILM_ORIGIN, level = () => 4
   const L = local(origin), g = new THREE.Group();
   g.name = "north-ave-yard";
   const std = (color, extra = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide, ...extra });
-  const ballast = std(0x736d64, { roughness: 1 }), slope = std(0x767a58, { roughness: 1 }), conc = std(0x9d9e97);
+  const ballast = std(0xcbc6bc, { roughness: 1 }), slope = std(0xaab08c, { roughness: 1 }), conc = std(0xb9b9b2);
   // a mesh from a flat list of triangles' corners [x, y, z, ...]
   const mesh = (pos, mat, uv = null) => {
     const geo = new THREE.BufferGeometry();
@@ -167,8 +167,8 @@ export function buildNorthAveYard({ THREE, origin = FILM_ORIGIN, level = () => 4
   const tieTex = (() => {
     const cv = document.createElement("canvas"); cv.width = 64; cv.height = 32;
     const c = cv.getContext("2d");
-    c.fillStyle = "#6f6a62"; c.fillRect(0, 0, 64, 32);                 // ballast, 3.2 m across (20 px a meter)
-    c.fillStyle = "#3d3832"; c.fillRect(6, 10, 52, 12);                 // a tie, 2.6 m long and 0.24 m wide (every TIE_EVERY)
+    c.fillStyle = "#bdb8ae"; c.fillRect(0, 0, 64, 32);                 // ballast, 3.2 m across (20 px a meter)
+    c.fillStyle = "#857d72"; c.fillRect(6, 10, 52, 12);                 // a tie, 2.6 m long and 0.24 m wide (every TIE_EVERY)
     const t = new THREE.CanvasTexture(cv);
     t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
     return t;

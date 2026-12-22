@@ -526,8 +526,8 @@ export function buildRooseveltYards({ THREE, origin = FILM_ORIGIN, trains = true
   const ground = [], roads = [];
   for (const ring of SITE) cap(ground, open(ring), Y);
   for (const r of ROADS) ribbon(roads, pts(L, r), -2.5, 2.5, Y + 0.05);
-  mesh(ground, std(0x7b756b, { roughness: 1, ...lifted(1) }), null, "ground");
-  mesh(roads, std(0x56544f, { roughness: 1, ...lifted(2) }), null, "service-roads");
+  mesh(ground, std(0xcbc6bc, { roughness: 1, ...lifted(1) }), null, "ground");
+  mesh(roads, std(0xa9a69f, { roughness: 1, ...lifted(2) }), null, "service-roads");
 
   // ---- the tracks: a ballast strip painted with its ties, and two rails ----
   const lines = TRACKS.map(([cls, inside, a]) => {
@@ -554,8 +554,8 @@ export function buildRooseveltYards({ THREE, origin = FILM_ORIGIN, trains = true
     }
   });
   const tieTex = canvasTex(64, 32, (c) => {
-    c.fillStyle = "#6f6a62"; c.fillRect(0, 0, 64, 32);                   // ballast, 3.2 m across (20 px a metre)
-    c.fillStyle = "#3d3832"; c.fillRect(6, 10, 52, 13);                   // a tie, 2.6 m long (one every TIE_EVERY)
+    c.fillStyle = "#bdb8ae"; c.fillRect(0, 0, 64, 32);                   // ballast, 3.2 m across (20 px a metre)
+    c.fillStyle = "#857d72"; c.fillRect(6, 10, 52, 13);                   // a tie, 2.6 m long (one every TIE_EVERY)
   });
   mesh(strip, std(0xffffff, { map: tieTex, roughness: 1, ...lifted(3) }), stripUv, "track-beds");
   mesh(rail, std(0x8c8f91, { roughness: 0.55, metalness: 0.2, ...lifted(4) }), null, "rails");
