@@ -1,0 +1,353 @@
+{
+ "note": "Local metres: x east, y north of centre (model z = -y). Confidence: measured (2022 LiDAR), osm, photo (scaled from photos, +/-10%), assumed.",
+ "centre": [
+  -87.65468,
+  41.7791
+ ],
+ "elevations_navd88_m": {
+  "ground": 181.45,
+  "top_of_rail": 188.5,
+  "canopy_roof": 192.8,
+  "shops_roof": 194.9,
+  "yard_deck_west": 188.4,
+  "confidence": "measured; rail is the usual DSM reading on the track, +/-0.15"
+ },
+ "heights_above_ground_m": {
+  "top_of_rail": 7.05,
+  "platform_deck": {
+   "v": 8.1,
+   "confidence": "assumed: rail + about 1.05; the deck was gone in 2022"
+  },
+  "canopy_roof": 11.35,
+  "shops_roof": 13.45,
+  "shops_soffit": {
+   "v": 5.0,
+   "confidence": "photo"
+  },
+  "station_house_cornice": {
+   "v": 4.6,
+   "confidence": "photo"
+  },
+  "station_house_pediment_peak": {
+   "v": 5.9,
+   "confidence": "photo"
+  }
+ },
+ "station_house": {
+  "outline": [
+   [
+    -87.6546161,
+    41.7790489
+   ],
+   [
+    -87.654623,
+    41.7790313
+   ],
+   [
+    -87.6546291,
+    41.7790159
+   ],
+   [
+    -87.6546589,
+    41.7790157
+   ],
+   [
+    -87.6547364,
+    41.7790153
+   ],
+   [
+    -87.6547375,
+    41.7790475
+   ],
+   [
+    -87.6547395,
+    41.7791056
+   ],
+   [
+    -87.6547412,
+    41.7791332
+   ],
+   [
+    -87.6546185,
+    41.7791349
+   ],
+   [
+    -87.6546161,
+    41.7790489
+   ]
+  ],
+  "osm": 210133373,
+  "local": "x -4.9..5.3, y -9.4..3.9",
+  "published_size": "40 x 40 ft (chicago-l.org); OSM gives about 10 x 13 m, so they differ",
+  "confidence": "osm; under the tracks, so LiDAR and aerials cannot check it"
+ },
+ "shops_annex": {
+  "outline": [
+   [
+    -87.6550691,
+    41.7788902
+   ],
+   [
+    -87.654615,
+    41.7788902
+   ],
+   [
+    -87.654615,
+    41.779046
+   ],
+   [
+    -87.6550691,
+    41.779046
+   ],
+   [
+    -87.6550691,
+    41.7788902
+   ]
+  ],
+  "osm": 210132424,
+  "confidence": "measured, agrees with OSM within 1 m"
+ },
+ "canopies": {
+  "north": {
+   "outline": [
+    [
+     -87.6551173,
+     41.7791306
+    ],
+    [
+     -87.6545716,
+     41.7791306
+    ],
+    [
+     -87.6545716,
+     41.7791594
+    ],
+    [
+     -87.6551173,
+     41.7791594
+    ],
+    [
+     -87.6551173,
+     41.7791306
+    ]
+   ],
+   "osm": 814492074
+  },
+  "south": {
+   "outline": [
+    [
+     -87.6551173,
+     41.779046
+    ],
+    [
+     -87.6545776,
+     41.779046
+    ],
+    [
+     -87.6545776,
+     41.7790739
+    ],
+    [
+     -87.6551173,
+     41.7790739
+    ],
+    [
+     -87.6551173,
+     41.779046
+    ]
+   ],
+   "osm": 814492075
+  },
+  "length_m": 45,
+  "bays": {
+   "v": 9,
+   "confidence": "counted on r4.jpg, near end foreshortened"
+  },
+  "confidence": "length measured, width measured/osm"
+ },
+ "platform_steel_left": {
+  "north": [
+   [
+    -87.6553185,
+    41.7791306
+   ],
+   [
+    -87.654415,
+    41.7791306
+   ],
+   [
+    -87.654415,
+    41.7791594
+   ],
+   [
+    -87.6553185,
+    41.7791594
+   ],
+   [
+    -87.6553185,
+    41.7791306
+   ]
+  ],
+  "south": [
+   [
+    -87.6552944,
+    41.779046
+   ],
+   [
+    -87.654415,
+    41.779046
+   ],
+   [
+    -87.654415,
+    41.7790739
+   ],
+   [
+    -87.6552944,
+    41.7790739
+   ],
+   [
+    -87.6552944,
+    41.779046
+   ]
+  ],
+  "confidence": "measured/aerial; about 74 m. The north side's east end is unclear: a narrower walkway carries on past x 22"
+ },
+ "tracks": {
+  "centre_y": {
+   "north": 1.9,
+   "south": -1.9
+  },
+  "at_x": 0,
+  "osm": [
+   1217632708,
+   1217632699
+  ],
+  "confidence": "osm, on the structure in LiDAR"
+ },
+ "stairs": {
+  "osm": {
+   "1462666480": [
+    [
+     -87.6547395,
+     41.7791056
+    ],
+    [
+     -87.654834,
+     41.7791049
+    ]
+   ],
+   "1462666485": [
+    [
+     -87.654834,
+     41.7791049
+    ],
+    [
+     -87.654834,
+     41.7791437
+    ]
+   ],
+   "1462666486": [
+    [
+     -87.654834,
+     41.7791049
+    ],
+    [
+     -87.6548324,
+     41.7790601
+    ]
+   ],
+   "1462666481": [
+    [
+     -87.654834,
+     41.7791437
+    ],
+    [
+     -87.6549056,
+     41.7791429
+    ]
+   ],
+   "1462666482": [
+    [
+     -87.654834,
+     41.7791437
+    ],
+    [
+     -87.6547623,
+     41.7791446
+    ]
+   ],
+   "1462666483": [
+    [
+     -87.6548324,
+     41.7790601
+    ],
+    [
+     -87.6547608,
+     41.779061
+    ]
+   ],
+   "1462666484": [
+    [
+     -87.6548324,
+     41.7790601
+    ],
+    [
+     -87.6549041,
+     41.7790593
+    ]
+   ]
+  },
+  "layout": "from the house's back up west x -4.9 to -12.8 to a landing under the tracks, then north and south to y +/-4.6, then a flight east and one west up to each platform (x -6.7 and x -18.7)",
+  "confidence": "osm, V-shaped pair confirmed on commons-abandoned photo and r4/r17"
+ },
+ "racine_ave": {
+  "west_curb_x": 9.4,
+  "east_curb_x": 21,
+  "viaduct": "one clear span between column bents at the two curbs, no column in the roadway",
+  "confidence": "curbs from the 2025 aerial, +/-0.7 m"
+ },
+ "centerline_check": {
+  "city_node_63rd_racine": [
+   -87.6545019742,
+   41.7796084299
+  ],
+  "osm_node": [
+   -87.6544933,
+   41.7796212
+  ],
+  "offset_m": [
+   0.7,
+   1.4
+  ],
+  "note": "City 63rd St centerline only; the query for Racine Ave's own segment returned nothing"
+ },
+ "colors": {
+  "buff_brick": "#b59b6b",
+  "side_brick_red": "#8a4f3e",
+  "shops_brick": "#d9c79a",
+  "structure_cream": "#c9b083",
+  "rail_and_trim_dark_red": "#7d2f33",
+  "triglyph_salmon": "#d9796c",
+  "canopy_roof_red": "#c0604a",
+  "canopy_lattice_white": "#dad8cc",
+  "note": "picked by eye from photos"
+ },
+ "osm_to_hide": {
+  "station": [
+   210133373,
+   814492074,
+   814492075,
+   1462666489
+  ],
+  "only_if_the_shops_are_modeled": [
+   210132424
+  ],
+  "leave": [
+   210134565,
+   1461361447,
+   1461361448,
+   210129811,
+   210129819
+  ]
+ }
+}
