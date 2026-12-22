@@ -111,13 +111,19 @@
  *   column), KIT.arch (round arch head with its opening), KIT.pin (pinnacle). Walls, roofs and roof forms are merged
  *   per material. Instance and triangle totals are on the group as userData.counts.
  *
- * Sources: model-library/michigan-avenue/michigan-avenue.md. Counts (run 1, all of randolph-monroe): see userData.counts and the
- * michigan-avenue.json sidecar): 12 buildings, 30,112 triangles (2,101 instances), 17 materials, no textures.
- * Counts (runs 1 + 2, the default, both segments; michigan-avenue-run2.json): 27 buildings, 99,438 triangles (7,056
- * instances), 18 materials, no textures; run 2 alone adds 69,326 triangles and 1 material (aluminium).
- * Counts (runs 1-3, the default, all three segments; after flicker pass 2, michigan-avenue-flicker-pass2.json): 47
- * buildings, 153,305 triangles (11,364 instances), 19 materials, no textures; run 3 alone adds 64,147 triangles and 1 material (copper, the Blackstone's
- * mansard).
+ * REFINEMENT (2026-12-21; the list and its assumptions are in michigan-avenue.md, "Refinement, 2026-12-21")
+ *   Sixteen entries now use STYLE.tiers instead of the floor grid: a facade in horizontal bands from the ground up, each with its
+ *   own stone, bays and openings (see "Tiers" above tiersOf() for the keys). Tiers replace `floors`, `ground`, `arches` and
+ *   `columns` for the street walls; a part without them sets `tiers: null`. STYLE.own: true gives walls over the building's
+ *   own lower parts (light courts) windows; "all" gives them to walls over lower neighbours too. New roof type "mansard"
+ *   (curved profile, dormers, cap); new extras: steps, balustrade, pediment, lion, ziggurat, block, folds.
+ *   Aging: every look takes one of 3 tints by building, and a sooty version ("limestone!") under cornices and at the foot; looks
+ *   in CLEAN don't. Rings are straightened (points under 0.25 m off the line dropped) before walls are drawn.
+ *   Superseded above: the Blackstone's eaves (now 76.5 m, brick cap to 86.4), the Auditorium's raised attic (now one level cornice at
+ *   46.0), the Chicago Club's hip (now flat at 39.0, attic 42.3, penthouse 47.5), "No lions".
+ *
+ * Sources: model-library/michigan-avenue/michigan-avenue.md. Counts by segment: randolph-monroe 38,983 / 43; monroe-congress 110,719 / 56;
+ * congress-roosevelt 88,669 / 52 (triangles / materials), 2026-12-21. No textures.
  * No surface parking in these stretches (the option `parking` exists for the map's convention and draws nothing here).
  */
 export const MICHIGAN_AVENUE_CENTRE = [-87.62495, 41.8825];
@@ -134,11 +140,23 @@ export const MICHIGAN_AVENUE_SEGMENTS = {
 // ---- Looks: one material each ----
 const LOOKS = {
   limestone: [0xd2cbbb, 0.85], buff: [0xc8b896, 0.85], cream: [0xe0d9c8, 0.8], whiteTerracotta: [0xe8e3d6, 0.75],
-  marble: [0xeae6de, 0.7], redBrick: [0x9c4f3a, 0.9], brownTerracotta: [0x8a5a40, 0.85], greyStone: [0xb4ada0, 0.85],
+  marble: [0xeae6de, 0.7], redBrick: [0x8f5546, 0.9], brownTerracotta: [0x8a5a40, 0.85], greyStone: [0xb4ada0, 0.85],
   granite: [0x6a655e, 0.8], commonBrick: [0x8f7563, 0.95], glass: [0x2b323a, 0.55, 0.15], storefront: [0x3c4652, 0.5, 0.2],
   roof: [0x7a7770, 0.95], slate: [0x4d5257, 0.85], tile: [0x86483a, 0.85], skylight: [0x8ea2a6, 0.5, 0.15],
   bronze: [0x4a3f33, 0.6, 0.2], copper: [0x6f8f80, 0.75, 0.1], aluminium: [0xc9cccd, 0.6, 0.2],
+  // the 2026-12-21 refinement, read off the wm*.jpg photos in daylight
+  museumStone: [0xcfc5b2, 0.85], museumPanel: [0xb8ad9a, 0.9], hotelBrick: [0x96503f, 0.9], stevensBrick: [0x865c49, 0.9],
+  paleStone: [0xd6cab0, 0.85], greenCopper: [0x6fa888, 0.75, 0.1], pinkGranite: [0xa07a70, 0.85], darkStone: [0x54443b, 0.9],
+  darkGreen: [0x2a4a3f, 0.7], roughGranite: [0x7f7e7b, 0.95], sullivanStone: [0xcabfa8, 0.9], lantern: [0x8a99a4, 0.75],
+  hallBrick: [0x7f4f43, 0.9], tealGlass: [0x3c858c, 0.5, 0.15], paleGlass: [0x9cc6de, 0.5, 0.1], paleGlassB: [0x86b2ce, 0.5, 0.1],
+  fold: [0x4f7690, 0.6, 0.1], blueGreyGlass: [0x7893a5, 0.5, 0.1], tanConcrete: [0xb9a283, 0.9], clubStone: [0x85584a, 0.9],
+  plumBrick: [0x5e362d, 0.9], columbiaBrick: [0x845547, 0.9], hedge: [0x4f6244, 0.95], white: [0xeeece4, 0.7], lionBronze: [0x74a897, 0.7, 0.15],
 };
+// Looks drawn in one shade everywhere: glass, metal, plain roofs and party walls, and the new buildings' materials
+const CLEAN = new Set(["roof", "commonBrick", "storefront", "skylight", "aluminium", "tealGlass", "paleGlass", "paleGlassB", "fold", "blueGreyGlass", "white", "lionBronze", "darkGreen"]);
+// Light aging (assumed): each building takes one of three slight tints, and "!" after a look is its sooty version, for the
+// faces under cornices, the belts and the foot of the walls. Multipliers of [r, g, b]
+const TINTS = [[1, 1, 1], [0.94, 0.935, 0.92], [1.04, 1.015, 0.975]], GLASS_TINTS = [[1.15, 1.18, 1.2], [1.45, 1.45, 1.42], [0.95, 0.98, 1.05]], SOOT = 0.8;
 // ---- Style defaults (see the header) ----
 const STYLE = { stone: "limestone", base: "granite", back: "commonBrick", party: "commonBrick", roof: "roof",
   floors: 10, ground: 5.5, bay: 6.0, pier: [1.0, 0.35], spandrel: 1.0, mullions: 0, cornice: [1.2, 0.9], frieze: 0,
@@ -150,10 +168,13 @@ const BUILDINGS = [
     name: "Chicago Cultural Center (Shepley, Rutan & Coolidge, 1897), 78 E Washington",
     ring: [[-87624719,41884173],[-87624696,41883380],[-87624913,41883379],[-87624913,41883394],[-87624973,41883395],[-87625039,41883393],[-87625038,41883378],[-87625255,41883375],[-87625261,41883691],[-87625237,41883691],[-87625238,41883783],[-87625243,41884048],[-87625268,41884049],[-87625270,41884176],[-87625274,41884358],[-87625081,41884359],[-87625082,41884382],[-87624994,41884384],[-87624905,41884385],[-87624903,41884364],[-87624715,41884363]],
     parts: [{ top: 28.0 }],
-    style: { stone: "limestone", base: "limestone", back: "limestone", floors: 3, ground: 8.5, bay: 7.4, pier: [1.6, 0.5],
-      spandrel: 1.4, mullions: 1, cornice: [1.8, 1.2], frieze: 1.4, arches: true, columns: { y0: 9.4, y1: 21.0, r: 0.5 } },
+    style: { stone: "paleStone", base: "paleStone", back: "paleStone", floors: 3, ground: 8.5, bay: 7.4, pier: [1.6, 0.5], cornice: [1.6, 1.4, null, 0.95],
+      tiers: [{ to: 6.6, look: "paleStone", bay: 5.3, pw: 3.6, rows: 1, sp: 3.4, end: 0.8, sill: true, belt: [0.6, 0.3] },
+              { to: 15.4, look: "paleStone", kind: "a", bay: 5.3, pw: 1.7, rows: 2, recess: "bronze", crown: 0.9, mull: 1, mullLook: "bronze", end: 0.8, cornice: [0.6, 0.5] },
+              { to: 24.0, look: "paleStone", bay: 2.65, pw: 0.95, rows: 2, sp: 0.8, recess: "bronze", end: 0.8, col: { r: 0.42 }, belt: [0.6, 0.4] },
+              { to: 0, look: "paleStone", kind: "s" }] },
     extras: [{ type: "hip", rect: [-87625070, 41884215, -87624850, 41884320], y0: 27.6, y1: 33.5, look: "skylight" },   // Healy & Millet dome (GAR rotunda)
-             { type: "hip", rect: [-87625060, 41883680, -87624870, 41883790], y0: 27.6, y1: 32.5, look: "skylight" }] }, // Tiffany dome
+             { type: "hip", rect: [-87625060, 41883680, -87624870, 41883790], y0: 27.6, y1: 32.5, look: "skylight" }] },
   { id: "six-north", seg: "randolph-monroe", osm: "way 126982631",
     name: "6 N Michigan (Montgomery Ward Building, Richard E. Schmidt, 1899)",
     ring: [[-87624686,41882465],[-87624685,41882250],[-87624684,41882217],[-87625282,41882211],[-87625286,41882461]],
@@ -189,7 +210,15 @@ const BUILDINGS = [
     parts: [{ top: 52.0, rect: [-87625300, 41881555, -87625130, 41881776] },
             { top: 52.0, rect: [-87625130, 41881557, -87624725, 41881726] },
             { top: 52.0, rect: [-87624938, 41881726, -87624725, 41881784] },
-            { top: 46.5, rect: [-87624725, 41881558, -87624662, 41881786], style: { stone: "marble", mullions: 2, arches: true } }],
+            { top: 46.5, rect: [-87624725, 41881558, -87624662, 41881786], style: { stone: "marble", pier: [1.0, 0.4], cornice: [0.5, 0.35, "marble"], tiers: [
+              { to: 5.4, look: "marble", bays: [[1, "w"], [1, "w"], [1.1, "a"], [1, "w"], [1, "w"]], bay: 4, pw: 2.4, rows: 1, sp: 2.4, drop: 0.6, mottle: 0.22, sill: true, belt: [0.3, 0.15] },
+              { to: 10.0, look: "marble", kind: "p", bay: 1.9, pw: 0.85, rows: 1, crown: 0.7, mottle: 0.22, sill: true, belt: [0.5, 0.4] },
+              { to: 23.0, look: "marble", bays: [[0.9, "s"], [1.7, "p"], [1.5, "s"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.5, "s"], [1.7, "p"], [0.9, "s"]], kind: "p", bay: 2, pw: 0.45, rows: 3, recess: "bronze", crown: 0.6, inlay: "redBrick", belt: [0.5, 0.35] },
+              { to: 24.8, look: "marble", kind: "s", belt: [0.3, 0.2] },
+              { to: 29.4, look: "marble", bays: [[0.9, "s"], [1.7, "w"], [1.5, "s"], [1.45, "w"], [1.45, "w"], [1.45, "w"], [1.45, "w"], [1.45, "w"], [1.45, "w"], [1.5, "s"], [1.7, "w"], [0.9, "s"]], bay: 2, pw: 0.5, rows: 1, sp: 1.4, inlay: "redBrick", belt: [0.3, 0.2] },
+              { to: 38.4, look: "marble", bays: [[0.9, "s"], [1.7, "p"], [1.5, "s"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.45, "p"], [1.5, "s"], [1.7, "p"], [0.9, "s"]], kind: "p", bay: 2, pw: 0.45, rows: 2, recess: "bronze", crown: 0.6, inlay: "redBrick", belt: [0.4, 0.3] },
+              { to: 41.4, look: "marble", kind: "s", mottle: 0.15, cornice: [1.0, 1.1, "marble", 0.8] },
+              { to: 0, look: "redBrick", kind: "s" }] } }],
     style: { stone: "redBrick", base: "greyStone", floors: 11, ground: 7.0, bay: 4.2, mullions: 1, cornice: [1.0, 0.6], frieze: 1.2 } },
   { id: "caa-annex", seg: "randolph-monroe", osm: "way 147476156",
     name: "Chicago Athletic Association annex, 71 E Madison",
@@ -250,9 +279,20 @@ const BUILDINGS = [
   { id: "symphony-center", seg: "monroe-congress", osm: "way 145493030",
     name: "Symphony Center: Orchestra Hall (D. H. Burnham & Co., 1904) and the hall behind it (additions by SOM, 1997), 220 S Michigan",
     ring: [[-87624606,41878846],[-87624608,41878957],[-87624610,41879012],[-87624610,41879018],[-87624611,41879072],[-87624612,41879156],[-87624613,41879178],[-87625236,41879165],[-87625325,41879161],[-87625328,41879232],[-87625586,41879228],[-87625571,41878828],[-87625567,41878734],[-87625298,41878739],[-87625299,41878800],[-87625325,41878800],[-87625326,41878839],[-87625233,41878840]],
-    parts: [{ top: 31.5, rect: [-87625586, 41878840, -87624905, 41879170], style: { base: "redBrick" } },
-            { top: 37.5, rect: [-87624915, 41878840, -87624606, 41879170] }],
-    style: { stone: "redBrick", base: "limestone", floors: 7, ground: 6.0, bay: 5.0, mullions: 1, arches: true, cornice: [1.4, 1.0], frieze: 1.0 } },
+    parts: [{ top: 31.5, rect: [-87625586, 41878840, -87624905, 41879170], style: { base: "hallBrick", tiers: null } },
+            { top: 33.0, rect: [-87624915, 41878840, -87624606, 41879170] },
+            { y0: 33.0, top: 37.5, rect: [-87624905, 41878852, -87624632, 41879158], style: { cornice: [0.6, 0.5, "limestone"], tiers: [{ to: 0, look: "hallBrick", bay: 4.7, pw: 2.3, rows: 1, sp: 1.6, frame: "white" }] } }],
+    style: { stone: "hallBrick", base: "limestone", back: "commonBrick", floors: 7, ground: 6.0, bay: 5.0, cornice: [1.2, 1.2, "limestone", 1.0],
+      tiers: [{ to: 4.8, look: "limestone", bay: 4.9, pw: 1.4, rows: 1, sp: 1.2, mull: 3, mullLook: "bronze", belt: [0.7, 0.35] },
+              { to: 13.4, look: "limestone", bays: [[1, "w"], [1.35, "a"], [1.35, "a"], [1.35, "a"], [1, "w"]], bay: 5, pw: 2.7, rows: 1, sp: 2.4, drop: 1.6, crown: 1.2, mull: 2, mullLook: "darkGreen", quoin: "hallBrick", belt: [0.4, 0.2] },
+              { to: 15.6, look: "limestone", kind: "s", belt: [0.5, 0.4], beltLook: "limestone" },
+              { to: 28.6, look: "hallBrick", bay: 4.7, pw: 2.5, rows: 4, sp: 1.35, frame: "white", quoin: "limestone", belt: [0.4, 0.3], beltLook: "limestone" },
+              { to: 0, look: "limestone", bay: 4.7, pw: 2.5, rows: 1, sp: 1.4, frame: "white" }] },
+    extras: [{ type: "balustrade", look: "limestone", from: [-87624612, 41878850], to: [-87624612, 41879160], y: 33.25, h: 1.1 },
+             // the three arched windows' balconies
+             ...[41878936, 41879008, 41879080].flatMap((y) => [
+               { type: "block", look: "limestone", rect: [-87624612, y - 29, -87624590, y + 29], y0: 5.48, y1: 5.8 },
+               { type: "balustrade", look: "limestone", from: [-87624595, y - 27], to: [-87624595, y + 27], y: 5.75, h: 1.0 }])] },
   { id: "railway-exchange", seg: "monroe-congress", osm: "way 124873931",
     name: "Railway Exchange (Santa Fe) Building (D. H. Burnham & Co., 1904), 224 S Michigan",
     ring: [[-87624595,41878378],[-87624680,41878376],[-87624908,41878372],[-87624982,41878371],[-87625086,41878369],[-87625163,41878368],[-87625221,41878366],[-87625233,41878840],[-87624606,41878846],[-87624605,41878809],[-87624604,41878774],[-87624602,41878673],[-87624596,41878413]],
@@ -265,10 +305,19 @@ const BUILDINGS = [
             { top: 87.5, rect: [-87625208, 41877756, -87624578, 41877895] },
             { top: 87.5, rect: [-87625208, 41877895, -87625020, 41878020] },
             { top: 87.5, rect: [-87624820, 41877895, -87624578, 41878020] },
-            { top: 26.0, rect: [-87625020, 41877895, -87624820, 41878020] },
-            { y0: 87.5, top: 110.0, rect: [-87624800, 41877880, -87624610, 41878060], roof: { type: "hip", rise: 18.0 } }],
-    style: { stone: "limestone", floors: 24, ground: 7.0, bay: 4.4, mullions: 1, cornice: [1.4, 1.0], frieze: 1.0 },
-    extras: [{ type: "pin", at: [-87624705, 41877970], y0: 127.0, w: 5.0, h: 10.0, look: "limestone" }] },
+            { top: 26.0, rect: [-87625020, 41877895, -87624820, 41878020], style: { tiers: null } },
+            { y0: 87.5, top: 110.0, rect: [-87624800, 41877880, -87624610, 41878060], style: { cornice: [1.2, 0.9, null, 1.2], tiers: [
+              { to: 92, look: "limestone", kind: "s" },
+              { to: 105, look: "limestone", kind: "a", bay: 3.4, pw: 1.5, end: 2.2, rows: 3, recess: "limestone!", crown: 0.8, belt: [0.6, 0.4] },
+              { to: 0, look: "limestone", bay: 3.4, pw: 2.0, end: 2.2, rows: 1, sp: 1.8 }] } }],
+    style: { own: true, stone: "limestone", back: "limestone", party: "limestone", floors: 24, ground: 7.0, bay: 4.4, cornice: [1.3, 1.0, null, 1.3],
+      tiers: [{ to: 9.5, look: "limestone", kind: "a", bay: 5.6, pw: 1.9, rows: 1, crown: 1.0, belt: [0.6, 0.35] },
+              { to: 17, look: "limestone", bay: 2.8, pw: 1.25, rows: 2, sp: 1.4, cornice: [0.6, 0.5] },
+              { to: 69, look: "limestone", bay: 2.8, pw: 1.3, h: 3.5, sp: 1.35, belt: [0.7, 0.4] },
+              { to: 82, look: "limestone", kind: "a", bay: 2.8, pw: 1.15, rows: 4, recess: "limestone!", crown: 0.7, col: { r: 0.26 }, belt: [0.5, 0.35] },
+              { to: 0, look: "limestone", bay: 2.8, pw: 1.4, rows: 1, sp: 1.6 }] },
+    extras: [{ type: "ziggurat", rect: [-87624792, 41877886, -87624618, 41878054], y0: 110, y1: 128, n: 7, min: 0.3, look: "limestone",
+               lantern: [[2.5, 0.9, "limestone"], [2.0, 2.6], [2.3, 0.5, "limestone"], [1.9, 1.3], [1.45, 1.2], [0.9, 0.9], [0.3, 1.8]] }] },
   { id: "three-sixteen", seg: "monroe-congress", osm: "way 145493037",
     name: "316 S Michigan",
     ring: [[-87625210,41877743],[-87625206,41877608],[-87625184,41877608],[-87625183,41877596],[-87624579,41877608],[-87624579,41877629],[-87624579,41877732],[-87624580,41877754]],
@@ -278,12 +327,18 @@ const BUILDINGS = [
     name: "McCormick Building (Holabird & Roche, 1910-12), 332 S Michigan",
     ring: [[-87624579,41877608],[-87624574,41877608],[-87624573,41877490],[-87624573,41877462],[-87624573,41877433],[-87624573,41877392],[-87624573,41877365],[-87624573,41877339],[-87624572,41877323],[-87624572,41877288],[-87624571,41877224],[-87624570,41877110],[-87625128,41877094],[-87625190,41877092],[-87625192,41877314],[-87625063,41877316],[-87625048,41877317],[-87625036,41877317],[-87625026,41877317],[-87625024,41877265],[-87624890,41877268],[-87624888,41877307],[-87624919,41877308],[-87624923,41877380],[-87624889,41877381],[-87624892,41877504],[-87624953,41877502],[-87624952,41877372],[-87625043,41877371],[-87625055,41877371],[-87625070,41877370],[-87625197,41877367],[-87625206,41877608],[-87625184,41877608],[-87625183,41877596]],
     parts: [{ top: 81.0 }],
-    style: { stone: "buff", floors: 19, ground: 5.5, bay: 4.4, mullions: 1, cornice: [1.2, 0.9], frieze: 0.8 } },
+    style: { stone: "buff", back: "buff", floors: 19, ground: 5.5, bay: 4.4, mullions: 1, cornice: [1.2, 0.9], frieze: 0.8 } },
   { id: "chicago-club", seg: "monroe-congress", osm: "way 124873940",
     name: "Chicago Club (Granger & Bollenbacher, 1929), 81 E Van Buren",
     ring: [[-87624558,41876922],[-87624558,41876911],[-87624557,41876865],[-87624555,41876815],[-87624554,41876762],[-87624552,41876704],[-87625182,41876693],[-87625188,41876911],[-87625108,41876912],[-87625036,41876914],[-87624963,41876915],[-87624919,41876916],[-87624882,41876916],[-87624845,41876917],[-87624729,41876919],[-87624574,41876922]],
-    parts: [{ top: 39.0, roof: { type: "hip", rise: 8.0 } }],
-    style: { stone: "brownTerracotta", base: "brownTerracotta", roof: "slate", floors: 7, ground: 6.5, bay: 4.5, arches: true, cornice: [0.8, 0.5] } },
+    parts: [{ top: 39.0 },
+            { y0: 39.0, top: 42.3, rect: [-87624960, 41876775, -87624620, 41876875], style: { tiers: null, cornice: [0.4, 0.25], bay: 6, pier: [3.5, 0.2], ground: 39, spandrel: 1.2 } },
+            { y0: 39.0, top: 47.5, rect: [-87625080, 41876715, -87624740, 41876765], style: { cornice: [0.5, 0.3], tiers: [{ to: 0, look: "clubStone", bay: 6, pw: 4.4, rows: 2, sp: 2.4 }] } }],
+    style: { stone: "clubStone", base: "clubStone", back: "clubStone", party: "clubStone", floors: 7, ground: 6.5, bay: 4.5, pier: [1.2, 0.4], cornice: [0.8, 0.6, null, 1.2],
+      tiers: [{ to: 7.4, look: "clubStone", kind: "a", bay: 5.0, pw: 1.5, rows: 1, crown: 1.2, mull: 1, belt: [0.5, 0.25] },
+              { to: 12.6, look: "clubStone", kind: "a", bay: 2.5, pw: 1.2, rows: 1, crown: 0.9, sill: true },
+              { to: 32, look: "clubStone", bay: 3.4, pw: 1.9, rows: 5, sp: 1.7, belt: [0.4, 0.2] },
+              { to: 0, look: "clubStone", kind: "a", bay: 1.9, pw: 0.85, rows: 1, crown: 0.9, sill: true }] } },
   { id: "fine-arts-annex", seg: "monroe-congress", osm: "way 145204660",
     name: "Fine Arts Building annex, 408 S Michigan",
     ring: [[-87624549,41876620],[-87624552,41876689],[-87624552,41876704],[-87625182,41876693],[-87625180,41876609],[-87624798,41876616]],
@@ -293,15 +348,28 @@ const BUILDINGS = [
     name: "Fine Arts Building (Studebaker Building, S. S. Beman, 1885; two storeys added 1898), 410 S Michigan",
     ring: [[-87624536,41876334],[-87624537,41876360],[-87624541,41876437],[-87624542,41876459],[-87624544,41876518],[-87624545,41876539],[-87624548,41876596],[-87624549,41876620],[-87624798,41876616],[-87624797,41876562],[-87624915,41876559],[-87624917,41876590],[-87625184,41876584],[-87625176,41876319],[-87624996,41876324],[-87625001,41876441],[-87624841,41876445],[-87624834,41876327],[-87624634,41876332]],
     parts: [{ top: 47.0 }],
-    style: { stone: "greyStone", floors: 10, ground: 6.5, bay: 4.5, arches: true, columns: { y0: 0.2, y1: 6.0, r: 0.35 }, cornice: [1.0, 0.8], frieze: 0.8 } },
+    style: { stone: "darkStone", base: "pinkGranite", party: "commonBrick", floors: 10, ground: 6.5, bay: 4.5, pier: [1.2, 0.45], cornice: [1.3, 1.3, "greenCopper", 0.9],
+      tiers: [{ to: 6.0, look: "pinkGranite", bays: [[1.05, "a"], [1.3, "w"], [1.3, "w"], [1.3, "w"], [1.05, "a"]], bay: 4.5, pw: 1.5, rows: 1, sp: 0.8, crown: 1.0, mull: 1, mullLook: "darkGreen", belt: [0.5, 0.3] },
+              { to: 10.4, look: "pinkGranite", bays: [[1.05, "w"], [1.3, "w"], [1.3, "w"], [1.3, "w"], [1.05, "w"]], bay: 4.5, pw: 1.5, rows: 1, sp: 1.1, mull: 2, col: { r: 0.36, look: "pinkGranite" }, belt: [0.6, 0.5] },
+              { to: 24.2, look: "paleStone", bays: [[1.05, "a"], [1.3, "o"], [1.3, "o"], [1.3, "o"], [1.05, "a"]], kind: "a", bay: 5, pw: 1.35, rows: 3, sp: 0.8, recess: "darkGreen", crown: 0.7, mull: 1, col: { r: 0.4, look: "pinkGranite" }, belt: [0.5, 0.3] },
+              { to: 32.0, look: "paleStone", bays: [[1.05, "w"], [1.3, "w"], [1.3, "w"], [1.3, "w"], [1.05, "w"]], bay: 5, pw: 1.4, rows: 2, sp: 1.2, mull: 3, mottle: 0.12, belt: [0.5, 0.3] },
+              { to: 40.0, look: "darkStone", bays: [[1.05, "w"], [1.3, "w"], [1.3, "w"], [1.3, "w"], [1.05, "w"]], bay: 5, pw: 1.3, rows: 2, sp: 1.1, mull: 3, mottle: 0.4, belt: [0.4, 0.3] },
+              { to: 0, look: "darkStone", bays: [[1.05, "w"], [1.3, "w"], [1.3, "w"], [1.3, "w"], [1.05, "w"]], bay: 5, pw: 2.0, rows: 1, sp: 2.6, mull: 3, mottle: 0.4 }] } },
   { id: "auditorium", seg: "monroe-congress", osm: "way 124873917",
     name: "Auditorium Building (Adler & Sullivan, 1889; Roosevelt University), 430 S Michigan, Michigan to Wabash, with its tower on Congress",
     ring: [[-87624555,41876289],[-87624551,41876196],[-87624531,41876197],[-87624530,41876148],[-87624528,41876104],[-87624526,41876058],[-87624525,41876014],[-87624523,41875969],[-87624522,41875918],[-87624541,41875918],[-87624538,41875844],[-87624538,41875826],[-87625414,41875804],[-87625413,41875795],[-87625652,41875791],[-87625653,41875798],[-87625857,41875793],[-87625858,41875820],[-87625870,41876148],[-87625872,41876190],[-87625874,41876232],[-87625847,41876232],[-87625727,41876234],[-87625241,41876242],[-87625173,41876244],[-87625175,41876298],[-87625176,41876319],[-87624996,41876324],[-87624634,41876332],[-87624633,41876310],[-87624632,41876287]],
-    parts: [{ top: 43.5 },
-            { y0: 43.5, top: 47.0, rect: [-87625100, 41875930, -87624530, 41876320] },
-            { y0: 43.5, top: 71.0, rect: [-87625640, 41875795, -87625385, 41875905] },
-            { y0: 71.0, top: 74.5, rect: [-87625575, 41875815, -87625450, 41875885], roof: { type: "hip", rise: 1.5 } }],
-    style: { stone: "limestone", base: "granite", back: "limestone", floors: 14, ground: 9.0, bay: 5.0, pier: [1.2, 0.4], arches: true, cornice: [1.0, 0.6] } },
+    parts: [{ top: 46.0 },
+            { y0: 46.0, top: 71.0, rect: [-87625640, 41875797, -87625385, 41875905], style: { cornice: [1.0, 0.7, null, 1.2], tiers: [
+              { to: 50.5, look: "sullivanStone", kind: "s" },
+              { to: 62, look: "sullivanStone", bay: 2.6, pw: 1.1, rows: 3, sp: 1.2, recess: "sullivanStone!", col: { r: 0.3 } },
+              { to: 0, look: "sullivanStone", bay: 2.6, pw: 1.3, rows: 2, sp: 1.8 }] } },
+            { y0: 71.0, top: 74.5, rect: [-87625575, 41875815, -87625450, 41875885], roof: { type: "hip", rise: 1.5 }, style: { tiers: null, cornice: [0.5, 0.3] } }],
+    style: { stone: "sullivanStone", base: "roughGranite", back: "sullivanStone", floors: 14, ground: 9.0, bay: 5.0, pier: [1.2, 0.45], cornice: [1.1, 0.9, null, 1.1],
+      tiers: [{ to: 7.6, look: "roughGranite", bays: [[1, "w"], [2, "a"], [2, "a"], [2, "a"], [1, "w"]], min: 26, bay: 4.9, pw: 1.9, rows: 1, sp: 2.2, drop: 1.2, crown: 0.8, mull: 1, mottle: 0.3, sill: true, belt: [0.4, 0.2] },
+              { to: 14.4, look: "roughGranite", bay: 4.9, pw: 2.2, rows: 2, sp: 1.3, mull: 1, mottle: 0.3, belt: [0.7, 0.35] },
+              { to: 30.6, look: "sullivanStone", kind: "a", bay: 4.9, pw: 1.5, rows: 4, recess: "sullivanStone!", crown: 0.9, mull: 1, belt: [0.4, 0.2] },
+              { to: 38.0, look: "sullivanStone", kind: "a", bay: 2.45, pw: 0.95, rows: 2, recess: "sullivanStone!", crown: 0.6, belt: [0.5, 0.3] },
+              { to: 0, look: "sullivanStone", bay: 1.63, pw: 0.75, rows: 1, sp: 2.4, belt: null }] } },
   { id: "art-institute", seg: "monroe-congress", osm: "relation 1870546",
     name: "The Art Institute of Chicago, 111 S Michigan: the Allerton Building (Shepley, Rutan & Coolidge, 1893), Gunsaulus Hall over the tracks (1916), the east wings (1958-88) and the Modern Wing (Renzo Piano, 2009)",
     ring: [[-87621890,41878533],[-87621897,41878838],[-87621910,41879387],[-87621716,41879390],[-87621513,41879393],[-87621496,41879393],[-87621211,41879394],[-87621142,41879452],[-87621082,41879494],[-87621088,41879713],[-87621152,41879765],[-87621220,41879815],[-87621171,41879816],[-87621168,41879863],[-87621171,41879925],[-87621273,41879997],[-87621379,41880074],[-87621380,41880133],[-87621943,41880128],[-87622005,41880127],[-87622079,41880126],[-87622081,41880146],[-87622083,41880292],[-87621384,41880300],[-87621386,41880354],[-87621349,41880355],[-87621313,41880355],[-87621319,41880594],[-87621387,41880593],[-87621388,41880667],[-87621972,41880657],[-87621972,41880630],[-87621998,41880630],[-87622092,41880629],[-87622133,41880628],[-87622134,41880657],[-87622142,41880657],[-87622140,41880622],[-87622190,41880622],[-87622244,41880621],[-87622245,41880663],[-87622348,41880662],[-87622423,41880660],[-87622421,41880592],[-87622459,41880592],[-87622458,41880575],[-87622491,41880575],[-87622521,41880575],[-87622517,41880390],[-87622472,41880392],[-87622472,41880381],[-87622471,41880367],[-87622470,41880341],[-87622470,41880325],[-87622468,41880290],[-87622415,41880291],[-87622406,41879935],[-87622458,41879934],[-87622495,41879934],[-87622493,41879844],[-87622452,41879845],[-87622447,41879667],[-87623163,41879658],[-87623172,41879959],[-87623178,41880588],[-87623296,41880587],[-87623372,41880586],[-87623370,41880547],[-87623354,41880013],[-87624012,41880005],[-87624007,41879858],[-87624003,41879688],[-87624055,41879687],[-87624053,41879552],[-87624053,41879437],[-87624052,41879430],[-87624001,41879431],[-87623994,41879121],[-87623717,41879125],[-87623651,41879126],[-87623514,41879128],[-87623500,41879128],[-87623336,41879131],[-87623335,41879049],[-87623352,41879049],[-87623351,41879039],[-87623349,41878833],[-87623346,41878776],[-87623342,41878562],[-87623219,41878563],[-87623134,41878564],[-87623141,41878863],[-87623138,41878992],[-87623159,41879496],[-87622415,41879506],[-87622409,41879379],[-87622395,41879379],[-87622387,41878834],[-87622382,41878474],[-87622354,41878474],[-87622324,41878475],[-87621900,41878480],[-87621900,41878452],[-87621888,41878451]],
@@ -309,23 +377,38 @@ const BUILDINGS = [
             { top: 19.5, rect: [-87623560, 41879131, -87623345, 41880008] },          //   east range
             { top: 19.5, rect: [-87623810, 41879860, -87623560, 41880008] },          //   north range
             { top: 19.5, rect: [-87623810, 41879131, -87623560, 41879640] },          //   south range
-            { top: 11.0, rect: [-87623810, 41879640, -87623560, 41879860], style: { columns: null, arches: false } },   // over Fullerton Hall
-            { top: 21.0, rect: [-87624055, 41879437, -87623990, 41879687], roof: { type: "gable", rise: 2.5, along: "short" } }, // entrance pavilion
-            { top: 16.5, rect: [-87623340, 41878570, -87623160, 41880580], style: { stone: "limestone", base: "limestone", back: "limestone", columns: null, arches: false, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // the wings along the tracks
-            { top: 15.5, rect: [-87623165, 41879500, -87622410, 41879665], style: { ...{ stone: "limestone", base: "limestone", back: "limestone", columns: null, arches: false, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] }, arches: true } }, // Gunsaulus Hall, over the tracks
-            { top: 19.0, rect: [-87622450, 41879500, -87622120, 41879940], style: { stone: "limestone", base: "limestone", back: "limestone", columns: null, arches: false, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // east wing, north
-            { top: 13.5, rect: [-87622400, 41878480, -87621895, 41879500], style: { stone: "limestone", base: "limestone", back: "limestone", columns: null, arches: false, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // Rice Building
-            { top: 13.5, rect: [-87622120, 41879735, -87621380, 41880125], style: { stone: "limestone", base: "limestone", back: "limestone", columns: null, arches: false, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // north of McKinlock Court
-            { top: 10.5, rect: [-87621620, 41879395, -87621110, 41879735], style: { stone: "limestone", base: "limestone", back: "limestone", columns: null, arches: false, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // east of the court
-            { top: 7.0, rect: [-87622090, 41879395, -87621620, 41879460], style: { stone: "limestone", base: "limestone", back: "limestone", columns: null, arches: false, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },    // south of the court
-            { top: 19.5, rect: [-87622490, 41879940, -87622100, 41880585], style: { front: "east", stone: "aluminium", base: "aluminium", back: "aluminium", floors: 3, ground: 6.0, bay: 2.4, pier: [0.25, 0.7], spandrel: 0.5, mullions: 0, cornice: null, frieze: 0, arches: false, columns: null } },   // Modern Wing, west pavilion (the bridgeway lands on its west wall)
-            { top: 21.0, rect: [-87622100, 41880295, -87621390, 41880660], style: { front: "east", stone: "aluminium", base: "aluminium", back: "aluminium", floors: 3, ground: 6.0, bay: 2.4, pier: [0.25, 0.7], spandrel: 0.5, mullions: 0, cornice: null, frieze: 0, arches: false, columns: null } }],
-    style: { front: "west", stone: "limestone", base: "limestone", back: "limestone", floors: 1, ground: 8.5, bay: 6.5, pier: [1.4, 0.45], arches: true, cornice: [1.8, 1.0], frieze: 1.2, columns: { y0: 9.4, y1: 17.0, r: 0.45 } },
-    extras: [{ type: "hip", rect: [-87623985, 41879150, -87623830, 41879990], y0: 19.3, y1: 23.0, look: "skylight" },   // gallery skylights
+            { top: 11.0, rect: [-87623810, 41879640, -87623560, 41879860], style: { tiers: null, cornice: [0.8, 0.4] } },   // over Fullerton Hall
+            { top: 21.0, rect: [-87624055, 41879437, -87623990, 41879687], roof: { type: "gable", rise: 3.4, along: "short" },
+              style: { pier: [1.4, 0.8], cornice: [1.2, 1.1, null, 1.0], tiers: [
+                { to: 7.6, look: "museumStone", glass: "glass", bays: [[2.1, "s"], [1.7, "a"], [1.7, "a"], [1.7, "a"], [2.1, "s"]], side: "s", bay: 6, pw: 1.7, sp: 1.0, rows: 1, crown: 1.2 },
+                { to: 17.2, look: "museumStone", glass: "glass", bays: [[2.1, "s"], [1.7, "a"], [1.7, "a"], [1.7, "a"], [2.1, "s"]], side: "s", bay: 6, pw: 1.25, sp: 1.0, rows: 1, crown: 0.9, col: { r: 0.42 }, belt: [0.7, 0.35] },
+                { to: 0, look: "museumStone", kind: "s" }] } }, // entrance pavilion
+            { top: 16.5, rect: [-87623340, 41878570, -87623160, 41880580], style: { stone: "museumStone", base: "museumStone", back: "museumStone", tiers: null, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // the wings along the tracks
+            { top: 15.5, rect: [-87623165, 41879500, -87622410, 41879665], style: { ...{ stone: "museumStone", base: "museumStone", back: "museumStone", tiers: null, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] }, arches: true } }, // Gunsaulus Hall, over the tracks
+            { top: 19.0, rect: [-87622450, 41879500, -87622120, 41879940], style: { stone: "museumStone", base: "museumStone", back: "museumStone", tiers: null, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // east wing, north
+            { top: 13.5, rect: [-87622400, 41878480, -87621895, 41879500], style: { stone: "museumStone", base: "museumStone", back: "museumStone", tiers: null, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // Rice Building
+            { top: 13.5, rect: [-87622120, 41879735, -87621380, 41880125], style: { stone: "museumStone", base: "museumStone", back: "museumStone", tiers: null, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // north of McKinlock Court
+            { top: 10.5, rect: [-87621620, 41879395, -87621110, 41879735], style: { stone: "museumStone", base: "museumStone", back: "museumStone", tiers: null, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },   // east of the court
+            { top: 7.0, rect: [-87622090, 41879395, -87621620, 41879460], style: { stone: "museumStone", base: "museumStone", back: "museumStone", tiers: null, floors: 2, ground: 5.0, bay: 6.0, pier: [0.9, 0.3], cornice: [0.9, 0.5] } },    // south of the court
+            { top: 19.5, rect: [-87622490, 41879940, -87622100, 41880585], style: { front: "east", stone: "aluminium", base: "aluminium", back: "aluminium", tiers: null, floors: 3, ground: 6.0, bay: 2.4, pier: [0.25, 0.7], spandrel: 0.5, mullions: 0, cornice: null, frieze: 0, arches: false, columns: null } },   // Modern Wing, west pavilion (the bridgeway lands on its west wall)
+            { top: 21.0, rect: [-87622100, 41880295, -87621390, 41880660], style: { front: "east", stone: "aluminium", base: "aluminium", back: "aluminium", tiers: null, floors: 3, ground: 6.0, bay: 2.4, pier: [0.25, 0.7], spandrel: 0.5, mullions: 0, cornice: null, frieze: 0, arches: false, columns: null } }],
+    style: { front: "west", stone: "museumStone", base: "museumStone", back: "museumStone", party: "museumStone", floors: 1, ground: 8.5, bay: 6.5, pier: [1.4, 0.45], cornice: [1.4, 1.1, null, 1.1],
+      tiers: [{ to: 7.6, look: "museumStone", glass: "glass", bay: 6.6, pw: 4.0, end: 1.6, sp: 4.6, rows: 1, sill: true },
+              { to: 15.8, look: "museumStone", blind: "museumPanel", kind: "a", bay: 6.6, pw: 1.9, end: 1.6, sp: 0.6, rows: 1, crown: 0.8, belt: [0.6, 0.25] },
+              { to: 0, look: "museumStone", kind: "s" }] },
+    extras: [{ type: "pediment", rect: [-87624055, 41879437, -87623990, 41879687], y: 21.3, rise: 3.4, look: "museumStone" },
+             // the steps (OSM's flights, LiDAR's 0.8 and 1.6 m), the terraces beside them with their hedges and balustrades, and the lions
+             { type: "steps", look: "museumStone", south: 41879400, north: 41879712, flights: [[-87624153, -87624131, 0, 0.8], [-87624131, -87624103, 0.8, 0.82], [-87624103, -87624080, 0.82, 1.6], [-87624080, -87624050, 1.6, 1.62]] },
+             ...[[41879745, 41880000], [41879133, 41879368]].flatMap(([s, n]) => [
+               { type: "block", rect: [-87624128, s, -87623996, n], y0: -0.55, y1: 1.5, look: "museumPanel" },
+               { type: "block", rect: [-87624160, s + 6, -87624134, n - 6], y0: -0.45, y1: 1.25, look: "hedge" },
+               { type: "balustrade", from: [-87624122, s + 6], to: [-87624122, n - 6], y: 1.45, h: 1.0, look: "museumStone" }]),
+             { type: "lion", at: [-87624152, 41879729], up: 0.02 }, { type: "lion", at: [-87624152, 41879383], up: 0.12 },
+             { type: "hip", rect: [-87623985, 41879150, -87623830, 41879990], y0: 19.3, y1: 23.0, look: "skylight" },   // gallery skylights
              { type: "hip", rect: [-87623540, 41879150, -87623365, 41879990], y0: 19.3, y1: 23.0, look: "skylight" },
              { type: "hip", rect: [-87623985, 41879520, -87623365, 41879610], y0: 19.3, y1: 25.5, look: "skylight" },
              { type: "carpet", rect: [-87622130, 41880150, -87621240, 41880690], y0: 24.6, y1: 25.2, look: "aluminium", blade: 1.6,
-               posts: { rect: [-87622060, 41880330, -87621430, 41880630], y0: 20.9, step: 12 } }] },
+               posts: { rect: [-87622060, 41880330, -87621430, 41880630], y0: 20.9, step: 12 } }]  },
   { id: "ai-columbus", seg: "monroe-congress", osm: "way 1425661250",
     name: "The Art Institute's Columbus Drive building (Skidmore, Owings & Merrill, 1976; School of the Art Institute), 280 S Columbus",
     ring: [[-87621765,41878663],[-87621766,41878566],[-87621748,41878567],[-87621719,41878566],[-87621717,41878509],[-87621762,41878509],[-87621762,41878486],[-87621802,41878486],[-87621803,41878536],[-87621848,41878535],[-87621890,41878533],[-87621897,41878838],[-87621910,41879387],[-87621716,41879390],[-87621710,41879127],[-87621506,41879129],[-87621513,41879393],[-87621496,41879393],[-87621211,41879394],[-87621158,41879395],[-87621155,41879274],[-87621201,41879238],[-87621153,41879238],[-87621146,41879014],[-87621198,41878977],[-87621149,41878978],[-87621147,41878940],[-87621145,41878854],[-87621145,41878814],[-87621144,41878784],[-87621144,41878754],[-87621194,41878715],[-87621143,41878716],[-87621138,41878603],[-87621187,41878601],[-87621271,41878600],[-87621413,41878704],[-87621489,41878702],[-87621489,41878710],[-87621692,41878706],[-87621691,41878664]],
@@ -357,12 +440,25 @@ const BUILDINGS = [
     name: "Columbia College's Alexandroff Campus Center, 600 S Michigan",
     ring: [[-87625135,41874347],[-87624816,41874354],[-87624497,41874362],[-87624495,41874165],[-87624494,41874140],[-87625126,41874128],[-87625127,41874162]],
     parts: [{ top: 61.5 }],
-    style: { stone: "buff", floors: 14, ground: 6.0, bay: 4.5, mullions: 1, cornice: [1.2, 0.9] } },
+    style: { own: "all", stone: "plumBrick", base: "paleStone", party: "plumBrick", back: "commonBrick", floors: 14, ground: 6.0, bay: 4.5, cornice: [1.2, 0.9, "paleStone", 1.4],
+      tiers: [{ to: 6.2, look: "paleStone", bay: 5.2, pw: 1.4, rows: 1, sp: 1.2, mull: 2, belt: [0.5, 0.3] },
+              { to: 14.4, look: "paleStone", bay: 5.2, pw: 1.4, rows: 2, sp: 1.2, mull: 1, cornice: [0.6, 0.5] },
+              { to: 52, look: "plumBrick", bay: 5.2, pw: 1.7, rows: 9, sp: 1.3, mull: 1, belt: [0.5, 0.3], beltLook: "paleStone" },
+              { to: 0, look: "paleStone", bay: 5.2, pw: 1.5, rows: 2, sp: 1.3, mull: 1 }] } },
   { id: "spertus", seg: "congress-roosevelt", osm: "way 147077313",
     name: "Spertus Institute for Jewish Learning and Leadership (Krueck & Sexton, 2007), 610 S Michigan",
     ring: [[-87625126,41874128],[-87625124,41874073],[-87625118,41873904],[-87624486,41873918],[-87624490,41874017],[-87624481,41874018],[-87624477,41874054],[-87624473,41874090],[-87624493,41874094],[-87624494,41874140]],
-    parts: [{ top: 49.5 }],
-    style: { stone: "aluminium", base: "aluminium", party: "glass", floors:10, ground: 6.0, bay: 3.0, pier: [0.2, 0.25], spandrel: 0.25, cornice: null } },
+    parts: [{ top: 49.0, rect: [-87625122, 41873911, -87624492, 41874134] }],
+    style: { stone: "fold", base: "fold", party: "paleGlassB", back: "paleGlassB", floors: 10, ground: 6.0, bay: 3.0, pier: [0.2, 0.12], cornice: null,
+      tiers: [{ to: 0, look: "fold", glass: "paleGlassB", bay: 3, pw: 0.12, rows: 1, sp: 0, lines: ["fold", 4.4] }] },
+    extras: [{ type: "folds", from: [-87624492, 41874136], to: [-87624487, 41873909], dy: 2.25, dx: 1.55,
+               pts: [[0, -0.5, 0.3], [0.27, -0.5, 0.7], [0.42, -0.5, 1.9], [0.62, -0.5, 1.7], [1, -0.5, 0.3],
+                     [0, 15, 0.3], [0.3, 13, 1.3], [0.47, 17, 1.0], [0.66, 14, 1.4], [1, 11, 0.3],
+                     [0, 34, 0.4], [0.24, 30, 0.5], [0.5, 33, 1.7], [0.74, 28, 0.6], [1, 33, 0.4],
+                     [0, 48.6, 0.3], [0.13, 51.2, 1.2], [0.42, 52.2, 0.8], [0.47, 47.4, 0.35], [0.8, 48.4, 0.8], [0.83, 53, 1.1], [1, 52.4, 0.3]],
+               tris: [[0, 1, 5], [1, 6, 5], [1, 2, 6], [2, 7, 6], [2, 3, 7], [3, 8, 7], [3, 4, 8], [4, 9, 8],
+                      [5, 6, 11], [5, 11, 10], [6, 7, 11], [7, 12, 11], [7, 8, 12], [8, 13, 12], [8, 9, 13], [9, 14, 13],
+                      [10, 11, 15], [11, 16, 15], [11, 12, 17], [11, 17, 16], [12, 18, 17], [12, 13, 18], [13, 19, 18], [13, 14, 19], [14, 21, 19], [21, 20, 19]] }] },
   { id: "six-eighteen", seg: "congress-roosevelt", osm: "way 147077309",
     name: "Columbia College's 618 S Michigan building",
     ring: [[-87625118,41873904],[-87625116,41873812],[-87625112,41873681],[-87624482,41873695],[-87624485,41873891],[-87624486,41873918]],
@@ -372,12 +468,23 @@ const BUILDINGS = [
     name: "Columbia College's South Campus Building, 624 S Michigan",
     ring: [[-87625112,41873681],[-87625109,41873462],[-87624479,41873475],[-87624480,41873584],[-87624482,41873665],[-87624482,41873695]],
     parts: [{ top: 56.5 }],
-    style: { stone: "cream", floors: 14, ground: 6.0, bay: 4.2, mullions: 1, cornice: [1.2, 0.9], frieze: 0.8 } },
+    style: { own: "all", stone: "columbiaBrick", base: "paleStone", party: "columbiaBrick", floors: 14, ground: 6.0, bay: 4.2, cornice: [1.0, 0.6, "columbiaBrick"],
+      tiers: [{ to: 6.4, look: "paleStone", kind: "a", bay: 4.6, pw: 1.4, rows: 1, crown: 0.7, belt: [0.6, 0.35] },
+              { to: 10.4, look: "paleStone", bay: 4.6, pw: 1.4, rows: 1, sp: 1.3, mull: 1, belt: [0.5, 0.3] },
+              { to: 44, look: "columbiaBrick", bay: 4.6, pw: 1.5, rows: 9, sp: 1.2, frame: "paleStone", mull: 1, mullLook: "paleStone", belt: [0.6, 0.4], beltLook: "paleStone" },
+              { to: 52.4, look: "paleStone", bay: 4.6, pw: 1.5, rows: 2, sp: 1.2, mull: 1, inlay: "columbiaBrick", belt: [0.4, 0.3] },
+              { to: 0, look: "columbiaBrick", kind: "s" }] } },
   { id: "blackstone", seg: "congress-roosevelt", osm: "way 147077312",
     name: "The Blackstone (Marshall & Fox, 1910), 636 S Michigan",
     ring: [[-87625109,41873462],[-87625105,41873239],[-87624866,41873245],[-87624788,41873246],[-87624711,41873248],[-87624626,41873250],[-87624472,41873254],[-87624474,41873347],[-87624474,41873366],[-87624475,41873384],[-87624479,41873475]],
-    parts: [{ top: 80.0, roof: { type: "hip", rise: 6.5 } }],
-    style: { stone: "redBrick", base: "whiteTerracotta", party: "redBrick", roof: "copper", floors: 21, ground: 6.5, bay: 3.6, arches: true, cornice: [1.2, 0.8], frieze: 2.5 } },
+    parts: [{ top: 76.5, roof: { type: "mansard", prof: [[-0.55, 0.3], [0.1, 0.75], [0.45, 1.6], [0.8, 3.6], [1.3, 5.4], [2.2, 6.7], [3.6, 7.5]], cap: [5.2, 2.4, "hotelBrick"],
+              dormers: [{ y: 0.9, n: 3.3, w: 1.7, h: 1.9 }, { y: 5.0, n: 4.2, w: 1.5, round: true }] } }],
+    style: { own: "all", stone: "hotelBrick", base: "white", party: "hotelBrick", back: "hotelBrick", roof: "greenCopper", floors: 21, ground: 6.5, bay: 3.6, pier: [1.2, 0.35], cornice: [0.9, 0.7, "white", 1.4],
+      tiers: [{ to: 10.6, look: "white", bays: [[1, "a"], [1, "a"], [1.9, "a"], [1, "a"], [1, "a"]], kind: "a", bay: 4.4, pw: 1.4, end: 1.2, rows: 1, crown: 0.7, mull: 1, mullLook: "darkGreen", belt: [0.6, 0.35] },
+              { to: 14.4, look: "white", bay: 3.1, pw: 1.4, rows: 1, sp: 1.6, frame: "white", belt: [0.8, 0.4] },
+              { to: 52.4, look: "hotelBrick", bay: 3.1, pw: 1.6, h: 3.45, sp: 1.35, frame: "white", quoin: "white", belt: [0.8, 0.5], beltLook: "white" },
+              { to: 62.8, look: "white", bay: 3.1, pw: 1.75, h: 3.45, sp: 1.2, frame: "white", inlay: "hotelBrick", belt: [0.5, 0.3], beltLook: "white" },
+              { to: 0, look: "white", kind: "a", bay: 3.1, pw: 1.6, h: 3.3, sp: 1.2, crown: 0.6, recess: "white", inlay: "hotelBrick" }] } },
   { id: "hilton", seg: "congress-roosevelt", osm: "way 145203365",
     name: "Hilton Chicago, built as the Stevens Hotel (Holabird & Roche, 1927), 720 S Michigan, Balbo to 8th St",
     ring: [[-87625103,41873058],[-87624998,41873061],[-87624962,41873062],[-87624873,41873064],[-87624764,41873066],[-87624722,41873067],[-87624686,41873068],[-87624638,41873069],[-87624610,41873070],[-87624464,41873074],[-87624461,41872971],[-87624461,41872964],[-87624460,41872951],[-87624460,41872931],[-87624459,41872909],[-87624457,41872827],[-87624452,41872699],[-87624450,41872607],[-87624449,41872582],[-87624449,41872565],[-87624448,41872523],[-87624448,41872485],[-87624448,41872462],[-87624447,41872439],[-87624446,41872345],[-87624444,41872279],[-87624444,41872266],[-87624443,41872216],[-87624441,41872094],[-87624440,41872016],[-87624439,41871995],[-87624439,41871970],[-87624562,41871968],[-87624588,41871967],[-87624690,41871965],[-87624845,41871962],[-87624872,41871961],[-87624918,41871960],[-87624936,41871960],[-87624964,41871959],[-87625081,41871957],[-87625087,41872208],[-87625090,41872339],[-87625091,41872407],[-87625096,41872680],[-87625098,41872815],[-87625099,41872845],[-87625099,41872863],[-87625100,41872882],[-87625103,41872996]],
@@ -394,12 +501,21 @@ const BUILDINGS = [
             { top: 84.0, rect: [-87624669, 41872606, -87624439, 41872714] },
             { top: 16.5, rect: [-87624669, 41872462, -87624439, 41872606] },
             { top: 84.0, rect: [-87624669, 41872354, -87624439, 41872462] },
-            { top: 106.0, rect: [-87625007, 41872390, -87624813, 41872642], y0: 86.0 },
+            { top: 106.0, rect: [-87625007, 41872390, -87624813, 41872642], y0: 86.0, style: { stone: "paleStone", cornice: [1.3, 1.0, "paleStone", 1.4], tiers: [
+              { to: 91, look: "paleStone", bay: 4.0, pw: 2.3, rows: 1, sp: 1.6 },
+              { to: 101, look: "paleStone", bay: 4.0, pw: 1.5, rows: 3, sp: 1.2, recess: "bronze", cornice: [0.7, 0.6] },
+              { to: 0, look: "paleStone", bay: 4.0, pw: 2.3, rows: 1, sp: 1.6 }] } },
             { top: 16.5, rect: [-87625103, 41872210, -87624862, 41872354] },
             { top: 86.0, rect: [-87624862, 41872210, -87624717, 41872354] },
             { top: 16.5, rect: [-87624717, 41872210, -87624439, 41872354] },
             { top: 82.0, rect: [-87625103, 41871957, -87624439, 41872210] }],
-    style: { stone: "redBrick", base: "limestone", party: "redBrick", floors: 25, ground: 8.0, bay: 4.0, cornice: [1.0, 0.6], frieze: 1.0 } },
+    style: { own: true, stone: "stevensBrick", base: "paleStone", party: "stevensBrick", back: "stevensBrick", floors: 25, ground: 8.0, bay: 4.0, cornice: [1.1, 0.9, "paleStone"],
+      tiers: [{ to: 8, look: "paleStone", bay: 8.2, pw: 2.2, end: 0.6, kind: "a", rows: 1, crown: 0.8, belt: [0.5, 0.3] },
+              { to: 15.6, look: "paleStone", bay: 4.1, pw: 2.0, rows: 2, sp: 1.4, cornice: [0.8, 0.6] },
+              { to: -14.5, look: "stevensBrick", bay: 4.1, pw: 2.5, h: 3.25, sp: 1.5, cornice: [0.8, 0.5, "paleStone"] },
+              { to: -11, look: "paleStone", bay: 4.1, pw: 2.3, rows: 1, sp: 1.5, belt: [0.4, 0.2] },
+              { to: -4.2, look: "paleStone", bay: 4.1, pw: 1.7, rows: 2, sp: 1.3, recess: "bronze", cornice: [0.6, 0.45, "paleStone"] },
+              { to: 0, look: "paleStone", bay: 4.1, pw: 2.4, rows: 1, sp: 1.6 }] } },
   { id: "essex", seg: "congress-roosevelt", osm: "way 150184506",
     name: "Le Meridien Essex, the former Essex Inn (1961), 800 S Michigan",
     ring: [[-87625031,41871627],[-87625033,41871769],[-87624877,41871771],[-87624670,41871774],[-87624617,41871775],[-87624563,41871776],[-87624474,41871777],[-87624471,41871633]],
@@ -408,18 +524,26 @@ const BUILDINGS = [
   { id: "essex-on-the-park", seg: "congress-roosevelt", osm: "way 530011771",
     name: "Essex on the Park (Pappageorge Haymes, 2019), 808 S Michigan; height from OSM (LiDAR has no returns on its glass)",
     ring: [[-87625031,41871627],[-87625045,41871627],[-87625040,41871420],[-87625038,41871336],[-87624434,41871348],[-87624436,41871442],[-87624436,41871475],[-87624436,41871506],[-87624438,41871566],[-87624439,41871602],[-87624453,41871601],[-87624453,41871617],[-87624454,41871633],[-87624471,41871633]],
-    parts: [{ top: 189.0 }],
-    style: { stone: "aluminium", base: "aluminium", party: "glass", floors:55, ground: 6.0, bay: 3.0, pier: [0.2, 0.25], spandrel: 0.25, cornice: null } },
+    parts: [{ top: 181.0 },
+            { y0: 181.0, top: 189.0, rect: [-87625030, 41871350, -87624640, 41871615] }],
+    style: { own: "all", stone: "white", base: "white", party: "paleGlass", back: "white", floors: 55, ground: 6.0, bay: 3.0, pier: [0.25, 0.3], cornice: null,
+      tiers: [{ to: 32, look: "white", glass: "blueGreyGlass", bay: 3, pw: 0.18, rows: 1, sp: 0, lines: ["white", 4], belt: [0.6, 0.15], beltLook: "white" },
+              { to: 39, look: "white", glass: "tealGlass", bay: 6, pw: 0.9, rows: 1, sp: 0, belt: [0.8, 0.2], beltLook: "white" },
+              { to: 0, look: "white", glass: "tealGlass", bay: 6, pw: 0.35, rows: 1, sp: 0, lines: ["paleGlassB", 3.25] }] } },
   { id: "east-west", seg: "congress-roosevelt", osm: "way 150184518",
     name: "East-West University, 816 S Michigan",
     ring: [[-87625038,41871336],[-87625037,41871316],[-87625037,41871305],[-87625036,41871294],[-87625033,41871194],[-87624431,41871206],[-87624433,41871310],[-87624434,41871348]],
     parts: [{ top: 18.5 }],
-    style: { stone: "buff", floors: 3, ground: 5.0, bay: 4.5, cornice: [0.9, 0.6] } },
+    style: { stone: "aluminium", base: "aluminium", party: "commonBrick", floors: 3, ground: 5.0, bay: 4.5, pier: [0.3, 0.25], cornice: null,
+      tiers: [{ to: 4.8, look: "aluminium", glass: "storefront", bay: 3.8, pw: 0.35, rows: 1, sp: 0, belt: [0.6, 0.15], beltLook: "aluminium" },
+              { to: 0, look: "aluminium", glass: "blueGreyGlass", bay: 1.9, pw: 0.16, rows: 1, sp: 0.6, lines: ["aluminium", 2.2] }] } },
   { id: "johnson-publishing", seg: "congress-roosevelt", osm: "way 150184507",
     name: "Johnson Publishing Company Building (John W. Moutoussamy, 1971), 820 S Michigan",
     ring: [[-87625033,41871194],[-87625030,41871070],[-87625028,41871006],[-87625010,41871005],[-87624423,41871019],[-87624424,41871047],[-87624426,41871104],[-87624430,41871181],[-87624431,41871206]],
     parts: [{ top: 52.5 }],
-    style: { stone: "marble", base: "marble", floors: 10, ground: 6.0, bay: 3.5, pier: [0.6, 0.35], spandrel: 1.0, cornice: null } },
+    style: { stone: "tanConcrete", base: "tanConcrete", party: "tanConcrete", back: "tanConcrete", floors: 10, ground: 6.0, bay: 3.5, pier: [0.6, 0.7], spandrel: 1.8, cornice: null,
+      tiers: [{ to: 6, look: "tanConcrete", side: "s", bay: 7, pw: 0.8, end: 0.6, rows: 1, sp: 1.4, belt: null },
+              { to: 0, look: "tanConcrete", side: "s", bay: 40, pw: 0.2, end: 0.9, rows: 10, sp: 2.1, mull: 8, mullLook: "bronze" }] } },
   { id: "crane", seg: "congress-roosevelt", osm: "way 150184510",
     name: "Crane Company Building (Holabird & Roche, 1913), 836 S Michigan",
     ring: [[-87625016,41870790],[-87624996,41870790],[-87624413,41870802],[-87624413,41870784],[-87624413,41870701],[-87624412,41870686],[-87624744,41870678],[-87625012,41870672],[-87625014,41870728]],
@@ -505,14 +629,21 @@ function orect(r) {
 
 // ---- KIT: instanced parts and merged soups, per look ----
 function makeKit() {
-  const K = { soups: {}, inst: { box: {}, col: {}, arch: {}, pin: {} }, looks: new Set() };
-  K.soup = (look) => { K.looks.add(look); return (K.soups[look] ||= soup()); };
-  const add = (kind, look, v) => { K.looks.add(look); (K.inst[kind][look] ||= []).push(v); };
+  const K = { soups: {}, inst: { box: {}, col: {}, arch: {}, pin: {}, ogive: {}, disc: {} }, looks: new Set() };
+  // K.tint is the building being drawn's tint: "limestone" -> "limestone~1", "limestone!" -> "limestone~1!"
+  K.tint = 0;
+  const tone = (look) => { const d = look.endsWith("!"), l = d ? look.slice(0, -1) : look; return CLEAN.has(l) ? l : `${l}~${K.tint}${d ? "!" : ""}`; };
+  K.soup = (look) => { look = tone(look); K.looks.add(look); return (K.soups[look] ||= soup()); };
+  const add = (kind, look, v) => { look = tone(look); K.looks.add(look); (K.inst[kind][look] ||= []).push(v); };
   // a box: centre [x, y, z], size along the edge, up, out; turned ry about y
   K.box = (look, c, along, up, out, ry) => add("box", look, [c[0], c[1], c[2], along, up, out, ry]);
   K.col = (look, x, y0, z, r, h) => add("col", look, [x, y0, z, r * 2, h, r * 2, 0]);
   // a round arch head: springing at y, span w, its square top r + 0.25 w above; centre x, z; depth d out
   K.arch = (look, x, y, z, w, d, ry) => add("arch", look, [x, y, z, w, w, d, ry]);
+  // a pointed arch head: springing at y, span w, its square top 0.95 w above
+  K.ogive = (look, x, y, z, w, d, ry) => add("ogive", look, [x, y, z, w, w, d, ry]);
+  // a round plate facing out: centre, diameter, thickness
+  K.disc = (look, x, y, z, w, d, ry) => add("disc", look, [x, y, z, w, w, d, ry]);
   K.pin = (look, x, y, z, w, h) => add("pin", look, [x, y, z, w, h, w, 0]);
   return K;
 }
@@ -524,6 +655,13 @@ function unitGeometries(THREE) {
   const sh = new THREE.Shape();
   sh.moveTo(-0.5, 0); sh.lineTo(-0.5, 0.62); sh.lineTo(0.5, 0.62); sh.lineTo(0.5, 0); sh.absarc(0, 0, 0.5, 0, Math.PI, false);
   g.arch = new THREE.ExtrudeGeometry(sh, { depth: 1, bevelEnabled: false, curveSegments: 6 }).translate(0, 0, -0.5);
+  // pointed arch head: two arcs of radius 1 struck from the opposite springing points, meeting at y = 0.866; top at 0.95
+  const og = new THREE.Shape(), N = 5;
+  og.moveTo(-0.5, 0); og.lineTo(-0.5, 0.95); og.lineTo(0.5, 0.95); og.lineTo(0.5, 0);
+  for (let i = 1; i <= N; i++) { const t = i / N * Math.PI / 3; og.lineTo(-0.5 + Math.cos(t), Math.sin(t)); }
+  for (let i = N - 1; i > 0; i--) { const t = i / N * Math.PI / 3; og.lineTo(0.5 - Math.cos(t), Math.sin(t)); }
+  g.ogive = new THREE.ExtrudeGeometry(og, { depth: 1, bevelEnabled: false }).translate(0, 0, -0.5);
+  g.disc = new THREE.CylinderGeometry(0.5, 0.5, 1, 12, 1, false).rotateX(Math.PI / 2);
   // pinnacle: a square shaft (0..0.55) and a pyramid (to 1)
   const shaft = new THREE.BoxGeometry(1, 0.55, 1).translate(0, 0.275, 0);
   const cone = new THREE.ConeGeometry(0.62, 0.47, 4, 1).rotateY(Math.PI / 4).translate(0, 0.765, 0);
@@ -542,13 +680,26 @@ function mergeTwo(THREE, a, b) {
 // ---- Walls, facades and roofs of one part ----
 // All parts of all buildings, for the party-wall and carries-on tests
 function partsOf(b, L) {
-  const ring = b.ring.map(L);
+  // a ring's in-line points (under 0.25 m off the line) are dropped, so each front is one run of
+  // bays and not one per OSM node; michiganAvenueBuildingFootprints() keeps every point
+  const ring = straighten(b.ring.map(L));
   return b.parts.map((p, i) => {
     const r = p.rect ? [[p.rect[0], p.rect[3]], [p.rect[2], p.rect[3]], [p.rect[2], p.rect[1]], [p.rect[0], p.rect[1]]].map(L) : ring;
     return { b, bi: BUILDINGS.indexOf(b), i, ring: r, y0: p.y0 || 0, top: p.top, roof: p.roof, crown: p.crown, st: { ...STYLE, ...b.style, ...(p.style || {}) } };
   });
 }
 
+function straighten(ring) {
+  let r = ring;
+  for (let again = true; again;) {
+    again = false;
+    for (let i = 0; i < r.length && r.length > 4; i++) {
+      const a = r[(i + r.length - 1) % r.length], p = r[i], b = r[(i + 1) % r.length], l = Math.hypot(b[0] - a[0], b[1] - a[1]);
+      if (Math.abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) / l < 0.25) { r = r.filter((q) => q !== p); again = true; break; }
+    }
+  }
+  return r;
+}
 const ROOF_SINK = 0.15;   // flat roof slabs sit this far below the walls' top (the kit rule, see the header)
 const PART_DY = 0.12;     // parts' boxes are lifted 0, 1 or 2 times this (the kit rule, see the header)
 function buildPart(K, P, all) {
@@ -584,18 +735,18 @@ function buildPart(K, P, all) {
     for (let k = 0; k + 1 < tl.length; k++) {
       const t = (tl[k] + tl[k + 1]) / 2, p = [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t];
       const po = [p[0] + nrm[0] * 0.6, p[1] + nrm[1] * 0.6], pi = [p[0] - nrm[0] * 0.4, p[1] - nrm[1] * 0.4];
-      let occ = 0, cont = false, skip = false;
+      let occ = 0, cont = false, skip = false, own = false;
       for (const q of all) {
         if (q === P) continue;
-        if (q.y0 <= y0 + 0.5 && q.top > y0 + 0.05 && q.top > occ && inside(po, q.ring)) occ = q.top;
+        if (q.y0 <= y0 + 0.5 && q.top > y0 + 0.05 && q.top > occ && inside(po, q.ring)) { occ = q.top; own = !!st.own && (st.own === "all" || q.b === P.b) && q.top < top - 6; }
         if (q.b === P.b && Math.abs(q.y0 - top) < 0.05 && inside(pi, q.ring)) cont = true;
         if (!skip && owns(q) && inside(wl(t), q.ring)) skip = true;
       }
       // the party wall starts 0.3 m below the neighbour's top, under its sunk roof slab (ROOF_SINK); a stretch another
       // part owns counts as a party run for the ends beside it
-      const v0 = occ > 0 ? Math.max(y0, occ - 0.3) : y0, key = skip ? "skip" : `${v0.toFixed(2)}|${cont}`;
+      const v0 = occ > 0 ? Math.max(y0, occ - 0.3) : y0, key = skip ? "skip" : `${v0.toFixed(2)}|${cont}|${own}`;
       if (runs.length && runs[runs.length - 1].key === key) runs[runs.length - 1].t1 = tl[k + 1];
-      else runs.push({ key, v0, cont, skip, party: skip || occ > 0, t0: tl[k], t1: tl[k + 1] });
+      else runs.push({ key, v0, cont, skip, own, party: skip || (occ > 0 && !own), t0: tl[k], t1: tl[k + 1] });
     }
     // a sliver under 0.3 m beside an owned stretch (where the rings' corners nearly meet) goes with it: its end piers
     // reached back over the owner's wall
@@ -625,11 +776,13 @@ function buildPart(K, P, all) {
         const p = P2(s0), q = P2(s1);
         quad(K.soup(look), [p[0], ya, p[1]], [q[0], ya, q[1]], [q[0], yz, q[1]], [p[0], yz, p[1]], out3);
       };
-      const back = st.front === "west" ? e.nrm[0] > 0.7 : e.nrm[0] < -0.7;
+      const back = !r.own && (st.front === "west" ? e.nrm[0] > 0.7 : e.nrm[0] < -0.7);
       if (r.party) { wall(st.party, r.v0, top); continue; }
       const stone = back ? st.back : st.stone;
+      const tiered = st.tiers && !back, tiers = tiered ? tiersOf(P, r.cont, yb) : null;
       // a ground part lower than the ground storey is all storefront (its glass would overlap the storefront of the part on it)
-      if (y0 === 0 && !back) { wall("storefront", yb, Math.min(st.ground, top)); if (top > st.ground) wall("glass", st.ground, top); }
+      if (tiered) { /* tierWall draws its own backing */ }
+      else if (y0 === 0 && !back) { wall("storefront", yb, Math.min(st.ground, top)); if (top > st.ground) wall("glass", st.ground, top); }
       else wall("glass", yb, top);
       const runLen = s1 - s0, pe = partyEnd(e, r, prev, next), endA = r.t0 === 0 && !pe.a, endB = r.t1 === 1 && !pe.b;
       // every box on an E-W wall sits 7 cm lower than on a N-S wall, so boxes meeting at a corner share no horizontal plane;
@@ -648,9 +801,19 @@ function buildPart(K, P, all) {
       const concave = (end) => e.ns && (end === "a" ? r.t0 === 0 && !convexAt(prev, e) : r.t1 === 1 && !convexAt(e, next));
       const inA = Math.max(pe.a ? 0.11 : 0.06, concave("a") ? pd + 0.16 : 0);
       const inB = Math.max(pe.b ? 0.11 : 0.06, concave("b") ? pd + 0.16 : 0);
+      if (tiered) {
+        tierWall(K, P, tiers, { e, r, s0, s1, inA, inB, dy, yb, box, P2, wall, out3, endA, endB, prev, next, convexAt });
+        if (endB && next.runs[0] && !next.runs[0].party && convexAt(e, next)) for (const t of tiers) {
+          // the corner block, one length per tier, in that tier's stone
+          const IN = 0.5, oa = 1.5 * pd + 0.06, oo = 1.5 * pd + 0.08, ca = (oa - IN) / 2, c2 = (oo - IN) / 2;
+          const lo = Math.max(t.y0, r.v0, next.runs[0].v0) + (t.first ? -0.1 : 0) + lift, hi = t.y1 + (t.last ? (ch && !r.cont ? 0.1 : -ROOF_SINK - 0.1) : 0) + lift;
+          if (hi - lo > 0.2) K.box(t.look, [e.b[0] + next.nrm[0] * ca + e.nrm[0] * c2, (lo + hi) / 2, e.b[1] + next.nrm[1] * ca + e.nrm[1] * c2], oa + IN, hi - lo, oo + IN, e.ry);
+        }
+        continue;
+      }
       for (let i = 0; i <= nb; i++) {
         const s = i === 0 ? s0 + pw / 2 + inA : i === nb ? s1 - pw / 2 - inB : s0 + i * bw;
-        if (y0 === 0 && !back) box(st.base, s + (i === 0 ? 0.12 : i === nb ? -0.12 : 0), pw + 0.12, yb, st.ground + 0.1, -0.2, pd + 0.05);
+        if (y0 === 0 && !back) box(`${st.base}!`, s + (i === 0 ? 0.12 : i === nb ? -0.12 : 0), pw + 0.12, yb, st.ground + 0.1, -0.2, pd + 0.05);
         box(stone, s, pw, y0 === 0 && !back ? st.ground : yb, yTop, -0.1, pd);
         if (st.columns && !back && y0 === 0 && i > 0 && i < nb) {
           const c = P2(s, pd + st.columns.r + 0.12);
@@ -681,7 +844,7 @@ function buildPart(K, P, all) {
       // frieze and cornice; E-W cornices run 6 cm past N-S ones at corners and sit 7 cm lower, so no faces coincide.
       // A cornice turns only a free corner: at a party end it stops 10 cm short of the party line
       if (ch && !r.cont) {
-        if (st.frieze) box(stone, sc, sl, top - ch - st.frieze, top - ch + 0.05, -0.35, pd + 0.1);
+        if (st.frieze || pw > 0.4) box(`${stone}!`, sc, sl, top - ch - (st.frieze || 0.45), top - ch + 0.05, -0.35, pd + 0.1);
         const ext = (atEnd, f, inset) => (!atEnd ? -inset : convexAt(atEnd === "a" ? f : e, atEnd === "a" ? e : f) ? pd + co + (e.ns ? -0.06 : 0.06) : -0.06);
         const xa = ext(endA ? "a" : null, prev, inA), xb = ext(endB ? "b" : null, next, inB);
         const ya = top - ch, yz = top + 0.3;   // dy lowers it on an E-W wall
@@ -705,7 +868,8 @@ function buildPart(K, P, all) {
   // roof: flat, gable or hip. The flat slab is sunk ROOF_SINK below the walls' top, so no box top (piers, crowns, a
   // part standing on it) shares its plane
   const roofLook = st.roof;
-  if (P.roof) pitched(K, P.roof.type, orect(ring), top, P.roof.rise, P.roof.along, roofLook, st.stone);
+  if (P.roof && P.roof.type === "mansard") mansard(K, P.roof, orect(ring), top, st);
+  else if (P.roof) pitched(K, P.roof.type, orect(ring), top, P.roof.rise, P.roof.along, roofLook, st.stone);
   else {
     const S = K.soup(roofLook), yr = top - ROOF_SINK;
     // THREE.ShapeUtils is passed in via K
@@ -721,6 +885,273 @@ function buildPart(K, P, all) {
       K.pin(st.stone, c[0], top - 1.0, c[1], w, h);
     }
   }
+}
+
+// ---- Tiers: a facade in horizontal bands, each with its own stone, bays and openings (2026-12-21) ----
+/*
+ * STYLE.tiers is a list from the ground up. A tier ends at `to` (metres above the sidewalk; 0 or less counts down from the
+ * part's top) and starts where the one below ended. Keys:
+ *   look, bay (target m) or bays [[weight, kind], ...] (the avenue front only, when longer than `min`, default 14 m), pw (solid between
+ *   openings, m), end (solid at each end, m), kind: "w" window, "a" round arch, "p" pointed arch, "o" round arch with a
+ *   projecting bay window, "s" solid; side (another kind for the side streets' walls); rows or h (storey height), sp (solid between rows, m), recess (rows inside an arch are
+ *   thin dark bars), crown (stone over an arch, m), blind (filled in: its look), glass, mull (upright bars per opening), frame
+ *   (window frames' look), col { r, look } (columns at the bay lines), inlay (panel look on wide solids), quoin (corner
+ *   blocks' look), lines [look, storey height] (glass walls), belt [h, out] or null, cornice [h, out, look, bracket spacing], mottle (share of stained stones)
+ */
+function tiersOf(P, cont, yb) {
+  const { st, top, y0 } = P, end = top - (st.cornice && !cont ? st.cornice[0] : 0), out = [];
+  let y = y0;
+  for (const t of st.tiers) {
+    const y1 = Math.min(end, t.to <= 0 ? top + t.to : t.to);
+    if (y1 - y < 0.5) continue;
+    out.push({ ...t, y0: out.length ? y : yb, g0: y, y1, first: !out.length });
+    y = y1;
+  }
+  if (out.length) { const l = out[out.length - 1]; l.last = true; l.y1 = end; }
+  return out;
+}
+const hash = (...v) => { let h = 2166136261; for (const x of v) h = Math.imul(h ^ (Math.round(x * 100) | 0), 16777619); return ((h ^ (h >>> 13)) >>> 0) % 1000 / 1000; };
+function tierWall(K, P, tiers, F) {
+  const { e, r, s0, s1, inA, inB, box, P2, wall, out3, dy } = F, { st } = P, pd = st.pier[1], A = s0 + inA, B = s1 - inB;
+  // a flat strip `o` metres out from the wall
+  const strip = (look, a, b, ya, yz, o) => {
+    if (b - a < 0.02 || yz - ya < 0.02) return;
+    const p = P2(a, o), q = P2(b, o); quad(K.soup(look), [p[0], ya, p[1]], [q[0], ya, q[1]], [q[0], yz, q[1]], [p[0], yz, p[1]], out3);
+  };
+  // a box all along the run that turns free corners (cornices)
+  const crown = (look, ya, yz, o) => {
+    const ext = (free, f, n, inset) => (!free ? -inset : F.convexAt(f, n) ? pd + o + (e.ns ? -0.06 : 0.06) : -0.06);
+    const xa = ext(F.endA, F.prev, e, inA), xb = ext(F.endB, e, F.next, inB);
+    box(look, (s0 - xa + s1 + xb) / 2, s1 - s0 + xa + xb, ya, yz, -0.4, pd + o);
+  };
+  const brackets = (look, ya, o, step) => {
+    const n = Math.max(1, Math.round((B - A - 0.6) / step));
+    for (let i = 0; i <= n; i++) box(look, A + 0.3 + i * (B - A - 0.6) / n, 0.32, ya - 0.45, ya + 0.1, -0.2, pd + o * 0.72);
+  };
+  tiers.forEach((t, ti) => {
+    const y0 = Math.max(t.y0, r.v0), y1 = t.y1, dark = `${t.look}!`;
+    if (y1 - y0 < 0.4 || B - A < 0.6) return;
+    const pw = t.pw ?? 1, end = Math.min(t.end ?? 0, (B - A) / 4), sp = t.sp ?? 1, glass = t.glass || (t.first && P.y0 === 0 ? "storefront" : "glass");
+    // the bays: [from, to, kind], then each opening
+    const a0 = A + end, a1 = B - end, cells = [];
+    if (t.bays && e.ns && B - A > (t.min ?? 14)) {
+      const sum = t.bays.reduce((v, x) => v + x[0], 0); let x = a0;
+      for (const [w, k] of t.bays) { const d = w / sum * (a1 - a0); cells.push([x, x + d, k]); x += d; }
+    } else {
+      // a short return (under 0.65 of a bay) is solid; `side` is another kind for the side streets' walls
+      const kind = a1 - a0 < 0.65 * (t.bay ?? 5) && (t.bay ?? 5) < 20 ? "s" : (!e.ns && t.side) || t.kind || "w", n = Math.max(1, Math.round((a1 - a0) / (t.bay ?? 5)));
+       for (let i = 0; i < n; i++) cells.push([a0 + i * (a1 - a0) / n, a0 + (i + 1) * (a1 - a0) / n, kind]); }
+    const open = cells.filter((c) => c[2] !== "s" && c[1] - c[0] > pw + 0.3).map(([a, b, k]) => ({ a: a + pw / 2, b: b - pw / 2, k, w: b - a - pw }));
+    // the backing: glass, or the filled-in stone
+    wall(open.length ? t.blind || glass : dark, y0, y1);
+    // the gaps left at a concave corner, in stone and not glass
+    if (A - s0 > 0.2) strip(dark, s0, A + 0.05, y0, y1, 0.07);
+    if (s1 - B > 0.2) strip(dark, B - 0.05, s1, y0, y1, 0.07);
+    // solids between the openings, each with a dark foot at the ground
+    let x = A; const solids = [];
+    for (const c of [...open, { a: B, b: B }]) { if (c.a - x > 0.05) solids.push([x, c.a]); x = c.b; }
+    const narrow = t.col && t.col.only;   // columns stand in for the inner piers
+    solids.forEach(([a, b], i) => {
+      if (narrow && i > 0 && i < solids.length - 1) return;
+      box(t.look, (a + b) / 2, b - a, y0, y1, -0.1, pd);
+      if (t.first && P.y0 === 0 && r.v0 <= 0) box(dark, (a + b) / 2 + (i ? 0 : 0.04) - (i === solids.length - 1 ? 0.04 : 0), b - a + 0.08, y0 - 0.06, 0.8, -0.2, pd + 0.07);
+      if (t.inlay && b - a > 1.3) strip(t.inlay, a + 0.35, b - 0.35, y0 + 0.5, y1 - 0.5, pd + 0.05);
+    });
+    // storey lines
+    const n = t.rows || Math.max(1, Math.round((y1 - t.g0) / (t.h || 3.6))), rh = (y1 - t.g0) / n;
+    const arched = open.some((c) => c.k !== "w"), L0 = A + 0.1, L1 = B - 0.1;
+    if (open.length) for (let k = 0; k <= n; k++) {
+      const y = t.g0 + k * rh, ya = Math.max(y0, y - (k ? 0.4 * sp : 0)), yz = Math.min(y1, y + (k < n ? 0.6 * sp : 0));
+      if (yz - ya < 0.05 || y < y0 - 0.01 || (k === 0 && t.first && !t.sill)) continue;
+      if (t.recess && k > 0 && k < n) { for (const c of open) strip(t.recess, c.a, c.b, y - 0.35, y + 0.35, 0.09); continue; }
+      if (k === n && arched) { for (const c of open) if (c.k === "w") box(t.look, (c.a + c.b) / 2, c.w + 0.1, y - 0.4 * sp - (t.drop ?? 0), y1, -0.3, pd - 0.05); continue; }
+      box(t.look, (L0 + L1) / 2, L1 - L0, ya, yz, -0.3, pd - 0.05);
+    }
+    // level lines for glass walls: one flat strip per storey
+    if (t.lines) for (let y = t.g0 + t.lines[1]; y < y1 - 0.5; y += t.lines[1]) if (y > y0) strip(t.lines[0], A, B, y - 0.16, y + 0.16, 0.08);
+    // openings
+    const top = y1 - (t.crown ?? 0.5);
+    for (const c of open) {
+      const m = (c.a + c.b) / 2, w = c.w; let spring = y1 - 0.4 * sp;
+      if (c.k !== "w") {
+        const f = c.k === "p" ? 0.95 : 0.62; spring = top - f * w;
+        const q = P2(m, (pd - 0.28) / 2);
+        (c.k === "p" ? K.ogive : K.arch)(t.look, q[0], spring + dy, q[1], w + 0.1, pd + 0.08, e.ry);
+        if (y1 - top > 0.02) box(t.look, m, w + 0.12, top - 0.05, y1, -0.22, pd - 0.07);
+      }
+      if (c.k === "o") {   // the projecting bay window: a dark metal box with a wide pane per storey
+        box("darkGreen", m, w * 0.82, y0 + 0.2, spring + 0.1, -0.12, pd + 0.55);
+        for (let k = 0; k < n; k++) { const ya = t.g0 + k * rh + 0.9, yz = Math.min(spring - 0.4, t.g0 + (k + 1) * rh - 0.35);
+          strip("blueGreyGlass", m - w * 0.33, m - w * 0.2, ya, yz, pd + 0.6); strip("blueGreyGlass", m - w * 0.17, m + w * 0.17, ya, yz, pd + 0.6); strip("blueGreyGlass", m + w * 0.2, m + w * 0.33, ya, yz, pd + 0.6); }
+      }
+      if (t.frame && c.k === "w") for (let k = 0; k < n; k++) {
+        const ya = t.g0 + k * rh + 0.6 * sp, yz = t.g0 + (k + 1) * rh - 0.4 * sp; if (ya < y0) continue;
+        strip(t.frame, c.a, c.b, ya - 0.02, yz, 0.06); strip("glass", c.a + 0.17, c.b - 0.17, ya + 0.17, (ya + yz) / 2 - 0.05, 0.12); strip("glass", c.a + 0.17, c.b - 0.17, (ya + yz) / 2 + 0.05, yz - 0.17, 0.12);
+      }
+      for (let j = 1; j <= (c.k === "o" ? 0 : t.mull || 0); j++) { const s = c.a + j * w / (t.mull + 1); strip(t.mullLook || t.look, s - 0.09, s + 0.09, y0, c.k === "w" ? y1 : spring, 0.17); }
+    }
+    // columns at the bay lines, with a square capital
+    if (t.col && y0 <= t.g0 + 0.01) for (let i = 0; i + 1 < open.length; i++) {
+      const g = open[i + 1].a - open[i].b; if (g > pw + 1.2) continue;
+      const s = (open[i].b + open[i + 1].a) / 2, R = t.col.r, o = pd + (narrow ? -R + 0.05 : R * 0.45), h1 = open[i].k === "w" ? y1 - 0.3 : top - 0.62 * open[i].w;
+      const q = P2(s, o); K.col(t.col.look || t.look, q[0], t.g0 + 0.15, q[1], R, h1 - t.g0 - 0.25);
+      box(t.look, s, R * 2.7, h1 - 0.35, h1 + 0.12, -0.13, o + R * 1.3);
+    }
+    // corner blocks (quoins), alternately long and short
+    if (t.quoin) for (let y = y0 + 0.2, k = 0; y + 0.7 < y1; y += 0.95, k++) for (const side of [0, 1]) {
+      const w = k % 2 ? 0.9 : 1.5; box(t.quoin, side ? B - w / 2 - 0.05 : A + w / 2 + 0.05, w, y, y + 0.7, -0.14, pd + 0.06);
+    }
+    // stained and uneven stones: dark patches on the solids, from a seed
+    if (t.mottle) solids.forEach(([a, b], i) => {
+      for (let y = Math.max(y0, 0.9) + 0.35, k = 0; y + 0.6 < y1 - 0.3; y += 0.75, k++) for (let s = a + 0.08, j = 0; s + 0.35 < b; s += 0.9, j++) {
+        if (hash(s, y, i, j) < t.mottle) strip(dark, s, Math.min(b - 0.08, s + 0.75), y, y + 0.55, pd + 0.05);
+      }
+    });
+    // the soot under this tier's belt or cornice, on the stone only
+    const room = !open.length ? 0.6 : arched ? Math.min(0.45, y1 - top) : 0.35 * sp;
+    if ((t.last ? st.cornice && !r.cont : t.cornice) && room > 0.15) strip(dark, A + 0.05, B - 0.05, y1 - room, y1 + dy, pd + 0.04);
+    if (t.last) return;
+    if (t.cornice) { const [h, o, look, step] = t.cornice; crown(look || t.look, y1 - h / 2, y1 + h / 2, o); if (step) brackets(look || t.look, y1 - h / 2, o, step); }
+    else if (t.belt !== null) { const [h, o] = t.belt || [0.4, 0.12]; box(t.beltLook || dark, (A + B) / 2, B - A - 0.1, y1 - h / 2, y1 + h / 2, -0.25, pd + o); }
+  });
+  if (st.cornice && !r.cont) {
+    const [h, o, look, step] = st.cornice, c = look || tiers[tiers.length - 1].look;
+    crown(c, P.top - h, P.top + 0.3, o); if (step) brackets(c, P.top - h, o, step);
+  }
+}
+// ---- Roof pieces and set pieces ----
+// a straight bar from p to q, w wide and h deep, ends open (raking cornices, tails)
+function bar(S, p, q, w, h) {
+  const d = sub(q, p), l = Math.hypot(...d), u = d.map((v) => v / l);
+  let a = cross(u, [0, 1, 0]); const al = Math.hypot(...a); a = al < 1e-6 ? [1, 0, 0] : a.map((v) => v / al);
+  const b = cross(a, u), at = (c, i, j) => c.map((v, k) => v + a[k] * i * w / 2 + b[k] * j * h / 2), C = [[-1, -1], [1, -1], [1, 1], [-1, 1]];
+  C.forEach(([i, j], k) => { const [m, n] = C[(k + 1) % 4], o = a.map((v, z) => v * (i + m) + b[z] * (j + n)); quad(S, at(p, i, j), at(p, m, n), at(q, m, n), at(q, i, j), o); });
+  for (const [c, o] of [[p, u.map((v) => -v)], [q, u]]) quad(S, ...C.map(([i, j]) => at(c, i, j)), o);
+}
+// a tube of n-sided rings [x, y, z, half-height, half-width] whose rings stand across the path in the plane (up or x, z)
+function loft(S, rings, n = 8, closed = true) {
+  const pts = rings.map((g, i) => {
+    const a = rings[Math.max(0, i - 1)], b = rings[Math.min(rings.length - 1, i + 1)], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) || 1, v = [-dy / l, dx / l];
+    return Array.from({ length: n }, (_, k) => { const t = (k + 0.5) / n * 2 * Math.PI; return [g[0] + v[0] * Math.sin(t) * g[3], g[1] + v[1] * Math.sin(t) * g[3], g[2] + Math.cos(t) * g[4]]; });
+  });
+  for (let i = 0; i + 1 < rings.length; i++) for (let k = 0; k < n; k++) {
+    const m = (k + 1) % n, c = rings[i], q = [pts[i][k], pts[i][m], pts[i + 1][m], pts[i + 1][k]], o = [0, 1, 2].map((z) => (q[0][z] + q[1][z] + q[2][z] + q[3][z]) / 4 - (c[z] + rings[i + 1][z]) / 2);
+    quad(S, ...q, o);
+  }
+  if (closed) for (const i of [0, rings.length - 1]) { const o = sub(rings[i].slice(0, 3), rings[i ? i - 1 : 1].slice(0, 3)); for (let k = 1; k + 1 < n; k++) tri(S, pts[i][0], pts[i][k], pts[i][k + 1], o); }
+}
+/*
+ * A mansard over an oriented rectangle: roof.prof is [[inset, height], ...] from the eaves up, so the foot and the shoulder can
+ * curve; a brick cap [inset, height, look]; and rows of dormers [{ y, n: spacing, w, h, round }] on all four sides
+ */
+function mansard(K, roof, R, y, st) {
+  const S = K.soup(st.roof), at = (i, h) => [[R.u0 + i, R.w0 + i], [R.u1 - i, R.w0 + i], [R.u1 - i, R.w1 - i], [R.u0 + i, R.w1 - i]].map(([a, b]) => { const [x, z] = R.at(a, b); return [x, y + h, z]; });
+  const cx = R.at((R.u0 + R.u1) / 2, (R.w0 + R.w1) / 2), P = roof.prof, rings = P.map(([i, h]) => at(i, h));
+  for (let k = 0; k + 1 < rings.length; k++) for (let c = 0; c < 4; c++) {
+    const d = (c + 1) % 4, q = [rings[k][c], rings[k][d], rings[k + 1][d], rings[k + 1][c]], m = [(q[0][0] + q[1][0]) / 2, (q[0][2] + q[1][2]) / 2], e = [q[1][0] - q[0][0], q[1][2] - q[0][2]];
+    let o = [e[1], 0.3, -e[0]]; if (o[0] * (m[0] - cx[0]) + o[2] * (m[1] - cx[1]) < 0) o = [-o[0], 0.3, -o[2]];
+    quad(S, ...q, [o[0], Math.hypot(...e) * 0.2, o[2]]);
+  }
+  quad(S, ...rings[rings.length - 1], [0, 1, 0]);
+  const ry = Math.atan2(-R.u[1], R.u[0]), box = (look, i, ya, yz) => K.box(look, [cx[0], (ya + yz) / 2, cx[1]], R.u1 - R.u0 - 2 * i, yz - ya, R.w1 - R.w0 - 2 * i, ry);
+  const [ci, ch, cl] = roof.cap, hy = y + P[P.length - 1][1]; box(cl, ci, hy - 0.3, hy + ch); box("roof", ci + 0.4, hy, hy + ch + 0.07);
+  const inset = (h) => { for (let k = 0; k + 1 < P.length; k++) if (h <= P[k + 1][1]) return P[k][0] + (P[k + 1][0] - P[k][0]) * (h - P[k][1]) / (P[k + 1][1] - P[k][1]); return P[P.length - 1][0]; };
+  const base = at(0, 0);
+  for (let c = 0; c < 4; c++) {
+    const a = base[c], b = base[(c + 1) % 4], len = Math.hypot(b[0] - a[0], b[2] - a[2]), d = [(b[0] - a[0]) / len, (b[2] - a[2]) / len];
+    let nn = [d[1], -d[0]]; if (nn[0] * (a[0] - cx[0]) + nn[1] * (a[2] - cx[1]) < 0) nn = nn.map((v) => -v);
+    const yaw = Math.atan2(nn[0], nn[1]);
+    for (const m of roof.dormers) { const k = Math.max(1, Math.round((len - 3) / m.n)); for (let i = 0; i < k; i++) {
+      const s = 1.5 + (i + 0.5) * (len - 3) / k, face = -inset(m.y) + 0.35, deep = 2.2, mid = face - deep / 2, p = (o) => [a[0] + d[0] * s + nn[0] * o, a[2] + d[1] * s + nn[1] * o], q = p(mid), f = p(face + 0.02);
+      if (m.round) { K.disc("white", q[0], y + m.y, q[1], m.w, deep, yaw); K.disc("glass", f[0], y + m.y, f[1], m.w * 0.66, 0.2, yaw); continue; }
+      K.box("white", [q[0], y + m.y + m.h / 2, q[1]], m.w, m.h, deep, yaw); K.disc("white", q[0], y + m.y + m.h, q[1], m.w * 0.98, deep - 0.12, yaw);
+      K.box("glass", [f[0], y + m.y + m.h * 0.5, f[1]], m.w * 0.62, m.h * 0.8, 0.14, yaw); K.disc("glass", f[0], y + m.y + m.h * 0.9, f[1], m.w * 0.62, 0.2, yaw);
+    } }
+  }
+}
+// a stone railing from p to q ([x, z]) standing on y: posts, a foot, a rail and balusters
+function balustrade(K, look, p, q, y, h = 1.0) {
+  const l = Math.hypot(q[0] - p[0], q[1] - p[1]), ry = Math.atan2(-(q[1] - p[1]), q[0] - p[0]), at = (t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t], m = at(0.5);
+  K.box(look, [m[0], y + 0.08, m[1]], l, 0.24, 0.42, ry); K.box(look, [m[0], y + h - 0.1, m[1]], l, 0.2, 0.46, ry);
+  const n = Math.max(1, Math.round(l / 4)), b = Math.max(1, Math.round(l / 0.5));
+  for (let i = 0; i <= n; i++) { const c = at(i / n); K.box(look, [c[0], y + h / 2 + 0.03, c[1]], 0.56, h + 0.18, 0.6, ry); }
+  for (let i = 0; i < b; i++) { const c = at((i + 0.5) / b); K.box(look, [c[0], y + h / 2, c[1]], 0.2, h - 0.3, 0.2, ry); }
+}
+/*
+ * One of the Art Institute's two lions, facing west (-x), on its plinth: about 2.9 m nose to rump and 2.6 m tall. Simple lofted
+ * shapes, the one approved exception to the no-artwork rule. The south one strides with its head up, the north one's is level
+ */
+function lion(K, x, z, yb, up) {
+  const h = 1.5; K.box("granite", [x, yb + h / 2 - 0.1, z], 3.5, h + 0.2, 1.5, 0); K.box("granite!", [x, yb + 0.1, z], 3.8, 0.5, 1.8, 0);
+  const S = K.soup("lionBronze"), y = yb + h, T = (g) => [x + g[0], y + g[1], z + (g[2] || 0), g[3], g[4]];
+  K.box("lionBronze", [x, y + 0.05, z], 3.1, 0.16, 1.15, 0);
+  loft(S, [[1.25, 1.35, 0, 0.18, 0.16], [1.1, 1.36, 0, 0.36, 0.32], [0.6, 1.33, 0, 0.36, 0.31], [0, 1.36, 0, 0.4, 0.34], [-0.5, 1.45, 0, 0.5, 0.4], [-0.85, 1.5, 0, 0.38, 0.32]].map(T), 10);          // body
+  loft(S, [[-0.1, 1.6, 0, 0.4, 0.34], [-0.45, 1.75, 0, 0.66, 0.52], [-0.78, 1.95 + up / 2, 0, 0.74, 0.58], [-1.0, 2.1 + up, 0, 0.6, 0.5], [-1.16, 2.16 + up, 0, 0.36, 0.32]].map(T), 10);                                            // mane
+  loft(S, [[-0.95, 2.14 + up, 0, 0.32, 0.27], [-1.22, 2.2 + up * 1.3, 0, 0.29, 0.24], [-1.4, 2.14 + up * 1.7, 0, 0.19, 0.16], [-1.58, 2.12 + up * 2, 0, 0.14, 0.13]].map(T), 8);                   // head and muzzle
+  for (const s of [-1, 1]) {
+    loft(S, [[-1.16, 2.38 + up, s * 0.24, 0.1, 0.09], [-1.1, 2.56 + up, s * 0.28, 0.04, 0.04]].map(T), 5);                                                                                            // ear
+    const f = s * 0.16;   // a stride: one foreleg and the other hind leg forward
+    loft(S, [[-0.6, 1.5, s * 0.24, 0.25, 0.17], [-0.68 - f, 0.85, s * 0.25, 0.15, 0.13], [-0.7 - f * 1.6, 0.3, s * 0.25, 0.11, 0.11], [-0.76 - f * 1.6, 0.1, s * 0.25, 0.16, 0.15]].map(T), 7);           // foreleg
+    loft(S, [[0.95, 1.4, s * 0.2, 0.33, 0.18], [0.88 + f, 0.9, s * 0.24, 0.24, 0.15], [1.12 + f, 0.5, s * 0.24, 0.11, 0.1], [1.0 + f, 0.1, s * 0.24, 0.15, 0.14]].map(T), 7);                              // hind leg
+    K.box("lionBronze", [x - 0.86 - f * 1.6, y + 0.18, z + s * 0.25], 0.42, 0.18, 0.28, 0); K.box("lionBronze", [x + 0.9 + f, y + 0.18, z + s * 0.24], 0.42, 0.18, 0.28, 0);                                         // paws
+  }
+  loft(S, [[1.2, 1.5, 0, 0.07, 0.07], [1.5, 1.3, 0, 0.06, 0.06], [1.58, 0.85, 0.02, 0.05, 0.05], [1.46, 0.45, 0.05, 0.05, 0.05], [1.62, 0.25, 0.08, 0.1, 0.1]].map(T), 5);                                    // tail
+}
+// Set pieces an entry's `extras` can name
+const EXTRAS = {
+  lion: (K, x, L) => { const [a, b] = L(x.at); lion(K, a, b, 0, x.up); },
+  balustrade: (K, x, L) => balustrade(K, x.look, L(x.from), L(x.to), x.y, x.h),
+  // a pediment on the west face of `rect`: a stone triangle with raking cornices, eaves at y, `rise` high
+  pediment: (K, x, L) => {
+    const [px, z0] = L([x.rect[0], x.rect[3]]), [, z1] = L([x.rect[0], x.rect[1]]), m = (z0 + z1) / 2, o = px - 0.75, S = K.soup(x.look);
+    tri(K.soup(`${x.look}!`), [px - 0.4, x.y, z0], [px - 0.4, x.y, z1], [px - 0.4, x.y + x.rise, m], [-1, 0, 0]);
+    for (const z of [z0 - 1, z1 + 1]) bar(S, [o + 0.6, x.y + 0.1, z], [o + 0.6, x.y + x.rise + 0.55, m], 2.4, 0.6);
+    K.pin(x.look, o + 0.7, x.y + x.rise + 0.6, m, 0.8, 1.6);
+  },
+  // flights of steps up to the east: [[west, east, y0, y1], ...] between `south` and `north`, each tread a box down to the ground
+  steps: (K, x, L) => { for (const [w, e, ya, yz] of x.flights) {
+    const [x0, z0] = L([w, x.north]), [x1, z1] = L([e, x.south]), n = Math.max(1, Math.round((yz - ya) / 0.16));
+    for (let i = 0; i < n; i++) { const a = x0 + (x1 - x0) * i / n, y = ya + (yz - ya) * (i + 1) / n, b = i === n - 1 ? x1 + 0.0 : x0 + (x1 - x0) * (i + 1) / n + 0.06;
+      K.box(x.look, [(a + b) / 2, y / 2 - 0.2 + i * 0.0, (z0 + z1) / 2], b - a, y + 0.4, z1 - z0 - i * 0.02, 0); }
+  } },
+  // a stepped pyramid with corner blocks and a round lantern
+  ziggurat: (K, x, L) => {
+    const [w, n] = L([x.rect[0], x.rect[3]]), [e, s] = L([x.rect[2], x.rect[1]]), cx = (w + e) / 2, cz = (n + s) / 2, hx = (e - w) / 2, hz = (s - n) / 2;
+    for (let i = 0; i < x.n; i++) { const f = 1 - (1 - x.min) * i / (x.n - 1), y = x.y0 + (x.y1 - x.y0) * i / x.n, h = (x.y1 - x.y0) / x.n;
+      K.box(i % 2 ? `${x.look}!` : x.look, [cx, y + h / 2 - 0.15, cz], hx * 2 * f, h + 0.3, hz * 2 * f, 0); }
+    for (const a of [-1, 1]) for (const b of [-1, 1]) { K.box(x.look, [cx + a * (hx - 1.7), x.y0 + 1.6, cz + b * (hz - 1.7)], 2.8, 4.0, 2.8, 0); K.pin(x.look, cx + a * (hx - 1.7), x.y0 + 3.5, cz + b * (hz - 1.7), 1.5, 2.6); }
+    let y = x.y1 - 0.2; for (const [r, h, c] of x.lantern) { K.col(c || "lantern", cx, y, cz, r, h + 0.1); y += h; }
+  },
+  // a plain box on a roof or wall (attics, lift houses, blank sign frames)
+  block: (K, x, L) => { const [w, n] = L([x.rect[0], x.rect[3]]), [e, s] = L([x.rect[2], x.rect[1]]); K.box(x.look, [(w + e) / 2, (x.y0 + x.y1) / 2, (n + s) / 2], e - w, x.y1 - x.y0, s - n, 0); },
+  folds: (K, x, L) => folds(K, x, L),
+};
+/*
+ * Spertus's folded glass front: a net of [across 0-1, y, out] points over the wall line from -> to, in triangles, with the frame lines
+ * drawn on each triangle (level every x.dy, upright every x.dx) and the folds as bars; its open edges are closed back to the wall
+ */
+function folds(K, x, L) {
+  const a = L(x.from), b = L(x.to), len = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / len, (b[1] - a[1]) / len], nn = d[1] > 0 ? [d[1], -d[0]] : [-d[1], d[0]];
+  const at = ([s, y, o]) => [a[0] + d[0] * s * len + nn[0] * o, y, a[1] + d[1] * s * len + nn[1] * o], out = [nn[0], 0, nn[1]], F = K.soup("fold");
+  const shift = (p, v, k) => p.map((c, i) => c + v[i] * k), seen = new Set();
+  for (const t of x.tris) {
+    const n2 = t.map((i) => x.pts[i]), p = n2.map(at); let nr = cross(sub(p[1], p[0]), sub(p[2], p[0])); if (nr[0] * out[0] + nr[2] * out[2] < 0) nr = nr.map((v) => -v);
+    const l = Math.hypot(...nr); nr = nr.map((v) => v / l); tri(K.soup((t[0] + t[1] + t[2]) % 2 ? "paleGlass" : "paleGlassB"), ...p, nr);
+    // level (axis 1) and upright (axis 0) lines cut by the triangle
+    for (const [ax, step, w] of [[1, x.dy, 0.07], [0, x.dx / len, 0.045]]) {
+      const v = n2.map((q) => q[ax]); for (let c = Math.ceil(Math.min(...v) / step) * step; c < Math.max(...v); c += step) {
+        const hit = []; for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; if ((v[i] - c) * (v[j] - c) < 0) { const f = (c - v[i]) / (v[j] - v[i]); hit.push(p[i].map((q, k) => q + (p[j][k] - q) * f)); } }
+        if (hit.length < 2) continue;
+        const [q, r] = hit.map((h) => shift(h, nr, 0.05)), e = sub(r, q), m = cross(nr, e), ml = Math.hypot(...m) || 1; if (ml < 0.05) continue;
+        const g = m.map((u) => u / ml); quad(F, shift(q, g, w), shift(r, g, w), shift(r, g, -w), shift(q, g, -w), nr);
+      }
+    }
+    for (let i = 0; i < 3; i++) { const k = [t[i], t[(i + 1) % 3]].sort((q, r) => q - r).join("-"); if (seen.has(k)) seen.delete(k); else seen.add(k);
+      if (!x.plain?.includes(k)) bar(F, shift(p[i], nr, 0.02), shift(p[(i + 1) % 3], nr, 0.02), 0.16, 0.16); }
+  }
+  for (const k of seen) { const [i, j] = k.split("-").map(Number), p = x.pts[i], q = x.pts[j], S = K.soup("paleGlassB"), P0 = at(p), P1 = at(q), Q0 = at([p[0], p[1], -0.6]), Q1 = at([q[0], q[1], -0.6]);
+    const m = [(p[0] + q[0]) / 2 - 0.5, (p[1] + q[1]) / 2 - 25], o = Math.abs(p[0] - q[0]) < 0.01 ? [d[0] * m[0], 0, d[1] * m[0]] : [0, m[1], 0]; quad(S, P0, P1, Q1, Q0, o);
+    if (p[1] > 40 && q[1] > 40) quad(S, Q0, Q1, [Q1[0], 48, Q1[2]], [Q0[0], 48, Q0[2]], [-nn[0], 0, -nn[1]]); }
 }
 
 // a gable or hip over an oriented rectangle, eaves at y, ridge `rise` higher; gable ends in `endLook`
@@ -772,9 +1203,10 @@ export function buildMichiganAvenue({ THREE, origin = MICHIGAN_AVENUE_CENTRE, se
   const all = blds.flatMap((b) => partsOf(b, L));
   const K = makeKit();
   K.tri = (ring) => THREE.ShapeUtils.triangulateShape(ring.map(([x, z]) => new THREE.Vector2(x, z)), []);
-  for (const P of all) { K.crownPeaks = !!P.crown; buildPart(K, P, all); }
+  for (const P of all) { K.tint = P.bi % 3; K.crownPeaks = !!P.crown; buildPart(K, P, all); }
   for (const b of blds) for (const x of b.extras || []) {
-    K.crownPeaks = false;
+    K.crownPeaks = false; K.tint = BUILDINGS.indexOf(b) % 3;
+    if (EXTRAS[x.type]) { EXTRAS[x.type](K, x, L); continue; }
     if (x.type === "pin") { const [px, pz] = L(x.at); K.pin(x.look, px, x.y0, pz, x.w, x.h); continue; }
     const r = [[x.rect[0], x.rect[3]], [x.rect[2], x.rect[3]], [x.rect[2], x.rect[1]], [x.rect[0], x.rect[1]]].map(L);
     if (x.type === "carpet") { carpet(K, x, r, L); continue; }
@@ -784,7 +1216,9 @@ export function buildMichiganAvenue({ THREE, origin = MICHIGAN_AVENUE_CENTRE, se
 
   const mats = {};
   const mat = (look) => (mats[look] ||= (() => {
-    const [color, roughness, metalness = 0] = LOOKS[look];
+    const [, base, tint, soot] = look.match(/^(\w+?)(?:~(\d))?(!)?$/), [hex, roughness, metalness = 0] = LOOKS[base];
+    const m = (base === "glass" ? GLASS_TINTS : TINTS)[+(tint || 0)], k = soot ? SOOT : 1, color = new THREE.Color(hex);
+    if (!CLEAN.has(base)) color.setRGB(Math.min(1, color.r * m[0] * k), Math.min(1, color.g * m[1] * k), Math.min(1, color.b * m[2] * k));
     return new THREE.MeshStandardMaterial({ name: `michigan-avenue-${look}`, color, roughness, metalness,
       side: look === "skylight" ? THREE.DoubleSide : THREE.FrontSide });
   })());

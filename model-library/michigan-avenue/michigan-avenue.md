@@ -139,3 +139,64 @@ A YoChicago page came up in the web search for 1130 S Michigan; it was not opene
 allowed sources was used. Run 3 scripts: osm-run3.py, lidar-run3.py, add-run3.py, commons-run3.py; stills with
 render.mjs (ground now reaches Roosevelt), the GLB with
 `node model-library/michigan-avenue/refs/export-glb.mjs previews/michigan-avenue michigan-avenue-run3`.
+
+## Refinement research, 2026-12-21 (photos)
+
+Saved at 1280-1600 px, except wm4-15 and wm4-16 (1024 px, the largest size fetched). What the model took from them is in
+"Refinement, 2026-12-21" below.
+
+| File | URL | Author | License | Date | Shows |
+|---|---|---|---|---|---|
+| wm4-1.jpg | https://commons.wikimedia.org/wiki/File:Orchestra_Hall_Chicago.jpg | Beyond My Ken | CC BY-SA 4.0 | 2011-10-14 | Orchestra Hall's Michigan front: three tall arches on the second floor, limestone quoins and trim |
+| wm4-2.jpg | https://commons.wikimedia.org/wiki/File:University_Club_of_Chicago_76_East_Monroe_Street.jpg | Beyond My Ken | CC BY-SA 4.0 | 2011-10-15 | The University Club's steep gable, arched top windows, bays |
+| wm4-3.jpg | https://commons.wikimedia.org/wiki/File:Spertus_Institute_of_Jewish_Studies_610_South_Michigan_Avenue.jpg | Beyond My Ken | CC BY-SA 4.0 | 2011-10-12 | Spertus's folded glass front |
+| wm4-4.jpg | https://commons.wikimedia.org/wiki/File:Historic_Michigan_Boulevard_District,_Chicago,_Illinois_(9181745336).jpg | Ken Lund | CC BY-SA 2.0 | 2013-06-27 | Congress Hotel south wing, 600 S (dark red brick), Spertus, the Blackstone, the Hilton |
+| wm4-5.jpg | https://commons.wikimedia.org/wiki/File:Historic_Michigan_Boulevard_District,_Chicago,_Illinois_(9181745764).jpg | Ken Lund | CC BY-SA 2.0 | 2013-06-27 | Auditorium, Fine Arts, Chicago Club, McCormick, Straus |
+| wm4-7.jpg | https://commons.wikimedia.org/wiki/File:Stevens_Hotel--Hilton_Chicago_2020-0444.jpg | Paul R. Burley | CC BY-SA 4.0 | 2020-07-25 | The Hilton's pale top storeys and penthouse, Essex on the Park, the Blackstone |
+| wm4-11.jpg | https://commons.wikimedia.org/wiki/File:Art_Institute_of_Chicago_(49692750156).jpg | Raed Mansour | CC BY 2.0 | 2020-03-23 | The Allerton Building's blind arches, entrance pavilion, steps and a lion |
+| wm4-12.jpg | https://commons.wikimedia.org/wiki/File:Chicago_Buildings_9_(15592693756).jpg | Tony Hisgett | CC BY 2.0 | September 13 (year not read) | Auditorium edge, Fine Arts, its annex, the Chicago Club |
+| wm4-13.jpg | https://commons.wikimedia.org/wiki/File:Grant_Park_-_2_(8091828077).jpg | Leandro Neumann Ciuffo | CC BY 2.0 | 2012-10-14 | The Straus tower's stepped pyramid and beehive |
+| wm4-14.jpg | https://commons.wikimedia.org/wiki/File:Michigan_Avenue--From_Grant_Park_2020-2026.jpg | James Conkis | CC BY-SA 4.0 | 2020-07-25 | The Blackstone's green mansard and white top storeys, the Hilton's top |
+| wm4-15.jpg | https://www.flickr.com/photos/75683070@N00/43377459401/ | Ken Lund | CC BY-SA 2.0 | 2018-07-12 | Straus, 316 S, Railway Exchange, Symphony Center, Borg-Warner |
+| wm4-16.jpg | https://www.flickr.com/photos/59081381@N03/54509027334/ | w_lemay | CC BY-SA 2.0 | 2023-11-04 | Johnson Publishing's concrete bands; East-West University's glass front |
+
+## Refinement, 2026-12-21 (the approved list, built)
+
+| Segment | Triangles before | Triangles now | Materials now | Check |
+|---|---|---|---|---|
+| randolph-monroe | 28,588 | 38,983 | 43 | pass |
+| monroe-congress | 64,504 | 110,719 | 56 | pass |
+| congress-roosevelt | 56,668 | 88,669 | 52 | pass |
+
+The site and footprint exports return the same values as before for every segment. The GLBs in this folder are older than this change.
+
+**What changed.** Sixteen buildings use the new `tiers` style (keys: the comment above `tiersOf()`): horizontal bands with their
+own stone, bays and openings, from these photos:
+
+- Art Institute (wm4-11, wm2-1): blind arches over small windows, three open arches over three doors, pediment, steps, balustrades, hedges, lions
+- Blackstone (wm3-2, wm4-14): white base and trim, brick panels, curved copper mansard with arched and round dormers, brick cap
+- Hilton (wm4-7, wm4-14): browner brick, pale tops with cornices on every wing, pale penthouse, windows in the light courts
+- Fine Arts (wm2-7, wm4-12); Auditorium (wm2-6, wm4-5); Cultural Center (wm-1); Athletic Association (wm-4); Straus (wm4-13, wm4-5);
+  Symphony Center (wm4-1); Spertus (wm4-3); 600 S and 624 S (wm4-4, wm3-2); Essex on the Park (wm4-7); Johnson Publishing and
+  East-West University (wm4-16); Chicago Club (wm4-12)
+- Every building: one of three slight tints, sooty shades under cornices and at the foot. Glass, Spertus, Essex on the Park and the
+  Modern Wing stay clean.
+
+**Measured again (2022 LiDAR, `lidar_profile.py`, above the 181.1 m sidewalk).**
+
+- East-West University: roof 18-19 m, so 18.5 m stands; one spot reads 11 m (not drawn).
+- Chicago Club: main roof 38-39 m, a middle strip at 42 m, and 47-48 m at the south side: a penthouse, not a roof ridge. Now flat at
+  39.0, attic 42.3, penthouse 47.5.
+- Blackstone: 78-80 m at the wall, 82-85 m a few metres in, 86-87 m at the top. Eaves now 76.5 (assumed from the photo), top 86.4.
+- Auditorium: 45-46 m over most of the roof, 47-48 m near the north end, 43-44 m along Congress. Now one level at 46.0, because
+  the photos show one level cornice round the corner. The real gap beside the Fine Arts Building stays open to the sky.
+- Art Institute steps: 0.8 m, then 1.6 m. Returns 4 m high beside the steps at 41.87973 and 41.87938 place the lions (OSM lacks them).
+
+**Assumed.**
+
+- Every band height, bay width and column size, read by eye from the photos; the Blackstone's mansard profile and dormer counts
+- The Hilton's base (trees hide it in the photos)
+- Lions about 2.6 m tall on 1.5 m plinths, 618 triangles each, simple shapes; hedge and terrace sizes
+- The Straus pyramid's seven steps and the lantern's shape; Spertus's fold points and top edge (47.4-53 m)
+- Essex on the Park's podium (32 m), column storey (to 39 m) and step at 181 m
+- Tints and soot; stained stones on the Fine Arts, Auditorium and Athletic Association are placed from a seed
