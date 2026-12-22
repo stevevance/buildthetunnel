@@ -1,0 +1,5334 @@
+{
+"source": [
+"OpenStreetMap contributors (ODbL)",
+"ISGS IL_Cook_DTM_2022, IL_Cook_DSM_2022",
+"City of Chicago building footprints syp8-uezg and street centerlines pr57-gg9e"
+],
+"origin": [
+-87.708,
+41.9295
+],
+"units": "metres; x east, y north; heights above each building's own ground",
+"plaza_ground_navd88_m": 181.96,
+"ground_spots": {
+"plaza south": 181.91,
+"plaza mid": 181.96,
+"plaza north": 181.88,
+"under canopy south": 181.9,
+"Milwaukee at Grace": 182.01,
+"Milwaukee at theater": 181.91,
+"2701 corner": 181.87
+},
+"buildings": [
+{
+"osm_way": 163892703,
+"name": "2616 N Milwaukee, Grace Furniture",
+"outline_lonlat": [
+[
+-87.7083231,
+41.929076
+],
+[
+-87.708197,
+41.929192
+],
+[
+-87.7081981,
+41.9291928
+],
+[
+-87.7080419,
+41.9293415
+],
+[
+-87.7079073,
+41.9292592
+],
+[
+-87.7082005,
+41.9289996
+],
+[
+-87.7083231,
+41.929076
+]
+],
+"outline_xy": [
+[
+-26.76,
+-47.12
+],
+[
+-16.32,
+-34.23
+],
+[
+-16.41,
+-34.14
+],
+[
+-3.47,
+-17.61
+],
+[
+7.68,
+-26.76
+],
+[
+-16.61,
+-55.61
+],
+[
+-26.76,
+-47.12
+]
+],
+"edges": [
+{
+"len": 16.6,
+"bearing": 39
+},
+{
+"len": 0.1,
+"bearing": 314
+},
+{
+"len": 21.0,
+"bearing": 38
+},
+{
+"len": 14.4,
+"bearing": 129
+},
+{
+"len": 37.7,
+"bearing": 220
+},
+{
+"len": 13.2,
+"bearing": 310
+}
+],
+"area_m2": 517.9,
+"ground_navd88_m": 182.08,
+"roof_m": {
+"p10": 18.3,
+"median": 18.4,
+"p90": 19.7,
+"max": 27.0
+},
+"height_histogram_m": {
+"10": 1,
+"12": 1,
+"18": 139,
+"19": 39,
+"20": 3,
+"21": 4,
+"22": 5,
+"23": 1,
+"24": 2,
+"26": 3,
+"27": 2
+},
+"points": 200,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "850023",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 11.5,
+"KEDZIE": 44.7
+},
+"model": "grace-furniture-row",
+"include": "yes",
+"floors_seen": 5,
+"year": 1914,
+"architect": "J. H. Duneford",
+"materials": "red brick front in a cream terra cotta frame, terra cotta ground floor with 3 big bays; dark steel-braced southeast wall; tan common brick elsewhere; steel sign frame on roof",
+"coverage_front_side_rear_roof": "good/good/good/good",
+"street_front_edges_m": [
+14.4,
+13.2
+]
+},
+{
+"osm_way": 163892735,
+"name": "2620 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7082653,
+41.9292343
+],
+[
+-87.7081157,
+41.9293867
+],
+[
+-87.7080419,
+41.9293415
+],
+[
+-87.7081981,
+41.9291928
+],
+[
+-87.7082653,
+41.9292343
+]
+],
+"outline_xy": [
+[
+-21.97,
+-29.53
+],
+[
+-9.58,
+-12.59
+],
+[
+-3.47,
+-17.61
+],
+[
+-16.41,
+-34.14
+],
+[
+-21.97,
+-29.53
+]
+],
+"edges": [
+{
+"len": 21.0,
+"bearing": 36
+},
+{
+"len": 7.9,
+"bearing": 129
+},
+{
+"len": 21.0,
+"bearing": 218
+},
+{
+"len": 7.2,
+"bearing": 310
+}
+],
+"area_m2": 158.7,
+"ground_navd88_m": 182.14,
+"roof_m": {
+"p10": 10.9,
+"median": 11.3,
+"p90": 11.6,
+"max": 11.9
+},
+"height_histogram_m": {
+"5": 2,
+"6": 2,
+"8": 1,
+"9": 2,
+"10": 6,
+"11": 148,
+"12": 54
+},
+"points": 215,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "850025",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 11.4,
+"KEDZIE": 56.1
+},
+"model": "grace-furniture-row",
+"include": "yes",
+"floors_seen": 3,
+"year": null,
+"architect": null,
+"materials": "brown-red patterned brick, cream terra cotta trim with diamonds, 2 bays; tan brick rear",
+"coverage_front_side_rear_roof": "good/hidden/fair/good",
+"street_front_edges_m": [
+7.9,
+7.2
+]
+},
+{
+"osm_way": 163892777,
+"name": "2624 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7084656,
+41.9291605
+],
+[
+-87.7083228,
+41.9292901
+],
+[
+-87.7083254,
+41.9292917
+],
+[
+-87.7081928,
+41.9294337
+],
+[
+-87.7081157,
+41.9293867
+],
+[
+-87.7082653,
+41.9292343
+],
+[
+-87.7082664,
+41.9292349
+],
+[
+-87.7083943,
+41.9291176
+],
+[
+-87.7084656,
+41.9291605
+]
+],
+"outline_xy": [
+[
+-38.56,
+-37.73
+],
+[
+-26.73,
+-23.33
+],
+[
+-26.95,
+-23.15
+],
+[
+-15.97,
+-7.37
+],
+[
+-9.58,
+-12.59
+],
+[
+-21.97,
+-29.53
+],
+[
+-22.06,
+-29.46
+],
+[
+-32.66,
+-42.5
+],
+[
+-38.56,
+-37.73
+]
+],
+"edges": [
+{
+"len": 18.6,
+"bearing": 39
+},
+{
+"len": 0.3,
+"bearing": 310
+},
+{
+"len": 19.2,
+"bearing": 35
+},
+{
+"len": 8.2,
+"bearing": 129
+},
+{
+"len": 21.0,
+"bearing": 216
+},
+{
+"len": 0.1,
+"bearing": 306
+},
+{
+"len": 16.8,
+"bearing": 219
+},
+{
+"len": 7.6,
+"bearing": 309
+}
+],
+"area_m2": 294.3,
+"ground_navd88_m": 182.15,
+"roof_m": {
+"p10": 11.6,
+"median": 12.2,
+"p90": 12.8,
+"max": 13.0
+},
+"height_histogram_m": {
+"6": 1,
+"10": 1,
+"11": 4,
+"12": 65,
+"13": 33
+},
+"points": 104,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "850033",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 10.8,
+"KEDZIE": 62.1
+},
+"model": "grace-furniture-row",
+"include": "yes",
+"floors_seen": 3,
+"year": null,
+"architect": null,
+"materials": "gray stone front, paired white windows, plain parapet panel; tan brick rear with fire escape",
+"coverage_front_side_rear_roof": "good/hidden/good/good",
+"street_front_edges_m": [
+8.2,
+7.6
+]
+},
+{
+"osm_way": 163897838,
+"name": "rear of 2624-2626 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7083949,
+41.9292507
+],
+[
+-87.7084478,
+41.9292839
+],
+[
+-87.7083978,
+41.9293289
+],
+[
+-87.708343,
+41.9292943
+],
+[
+-87.7083949,
+41.9292507
+]
+],
+"outline_xy": [
+[
+-32.71,
+-27.71
+],
+[
+-37.09,
+-24.02
+],
+[
+-32.95,
+-19.01
+],
+[
+-28.41,
+-22.86
+],
+[
+-32.71,
+-27.71
+]
+],
+"edges": [
+{
+"len": 5.7,
+"bearing": 310
+},
+{
+"len": 6.5,
+"bearing": 40
+},
+{
+"len": 5.9,
+"bearing": 130
+},
+{
+"len": 6.5,
+"bearing": 222
+}
+],
+"area_m2": 37.9,
+"ground_navd88_m": 182.43,
+"roof_m": {
+"p10": 2.7,
+"median": 2.8,
+"p90": 2.9,
+"max": 2.9
+},
+"height_histogram_m": {
+"2": 4,
+"3": 38
+},
+"points": 42,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "250630",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 30.0,
+"KEDZIE": 77.4
+},
+"model": "grace-furniture-row",
+"include": "yes, plain",
+"floors_seen": 1,
+"year": null,
+"architect": null,
+"materials": "small rear building, plain",
+"coverage_front_side_rear_roof": "none/none/poor/good",
+"street_front_edges_m": [
+5.7,
+5.9
+]
+},
+{
+"osm_way": 163892792,
+"name": "2626 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7084014,
+41.9293372
+],
+[
+-87.7082637,
+41.9294769
+],
+[
+-87.7082129,
+41.9294459
+],
+[
+-87.7081928,
+41.9294337
+],
+[
+-87.7083254,
+41.9292917
+],
+[
+-87.7084014,
+41.9293372
+]
+],
+"outline_xy": [
+[
+-33.24,
+-18.09
+],
+[
+-21.84,
+-2.57
+],
+[
+-17.63,
+-6.01
+],
+[
+-15.97,
+-7.37
+],
+[
+-26.95,
+-23.15
+],
+[
+-33.24,
+-18.09
+]
+],
+"edges": [
+{
+"len": 19.3,
+"bearing": 36
+},
+{
+"len": 5.4,
+"bearing": 129
+},
+{
+"len": 2.1,
+"bearing": 129
+},
+{
+"len": 19.2,
+"bearing": 215
+},
+{
+"len": 8.1,
+"bearing": 309
+}
+],
+"area_m2": 150.4,
+"ground_navd88_m": 182.09,
+"roof_m": {
+"p10": 7.0,
+"median": 7.3,
+"p90": 7.6,
+"max": 9.8
+},
+"height_histogram_m": {
+"5": 1,
+"6": 2,
+"7": 141,
+"8": 57,
+"9": 1,
+"10": 1
+},
+"points": 203,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "850032",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 10.2,
+"KEDZIE": 68.4
+},
+"model": "grace-furniture-row",
+"include": "yes",
+"floors_seen": 2,
+"year": null,
+"architect": null,
+"materials": "tan-yellow brick, one wide upper window, dark shopfront",
+"coverage_front_side_rear_roof": "good/hidden/poor/good",
+"street_front_edges_m": [
+5.4,
+8.1
+]
+},
+{
+"osm_way": 163892811,
+"name": "2628-2630 N Milwaukee rear/part",
+"outline_lonlat": [
+[
+-87.7086099,
+41.929245
+],
+[
+-87.7084653,
+41.9293773
+],
+[
+-87.708481,
+41.9293864
+],
+[
+-87.70834,
+41.9295232
+],
+[
+-87.7082637,
+41.9294769
+],
+[
+-87.7084014,
+41.9293372
+],
+[
+-87.7085441,
+41.9292048
+],
+[
+-87.7086099,
+41.929245
+]
+],
+"outline_xy": [
+[
+-50.51,
+-28.34
+],
+[
+-38.54,
+-13.64
+],
+[
+-39.84,
+-12.62
+],
+[
+-28.16,
+2.58
+],
+[
+-21.84,
+-2.57
+],
+[
+-33.24,
+-18.09
+],
+[
+-45.06,
+-32.81
+],
+[
+-50.51,
+-28.34
+]
+],
+"edges": [
+{
+"len": 19.0,
+"bearing": 39
+},
+{
+"len": 1.6,
+"bearing": 308
+},
+{
+"len": 19.2,
+"bearing": 38
+},
+{
+"len": 8.1,
+"bearing": 129
+},
+{
+"len": 19.3,
+"bearing": 216
+},
+{
+"len": 18.9,
+"bearing": 219
+},
+{
+"len": 7.0,
+"bearing": 309
+}
+],
+"area_m2": 292.3,
+"ground_navd88_m": 182.18,
+"roof_m": {
+"p10": 7.2,
+"median": 7.8,
+"p90": 8.7,
+"max": 11.4
+},
+"height_histogram_m": {
+"3": 1,
+"5": 1,
+"7": 29,
+"8": 54,
+"9": 16,
+"11": 2
+},
+"points": 103,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "850031",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 9.9,
+"SAWYER": 67.2
+},
+"model": "grace-furniture-row",
+"include": "yes",
+"floors_seen": 2,
+"year": null,
+"architect": null,
+"materials": "dark red-brown brick, wide upper window band, stone parapet trim, dark shopfront",
+"coverage_front_side_rear_roof": "good/hidden/poor/good",
+"street_front_edges_m": [
+8.1,
+7.0
+]
+},
+{
+"osm_way": 163892832,
+"name": "2630 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7085402,
+41.9294216
+],
+[
+-87.7084043,
+41.9295625
+],
+[
+-87.70834,
+41.9295232
+],
+[
+-87.708481,
+41.9293864
+],
+[
+-87.7085402,
+41.9294216
+]
+],
+"outline_xy": [
+[
+-44.74,
+-8.71
+],
+[
+-33.48,
+6.95
+],
+[
+-28.16,
+2.58
+],
+[
+-39.84,
+-12.62
+],
+[
+-44.74,
+-8.71
+]
+],
+"edges": [
+{
+"len": 19.3,
+"bearing": 36
+},
+{
+"len": 6.9,
+"bearing": 129
+},
+{
+"len": 19.2,
+"bearing": 218
+},
+{
+"len": 6.3,
+"bearing": 309
+}
+],
+"area_m2": 126.4,
+"ground_navd88_m": 182.2,
+"roof_m": {
+"p10": 10.3,
+"median": 10.5,
+"p90": 10.7,
+"max": 11.6
+},
+"height_histogram_m": {
+"5": 1,
+"7": 1,
+"9": 1,
+"10": 77,
+"11": 82,
+"12": 1
+},
+"points": 163,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "850030",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 9.9,
+"SAWYER": 73.4
+},
+"model": "grace-furniture-row",
+"include": "yes",
+"floors_seen": 3,
+"year": null,
+"architect": null,
+"materials": "dark red brick, 3 upper windows, raised stone-trimmed parapet with a diamond",
+"coverage_front_side_rear_roof": "good/fair/poor/good",
+"street_front_edges_m": [
+6.9,
+6.3
+]
+},
+{
+"osm_way": 163892867,
+"name": "2634 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7087523,
+41.9293336
+],
+[
+-87.7086281,
+41.9294482
+],
+[
+-87.7085836,
+41.9294891
+],
+[
+-87.7084733,
+41.9296046
+],
+[
+-87.7084043,
+41.9295625
+],
+[
+-87.7085402,
+41.9294216
+],
+[
+-87.7086829,
+41.9292907
+],
+[
+-87.7087523,
+41.9293336
+]
+],
+"outline_xy": [
+[
+-62.3,
+-18.49
+],
+[
+-52.02,
+-5.76
+],
+[
+-48.33,
+-1.21
+],
+[
+-39.2,
+11.62
+],
+[
+-33.48,
+6.95
+],
+[
+-44.74,
+-8.71
+],
+[
+-56.56,
+-23.26
+],
+[
+-62.3,
+-18.49
+]
+],
+"edges": [
+{
+"len": 16.4,
+"bearing": 39
+},
+{
+"len": 5.9,
+"bearing": 39
+},
+{
+"len": 15.8,
+"bearing": 35
+},
+{
+"len": 7.4,
+"bearing": 129
+},
+{
+"len": 19.3,
+"bearing": 216
+},
+{
+"len": 18.7,
+"bearing": 219
+},
+{
+"len": 7.5,
+"bearing": 310
+}
+],
+"area_m2": 281.9,
+"ground_navd88_m": 182.07,
+"roof_m": {
+"p10": 4.8,
+"median": 5.1,
+"p90": 5.4,
+"max": 5.7
+},
+"height_histogram_m": {
+"5": 96,
+"6": 2
+},
+"points": 98,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "850028",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 9.9,
+"SAWYER": 55.6
+},
+"model": "grace-furniture-row",
+"include": "yes",
+"floors_seen": 1,
+"year": null,
+"architect": null,
+"materials": "dark one-story shopfront, white roof",
+"coverage_front_side_rear_roof": "fair/hidden/poor/good",
+"street_front_edges_m": [
+7.4,
+7.5
+]
+},
+{
+"osm_way": 163892883,
+"name": "2636-2656 N Milwaukee, Logan Theatre block",
+"outline_lonlat": [
+[
+-87.7090382,
+41.9299585
+],
+[
+-87.7084733,
+41.9296046
+],
+[
+-87.7085836,
+41.9294891
+],
+[
+-87.7089146,
+41.929694
+],
+[
+-87.7089368,
+41.9296721
+],
+[
+-87.7086354,
+41.929488
+],
+[
+-87.7086799,
+41.9294485
+],
+[
+-87.708743,
+41.9293912
+],
+[
+-87.7088221,
+41.9293765
+],
+[
+-87.7089408,
+41.9294499
+],
+[
+-87.7091253,
+41.929562
+],
+[
+-87.7090474,
+41.9296343
+],
+[
+-87.7091202,
+41.9296759
+],
+[
+-87.709075,
+41.9297127
+],
+[
+-87.7092072,
+41.9297941
+],
+[
+-87.7090382,
+41.9299585
+]
+],
+"outline_xy": [
+[
+-85.98,
+50.95
+],
+[
+-39.2,
+11.62
+],
+[
+-48.33,
+-1.21
+],
+[
+-75.75,
+21.56
+],
+[
+-77.58,
+19.13
+],
+[
+-52.62,
+-1.33
+],
+[
+-56.31,
+-5.72
+],
+[
+-61.53,
+-12.09
+],
+[
+-68.09,
+-13.72
+],
+[
+-77.92,
+-5.57
+],
+[
+-93.2,
+6.89
+],
+[
+-86.74,
+14.93
+],
+[
+-92.77,
+19.55
+],
+[
+-89.03,
+23.64
+],
+[
+-99.98,
+32.68
+],
+[
+-85.98,
+50.95
+]
+],
+"edges": [
+{
+"len": 61.1,
+"bearing": 130
+},
+{
+"len": 15.8,
+"bearing": 215
+},
+{
+"len": 35.6,
+"bearing": 310
+},
+{
+"len": 3.1,
+"bearing": 217
+},
+{
+"len": 32.3,
+"bearing": 129
+},
+{
+"len": 5.7,
+"bearing": 220
+},
+{
+"len": 8.2,
+"bearing": 219
+},
+{
+"len": 6.8,
+"bearing": 256
+},
+{
+"len": 12.8,
+"bearing": 310
+},
+{
+"len": 19.7,
+"bearing": 309
+},
+{
+"len": 10.3,
+"bearing": 39
+},
+{
+"len": 7.6,
+"bearing": 307
+},
+{
+"len": 5.5,
+"bearing": 42
+},
+{
+"len": 14.2,
+"bearing": 310
+},
+{
+"len": 23.0,
+"bearing": 37
+}
+],
+"area_m2": 1875.1,
+"ground_navd88_m": 182.17,
+"roof_m": {
+"p10": 3.8,
+"median": 8.2,
+"p90": 10.7,
+"max": 14.1
+},
+"height_histogram_m": {
+"0": 2,
+"1": 5,
+"2": 2,
+"3": 3,
+"4": 100,
+"5": 31,
+"6": 11,
+"7": 59,
+"8": 203,
+"9": 37,
+"10": 126,
+"11": 163,
+"12": 8,
+"13": 2,
+"14": 2
+},
+"points": 754,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "870070",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 9.2,
+"SAWYER": 19.1
+},
+"model": "logan-theatre",
+"include": "yes",
+"floors_seen": 3,
+"year": 1915,
+"architect": "Walter W. Ahlschlager",
+"materials": "red-brown brick, cream terra cotta strips, curved gable over the lobby, herringbone brick panels, marquee; tan brick sides; bowstring-truss auditorium at the back",
+"coverage_front_side_rear_roof": "good/fair/poor/good",
+"street_front_edges_m": [
+61.1,
+35.6,
+32.3,
+12.8,
+19.7,
+7.6,
+14.2
+]
+},
+{
+"osm_way": 163900041,
+"name": "alley building behind 2630 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7086189,
+41.9292615
+],
+[
+-87.7086737,
+41.9292934
+],
+[
+-87.7085959,
+41.9293629
+],
+[
+-87.7085429,
+41.9293311
+],
+[
+-87.7086189,
+41.9292615
+]
+],
+"outline_xy": [
+[
+-51.26,
+-26.5
+],
+[
+-55.79,
+-22.96
+],
+[
+-49.35,
+-15.24
+],
+[
+-44.96,
+-18.77
+],
+[
+-51.26,
+-26.5
+]
+],
+"edges": [
+{
+"len": 5.8,
+"bearing": 308
+},
+{
+"len": 10.1,
+"bearing": 40
+},
+{
+"len": 5.6,
+"bearing": 129
+},
+{
+"len": 10.0,
+"bearing": 219
+}
+],
+"area_m2": 57.0,
+"ground_navd88_m": 182.22,
+"roof_m": {
+"p10": 3.4,
+"median": 3.5,
+"p90": 3.5,
+"max": 3.5
+},
+"height_histogram_m": {
+"1": 1,
+"2": 1,
+"3": 57,
+"4": 6
+},
+"points": 65,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "250512",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 37.1,
+"SAWYER": 62.0
+},
+"model": "grace-furniture-row",
+"include": "yes, plain",
+"floors_seen": 1,
+"year": null,
+"architect": null,
+"materials": "small alley building, plain",
+"coverage_front_side_rear_roof": "none/none/poor/good",
+"street_front_edges_m": [
+5.8,
+5.6
+]
+},
+{
+"osm_way": 163892671,
+"name": "2610 N Milwaukee, CTA west entrance",
+"outline_lonlat": [
+[
+-87.7079713,
+41.9290513
+],
+[
+-87.7079974,
+41.9290673
+],
+[
+-87.7080322,
+41.9290886
+],
+[
+-87.7078902,
+41.929217
+],
+[
+-87.7078293,
+41.9291796
+],
+[
+-87.7079713,
+41.9290513
+]
+],
+"outline_xy": [
+[
+2.38,
+-49.86
+],
+[
+0.22,
+-48.09
+],
+[
+-2.67,
+-45.72
+],
+[
+9.09,
+-31.45
+],
+[
+14.14,
+-35.61
+],
+[
+2.38,
+-49.86
+]
+],
+"edges": [
+{
+"len": 2.8,
+"bearing": 309
+},
+{
+"len": 3.7,
+"bearing": 309
+},
+{
+"len": 18.5,
+"bearing": 39
+},
+{
+"len": 6.5,
+"bearing": 129
+},
+{
+"len": 18.5,
+"bearing": 220
+}
+],
+"area_m2": 120.8,
+"ground_navd88_m": 182.07,
+"roof_m": {
+"p10": 3.8,
+"median": 3.9,
+"p90": 3.9,
+"max": 3.9
+},
+"height_histogram_m": {
+"1": 1,
+"2": 3,
+"3": 2,
+"4": 149
+},
+"points": 155,
+"osm_levels": "1",
+"city_footprint": {
+"bldg_id": "251026",
+"stories": "1",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 14.0,
+"KEDZIE": 34.2
+},
+"model": "la-placita-station",
+"include": "yes",
+"floors_seen": 1,
+"year": null,
+"architect": null,
+"materials": "west entrance: glass walls, blue fascia with white band",
+"coverage_front_side_rear_roof": "good/poor/none/good",
+"street_front_edges_m": [
+3.7,
+6.5
+]
+},
+{
+"osm_way": 163892975,
+"name": "CTA bus terminal canopy",
+"outline_lonlat": [
+[
+-87.7077448,
+41.9295408
+],
+[
+-87.7077446,
+41.9295504
+],
+[
+-87.7077494,
+41.9297465
+],
+[
+-87.7077516,
+41.9298437
+],
+[
+-87.7076307,
+41.9298452
+],
+[
+-87.7076285,
+41.9297474
+],
+[
+-87.7076242,
+41.9295511
+],
+[
+-87.7076239,
+41.9295422
+],
+[
+-87.7077138,
+41.9295411
+],
+[
+-87.7077298,
+41.9295409
+],
+[
+-87.7077448,
+41.9295408
+]
+],
+"outline_xy": [
+[
+21.14,
+4.53
+],
+[
+21.15,
+5.6
+],
+[
+20.75,
+27.39
+],
+[
+20.57,
+38.2
+],
+[
+30.58,
+38.36
+],
+[
+30.77,
+27.49
+],
+[
+31.12,
+5.68
+],
+[
+31.15,
+4.69
+],
+[
+23.7,
+4.57
+],
+[
+22.38,
+4.55
+],
+[
+21.14,
+4.53
+]
+],
+"edges": [
+{
+"len": 1.1,
+"bearing": 1
+},
+{
+"len": 21.8,
+"bearing": 359
+},
+{
+"len": 10.8,
+"bearing": 359
+},
+{
+"len": 10.0,
+"bearing": 89
+},
+{
+"len": 10.9,
+"bearing": 179
+},
+{
+"len": 21.8,
+"bearing": 179
+},
+{
+"len": 1.0,
+"bearing": 179
+},
+{
+"len": 7.4,
+"bearing": 269
+},
+{
+"len": 1.3,
+"bearing": 269
+},
+{
+"len": 1.2,
+"bearing": 269
+}
+],
+"area_m2": 336.7,
+"ground_navd88_m": 182.04,
+"roof_m": {
+"p10": 4.4,
+"median": 4.5,
+"p90": 4.5,
+"max": 4.5
+},
+"height_histogram_m": {
+"1": 1,
+"2": 1,
+"3": 1,
+"4": 441,
+"5": 42
+},
+"points": 486,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "248156",
+"stories": "1",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 21.0,
+"KEDZIE": 21.1
+},
+"model": "la-placita-station",
+"include": "yes",
+"floors_seen": 1,
+"year": null,
+"architect": null,
+"materials": "flat roof, bright blue fascia, off-white soffit and posts, stained gravel top",
+"coverage_front_side_rear_roof": "good on all sides",
+"street_front_edges_m": [
+21.8,
+10.8,
+10.9,
+21.8
+]
+},
+{
+"osm_way": 1508643374,
+"name": "CTA station house under canopy",
+"outline_lonlat": [
+[
+-87.7077177,
+41.9295561
+],
+[
+-87.707655,
+41.9295569
+],
+[
+-87.7076592,
+41.9297263
+],
+[
+-87.7076771,
+41.9297259
+],
+[
+-87.7077019,
+41.9297254
+],
+[
+-87.707722,
+41.9297254
+],
+[
+-87.7077177,
+41.9295561
+]
+],
+"outline_xy": [
+[
+23.38,
+6.23
+],
+[
+28.57,
+6.32
+],
+[
+28.22,
+25.15
+],
+[
+26.74,
+25.1
+],
+[
+24.69,
+25.05
+],
+[
+23.02,
+25.05
+],
+[
+23.38,
+6.23
+]
+],
+"edges": [
+{
+"len": 5.2,
+"bearing": 89
+},
+{
+"len": 18.8,
+"bearing": 359
+},
+{
+"len": 1.5,
+"bearing": 268
+},
+{
+"len": 2.1,
+"bearing": 268
+},
+{
+"len": 1.7,
+"bearing": 270
+},
+{
+"len": 18.8,
+"bearing": 179
+}
+],
+"area_m2": 97.8,
+"ground_navd88_m": 182.06,
+"roof_m": {
+"p10": 4.5,
+"median": 4.5,
+"p90": 4.5,
+"max": 4.5
+},
+"height_histogram_m": {
+"4": 115,
+"5": 6
+},
+"points": 121,
+"osm_levels": "1",
+"city_footprint": {
+"bldg_id": "248156",
+"stories": "1",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"KEDZIE": 23.6,
+"MILWAUKEE": 23.7
+},
+"model": "la-placita-station",
+"include": "yes",
+"floors_seen": 1,
+"year": null,
+"architect": null,
+"materials": "glass and pale metal framed stair and escalator enclosure",
+"coverage_front_side_rear_roof": "good on all sides",
+"street_front_edges_m": [
+18.8,
+18.8
+]
+},
+{
+"osm_way": 1175512983,
+"name": "OSM building=yes near canopy (41.92955,-87.7079)",
+"outline_lonlat": [
+[
+-87.7079145,
+41.9295636
+],
+[
+-87.7079282,
+41.9295509
+],
+[
+-87.7078901,
+41.9295281
+],
+[
+-87.7078764,
+41.9295407
+],
+[
+-87.7079145,
+41.9295636
+]
+],
+"outline_xy": [
+[
+7.08,
+7.07
+],
+[
+5.95,
+5.66
+],
+[
+9.1,
+3.12
+],
+[
+10.24,
+4.52
+],
+[
+7.08,
+7.07
+]
+],
+"edges": [
+{
+"len": 1.8,
+"bearing": 219
+},
+{
+"len": 4.0,
+"bearing": 129
+},
+{
+"len": 1.8,
+"bearing": 39
+},
+{
+"len": 4.1,
+"bearing": 309
+}
+],
+"area_m2": 7.3,
+"ground_navd88_m": 181.99,
+"roof_m": {
+"p10": -0.0,
+"median": 0.0,
+"p90": 0.0,
+"max": 0.0
+},
+"height_histogram_m": {
+"0": 2
+},
+"points": 2,
+"osm_levels": null,
+"city_footprint": null,
+"nearest_centerline_m": {
+"MILWAUKEE": 12.3,
+"KEDZIE": 42.0
+},
+"model": "la-placita-station",
+"include": "as a bus shelter",
+"floors_seen": null,
+"year": null,
+"architect": null,
+"materials": "City bus shelter, glass and dark metal; no LiDAR return",
+"coverage_front_side_rear_roof": "fair",
+"street_front_edges_m": []
+},
+{
+"osm_way": 1110335656,
+"name": "OSM building=yes near canopy (41.92953,-87.70773)",
+"outline_lonlat": [
+[
+-87.7077448,
+41.9295408
+],
+[
+-87.7077298,
+41.9295409
+],
+[
+-87.7077138,
+41.9295411
+],
+[
+-87.7077132,
+41.9295124
+],
+[
+-87.7077283,
+41.9295122
+],
+[
+-87.7077442,
+41.929512
+],
+[
+-87.7077448,
+41.9295408
+]
+],
+"outline_xy": [
+[
+21.14,
+4.53
+],
+[
+22.38,
+4.55
+],
+[
+23.7,
+4.57
+],
+[
+23.75,
+1.38
+],
+[
+22.5,
+1.36
+],
+[
+21.18,
+1.33
+],
+[
+21.14,
+4.53
+]
+],
+"edges": [
+{
+"len": 1.2,
+"bearing": 89
+},
+{
+"len": 1.3,
+"bearing": 89
+},
+{
+"len": 3.2,
+"bearing": 179
+},
+{
+"len": 1.3,
+"bearing": 269
+},
+{
+"len": 1.3,
+"bearing": 269
+},
+{
+"len": 3.2,
+"bearing": 359
+}
+],
+"area_m2": 8.2,
+"ground_navd88_m": 182.06,
+"roof_m": {
+"p10": 3.5,
+"median": 4.2,
+"p90": 4.4,
+"max": 4.4
+},
+"height_histogram_m": {
+"4": 6
+},
+"points": 6,
+"osm_levels": null,
+"city_footprint": null,
+"nearest_centerline_m": {
+"MILWAUKEE": 18.5,
+"KEDZIE": 28.5
+},
+"model": "la-placita-station",
+"include": "yes",
+"floors_seen": 1,
+"year": null,
+"architect": null,
+"materials": "white elevator housing with ribbed roof edge at the south end",
+"coverage_front_side_rear_roof": "good on all sides",
+"street_front_edges_m": [
+3.2,
+3.2
+]
+},
+{
+"osm_way": 163892654,
+"name": "2601-2607 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7071272,
+41.9291666
+],
+[
+-87.7071254,
+41.9291451
+],
+[
+-87.7069193,
+41.9291498
+],
+[
+-87.7069182,
+41.9290973
+],
+[
+-87.7068971,
+41.9290959
+],
+[
+-87.7068839,
+41.9290863
+],
+[
+-87.7068794,
+41.9290215
+],
+[
+-87.7068978,
+41.9290093
+],
+[
+-87.7068946,
+41.9289653
+],
+[
+-87.7069391,
+41.9289244
+],
+[
+-87.7072314,
+41.9290988
+],
+[
+-87.7072328,
+41.9291547
+],
+[
+-87.7072168,
+41.9291662
+],
+[
+-87.7071272,
+41.9291666
+]
+],
+"outline_xy": [
+[
+72.28,
+-37.05
+],
+[
+72.43,
+-39.44
+],
+[
+89.5,
+-38.92
+],
+[
+89.59,
+-44.75
+],
+[
+91.34,
+-44.91
+],
+[
+92.43,
+-45.98
+],
+[
+92.81,
+-53.18
+],
+[
+91.28,
+-54.53
+],
+[
+91.55,
+-59.42
+],
+[
+87.86,
+-63.97
+],
+[
+63.65,
+-44.59
+],
+[
+63.54,
+-38.37
+],
+[
+64.86,
+-37.1
+],
+[
+72.28,
+-37.05
+]
+],
+"edges": [
+{
+"len": 2.4,
+"bearing": 176
+},
+{
+"len": 17.1,
+"bearing": 88
+},
+{
+"len": 5.8,
+"bearing": 179
+},
+{
+"len": 1.8,
+"bearing": 95
+},
+{
+"len": 1.5,
+"bearing": 134
+},
+{
+"len": 7.2,
+"bearing": 177
+},
+{
+"len": 2.0,
+"bearing": 228
+},
+{
+"len": 4.9,
+"bearing": 177
+},
+{
+"len": 5.9,
+"bearing": 219
+},
+{
+"len": 31.0,
+"bearing": 309
+},
+{
+"len": 6.2,
+"bearing": 359
+},
+{
+"len": 1.8,
+"bearing": 46
+},
+{
+"len": 7.4,
+"bearing": 90
+}
+],
+"area_m2": 463.2,
+"ground_navd88_m": 182.06,
+"roof_m": {
+"p10": 11.1,
+"median": 11.5,
+"p90": 11.7,
+"max": 13.0
+},
+"height_histogram_m": {
+"4": 9,
+"5": 4,
+"6": 4,
+"7": 2,
+"8": 3,
+"9": 3,
+"10": 5,
+"11": 347,
+"12": 327,
+"13": 2
+},
+"points": 706,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "865937",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"KEDZIE": 10.6,
+"MILWAUKEE": 11.7
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 3,
+"year": null,
+"architect": null,
+"materials": "orange-buff brick, bay windows, pale stone trim, cornice with garlands, dark shopfront",
+"coverage_front_side_rear_roof": "good/good/fair/good",
+"street_front_edges_m": [
+31.0
+]
+},
+{
+"osm_way": 163892771,
+"name": "2623-2629 N Kedzie",
+"outline_lonlat": [
+[
+-87.7071272,
+41.9291666
+],
+[
+-87.7072168,
+41.9291662
+],
+[
+-87.7072184,
+41.9291962
+],
+[
+-87.7072313,
+41.9292037
+],
+[
+-87.7072328,
+41.929218
+],
+[
+-87.7072199,
+41.9292247
+],
+[
+-87.7072196,
+41.9292289
+],
+[
+-87.7070606,
+41.9292296
+],
+[
+-87.7070622,
+41.9292568
+],
+[
+-87.707218,
+41.9292571
+],
+[
+-87.7072341,
+41.929265
+],
+[
+-87.7072345,
+41.9292822
+],
+[
+-87.7072194,
+41.9292888
+],
+[
+-87.7072208,
+41.9293205
+],
+[
+-87.7069353,
+41.9293203
+],
+[
+-87.7069335,
+41.9292906
+],
+[
+-87.7069138,
+41.9292891
+],
+[
+-87.7069122,
+41.9292598
+],
+[
+-87.706893,
+41.9292605
+],
+[
+-87.7068933,
+41.9292287
+],
+[
+-87.706911,
+41.9292283
+],
+[
+-87.7069143,
+41.9292025
+],
+[
+-87.7069323,
+41.9292024
+],
+[
+-87.7069312,
+41.9291691
+],
+[
+-87.7071272,
+41.9291666
+]
+],
+"outline_xy": [
+[
+72.28,
+-37.05
+],
+[
+64.86,
+-37.1
+],
+[
+64.73,
+-33.76
+],
+[
+63.66,
+-32.93
+],
+[
+63.54,
+-31.34
+],
+[
+64.61,
+-30.59
+],
+[
+64.63,
+-30.13
+],
+[
+77.8,
+-30.05
+],
+[
+77.67,
+-27.03
+],
+[
+64.76,
+-26.99
+],
+[
+63.43,
+-26.12
+],
+[
+63.4,
+-24.2
+],
+[
+64.65,
+-23.47
+],
+[
+64.53,
+-19.95
+],
+[
+88.18,
+-19.97
+],
+[
+88.33,
+-23.27
+],
+[
+89.96,
+-23.44
+],
+[
+90.09,
+-26.69
+],
+[
+91.68,
+-26.62
+],
+[
+91.66,
+-30.15
+],
+[
+90.19,
+-30.19
+],
+[
+89.92,
+-33.06
+],
+[
+88.43,
+-33.07
+],
+[
+88.52,
+-36.77
+],
+[
+72.28,
+-37.05
+]
+],
+"edges": [
+{
+"len": 7.4,
+"bearing": 270
+},
+{
+"len": 3.3,
+"bearing": 358
+},
+{
+"len": 1.4,
+"bearing": 308
+},
+{
+"len": 1.6,
+"bearing": 356
+},
+{
+"len": 1.3,
+"bearing": 55
+},
+{
+"len": 0.5,
+"bearing": 3
+},
+{
+"len": 13.2,
+"bearing": 90
+},
+{
+"len": 3.0,
+"bearing": 357
+},
+{
+"len": 12.9,
+"bearing": 270
+},
+{
+"len": 1.6,
+"bearing": 303
+},
+{
+"len": 1.9,
+"bearing": 359
+},
+{
+"len": 1.4,
+"bearing": 60
+},
+{
+"len": 3.5,
+"bearing": 358
+},
+{
+"len": 23.6,
+"bearing": 90
+},
+{
+"len": 3.3,
+"bearing": 177
+},
+{
+"len": 1.6,
+"bearing": 96
+},
+{
+"len": 3.3,
+"bearing": 178
+},
+{
+"len": 1.6,
+"bearing": 87
+},
+{
+"len": 3.5,
+"bearing": 180
+},
+{
+"len": 1.5,
+"bearing": 268
+},
+{
+"len": 2.9,
+"bearing": 185
+},
+{
+"len": 1.5,
+"bearing": 270
+},
+{
+"len": 3.7,
+"bearing": 179
+},
+{
+"len": 16.2,
+"bearing": 269
+}
+],
+"area_m2": 390.5,
+"ground_navd88_m": 182.01,
+"roof_m": {
+"p10": 11.1,
+"median": 11.4,
+"p90": 11.8,
+"max": 11.9
+},
+"height_histogram_m": {
+"2": 1,
+"11": 319,
+"12": 218
+},
+"points": 538,
+"osm_levels": null,
+"city_footprint": null,
+"nearest_centerline_m": {
+"KEDZIE": 10.7,
+"MILWAUKEE": 18.1
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 3,
+"year": null,
+"architect": null,
+"materials": "orange-buff brick, two bay-window wings around a narrow court; tan side wall",
+"coverage_front_side_rear_roof": "good/good/fair/good",
+"street_front_edges_m": [
+3.3,
+3.5,
+3.3,
+3.3,
+3.5,
+3.7
+]
+},
+{
+"osm_way": 163892840,
+"name": "2631 N Kedzie",
+"outline_lonlat": [
+[
+-87.7072367,
+41.9293647
+],
+[
+-87.7072502,
+41.9293733
+],
+[
+-87.7072512,
+41.9293919
+],
+[
+-87.7072376,
+41.9293994
+],
+[
+-87.7072383,
+41.929428
+],
+[
+-87.7070351,
+41.929428
+],
+[
+-87.7070353,
+41.9293663
+],
+[
+-87.7072367,
+41.9293647
+]
+],
+"outline_xy": [
+[
+63.22,
+-15.04
+],
+[
+62.1,
+-14.08
+],
+[
+62.01,
+-12.01
+],
+[
+63.14,
+-11.18
+],
+[
+63.08,
+-8.0
+],
+[
+79.91,
+-8.0
+],
+[
+79.89,
+-14.86
+],
+[
+63.22,
+-15.04
+]
+],
+"edges": [
+{
+"len": 1.5,
+"bearing": 311
+},
+{
+"len": 2.1,
+"bearing": 358
+},
+{
+"len": 1.4,
+"bearing": 53
+},
+{
+"len": 3.2,
+"bearing": 359
+},
+{
+"len": 16.8,
+"bearing": 90
+},
+{
+"len": 6.9,
+"bearing": 180
+},
+{
+"len": 16.7,
+"bearing": 269
+}
+],
+"area_m2": 119.7,
+"ground_navd88_m": 181.94,
+"roof_m": {
+"p10": 7.6,
+"median": 7.9,
+"p90": 8.2,
+"max": 8.9
+},
+"height_histogram_m": {
+"4": 1,
+"7": 1,
+"8": 144,
+"9": 4
+},
+"points": 150,
+"osm_levels": "2",
+"city_footprint": {
+"bldg_id": "250359",
+"stories": "2",
+"year_built": "1896"
+},
+"nearest_centerline_m": {
+"KEDZIE": 9.5,
+"MILWAUKEE": 33.7
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 2,
+"year": 1896,
+"architect": null,
+"materials": "tan and pink-buff brick, corner bay window, dark shopfront; tan side wall (mural on it)",
+"coverage_front_side_rear_roof": "good/good/poor/good",
+"street_front_edges_m": [
+3.2,
+6.9
+]
+},
+{
+"osm_way": 163892874,
+"name": "2635 N Kedzie",
+"outline_lonlat": [
+[
+-87.7071051,
+41.9294605
+],
+[
+-87.707129,
+41.9294606
+],
+[
+-87.7071417,
+41.9294716
+],
+[
+-87.707195,
+41.9294706
+],
+[
+-87.7072115,
+41.9294789
+],
+[
+-87.7072131,
+41.929505
+],
+[
+-87.7071983,
+41.9295131
+],
+[
+-87.7071999,
+41.9295351
+],
+[
+-87.7071484,
+41.9295355
+],
+[
+-87.7070106,
+41.9295368
+],
+[
+-87.7070094,
+41.9294709
+],
+[
+-87.707094,
+41.9294714
+],
+[
+-87.7071051,
+41.9294605
+]
+],
+"outline_xy": [
+[
+74.11,
+-4.39
+],
+[
+72.13,
+-4.38
+],
+[
+71.08,
+-3.16
+],
+[
+66.67,
+-3.27
+],
+[
+65.3,
+-2.34
+],
+[
+65.17,
+0.56
+],
+[
+66.4,
+1.46
+],
+[
+66.26,
+3.9
+],
+[
+70.53,
+3.95
+],
+[
+81.94,
+4.09
+],
+[
+82.04,
+-3.23
+],
+[
+75.03,
+-3.18
+],
+[
+74.11,
+-4.39
+]
+],
+"edges": [
+{
+"len": 2.0,
+"bearing": 270
+},
+{
+"len": 1.6,
+"bearing": 319
+},
+{
+"len": 4.4,
+"bearing": 269
+},
+{
+"len": 1.6,
+"bearing": 304
+},
+{
+"len": 2.9,
+"bearing": 357
+},
+{
+"len": 1.5,
+"bearing": 54
+},
+{
+"len": 2.4,
+"bearing": 357
+},
+{
+"len": 4.3,
+"bearing": 89
+},
+{
+"len": 11.4,
+"bearing": 89
+},
+{
+"len": 7.3,
+"bearing": 179
+},
+{
+"len": 7.0,
+"bearing": 270
+},
+{
+"len": 1.5,
+"bearing": 217
+}
+],
+"area_m2": 120.2,
+"ground_navd88_m": 181.8,
+"roof_m": {
+"p10": 8.4,
+"median": 8.6,
+"p90": 8.8,
+"max": 8.9
+},
+"height_histogram_m": {
+"8": 57,
+"9": 106
+},
+"points": 163,
+"osm_levels": "2",
+"city_footprint": {
+"bldg_id": "250048",
+"stories": "2",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"KEDZIE": 12.8,
+"MILWAUKEE": 44.7
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 2,
+"year": null,
+"architect": null,
+"materials": "orange-buff brick, full-height angled bay, dark red cornice, front steps",
+"coverage_front_side_rear_roof": "good/fair/poor/good",
+"street_front_edges_m": [
+7.3
+]
+},
+{
+"osm_way": 163892903,
+"name": "2639 N Kedzie",
+"outline_lonlat": [
+[
+-87.7072423,
+41.9295366
+],
+[
+-87.7072451,
+41.9296143
+],
+[
+-87.706856,
+41.9296152
+],
+[
+-87.7068548,
+41.929548
+],
+[
+-87.7071488,
+41.9295482
+],
+[
+-87.7071484,
+41.9295355
+],
+[
+-87.7071999,
+41.9295351
+],
+[
+-87.7072423,
+41.9295366
+]
+],
+"outline_xy": [
+[
+62.75,
+4.07
+],
+[
+62.52,
+12.7
+],
+[
+94.74,
+12.8
+],
+[
+94.84,
+5.33
+],
+[
+70.5,
+5.36
+],
+[
+70.53,
+3.95
+],
+[
+66.26,
+3.9
+],
+[
+62.75,
+4.07
+]
+],
+"edges": [
+{
+"len": 8.6,
+"bearing": 358
+},
+{
+"len": 32.2,
+"bearing": 90
+},
+{
+"len": 7.5,
+"bearing": 179
+},
+{
+"len": 24.3,
+"bearing": 270
+},
+{
+"len": 1.4,
+"bearing": 179
+},
+{
+"len": 4.3,
+"bearing": 269
+},
+{
+"len": 3.5,
+"bearing": 273
+}
+],
+"area_m2": 249.2,
+"ground_navd88_m": 181.96,
+"roof_m": {
+"p10": 3.4,
+"median": 7.1,
+"p90": 7.7,
+"max": 8.0
+},
+"height_histogram_m": {
+"3": 65,
+"4": 74,
+"5": 6,
+"6": 5,
+"7": 114,
+"8": 79
+},
+"points": 343,
+"osm_levels": "2",
+"city_footprint": {
+"bldg_id": "249811",
+"stories": "2",
+"year_built": "1905"
+},
+"nearest_centerline_m": {
+"KEDZIE": 10.4,
+"MILWAUKEE": 47.8
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 2,
+"year": 1905,
+"architect": null,
+"materials": "refaced front: dark gray brick, pale stone bands, tan panels",
+"coverage_front_side_rear_roof": "good/fair/poor/good",
+"street_front_edges_m": [
+8.6,
+7.5
+]
+},
+{
+"osm_way": 163892923,
+"name": "2641 N Kedzie",
+"outline_lonlat": [
+[
+-87.7071447,
+41.9296237
+],
+[
+-87.7071442,
+41.9296371
+],
+[
+-87.7072456,
+41.9296358
+],
+[
+-87.7072472,
+41.9297066
+],
+[
+-87.7071853,
+41.9297069
+],
+[
+-87.7071605,
+41.9297071
+],
+[
+-87.7071299,
+41.9297073
+],
+[
+-87.7071216,
+41.9296989
+],
+[
+-87.7070026,
+41.929701
+],
+[
+-87.7070021,
+41.9296384
+],
+[
+-87.70709,
+41.9296377
+],
+[
+-87.7070892,
+41.9296248
+],
+[
+-87.7071447,
+41.9296237
+]
+],
+"outline_xy": [
+[
+70.83,
+13.75
+],
+[
+70.88,
+15.24
+],
+[
+62.48,
+15.09
+],
+[
+62.35,
+22.96
+],
+[
+67.47,
+22.99
+],
+[
+69.53,
+23.02
+],
+[
+72.06,
+23.04
+],
+[
+72.75,
+22.1
+],
+[
+82.6,
+22.34
+],
+[
+82.64,
+15.38
+],
+[
+75.36,
+15.3
+],
+[
+75.43,
+13.87
+],
+[
+70.83,
+13.75
+]
+],
+"edges": [
+{
+"len": 1.5,
+"bearing": 2
+},
+{
+"len": 8.4,
+"bearing": 269
+},
+{
+"len": 7.9,
+"bearing": 359
+},
+{
+"len": 5.1,
+"bearing": 90
+},
+{
+"len": 2.1,
+"bearing": 89
+},
+{
+"len": 2.5,
+"bearing": 89
+},
+{
+"len": 1.2,
+"bearing": 144
+},
+{
+"len": 9.9,
+"bearing": 89
+},
+{
+"len": 7.0,
+"bearing": 180
+},
+{
+"len": 7.3,
+"bearing": 269
+},
+{
+"len": 1.4,
+"bearing": 177
+},
+{
+"len": 4.6,
+"bearing": 268
+}
+],
+"area_m2": 155.2,
+"ground_navd88_m": 181.98,
+"roof_m": {
+"p10": 7.3,
+"median": 7.6,
+"p90": 8.0,
+"max": 8.6
+},
+"height_histogram_m": {
+"2": 1,
+"4": 1,
+"7": 64,
+"8": 143,
+"9": 1
+},
+"points": 210,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "249481",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"KEDZIE": 10.2,
+"SCHUBERT": 54.8
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 2,
+"year": null,
+"architect": null,
+"materials": "yellow-tan brick, curved parapet, black shopfront",
+"coverage_front_side_rear_roof": "good/fair/poor/good",
+"street_front_edges_m": [
+7.9,
+7.0
+]
+},
+{
+"osm_way": 163892952,
+"name": "2645 N Kedzie",
+"outline_lonlat": [
+[
+-87.7071605,
+41.9297071
+],
+[
+-87.7071853,
+41.9297069
+],
+[
+-87.7071989,
+41.9297183
+],
+[
+-87.7072475,
+41.9297184
+],
+[
+-87.7072491,
+41.9297901
+],
+[
+-87.7071707,
+41.9297913
+],
+[
+-87.7071648,
+41.9297853
+],
+[
+-87.7070511,
+41.9297875
+],
+[
+-87.7070514,
+41.9297584
+],
+[
+-87.7069618,
+41.9297563
+],
+[
+-87.7069595,
+41.9297203
+],
+[
+-87.7071456,
+41.9297197
+],
+[
+-87.7071605,
+41.9297071
+]
+],
+"outline_xy": [
+[
+69.53,
+23.02
+],
+[
+67.47,
+22.99
+],
+[
+66.35,
+24.26
+],
+[
+62.32,
+24.27
+],
+[
+62.19,
+32.24
+],
+[
+68.68,
+32.37
+],
+[
+69.17,
+31.71
+],
+[
+78.59,
+31.95
+],
+[
+78.56,
+28.72
+],
+[
+85.98,
+28.48
+],
+[
+86.17,
+24.48
+],
+[
+70.76,
+24.42
+],
+[
+69.53,
+23.02
+]
+],
+"edges": [
+{
+"len": 2.1,
+"bearing": 269
+},
+{
+"len": 1.7,
+"bearing": 318
+},
+{
+"len": 4.0,
+"bearing": 270
+},
+{
+"len": 8.0,
+"bearing": 359
+},
+{
+"len": 6.5,
+"bearing": 89
+},
+{
+"len": 0.8,
+"bearing": 144
+},
+{
+"len": 9.4,
+"bearing": 89
+},
+{
+"len": 3.2,
+"bearing": 180
+},
+{
+"len": 7.4,
+"bearing": 92
+},
+{
+"len": 4.0,
+"bearing": 177
+},
+{
+"len": 15.4,
+"bearing": 270
+},
+{
+"len": 1.9,
+"bearing": 221
+}
+],
+"area_m2": 160.3,
+"ground_navd88_m": 182.07,
+"roof_m": {
+"p10": 3.9,
+"median": 7.5,
+"p90": 7.8,
+"max": 9.2
+},
+"height_histogram_m": {
+"3": 11,
+"4": 16,
+"5": 4,
+"6": 1,
+"7": 81,
+"8": 93,
+"9": 3
+},
+"points": 209,
+"osm_levels": "2",
+"city_footprint": {
+"bldg_id": "249157",
+"stories": "2",
+"year_built": "1901"
+},
+"nearest_centerline_m": {
+"KEDZIE": 10.0,
+"SCHUBERT": 45.5
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 2,
+"year": 1901,
+"architect": null,
+"materials": "orange-red brick, stepped gable with a round medallion, pale quoins",
+"coverage_front_side_rear_roof": "good/hidden/poor/good",
+"street_front_edges_m": [
+8.0,
+3.2,
+4.0
+]
+},
+{
+"osm_way": 163892970,
+"name": "2647-2651 N Kedzie",
+"outline_lonlat": [
+[
+-87.7072491,
+41.9297901
+],
+[
+-87.7072528,
+41.9299544
+],
+[
+-87.7071457,
+41.9299543
+],
+[
+-87.7071449,
+41.9299412
+],
+[
+-87.7069143,
+41.9299407
+],
+[
+-87.7069138,
+41.9299548
+],
+[
+-87.7067879,
+41.9299568
+],
+[
+-87.7067853,
+41.9297929
+],
+[
+-87.7068716,
+41.9297943
+],
+[
+-87.7068715,
+41.9298087
+],
+[
+-87.7071372,
+41.9298054
+],
+[
+-87.7071359,
+41.9297921
+],
+[
+-87.7071707,
+41.9297913
+],
+[
+-87.7072491,
+41.9297901
+]
+],
+"outline_xy": [
+[
+62.19,
+32.24
+],
+[
+61.88,
+50.5
+],
+[
+70.75,
+50.49
+],
+[
+70.82,
+49.03
+],
+[
+89.92,
+48.98
+],
+[
+89.96,
+50.54
+],
+[
+100.38,
+50.77
+],
+[
+100.6,
+32.55
+],
+[
+93.45,
+32.71
+],
+[
+93.46,
+34.31
+],
+[
+71.46,
+33.94
+],
+[
+71.56,
+32.46
+],
+[
+68.68,
+32.37
+],
+[
+62.19,
+32.24
+]
+],
+"edges": [
+{
+"len": 18.3,
+"bearing": 359
+},
+{
+"len": 8.9,
+"bearing": 90
+},
+{
+"len": 1.5,
+"bearing": 177
+},
+{
+"len": 19.1,
+"bearing": 90
+},
+{
+"len": 1.6,
+"bearing": 2
+},
+{
+"len": 10.4,
+"bearing": 89
+},
+{
+"len": 18.2,
+"bearing": 179
+},
+{
+"len": 7.1,
+"bearing": 271
+},
+{
+"len": 1.6,
+"bearing": 0
+},
+{
+"len": 22.0,
+"bearing": 269
+},
+{
+"len": 1.5,
+"bearing": 176
+},
+{
+"len": 2.9,
+"bearing": 268
+},
+{
+"len": 6.5,
+"bearing": 269
+}
+],
+"area_m2": 630.1,
+"ground_navd88_m": 181.98,
+"roof_m": {
+"p10": 12.7,
+"median": 12.8,
+"p90": 13.1,
+"max": 17.4
+},
+"height_histogram_m": {
+"8": 1,
+"12": 1,
+"13": 913,
+"14": 20,
+"15": 6,
+"16": 20,
+"17": 4
+},
+"points": 965,
+"osm_levels": "4",
+"city_footprint": {
+"bldg_id": "248576",
+"stories": "4",
+"year_built": "1929"
+},
+"nearest_centerline_m": {
+"KEDZIE": 10.0,
+"SCHUBERT": 27.3
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 4,
+"year": 1929,
+"architect": null,
+"materials": "tan brick with cream terra cotta strips and battlement parapet, 2 shops and a center door",
+"coverage_front_side_rear_roof": "good/fair/fair/good",
+"street_front_edges_m": [
+18.3,
+18.2
+]
+},
+{
+"osm_way": 163893009,
+"name": "2653 N Kedzie",
+"outline_lonlat": [
+[
+-87.7069609,
+41.929967
+],
+[
+-87.7072531,
+41.9299679
+],
+[
+-87.7072547,
+41.9300367
+],
+[
+-87.7071473,
+41.9300388
+],
+[
+-87.7071361,
+41.9300281
+],
+[
+-87.7069625,
+41.9300287
+],
+[
+-87.7069609,
+41.929967
+]
+],
+"outline_xy": [
+[
+86.06,
+51.9
+],
+[
+61.86,
+52.0
+],
+[
+61.72,
+59.64
+],
+[
+70.62,
+59.88
+],
+[
+71.55,
+58.69
+],
+[
+85.92,
+58.76
+],
+[
+86.06,
+51.9
+]
+],
+"edges": [
+{
+"len": 24.2,
+"bearing": 270
+},
+{
+"len": 7.6,
+"bearing": 359
+},
+{
+"len": 8.9,
+"bearing": 88
+},
+{
+"len": 1.5,
+"bearing": 142
+},
+{
+"len": 14.4,
+"bearing": 90
+},
+{
+"len": 6.9,
+"bearing": 179
+}
+],
+"area_m2": 173.6,
+"ground_navd88_m": 181.87,
+"roof_m": {
+"p10": 7.2,
+"median": 7.8,
+"p90": 8.1,
+"max": 8.5
+},
+"height_histogram_m": {
+"7": 56,
+"8": 181,
+"9": 1
+},
+"points": 238,
+"osm_levels": "2",
+"city_footprint": {
+"bldg_id": "248297",
+"stories": "2",
+"year_built": "1905"
+},
+"nearest_centerline_m": {
+"KEDZIE": 10.0,
+"SCHUBERT": 18.0
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 2,
+"year": 1905,
+"architect": null,
+"materials": "red brick, 2 upper windows, wide shop window",
+"coverage_front_side_rear_roof": "good/fair/poor/good",
+"street_front_edges_m": [
+7.6,
+6.9
+]
+},
+{
+"osm_way": 163893027,
+"name": "2657 N Kedzie",
+"outline_lonlat": [
+[
+-87.7072547,
+41.9300367
+],
+[
+-87.7072566,
+41.9301196
+],
+[
+-87.7069977,
+41.9301196
+],
+[
+-87.7070002,
+41.9300404
+],
+[
+-87.7070953,
+41.9300402
+],
+[
+-87.707096,
+41.9300482
+],
+[
+-87.7071206,
+41.9300477
+],
+[
+-87.7071208,
+41.9300396
+],
+[
+-87.7071473,
+41.9300388
+],
+[
+-87.7072547,
+41.9300367
+]
+],
+"outline_xy": [
+[
+61.72,
+59.64
+],
+[
+61.57,
+68.86
+],
+[
+83.01,
+68.86
+],
+[
+82.8,
+60.06
+],
+[
+74.93,
+60.03
+],
+[
+74.87,
+60.92
+],
+[
+72.83,
+60.87
+],
+[
+72.81,
+59.97
+],
+[
+70.62,
+59.88
+],
+[
+61.72,
+59.64
+]
+],
+"edges": [
+{
+"len": 9.2,
+"bearing": 359
+},
+{
+"len": 21.4,
+"bearing": 90
+},
+{
+"len": 8.8,
+"bearing": 181
+},
+{
+"len": 7.9,
+"bearing": 270
+},
+{
+"len": 0.9,
+"bearing": 356
+},
+{
+"len": 2.0,
+"bearing": 268
+},
+{
+"len": 0.9,
+"bearing": 181
+},
+{
+"len": 2.2,
+"bearing": 268
+},
+{
+"len": 8.9,
+"bearing": 268
+}
+],
+"area_m2": 188.4,
+"ground_navd88_m": 181.84,
+"roof_m": {
+"p10": 7.6,
+"median": 7.7,
+"p90": 9.6,
+"max": 11.3
+},
+"height_histogram_m": {
+"4": 1,
+"7": 2,
+"8": 216,
+"9": 15,
+"10": 13,
+"11": 13
+},
+"points": 260,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "248070",
+"stories": "0",
+"year_built": "0"
+},
+"nearest_centerline_m": {
+"SCHUBERT": 8.9,
+"KEDZIE": 10.0
+},
+"model": "la-placita-buildings",
+"include": "yes",
+"floors_seen": 2,
+"year": null,
+"architect": null,
+"materials": "white-painted brick above dark gray-blue, striped awnings; busy roof",
+"coverage_front_side_rear_roof": "good/good/poor/good",
+"street_front_edges_m": [
+9.2,
+8.8
+]
+},
+{
+"osm_way": 163893057,
+"name": "2701 N Kedzie",
+"outline_lonlat": [
+[
+-87.7072311,
+41.9303662
+],
+[
+-87.706943,
+41.9303668
+],
+[
+-87.7069436,
+41.9303059
+],
+[
+-87.7072288,
+41.9303063
+],
+[
+-87.7072311,
+41.9303662
+]
+],
+"outline_xy": [
+[
+63.68,
+96.26
+],
+[
+87.54,
+96.33
+],
+[
+87.49,
+89.56
+],
+[
+63.87,
+89.61
+],
+[
+63.68,
+96.26
+]
+],
+"edges": [
+{
+"len": 23.9,
+"bearing": 90
+},
+{
+"len": 6.8,
+"bearing": 180
+},
+{
+"len": 23.6,
+"bearing": 270
+},
+{
+"len": 6.7,
+"bearing": 358
+}
+],
+"area_m2": 159.4,
+"ground_navd88_m": 181.71,
+"roof_m": {
+"p10": 5.0,
+"median": 8.4,
+"p90": 9.0,
+"max": 12.0
+},
+"height_histogram_m": {
+"0": 10,
+"1": 2,
+"2": 1,
+"3": 3,
+"4": 1,
+"5": 8,
+"6": 2,
+"7": 3,
+"8": 160,
+"9": 35,
+"10": 5,
+"11": 2,
+"12": 2
+},
+"points": 234,
+"osm_levels": null,
+"city_footprint": {
+"bldg_id": "849803",
+"stories": "0",
+"year_built": "2006"
+},
+"nearest_centerline_m": {
+"SCHUBERT": 11.5,
+"EMMETT": 14.3
+},
+"model": "none",
+"include": "doubtful, leave out",
+"floors_seen": 2,
+"year": 2006,
+"architect": null,
+"materials": "white walls, black windows; across Schubert Ave",
+"coverage_front_side_rear_roof": "good/good/none/good",
+"street_front_edges_m": [
+6.8,
+6.7
+]
+},
+{
+"osm_way": 163892908,
+"name": "2639-2641 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7084521,
+41.9298287
+],
+[
+-87.7083208,
+41.9299495
+],
+[
+-87.7083091,
+41.9299418
+],
+[
+-87.7081534,
+41.9300836
+],
+[
+-87.7080329,
+41.930016
+],
+[
+-87.7083147,
+41.9297456
+],
+[
+-87.7084521,
+41.9298287
+]
+],
+"outline_xy": [
+[
+-37.44,
+36.53
+],
+[
+-26.57,
+49.95
+],
+[
+-25.6,
+49.1
+],
+[
+-12.7,
+64.86
+],
+[
+-2.72,
+57.34
+],
+[
+-26.06,
+27.29
+],
+[
+-37.44,
+36.53
+]
+],
+"edges": [
+{
+"len": 17.3,
+"bearing": 39
+},
+{
+"len": 1.3,
+"bearing": 131
+},
+{
+"len": 20.4,
+"bearing": 39
+},
+{
+"len": 12.5,
+"bearing": 127
+},
+{
+"len": 38.0,
+"bearing": 218
+},
+{
+"len": 14.7,
+"bearing": 309
+}
+],
+"area_m2": 511.9,
+"ground_navd88_m": 182.11,
+"roof_m": {
+"p10": 5.3,
+"median": 7.1,
+"p90": 7.7,
+"max": 9.4
+},
+"height_histogram_m": {
+"1": 1,
+"5": 32,
+"6": 46,
+"7": 64,
+"8": 53,
+"9": 1
+},
+"points": 197,
+"osm_levels": "2",
+"city_footprint": {
+"bldg_id": "850018",
+"stories": "2",
+"year_built": "1915"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 10.5,
+"EMMETT": 53.7
+},
+"model": "none",
+"include": "doubtful, user decides",
+"floors_seen": 2,
+"year": 1915,
+"architect": null,
+"materials": "tan brick corner building and a barrel-roofed one with a mural; across the new Kedzie Ave from the station",
+"coverage_front_side_rear_roof": "good/good/fair/good",
+"street_front_edges_m": [
+12.5,
+14.7
+]
+},
+{
+"osm_way": 163892942,
+"name": "2643-2651 N Milwaukee",
+"outline_lonlat": [
+[
+-87.7087392,
+41.930002
+],
+[
+-87.708573,
+41.9301589
+],
+[
+-87.7085661,
+41.9301545
+],
+[
+-87.7085365,
+41.9301804
+],
+[
+-87.708478,
+41.9301444
+],
+[
+-87.7085188,
+41.9301062
+],
+[
+-87.7084951,
+41.930091
+],
+[
+-87.7083616,
+41.9302124
+],
+[
+-87.7082447,
+41.9301404
+],
+[
+-87.7083782,
+41.930019
+],
+[
+-87.7083526,
+41.9300037
+],
+[
+-87.70831,
+41.9300419
+],
+[
+-87.708257,
+41.9300087
+],
+[
+-87.7083219,
+41.9299501
+],
+[
+-87.7083208,
+41.9299495
+],
+[
+-87.7084521,
+41.9298287
+],
+[
+-87.7087392,
+41.930002
+]
+],
+"outline_xy": [
+[
+-61.22,
+55.79
+],
+[
+-47.45,
+73.22
+],
+[
+-46.88,
+72.74
+],
+[
+-44.43,
+75.61
+],
+[
+-39.59,
+71.61
+],
+[
+-42.97,
+67.37
+],
+[
+-41.0,
+65.68
+],
+[
+-29.95,
+79.17
+],
+[
+-20.27,
+71.17
+],
+[
+-31.32,
+57.68
+],
+[
+-29.2,
+55.98
+],
+[
+-25.67,
+60.22
+],
+[
+-21.28,
+56.53
+],
+[
+-26.66,
+50.02
+],
+[
+-26.57,
+49.95
+],
+[
+-37.44,
+36.53
+],
+[
+-61.22,
+55.79
+]
+],
+"edges": [
+{
+"len": 22.2,
+"bearing": 38
+},
+{
+"len": 0.8,
+"bearing": 131
+},
+{
+"len": 3.8,
+"bearing": 40
+},
+{
+"len": 6.3,
+"bearing": 130
+},
+{
+"len": 5.4,
+"bearing": 219
+},
+{
+"len": 2.6,
+"bearing": 131
+},
+{
+"len": 17.4,
+"bearing": 39
+},
+{
+"len": 12.6,
+"bearing": 130
+},
+{
+"len": 17.4,
+"bearing": 219
+},
+{
+"len": 2.7,
+"bearing": 129
+},
+{
+"len": 5.5,
+"bearing": 40
+},
+{
+"len": 5.7,
+"bearing": 130
+},
+{
+"len": 8.4,
+"bearing": 220
+},
+{
+"len": 0.1,
+"bearing": 126
+},
+{
+"len": 17.3,
+"bearing": 219
+},
+{
+"len": 30.6,
+"bearing": 309
+}
+],
+"area_m2": 912.2,
+"ground_navd88_m": 182.07,
+"roof_m": {
+"p10": 3.9,
+"median": 7.6,
+"p90": 7.8,
+"max": 8.5
+},
+"height_histogram_m": {
+"3": 2,
+"4": 90,
+"5": 46,
+"6": 5,
+"7": 7,
+"8": 206
+},
+"points": 356,
+"osm_levels": "2",
+"city_footprint": {
+"bldg_id": "850020",
+"stories": "2",
+"year_built": "1900"
+},
+"nearest_centerline_m": {
+"MILWAUKEE": 10.2,
+"EMMETT": 53.5
+},
+"model": "none",
+"include": "leave out",
+"floors_seen": 2,
+"year": 1900,
+"architect": null,
+"materials": "north side of Milwaukee Ave",
+"coverage_front_side_rear_roof": "fair",
+"street_front_edges_m": [
+6.3,
+12.6,
+5.7,
+30.6
+]
+}
+],
+"city_centerlines_lonlat": [
+{
+"street": "SCHUBERT",
+"coords": [
+[
+[
+-87.7061467630141,
+41.930208921554474
+],
+[
+-87.70641626241614,
+41.93020680471957
+],
+[
+-87.7066887517625,
+41.930204011202406
+],
+[
+-87.70675591387659,
+41.930203533057266
+],
+[
+-87.7073083207284,
+41.930199597044634
+],
+[
+-87.7073805682252,
+41.93024445394698
+]
+]
+]
+},
+{
+"street": "MILWAUKEE",
+"coords": [
+[
+[
+-87.70829591061691,
+41.929611395382075
+],
+[
+-87.7084492992201,
+41.92970512884836
+],
+[
+-87.7086946779036,
+41.92985544766878
+],
+[
+-87.70886140739013,
+41.929957506960896
+],
+[
+-87.70903679485997,
+41.930064881721066
+],
+[
+-87.70923475925412,
+41.93018610005077
+],
+[
+-87.70936971022111,
+41.93026841927389
+]
+]
+]
+},
+{
+"street": "MILWAUKEE",
+"coords": [
+[
+[
+-87.70936971022111,
+41.93026841927389
+],
+[
+-87.70961666414036,
+41.93041905285149
+]
+]
+]
+},
+{
+"street": "SAWYER",
+"coords": [
+[
+[
+-87.70961666414036,
+41.93041905285149
+],
+[
+-87.70933943853017,
+41.93067088730185
+],
+[
+-87.70922684312829,
+41.930774094815476
+],
+[
+-87.70921187858816,
+41.93078781143128
+],
+[
+-87.7090392915886,
+41.930947026072104
+],
+[
+-87.70894037430571,
+41.93103603221676
+],
+[
+-87.70884249322567,
+41.931125214052145
+]
+]
+]
+},
+{
+"street": "EMMETT",
+"coords": [
+[
+[
+-87.7073805682252,
+41.93024445394698
+],
+[
+-87.70749884954228,
+41.93031789117093
+],
+[
+-87.70752507777686,
+41.93033417565224
+],
+[
+-87.70786003167085,
+41.930528069011565
+],
+[
+-87.70807199037961,
+41.930657488470295
+],
+[
+-87.70823039560467,
+41.93075401461326
+],
+[
+-87.70838756365642,
+41.930849326618954
+],
+[
+-87.7085061527128,
+41.9309212117937
+],
+[
+-87.70884249322567,
+41.931125214052145
+]
+]
+]
+},
+{
+"street": "SAWYER",
+"coords": [
+[
+[
+-87.70939340639049,
+41.92834742871105
+],
+[
+-87.70939786363387,
+41.928484359843345
+],
+[
+-87.70940689050488,
+41.928738359460766
+],
+[
+-87.7094120195742,
+41.928905949693636
+],
+[
+-87.70941241687704,
+41.92892020014154
+],
+[
+-87.7094171667815,
+41.92909049932813
+],
+[
+-87.70942458162769,
+41.92935535728719
+],
+[
+-87.70942754785989,
+41.92945240918175
+],
+[
+-87.70942797488632,
+41.92946723031401
+],
+[
+-87.70943341729183,
+41.92963657853119
+],
+[
+-87.70943417817466,
+41.92966032020614
+],
+[
+-87.70943869217993,
+41.9298004922689
+],
+[
+-87.70944299106374,
+41.92994011431436
+],
+[
+-87.70944587961131,
+41.9300359031591
+],
+[
+-87.70944632745689,
+41.93007668503776
+],
+[
+-87.70936971022111,
+41.93026841927389
+]
+]
+]
+},
+{
+"street": "KEDZIE",
+"coords": [
+[
+[
+-87.70789454818895,
+41.92836512383827
+],
+[
+-87.70789516387464,
+41.928368720479995
+],
+[
+-87.70787445968456,
+41.92841160970378
+],
+[
+-87.70781177193867,
+41.928501333393044
+],
+[
+-87.70772367007233,
+41.928611967330625
+],
+[
+-87.70764579005352,
+41.9287294348607
+]
+]
+]
+},
+{
+"street": "LOGAN",
+"coords": [
+[
+[
+-87.7068844080025,
+41.928748802733125
+],
+[
+-87.70738696761737,
+41.92874835887904
+],
+[
+-87.70764579005352,
+41.9287294348607
+]
+]
+]
+},
+{
+"street": "KEDZIE",
+"coords": [
+[
+[
+-87.70764579005352,
+41.9287294348607
+],
+[
+-87.70758409886804,
+41.92882248463664
+],
+[
+-87.70754391094906,
+41.928881074346286
+],
+[
+-87.70754328366218,
+41.92888332860105
+],
+[
+-87.70751848452805,
+41.92892095122489
+],
+[
+-87.70751327124434,
+41.92897355895841
+],
+[
+-87.7074894679997,
+41.92900501112606
+],
+[
+-87.7073584450881,
+41.92904203135152
+]
+]
+]
+},
+{
+"street": "MILWAUKEE",
+"coords": [
+[
+[
+-87.7068844080025,
+41.928748802733125
+],
+[
+-87.70712502056861,
+41.92889124933983
+],
+[
+-87.7073584450881,
+41.92904203135152
+]
+]
+]
+},
+{
+"street": "MILWAUKEE",
+"coords": [
+[
+[
+-87.7073584450881,
+41.92904203135152
+],
+[
+-87.70753137047306,
+41.92915373279458
+],
+[
+-87.70788526265535,
+41.929382328510165
+],
+[
+-87.707987417197,
+41.92944457481053
+],
+[
+-87.70823135274019,
+41.92957194532464
+],
+[
+-87.70829591061691,
+41.929611395382075
+]
+]
+]
+},
+{
+"street": "KEDZIE",
+"coords": [
+[
+[
+-87.7073584450881,
+41.92904203135152
+],
+[
+-87.70736424580775,
+41.92932970928841
+],
+[
+-87.70736485562061,
+41.92935995341661
+],
+[
+-87.70736675582174,
+41.92944119281642
+],
+[
+-87.70736663337644,
+41.929445034062915
+],
+[
+-87.70737134439538,
+41.92961717749264
+],
+[
+-87.70737002438807,
+41.929789781998274
+],
+[
+-87.7073805682252,
+41.93024445394698
+]
+]
+]
+},
+{
+"street": "TROY",
+"coords": [
+[
+[
+-87.70610938079787,
+41.928783537159994
+],
+[
+-87.70611859069955,
+41.92919387756726
+],
+[
+-87.70612209637123,
+41.92934286611173
+],
+[
+-87.70612398765316,
+41.92942324187415
+],
+[
+-87.70612425086392,
+41.92943441230467
+],
+[
+-87.70613244183494,
+41.92974946654123
+],
+[
+-87.70614000771678,
+41.92999744851187
+],
+[
+-87.7061467630141,
+41.930208921554474
+]
+]
+]
+},
+{
+"street": "LOGAN",
+"coords": [
+[
+[
+-87.70610938079787,
+41.928783537159994
+],
+[
+-87.70641485519009,
+41.92878545380812
+],
+[
+-87.7068844080025,
+41.928748802733125
+]
+]
+]
+},
+{
+"street": "WRIGHTWOOD",
+"coords": [
+[
+[
+-87.70789454818895,
+41.92836512383827
+],
+[
+-87.70849221502009,
+41.9283577834797
+],
+[
+-87.70877484576846,
+41.92835429924719
+],
+[
+-87.70891972033773,
+41.928353074027974
+],
+[
+-87.70905922989962,
+41.92835189409966
+],
+[
+-87.70939340639049,
+41.92834742871105
+]
+]
+]
+}
+],
+"plaza_features_read_by_eye_from_cook_2025_aerial": {
+"accuracy_m": 0.5,
+"m_per_px": 0.0746,
+"items": {
+"canopy roof edge": {
+"west": 20.5,
+"north": 38.2,
+"east": 31.2,
+"south": 4.7,
+"size_ew": 10.7,
+"size_ns": 33.5
+},
+"north rug (butterfly pattern)": {
+"west": 46.8,
+"north": 57.2,
+"east": 53.2,
+"south": 43.8,
+"size_ew": 6.4,
+"size_ns": 13.4
+},
+"north planting bed": {
+"west": 41.3,
+"north": 63.1,
+"east": 51.5,
+"south": 37.1,
+"size_ew": 10.2,
+"size_ns": 26.0
+},
+"middle rug (lace pattern)": {
+"west": 44.4,
+"north": 33.4,
+"east": 51.8,
+"south": 14.0,
+"size_ew": 7.4,
+"size_ns": 19.4
+},
+"middle oval planter": {
+"west": 46.0,
+"north": 30.4,
+"east": 50.4,
+"south": 20.0,
+"size_ew": 4.4,
+"size_ns": 10.4
+},
+"subway vent grate, south": {
+"west": 43.6,
+"north": -18.4,
+"east": 47.7,
+"south": -27.3,
+"size_ew": 4.1,
+"size_ns": 8.9
+},
+"stage base under construction": {
+"west": 44.8,
+"north": -6.1,
+"east": 51.5,
+"south": -13.2,
+"size_ew": 6.7,
+"size_ns": 7.1
+},
+"east planter 1 (north)": {
+"west": 55.4,
+"north": 62.0,
+"east": 57.4,
+"south": 52.2,
+"size_ew": 2.0,
+"size_ns": 9.8
+},
+"east planter 2": {
+"west": 55.7,
+"north": 40.8,
+"east": 57.8,
+"south": 36.0,
+"size_ew": 2.1,
+"size_ns": 4.8
+},
+"east planter 3": {
+"west": 56.1,
+"north": 23.3,
+"east": 58.6,
+"south": 12.5,
+"size_ew": 2.5,
+"size_ns": 10.8
+},
+"east planter 4": {
+"west": 56.7,
+"north": 2.1,
+"east": 58.7,
+"south": -8.7,
+"size_ew": 2.0,
+"size_ns": 10.8
+},
+"east planter 5 (south)": {
+"west": 57.2,
+"north": -21.0,
+"east": 60.0,
+"south": -26.2,
+"size_ew": 2.8,
+"size_ns": 5.2
+},
+"dark gray paver walk (west to east edge)": {
+"west": 53.2,
+"north": 69.5,
+"east": 57.1,
+"south": -30.3,
+"size_ew": 3.9,
+"size_ns": 99.8
+},
+"storefront sidewalk": {
+"west": 58.6,
+"north": 69.5,
+"east": 62.1,
+"south": -30.3,
+"size_ew": 3.5,
+"size_ns": 99.8
+}
+}
+},
+"osm_planter_outlines_xy": {
+"1508656455": [
+[
+58.6,
+1.2
+],
+[
+58.1,
+2.1
+],
+[
+57.3,
+2.1
+],
+[
+56.8,
+1.3
+],
+[
+56.9,
+-8.2
+],
+[
+57.4,
+-8.8
+],
+[
+58.3,
+-8.9
+],
+[
+58.8,
+-8.2
+],
+[
+58.6,
+1.2
+]
+],
+"1508656456": [
+[
+58.2,
+22.7
+],
+[
+57.7,
+23.5
+],
+[
+56.9,
+23.5
+],
+[
+56.4,
+22.8
+],
+[
+56.5,
+13.2
+],
+[
+57.0,
+12.7
+],
+[
+57.8,
+12.6
+],
+[
+58.3,
+13.2
+],
+[
+58.2,
+22.7
+]
+],
+"1508656457": [
+[
+57.4,
+61.5
+],
+[
+57.0,
+62.3
+],
+[
+56.2,
+62.3
+],
+[
+55.7,
+61.6
+],
+[
+55.8,
+52.1
+],
+[
+56.3,
+51.5
+],
+[
+57.1,
+51.4
+],
+[
+57.6,
+52.1
+],
+[
+57.4,
+61.5
+]
+],
+"1508656458": [
+[
+57.8,
+39.9
+],
+[
+57.3,
+40.8
+],
+[
+56.5,
+40.8
+],
+[
+56.0,
+40.0
+],
+[
+56.0,
+37.0
+],
+[
+56.6,
+36.4
+],
+[
+57.4,
+36.3
+],
+[
+57.9,
+37.0
+],
+[
+57.8,
+39.9
+]
+],
+"1508656459": [
+[
+59.0,
+-22.3
+],
+[
+58.5,
+-21.5
+],
+[
+57.7,
+-21.5
+],
+[
+57.2,
+-22.3
+],
+[
+57.2,
+-25.3
+],
+[
+57.8,
+-25.9
+],
+[
+58.6,
+-25.9
+],
+[
+59.1,
+-25.3
+],
+[
+59.0,
+-22.3
+]
+],
+"1508656465": [
+[
+50.3,
+28.8
+],
+[
+50.5,
+21.7
+],
+[
+49.7,
+20.5
+],
+[
+48.3,
+20.0
+],
+[
+46.8,
+20.6
+],
+[
+46.3,
+21.7
+],
+[
+46.3,
+28.8
+],
+[
+47.2,
+29.9
+],
+[
+48.3,
+30.4
+],
+[
+49.5,
+29.9
+],
+[
+50.3,
+28.8
+]
+],
+"150435195": [
+[
+16.3,
+-38.9
+],
+[
+3.1,
+-52.8
+],
+[
+3.0,
+-67.3
+],
+[
+25.0,
+-67.1
+],
+[
+30.1,
+-64.3
+],
+[
+30.1,
+-50.2
+],
+[
+25.9,
+-45.3
+],
+[
+16.3,
+-38.9
+]
+]
+},
+"curbs_read_by_eye_from_cook_2025_aerial_xy": {
+"accuracy_m": 0.8,
+"note": "north corner and Milwaukee edge were unfinished in that aerial",
+"plaza_west_curb": [
+[
+42.3,
+32.2
+],
+[
+42.3,
+14.3
+],
+[
+40.7,
+2.3
+],
+[
+29.5,
+-14.8
+],
+[
+39.9,
+-29.8
+]
+],
+"station_island_east_curb_x": 32.5,
+"station_island_south_end": [
+26.5,
+-5.9
+],
+"red_bus_lane": {
+"west": 32.5,
+"east": 36.4,
+"north": 45,
+"south": 2.4
+}
+}
+}
