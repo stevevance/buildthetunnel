@@ -31,7 +31,7 @@
 //   white volumes' sizes and the canopy's outline (from Commons photos), the bridge's section (floor 5.2 m, roof 9.2 m)
 //   and position, the floor heights (3.5 m Marriott, 3.25 m Hyatt), mullion spacings, all colours.
 //
-// Counts (default options): 8,692 triangles, 13 materials, one mesh per material; built in 65-75 ms in Node.
+// Counts (default options): 8,680 triangles, 13 materials, one mesh per material; built in 65-75 ms in Node.
 // Options: arena / marriott / hyatt / bridge: false leave one out. There are no surface parking lots to hide.
 // Coordinates: local metres, y up, x = (lon - lon0)·111320·cos(lat0), z = (lat0 - lat)·111070 round `origin` [lon, lat].
 
@@ -207,7 +207,7 @@ export function buildMccormickSquare({ THREE, origin, arena = true, marriott = t
     prism([X1, -135, -108, -135, -108, -75, X1, -75], 0, 13.9, "panel", "roofGrey");
     // a glass band at street level along the west strip and a brick base under the north wall
     wall("glass", -203.1, -150, -203.1, -54, 0.6, 3.0);
-    prism([X0, -159, X1, -159, X1, Z0, X0, Z0], 0, 6, "brick", "roofGrey");
+    prism([X0 + 0.05, -159, X1 - 0.05, -159, X1 - 0.05, Z0 + 0.3, X0 + 0.05, Z0 + 0.3], 0, 6, "brick", "roofGrey");   // (its back is inside the wall)
   }
 
   // ---- the bridge over Prairie Ave ----
@@ -220,13 +220,15 @@ export function buildMccormickSquare({ THREE, origin, arena = true, marriott = t
   }
 
   // ---- Marriott Marquis ----
+  // (Parts that share a stretch of outline would draw it twice in one plane, which flickers. The lower parts stand a few
+  // centimetres back, so the tower's wall is the one seen: strip and north here, garage and podium in the Hyatt, 2026-12-21)
   if (marriott) {
-    const WEST = 141, NORTH_ARM = 125, FL = 3.5;
-    prism(D.mStrip, 0, 12, "whitePanel", "roofGrey");
-    bands("glass", D.mStrip, 4.5, 11, 3.6, 2.2, 0.05);
-    prism(D.mNorth, 0, 33.9, "glass", "roofGrey");
-    fins("mullion", D.mNorth, 0, 33.9, 3, 0.3);
-    bands("panel", D.mNorth, 6, 33.9, 9.3, 1.2, 0.1);
+    const WEST = 141, NORTH_ARM = 125, FL = 3.5, strip = grow(D.mStrip, -0.1), north = grow(D.mNorth, -0.2);
+    prism(strip, 0, 12, "whitePanel", "roofGrey");
+    bands("glass", strip, 4.5, 11, 3.6, 2.2, 0.05);
+    prism(north, 0, 33.9, "glass", "roofGrey");
+    fins("mullion", north, 0, 33.9, 3, 0.3);
+    bands("panel", north, 6, 33.9, 9.3, 1.2, 0.1);
     prism(D.mEast, 0, 23.6, "towerGlass", "roofGrey");
     bands("towerFrame", D.mEast, 5, 23.6, 4.5, 0.4);
     // the tower: the L to the north arm's height, the west arm above it, each with a glass crown screen
@@ -247,18 +249,18 @@ export function buildMccormickSquare({ THREE, origin, arena = true, marriott = t
 
   // ---- Hyatt Regency McCormick Place ----
   if (hyatt) {
-    const FL = 3.25;
+    const FL = 3.25, garage = grow(D.hGarage, -0.12), podium = grow(D.hPodium, -0.24);
     prism(D.hyatt, 0, 5.5, "beige", "roofGrey");
     bands("glass", D.hyatt, 0.5, 4.5, 10, 3.6, 0.05);
-    prism(D.hGarage, 0, 15.5, "concrete", "roofGrey");
-    bands("dark", D.hGarage, 1.2, 15, 3.1, 1.5, 0.05);
-    prism(D.hPodium, 0, 16.4, "beige", "roofGrey");
-    bands("hyattGlass", D.hPodium, 5.5, 15.5, 4.8, 2.6, 0.05);
+    prism(garage, 0, 15.5, "concrete", "roofGrey");
+    bands("dark", garage, 1.2, 15, 3.1, 1.5, 0.05);
+    prism(podium, 0, 16.4, "beige", "roofGrey");
+    bands("hyattGlass", podium, 5.5, 15.5, 4.8, 2.6, 0.05);
     prism(D.hConf, 0, 19, "beige", "roofGrey");
     bands("hyattGlass", D.hConf, 1, 18, 4.5, 2.4, 0.05);
     // a tower in the Hyatt's manner: dark glass behind a grid of beige piers and spandrels, a flat roof cantilevered on posts
     const tower = (r, roof, canopyRing, canopyY) => {
-      prism(r, 0, roof, "hyattGlass", "roofGrey");
+      prism(r, 6, roof, "hyattGlass", "roofGrey");                                      // from the top of its beige base, below
       bands("beige", r, 6 + FL - 1.6, roof, FL, 1.6, 0.15);
       piers("beige", r, 6, roof, 4.2, 0.9, 0.35);
       prism(r, 0, 6, "beige", null);

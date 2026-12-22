@@ -30,8 +30,8 @@ Looked at by eye and real: `museum-park`, `mccormick-square`, `roosevelt-collect
 
 | Model | Flicker shown, m² | Pairs | On the Development Map | Worst place (x, y, z) |
 |---|---|---|---|---|
-| `museum-park` | 3490.2 | 21 | yes | 59, 20.5, 118.73 |
-| `mccormick-square` | 702.2 | 8 | yes | 131.5, 2, 37.57 |
+| `museum-park` | 3490.2 | 21 | yes | 59, 20.5, 118.73 (fixed 2026-12-21) |
+| `mccormick-square` | 702.2 | 8 | yes | 131.5, 2, 37.57 (fixed 2026-12-21) |
 | `rle-michigan` | 266.8 | 34 | yes | 27.41, -0.04, -28.82 |
 | `howard-clark` | 115.4 | 4 |  | 28.14, 5, 155.34 |
 | `crosstowner-train` | 93.6 | 46 |  | -0.13, 3.918, 2.55 |

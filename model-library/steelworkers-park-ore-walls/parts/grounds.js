@@ -444,12 +444,15 @@ export function buildGrounds({ THREE, dims, pits = false }) {
   };
   const lobes = [dome(-0.28, 0.05, 0.58, 1, 5), dome(0.42, -0.1, 0.48, 0.72, 6)];
   const shrub = leafUV(rounded(withColors(lobes.flatMap((l) => l[0]), lobes.flatMap((l) => l[1]))), 1);
-  // a tuft: two crossed cards painted with fine grass, 1.9 times as wide as tall. Each is drawn from both sides, because a
+  // a tuft: three cards painted with fine grass, fanning outward from the middle so it looks full from above too (two
+  // upright cards read as a brown cross there). Each is drawn from both sides, because a
   // double-sided material turns the normal over on the far side and leaves half the cards black
   const cards = [], cardColors = [], cardUV = [];
-  for (const a of [0.2, 1.75]) {
-    const c = Math.cos(a) * 0.95, s = Math.sin(a) * 0.95, q = [[-c, 0, -s, 0, 0], [c, 0, s, 1, 0], [c, 1, s, 1, 1], [-c, 1, -s, 0, 1]];
-    for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { cards.push(...q[i].slice(0, 3)); cardUV.push(q[i][3], q[i][4]); const k = q[i][1] ? 1 : 0.55; cardColors.push(k, k, k * 0.95); }
+  for (const a of [0.2, 0.2 + Math.PI * 2 / 3, 0.2 + Math.PI * 4 / 3]) {
+    // half-width c, s along the card; it stands lo from the middle and its top leans out to hi
+    const c = Math.cos(a) * 0.85, s = Math.sin(a) * 0.85, n = [Math.sin(a), -Math.cos(a)], lo = -0.12, hi = 0.75, y = 0.86;
+    const q = [[-c * 0.7 + n[0] * lo, 0, -s * 0.7 + n[1] * lo, 0, 0], [c * 0.7 + n[0] * lo, 0, s * 0.7 + n[1] * lo, 1, 0], [c + n[0] * hi, y, s + n[1] * hi, 1, 1], [-c + n[0] * hi, y, -s + n[1] * hi, 0, 1]];
+    for (const i of [0, 1, 2, 0, 2, 3, 0, 2, 1, 0, 3, 2]) { cards.push(...q[i].slice(0, 3)); cardUV.push(q[i][3], q[i][4]); const k = q[i][1] ? 1 : 0.75; cardColors.push(k, k, k * 0.95); }
   }
   const tuft = withColors(cards, cardColors);
   tuft.setAttribute("uv", new THREE.Float32BufferAttribute(cardUV, 2));

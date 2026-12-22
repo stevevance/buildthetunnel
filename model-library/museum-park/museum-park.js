@@ -250,7 +250,27 @@ export function buildMuseumPark({ THREE, origin = FILM_ORIGIN }) {
       g.add(new THREE.Mesh(top, roof));
     }
   };
-  for (const [id, y0, y1, f, r] of PARTS) { const [, w, h, glassy, whole] = FACADES[f]; prism(ring(id), y0, y1, MATS[f], w, h, glassy, whole, ROOFS[r]); }
+  // Parts nest (a podium's outline runs along its tower's), so two would draw one stretch of wall in the same plane, which
+  // flickers. The lower part stands 4 cm proud of the taller one behind it, so its wall is the one seen (2026-12-21).
+  const proud = (pts, d) => {                                     // the ring grown outward by d, its corners mitred
+    pts = outward(pts); const n = pts.length;
+    const normal = (i) => { const p = pts[i], q = pts[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]) || 1; return [(q[1] - p[1]) / l, -(q[0] - p[0]) / l]; };
+    return pts.map(([x, z], i) => { const a = normal((i + n - 1) % n), b = normal(i), k = d / Math.max(0.3, 1 + a[0] * b[0] + a[1] * b[1]); return [x + (a[0] + b[0]) * k, z + (a[1] + b[1]) * k]; });
+  };
+  const share = (A, B) => {                                       // whether two rings have walls in one plane, facing the same way
+    A = outward(A); B = outward(B);
+    return A.some((p, i) => {
+      const q = A[(i + 1) % A.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]); if (l < 0.2) return false;
+      const t = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], on = (r) => [(r[0] - p[0]) * t[0] + (r[1] - p[1]) * t[1], (r[0] - p[0]) * t[1] - (r[1] - p[1]) * t[0]];
+      return B.some((r, k) => { const [s0, d0] = on(r), [s1, d1] = on(B[(k + 1) % B.length]); return s1 > s0 && Math.abs(d0) < 0.03 && Math.abs(d1) < 0.03 && Math.min(l, s1) - Math.max(0, s0) > 0.1; });
+    });
+  };
+  const steps = new Map(), done = [];                             // how many times 4 cm each part stands out, tallest first
+  for (const part of PARTS.map((p) => ({ p, pts: ring(p[0]) })).sort((a, b) => b.p[2] - a.p[2])) {
+    const k = Math.max(-1, ...done.filter((o) => share(o.pts, part.pts)).map((o) => steps.get(o.p[0]))) + 1;
+    steps.set(part.p[0], k); done.push(part);
+  }
+  for (const [id, y0, y1, f, r] of PARTS) { const [, w, h, glassy, whole] = FACADES[f]; prism(proud(ring(id), 0.04 * steps.get(id)), y0, y1, MATS[f], w, h, glassy, whole, ROOFS[r]); }
 
   // ---- a wall round a ring, open (no roof), its top at y0 + top(s), s from 0 to 1 once round from the ring's first point;
   //      u in metres / tileW along it, v from 0 at y0 to 1 at its top ----
