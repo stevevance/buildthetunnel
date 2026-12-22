@@ -44,3 +44,7 @@ Module `logan-theatre.js`: `buildLoganTheatre({ THREE, origin, trees, sidewalk }
 Data: OpenStreetMap contributors (ODbL); Illinois State Geological Survey 2022 Cook LiDAR.
 Looked at only: the user's drone photos (L250, L281, L312, L316) and Nearmap angled views, both in the research folder's `private/`. Nothing from them is copied in or
 traced; `private/` here (not committed) has a crop of L316 and the side-by-side comparisons.
+
+## Changed 2026-12-22
+
+- The marquee names two films, one a side, as the user asked: Jurassic Park, and Hitchhiker's Guide to the Galaxy. They aren't what was playing; the photos show others.

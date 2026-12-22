@@ -334,8 +334,25 @@ export function buildLoganTheatre({ THREE, origin = LOGAN_THEATRE_CENTRE, trees 
   };
   for (const [a, b, f0, f1] of [[MQ[0], MQ[1], 0.07, 0.95], [MQ[2], MQ[3], 0.05, 0.93]]) {
     face(a, b, f0 - 0.012, f1 + 0.012, "rail", 3.62, 4.84, 0.05); face(a, b, f0, f1, "panel", 3.67, 4.79, 0.1);
-    for (const y of [3.95, 4.23, 4.51]) face(a, b, f0, f1, "rail", y, y + 0.018, 0.15);        // the empty letter rails
+    for (const y of [3.95, 4.23, 4.51]) face(a, b, f0, f1, "rail", y, y + 0.018, 0.15);        // the letter rails
   }
+  /*
+   * What's playing, one film a side (the user's choice): black letters standing on the rails, painted
+   * on a sheet just in front of them. The four rows match the rails' spacing, 0.28 m.
+   */
+  const FILMS = [["JURASSIC", "PARK"], ["HITCHHIKER'S", "GUIDE TO THE", "GALAXY"]];
+  [[MQ[0], MQ[1], 0.07, 0.95], [MQ[2], MQ[3], 0.05, 0.93]].forEach(([a, b, f0, f1], side) => {
+    const d = [b[0] - a[0], b[1] - a[1]], l = Math.hypot(...d), q = -Math.atan2(d[1], d[0]), mid = (f0 + f1) / 2, W = l * (f1 - f0), px = 360;
+    const sheet = canvas(Math.round(W * px), Math.round(1.12 * px), (g, w, h) => {
+      g.fillStyle = "#e9e6d8"; g.fillRect(0, 0, w, h); g.textAlign = "center"; g.textBaseline = "alphabetic";
+      const big = FILMS[side].length === 2, row = big ? 0.5 * h : h / 3;
+      g.font = `900 ${Math.round(row * (big ? 0.92 : 1.06))}px "Helvetica Neue Condensed Black", "Arial Narrow", "Helvetica Neue", Arial, sans-serif`;
+      FILMS[side].forEach((line, i) => { const y = row * (i + 1) - row * 0.13; g.fillStyle = "#b9b6a9"; g.fillRect(0, y + 2, w, 5); g.fillStyle = "#1f1d1c"; g.fillText(line, w / 2, y, w * 0.94); });
+    });
+    M[`film${side}`] = new THREE.MeshStandardMaterial({ map: sheet, roughness: 0.8, emissive: 0xffffff, emissiveMap: sheet, emissiveIntensity: 0.22 }); M[`film${side}`].name = `film${side}`;
+    const nx = -d[1] / l, nz = d[0] / l, g = new THREE.PlaneGeometry(W, 1.12).rotateY(q).translate(a[0] + d[0] * mid + nx * 0.1, 4.23, a[1] + d[1] * mid + nz * 0.1).applyMatrix4(BAKE);
+    const mesh = new THREE.Mesh(g, M[`film${side}`]); mesh.name = `film${side}`; root.add(mesh);
+  });
   // rows of bulbs along the green edges
   for (const [a, b] of [[0, 1], [1, 2], [2, 3]]) { const p = grow(0.08), l = Math.hypot(p[b][0] - p[a][0], p[b][1] - p[a][1]), n = Math.round(l / 0.24); for (let k = 0; k < n; k++) for (const y of [3.325, 5.11]) { const t = (k + 0.5) / n; put("stud", "cream", T(p[a][0] + (p[b][0] - p[a][0]) * t, y, p[a][1] + (p[b][1] - p[a][1]) * t, 0.035, 0.035, 0.035)); } }
   // the rods that hold it to the wall
