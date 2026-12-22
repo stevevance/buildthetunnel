@@ -1,0 +1,331 @@
+// La Placita, the plaza that replaced Kedzie Avenue's old lanes at Logan Square, Chicago, with the CTA Logan Square Blue
+// Line station's bus-terminal canopy and its two entrances, as they stand in 2026. For Chicago Cityscape's Development Map.
+//
+// Where the numbers come from (la-placita.md, and ../logan-square-milwaukee/refs/measurements.json):
+//   Measured: canopy 32.7 x 10.3 m, top 4.5 m, and the west entrance 18.5 x 6.6 m, top 3.9 m (2022 LiDAR, OpenStreetMap);
+//     the paving, beds, planters, vent grate and red lane (Cook County's 2025 aerial, by eye, within about 0.5 m).
+//   Read by eye from the user's 2026 photos: the paving patterns, stage, seat walls, lamps, benches, the canopy's posts.
+//   Assumed: small heights (seat walls 0.45 m, lamps, fences), the stairs' depth, how far the planting has grown in
+//     (drawn established but young, as the user asked; the photos show it just planted).
+//   y = 0 is the plaza's ground, 181.96 m NAVD88. Paving lies 3 to 9 cm over it.
+// The letters are their own group, "letters"; pass { letters: false } to leave them out.
+// About 55,000 triangles and 35 materials (the .json sidecar has the exact counts).
+//
+// Inside, points are written as in measurements.json: metres east and north of [-87.7080, 41.9295].
+export const LA_PLACITA_CENTRE = [-87.70748, 41.92954];
+export const LA_PLACITA_BBOX = [-87.70806, 41.92896, -87.70712, 41.9302];
+const REF = [-87.708, 41.9295];
+
+// ---------- outlines, [east, north] ----------
+const PLAZA = [[62, 72], [46.6, 73.2], [33.4, 58.2], [33.2, 56.6], [36.4, 53], [38.3, 49.6], [39, 45], [40.2, 43], [41.8, 41], [41.9, 14], [41.3, 5], [40.2, 0.6], [38, -5],
+  [34.4, -10], [30.6, -13.6], [30.2, -17], [40, -28], [50, -39.2], [57, -47], [66, -57], [71.4, -51.2], [63.5, -44.6], [63.4, -38.3], [64.6, -37], [64.6, -33.8], [63.4, -32.8], [63.4, -31.4], [64.5, -30.5],
+  [64.5, -27], [63.3, -26.1], [63.3, -24.2], [64.5, -23.4], [64.4, -19.9], [63.1, -15], [62, -14], [61.9, -12], [63, -11.1], [63, -8], [65.1, -3.2], [65.1, .5], [66.2, 1.5], [66.2, 3.8], [62.6, 4], [62.4, 12.8], [62.3, 23], [62.1, 32.2], [61.7, 50.5], [61.7, 60]];
+const ISLAND = [[27.6, -8], [24.6, -9.6], [12, -.7], [.8, 8.4], [-.9, 11.3], [-1.1, 15.6], [.6, 19.6], [5.5, 26.8], [25, 47.6], [28, 48.6], [30.6, 47.6], [32.2, 45], [32.2, 4], [31, -1.8]];
+const WALK = [[60, 52], [60, 42.8], [56, 42.4], [55.9, 33], [56.2, 24], [56.5, 12], [56.9, 0], [57.1, -10], [57.2, -30.5], [56.4, -35.4], [54, -36], [51.6, -34.6], [50.2, -31.6], [50.2, -5], [50.2, 9.8], [46.8, 9.8], [46.6, 14.5],
+  [46.4, 37], [50, 40], [50.2, 60], [48.4, 65], [48.4, 68], [49.6, 70], [51.6, 70.8], [55, 70.8], [55.2, 52]];
+const NBED = [[48.3, 63.2], [49.8, 62.8], [50.4, 61.4], [50.4, 57], [50.4, 44], [50.8, 41], [50.2, 38.9], [48.8, 37.4], [46.8, 36.9], [44.9, 38.2], [44, 41], [42.4, 43.6], [41.1, 46], [40.8, 53], [41.5, 56], [44, 58.8], [46.4, 62]];
+const SBED = [[48.2, 10], [49.9, 9.4], [51.1, 7.4], [51.4, 4.6], [51.4, -6.2], [47, -10], [43, -14.1], [40.8, -14], [39, -12.8], [38.1, -10.6], [38.4, -8], [40.6, -4], [42.4, .4], [44.1, 5], [45.6, 8.8], [46.8, 9.9]];
+const PLANTERS = [[57.4, 61.5, 52], [57.8, 40, 36.8], [58.2, 22.7, 13.1], [58.6, 1.3, -8.3], [59, -22.2, -25.4]].map(([e, n, s]) => ({ x: e - .9, n: n + .8, s: s - .6 }));
+const MID = { x0: 46, x1: 50.4, s: 20, n: 30.4 };
+const WEST = [[2.38, -49.86], [-2.67, -45.72], [9.09, -31.45], [14.14, -35.61]];                    // OSM 163892671
+// what the model hides on the map: OSM's canopy, the glass enclosure, the elevator and the west entrance
+const OSM = {
+  163892975: [[21.14, 4.53], [20.75, 27.39], [20.57, 38.2], [30.58, 38.36], [30.77, 27.49], [31.15, 4.69]],
+  1508643374: [[23.38, 6.23], [28.57, 6.32], [28.22, 25.15], [23.02, 25.05]],
+  1110335656: [[21.14, 4.53], [23.7, 4.57], [23.75, 1.38], [21.18, 1.33]],
+  163892671: WEST,
+};
+const shift = (o) => [(REF[0] - o[0]) * 111320 * Math.cos(o[1] * Math.PI / 180), (o[1] - REF[1]) * 111070];
+const rings = (list, o) => { const [ox, oz] = shift(o); return list.map((r) => [...r, r[0]].flatMap(([x, n]) => [x + ox, -n + oz])); };
+export function laPlacitaSite(origin = LA_PLACITA_CENTRE) { return rings([PLAZA, ISLAND, WEST], origin); }
+export function laPlacitaBuildingFootprints(origin = LA_PLACITA_CENTRE) { return rings(Object.values(OSM), origin); }
+
+// ---------- small helpers ----------
+const seeded = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+const mod = (a, n) => ((a % n) + n) % n;
+const inside = (p, r) => { let c = false; for (let i = 0, j = r.length - 1; i < r.length; j = i++) if ((r[i][1] > p[1]) !== (r[j][1] > p[1]) && p[0] < (r[j][0] - r[i][0]) * (p[1] - r[i][1]) / (r[j][1] - r[i][1]) + r[i][0]) c = !c; return c; };
+// points on an arc round (cx, cn); angles in degrees, 0 = east, 90 = north
+const arc = (cx, cn, r, a0, a1, n = 8, rn = r) => Array.from({ length: n + 1 }, (_, i) => { const a = (a0 + (a1 - a0) * i / n) * Math.PI / 180; return [cx + r * Math.cos(a), cn + rn * Math.sin(a)]; });
+// a rectangle with rounded corners, counterclockwise from the south-east
+const rounded = (x0, s, x1, n, r, k = 6) => [...arc(x1 - r, s + r, r, -90, 0, k), ...arc(x1 - r, n - r, r, 0, 90, k), ...arc(x0 + r, n - r, r, 90, 180, k), ...arc(x0 + r, s + r, r, 180, 270, k)];
+// a polyline moved sideways by d (to the left of its direction)
+const beside = (p, d, closed = false) => p.map((q, i) => {
+  const a = p[i - 1] || (closed ? p[p.length - 1] : null), b = p[i + 1] || (closed ? p[0] : null), dir = (u, v) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]) || 1; return [(v[0] - u[0]) / l, (v[1] - u[1]) / l]; };
+  const s = a ? dir(a, q) : dir(q, b), t = b ? dir(q, b) : s; let nx = -(s[1] + t[1]) / 2, ny = (s[0] + t[0]) / 2; const k = Math.max(.35, nx * nx + ny * ny);
+  return [q[0] + nx / k * d, q[1] + ny / k * d];
+});
+// points every `step` metres along a polyline, with the heading there
+const along = (p, step, start = 0) => { const out = []; let left = start; for (let i = 0; i + 1 < p.length; i++) { const [a, b] = [p[i], p[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (; left <= l; left += step) out.push([a[0] + (b[0] - a[0]) * left / l, a[1] + (b[1] - a[1]) * left / l, Math.atan2(b[1] - a[1], b[0] - a[0])]); left -= l; } return out; };
+
+// ---------- painted surfaces ----------
+const RED = ["#966967", "#8f6260", "#9c706d", "#8b5f5d"], CREAM = ["#c6b590", "#bfad87", "#ccbc99"], WHITE = ["#e6e3da", "#dedbd1"];
+function painted(THREE) {
+  const make = (w, h, draw, repeat) => {
+    const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16; if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
+  };
+  const speckle = (g, w, h, n, seed, dark, light) => { const r = seeded(seed); for (let i = 0; i < n; i++) { g.fillStyle = r() < .5 ? dark : light; const s = 2 + r() * 22; g.beginPath(); g.ellipse(r() * w, r() * h, s, s * (.4 + r() * .6), r() * 3, 0, 7); g.fill(); } };
+  // pavers in a grid, one colour list per cell, with a fine joint
+  const pavers = (cols, rows, cw, ch, seed, colour) => make(cols * cw, rows * ch, (g, w, h) => {
+    const r = seeded(seed); g.fillStyle = "#948376"; g.fillRect(0, 0, w, h);
+    for (let j = 0; j < rows; j++) for (let i = 0; i < cols; i++) { const c = colour(i, j); g.fillStyle = c[Math.floor(r() * c.length)]; g.fillRect(i * cw, j * ch, cw - 1, ch - 1); }
+  });
+  // Every paver is 0.1 m square. South: the motif is drawn in blocks of 3 pavers, 6 blocks wide and 14 deep: a white
+  // square with a red middle on a stepped cream band, then a square spiral in the red. Each repeat to the east sits 6
+  // blocks further north (j counts south). R red, C cream, W white.
+  const MOTIF = ["RWWCCC", "RWWCCC", "CCCCCC", "CCCCCC", "CCCCCC", "RRRRRR", "RCCCRR", "RCRCRR", "RCRCRR", "RRRCRR", "CCCCRR", "RRRRRC", "RRRRCC", "RRRCCC"];
+  const wave = (i, j) => {
+    const I = i - 40, k = Math.floor(I / 18), c = mod(I, 18), r = mod(j - 65 + 18 * k, 42), ch = MOTIF[Math.floor(r / 3)][Math.floor(c / 3)];
+    return ch === "R" ? RED : ch === "C" ? CREAM : (c === 5 || c === 6) && (r === 2 || r === 3) ? RED : WHITE;
+  };
+  // Middle: a lattice of diamonds, 24 pavers across, outlined in white: red with white flecks to the west, lace in the
+  // middle, whole red diamonds and then cream to the east.
+  const lace = (i, j) => {
+    const I = i - 30, J = j - 152, s = I + J, t = I - J, a = Math.floor((s + 12) / 24), b = Math.floor((t + 12) / 24), m = a + b, ds = s - 24 * a, dt = t - 24 * b, k = Math.max(Math.abs(ds), Math.abs(dt)), edge = ds === -12 || dt === -12;
+    if (m <= -1) return mod(s, 6) === 0 && mod(t, 6) === 0 ? WHITE : RED;
+    if (m <= 1) return edge ? WHITE : k >= 9 ? RED : k >= 8 ? WHITE : k >= 5 ? CREAM : k === 4 ? WHITE : RED;
+    if (m === 2) return edge || (Math.abs(ds) === 5 && Math.abs(dt) === 5) || k === 0 ? WHITE : RED;
+    return (m === 3 && ((ds === -12 && dt < 0) || (dt === -12 && ds < 0))) || k === 2 ? WHITE : k < 2 ? RED : CREAM;
+  };
+  // North: butterflies, two wings meeting at a point, in staggered rows of three and two, drawn as separate north-south
+  // dashes: white at the wing tips and the ends of each dash, cream inside.
+  const wing = (i, j) => {
+    const row = Math.floor((j - 5) / 12), odd = mod(row, 2), dy = j - 5 - row * 12 - 5.5, x = i - 5 - (odd ? 9 : 0), n = Math.floor(x / 18), dx = x - n * 18 - 8, a = Math.abs(dx);
+    if (row < 0 || row > 9 || n < 0 || n > (odd ? 1 : 2) || a > 7 || a % 2 === 0) return RED;
+    const h = a / 7 * 5.5; return Math.abs(dy) > h ? RED : a === 7 || Math.abs(dy) > h - 1 ? WHITE : CREAM;
+  };
+  const plain = (base, seed, dark, light, joints) => make(512, 512, (g, w, h) => { g.fillStyle = base; g.fillRect(0, 0, w, h); speckle(g, w, h, 170, seed, dark, light); joints?.(g, w, h); }, true);
+  return {
+    southA: pavers(72, 125, 8, 8, 1, wave), southB: pavers(72, 125, 8, 8, 12, (i, j) => wave(i, j + 125)), middle: pavers(76, 196, 5, 5, 2, lace), north: pavers(62, 130, 7, 7, 3, wing),
+    concrete: plain("#bcb9b0", 4, "rgba(120,115,105,.025)", "rgba(235,232,222,.03)", (g, w, h) => { g.fillStyle = "rgba(95,92,86,.55)"; for (const k of [0, 256]) { g.fillRect(k, 0, 2, h); g.fillRect(0, k, w, 2); } }),
+    // dark stone-look slabs, 0.9 x 0.45 m in running bond; the drawing is turned 45 degrees on the ground
+    slabs: make(512, 512, (g) => { const r = seeded(5); g.fillStyle = "#606366"; g.fillRect(0, 0, 512, 512); for (let j = 0; j < 8; j++) for (let i = 0; i < 4; i++) { const v = 124 + r() * 14 | 0, x = i * 128 + (j % 2) * 64; g.fillStyle = `rgb(${v},${v + 3},${v + 5})`; g.fillRect(x, j * 64, 126, 62); if (x + 128 > 512) g.fillRect(x - 512, j * 64, 126, 62); } speckle(g, 512, 512, 80, 6, "rgba(70,72,76,.05)", "rgba(190,192,194,.05)"); }, true),
+    stage: make(512, 512, (g) => { const r = seeded(7), blue = ["#4a66ad", "#5b78bd", "#3f5aa0"]; g.fillStyle = "#83878a"; g.fillRect(0, 0, 512, 512); for (let j = 0; j < 40; j++) for (let i = -1; i < 20; i++) { const v = 150 + r() * 14 | 0; g.fillStyle = r() < .085 ? blue[r() * 3 | 0] : `rgb(${v},${v + 4},${v + 8})`; g.fillRect(i * 25.6 + (j % 2) * 12.8, j * 12.8, 24.6, 11.8); } }),
+    grate: make(400, 1024, (g, w, h) => { g.fillStyle = "#2f2421"; g.fillRect(0, 0, w, h); g.fillStyle = "#5a4038"; for (let x = 0; x < w; x += 10) g.fillRect(x, 0, 4, h); g.fillStyle = "#4d362f"; for (let y = 0; y < h; y += 12) g.fillRect(0, y, w, 3); g.fillStyle = "#6b4a3e"; for (let k = 0; k <= 5; k++) g.fillRect(0, Math.min(h - 8, k * h / 5 - 4), w, 8); g.fillRect(w / 2 - 4, 0, 8, h); g.fillRect(0, 0, 6, h); g.fillRect(w - 6, 0, 6, h); }),
+    // the canopy's old flat roof: a gray-tan field, darker where water stands, with streaks and seams
+    roof: make(320, 1024, (g, w, h) => { g.fillStyle = "#978e80"; g.fillRect(0, 0, w, h); speckle(g, w, h, 260, 8, "rgba(74,66,56,.10)", "rgba(196,188,172,.10)"); const r = seeded(9); for (let i = 0; i < 26; i++) { const x = r() * w, y = r() * h, s = 26 + r() * 60, q = g.createRadialGradient(x, y, 2, x, y, s); q.addColorStop(0, "rgba(66,58,50,.30)"); q.addColorStop(.8, "rgba(66,58,50,.16)"); q.addColorStop(1, "rgba(66,58,50,0)"); g.fillStyle = q; g.fillRect(x - s, y - s, 2 * s, 2 * s); } g.fillStyle = "rgba(70,64,56,.35)"; for (let k = 1; k < 9; k++) g.fillRect(0, k * h / 9, w, 2); g.strokeStyle = "rgba(205,198,184,.55)"; g.lineWidth = 9; g.strokeRect(5, 5, w - 10, h - 10); }),
+    pale: plain("#cfcabd", 10, "rgba(90,82,70,.10)", "rgba(240,236,226,.10)"),
+    soil: plain("#66783f", 11, "rgba(58,62,34,.22)", "rgba(128,146,84,.22)"),
+  };
+}
+
+export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = true } = {}) {
+  const root = new THREE.Group(); root.name = "la-placita"; const [ox, oz] = shift(origin); root.position.set(ox, 0, oz);
+  const T = painted(THREE), rnd = seeded(2623);
+  const std = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: .9, metalness: 0, ...o }), tex = (map) => std(0xffffff, { map });
+  const M = {
+    concrete: tex(T.concrete), slabs: tex(T.slabs), southA: tex(T.southA), southB: tex(T.southB), middle: tex(T.middle), north: tex(T.north), stage: tex(T.stage), grate: tex(T.grate), roof: tex(T.roof), pale: tex(T.pale), soil: tex(T.soil),
+    rim: std(0xc3c0b7), seat: std(0x9d9d97), stain: std(0xa48a6b), redlane: std(0x8a453d), green: std(0x4f9a52), line: std(0xe2e2dc),
+    black: std(0x26282a, { roughness: .7 }), steel: std(0x9ea3a5, { roughness: .6, metalness: .1 }), blue: std(0x2079bd, { roughness: .7 }), white: std(0xdfddd3), under: std(0xd2cfc4),
+    glass: std(0x9fb4b8, { transparent: true, opacity: .38, roughness: .55, depthWrite: false, side: THREE.DoubleSide }), frost: std(0x8f9a9b, { roughness: .6 }),
+    tread: std(0x8b8a85), deep: std(0x55565a), shadow: std(0x303236), bark: std(0x6f6253), lamp: std(0xf0e6c8, { emissive: 0x7a6a3c, emissiveIntensity: .35, roughness: .6 }),
+    leaf: std(0x6f8f45, { side: THREE.DoubleSide }), grass: std(0x7f9850, { side: THREE.DoubleSide }), shrub: std(0x5c7d42, { side: THREE.DoubleSide }),
+    Lred: std(0xcf4a36), Lnavy: std(0x27395f), Lyellow: std(0xe6b53a),
+  };
+  // Triangles collected per material, then one mesh each. Points are [east, north, up].
+  let bins = new Map();
+  const bin = (m) => { let b = bins.get(m); if (!b) bins.set(m, b = { p: [], n: [], u: [] }); return b; };
+  const tri = (m, a, b, c, uv) => {
+    const g = bin(m), A = [a, b, c].map((q) => [q[0], q[2], -q[1]]), e = [0, 1, 2].map((i) => A[1][i] - A[0][i]), f = [0, 1, 2].map((i) => A[2][i] - A[0][i]);
+    const n = [e[1] * f[2] - e[2] * f[1], e[2] * f[0] - e[0] * f[2], e[0] * f[1] - e[1] * f[0]], l = Math.hypot(...n) || 1;
+    A.forEach((q, i) => { g.p.push(q[0], q[1], q[2]); g.n.push(n[0] / l, n[1] / l, n[2] / l); const t = uv ? uv([a, b, c][i]) : [0, 0]; g.u.push(t[0], t[1]); });
+  };
+  const quad = (m, a, b, c, d, uv) => { tri(m, a, b, c, uv); tri(m, a, c, d, uv); };
+  const fit = (x0, s, x1, n) => (q) => [(q[0] - x0) / (x1 - x0), (q[1] - s) / (n - s)], tile = (k) => (q) => [q[0] / k, q[1] / k], turned = (k) => (q) => [(q[0] + q[1]) * .7071 / k, (q[1] - q[0]) * .7071 / k];
+  const ccw = (r) => THREE.ShapeUtils.area(r.map(([x, y]) => new THREE.Vector2(x, y))) < 0 ? [...r].reverse() : r;
+  // a flat outline at height y (facing up, or down), with holes
+  const flat = (m, ring, y, uv, holes = [], down = false) => {
+    const R = ccw(ring), H = holes.map((h) => ccw(h).reverse()), all = [...R, ...H.flat()], v = (r) => r.map(([x, n]) => new THREE.Vector2(x, n));
+    for (const f of THREE.ShapeUtils.triangulateShape(v(R), H.map(v))) { let [a, b, c] = f.map((i) => [...all[i], y]); if (((b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0]) < 0) !== down) [b, c] = [c, b]; tri(m, a, b, c, uv); }
+  };
+  const sides = (m, ring, y0, y1, uv) => { const R = ccw(ring); R.forEach((a, i) => { const b = R[(i + 1) % R.length]; quad(m, [...a, y0], [...b, y0], [...b, y1], [...a, y1], uv); }); };
+  const prism = (m, ring, y0, y1, uv, bottom = false) => { flat(m, ring, y1, uv); sides(m, ring, y0, y1); if (bottom) flat(m, ring, y0, uv, [], true); };
+  const box = (m, x0, s, y0, x1, n, y1, bottom = true) => prism(m, [[x0, s], [x1, s], [x1, n], [x0, n]], y0, y1, undefined, bottom);
+  // a wall along a path, w wide, cut into blocks with open joints, a little narrower at its foot
+  const wall = (m, path, w, y0, y1, block = 0, taper = .05) => {
+    const L = beside(path, w / 2), R = beside(path, -w / 2), l = beside(path, w / 2 - taper), r = beside(path, -w / 2 + taper);
+    const run = (i, j) => {
+      for (let k = i; k < j; k++) { quad(m, [...R[k], y1], [...R[k + 1], y1], [...L[k + 1], y1], [...L[k], y1]); quad(m, [...r[k], y0], [...r[k + 1], y0], [...R[k + 1], y1], [...R[k], y1]); quad(m, [...l[k + 1], y0], [...l[k], y0], [...L[k], y1], [...L[k + 1], y1]); }
+      quad(m, [...l[i], y0], [...r[i], y0], [...R[i], y1], [...L[i], y1]); quad(m, [...r[j], y0], [...l[j], y0], [...L[j], y1], [...R[j], y1]);
+    };
+    run(0, path.length - 1);
+    // the joints between blocks: thin dark lines raised over the top and faces
+    if (block) for (const [x, n, a] of along(path, block, block)) { const dx = Math.cos(a) * .012, dn = Math.sin(a) * .012, q = (s, y, k) => [x - Math.sin(a) * s + dx * k, n + Math.cos(a) * s + dn * k, y], W = w / 2 + .021;
+      quad(M.deep, q(-W, y1 + .02, -1), q(-W, y1 + .02, 1), q(W, y1 + .02, 1), q(W, y1 + .02, -1)); quad(M.deep, q(-W, y0 + .02, -1), q(-W, y0 + .02, 1), q(-W, y1 + .02, 1), q(-W, y1 + .02, -1)); quad(M.deep, q(W, y0 + .02, 1), q(W, y0 + .02, -1), q(W, y1 + .02, -1), q(W, y1 + .02, 1)); }
+  };
+  const lane = (m, path, w, y) => { const L = beside(path, w / 2), R = beside(path, -w / 2); for (let k = 0; k + 1 < path.length; k++) quad(m, [...R[k], y], [...R[k + 1], y], [...L[k + 1], y], [...L[k], y]); };
+  const flush = (into, prefix = "") => { for (const [m, b] of bins) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(b.u, 2)); const me = new THREE.Mesh(g, m); me.name = prefix + Object.keys(M).find((k) => M[k] === m); me.castShadow = me.receiveShadow = true; into.add(me); } bins = new Map(); };
+  // Repeated parts: draw one with the same helpers, then place it many times. at: [east, north, up, turn, scale]
+  const repeat = (name, at, draw) => {
+    const keep = bins; bins = new Map(); draw(); const made = bins; bins = keep; const d = new THREE.Object3D();
+    for (const [m, b] of made) { const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(b.u, 2));
+      const I = new THREE.InstancedMesh(g, m, at.length); I.name = name; at.forEach(([x, n, y = 0, turn = 0, s = 1], i) => { d.position.set(x, y, -n); d.rotation.y = turn; d.scale.setScalar(s); d.updateMatrix(); I.setMatrixAt(i, d.matrix); }); I.instanceMatrix.needsUpdate = true; I.castShadow = I.receiveShadow = true; root.add(I); }
+  };
+  // an open tube of k sides between two points
+  const tube = (m, a, b, ra, rb = ra, k = 5) => { const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A).normalize(), u = Math.abs(d.z) > .9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 0, 1), e = u.clone().cross(d).normalize(), f = d.clone().cross(e), P = (c, r, i) => { const t = i / k * 2 * Math.PI, x = Math.cos(t) * r, y = Math.sin(t) * r; return [c[0] + e.x * x + f.x * y, c[1] + e.y * x + f.y * y, c[2] + e.z * x + f.z * y]; }; for (let i = 0; i < k; i++) quad(m, P(a, ra, i), P(a, ra, i + 1), P(b, rb, i + 1), P(b, rb, i)); };
+
+  // ---------- the ground ----------
+  const G = .03, STAIR = [[23.9, 13.4], [27.7, 13.4], [27.7, 24.2], [23.9, 24.2]];
+  flat(M.concrete, PLAZA, G, tile(6)); sides(M.rim, PLAZA, -.04, G);
+  flat(M.concrete, ISLAND, G, tile(6), [STAIR]); sides(M.rim, ISLAND, -.04, G);
+  flat(M.slabs, WALK, .05, turned(3.6));
+  flat(M.redlane, [[32.5, 2.4], [36.4, 2.4], [36.4, 45], [32.5, 45]], .03); flat(M.line, [[36.5, 2.4], [36.65, 2.4], [36.65, 45], [36.5, 45]], .03);
+  lane(M.green, [[35.3, 57], [46.2, 69.8], [48.6, 72.9]], 2, .05);                                                  // Kedzie Bikeway, north
+  lane(M.green, [[31.2, -15.2], [38, -22.6], [46, -31.4], [53, -39.3], [59.6, -47], [66.4, -55]], 1.9, .05);          // along Milwaukee
+  lane(M.green, [[24.4, -7.6], [22.2, -5.5], [3.6, 11.1], [2.6, 13], [3.1, 15.6], [4.9, 19.6], [14.7, 31.5], [26.1, 45.3], [27.6, 46.9]], 1.9, .05);  // round the station's island
+
+  // ---------- the three patterned pavings, each in a flush concrete rim ----------
+  const south = [...arc(52.6, -28.9, 1.4, -90, 0, 6), ...arc(52.4, -7.6, 1.6, 0, 90, 6), [51, -6], [51, -13], [46.8, -13], [46.8, -14.6], [47.5, -14.7], ...arc(48.9, -28.9, 1.4, 180, 270, 6)];
+  const middle = rounded(43.7, 13.9, 51.2, 33.5, 1.5), north = rounded(46.8, 44.8, 53, 57.8, 1.9);
+  for (const r of [south, middle, north]) flat(M.rim, beside(ccw(r), -.25, true), .07);
+  {
+    // two sheets, north and south of -18.5, so each paver gets 8 pixels
+    const cut = (keep) => { const o = []; south.forEach((a, i) => { const b = south[(i + 1) % south.length], ia = keep * (a[1] + 18.5) >= 0, ib = keep * (b[1] + 18.5) >= 0; if (ia) o.push(a); if (ia !== ib) { const t = (-18.5 - a[1]) / (b[1] - a[1]); o.push([a[0] + (b[0] - a[0]) * t, -18.5]); } }); return o; };
+    flat(M.southA, cut(1), .09, fit(46.8, -18.5, 54, -6)); flat(M.southB, cut(-1), .09, fit(46.8, -31, 54, -18.5));
+  }
+  flat(M.middle, middle, .09, fit(43.7, 13.9, 51.3, 33.5)); flat(M.north, north, .09, fit(46.8, 44.8, 53, 57.8));
+
+  // ---------- planting beds, seat walls, stage ----------
+  flat(M.soil, NBED, .06, tile(4)); flat(M.soil, SBED, .06, tile(4));
+  wall(M.rim, [...beside(NBED.slice(11), 0), ...NBED.slice(0, 3)], .16, 0, .15, 0, 0); wall(M.rim, SBED.slice(12), .16, 0, .15, 0, 0); wall(M.rim, SBED.slice(6, 13), .16, 0, .15, 0, 0);
+  const H = .5;
+  wall(M.seat, [[50.8, 58.05], [49.2, 58.05], ...arc(48.7, 55.95, 2.1, 90, 180, 8)], .6, 0, H, 1.5);                  // round the north paving's corners
+  wall(M.seat, [[46.6, 48.4], ...arc(48.9, 46.9, 2.3, 180, 270, 8), [51, 44.6]], .6, 0, H, 1.5);
+  wall(M.seat, [[46.6, 54.4], [46.6, 52.6]], .62, 0, H, .9); wall(M.seat, arc(48.4, 46.9, 3, 88, 20, 8), .55, .07, H, 1.3);
+  wall(M.seat, [[46.9, 36.8], [48.6, 37.1], [49.9, 38.3], [50.7, 40]], .5, 0, H, 1.3); wall(M.seat, [[51.4, 4.8], [51.1, 7.5], [50, 9.3], [48.4, 10]], .5, 0, H, 1.3);
+  // the stage: a broad concrete edge round gray pavers
+  const stage = ccw([...arc(50.3, -6.3, 1, 0, 90, 4), ...arc(48, -9.9, 4.6, 90, 180, 12), [43.4, -13.2], ...arc(44.1, -13.4, .8, 200, 270, 3), ...arc(46.6, -9.4, 4.7, -90, 0, 12)]), deck = beside(stage, .95, true);
+  flat(M.seat, stage, .6, undefined, [deck]); sides(M.seat, stage, .02, .6); { const R = [...deck].reverse(); R.forEach((a, i) => { const b = R[(i + 1) % R.length]; quad(M.seat, [...a, .5], [...b, .5], [...b, .6], [...a, .6]); }); }
+  flat(M.stage, deck, .54, fit(43.3, -14.2, 51.3, -5.3));
+  for (const [x, n, a] of along([...stage, stage[0]], 1.6, .8)) { const o = [-Math.sin(a), Math.cos(a)], t = [Math.cos(a) * .012, Math.sin(a) * .012], q = (d, y, k) => [x + o[0] * d + t[0] * k, n + o[1] * d + t[1] * k, y]; quad(M.deep, q(-.021, .62, -1), q(-.021, .62, 1), q(.93, .62, 1), q(.93, .62, -1)); quad(M.deep, q(-.021, .04, -1), q(-.021, .04, 1), q(-.021, .62, 1), q(-.021, .62, -1)); }
+  wall(M.seat, [[43, -17.8], [46, -17.8], [49, -17.8], ...arc(49, -20.8, 3, 90, 12, 8)], .75, 0, H, 1.25); wall(M.seat, [[47.9, -20.4], [48, -24.6]], .8, .07, H, 1.05); wall(M.seat, arc(49.6, -25.6, 2.3, -88, 2, 8), .75, .07, H, 1.2);
+  // the subway vent: a rust-stained frame and the grating
+  flat(M.rim, [[43.4, -27.5], [47.5, -27.5], [47.5, -18.6], [43.4, -18.6]], .07); flat(M.stain, [[43.65, -27.3], [47.25, -27.3], [47.25, -18.8], [43.65, -18.8]], .09); flat(M.grate, [[43.85, -27.1], [47.05, -27.1], [47.05, -19], [43.85, -19]], .11, fit(43.85, -27.1, 47.05, -19));
+  // the oval planter: a concrete curb, wider as a seat along its east side
+  const oval = [...arc(48.2, 22.2, 2.05, 180, 360, 14), ...arc(48.2, 28.2, 2.05, 0, 180, 14)];
+  wall(M.rim, [...oval, oval[0]], .3, .07, .5, 0, 0); flat(M.soil, beside(oval, .1, true), .36, tile(4)); wall(M.seat, [[50.25, 22.4], [50.25, 28]], .62, .07, .52, 1.4);
+  const planters = PLANTERS.map(({ x, n, s }) => rounded(x - .95, s, x + .95, n, .8, 4));
+  for (const r of planters) { wall(M.rim, [...r, r[0]], .15, 0, .18, 0, 0); flat(M.soil, r, .12, tile(4)); }
+
+  // ---------- fences: posts and pickets repeated, rails in one piece ----------
+  const fences = [...planters.map((r) => [r.concat([r[0]]), .15]), [[...arc(48.2, 28.2, 2.05, 5, 180, 14), [46.15, 27.6]], .48], [arc(48.2, 22.2, 2.05, 216, 350, 12), .48]], picket = [];
+  for (const [p, y] of fences) { const run = y > .4 ? .5 : .55; for (const h of [y + .06, y + run, y + run - .1]) wall(M.black, p, .03, h, h + .03, 0, 0); for (const [x, n] of along(p, .24)) picket.push([x, n, y - .06]); }
+  repeat("fence pickets", picket, () => { for (const [a, b] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) quad(M.black, [a[0] * .011, a[1] * .011, 0], [b[0] * .011, b[1] * .011, 0], [b[0] * .011, b[1] * .011, .6], [a[0] * .011, a[1] * .011, .6]); });
+
+  // ---------- planting: established but still young (assumed) ----------
+  const beds = [[NBED, .06, north], [SBED, .06, stage], [beside(oval, .35, true), .36, null], ...planters.map((r) => [beside(r, .22, true), .12, null])], grass = [], shrub = [];
+  beds.forEach(([r, y, not], b) => {
+    const xs = r.map((p) => p[0]), ns = r.map((p) => p[1]), step = b < 2 ? .54 : .47, keep = not && beside(ccw(not), -.65, true), edge = ccw(r);
+    const inner = b < 2 ? beside(edge, .25, true) : edge;
+    for (let x = Math.min(...xs); x < Math.max(...xs); x += step) for (let n = Math.min(...ns); n < Math.max(...ns); n += step) {
+      const p = [x + rnd() * step, n + rnd() * step]; if (!inside(p, inner) || (keep && inside(p, keep))) continue;
+      const drift = Math.sin(p[0] * 1.3 + p[1] * .55) + Math.sin(p[1] * .9 - p[0] * .4);                      // perennials and shrubs in drifts among the grasses
+      (drift > .75 ? shrub : grass).push([p[0], p[1], y - .02, rnd() * 6.28, (b < 2 ? .8 : .72) + rnd() * .45]);
+    }
+  });
+  repeat("grasses", grass, () => { const r = seeded(31); for (let i = 0; i < 14; i++) { const a = i * 2.4 + r() * .5, l = .14 + r() * .36, h = .3 + r() * .24, c = [Math.cos(a), Math.sin(a)], w = .06; tri(M.grass, [c[0] * .03 - c[1] * w, c[1] * .03 + c[0] * w, 0], [c[0] * .03 + c[1] * w, c[1] * .03 - c[0] * w, 0], [c[0] * l, c[1] * l, h]); } });
+  repeat("shrubs and perennials", shrub, () => { const r = seeded(32); for (let i = 0; i < 13; i++) { const a = i * 2.4, q = Math.sqrt(i / 13) * .36, h = .5 * (1 - q * q * 3.4) + r() * .06, s = .15 + r() * .05, x = Math.cos(a) * q, n = Math.sin(a) * q, t = r() * 3; tri(M.shrub, [x + Math.cos(t) * s, n + Math.sin(t) * s, h - .07], [x + Math.cos(t + 2.1) * s, n + Math.sin(t + 2.1) * s, h + .03], [x + Math.cos(t + 4.2) * s, n + Math.sin(t + 4.2) * s, h - .02]); } tube(M.shrub, [0, 0, 0], [0, 0, .43], .3, .04, 6); });
+  // Trees: two forms, 4.5 to 6 m
+  const trees = [[48.4, 60.8], [44.8, 56.6], [43, 51.6], [43.4, 46.4], [47.2, 40.8], [48.2, 28.4], [48.1, 22.6], [48.2, 6.6], [46.2, 2.2], [49.6, -2.6], [43.6, -4.4], [40.8, -10.6], [56.5, 58.8], [56.5, 54], [56.9, 38.4], [57.3, 20], [57.3, 15.4], [57.7, -1], [57.7, -6], [58.1, -23.8], [38.4, 47.4]];
+  const place = trees.map(([x, n], i) => [x, n, i === 20 ? .02 : .05, i * 2.1, .84 + rnd() * .3]);
+  [0, 1].forEach((f) => repeat("trees", place.filter((_, i) => i % 2 === f), () => {
+    const r = seeded(40 + f), W = f ? 1.05 : 1.35, C = f ? 3.6 : 3.4, V = f ? 1.75 : 1.45; tube(M.bark, [0, 0, 0], [.03, .02, 2], .07, .05, 6); tube(M.bark, [.03, .02, 2], [0, 0, C + V * .7], .05, .012, 5);
+    for (let i = 0; i < 7; i++) { const a = i * 2.4, h = 1.9 + i * .32; tube(M.bark, [.02, .02, h], [Math.cos(a) * W * .7, Math.sin(a) * W * .7, h + .75], .022, .006, 3); }
+    for (let i = 0; i < 370; i++) { const a = r() * 6.283, z = 2 * r() - 1, q = Math.sqrt(1 - z * z), k = .5 + .5 * Math.cbrt(r()), wob = 1 + .16 * Math.sin(a * 3 + z * 4), p = [Math.cos(a) * q * W * k * wob, Math.sin(a) * q * W * k * wob, C + z * V * k], s = .11 + r() * .08, t = r() * 6.283, tilt = .3 + r() * .9, u = [Math.cos(t) * s, Math.sin(t) * s, 0], v = [-Math.sin(t) * Math.cos(tilt) * s, Math.cos(t) * Math.cos(tilt) * s, Math.sin(tilt) * s];
+      quad(M.leaf, p.map((c, j) => c - u[j]), p.map((c, j) => c - v[j]), p.map((c, j) => c + u[j]), p.map((c, j) => c + v[j])); }
+  }));
+
+  // ---------- lamps, benches, racks, bins, pergola ----------
+  repeat("acorn lamps", [[49.3, -23.9], [51.7, -6.6], [47.5, 32.4], [49.4, 64.4]].map(([x, n]) => [x, n, .06]), () => {
+    tube(M.rim, [0, 0, 0], [0, 0, .16], .34, .34, 10); flat(M.rim, arc(0, 0, .34, 0, 324, 9), .16); tube(M.black, [0, 0, .16], [0, 0, .5], .15, .09, 8); tube(M.black, [0, 0, .5], [0, 0, 3.25], .075, .06, 8); tube(M.black, [0, 0, 3.25], [0, 0, 3.42], .06, .16, 8);
+    tube(M.lamp, [0, 0, 3.42], [0, 0, 3.72], .13, .21, 10); tube(M.lamp, [0, 0, 3.72], [0, 0, 4], .21, .1, 10); tube(M.black, [0, 0, 4], [0, 0, 4.06], .13, .09, 8); tube(M.black, [0, 0, 4.06], [0, 0, 4.25], .05, .004, 6);
+  });
+  // arm toward the street (local -east)
+  repeat("street lights", [[40.3, 44, .02], [40.7, 3, .02], [31.6, -16.4, .02, .7], [51.6, -39.6, .02, .7]], () => {
+    tube(M.black, [0, 0, 0], [0, 0, .9], .2, .13, 8); tube(M.black, [0, 0, .9], [0, 0, 8.9], .11, .07, 8); tube(M.black, [0, 0, 8.9], [0, 0, 9.3], .05, .005, 6); tube(M.black, [0, 0, 8.45], [-2.3, 0, 8.45], .04, .04, 5); tube(M.black, [0, 0, 7.9], [-.9, 0, 8.45], .03, .03, 4); tube(M.black, [-.6, 0, 5.9], [.6, 0, 5.9], .025, .025, 4);
+    tube(M.black, [-2.2, 0, 8.45], [-2.2, 0, 8.05], .05, .07, 6); tube(M.black, [-2.2, 0, 8.05], [-2.2, 0, 7.75], .08, .26, 8); tube(M.lamp, [-2.2, 0, 7.77], [-2.2, 0, 7.6], .2, .1, 8);
+  });
+  // benches face the walk (local -east), backs to the planters
+  const bench = [[55.2, 59.6], [55.2, 54], [55.6, 38.4], [55.9, 20.6], [55.9, 15.6], [56.4, .2], [56.4, -5.4], [56.8, -23.8]].map(([x, n]) => [x, n, .05]).concat([[30.2, 29.4, .03, Math.PI], [21.6, 31, .03]]);
+  repeat("benches", bench, () => { for (const n of [-.85, .85]) { box(M.black, -.28, n - .03, 0, .24, n + .03, .43); box(M.black, .19, n - .03, .43, .25, n + .03, .86, false); box(M.black, -.28, n - .03, .6, .19, n + .03, .64); } for (let i = 0; i < 4; i++) box(M.black, -.26 + i * .115, -.82, .43, -.17 + i * .115, .82, .455, false); for (let i = 0; i < 3; i++) box(M.black, .2, -.82, .52 + i * .12, .24, .82, .61 + i * .12); });
+  const U = [], uAt = (x, n, k, dx, dn, turn) => { for (let i = 0; i < k; i++) U.push([x + dx * i, n + dn * i, .02, turn]); };
+  uAt(40.2, -19.4, 4, 0, -.95, 0); uAt(41.9, -19.4, 4, 0, -.95, 0); uAt(39.7, 48.6, 4, 0, 1, 0); uAt(11.1, -30.3, 3, .77, -.64, .88);
+  repeat("bike racks", U, () => { const p = [[-.38, 0], [-.38, .55], [-.33, .72], [-.2, .83], [0, .87], [.2, .83], [.33, .72], [.38, .55], [.38, 0]]; for (let i = 0; i + 1 < p.length; i++) tube(M.steel, [p[i][0], 0, p[i][1]], [p[i + 1][0], 0, p[i + 1][1]], .03, .03, 5); });
+  repeat("litter bins", [[52.5, 43.6, .05], [55.3, 24.2, .05], [30.4, 9.6, .03], [21.4, 26, .03]], () => { tube(M.black, [0, 0, 0], [0, 0, .85], .24, .3, 10); tube(M.black, [0, 0, .85], [0, 0, .92], .33, .27, 10); flat(M.shadow, arc(0, 0, .3, 0, 324, 9), .8); });
+  box(M.black, 49.75, -4.95, .04, 50.65, -4.4, 1.35);                                                          // the dark cabinet behind the stage
+  // pergola in front of 2647-2651, in two parts
+  for (const [x0, s, x1, n] of [[53.9, 43.2, 59.8, 47], [56.7, 47.35, 59.8, 51.4]]) {
+    for (const x of [x0 + .1, x1 - .1]) for (const q of [s + .1, n - .1]) box(M.black, x - .06, q - .06, .02, x + .06, q + .06, 2.62, false);
+    for (const q of [s + .1, n - .1]) box(M.black, x0, q - .05, 2.62, x1, q + .05, 2.8); for (let n1 = s + .42; n1 < n - .3; n1 += .33) box(M.black, x0, n1 - .03, 2.84, x1, n1 + .03, 2.96); for (const x of [x0 + .1, x1 - .1]) box(M.black, x - .05, s + .16, 2.66, x + .05, n - .16, 2.84);
+  }
+
+  // ---------- the station's canopy: 32.7 x 10.3 m, top 4.5 m ----------
+  const [x0, s0, x1, n0] = [20.7, 5.0, 31.0, 37.7], rect = (d) => [[x0 + d, s0 + d], [x1 - d, s0 + d], [x1 - d, n0 - d], [x0 + d, n0 - d]];
+  sides(M.blue, rect(0), 3.78, 4.44); sides(M.white, rect(-.03), 4.44, 4.52); flat(M.white, rect(-.03), 4.52, undefined, [rect(.22)]); flat(M.white, rect(-.03), 4.44, undefined, [rect(.05)], true); sides(M.white, [...rect(.22)], 4.4, 4.52); { const R = [...rect(.22)].reverse(); R.forEach((a, i) => { const b = R[(i + 1) % 4]; quad(M.white, [...a, 4.4], [...b, 4.4], [...b, 4.52], [...a, 4.52]); }); }
+  flat(M.roof, rect(.22), 4.42, fit(x0, s0, x1, n0)); flat(M.under, rect(0), 3.78, undefined, [], true);
+  for (const n of [11, 17.2, 24, 30.8]) box(M.under, x0 + .3, n - .02, 3.74, x1 - .3, n + .02, 3.78);
+  // four pairs of posts, each two square steel posts side by side
+  for (const n of [7.2, 16.4, 25.7, 34.9]) for (const x of [22.35, 29.35]) { for (const d of [-.19, .19]) box(M.white, x - .17, n + d - .16, .03, x + .17, n + d + .16, 3.78, false); box(M.deep, x - .26, n - .43, .03, x + .26, n + .43, .1, false); }
+  // Glass enclosure over the stair and escalator
+  const glassWall = (a, b, y0, y1, bay, sill = .95) => {
+    const l = Math.hypot(b[0] - a[0], b[1] - a[1]), e = [(b[0] - a[0]) / l, (b[1] - a[1]) / l], k = Math.max(1, Math.round(l / bay)), at = (t) => [a[0] + e[0] * t, a[1] + e[1] * t];
+    quad(M.glass, [...a, y0 + .1], [...b, y0 + .1], [...b, y1 - .08], [...a, y1 - .08]);
+    for (let i = 0; i <= k; i++) { const t = Math.min(l - .04, Math.max(.04, l * i / k)); wall(M.white, [at(t - .035), at(t + .035)], .09, y0, y1, 0, 0); }
+    for (const [h, d] of [[y0, .1], [y0 + sill, .06], [y1 - .5, .05], [y1 - .08, .08]]) wall(M.white, [a, b], .075, h, h + d, 0, 0);
+  };
+  const [gx0, gs, gx1, gn] = [23.2, 6.3, 28.4, 25.1];
+  glassWall([gx0, gs], [gx0, gn], .03, 3.7, 1.56); glassWall([gx1, gs], [gx1, gn], .03, 3.7, 1.56); glassWall([gx0, gs], [gx1, gs], .03, 3.7, 1.3); glassWall([gx0, gn], [gx0 + .75, gn], .03, 3.7, 1); glassWall([gx1 - .8, gn], [gx1, gn], .03, 3.7, 1);
+  box(M.white, gx0 + .8, gn - .05, 2.7, gx1 - .85, gn + .05, 2.8); quad(M.glass, [gx0 + .8, gn, 2.8], [gx1 - .85, gn, 2.8], [gx1 - .85, gn, 3.62], [gx0 + .8, gn, 3.62]);
+  // A stair and an escalator going down inside a pit; f maps (across, along the way down, up) to the ground
+  const descent = (f, w, len, steps, split) => {
+    const R = .17, run = .3, end = steps * run, D = steps * R, q = (m, ...p) => quad(m, ...p.map((v) => f(...v)));
+    for (let i = 0; i < steps; i++) { const m = i < 5 ? M.tread : i < 10 ? M.deep : M.shadow, y = .03 - (i + 1) * R, a = i * run; q(m, [0, a, y], [split, a, y], [split, a + run, y], [0, a + run, y]); q(m, [0, a, y], [0, a, y + R], [split, a, y + R], [split, a, y]); }
+    q(M.shadow, [0, end, .03 - D], [w, end, .03 - D], [w, len, .03 - D], [0, len, .03 - D]);                          // the landing, in shadow
+    q(M.steel, [split, 0, .03], [split + .3, 0, .03], [split + .3, end, .03 - D + .02], [split, end, .03 - D + .02]);
+    for (const [a, b, m] of [[0, end * .4, M.under], [end * .4, len, M.deep]]) for (const x of [0, w]) q(m, [x, a, .03], [x, b, .03], [x, b, .03 - D], [x, a, .03 - D]);
+    q(M.shadow, [0, len, .03 - D], [w, len, .03 - D], [w, len, .03], [0, len, .03]);
+    q(M.deep, [split + .3, 0, 0], [w, 0, 0], [w, end, -D], [split + .3, end, -D]);                       // the escalator's steps
+    for (let i = 0; i < steps; i += 1) q(M.steel, [split + .55, i * run, .045 - i * R], [w - .25, i * run, .045 - i * R], [w - .25, i * run + .05, .045 - i * R - .029], [split + .55, i * run + .05, .045 - i * R - .029]);
+    for (const x of [.09, split + .15, split + .45, w - .12]) { tube(M.black, f(x, 0, .95), f(x, end, .95 - D), .035, .035, 5); for (const t of [.02, .33, .66]) tube(M.steel, f(x, end * t, -D * t), f(x, end * t, .95 - D * t), .022, .022, 4); }
+  };
+  { const I = M.under.side; M.under.side = M.deep.side = M.shadow.side = M.tread.side = M.steel.side = THREE.DoubleSide; void I; }     // pit walls are seen from both sides
+  descent((x, d, y) => [27.7 - x, 24.2 - d, y], 3.8, 10.8, 17, 1.9);
+  wall(M.steel, [[23.9, 13.3], [27.7, 13.3]], .06, .03, 1.05, 0, 0);                                            // guard at the pit's closed end
+  // Elevator: white housing with glazed panels, a blue strip and a low ribbed white roof
+  { const [a, b, c, d] = [21.15, 1.4, 23.75, 4.55], ring = [[a, b], [c, b], [c, d], [a, d]]; prism(M.black, beside(ring, -.03, true), .02, .16); prism(M.white, ring, .16, 3.55); sides(M.blue, beside(ring, -.06, true), 3.42, 3.64); prism(M.white, beside(ring, -.12, true), 3.64, 3.74, undefined, true);
+    ring.forEach((p, i) => { const q = ring[(i + 1) % 4], l = Math.hypot(q[0] - p[0], q[1] - p[1]), e = [(q[0] - p[0]) / l, (q[1] - p[1]) / l], o = [e[1] * .03, -e[0] * .03], P = (t, y) => [p[0] + e[0] * t + o[0], p[1] + e[1] * t + o[1], y]; for (const [t0, t1] of [[.16, l / 2 - .05], [l / 2 + .05, l - .16]]) { quad(M.frost, P(t0, .95), P(t1, .95), P(t1, 2.82), P(t0, 2.82)); quad(M.deep, P(t0, 2.92), P(t1, 2.92), P(t1, 3.32), P(t0, 3.32)); } });
+    const top = [[a + .9, b + 1.2, 4.12], [c - .9, b + 1.2, 4.12], [c - .9, d - 1.2, 4.12], [a + .9, d - 1.2, 4.12]], r = beside(ring, -.12, true); r.forEach((p, i) => { const j = (i + 1) % 4; quad(M.white, [...p, 3.74], [...r[j], 3.74], top[j], top[i]); for (let k = 1; k < 9; k++) { const t = k / 9, m = (u, v) => u.map((z, h) => z + (v[h] - z) * t), A = m([...p, 3.76], [...r[j], 3.76]), B = m([...top[i].slice(0, 2), 4.14], [...top[j].slice(0, 2), 4.14]); tube(M.white, A, B, .035, .035, 3); } }); quad(M.white, ...top); }
+
+  // ---------- the west entrance, 2610 N Milwaukee ----------
+  // its own frame: u along it to the south-west from the street front, v across it toward the south-east
+  const A = [9.09, -31.45], uL = 18.5, vL = 6.5, eu = [(-2.67 - 9.09) / uL, (-45.72 + 31.45) / uL], ev = [(14.14 - 9.09) / 6.54, (-35.61 + 31.45) / 6.54], W = (u, v) => [A[0] + eu[0] * u + ev[0] * v, A[1] + eu[1] * u + ev[1] * v], wr = (u0, v0, u1, v1) => ccw([W(u0, v0), W(u1, v0), W(u1, v1), W(u0, v1)]);
+  const pit = wr(5.2, 1.2, 15.2, 5); flat(M.concrete, wr(-3.4, -.1, uL, vL + .1), G, tile(6), [pit]); sides(M.rim, wr(-3.4, -.1, uL, vL + .1), -.04, G);
+  const wx = wr(0, 0, uL, vL); sides(M.blue, wx, 2.92, 3.52); sides(M.white, beside(wx, -.04, true), 3.52, 3.9); flat(M.white, beside(wx, -.04, true), 3.52, undefined, [beside(wx, .05, true)], true); flat(M.white, beside(wx, -.04, true), 3.9, undefined, [beside(wx, .2, true)]); flat(M.pale, beside(wx, .2, true), 3.88, tile(5)); flat(M.under, wx, 2.92, undefined, [], true);
+  { const c = W(9.2, 3.25); prism(M.steel, ccw([W(8.6, 2.7), W(9.8, 2.7), W(9.8, 3.8), W(8.6, 3.8)]), 3.86, 4.35); void c; }   // one small roof unit (assumed)
+  for (const [u, v] of [[.35, .35], [.35, 6.15]]) prism(M.white, wr(u - .13, v - .13, u + .13, v + .13), .03, 2.9);
+  glassWall(W(3.8, 6.2), W(17.9, 6.2), .03, 2.9, 1.55, .85); glassWall(W(3.8, .5), W(3.8, 1.7), .03, 2.9, 1.2, .85); glassWall(W(3.8, 4.5), W(3.8, 6.2), .03, 2.9, .85, .85); glassWall(W(3.8, .5), W(17.9, .5), .03, 2.9, 1.55, .85); prism(M.white, wr(17.85, .4, 18.05, 6.3), .03, 2.9);
+  // gray panels below the glass on the open side
+  for (let i = 0; i < 9; i++) { const u = 3.95 + i * 1.567; quad(M.frost, [...W(u + 1.37, 6.225), .16], [...W(u, 6.225), .16], [...W(u, 6.225), .84], [...W(u + 1.37, 6.225), .84]); }
+  descent((x, d, y) => [...W(5.2 + d, 1.2 + x), y], 3.8, 10, 17, 1.9);
+  flush(root);
+
+  // ---------- the letters: nine striped letters on the oval planter's west side, reading from the west ----------
+  if (letters) {
+    const L = new THREE.Group(); L.name = "letters"; const HT = 1.15, arcs = (cx, cy, r, a0, a1) => arc(cx, cy, r, a0, a1, 8);
+    const w = .54, c = w / 2, t = HT, k = .13, glyph = {                                                          // stroke centrelines; k is half a stroke
+      L: [[[k, t], [k, k], [w - .02, k]]], A: [[[k, 0], ...arcs(c, t - c, c - k, 180, 0), [w - k, 0]], [[k + .14, .45], [w - k - .14, .45]]], P: [[[k, 0], [k, t - k], ...arcs(c, t - k - .19, .19, 90, -90), [k + .14, t - k - .38]]],
+      C: [[[w - k, t - .42], ...arcs(c, t - c, c - k, 0, 180), ...arcs(c, c, c - k, 180, 360), [w - k, .42]]], I: [[[.14, 0], [.14, t]]], T: [[[0, t - k], [w, t - k]], [[c, 0], [c, t - 2 * k - .005]]],
+    }, text = [["L", "Lred"], ["A", "Lnavy"], [" "], ["P", "Lyellow"], ["L", "Lred"], ["A", "Lnavy"], ["C", "Lyellow"], ["I", "Lred"], ["T", "Lnavy"], ["A", "Lyellow"]];
+    let n = 26.6; const X = 46.5, Y = .34;                                                                        // reading left to right is north to south
+    for (const [ch, col] of text) {
+      if (ch === " ") { n -= .3; continue; }
+      glyph[ch].forEach((path, s) => { for (let b = 0; b < 5; b++) {                                              // five stripes across each stroke: color, white, color, white, color
+        const o0 = k * [-1, -.48, -.24, .24, .48][b], o1 = k * [-.48, -.24, .24, .48, 1][b], p = beside(path, o0), q = beside(path, o1), m = b % 2 ? M.line : M[col], d = (s ? .08 : .1) + (b % 2 ? -.008 : 0), P = ([a, h], e) => [X - e, n - a, Y + h];
+        for (let i = 0; i + 1 < path.length; i++) { quad(m, P(p[i], -d), P(p[i + 1], -d), P(q[i + 1], -d), P(q[i], -d)); quad(m, P(p[i + 1], d), P(p[i], d), P(q[i], d), P(q[i + 1], d)); if (b === 0) quad(m, P(p[i], d), P(p[i + 1], d), P(p[i + 1], -d), P(p[i], -d)); if (b === 4) quad(m, P(q[i], -d), P(q[i + 1], -d), P(q[i + 1], d), P(q[i], d)); }
+        const z = path.length - 1; quad(m, P(p[0], -d), P(q[0], -d), P(q[0], d), P(p[0], d)); quad(m, P(q[z], -d), P(p[z], -d), P(p[z], d), P(q[z], d)); } });
+      n -= (ch === "I" ? .28 : w) + .1;
+    }
+    flush(L, "letters "); root.add(L);
+  }
+  return root;
+}
