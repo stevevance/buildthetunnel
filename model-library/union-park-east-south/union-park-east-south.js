@@ -253,15 +253,19 @@ export function buildUnionParkEastSouth({ THREE, origin = UNION_PARK_EAST_SOUTH_
     roof: "paving", par: 0.35, base: (i) => (i ? null : 0),
     front: (i, w) => { const cols = [["p", 1, "evobase"]]; for (let b = 0; b < 8; b++) cols.push(["g", 4.6], ["p", 1, b > 5 ? "evobase" : "metal"]); curtain(w, [0.1, 4.7], cols, { bh: 0.44, shut: 0, lift: -0.06, step: 1.55 }); face("metal", w, 0, w.L, 4.7, POD); rail(w, 0.2, w.L - 0.2, POD + 0.4, -0.15, 1.1); return true; },
   });
-  { // the pool: an S along the terrace, with its paler rim; loungers, planters and a small lawn
-    const L = [], R = [], L2 = [], R2 = [];
-    for (let i = 0; i <= 44; i++) {
-      const t = i / 44, u = 74.5 + t * 24, c = 6.6 + Math.sin(t * Math.PI * 3 + 2) * 2.7, h = (1.25 + 0.75 * (0.5 + 0.5 * Math.cos(t * Math.PI * 3.2))) * Math.sqrt(Math.max(0, 1 - Math.pow(Math.abs(2 * t - 1), 7)));
-      L.push(ev(u, c - h)); R.push(ev(u, c + h)); L2.push(ev(u + (t - 0.5) * 1.1, c - h - 0.45)); R2.push(ev(u + (t - 0.5) * 1.1, c + h + 0.45));
+  { // the pool, traced from the county's 2025 aerial (u, v in metres along and into the terrace), with its paler rim; loungers, planters and a small lawn
+    const TRACE = [[75.13,7.44],[74.83,5.94],[75.36,4.45],[76.48,3.1],[77.88,2.28],[79.29,2.11],[80.43,2.68],[81.17,3.77],[82.05,4.26],[83.34,4.0],[84.58,3.06],[85.75,2.38],[87.08,2.47],[88.03,3.53],[89.08,4.22],[90.31,4.03],[91.35,2.94],[92.32,2.11],[93.72,1.93],[95.12,2.58],[96.0,3.9],[95.96,5.58],[95.23,6.92],[93.79,7.71],[91.96,7.86],[90.52,7.25],[89.23,6.06],[87.83,5.41],[86.14,5.55],[84.62,6.27],[83.5,7.3],[82.29,7.63],[81.15,7.05],[80.05,6.01],[78.71,6.1],[77.39,6.98],[76.16,7.74]];
+    // A smooth curve through the traced points, and the same curve pushed out by the rim's width
+    const curve = [], N = TRACE.length;
+    for (let i = 0; i < N; i++) {
+      const [a, b, c, d] = [-1, 0, 1, 2].map((k) => TRACE[(i + k + N) % N]);
+      for (const t of [0, 1 / 3, 2 / 3]) curve.push([0, 1].map((k) => 0.5 * (2 * b[k] + (c[k] - a[k]) * t + (2 * a[k] - 5 * b[k] + 4 * c[k] - d[k]) * t * t + (3 * b[k] - a[k] - 3 * c[k] + d[k]) * t * t * t)));
     }
-    flat("terra", [...L2, ...R2.reverse()], POD + 0.05); flat("water", [...L.slice(1, -1), ...R.slice(1, -1).reverse()], POD + 0.09);
+    let area = 0; for (let i = 0; i < curve.length; i++) { const a = curve[i], b = curve[(i + 1) % curve.length]; area += a[0] * b[1] - b[0] * a[1]; }
+    const out = (w) => curve.map((q, i) => { const a = curve.at(i - 1), b = curve[(i + 1) % curve.length], dx = b[0] - a[0], dy = b[1] - a[1], l = Math.hypot(dx, dy) * Math.sign(area); return ev(q[0] + dy / l * w, q[1] - dx / l * w); });
+    flat("terra", out(0.38), POD + 0.05); flat("water", out(0), POD + 0.09);
     flat("grass", [[60, 1], [66.5, 1], [66.5, 9.5], [60, 9.5]].map(([u, v]) => ev(u, v)), POD + 0.08);
-    for (let i = 0; i < 15; i++) { const u = 69 + i * 2.05; put("wood", E, u, POD + 0.25, -1.9, 0.62, 0.3, 1.75); if (i % 2) put("terra", E, u + 5, POD + 0.25, -11.6, 0.62, 0.3, 1.75); }
+    for (let i = 0; i < 15; i++) { const u = 69 + i * 2.05; put("wood", E, u, POD + 0.25, -1.05, 0.62, 0.3, 1.75); if (i % 2) put("terra", E, u + 5, POD + 0.25, -11.6, 0.62, 0.3, 1.75); }
     for (let i = 0; i < 6; i++) { cubeE("metal2", 101.5 + (i % 3) * 2.9, 103.2 + (i % 3) * 2.9, 2 + (i > 2 ? 5 : 0), 3.7 + (i > 2 ? 5 : 0), POD, POD + 0.72); }
     for (let i = 0; i < 9; i++) { const [x, z] = ev(68 + i * 4.7, 12.2); cubeE("metal", 67.2 + i * 4.7, 68.8 + i * 4.7, 11.7, 12.7, POD, POD + 0.6); bush(x, POD + 0.9, z, 0.75, i); }
     // a pergola over the terrace's east end
