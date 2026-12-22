@@ -56,7 +56,7 @@ export function buildStMarysDivision({ THREE, origin = ST_MARYS_DIVISION_CENTRE 
     const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping; return t;
   };
-  const streaks = (g, s, n, col, len) => { for (let i = 0; i < n; i++) { const x = rnd() * s, w = 2 + rnd() * s / 40, l = s * len * (0.3 + rnd() * 0.7), a = 0.03 + rnd() * 0.09;
+  const streaks = (g, s, n, col, len) => { for (let i = 0; i < n; i++) { const x = rnd() * s, w = 2 + rnd() * s / 40, l = s * len * (0.3 + rnd() * 0.7), a = 0.02 + rnd() * 0.055;
     const k = g.createLinearGradient(0, 0, 0, l); k.addColorStop(0, `rgba(${col},${a})`); k.addColorStop(1, `rgba(${col},0)`); g.fillStyle = k; g.fillRect(x, 0, w, l); } };
   // exposed aggregate, one storey high, with the panel joint at its top edge
   const aggregate = paint(512, (g, s) => {
@@ -66,29 +66,29 @@ export function buildStMarysDivision({ THREE, origin = ST_MARYS_DIVISION_CENTRE 
   });
   // smooth panels with fine upright ribs; the joint again at the top
   const ribbed = (joint, n) => paint(512, (g, s) => {
-    g.fillStyle = "#efece5"; g.fillRect(0, 0, s, s);
-    for (let x = 0; x < s; x += 16) { g.fillStyle = "rgba(90,84,72,.10)"; g.fillRect(x, 0, 4, s); g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(x + 5, 0, 3, s); }
+    g.fillStyle = "#fffefb"; g.fillRect(0, 0, s, s);
+    for (let x = 0; x < s; x += 16) { g.fillStyle = "rgba(90,84,72,.07)"; g.fillRect(x, 0, 4, s); g.fillStyle = "rgba(255,255,255,.25)"; g.fillRect(x + 5, 0, 3, s); }
     streaks(g, s, n, "84,72,54", 0.95);
-    if (joint) { g.fillStyle = "#96907f"; g.fillRect(0, 0, s, 5); } else { g.fillStyle = "#a8a294"; g.fillRect(0, 0, 4, s); }
+    if (joint) { g.fillStyle = "#aaa596"; g.fillRect(0, 0, s, 5); } else { g.fillStyle = "#bbb6a9"; g.fillRect(0, 0, 4, s); }
   });
   // the louvered boxes: weathered on top, streaked down the sides
   const weathered = paint(512, (g, s) => {
-    g.fillStyle = "#e3dfd6"; g.fillRect(0, 0, s, s);
+    g.fillStyle = "#efece5"; g.fillRect(0, 0, s, s);
     for (let i = 0; i < 6000; i++) { const v = 140 + rnd() * 110 | 0; g.fillStyle = `rgba(${v},${v - 4},${v - 12},.22)`; g.fillRect(rnd() * s, rnd() * s, 3, 3); }
     streaks(g, s, 90, "60,58,52", 1); streaks(g, s, 40, "255,253,246", 0.8);
   });
   // the sill under a louver: rust and lime runs
   const rust = paint(512, (g, s) => {
-    g.fillStyle = "#e9e4d9"; g.fillRect(0, 0, s, s); streaks(g, s, 60, "70,60,48", 1);
+    g.fillStyle = "#f4f1ea"; g.fillRect(0, 0, s, s); streaks(g, s, 60, "70,60,48", 1);
     for (let i = 0; i < 46; i++) { const x = rnd() * s, w = 3 + rnd() * 12, l = s * (0.3 + rnd() * 0.7), k = g.createLinearGradient(0, 0, 0, l), c = rnd() < 0.55 ? "134,78,40" : "88,74,58";
-      k.addColorStop(0, `rgba(${c},.55)`); k.addColorStop(1, `rgba(${c},0)`); g.fillStyle = k; g.fillRect(x, 0, w, l); }
+      k.addColorStop(0, `rgba(${c},.42)`); k.addColorStop(1, `rgba(${c},0)`); g.fillStyle = k; g.fillRect(x, 0, w, l); }
   });
 
   /* ---- materials ---- */
   const M = {}, mat = (n, color, o = {}) => (M[n] = new THREE.MeshStandardMaterial({ name: n, color, roughness: 0.95, metalness: 0, ...o }));
   const vc = { vertexColors: true };
-  mat("shaft", 0xe4d6bf, { map: aggregate, ...vc }); mat("pale", 0xe6dfd0, { map: ribbed(true, 9), ...vc }); mat("base", 0xe2dac9, { map: ribbed(false, 13), ...vc });
-  mat("plain", 0xd6cebe, vc); mat("box", 0xd2c9b7, { map: weathered, ...vc }); mat("sill", 0xeae0cd, { map: rust, ...vc });
+  mat("shaft", 0xf9f5ec, { map: aggregate, ...vc }); mat("pale", 0xfffdf4, { map: ribbed(true, 9), ...vc }); mat("base", 0xfffdf4, { map: ribbed(false, 13), ...vc });
+  mat("plain", 0xf0ede3, vc); mat("box", 0xe3ded2, { map: weathered, ...vc }); mat("sill", 0xf4efe4, { map: rust, ...vc });
   mat("louver", 0x2b2925); mat("slat", 0x4b4740); mat("frame", 0x38352f); mat("glass", 0x4a5964, { roughness: 0.55 }); mat("blind", 0x9a9384, { roughness: 0.7 });
   mat("ribbon", 0x465561, { roughness: 0.55 }); mat("wallglass", 0x5d7484, { roughness: 0.5 });
   mat("roof", 0xaaa28f, vc); mat("white", 0xdcdad3, vc); mat("tan", 0xd9b98d); mat("sedum", 0x646741); mat("stain", 0x8a6b4e);
@@ -204,7 +204,7 @@ export function buildStMarysDivision({ THREE, origin = ST_MARYS_DIVISION_CENTRE 
       if (mullion) onWall("spandrel", k, u, WALL + 0.19, (F0 - .5 + 65.3) / 2, 0.46, 65.3 - F0 + .5, 0.38, 1.02);
     }
     // the open level's columns, under the mullions, and an edge beam
-    for (const u of GAPS) { const y0 = { N: u > 10 ? 10.1 : 0, W: u > 12 ? 13.8 : 10, S: 13.8, E: 13.8 }[k]; onWall("spandrel", k, u, WALL - 0.42, (y0 + SOFFIT) / 2, 0.74, SOFFIT - y0, 0.8, 1); }
+    for (const u of GAPS) { const y0 = { N: u > 10 ? 10.1 : 0, W: u > 12 ? 13.8 : 10, S: 13.8, E: 13.8 }[k]; onWall("spandrel", k, u, WALL - 0.42, (y0 + SOFFIT) / 2, 0.68, SOFFIT - y0, 0.8, 1); }
     onWall("spandrel", k, 6.35, WALL + 0.1, SOFFIT + .47, 32.4, 0.9, 0.2, 1.0);
   }
 

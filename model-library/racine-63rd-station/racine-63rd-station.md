@@ -1,6 +1,6 @@
 # Racine/63rd station (CTA Green Line, Ashland/63rd branch)
 
-Research for a model of the closed station as if open today: the real station, restored. Nothing is built. Researched 2026-12-22.
+Research for a model of the closed station as if open today: the real station, restored. Researched and built 2026-12-22 (see "Built").
 Numbers and outlines: `refs/measurements.json`. Heights: `refs/lidar.txt`. Aerials with outlines: `refs/ortho-2025-osm.jpg`.
 
 ## Facts
@@ -37,7 +37,7 @@ Numbers and outlines: `refs/measurements.json`. Heights: `refs/lidar.txt`. Aeria
 | `private/look/chicagol-*` | https://www.chicago-l.org/stations/racine.html, Graham Garfield and others, all rights reserved | Look only: front in 2007, cornice, platforms |
 | facts only | https://en.wikipedia.org/wiki/Racine_station_(CTA_Green_Line) ; https://chicago.suntimes.com/transportation/2026/12/08/cta-seeks-community-input-on-long-awaited-plan-to-reopen-englewood-racine-green-line-station | |
 
-Not searched properly: Flickr. Not used: Google Maps, news photos, listings, Nearmap.
+Not searched properly: Flickr. Not used: Google Maps, news photos, listings. Nearmap (March 2026, `private/nearmap/`, look only): the shops' roof fans.
 
 ## Known traps
 
@@ -45,10 +45,6 @@ Not searched properly: Flickr. Not used: Google Maps, news photos, listings, Nea
 - House size: 40 x 40 ft published, about 10 x 13 m in OpenStreetMap. Nothing overhead can settle it.
 - LiDAR shows no platform deck, because there was none in 2022.
 - The gray map's shops block reaches the ground and buries the house's south 3.5 m.
-
-## Proposed details, choices and budget
-
-See the coordinator's report; add the approved list here. Suggested: tier L, 90,000 triangles, 35 materials.
 
 ## Approved (2026-12-22): the station drawn open, restored and maintained
 
@@ -66,3 +62,31 @@ This is our restoration, not the CTA's design; the CTA expects to show its first
 11. Working lamps in the original shepherd's-crook style, and lights under the canopies.
 12. The Racine Shops (beige brick on cream columns) in simple form.
 13. Elevators: a plain glass and steel one to each platform, marked as assumed.
+
+## Built (2026-12-22)
+
+`racine-63rd-station.js`: `buildRacine63rdStation({ THREE, origin, elevators = true })`. Groups: `station`, `viaduct`, `racine-shops`, `ground`, `elevators`. Laid out along the line, turned 1.1 degrees north of east in the geometry. y = 0 is 181.45 m NAVD88. All 13 approved items are drawn. 47,628 triangles, 34 materials.
+
+- **The house's front is 12.2 m, as published, not OpenStreetMap's 13.3 m.** At 12.2 m the front agrees with the 2007 photo: the pediment's south tip lands just under the shops' corner. Heights follow that scale: cornice top 4.6 m, pediment peak 5.7 m (the research had 5.9).
+- **The stairs' middle landing is 3.75 m up,** so people clear the girders' undersides (5.95 m) by 2.2 m. The flights are about 35 degrees. The north flight is about 0.8 m farther from the track than in OpenStreetMap, to leave a way past on the platform.
+
+### The elevators (assumed, group `elevators`)
+
+- **North:** just north of the alley, x 3.2 to 5.4, z -11.2 to -9.15. The street door faces Racine Ave's west sidewalk. A 2.5 m landing crosses over the alley, which stays clear, to a gap between two canopy posts. It takes a corner of the planted edge of the lot to the north; who owns it wasn't checked.
+- **South:** at the platform's east end, across Racine Ave, x 25.7 to 27.8, z 3.5 to 5.6. The street door faces the east sidewalk. A 3.6 m landing crosses over that sidewalk. The shops stand right behind the south platform and leave no room on the west side. It takes a corner of a vacant lot; who owns it wasn't checked.
+- Each is 2.1 to 2.2 m square, about 12 m tall, glass on a steel frame, with a two-leaf door at each level.
+
+### Other assumptions
+
+- Deck height 8.1 m, plank pattern, the pale edge board.
+- Bents (pairs of columns) at x -57, -48.8, -34.8, -20.6, -6.35, 8.7, 22, 33. Those at Racine Ave and either side of the V stairs come from photos, the others are spaced to match. Column spacing 7 m, from the 2007 photo.
+- Girder depths, floor bracing, the closed ends of the track 5 to 12 m past the platforms, the third rail's place.
+- Window panes (three by three), the wood doors with glass and transoms, door hardware, the house's flat roof, its back wall and door.
+- Restored colors, picked by eye from the photos and lightened for clean paint and brick.
+- Lamps: seven shepherd's-crook lamps on each platform, one hung light per canopy bay, nine work lights under the tracks. The style follows the old photo; the count and places are invented.
+- One board and one glazed windbreak on each platform (seen on the north one), two benches on each (invented).
+- The south platform mirrors the north one, narrower.
+- Racine Shops: east windows, columns and lamps from photos; the west windows, the closed rear half of the ground level with its two doors, the inner columns, hatches and pipes are assumed. The parked window air conditioners and wall signs are left out.
+- The ground is flat. The rail yard, the fences and the planting aren't drawn.
+
+Left out on purpose: the later metal awning, the murals, every sign and letter.

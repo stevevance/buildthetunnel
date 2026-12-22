@@ -9,7 +9,7 @@
 //     (drawn established but young, as the user asked; the photos show it just planted).
 //   y = 0 is the plaza's ground, 181.96 m NAVD88. Paving lies 3 to 9 cm over it.
 // The letters are their own group, "letters"; pass { letters: false } to leave them out.
-// About 55,000 triangles and 35 materials (the .json sidecar has the exact counts).
+// About 58,000 triangles and 36 materials (the .json sidecar has the exact counts).
 //
 // Inside, points are written as in measurements.json: metres east and north of [-87.7080, 41.9295].
 export const LA_PLACITA_CENTRE = [-87.70748, 41.92954];
@@ -38,7 +38,10 @@ const OSM = {
 const shift = (o) => [(REF[0] - o[0]) * 111320 * Math.cos(o[1] * Math.PI / 180), (o[1] - REF[1]) * 111070];
 const rings = (list, o) => { const [ox, oz] = shift(o); return list.map((r) => [...r, r[0]].flatMap(([x, n]) => [x + ox, -n + oz])); };
 export function laPlacitaSite(origin = LA_PLACITA_CENTRE) { return rings([PLAZA, ISLAND, WEST], origin); }
-export function laPlacitaBuildingFootprints(origin = LA_PLACITA_CENTRE) { return rings(Object.values(OSM), origin); }
+// The elevator housing (way 1110335656) and an old bus shelter (1175512983) are so small that the map, which pulls footprints in by
+// 0.75 m, would keep its gray copies: these two rings are their boxes grown by 1.3 m
+const SMALL = [[[19.84, 0.03], [25.05, 0.03], [25.05, 5.86], [19.84, 5.86]], [[4.65, 1.82], [11.54, 1.82], [11.54, 8.36], [4.65, 8.36]]];
+export function laPlacitaBuildingFootprints(origin = LA_PLACITA_CENTRE) { return [...rings(Object.values(OSM), origin), ...rings(SMALL, origin)]; }
 
 // ---------- small helpers ----------
 const seeded = (a) => () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
@@ -120,7 +123,8 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
     glass: std(0x9fb4b8, { transparent: true, opacity: .38, roughness: .55, depthWrite: false, side: THREE.DoubleSide }), frost: std(0x8f9a9b, { roughness: .6 }),
     tread: std(0x8b8a85), deep: std(0x55565a), shadow: std(0x303236), bark: std(0x6f6253), lamp: std(0xf0e6c8, { emissive: 0x7a6a3c, emissiveIntensity: .35, roughness: .6 }),
     leaf: std(0x6f8f45, { side: THREE.DoubleSide }), grass: std(0x7f9850, { side: THREE.DoubleSide }), shrub: std(0x5c7d42, { side: THREE.DoubleSide }),
-    Lred: std(0xcf4a36), Lnavy: std(0x27395f), Lyellow: std(0xe6b53a),
+    // the letters face west, away from the map's light: a little glow keeps their paint bright
+    Lred: std(0xe2572f, { emissive: 0xe2572f, emissiveIntensity: .22 }), Lnavy: std(0x1f2f63, { emissive: 0x1f2f63, emissiveIntensity: .22 }), Lyellow: std(0xf8c832, { emissive: 0xf8c832, emissiveIntensity: .22 }), Lwhite: std(0xf5f3ec, { emissive: 0xf5f3ec, emissiveIntensity: .22 }),
   };
   // Triangles collected per material, then one mesh each. Points are [east, north, up].
   let bins = new Map();
@@ -208,11 +212,12 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
   for (const r of planters) { wall(M.rim, [...r, r[0]], .15, 0, .18, 0, 0); flat(M.soil, r, .12, tile(4)); }
 
   // ---------- fences: posts and pickets repeated, rails in one piece ----------
-  const fences = [...planters.map((r) => [r.concat([r[0]]), .15]), [[...arc(48.2, 28.2, 2.05, 5, 180, 14), [46.15, 27.6]], .48], [arc(48.2, 22.2, 2.05, 216, 350, 12), .48]], picket = [];
+  const fences = [...planters.map((r) => [r.concat([r[0]]), .15]), [[...arc(48.2, 28.2, 2.05, 5, 180, 14), [46.15, 27.6]], .48], [arc(48.2, 22.2, 2.05, 192, 350, 12), .48]], picket = [];
   for (const [p, y] of fences) { const run = y > .4 ? .5 : .55; for (const h of [y + .06, y + run, y + run - .1]) wall(M.black, p, .03, h, h + .03, 0, 0); for (const [x, n] of along(p, .24)) picket.push([x, n, y - .06]); }
   repeat("fence pickets", picket, () => { for (const [a, b] of [[[-1, -1], [1, -1]], [[1, -1], [1, 1]], [[1, 1], [-1, 1]], [[-1, 1], [-1, -1]]]) quad(M.black, [a[0] * .011, a[1] * .011, 0], [b[0] * .011, b[1] * .011, 0], [b[0] * .011, b[1] * .011, .6], [a[0] * .011, a[1] * .011, .6]); });
 
   // ---------- planting: established but still young (assumed) ----------
+  // (the oval planter stays low, so the letters read from the street)
   const beds = [[NBED, .06, north], [SBED, .06, stage], [beside(oval, .35, true), .36, null], ...planters.map((r) => [beside(r, .22, true), .12, null])], grass = [], shrub = [];
   beds.forEach(([r, y, not], b) => {
     const xs = r.map((p) => p[0]), ns = r.map((p) => p[1]), step = b < 2 ? .54 : .47, keep = not && beside(ccw(not), -.65, true), edge = ccw(r);
@@ -220,7 +225,7 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
     for (let x = Math.min(...xs); x < Math.max(...xs); x += step) for (let n = Math.min(...ns); n < Math.max(...ns); n += step) {
       const p = [x + rnd() * step, n + rnd() * step]; if (!inside(p, inner) || (keep && inside(p, keep))) continue;
       const drift = Math.sin(p[0] * 1.3 + p[1] * .55) + Math.sin(p[1] * .9 - p[0] * .4);                      // perennials and shrubs in drifts among the grasses
-      (drift > .75 ? shrub : grass).push([p[0], p[1], y - .02, rnd() * 6.28, (b < 2 ? .8 : .72) + rnd() * .45]);
+      (drift > .75 ? shrub : grass).push([p[0], p[1], y - .02, rnd() * 6.28, ((b < 2 ? .8 : .72) + rnd() * .45) * (b === 2 ? .5 : 1)]);
     }
   });
   repeat("grasses", grass, () => { const r = seeded(31); for (let i = 0; i < 14; i++) { const a = i * 2.4 + r() * .5, l = .14 + r() * .36, h = .3 + r() * .24, c = [Math.cos(a), Math.sin(a)], w = .06; tri(M.grass, [c[0] * .03 - c[1] * w, c[1] * .03 + c[0] * w, 0], [c[0] * .03 + c[1] * w, c[1] * .03 - c[0] * w, 0], [c[0] * l, c[1] * l, h]); } });
@@ -309,21 +314,35 @@ export function buildLaPlacita({ THREE, origin = LA_PLACITA_CENTRE, letters = tr
   descent((x, d, y) => [...W(5.2 + d, 1.2 + x), y], 3.8, 10, 17, 1.9);
   flush(root);
 
-  // ---------- the letters: nine striped letters on the oval planter's west side, reading from the west ----------
+  // ---------- the letters: nine striped letters on the oval planter's west curb, reading from the west ----------
+  // Each is a white body with three raised colored lines along every stroke, on a short white base (shapes from L6).
   if (letters) {
-    const L = new THREE.Group(); L.name = "letters"; const HT = 1.15, arcs = (cx, cy, r, a0, a1) => arc(cx, cy, r, a0, a1, 8);
-    const w = .54, c = w / 2, t = HT, k = .13, glyph = {                                                          // stroke centrelines; k is half a stroke
-      L: [[[k, t], [k, k], [w - .02, k]]], A: [[[k, 0], ...arcs(c, t - c, c - k, 180, 0), [w - k, 0]], [[k + .14, .45], [w - k - .14, .45]]], P: [[[k, 0], [k, t - k], ...arcs(c, t - k - .19, .19, 90, -90), [k + .14, t - k - .38]]],
-      C: [[[w - k, t - .42], ...arcs(c, t - c, c - k, 0, 180), ...arcs(c, c, c - k, 180, 360), [w - k, .42]]], I: [[[.14, 0], [.14, t]]], T: [[[0, t - k], [w, t - k]], [[c, 0], [c, t - 2 * k - .005]]],
+    const L = new THREE.Group(); L.name = "letters"; const t = 1.08, w = .54, c = w / 2, k = .068, foot = .11, r = c - k, bowl = .3 * t - k, bar = .47 * t;   // k is half a stroke
+    const glyph = {                                                                                            // [width, stroke centerlines, feet]
+      L: [.41, [[[k, t], [k, k], [.41, k]]], [[0, .41]]],
+      A: [w, [[[k, 0], ...arc(c, t - c, r, 180, 0, 12), [w - k, 0]], [[2 * k, bar], [w - 2 * k, bar]]], [[0, 2 * k], [w - 2 * k, w]]],
+      P: [w, [[[k, 0], [k, t - k], ...arc(w - k - bowl, t - k - bowl, bowl, 90, -90, 12), [2 * k, t - k - 2 * bowl]]], [[0, 2 * k]]],
+      C: [w, [[[w - k, .7 * t], ...arc(c, t - c, r, 0, 180, 10), ...arc(c, c, r, 180, 360, 10), [w - k, .3 * t]]], [[0, w]]],
+      I: [2 * k, [[[k, 0], [k, t]]], [[0, 2 * k]]],
+      T: [.5, [[[0, t - k], [.5, t - k]], [[.25, 0], [.25, t - 2 * k]]], [[.25 - k, .25 + k]]],
     }, text = [["L", "Lred"], ["A", "Lnavy"], [" "], ["P", "Lyellow"], ["L", "Lred"], ["A", "Lnavy"], ["C", "Lyellow"], ["I", "Lred"], ["T", "Lnavy"], ["A", "Lyellow"]];
-    let n = 26.6; const X = 46.5, Y = .34;                                                                        // reading left to right is north to south
+    let n = 26.95; const X = 46.15, Y = .5 + foot, D = .05, E = .068;                                           // on the curb; left to right is north to south
     for (const [ch, col] of text) {
-      if (ch === " ") { n -= .3; continue; }
-      glyph[ch].forEach((path, s) => { for (let b = 0; b < 5; b++) {                                              // five stripes across each stroke: color, white, color, white, color
-        const o0 = k * [-1, -.48, -.24, .24, .48][b], o1 = k * [-.48, -.24, .24, .48, 1][b], p = beside(path, o0), q = beside(path, o1), m = b % 2 ? M.line : M[col], d = (s ? .08 : .1) + (b % 2 ? -.008 : 0), P = ([a, h], e) => [X - e, n - a, Y + h];
-        for (let i = 0; i + 1 < path.length; i++) { quad(m, P(p[i], -d), P(p[i + 1], -d), P(q[i + 1], -d), P(q[i], -d)); quad(m, P(p[i + 1], d), P(p[i], d), P(q[i], d), P(q[i + 1], d)); if (b === 0) quad(m, P(p[i], d), P(p[i + 1], d), P(p[i + 1], -d), P(p[i], -d)); if (b === 4) quad(m, P(q[i], -d), P(q[i + 1], -d), P(q[i + 1], d), P(q[i], d)); }
-        const z = path.length - 1; quad(m, P(p[0], -d), P(q[0], -d), P(q[0], d), P(p[0], d)); quad(m, P(q[z], -d), P(p[z], -d), P(p[z], d), P(q[z], d)); } });
-      n -= (ch === "I" ? .28 : w) + .1;
+      if (ch === " ") { n -= .28; continue; }
+      const [wide, strokes, feet] = glyph[ch], P = ([a, h], e) => [X - e, n - a, Y + h];
+      // a ribbon between offsets o0 and o1 of a stroke, from depth e0 to e1 on one face (side 1 west, -1 east)
+      const face = (m, p, q, e, side) => { for (let i = 0; i + 1 < p.length; i++) side < 0 ? quad(m, P(p[i + 1], -e), P(p[i], -e), P(q[i], -e), P(q[i + 1], -e)) : quad(m, P(p[i], e), P(p[i + 1], e), P(q[i + 1], e), P(q[i], e)); };
+      const edge = (m, p, a, b) => { for (let i = 0; i + 1 < p.length; i++) quad(m, P(p[i], a), P(p[i + 1], a), P(p[i + 1], b), P(p[i], b)); };
+      for (const path of strokes) {
+        const z = path.length - 1, p = beside(path, -k), q = beside(path, k);
+        face(M.Lwhite, p, q, D, 1); face(M.Lwhite, p, q, D, -1); edge(M.Lwhite, p, -D, D); edge(M.Lwhite, [...q].reverse(), -D, D); edge(M.Lwhite, [q[0], p[0]], -D, D); edge(M.Lwhite, [p[z], q[z]], -D, D);
+        for (const [a, b] of [[-1, -.5], [-.24, .24], [.5, 1]]) { const u = beside(path, a * k), v = beside(path, b * k); for (const side of [1, -1]) { const [e0, e1] = side > 0 ? [D, E] : [-E, -D]; face(M[col], u, v, E, side); edge(M[col], u, e0, e1); edge(M[col], [...v].reverse(), e0, e1); edge(M[col], [v[0], u[0]], e0, e1); edge(M[col], [u[z], v[z]], e0, e1); } }
+      }
+      for (const [a, b] of feet) box(M.Lwhite, X - D, n - b, .49, X + D, n - a, Y, false);
+      if (ch === "C") {                                                                                         // the C's base rises to meet its round underside
+        const under = arc(c, c, c, 180, 360, 12), down = under.map(([a]) => [a, 0]); face(M.Lwhite, down, under, D - .02, 1); face(M.Lwhite, down, under, D - .02, -1);
+      }
+      n -= wide + .075;
     }
     flush(L, "letters "); root.add(L);
   }

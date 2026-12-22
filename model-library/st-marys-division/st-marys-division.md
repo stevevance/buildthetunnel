@@ -12,6 +12,20 @@ Module `st-marys-division.js`; 83,953 triangles, 29 materials, 3,158 instances (
   south 4, west 5); 15 small shafts on the southwest wing (3 north, 5 round the end, 7 south).
 - y = 0 is 598.0 ft NAVD88 (182.27 m).
 
+## Concrete colors
+
+Lightened and grayed on 2026-12-22 after a look on the real map; stains made about 40% fainter (rust 25%). Average colors in the
+Development Map's light, sampled over the same patches of wall before and after:
+
+| Face | Before | After |
+|---|---|---|
+| Panels, sunlit south | #b7ae9c | #d9d5ca |
+| Shafts, sunlit south | #a99b83 | #b9b2a3 |
+| Panels, shaded north | #7e786a | #97948a |
+| Shafts, shaded north | #766b59 | #827c70 |
+
+Compared with stm-54195052844, stm-54194790616 and the user's c91.
+
 ## Assumed
 
 - The open level's underside (25.3 m), the boxes' size and depth in section, window sizes, the depth of the recess.

@@ -18,10 +18,12 @@ y = 0 is the plaza's ground, 181.96 m NAVD88. The LA PLACITA letters are the gro
 
 - **The planting is drawn as established but young, as the user asked: full grasses, perennials and shrubs, and trees a few years on (about 4.5 to 6 m). The 2026 photos show it just planted.** Species, and exact tree places, are invented.
 - Middle paving: the diamond layout follows L20, L6 and the aerial, but the small steps inside each diamond are a simplification. North paving: no close photo exists; the butterflies' size and spacing are a reading of the aerial, L11 and the City's 2021 plan.
-- Heights: seat walls 0.5 m, stage 0.6 m, fences 0.55 m, acorn lamps 4.2 m, street lights 9.3 m, pergola 3 m, letters 1.15 m. Exact places of benches, bike racks, bins and lamps.
+- Heights: seat walls 0.5 m, stage 0.6 m, fences 0.55 m, acorn lamps 4.2 m, street lights 9.3 m, pergola 3 m, letters 1.08 m on 0.11 m bases. Exact places of benches, bike racks, bins and lamps.
 - Stairs and escalators: which side is which, their widths, and the depth (2.9 m, where they end in shadow). The canopy's stair goes down from its north end.
 - West entrance: back wall, the inside, and one small roof unit. Its roof stains are light.
 - Canopy roof stains follow the look of the aerials, not their exact shapes.
+
+- Letters: shapes, colors and proportions follow a close-up of L6. Their thickness, and their backs (drawn like the fronts), are assumed. The planter's plants are kept low so the letters read from the street.
 
 ## Left out
 
