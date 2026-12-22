@@ -34,23 +34,23 @@ The coordinator picks a tier before launching. Budgets are caps, not targets.
   - Keep a rough count of tool calls.
 - **Model and effort:** Opus 5.6 at `medium`. Its effort levels aren't Opus 5.5's, so don't carry an old setting over; go to
   `high` only for a model whose `medium` run fell short, and log it.
-- **Above L needs Steven's OK.** A limit Steven gives for a particular model overrides the tier.
+- **Above L needs the user's OK.** A limit the user gives for a particular model overrides the tier.
 
 ## One agent per model
 
 One agent builds a whole model, whatever its tier. Splitting one among agents (structure, facade, grounds, then a checker) was
-tried on the ore walls on 2026-12-21: it looked slightly better to Steven without labels, and cost $9.20 against $3.18. Not worth
-it, he decided. An XS fix may still go to a fresh agent.
+tried on the ore walls on 2026-12-21: it looked slightly better to the user without labels, and cost $9.20 against $3.18. Not worth
+it, the user decided. An XS fix may still go to a fresh agent.
 
 ## The detail list
 
-Steven approves what gets drawn before anything is built.
+The user approves what gets drawn before anything is built.
 
 1. Research and measure as usual (phase 1).
 2. **Propose 8-12 specific details**, most telling first. For each: what it is, its material and condition, where it goes, and
    the photo or drawing that shows it, or "assumed". "Rusted steel channels on the north wall's end block (ssw-1.jpg)", not
    "metal details". Give the measured dimensions with it.
-3. **Stop and report the list.** The coordinator takes it to Steven, with lists from other models waiting at the same time.
+3. **Stop and report the list.** The coordinator takes it to the user, with lists from other models waiting at the same time.
 4. Build once the approved list comes back, and say in the report what became of each item.
 
 - On the Mac the coordinator resumes the same agent with the approved list. On the droplet an agent can't wait, so it's two
@@ -101,7 +101,7 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 - **Match colors to photos in daylight.** Compare with `--ref` before settling a wall's base color.
 - **The building needs a source:** its shape, height, facade and entrances come from a photo, drawing or measurement.
 - **Small things may be invented** where they're plausible and no source shows them: planting, street furniture, rooftop
-  units. List each one under "assumed" in `<slug>.md`. Never invent signs, names or artwork. (Steven, 2026-12-21)
+  units. List each one under "assumed" in `<slug>.md`. Never invent signs, names or artwork. (2026-12-21)
 
 ## Using fewer tokens
 
@@ -128,13 +128,13 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 
 ## Sources
 
-Use only the allowed sources. Anything in the middle row needs Steven's OK first. A subagent can't ask him, so it leaves
+Use only the allowed sources. Anything in the middle row needs the user's OK first. A subagent can't ask, so it leaves
 that source out and names it in its report.
 
 | | Sources |
 |---|---|
 | Allowed | OpenStreetMap; the 2022 Cook County LiDAR (`cook-county-lidar` skill); Cook County orthophotos (e.g. `CookOrtho2025`); USDA NAIP; openly licensed Wikimedia Commons photos; Flickr photos under generous licenses (CC0, Public Domain Mark, CC BY, CC BY-SA; prefer these over news photos); Daniel Schell's photos; public documents from the City, Cook County, CTA, Metra and Plan Commission (decks, PD ordinances, landmark reports, drawings); news photos and renderings (kept in `private/`) |
-| Ask Steven first | Nearmap, Mapillary (license notes: `refs/MAPILLARY.md`), anything else not listed. An approval covers that one task only |
+| Ask the user first | Nearmap, Mapillary (license notes: `refs/MAPILLARY.md`), anything else not listed. An approval covers that one task only |
 | Never | Google Maps in any form (Street View, satellite, 3D), YoChicago |
 
 - Run Overpass only through `php ~/Sites/"Chicago Cityscape"/cli/overpass.php --json`, with the query on stdin and stderr
@@ -248,12 +248,12 @@ different from the Mac:
 Model <the place> for the <film> film. Follow brag-output/2026-11-24-cab-ride-hyde-rogers/MODELING.md.
 Tier <XS|S|M|L>: <min> minutes, <tokens> tokens, <calls> tool calls; at most <triangles> triangles and <materials> materials.
 
-What Steven said: "<his words>"
+What the user said: "<their words>"
 Where: <lon, lat>. In view: <t = ... | not in view>.
 What the scene has there now: <generic city box | nothing | an older model>.
 What to build: <bullets>
 This run: <research, ending with the detail list | build, with the approved list below>
-Approved details: <the list, once Steven has approved it>
+Approved details: <the list, once the user has approved it>
 Make visuals look better, from above and from the street. Plausible planting, furniture and rooftop units are fine without a
 source, listed as assumed. Light aging if the building exists; new if it's proposed.
 Sources known so far: <renderings, drawings, refs/ folders>
@@ -263,6 +263,6 @@ Beyond the spec: <anything this model needs that the spec doesn't cover, or "not
 ```
 
 **After the agent reports:**
-- Run the check yourself, look at its contact sheet, and send Steven the best two or three.
+- Run the check yourself, look at its contact sheet, and send the user the best two or three.
 - Check that the Desktop copies and the GLB are there.
-- Add a row to `MODELING-LOG.md` (`tools/agent-cost.py row` prints it), and tell Steven about any overrun.
+- Add a row to `MODELING-LOG.md` (`tools/agent-cost.py row` prints it), and tell the user about any overrun.
