@@ -1916,3 +1916,11 @@ Moved 2026-12-14 to `model-library/maggie-daley-park/` (module, data, scripts, G
   the low garage-side canopy, stair towers, the parapet, the penthouse with red HILTON letters, rooftop units and masts.
 - Not drawn: the parking garage, the ATS, the CTA station below, the roadways, the forecourt lot, people and cars.
 - Options: `canopies`, `rooftop`. Lint: 0 issues. The stills come from a Node software renderer (no Chrome needed).
+
+## Distant models (2026-12-22)
+
+`DISTANT` in `assets/cab-ride.js` is one table of library models seen from afar: slug, builder, site, the city boxes it
+replaces, options. The 30 in it each changed at least 18 pixels of a 480 x 270 frame somewhere in the film (checked every 3 s),
+except the Heritage and the Bulls training center, added without that check. Left out: `chicago-theatre` (it ignores `origin`
+and landed on the tracks at 31st St) and `griffin-msi` (the film has its own, `assets/msi.js`). The rendered videos and the
+360 views predate this; render them again to show it.

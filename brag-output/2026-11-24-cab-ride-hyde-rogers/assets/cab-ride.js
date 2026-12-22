@@ -91,6 +91,72 @@ import { buildCortlandStreetBridge, cortlandStreetBridgeSite } from "../model-li
 import { buildClybournStationHouse, clybournStationHouseSite } from "../model-library/clybourn-station-house/clybourn-station-house.js";
 import { buildDivisionOrleans, divisionOrleansSite } from "../model-library/division-orleans/division-orleans.js";
 import { buildDivisionOrleansArea, divisionOrleansAreaSite } from "../model-library/division-orleans-area/division-orleans-area.js";
+import { buildPickensKane, pickensKaneSite, pickensKaneFootprints } from "../model-library/pickens-kane/pickens-kane.js";
+import { buildFieldMuseum, fieldMuseumSite, fieldMuseumBuildingFootprints } from "../model-library/field-museum/field-museum.js";
+import { buildThousandM, thousandMSite, thousandMBuildingFootprints } from "../model-library/1000m-thousand-m/1000m-thousand-m.js";
+import { buildSpokeMorgan, spokeMorganSite, spokeMorganBuildingFootprints } from "../model-library/spoke-morgan/spoke-morgan.js";
+import { buildAvenir730, avenir730Site, avenir730BuildingFootprints } from "../model-library/avenir-730-n-milwaukee/avenir-730-n-milwaukee.js";
+import { buildWesterly740, westerly740Site, westerly740BuildingFootprints } from "../model-library/westerly-740-n-aberdeen/westerly-740-n-aberdeen.js";
+import { buildMichiganAvenue, michiganAvenueSite, michiganAvenueBuildingFootprints } from "../model-library/michigan-avenue/michigan-avenue.js";
+import { buildPremierFlagStadium, premierFlagStadiumSite, premierFlagStadiumBuildingFootprints } from "../model-library/premier-flag-stadium/premier-flag-stadium.js";
+import { buildLathrop1c, lathrop1cSite, lathrop1cBuildingFootprints } from "../model-library/lathrop-1c/lathrop-1c.js";
+import { buildLathropNeighbors, lathropNeighborsSite, lathropNeighborsBuildingFootprints } from "../model-library/lathrop-neighbors/lathrop-neighbors.js";
+import { buildConcord1229, concord1229Site, concord1229BuildingFootprints } from "../model-library/concord-1229/concord-1229.js";
+import { buildSheddAquarium, sheddAquariumSite, sheddAquariumBuildingFootprints } from "../model-library/shedd-aquarium/shedd-aquarium.js";
+import { buildJwMarriott, jwMarriottSite, jwMarriottBuildingFootprints } from "../model-library/jw-marriott/jw-marriott.js";
+import { buildSouthbridge1c, southbridge1cSite, southbridge1cBuildingFootprints } from "../model-library/southbridge-1c/southbridge-1c.js";
+import { buildDaleyCenter, daleyCenterSite, daleyCenterBuildingFootprints } from "../model-library/daley-center/daley-center.js";
+import { buildCookCountyAdmin, cookCountyAdminSite, cookCountyAdminBuildingFootprints } from "../model-library/cook-county-admin-69-w-washington/cook-county-admin-69-w-washington.js";
+import { buildFederalPlaza, federalPlazaSite, federalPlazaBuildingFootprints } from "../model-library/federal-plaza/federal-plaza.js";
+import { buildAdlerPlanetarium, adlerPlanetariumSite, adlerPlanetariumBuildingFootprints } from "../model-library/adler-planetarium/adler-planetarium.js";
+import { buildUchicagoCancerPavilion, uchicagoCancerPavilionSite, uchicagoCancerPavilionBuildingFootprints } from "../model-library/uchicago-cancer-pavilion/uchicago-cancer-pavilion.js";
+import { buildMichigan150N, michigan150NSite, michigan150NBuildingFootprints } from "../model-library/michigan-150-n/michigan-150-n.js";
+import { buildMillenniumPark, millenniumParkSite, millenniumParkBuildingFootprints } from "../model-library/millennium-park/millennium-park.js";
+import { buildMaggieDaleyPark, maggieDaleyParkSite, maggieDaleyParkBuildingFootprints } from "../model-library/maggie-daley-park/maggie-daley-park.js";
+import { buildRandolphEast, randolphEastSite, randolphEastBuildingFootprints } from "../model-library/randolph-east/randolph-east.js";
+import { buildOldTownCanvas, oldTownCanvasSite, oldTownCanvasBuildingFootprints } from "../model-library/old-town-canvas/old-town-canvas.js";
+import { buildLakeShore400, lakeShore400Site, lakeShore400BuildingFootprints } from "../model-library/lake-shore-400/lake-shore-400.js";
+import { buildSheridan2800, sheridan2800Site, sheridan2800BuildingFootprints } from "../model-library/sheridan-2800/sheridan-2800.js";
+import { buildLegacy60EMonroe, legacy60EMonroeSite, legacy60EMonroeBuildingFootprints } from "../model-library/legacy-60-e-monroe/legacy-60-e-monroe.js";
+import { buildStCharlesAirLine, stCharlesAirLineSite } from "../model-library/st-charles-air-line/st-charles-air-line.js";
+import { buildHeritage130NGarland, heritage130NGarlandSite, heritage130NGarlandBuildingFootprints } from "../model-library/heritage-130-n-garland/heritage-130-n-garland.js";
+import { buildBullsTrainingCenter, bullsTrainingCenterSite, bullsTrainingCenterBuildingFootprints } from "../model-library/bulls-training-center/bulls-training-center.js";
+/*
+ * Buildings from the model library that stand in the film's distance, seen only from its aerials. Each row: slug, builder,
+ * its ground (no street trees there), the city layer's boxes it replaces, and options. One table, so a new one is one line.
+ */
+const DISTANT = [
+  ["pickens-kane", buildPickensKane, pickensKaneSite, pickensKaneFootprints],
+  ["field-museum", buildFieldMuseum, fieldMuseumSite, fieldMuseumBuildingFootprints],
+  ["1000m-thousand-m", buildThousandM, thousandMSite, thousandMBuildingFootprints],
+  ["spoke-morgan", buildSpokeMorgan, spokeMorganSite, spokeMorganBuildingFootprints],
+  ["avenir-730-n-milwaukee", buildAvenir730, avenir730Site, avenir730BuildingFootprints],
+  ["westerly-740-n-aberdeen", buildWesterly740, westerly740Site, westerly740BuildingFootprints],
+  ["michigan-avenue", buildMichiganAvenue, michiganAvenueSite, michiganAvenueBuildingFootprints],
+  ["premier-flag-stadium", buildPremierFlagStadium, premierFlagStadiumSite, premierFlagStadiumBuildingFootprints],
+  ["lathrop-1c", buildLathrop1c, lathrop1cSite, lathrop1cBuildingFootprints, { parking: false }],
+  ["lathrop-neighbors", buildLathropNeighbors, lathropNeighborsSite, lathropNeighborsBuildingFootprints, { parking: false }],
+  ["concord-1229", buildConcord1229, concord1229Site, concord1229BuildingFootprints],
+  ["shedd-aquarium", buildSheddAquarium, sheddAquariumSite, sheddAquariumBuildingFootprints],
+  ["jw-marriott", buildJwMarriott, jwMarriottSite, jwMarriottBuildingFootprints],
+  ["southbridge-1c", buildSouthbridge1c, southbridge1cSite, southbridge1cBuildingFootprints],
+  ["daley-center", buildDaleyCenter, daleyCenterSite, daleyCenterBuildingFootprints],
+  ["cook-county-admin-69-w-washington", buildCookCountyAdmin, cookCountyAdminSite, cookCountyAdminBuildingFootprints],
+  ["federal-plaza", buildFederalPlaza, federalPlazaSite, federalPlazaBuildingFootprints],
+  ["adler-planetarium", buildAdlerPlanetarium, adlerPlanetariumSite, adlerPlanetariumBuildingFootprints],
+  ["uchicago-cancer-pavilion", buildUchicagoCancerPavilion, uchicagoCancerPavilionSite, uchicagoCancerPavilionBuildingFootprints],
+  ["michigan-150-n", buildMichigan150N, michigan150NSite, michigan150NBuildingFootprints],
+  ["millennium-park", buildMillenniumPark, millenniumParkSite, millenniumParkBuildingFootprints],
+  ["maggie-daley-park", buildMaggieDaleyPark, maggieDaleyParkSite, maggieDaleyParkBuildingFootprints],
+  ["randolph-east", buildRandolphEast, randolphEastSite, randolphEastBuildingFootprints],
+  ["old-town-canvas", buildOldTownCanvas, oldTownCanvasSite, oldTownCanvasBuildingFootprints],
+  ["lake-shore-400", buildLakeShore400, lakeShore400Site, lakeShore400BuildingFootprints],
+  ["sheridan-2800", buildSheridan2800, sheridan2800Site, sheridan2800BuildingFootprints],
+  ["legacy-60-e-monroe", buildLegacy60EMonroe, legacy60EMonroeSite, legacy60EMonroeBuildingFootprints],
+  ["st-charles-air-line", buildStCharlesAirLine, stCharlesAirLineSite, stCharlesAirLineSite],
+  ["heritage-130-n-garland", buildHeritage130NGarland, heritage130NGarlandSite, heritage130NGarlandBuildingFootprints],
+  ["bulls-training-center", buildBullsTrainingCenter, bullsTrainingCenterSite, bullsTrainingCenterBuildingFootprints],
+];
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
 const LEAD_IN = 1400;
@@ -1386,6 +1452,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const CLYBOURN_HOUSE = clybournStationHouseSite(city.origin);     // (and Clybourn's platform shelters and the UP-NW's fill: assets/clybourn-station-house.js)
     const DIV_ORLEANS = divisionOrleansSite(city.origin);            // (and the library's lot at Division/Orleans, and the Brown Line el there: assets/division-orleans.js)
     const DIV_AREA = divisionOrleansAreaSite(city.origin);           // (and the buildings round it, one ring each: assets/division-orleans-area.js)
+    // The rings of the DISTANT models, each with its box, so 60,000 buildings don't each search all of them
+    const flatRing = (r) => (Array.isArray(r[0]) ? r.flat() : r);
+    const boxed = (rings) => rings.map(flatRing).map((r) => { const xs = r.filter((_, i) => i % 2 === 0), zs = r.filter((_, i) => i % 2); return { r, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }; });
+    const inBoxed = (x, z, list) => list.some((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1 && inside(x, z, q.r));
+    const DISTANT_FOOT = boxed(DISTANT.flatMap(([, , , foot]) => foot(city.origin)));
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
@@ -1445,6 +1516,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (CLYBOURN_HOUSE.some((r) => inside(cx, cz, r))) return;
       if (DIV_ORLEANS.some((r) => inside(cx, cz, r))) return;          // (and the Near North library and the shed by it, under the new tower)
       if (DIV_AREA.some((r) => inside(cx, cz, r))) return;             // (and the buildings round Division/Orleans)
+      if (inBoxed(cx, cz, DISTANT_FOOT)) return;                       // (and every building DISTANT draws)
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
       if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
@@ -1542,6 +1614,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildOgilvieEmbankment({ THREE, origin: city.origin }));      // (assets/ogilvie-embankment.js: the UP's fill north from Ogilvie, its bridges and tracks)
     scene.add(buildHowardClarkArea({ THREE, origin: city.origin, film: true }));   // (assets/howard-clark-area.js: the buildings round the station)
     scene.add(buildChicagoHalstedArea({ THREE, origin: city.origin, film: true, skip: ogilvieEmbankmentSite(city.origin) })); // (assets/chicago-halsted-area.js: 157 buildings round Chicago/Halsted, none on the Ogilvie embankment)
+    for (const [slug, build, , , opts] of DISTANT) { const m = build({ THREE, origin: city.origin, ...opts }); m.name = `distant:${slug}`; scene.add(m); }
     scene.add(buildProject1901({ THREE, origin: city.origin }));            // (assets/project-1901.js: the United Center, the Music Hall and the West Garage)
     scene.add(buildDamenGreenLine({ THREE, origin: city.origin }));         // (assets/damen-green-line.js: the Damen station and 332 m of the Lake St elevated)
     scene.add(buildMalcolmXCollege({ THREE, origin: city.origin }));        // (assets/malcolm-x-college.js: the college, its tower and its garage)
@@ -2183,6 +2256,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...clybournStationHouseSite(city.origin));            // (assets/clybourn-station-house.js: none on the fill or the plaza)
     MODEL_SITES.push(...divisionOrleansSite(city.origin));                 // (assets/division-orleans.js: it plants its own street trees)
     MODEL_SITES.push(...divisionOrleansAreaSite(city.origin));             // (assets/division-orleans-area.js: its buildings)
+    MODEL_SITES.push(...DISTANT.flatMap(([, , site]) => site(city.origin)).map((r) => (Array.isArray(r[0]) ? r.flat() : r)));   // (and the DISTANT models: they plant their own trees)
     // (a tree keeps off the sidewalks too, unless it's planted in the parkway between the curb and the sidewalk)
     const clear = (x, z, m, parkway = false) => {
       if (!inArea(x, z) || nearRailway(x, z, 8) || introEmb?.has(x, z, m) || inside(x, z, OPC_SITE) || MODEL_SITES.some((r) => inside(x, z, r))) return false;
@@ -6128,7 +6202,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
   const debug = { THREE, scene, renderer, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
-  return { debug, render, preview, view, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
+  return { scene, debug, render, preview, view, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
     spots: Object.fromEntries([["lakeside", [-87.612514, 41.852671]], ["addison", BROWN_ADDISON[0][0]]].map(([k, [lon, lat]]) => {
