@@ -1,6 +1,6 @@
 /*
  * Northwest Tower, 1140 W Erie St, Chicago: a 16-row concrete apartment slab of about 1970 beside the Kennedy Expressway.
- * Drawn as it stands, for Chicago Cityscape's Development Map.
+ * With its raised parking deck to the south, on Racine and Ogden. Drawn as it stands, for Chicago Cityscape's Development Map.
  *
  * Coordinates: local metres round `origin`, x east, y up, z south; y = 0 is 180.87 m NAVD88 (median 2022 LiDAR ground).
  * Inside, the model has its own frame: the origin is the middle of the slab, turned 1 degree (OSM and LiDAR agree).
@@ -11,19 +11,27 @@
  *   - 16 rows, 15 fins a face, narrow glass corners, the brown middle fins, the two brown bottom rows: counted on a 2020
  *     drone photo and March 2026 aerials
  *   - walks: OpenStreetMap; play area, tables and trees: placed from the aerials and the LiDAR, about 1-2 m
+ *   - parking deck: outline, surface 1.75 m, parapet and ramp from the 2022 LiDAR, checked on 2020 drone
+ *     photos; OpenStreetMap's outline of it (way 1293287681) agrees within about 0.3 m
  * Assumed: depths of fins and windows, tones of single panes, much of the grounds. The whole list, and every source, is in
  * northwest-tower-erie.md.
- * About 15,000 triangles and 15 materials.
+ * About 16,000 triangles and 18 materials.
  */
 export const NORTHWEST_TOWER_ERIE_CENTRE = [-87.65715, 41.89424];
 const PRE = "nwtower", KZ = 111070, TILT = Math.atan2(0.5, 28.3), MID = [0.33, 0.15];
-// OpenStreetMap outline of the building this model replaces
-const OSM = { 1286900332: [[-87.6573194, 41.8943579], [-87.6573136, 41.8941152], [-87.6569907, 41.8941196], [-87.656973, 41.8941198], [-87.6569789, 41.8943625], [-87.6573194, 41.8943579]] };
+// OpenStreetMap outlines of the buildings this model replaces: the tower and its parking deck
+const OSM = { 1286900332: [[-87.6573194, 41.8943579], [-87.6573136, 41.8941152], [-87.6569907, 41.8941196], [-87.656973, 41.8941198], [-87.6569789, 41.8943625], [-87.6573194, 41.8943579]],
+  1293287681: [[-87.657322, 41.8936975], [-87.6573209, 41.8936569], [-87.6571617, 41.8935854], [-87.6568027, 41.8939949], [-87.6569908, 41.8940832], [-87.657322, 41.8936975]] };
 const HU = 14.1, HV = 13.5, ROOF = 42.6, TOP = 47.8, ROW = 2.6, BASE = 0.42;   // half sizes; 16 rows and the roof edge make 42.6
 
 const inFrame = ([u, v]) => { const c = Math.cos(TILT), s = Math.sin(TILT); return [MID[0] + u * c + v * s, MID[1] - u * s + v * c]; };
 const shift = (origin) => [(NORTHWEST_TOWER_ERIE_CENTRE[0] - origin[0]) * 111320 * Math.cos(origin[1] * Math.PI / 180), (origin[1] - NORTHWEST_TOWER_ERIE_CENTRE[1]) * KZ];
-const SITE = [[-16.8, -33], [12.5, -33], [41, 2.5], [29.2, 22.5], [27.6, 25.6], [13.6, 16.8], [-1.6, 40.4], [-16.8, 40.4]];
+// Map metres round the centre into the model's frame, for what was measured on the map
+const toFrame = ([x, z]) => { const c = Math.cos(TILT), s = Math.sin(TILT); return [(x - MID[0]) * c - (z - MID[1]) * s, (x - MID[0]) * s + (z - MID[1]) * c]; };
+// The parking deck's corners (OpenStreetMap, checked on the LiDAR): north, two at the clipped west corner, south, east; and its ramp from Racine
+const DECK = [[13.2, 17.4], [-14.3, 60.3], [-14.2, 64.8], [-1, 72.7], [28.8, 27.2]].map(toFrame), DECK_Y = 1.75, RAIL_Y = 2.65;
+const RAMP_N = [[-15.8, 36.5], [-12, 36.45], [-8, 36.4], [-4.5, 36.5], [-1.8, 36.85], [0.55, 37.13]].map(toFrame), RAMP_S = [[-15.7, 42.2], [-12, 42.2], [-9, 42.2], [-6.6, 42.2], [-4.6, 42.35], [-3, 42.67]].map(toFrame), RAMP_Y = [0.05, 0.17, 0.6, 1.05, 1.4, DECK_Y];
+const SITE = [[-16.8, -33], [12.5, -33], [41, 2.5], [29.2, 22.5], ...[[29.4, 27.2], [-0.6, 73.1], [-6.4, 81]].map(toFrame), [-16.8, 79.2]];
 // [W, S, E, N]
 export const NORTHWEST_TOWER_ERIE_BBOX = (() => {
   const C = NORTHWEST_TOWER_ERIE_CENTRE, p = SITE.map(inFrame), k = 111320 * Math.cos(C[1] * Math.PI / 180), xs = p.map((q) => q[0]), zs = p.map((q) => q[1]);
@@ -64,7 +72,17 @@ const roofTexture = (THREE) => canvas(THREE, 1024, 1024, (g) => {
 // Ground: a flat color with faint mottling, 8 x 8 m a tile
 const groundTexture = (THREE, base, spots, n) => canvas(THREE, 256, 256, (g) => { g.fillStyle = base; g.fillRect(0, 0, 256, 256); for (let i = 0; i < n; i++) { g.fillStyle = pick(spots, rnd(i, 41)); g.globalAlpha = 0.05 + 0.13 * rnd(i, 42); g.beginPath(); g.ellipse(20 + rnd(i, 43) * 216, 20 + rnd(i, 44) * 216, 3 + rnd(i, 45) * 17, 3 + rnd(i, 46) * 13, rnd(i, 47) * 3, 0, 7); g.fill(); } });
 
-/* `parking: true` lays asphalt and stripes where the building's two parking lots are; by default they're lawn */
+// The deck's worn blue-gray coating, 56 x 18 m: a paler, scuffed aisle, oil stains in the stalls, tire marks by the ramp, patches
+const deckTexture = (THREE) => canvas(THREE, 1024, 512, (g) => {
+  g.fillStyle = "#8a8b89"; g.fillRect(0, 0, 1024, 512);
+  const aisle = g.createLinearGradient(0, 130, 0, 390); aisle.addColorStop(0, "rgba(172,172,168,0)"); aisle.addColorStop(0.5, "rgba(172,172,168,.34)"); aisle.addColorStop(1, "rgba(172,172,168,0)"); g.fillStyle = aisle; g.fillRect(0, 130, 1024, 260);
+  const spot = (x, y, a, b, c, o) => { g.save(); g.translate(x, y); g.scale(a, b); const s = g.createRadialGradient(0, 0, 0, 0, 0, 1); s.addColorStop(0, `rgba(${c},${o})`); s.addColorStop(0.55, `rgba(${c},${o * 0.6})`); s.addColorStop(1, `rgba(${c},0)`); g.fillStyle = s; g.fillRect(-1, -1, 2, 2); g.restore(); };
+  for (let i = 0; i < 90; i++) spot(rnd(i, 101) * 1024, rnd(i, 102) * 512, 14 + rnd(i, 103) * 60, 8 + rnd(i, 104) * 26, rnd(i, 105) > 0.5 ? "168,168,163" : "104,106,107", 0.05 + 0.1 * rnd(i, 106));
+  for (let i = 0; i < 40; i++) spot(20 + i * 25.4, (i % 2 ? 62 : 450) + (rnd(i, 107) - 0.5) * 50, 6 + rnd(i, 108) * 12, 6 + rnd(i, 109) * 16, "44,48,52", 0.14 + 0.36 * rnd(i, 110));
+  g.strokeStyle = "rgba(60,68,76,.07)"; g.lineWidth = 7; for (const d of [0, 30]) { g.beginPath(); g.arc(470 + d * 0.3, 30, 150 + d, 0.2, 2.4); g.stroke(); }
+});
+
+/* `parking: true` lays asphalt and stripes where the building's two surface lots are; by default they're lawn. The raised deck is always drawn */
 export function buildNorthwestTowerErie({ THREE, origin = NORTHWEST_TOWER_ERIE_CENTRE, parking = false } = {}) {
   const root = new THREE.Group(); root.name = "northwest-tower-erie";
   const [ox, oz] = shift(origin); root.position.set(MID[0] + ox, 0, MID[1] + oz); root.rotation.y = TILT;
@@ -251,9 +269,47 @@ export function buildNorthwestTowerErie({ THREE, origin = NORTHWEST_TOWER_ERIE_C
     for (const z of [-25.4, -28.8]) { const f = z === -25.4; quad(C, ...(f ? [[10.2, 2.3, z], [13, 2.3, z], [11.6, 3.5, z], [11.6, 3.5, z]] : [[13, 2.3, z], [10.2, 2.3, z], [11.6, 3.5, z], [11.6, 3.5, z]])); }
     const m = "lawn"; quad(m, [10, 2.2, -25.2], [11.6, 3.58, -25.2], [11.6, 3.58, -29], [10, 2.2, -29]); quad(m, [11.6, 3.58, -25.2], [13.2, 2.2, -25.2], [13.2, 2.2, -29], [11.6, 3.58, -29]); box("dark", g, 1, 1.8, 0.05, 2, 0, 0.04, "b"); }
   if (parking) {
-    flat("dark", [[-16.2, -32.4], [8.6, -32.4], [8.6, -16.5], [-16.2, -16.5]], 0.06); flat("dark", [[-16.2, 18.2], [11.8, 18.2], [-2.2, 39.8], [-16.2, 39.8]], 0.06);
+    flat("dark", [[-16.2, -32.4], [8.6, -32.4], [8.6, -16.5], [-16.2, -16.5]], 0.06); flat("dark", [[-16.2, 18.2], [12.4, 18.2], RAMP_N[5], RAMP_N[4], RAMP_N[3], RAMP_N[2], RAMP_N[0]], 0.06);
     for (let i = 0; i < 9; i++) { flat("cream", [[-14.4 + i * 2.7, -32.2], [-14.3 + i * 2.7, -32.2], [-14.3 + i * 2.7, -27.4], [-14.4 + i * 2.7, -27.4]], 0.09); flat("yellow", [[-14.4 + i * 2.7, 18.4], [-14.3 + i * 2.7, 18.4], [-14.3 + i * 2.7, 23], [-14.4 + i * 2.7, 23]].map(([a, b]) => [Math.min(a, 11), b]), 0.09); }
   }
+
+  // ---------- the raised parking deck: open below on three sides, with a ramp up from Racine ----------
+  mat("deck", 0xffffff, { map: deckTexture(THREE) }); mat("parapet", 0xffffff, { map: groundTexture(THREE, "#c0b5a2", ["#8a7d6b", "#d8cfbe", "#9c907d"], 110) }); mat("under", 0x33363a);
+  const NW = wall(DECK[0], DECK[1]), across = [-NW.n[0], -NW.n[1]], onDeck = ([x, z]) => { const a = x - DECK[0][0], b = z - DECK[0][1]; return [0.12 + (a * NW.e[0] + b * NW.e[1]) / 57, 1 - (a * across[0] + b * across[1]) / 18]; };
+  flat("walk", DECK, 0.05); flat("deck", DECK, DECK_Y, onDeck);
+  // One stretch of edge: parapet and slab edge, and under it either a dark opening between columns or a plain wall
+  const edge = (w, s0, s1, open) => {
+    box("parapet", w, s0, s1, DECK_Y, RAIL_Y, -0.25, 0, "d"); face("parapet", w, s0, s1, open ? 1.12 : 0, DECK_Y);
+    if (!open) return;
+    quad("parapet", w.at(s0, 1.12, -0.9), w.at(s1, 1.12, -0.9), w.at(s1, 1.12, 0), w.at(s0, 1.12, 0)); face("under", w, s0 + 0.02, s1 - 0.02, 0.05, 1.12, -0.88);
+    box("parapet", w, s0, s1, 0, 0.28, -0.2, -0.03, "bdlr");
+    const n = Math.max(1, Math.round((s1 - s0) / 5.8)); for (let i = 0; i <= n; i++) { const s = s0 + 0.25 + (s1 - s0 - 0.5) * i / n; box("parapet", w, s - 0.22, s + 0.22, 0.06, 1.1, -0.8, -0.06, "dt"); }
+  };
+  const along = (p) => (p[0] - DECK[0][0]) * NW.e[0] + (p[1] - DECK[0][1]) * NW.e[1], gap0 = along(RAMP_N[5]), gap1 = along(RAMP_S[5]);
+  edge(NW, 0, gap0, true); edge(NW, gap1, NW.L, true); edge(wall(DECK[1], DECK[2]), 0, wall(DECK[1], DECK[2]).L, false);
+  { const s = wall(DECK[2], DECK[3]), o = wall(DECK[3], DECK[4]), n = wall(DECK[4], DECK[0]); edge(s, 0, s.L, false); edge(o, 0, o.L, true); edge(n, 0, n.L, true); }
+  // The ramp and its curving side walls
+  const V = (p, y) => [p[0], y, p[1]], off = (p, d) => [p[0], p[1] + d];
+  for (let i = 0; i < 5; i++) {
+    const a = RAMP_N[i], b = RAMP_N[i + 1], c = RAMP_S[i], d = RAMP_S[i + 1], y = RAMP_Y[i], Y = RAMP_Y[i + 1], h = 0.72;
+    quad("deck", V(c, y), V(d, Y), V(b, Y), V(a, y), [[i * 0.09, 0.42], [i * 0.09 + 0.09, 0.42], [i * 0.09 + 0.09, 0.62], [i * 0.09, 0.62]]);
+    for (const [p, q, t] of [[a, b, -0.26], [c, d, 0.26]]) {
+      const P = off(p, t), Q = off(q, t), uv = [[p[0] / 8, 0], [q[0] / 8, 0], [q[0] / 8, 0.25], [p[0] / 8, 0.25]], flip = (m, A, B, C, D) => t > 0 ? quad(m, A, B, C, D, uv) : quad(m, B, A, D, C, uv);
+      flip("parapet", V(P, 0), V(Q, 0), V(Q, Y + h), V(P, y + h)); flip("parapet", V(q, Y), V(p, y), V(p, y + h), V(q, Y + h)); flip("parapet", V(P, y + h), V(Q, Y + h), V(q, Y + h), V(p, y + h));
+      if (!i) { quad("parapet", V(t < 0 ? P : p, 0), V(t < 0 ? p : P, 0), V(t < 0 ? p : P, y + h), V(t < 0 ? P : p, y + h)); }
+    }
+  }
+  // The north wall runs on a little onto the deck, as a curb the cars turn round
+  { const c = [[0.55, 37.13], [1.6, 37.9], [2.5, 39.2]].map(toFrame); for (let i = 0; i < 2; i++) box("parapet", wall(c[i + 1], c[i]), 0, wall(c[i + 1], c[i]).L, DECK_Y, 2.4 - i * 0.12, 0, 0.24, "d"); }
+  { const j = (s, d) => NW.at(s, DECK_Y + 0.025, d); quad("under", j(gap0 + 0.1, -0.35), j(gap1 - 0.1, -0.35), j(gap1 - 0.1, -0.2), j(gap0 + 0.1, -0.2)); }   // the joint across the ramp's top
+  for (const [s, d] of [[9, 8.6], [24, 8.4], [38, 9]]) { const p = NW.at(s, 0, -d), q = [[-0.35, -0.35], [0.35, -0.35], [0.35, 0.35], [-0.35, 0.35]].map(([a, b]) => [p[0] + a, p[2] + b]); flat("under", q, DECK_Y + 0.025); }   // drains
+  // Lamp posts on the Ogden and northwest parapets
+  { const o = wall(DECK[3], DECK[4]); for (const [w, s] of [[o, 8], [o, 26], [o, 38], [NW, 13]]) { onto("metal", w, s - 0.05, s + 0.05, RAIL_Y, RAIL_Y + 3.4, -0.17, -0.07, 0x6d6f6c); onto("metal", w, s - 0.2, s + 0.2, RAIL_Y + 3.4, RAIL_Y + 3.52, -0.75, -0.02, 0x55585a); } }
+  // The planted corner between the ramp and Racine, and the big tree on the lawn south of the deck
+  flat("mulch", [[-15.5, 42.75], [-5, 42.85], [-3.9, 43.2], [-14.7, 60.1], [-15.2, 60.1]].map(toFrame), 0.05);
+  [[-13.6, 44.6, 0.9], [-11.4, 44.4, 0.7], [-9.2, 44.8, 1], [-7.2, 44.4, 0.8], [-13.4, 48.4, 1], [-10.6, 48, 1.1], [-13.6, 52.2, 0.9]].forEach(([x, z, s], i) => bush(...toFrame([x, z]), s, i + 40, 1.1));
+  tree(...toFrame([-10.8, 70.6]), 14, 4.4, 21, 5);
+
   // Trees: heights and places from the 2022 LiDAR east of the tower; the rest are smaller
   [[29.5, -8.6, 12.5, 3.4], [34, -7.2, 14, 3.8], [22.8, -19.6, 9, 2.8], [37, 1, 9.5, 2.7], [28, 19.4, 7.5, 2], [-15.1, 24, 8.5, 1.6], [-15.1, 33, 9, 1.6], [-15.1, -21, 8.5, 1.6]].forEach(([x, z, H, R], i) => tree(x, z, H, R, i + 3, i < 4 ? 4 : 3));
   [[16.4, -9, 1], [16.2, -5.4, 0.8], [16.3, 1.2, 0.9], [16.1, 5, 0.7], [22.2, -11, 1.3], [36.6, -3, 1.2], [30.8, 17.6, 1]].forEach(([x, z, s], i) => bush(x, z, s, i, i === 4 ? 2.2 : 0.8));

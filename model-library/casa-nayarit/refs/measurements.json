@@ -1,0 +1,299 @@
+{
+ "slug": "casa-nayarit",
+ "local_axes": "feet from the lot's southwest corner, x east along 18th St, y north; streets treated as square to the axes",
+ "origin_lonlat": [
+  -87.649728,
+  41.858147
+ ],
+ "origin_basis": "southwest corner of county parcel 1720404028; 33.5 ft north of the 18th St centerline (m_chicago_roads)",
+ "measured_on_drawing": {
+  "source": "O2026-0029362 Statements and Plans, landscape plan, scaled on the 242.00 ft lot width",
+  "tolerance_ft": 2,
+  "lot_ft": [
+   [
+    0,
+    0
+   ],
+   [
+    242,
+    0
+   ],
+   [
+    242,
+    136
+   ],
+   [
+    141,
+    136
+   ],
+   [
+    141,
+    196
+   ],
+   [
+    0,
+    196
+   ]
+  ],
+  "upper_floors_outline_L2_L5_ft": [
+   [
+    20.9,
+    2.7
+   ],
+   [
+    241.6,
+    2.7
+   ],
+   [
+    241.6,
+    65.7
+   ],
+   [
+    95.8,
+    65.7
+   ],
+   [
+    95.8,
+    127.8
+   ],
+   [
+    20.9,
+    127.8
+   ]
+  ],
+  "ground_floor_outline_ft": [
+   [
+    42.1,
+    6.3
+   ],
+   [
+    237.7,
+    6.3
+   ],
+   [
+    237.7,
+    31
+   ],
+   [
+    230.5,
+    31
+   ],
+   [
+    230.5,
+    65.7
+   ],
+   [
+    95.8,
+    65.7
+   ],
+   [
+    95.8,
+    127.8
+   ],
+   [
+    24.5,
+    127.8
+   ],
+   [
+    24.5,
+    31
+   ],
+   [
+    42.1,
+    31
+   ]
+  ],
+  "courtyard_NE_ft": [
+   [
+    95.8,
+    65.7
+   ],
+   [
+    241.6,
+    127.8
+   ]
+  ],
+  "southwest_porch_ft": [
+   [
+    20.9,
+    2.7
+   ],
+   [
+    42.1,
+    31.0
+   ]
+  ]
+ },
+ "printed_on_drawing": {
+  "lot_dims_ft": {
+   "south": 242.0,
+   "east": 136.0,
+   "step_west": 101.0,
+   "step_north": 60.0,
+   "north": 141.0
+  },
+  "lot_area_sf": 41398,
+  "building_area_sf": 103500,
+  "levels_ft": {
+   "L1": 0,
+   "L2": 13,
+   "L3": 23,
+   "L4": 33,
+   "L5": 43,
+   "L6": 53,
+   "L7": 63,
+   "roof": 73,
+   "high_roof": 80
+  },
+  "pd_max_height_ft": 100,
+  "homes": 76,
+  "parking_spaces": 18,
+  "bike_spaces": 76,
+  "loading_spaces": 2,
+  "fence_height_ft": 6,
+  "street_planters_18th_ft": [
+   5,
+   31
+  ],
+  "street_planters_peoria_ft": [
+   5,
+   15
+  ]
+ },
+ "scaled_from_elevations": {
+  "tolerance_ft": 3,
+  "facade_lengths_ft": {
+   "south": 220,
+   "west": 129.5,
+   "north_east_part": 145,
+   "north_west_wing": 76
+  },
+  "upper_block_L6_L7_ft": {
+   "x": [
+    78,
+    216
+   ],
+   "y": [
+    33,
+    65.7
+   ],
+   "note": "off-white; extends behind both mural blocks, so its full x range is about 38-234"
+  },
+  "mural_block_west_ft": {
+   "x": [
+    38.5,
+    95.8
+   ],
+   "south_face_y": 21,
+   "z": [
+    53,
+    80
+   ]
+  },
+  "mural_block_east_ft": {
+   "x": [
+    199,
+    234
+   ],
+   "south_face_y": 21,
+   "z": [
+    53,
+    80
+   ]
+  },
+  "glass_room_L6_ft": {
+   "x": [
+    38,
+    95.8
+   ],
+   "north_face_y": 108,
+   "z": [
+    53,
+    63
+   ]
+  },
+  "south_windows_per_floor": {
+   "L2_L5": "up to 19",
+   "L6_L7": 6
+  }
+ },
+ "palette_sampled_from_scan_hex_approx": {
+  "teal": "8DCDBF",
+  "pale_blue": "C9DAD6",
+  "orange": "FFCC8B",
+  "coral": "FF9C9B",
+  "pink": "FFE9EC",
+  "mint": "F7FCF6",
+  "sage": "B9CC94",
+  "off_white": "FBF6F0",
+  "note": "scan is washed out; true colors are deeper"
+ },
+ "ground_navd88_m": {
+  "at_18th_St_side": 180.27,
+  "middle_of_lot": 179.89,
+  "suggested_groundElevationNAVD88_m": 180.2,
+  "source": "ISGS IL_Cook_DTM_2022"
+ },
+ "checks": {
+  "parcel_west_line_to_peoria_line_ft": "242.0 on the drawing; the county parcel 1720404028 is 248.0 ft along 18th St, so the lot fits with 6 ft to spare. The earlier 236 ft assumed a 66 ft wide Peoria St; today's right-of-way is about 40 ft at 18th",
+  "subarea_A_polygon_in_our_database_sf": 41370,
+  "todays_curbs_ft": {
+   "18th_St_y": -10.5,
+   "peoria_St_x": 256.2,
+   "source": "CookOrtho2025, about 1 ft"
+  },
+  "axes_turn_deg": "18th St runs 1.12 degrees north of due east (the parcel's south line)"
+ },
+ "upper_outline_lonlat": [
+  [
+   -87.649651,
+   41.858154
+  ],
+  [
+   -87.64884,
+   41.858154
+  ],
+  [
+   -87.64884,
+   41.858327
+  ],
+  [
+   -87.649376,
+   41.858327
+  ],
+  [
+   -87.649376,
+   41.858498
+  ],
+  [
+   -87.649651,
+   41.858498
+  ]
+ ],
+ "lot_lonlat": [
+  [
+   -87.649728,
+   41.858147
+  ],
+  [
+   -87.648838,
+   41.858147
+  ],
+  [
+   -87.648838,
+   41.85852
+  ],
+  [
+   -87.64921,
+   41.85852
+  ],
+  [
+   -87.64921,
+   41.858685
+  ],
+  [
+   -87.649728,
+   41.858685
+  ]
+ ]
+}

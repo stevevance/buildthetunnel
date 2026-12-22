@@ -1,0 +1,6776 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-22T06:52:35Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 24105254,
+  "bounds": {
+    "minlat": 41.8539484,
+    "minlon": -87.6482831,
+    "maxlat": 41.8580789,
+    "maxlon": -87.6481787
+  },
+  "geometry": [
+    { "lat": 41.8539484, "lon": -87.6481787 },
+    { "lat": 41.8540522, "lon": -87.6481807 },
+    { "lat": 41.8546385, "lon": -87.6481978 },
+    { "lat": 41.8549346, "lon": -87.6482065 },
+    { "lat": 41.8552221, "lon": -87.6482127 },
+    { "lat": 41.8552516, "lon": -87.6482135 },
+    { "lat": 41.8553256, "lon": -87.6482145 },
+    { "lat": 41.8554074, "lon": -87.6482182 },
+    { "lat": 41.8557131, "lon": -87.6482283 },
+    { "lat": 41.8560149, "lon": -87.6482352 },
+    { "lat": 41.8563257, "lon": -87.6482439 },
+    { "lat": 41.8566435, "lon": -87.6482527 },
+    { "lat": 41.8567067, "lon": -87.6482545 },
+    { "lat": 41.8568017, "lon": -87.6482565 },
+    { "lat": 41.8570942, "lon": -87.6482625 },
+    { "lat": 41.8574369, "lon": -87.6482695 },
+    { "lat": 41.8579970, "lon": -87.6482814 },
+    { "lat": 41.8580789, "lon": -87.6482831 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "South Peoria Street",
+    "oneway": "yes",
+    "sidewalk": "separate",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Peoria",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:zip_left": "60608",
+    "tiger:zip_right": "60608"
+  }
+},
+{
+  "type": "way",
+  "id": 24116945,
+  "bounds": {
+    "minlat": 41.8579548,
+    "minlon": -87.6564306,
+    "maxlat": 41.8580960,
+    "maxlon": -87.6471637
+  },
+  "geometry": [
+    { "lat": 41.8580960, "lon": -87.6471637 },
+    { "lat": 41.8580905, "lon": -87.6475240 },
+    { "lat": 41.8580893, "lon": -87.6476031 },
+    { "lat": 41.8580891, "lon": -87.6476156 },
+    { "lat": 41.8580868, "lon": -87.6477649 },
+    { "lat": 41.8580801, "lon": -87.6482060 },
+    { "lat": 41.8580789, "lon": -87.6482831 },
+    { "lat": 41.8580774, "lon": -87.6483848 },
+    { "lat": 41.8580766, "lon": -87.6484377 },
+    { "lat": 41.8580735, "lon": -87.6486384 },
+    { "lat": 41.8580720, "lon": -87.6487368 },
+    { "lat": 41.8580709, "lon": -87.6488084 },
+    { "lat": 41.8580616, "lon": -87.6494197 },
+    { "lat": 41.8580576, "lon": -87.6496831 },
+    { "lat": 41.8580536, "lon": -87.6499469 },
+    { "lat": 41.8580521, "lon": -87.6500465 },
+    { "lat": 41.8580499, "lon": -87.6501932 },
+    { "lat": 41.8580408, "lon": -87.6507910 },
+    { "lat": 41.8580393, "lon": -87.6508835 },
+    { "lat": 41.8580305, "lon": -87.6514655 },
+    { "lat": 41.8580289, "lon": -87.6515659 },
+    { "lat": 41.8580273, "lon": -87.6516749 },
+    { "lat": 41.8580208, "lon": -87.6520951 },
+    { "lat": 41.8580194, "lon": -87.6521906 },
+    { "lat": 41.8580177, "lon": -87.6522989 },
+    { "lat": 41.8580116, "lon": -87.6526998 },
+    { "lat": 41.8580105, "lon": -87.6527737 },
+    { "lat": 41.8580052, "lon": -87.6531210 },
+    { "lat": 41.8580041, "lon": -87.6531953 },
+    { "lat": 41.8580038, "lon": -87.6532107 },
+    { "lat": 41.8580022, "lon": -87.6533011 },
+    { "lat": 41.8580012, "lon": -87.6533840 },
+    { "lat": 41.8579958, "lon": -87.6537376 },
+    { "lat": 41.8579921, "lon": -87.6539797 },
+    { "lat": 41.8579869, "lon": -87.6543232 },
+    { "lat": 41.8579803, "lon": -87.6547515 },
+    { "lat": 41.8579789, "lon": -87.6548446 },
+    { "lat": 41.8579771, "lon": -87.6549617 },
+    { "lat": 41.8579709, "lon": -87.6553706 },
+    { "lat": 41.8579638, "lon": -87.6558347 },
+    { "lat": 41.8579627, "lon": -87.6559081 },
+    { "lat": 41.8579585, "lon": -87.6561830 },
+    { "lat": 41.8579563, "lon": -87.6563212 },
+    { "lat": 41.8579548, "lon": -87.6564306 }
+  ],
+  "tags": {
+    "cycleway": "lane",
+    "cycleway:both": "lane",
+    "cycleway:both:buffer": "no",
+    "cycleway:buffer": "no",
+    "highway": "tertiary",
+    "lanes": "2",
+    "maxspeed": "30 mph",
+    "name": "West 18th Street",
+    "parking:both": "lane",
+    "parking:both:orientation": "parallel",
+    "sidewalk": "separate"
+  }
+},
+{
+  "type": "way",
+  "id": 31090813,
+  "bounds": {
+    "minlat": 41.8570886,
+    "minlon": -87.6488084,
+    "maxlat": 41.8580709,
+    "maxlon": -87.6487779
+  },
+  "geometry": [
+    { "lat": 41.8570886, "lon": -87.6487779 },
+    { "lat": 41.8573879, "lon": -87.6487906 },
+    { "lat": 41.8574319, "lon": -87.6487925 },
+    { "lat": 41.8574837, "lon": -87.6487939 },
+    { "lat": 41.8577273, "lon": -87.6488005 },
+    { "lat": 41.8579882, "lon": -87.6488065 },
+    { "lat": 41.8580709, "lon": -87.6488084 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 31232179,
+  "bounds": {
+    "minlat": 41.8580720,
+    "minlon": -87.6487856,
+    "maxlat": 41.8598815,
+    "maxlon": -87.6487368
+  },
+  "geometry": [
+    { "lat": 41.8598815, "lon": -87.6487856 },
+    { "lat": 41.8598059, "lon": -87.6487836 },
+    { "lat": 41.8581508, "lon": -87.6487390 },
+    { "lat": 41.8580720, "lon": -87.6487368 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "South Peoria Street",
+    "sidewalk": "separate",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Peoria",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no",
+    "tiger:zip_left": "60608",
+    "tiger:zip_right": "60608"
+  }
+},
+{
+  "type": "way",
+  "id": 56393503,
+  "bounds": {
+    "minlat": 41.8601254,
+    "minlon": -87.6518829,
+    "maxlat": 41.8601794,
+    "maxlon": -87.6477888
+  },
+  "geometry": [
+    { "lat": 41.8601404, "lon": -87.6477888 },
+    { "lat": 41.8601254, "lon": -87.6488241 },
+    { "lat": 41.8601264, "lon": -87.6491500 },
+    { "lat": 41.8601344, "lon": -87.6496073 },
+    { "lat": 41.8601764, "lon": -87.6509364 },
+    { "lat": 41.8601794, "lon": -87.6512006 },
+    { "lat": 41.8601744, "lon": -87.6515962 },
+    { "lat": 41.8601654, "lon": -87.6517893 },
+    { "lat": 41.8601553, "lon": -87.6518829 }
+  ],
+  "tags": {
+    "abandoned:railway": "rail",
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "abandoned",
+    "service": "siding"
+  }
+},
+{
+  "type": "way",
+  "id": 56393506,
+  "bounds": {
+    "minlat": 41.8597719,
+    "minlon": -87.6506577,
+    "maxlat": 41.8599559,
+    "maxlon": -87.6503471
+  },
+  "geometry": [
+    { "lat": 41.8597719, "lon": -87.6503471 },
+    { "lat": 41.8598408, "lon": -87.6504482 },
+    { "lat": 41.8599037, "lon": -87.6505582 },
+    { "lat": 41.8599559, "lon": -87.6506577 }
+  ],
+  "tags": {
+    "abandoned:railway": "rail",
+    "bridge": "yes",
+    "electrified": "no",
+    "gauge": "1435",
+    "layer": "1",
+    "name": "Lumber District",
+    "old_railway_operator": "CB&Q",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "abandoned",
+    "railway:traffic_mode": "freight",
+    "service": "yard",
+    "usage": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 56393508,
+  "bounds": {
+    "minlat": 41.8603801,
+    "minlon": -87.6512622,
+    "maxlat": 41.8604477,
+    "maxlon": -87.6480875
+  },
+  "geometry": [
+    { "lat": 41.8604477, "lon": -87.6480875 },
+    { "lat": 41.8604301, "lon": -87.6485599 },
+    { "lat": 41.8604101, "lon": -87.6489683 },
+    { "lat": 41.8603891, "lon": -87.6495543 },
+    { "lat": 41.8603828, "lon": -87.6499940 },
+    { "lat": 41.8603811, "lon": -87.6503986 },
+    { "lat": 41.8603801, "lon": -87.6507519 },
+    { "lat": 41.8603836, "lon": -87.6512622 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "35 mph",
+    "maxspeed:freight": "20 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "passenger_lines": "4",
+    "railway": "rail",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56393511,
+  "bounds": {
+    "minlat": 41.8603032,
+    "minlon": -87.6489703,
+    "maxlat": 41.8603731,
+    "maxlon": -87.6474636
+  },
+  "geometry": [
+    { "lat": 41.8603731, "lon": -87.6474636 },
+    { "lat": 41.8603547, "lon": -87.6479503 },
+    { "lat": 41.8603232, "lon": -87.6485352 },
+    { "lat": 41.8603032, "lon": -87.6489703 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "35 mph",
+    "maxspeed:freight": "20 mph",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "passenger_lines": "4",
+    "railway": "rail",
+    "service": "crossover"
+  }
+},
+{
+  "type": "way",
+  "id": 56393524,
+  "bounds": {
+    "minlat": 41.8604550,
+    "minlon": -87.6489204,
+    "maxlat": 41.8605536,
+    "maxlon": -87.6474602
+  },
+  "geometry": [
+    { "lat": 41.8605536, "lon": -87.6489204 },
+    { "lat": 41.8605479, "lon": -87.6485894 },
+    { "lat": 41.8605354, "lon": -87.6484312 },
+    { "lat": 41.8604880, "lon": -87.6480892 },
+    { "lat": 41.8604700, "lon": -87.6478947 },
+    { "lat": 41.8604550, "lon": -87.6474602 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "railway:traffic_mode": "mixed",
+    "service": "spur"
+  }
+},
+{
+  "type": "way",
+  "id": 210222310,
+  "bounds": {
+    "minlat": 41.8576282,
+    "minlon": -87.6486284,
+    "maxlat": 41.8576818,
+    "maxlon": -87.6483940
+  },
+  "geometry": [
+    { "lat": 41.8576282, "lon": -87.6486271 },
+    { "lat": 41.8576790, "lon": -87.6486284 },
+    { "lat": 41.8576818, "lon": -87.6483953 },
+    { "lat": 41.8576310, "lon": -87.6483940 },
+    { "lat": 41.8576282, "lon": -87.6486271 }
+  ],
+  "tags": {
+    "addr:housenumber": "1810",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378342"
+  }
+},
+{
+  "type": "way",
+  "id": 210222315,
+  "bounds": {
+    "minlat": 41.8576390,
+    "minlon": -87.6481364,
+    "maxlat": 41.8577009,
+    "maxlon": -87.6479295
+  },
+  "geometry": [
+    { "lat": 41.8576390, "lon": -87.6481333 },
+    { "lat": 41.8576967, "lon": -87.6481364 },
+    { "lat": 41.8577009, "lon": -87.6479326 },
+    { "lat": 41.8576433, "lon": -87.6479295 },
+    { "lat": 41.8576390, "lon": -87.6481333 }
+  ],
+  "tags": {
+    "addr:housenumber": "1811",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378313"
+  }
+},
+{
+  "type": "way",
+  "id": 210222322,
+  "bounds": {
+    "minlat": 41.8575727,
+    "minlon": -87.6501321,
+    "maxlat": 41.8576353,
+    "maxlon": -87.6500355
+  },
+  "geometry": [
+    { "lat": 41.8575727, "lon": -87.6501273 },
+    { "lat": 41.8576317, "lon": -87.6501321 },
+    { "lat": 41.8576353, "lon": -87.6500403 },
+    { "lat": 41.8575763, "lon": -87.6500355 },
+    { "lat": 41.8575727, "lon": -87.6501273 }
+  ],
+  "tags": {
+    "addr:housenumber": "1812",
+    "addr:street": "South Sangamon Street",
+    "addr:street:name": "Sangamon",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "378410"
+  }
+},
+{
+  "type": "way",
+  "id": 210222335,
+  "bounds": {
+    "minlat": 41.8575652,
+    "minlon": -87.6486003,
+    "maxlat": 41.8576187,
+    "maxlon": -87.6484033
+  },
+  "geometry": [
+    { "lat": 41.8575652, "lon": -87.6484039 },
+    { "lat": 41.8575663, "lon": -87.6486003 },
+    { "lat": 41.8576185, "lon": -87.6485997 },
+    { "lat": 41.8576187, "lon": -87.6484033 },
+    { "lat": 41.8575652, "lon": -87.6484039 }
+  ],
+  "tags": {
+    "addr:housenumber": "1814",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "378422"
+  }
+},
+{
+  "type": "way",
+  "id": 210222338,
+  "bounds": {
+    "minlat": 41.8575650,
+    "minlon": -87.6481481,
+    "maxlat": 41.8576297,
+    "maxlon": -87.6479193
+  },
+  "geometry": [
+    { "lat": 41.8575650, "lon": -87.6481469 },
+    { "lat": 41.8576268, "lon": -87.6481481 },
+    { "lat": 41.8576297, "lon": -87.6479444 },
+    { "lat": 41.8576255, "lon": -87.6479444 },
+    { "lat": 41.8576254, "lon": -87.6479205 },
+    { "lat": 41.8575705, "lon": -87.6479193 },
+    { "lat": 41.8575693, "lon": -87.6479450 },
+    { "lat": 41.8575679, "lon": -87.6479450 },
+    { "lat": 41.8575650, "lon": -87.6481469 }
+  ],
+  "tags": {
+    "addr:housenumber": "1815",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378404"
+  }
+},
+{
+  "type": "way",
+  "id": 210222344,
+  "bounds": {
+    "minlat": 41.8574872,
+    "minlon": -87.6486702,
+    "maxlat": 41.8575515,
+    "maxlon": -87.6484120
+  },
+  "geometry": [
+    { "lat": 41.8574872, "lon": -87.6486690 },
+    { "lat": 41.8575489, "lon": -87.6486702 },
+    { "lat": 41.8575515, "lon": -87.6484132 },
+    { "lat": 41.8574911, "lon": -87.6484120 },
+    { "lat": 41.8574872, "lon": -87.6486690 }
+  ],
+  "tags": {
+    "addr:housenumber": "1816",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "378519"
+  }
+},
+{
+  "type": "way",
+  "id": 210222349,
+  "bounds": {
+    "minlat": 41.8575018,
+    "minlon": -87.6481293,
+    "maxlat": 41.8575639,
+    "maxlon": -87.6479218
+  },
+  "geometry": [
+    { "lat": 41.8575018, "lon": -87.6481293 },
+    { "lat": 41.8575635, "lon": -87.6481286 },
+    { "lat": 41.8575639, "lon": -87.6479542 },
+    { "lat": 41.8575625, "lon": -87.6479543 },
+    { "lat": 41.8575623, "lon": -87.6479231 },
+    { "lat": 41.8575060, "lon": -87.6479218 },
+    { "lat": 41.8575062, "lon": -87.6479530 },
+    { "lat": 41.8575021, "lon": -87.6479531 },
+    { "lat": 41.8575018, "lon": -87.6481293 }
+  ],
+  "tags": {
+    "addr:housenumber": "1817",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378496"
+  }
+},
+{
+  "type": "way",
+  "id": 210222363,
+  "bounds": {
+    "minlat": 41.8574362,
+    "minlon": -87.6481263,
+    "maxlat": 41.8574949,
+    "maxlon": -87.6479421
+  },
+  "geometry": [
+    { "lat": 41.8574362, "lon": -87.6479428 },
+    { "lat": 41.8574373, "lon": -87.6481263 },
+    { "lat": 41.8574949, "lon": -87.6481257 },
+    { "lat": 41.8574938, "lon": -87.6479421 },
+    { "lat": 41.8574362, "lon": -87.6479428 }
+  ],
+  "tags": {
+    "addr:housenumber": "1819",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378593"
+  }
+},
+{
+  "type": "way",
+  "id": 210222372,
+  "bounds": {
+    "minlat": 41.8573396,
+    "minlon": -87.6481282,
+    "maxlat": 41.8574343,
+    "maxlon": -87.6478590
+  },
+  "geometry": [
+    { "lat": 41.8573396, "lon": -87.6480869 },
+    { "lat": 41.8573657, "lon": -87.6480867 },
+    { "lat": 41.8573646, "lon": -87.6481252 },
+    { "lat": 41.8574277, "lon": -87.6481282 },
+    { "lat": 41.8574343, "lon": -87.6478620 },
+    { "lat": 41.8573698, "lon": -87.6478590 },
+    { "lat": 41.8573688, "lon": -87.6479233 },
+    { "lat": 41.8573565, "lon": -87.6479234 },
+    { "lat": 41.8573471, "lon": -87.6479529 },
+    { "lat": 41.8573418, "lon": -87.6479860 },
+    { "lat": 41.8573418, "lon": -87.6479915 },
+    { "lat": 41.8573419, "lon": -87.6480135 },
+    { "lat": 41.8573396, "lon": -87.6480869 }
+  ],
+  "tags": {
+    "addr:housenumber": "1821",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378676"
+  }
+},
+{
+  "type": "way",
+  "id": 210222378,
+  "bounds": {
+    "minlat": 41.8573208,
+    "minlon": -87.6487552,
+    "maxlat": 41.8573789,
+    "maxlon": -87.6483857
+  },
+  "geometry": [
+    { "lat": 41.8573208, "lon": -87.6483863 },
+    { "lat": 41.8573230, "lon": -87.6487552 },
+    { "lat": 41.8573683, "lon": -87.6487547 },
+    { "lat": 41.8573679, "lon": -87.6486868 },
+    { "lat": 41.8573789, "lon": -87.6486867 },
+    { "lat": 41.8573771, "lon": -87.6483857 },
+    { "lat": 41.8573208, "lon": -87.6483863 }
+  ],
+  "tags": {
+    "addr:housenumber": "1822",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378759"
+  }
+},
+{
+  "type": "way",
+  "id": 210222387,
+  "bounds": {
+    "minlat": 41.8572470,
+    "minlon": -87.6486673,
+    "maxlat": 41.8573086,
+    "maxlon": -87.6484036
+  },
+  "geometry": [
+    { "lat": 41.8572470, "lon": -87.6486661 },
+    { "lat": 41.8573047, "lon": -87.6486673 },
+    { "lat": 41.8573086, "lon": -87.6484048 },
+    { "lat": 41.8572510, "lon": -87.6484036 },
+    { "lat": 41.8572470, "lon": -87.6486661 }
+  ],
+  "tags": {
+    "addr:housenumber": "1824",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378878"
+  }
+},
+{
+  "type": "way",
+  "id": 210222403,
+  "bounds": {
+    "minlat": 41.8572226,
+    "minlon": -87.6481150,
+    "maxlat": 41.8572934,
+    "maxlon": -87.6479230
+  },
+  "geometry": [
+    { "lat": 41.8572226, "lon": -87.6480148 },
+    { "lat": 41.8572281, "lon": -87.6480147 },
+    { "lat": 41.8572259, "lon": -87.6481120 },
+    { "lat": 41.8572904, "lon": -87.6481150 },
+    { "lat": 41.8572934, "lon": -87.6479351 },
+    { "lat": 41.8572564, "lon": -87.6479355 },
+    { "lat": 41.8572563, "lon": -87.6479245 },
+    { "lat": 41.8572234, "lon": -87.6479230 },
+    { "lat": 41.8572226, "lon": -87.6480148 }
+  ],
+  "tags": {
+    "addr:housenumber": "1827",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378898"
+  }
+},
+{
+  "type": "way",
+  "id": 210222410,
+  "bounds": {
+    "minlat": 41.8571826,
+    "minlon": -87.6486883,
+    "maxlat": 41.8572441,
+    "maxlon": -87.6484061
+  },
+  "geometry": [
+    { "lat": 41.8571826, "lon": -87.6486723 },
+    { "lat": 41.8572279, "lon": -87.6486736 },
+    { "lat": 41.8572280, "lon": -87.6486883 },
+    { "lat": 41.8572403, "lon": -87.6486882 },
+    { "lat": 41.8572441, "lon": -87.6484073 },
+    { "lat": 41.8571865, "lon": -87.6484061 },
+    { "lat": 41.8571826, "lon": -87.6486723 }
+  ],
+  "tags": {
+    "addr:housenumber": "1828",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378969"
+  }
+},
+{
+  "type": "way",
+  "id": 210222419,
+  "bounds": {
+    "minlat": 41.8571110,
+    "minlon": -87.6486375,
+    "maxlat": 41.8571741,
+    "maxlon": -87.6483995
+  },
+  "geometry": [
+    { "lat": 41.8571110, "lon": -87.6486345 },
+    { "lat": 41.8571700, "lon": -87.6486375 },
+    { "lat": 41.8571741, "lon": -87.6484026 },
+    { "lat": 41.8571151, "lon": -87.6483995 },
+    { "lat": 41.8571110, "lon": -87.6486345 }
+  ],
+  "tags": {
+    "addr:housenumber": "1830",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "379087"
+  }
+},
+{
+  "type": "way",
+  "id": 210222429,
+  "bounds": {
+    "minlat": 41.8570018,
+    "minlon": -87.6501089,
+    "maxlat": 41.8570548,
+    "maxlon": -87.6500177
+  },
+  "geometry": [
+    { "lat": 41.8570018, "lon": -87.6501058 },
+    { "lat": 41.8570525, "lon": -87.6501089 },
+    { "lat": 41.8570548, "lon": -87.6500208 },
+    { "lat": 41.8570040, "lon": -87.6500177 },
+    { "lat": 41.8570018, "lon": -87.6501058 }
+  ],
+  "tags": {
+    "addr:housenumber": "1832",
+    "addr:street": "South Sangamon Street",
+    "addr:street:name": "Sangamon",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "379286"
+  }
+},
+{
+  "type": "way",
+  "id": 210224282,
+  "bounds": {
+    "minlat": 41.8568285,
+    "minlon": -87.6474337,
+    "maxlat": 41.8570160,
+    "maxlon": -87.6473470
+  },
+  "geometry": [
+    { "lat": 41.8568285, "lon": -87.6474291 },
+    { "lat": 41.8569969, "lon": -87.6474337 },
+    { "lat": 41.8569970, "lon": -87.6474283 },
+    { "lat": 41.8570154, "lon": -87.6474288 },
+    { "lat": 41.8570160, "lon": -87.6473815 },
+    { "lat": 41.8569987, "lon": -87.6473810 },
+    { "lat": 41.8569990, "lon": -87.6473584 },
+    { "lat": 41.8569428, "lon": -87.6473569 },
+    { "lat": 41.8569430, "lon": -87.6473477 },
+    { "lat": 41.8569174, "lon": -87.6473470 },
+    { "lat": 41.8569172, "lon": -87.6473579 },
+    { "lat": 41.8568296, "lon": -87.6473556 },
+    { "lat": 41.8568285, "lon": -87.6474291 }
+  ],
+  "tags": {
+    "addr:housenumber": "816",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "379336"
+  }
+},
+{
+  "type": "way",
+  "id": 210224283,
+  "bounds": {
+    "minlat": 41.8568739,
+    "minlon": -87.6475266,
+    "maxlat": 41.8570449,
+    "maxlon": -87.6474440
+  },
+  "geometry": [
+    { "lat": 41.8568739, "lon": -87.6475230 },
+    { "lat": 41.8570440, "lon": -87.6475266 },
+    { "lat": 41.8570449, "lon": -87.6474477 },
+    { "lat": 41.8568748, "lon": -87.6474440 },
+    { "lat": 41.8568739, "lon": -87.6475230 }
+  ],
+  "tags": {
+    "addr:housenumber": "820",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "379279"
+  }
+},
+{
+  "type": "way",
+  "id": 210224285,
+  "bounds": {
+    "minlat": 41.8568690,
+    "minlon": -87.6476201,
+    "maxlat": 41.8570564,
+    "maxlon": -87.6475303
+  },
+  "geometry": [
+    { "lat": 41.8568690, "lon": -87.6476110 },
+    { "lat": 41.8570542, "lon": -87.6476201 },
+    { "lat": 41.8570564, "lon": -87.6475394 },
+    { "lat": 41.8568712, "lon": -87.6475303 },
+    { "lat": 41.8568690, "lon": -87.6476110 }
+  ],
+  "tags": {
+    "addr:housenumber": "822",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "379254"
+  }
+},
+{
+  "type": "way",
+  "id": 210224286,
+  "bounds": {
+    "minlat": 41.8568556,
+    "minlon": -87.6477172,
+    "maxlat": 41.8570524,
+    "maxlon": -87.6476270
+  },
+  "geometry": [
+    { "lat": 41.8568556, "lon": -87.6477088 },
+    { "lat": 41.8570504, "lon": -87.6477172 },
+    { "lat": 41.8570524, "lon": -87.6476355 },
+    { "lat": 41.8568575, "lon": -87.6476270 },
+    { "lat": 41.8568556, "lon": -87.6477088 }
+  ],
+  "tags": {
+    "addr:housenumber": "824",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "379268"
+  }
+},
+{
+  "type": "way",
+  "id": 210224288,
+  "bounds": {
+    "minlat": 41.8568744,
+    "minlon": -87.6478562,
+    "maxlat": 41.8570317,
+    "maxlon": -87.6477606
+  },
+  "geometry": [
+    { "lat": 41.8568744, "lon": -87.6478515 },
+    { "lat": 41.8570302, "lon": -87.6478562 },
+    { "lat": 41.8570317, "lon": -87.6477654 },
+    { "lat": 41.8568760, "lon": -87.6477606 },
+    { "lat": 41.8568744, "lon": -87.6478515 }
+  ],
+  "tags": {
+    "addr:housenumber": "826",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "379306"
+  }
+},
+{
+  "type": "way",
+  "id": 210224307,
+  "bounds": {
+    "minlat": 41.8568209,
+    "minlon": -87.6485555,
+    "maxlat": 41.8570354,
+    "maxlon": -87.6483751
+  },
+  "geometry": [
+    { "lat": 41.8568334, "lon": -87.6485555 },
+    { "lat": 41.8569541, "lon": -87.6485518 },
+    { "lat": 41.8569560, "lon": -87.6485518 },
+    { "lat": 41.8570309, "lon": -87.6485546 },
+    { "lat": 41.8570354, "lon": -87.6483839 },
+    { "lat": 41.8568254, "lon": -87.6483751 },
+    { "lat": 41.8568209, "lon": -87.6485440 },
+    { "lat": 41.8568333, "lon": -87.6485457 },
+    { "lat": 41.8568334, "lon": -87.6485555 }
+  ],
+  "tags": {
+    "addr:housenumber": "900",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "873077"
+  }
+},
+{
+  "type": "way",
+  "id": 210224314,
+  "bounds": {
+    "minlat": 41.8574891,
+    "minlon": -87.6487638,
+    "maxlat": 41.8575546,
+    "maxlon": -87.6487075
+  },
+  "geometry": [
+    { "lat": 41.8574891, "lon": -87.6487626 },
+    { "lat": 41.8575536, "lon": -87.6487638 },
+    { "lat": 41.8575546, "lon": -87.6487087 },
+    { "lat": 41.8574901, "lon": -87.6487075 },
+    { "lat": 41.8574891, "lon": -87.6487626 }
+  ],
+  "tags": {
+    "addr:housenumber": "908",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "chicago:building_id": "378518"
+  }
+},
+{
+  "type": "way",
+  "id": 210224319,
+  "bounds": {
+    "minlat": 41.8568212,
+    "minlon": -87.6488204,
+    "maxlat": 41.8570664,
+    "maxlon": -87.6487275
+  },
+  "geometry": [
+    { "lat": 41.8568212, "lon": -87.6488138 },
+    { "lat": 41.8570655, "lon": -87.6488204 },
+    { "lat": 41.8570664, "lon": -87.6487561 },
+    { "lat": 41.8569923, "lon": -87.6487532 },
+    { "lat": 41.8569922, "lon": -87.6487330 },
+    { "lat": 41.8568234, "lon": -87.6487275 },
+    { "lat": 41.8568212, "lon": -87.6488138 }
+  ],
+  "tags": {
+    "addr:housenumber": "910",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "379244"
+  }
+},
+{
+  "type": "way",
+  "id": 210224322,
+  "bounds": {
+    "minlat": 41.8575009,
+    "minlon": -87.6489064,
+    "maxlat": 41.8576047,
+    "maxlon": -87.6488227
+  },
+  "geometry": [
+    { "lat": 41.8575009, "lon": -87.6489001 },
+    { "lat": 41.8576025, "lon": -87.6489064 },
+    { "lat": 41.8576047, "lon": -87.6488275 },
+    { "lat": 41.8575306, "lon": -87.6488227 },
+    { "lat": 41.8575294, "lon": -87.6488521 },
+    { "lat": 41.8575033, "lon": -87.6488506 },
+    { "lat": 41.8575009, "lon": -87.6489001 }
+  ],
+  "tags": {
+    "addr:housenumber": "912",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378449"
+  }
+},
+{
+  "type": "way",
+  "id": 210224325,
+  "bounds": {
+    "minlat": 41.8572356,
+    "minlon": -87.6489011,
+    "maxlat": 41.8573536,
+    "maxlon": -87.6488241
+  },
+  "geometry": [
+    { "lat": 41.8572356, "lon": -87.6488241 },
+    { "lat": 41.8572361, "lon": -87.6489011 },
+    { "lat": 41.8573527, "lon": -87.6488999 },
+    { "lat": 41.8573536, "lon": -87.6488246 },
+    { "lat": 41.8572356, "lon": -87.6488241 }
+  ],
+  "tags": {
+    "addr:housenumber": "913",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378807"
+  }
+},
+{
+  "type": "way",
+  "id": 210224327,
+  "bounds": {
+    "minlat": 41.8574984,
+    "minlon": -87.6490018,
+    "maxlat": 41.8576039,
+    "maxlon": -87.6489200
+  },
+  "geometry": [
+    { "lat": 41.8574984, "lon": -87.6489479 },
+    { "lat": 41.8574988, "lon": -87.6490011 },
+    { "lat": 41.8576030, "lon": -87.6490018 },
+    { "lat": 41.8576039, "lon": -87.6489211 },
+    { "lat": 41.8575285, "lon": -87.6489200 },
+    { "lat": 41.8575273, "lon": -87.6489476 },
+    { "lat": 41.8574984, "lon": -87.6489479 }
+  ],
+  "tags": {
+    "addr:housenumber": "914",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "chicago:building_id": "378454"
+  }
+},
+{
+  "type": "way",
+  "id": 210224329,
+  "bounds": {
+    "minlat": 41.8572407,
+    "minlon": -87.6489955,
+    "maxlat": 41.8573391,
+    "maxlon": -87.6489084
+  },
+  "geometry": [
+    { "lat": 41.8572407, "lon": -87.6489910 },
+    { "lat": 41.8573354, "lon": -87.6489955 },
+    { "lat": 41.8573391, "lon": -87.6489129 },
+    { "lat": 41.8572430, "lon": -87.6489084 },
+    { "lat": 41.8572407, "lon": -87.6489910 }
+  ],
+  "tags": {
+    "addr:housenumber": "915",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378837"
+  }
+},
+{
+  "type": "way",
+  "id": 210224330,
+  "bounds": {
+    "minlat": 41.8574910,
+    "minlon": -87.6490915,
+    "maxlat": 41.8576333,
+    "maxlon": -87.6490122
+  },
+  "geometry": [
+    { "lat": 41.8574910, "lon": -87.6490893 },
+    { "lat": 41.8576324, "lon": -87.6490915 },
+    { "lat": 41.8576333, "lon": -87.6490162 },
+    { "lat": 41.8574920, "lon": -87.6490122 },
+    { "lat": 41.8574910, "lon": -87.6490893 }
+  ],
+  "tags": {
+    "addr:housenumber": "916",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378406"
+  }
+},
+{
+  "type": "way",
+  "id": 210224331,
+  "bounds": {
+    "minlat": 41.8572230,
+    "minlon": -87.6490797,
+    "maxlat": 41.8573620,
+    "maxlon": -87.6490022
+  },
+  "geometry": [
+    { "lat": 41.8572230, "lon": -87.6490022 },
+    { "lat": 41.8572234, "lon": -87.6490775 },
+    { "lat": 41.8573620, "lon": -87.6490797 },
+    { "lat": 41.8573616, "lon": -87.6490026 },
+    { "lat": 41.8572230, "lon": -87.6490022 }
+  ],
+  "tags": {
+    "addr:housenumber": "917",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378788"
+  }
+},
+{
+  "type": "way",
+  "id": 210224333,
+  "bounds": {
+    "minlat": 41.8571045,
+    "minlon": -87.6491637,
+    "maxlat": 41.8572317,
+    "maxlon": -87.6490841
+  },
+  "geometry": [
+    { "lat": 41.8571045, "lon": -87.6491595 },
+    { "lat": 41.8572294, "lon": -87.6491637 },
+    { "lat": 41.8572317, "lon": -87.6490884 },
+    { "lat": 41.8571164, "lon": -87.6490841 },
+    { "lat": 41.8571152, "lon": -87.6491098 },
+    { "lat": 41.8571056, "lon": -87.6491099 },
+    { "lat": 41.8571045, "lon": -87.6491595 }
+  ],
+  "tags": {
+    "addr:housenumber": "919",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378997"
+  }
+},
+{
+  "type": "way",
+  "id": 210224334,
+  "bounds": {
+    "minlat": 41.8574816,
+    "minlon": -87.6491836,
+    "maxlat": 41.8576023,
+    "maxlon": -87.6491020
+  },
+  "geometry": [
+    { "lat": 41.8574816, "lon": -87.6491169 },
+    { "lat": 41.8574820, "lon": -87.6491812 },
+    { "lat": 41.8576014, "lon": -87.6491836 },
+    { "lat": 41.8576023, "lon": -87.6491028 },
+    { "lat": 41.8575048, "lon": -87.6491020 },
+    { "lat": 41.8575036, "lon": -87.6491167 },
+    { "lat": 41.8574816, "lon": -87.6491169 }
+  ],
+  "tags": {
+    "addr:housenumber": "920",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378459"
+  }
+},
+{
+  "type": "way",
+  "id": 210224335,
+  "bounds": {
+    "minlat": 41.8568136,
+    "minlon": -87.6491588,
+    "maxlat": 41.8570012,
+    "maxlon": -87.6490782
+  },
+  "geometry": [
+    { "lat": 41.8568136, "lon": -87.6491534 },
+    { "lat": 41.8569989, "lon": -87.6491588 },
+    { "lat": 41.8570012, "lon": -87.6490835 },
+    { "lat": 41.8568145, "lon": -87.6490782 },
+    { "lat": 41.8568136, "lon": -87.6491534 }
+  ],
+  "tags": {
+    "addr:housenumber": "920",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "379376"
+  }
+},
+{
+  "type": "way",
+  "id": 210224337,
+  "bounds": {
+    "minlat": 41.8574921,
+    "minlon": -87.6492771,
+    "maxlat": 41.8576125,
+    "maxlon": -87.6492086
+  },
+  "geometry": [
+    { "lat": 41.8574921, "lon": -87.6492710 },
+    { "lat": 41.8576102, "lon": -87.6492771 },
+    { "lat": 41.8576125, "lon": -87.6492146 },
+    { "lat": 41.8574945, "lon": -87.6492086 },
+    { "lat": 41.8574921, "lon": -87.6492710 }
+  ],
+  "tags": {
+    "addr:housenumber": "922",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "chicago:building_id": "378439"
+  }
+},
+{
+  "type": "way",
+  "id": 210224340,
+  "bounds": {
+    "minlat": 41.8572271,
+    "minlon": -87.6492541,
+    "maxlat": 41.8573530,
+    "maxlon": -87.6491800
+  },
+  "geometry": [
+    { "lat": 41.8572271, "lon": -87.6492353 },
+    { "lat": 41.8572436, "lon": -87.6492351 },
+    { "lat": 41.8572436, "lon": -87.6492498 },
+    { "lat": 41.8573507, "lon": -87.6492541 },
+    { "lat": 41.8573530, "lon": -87.6491844 },
+    { "lat": 41.8572446, "lon": -87.6491800 },
+    { "lat": 41.8572448, "lon": -87.6492057 },
+    { "lat": 41.8572283, "lon": -87.6492041 },
+    { "lat": 41.8572271, "lon": -87.6492353 }
+  ],
+  "tags": {
+    "addr:housenumber": "923",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378813"
+  }
+},
+{
+  "type": "way",
+  "id": 210224341,
+  "bounds": {
+    "minlat": 41.8574922,
+    "minlon": -87.6493671,
+    "maxlat": 41.8576034,
+    "maxlon": -87.6492857
+  },
+  "geometry": [
+    { "lat": 41.8574922, "lon": -87.6492857 },
+    { "lat": 41.8574927, "lon": -87.6493664 },
+    { "lat": 41.8576025, "lon": -87.6493671 },
+    { "lat": 41.8576034, "lon": -87.6492863 },
+    { "lat": 41.8574922, "lon": -87.6492857 }
+  ],
+  "tags": {
+    "addr:housenumber": "924",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378460"
+  }
+},
+{
+  "type": "way",
+  "id": 210224344,
+  "bounds": {
+    "minlat": 41.8571728,
+    "minlon": -87.6493477,
+    "maxlat": 41.8573563,
+    "maxlon": -87.6492615
+  },
+  "geometry": [
+    { "lat": 41.8571728, "lon": -87.6493423 },
+    { "lat": 41.8573554, "lon": -87.6493477 },
+    { "lat": 41.8573563, "lon": -87.6492669 },
+    { "lat": 41.8571737, "lon": -87.6492615 },
+    { "lat": 41.8571728, "lon": -87.6493423 }
+  ],
+  "tags": {
+    "addr:housenumber": "925",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378802"
+  }
+},
+{
+  "type": "way",
+  "id": 210224347,
+  "bounds": {
+    "minlat": 41.8571610,
+    "minlon": -87.6494359,
+    "maxlat": 41.8573499,
+    "maxlon": -87.6493479
+  },
+  "geometry": [
+    { "lat": 41.8571610, "lon": -87.6494305 },
+    { "lat": 41.8573477, "lon": -87.6494359 },
+    { "lat": 41.8573499, "lon": -87.6493551 },
+    { "lat": 41.8571633, "lon": -87.6493479 },
+    { "lat": 41.8571610, "lon": -87.6494305 }
+  ],
+  "tags": {
+    "addr:housenumber": "927",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378819"
+  }
+},
+{
+  "type": "way",
+  "id": 210224349,
+  "bounds": {
+    "minlat": 41.8571615,
+    "minlon": -87.6495221,
+    "maxlat": 41.8573491,
+    "maxlon": -87.6494360
+  },
+  "geometry": [
+    { "lat": 41.8571615, "lon": -87.6495168 },
+    { "lat": 41.8573482, "lon": -87.6495221 },
+    { "lat": 41.8573491, "lon": -87.6494414 },
+    { "lat": 41.8571624, "lon": -87.6494360 },
+    { "lat": 41.8571615, "lon": -87.6495168 }
+  ],
+  "tags": {
+    "addr:housenumber": "929",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378822"
+  }
+},
+{
+  "type": "way",
+  "id": 210224351,
+  "bounds": {
+    "minlat": 41.8568006,
+    "minlon": -87.6495116,
+    "maxlat": 41.8570571,
+    "maxlon": -87.6494233
+  },
+  "geometry": [
+    { "lat": 41.8568006, "lon": -87.6495059 },
+    { "lat": 41.8569612, "lon": -87.6495116 },
+    { "lat": 41.8569613, "lon": -87.6495053 },
+    { "lat": 41.8570565, "lon": -87.6495080 },
+    { "lat": 41.8570571, "lon": -87.6494402 },
+    { "lat": 41.8569620, "lon": -87.6494367 },
+    { "lat": 41.8569621, "lon": -87.6494290 },
+    { "lat": 41.8568029, "lon": -87.6494233 },
+    { "lat": 41.8568006, "lon": -87.6495059 }
+  ],
+  "tags": {
+    "addr:housenumber": "930",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "379444"
+  }
+},
+{
+  "type": "way",
+  "id": 210224353,
+  "bounds": {
+    "minlat": 41.8571031,
+    "minlon": -87.6496905,
+    "maxlat": 41.8573290,
+    "maxlon": -87.6495355
+  },
+  "geometry": [
+    { "lat": 41.8571612, "lon": -87.6495958 },
+    { "lat": 41.8571491, "lon": -87.6495959 },
+    { "lat": 41.8571490, "lon": -87.6495658 },
+    { "lat": 41.8571039, "lon": -87.6495643 },
+    { "lat": 41.8571031, "lon": -87.6496888 },
+    { "lat": 41.8571482, "lon": -87.6496883 },
+    { "lat": 41.8571478, "lon": -87.6496261 },
+    { "lat": 41.8571583, "lon": -87.6496260 },
+    { "lat": 41.8571587, "lon": -87.6496802 },
+    { "lat": 41.8573269, "lon": -87.6496905 },
+    { "lat": 41.8573290, "lon": -87.6495357 },
+    { "lat": 41.8571608, "lon": -87.6495355 },
+    { "lat": 41.8571612, "lon": -87.6495958 }
+  ],
+  "tags": {
+    "addr:housenumber": "931-933",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "881746"
+  }
+},
+{
+  "type": "way",
+  "id": 210224354,
+  "bounds": {
+    "minlat": 41.8568025,
+    "minlon": -87.6496010,
+    "maxlat": 41.8570052,
+    "maxlon": -87.6495188
+  },
+  "geometry": [
+    { "lat": 41.8568025, "lon": -87.6495959 },
+    { "lat": 41.8570042, "lon": -87.6496010 },
+    { "lat": 41.8570052, "lon": -87.6495240 },
+    { "lat": 41.8568034, "lon": -87.6495188 },
+    { "lat": 41.8568025, "lon": -87.6495959 }
+  ],
+  "tags": {
+    "addr:housenumber": "932",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "379374"
+  }
+},
+{
+  "type": "way",
+  "id": 210224358,
+  "bounds": {
+    "minlat": 41.8574189,
+    "minlon": -87.6501144,
+    "maxlat": 41.8575721,
+    "maxlon": -87.6500316
+  },
+  "geometry": [
+    { "lat": 41.8574189, "lon": -87.6501124 },
+    { "lat": 41.8575712, "lon": -87.6501144 },
+    { "lat": 41.8575721, "lon": -87.6500337 },
+    { "lat": 41.8574198, "lon": -87.6500316 },
+    { "lat": 41.8574189, "lon": -87.6501124 }
+  ],
+  "tags": {
+    "addr:housenumber": "946",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "chicago:building_id": "378504"
+  }
+},
+{
+  "type": "way",
+  "id": 210224366,
+  "bounds": {
+    "minlat": 41.8574278,
+    "minlon": -87.6503097,
+    "maxlat": 41.8575740,
+    "maxlon": -87.6502185
+  },
+  "geometry": [
+    { "lat": 41.8574278, "lon": -87.6503066 },
+    { "lat": 41.8575730, "lon": -87.6503097 },
+    { "lat": 41.8575740, "lon": -87.6502216 },
+    { "lat": 41.8574288, "lon": -87.6502185 },
+    { "lat": 41.8574278, "lon": -87.6503066 }
+  ],
+  "tags": {
+    "addr:housenumber": "950",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378540"
+  }
+},
+{
+  "type": "way",
+  "id": 210224369,
+  "bounds": {
+    "minlat": 41.8574480,
+    "minlon": -87.6503988,
+    "maxlat": 41.8575794,
+    "maxlon": -87.6503194
+  },
+  "geometry": [
+    { "lat": 41.8574480, "lon": -87.6503947 },
+    { "lat": 41.8575784, "lon": -87.6503988 },
+    { "lat": 41.8575794, "lon": -87.6503383 },
+    { "lat": 41.8575657, "lon": -87.6503366 },
+    { "lat": 41.8575656, "lon": -87.6503237 },
+    { "lat": 41.8574503, "lon": -87.6503194 },
+    { "lat": 41.8574480, "lon": -87.6503947 }
+  ],
+  "tags": {
+    "addr:housenumber": "954",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378494"
+  }
+},
+{
+  "type": "way",
+  "id": 210224372,
+  "bounds": {
+    "minlat": 41.8574225,
+    "minlon": -87.6504905,
+    "maxlat": 41.8575895,
+    "maxlon": -87.6504115
+  },
+  "geometry": [
+    { "lat": 41.8574225, "lon": -87.6504886 },
+    { "lat": 41.8575886, "lon": -87.6504905 },
+    { "lat": 41.8575895, "lon": -87.6504134 },
+    { "lat": 41.8574234, "lon": -87.6504115 },
+    { "lat": 41.8574225, "lon": -87.6504886 }
+  ],
+  "tags": {
+    "addr:housenumber": "956",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378483"
+  }
+},
+{
+  "type": "way",
+  "id": 210224378,
+  "bounds": {
+    "minlat": 41.8571747,
+    "minlon": -87.6505799,
+    "maxlat": 41.8572936,
+    "maxlon": -87.6504875
+  },
+  "geometry": [
+    { "lat": 41.8571747, "lon": -87.6505738 },
+    { "lat": 41.8572914, "lon": -87.6505799 },
+    { "lat": 41.8572936, "lon": -87.6504936 },
+    { "lat": 41.8571769, "lon": -87.6504875 },
+    { "lat": 41.8571747, "lon": -87.6505738 }
+  ],
+  "tags": {
+    "addr:housenumber": "959",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378920"
+  }
+},
+{
+  "type": "way",
+  "id": 210224380,
+  "bounds": {
+    "minlat": 41.8574195,
+    "minlon": -87.6506813,
+    "maxlat": 41.8575975,
+    "maxlon": -87.6505987
+  },
+  "geometry": [
+    { "lat": 41.8574195, "lon": -87.6506758 },
+    { "lat": 41.8575966, "lon": -87.6506813 },
+    { "lat": 41.8575975, "lon": -87.6506042 },
+    { "lat": 41.8574204, "lon": -87.6505987 },
+    { "lat": 41.8574195, "lon": -87.6506758 }
+  ],
+  "tags": {
+    "addr:housenumber": "960",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378475"
+  }
+},
+{
+  "type": "way",
+  "id": 210224384,
+  "bounds": {
+    "minlat": 41.8574174,
+    "minlon": -87.6507895,
+    "maxlat": 41.8576077,
+    "maxlon": -87.6506960
+  },
+  "geometry": [
+    { "lat": 41.8574174, "lon": -87.6507823 },
+    { "lat": 41.8576054, "lon": -87.6507895 },
+    { "lat": 41.8576077, "lon": -87.6507032 },
+    { "lat": 41.8574197, "lon": -87.6506960 },
+    { "lat": 41.8574174, "lon": -87.6507823 }
+  ],
+  "tags": {
+    "addr:housenumber": "964",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378465"
+  }
+},
+{
+  "type": "way",
+  "id": 210224385,
+  "bounds": {
+    "minlat": 41.8567697,
+    "minlon": -87.6507734,
+    "maxlat": 41.8570436,
+    "maxlon": -87.6506731
+  },
+  "geometry": [
+    { "lat": 41.8567697, "lon": -87.6507672 },
+    { "lat": 41.8570428, "lon": -87.6507734 },
+    { "lat": 41.8570436, "lon": -87.6506743 },
+    { "lat": 41.8569832, "lon": -87.6506731 },
+    { "lat": 41.8569833, "lon": -87.6506897 },
+    { "lat": 41.8569476, "lon": -87.6506882 },
+    { "lat": 41.8569476, "lon": -87.6506845 },
+    { "lat": 41.8567705, "lon": -87.6506791 },
+    { "lat": 41.8567697, "lon": -87.6507672 }
+  ],
+  "tags": {
+    "addr:housenumber": "964",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "379317"
+  }
+},
+{
+  "type": "way",
+  "id": 210224386,
+  "bounds": {
+    "minlat": 41.8570936,
+    "minlon": -87.6507812,
+    "maxlat": 41.8572838,
+    "maxlon": -87.6506842
+  },
+  "geometry": [
+    { "lat": 41.8570936, "lon": -87.6507812 },
+    { "lat": 41.8572816, "lon": -87.6507801 },
+    { "lat": 41.8572838, "lon": -87.6506883 },
+    { "lat": 41.8570968, "lon": -87.6506842 },
+    { "lat": 41.8570936, "lon": -87.6507812 }
+  ],
+  "tags": {
+    "addr:housenumber": "965",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378933"
+  }
+},
+{
+  "type": "way",
+  "id": 210224387,
+  "bounds": {
+    "minlat": 41.8574559,
+    "minlon": -87.6508909,
+    "maxlat": 41.8576239,
+    "maxlon": -87.6507954
+  },
+  "geometry": [
+    { "lat": 41.8574559, "lon": -87.6508003 },
+    { "lat": 41.8574564, "lon": -87.6508737 },
+    { "lat": 41.8575661, "lon": -87.6508707 },
+    { "lat": 41.8575663, "lon": -87.6508909 },
+    { "lat": 41.8576239, "lon": -87.6508902 },
+    { "lat": 41.8576220, "lon": -87.6508095 },
+    { "lat": 41.8575699, "lon": -87.6508119 },
+    { "lat": 41.8575698, "lon": -87.6507954 },
+    { "lat": 41.8575396, "lon": -87.6507957 },
+    { "lat": 41.8575396, "lon": -87.6507994 },
+    { "lat": 41.8574559, "lon": -87.6508003 }
+  ],
+  "tags": {
+    "addr:housenumber": "966",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378437"
+  }
+},
+{
+  "type": "way",
+  "id": 210224393,
+  "bounds": {
+    "minlat": 41.8570896,
+    "minlon": -87.6509580,
+    "maxlat": 41.8572917,
+    "maxlon": -87.6508687
+  },
+  "geometry": [
+    { "lat": 41.8570896, "lon": -87.6509539 },
+    { "lat": 41.8572895, "lon": -87.6509580 },
+    { "lat": 41.8572917, "lon": -87.6508754 },
+    { "lat": 41.8570918, "lon": -87.6508687 },
+    { "lat": 41.8570896, "lon": -87.6509539 }
+  ],
+  "tags": {
+    "addr:housenumber": "969",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378926"
+  }
+},
+{
+  "type": "way",
+  "id": 210224395,
+  "bounds": {
+    "minlat": 41.8574125,
+    "minlon": -87.6510559,
+    "maxlat": 41.8576303,
+    "maxlon": -87.6509726
+  },
+  "geometry": [
+    { "lat": 41.8574125, "lon": -87.6510480 },
+    { "lat": 41.8576288, "lon": -87.6510559 },
+    { "lat": 41.8576303, "lon": -87.6509805 },
+    { "lat": 41.8574140, "lon": -87.6509726 },
+    { "lat": 41.8574125, "lon": -87.6510480 }
+  ],
+  "tags": {
+    "addr:housenumber": "972",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378546"
+  }
+},
+{
+  "type": "way",
+  "id": 210224397,
+  "bounds": {
+    "minlat": 41.8570908,
+    "minlon": -87.6510590,
+    "maxlat": 41.8572868,
+    "maxlon": -87.6509725
+  },
+  "geometry": [
+    { "lat": 41.8570908, "lon": -87.6510590 },
+    { "lat": 41.8572860, "lon": -87.6510572 },
+    { "lat": 41.8572868, "lon": -87.6509746 },
+    { "lat": 41.8570935, "lon": -87.6509725 },
+    { "lat": 41.8570908, "lon": -87.6510590 }
+  ],
+  "tags": {
+    "addr:housenumber": "973",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378930"
+  }
+},
+{
+  "type": "way",
+  "id": 210224399,
+  "bounds": {
+    "minlat": 41.8574333,
+    "minlon": -87.6511516,
+    "maxlat": 41.8575563,
+    "maxlon": -87.6510629
+  },
+  "geometry": [
+    { "lat": 41.8574333, "lon": -87.6511456 },
+    { "lat": 41.8575541, "lon": -87.6511516 },
+    { "lat": 41.8575563, "lon": -87.6510690 },
+    { "lat": 41.8574356, "lon": -87.6510629 },
+    { "lat": 41.8574333, "lon": -87.6511456 }
+  ],
+  "tags": {
+    "addr:housenumber": "974",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378532"
+  }
+},
+{
+  "type": "way",
+  "id": 210224400,
+  "bounds": {
+    "minlat": 41.8567664,
+    "minlon": -87.6511363,
+    "maxlat": 41.8570409,
+    "maxlon": -87.6510498
+  },
+  "geometry": [
+    { "lat": 41.8567664, "lon": -87.6511306 },
+    { "lat": 41.8570386, "lon": -87.6511363 },
+    { "lat": 41.8570409, "lon": -87.6510607 },
+    { "lat": 41.8567686, "lon": -87.6510498 },
+    { "lat": 41.8567664, "lon": -87.6511306 }
+  ],
+  "tags": {
+    "addr:housenumber": "974",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "19th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "379438"
+  }
+},
+{
+  "type": "way",
+  "id": 210224402,
+  "bounds": {
+    "minlat": 41.8571341,
+    "minlon": -87.6511490,
+    "maxlat": 41.8572847,
+    "maxlon": -87.6510641
+  },
+  "geometry": [
+    { "lat": 41.8571341, "lon": -87.6511340 },
+    { "lat": 41.8571533, "lon": -87.6511357 },
+    { "lat": 41.8571533, "lon": -87.6511394 },
+    { "lat": 41.8572824, "lon": -87.6511490 },
+    { "lat": 41.8572847, "lon": -87.6510737 },
+    { "lat": 41.8571556, "lon": -87.6510641 },
+    { "lat": 41.8571543, "lon": -87.6510733 },
+    { "lat": 41.8571365, "lon": -87.6510716 },
+    { "lat": 41.8571341, "lon": -87.6511340 }
+  ],
+  "tags": {
+    "addr:housenumber": "975",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378935"
+  }
+},
+{
+  "type": "way",
+  "id": 210224405,
+  "bounds": {
+    "minlat": 41.8570784,
+    "minlon": -87.6512390,
+    "maxlat": 41.8572756,
+    "maxlon": -87.6511418
+  },
+  "geometry": [
+    { "lat": 41.8570784, "lon": -87.6512319 },
+    { "lat": 41.8572747, "lon": -87.6512390 },
+    { "lat": 41.8572756, "lon": -87.6511601 },
+    { "lat": 41.8570999, "lon": -87.6511528 },
+    { "lat": 41.8570999, "lon": -87.6511418 },
+    { "lat": 41.8570806, "lon": -87.6511420 },
+    { "lat": 41.8570784, "lon": -87.6512319 }
+  ],
+  "tags": {
+    "addr:housenumber": "977",
+    "addr:street": "West 18th Place",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Place",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378949"
+  }
+},
+{
+  "type": "way",
+  "id": 210224417,
+  "bounds": {
+    "minlat": 41.8568294,
+    "minlon": -87.6481260,
+    "maxlat": 41.8571661,
+    "maxlon": -87.6479143
+  },
+  "geometry": [
+    { "lat": 41.8568294, "lon": -87.6481144 },
+    { "lat": 41.8571162, "lon": -87.6481260 },
+    { "lat": 41.8571173, "lon": -87.6480783 },
+    { "lat": 41.8571639, "lon": -87.6480796 },
+    { "lat": 41.8571661, "lon": -87.6479750 },
+    { "lat": 41.8571180, "lon": -87.6479737 },
+    { "lat": 41.8571191, "lon": -87.6479260 },
+    { "lat": 41.8568350, "lon": -87.6479143 },
+    { "lat": 41.8568294, "lon": -87.6481144 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "826",
+    "addr:state": "IL",
+    "addr:street": "West 19th Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "alt_name": "Ghost Church",
+    "building": "ruins",
+    "chicago:building_id": "379097",
+    "name": "Zion Evangelical Lutheran Church"
+  }
+},
+{
+  "type": "way",
+  "id": 210224441,
+  "bounds": {
+    "minlat": 41.8572772,
+    "minlon": -87.6476347,
+    "maxlat": 41.8573745,
+    "maxlon": -87.6475510
+  },
+  "geometry": [
+    { "lat": 41.8572772, "lon": -87.6476311 },
+    { "lat": 41.8573728, "lon": -87.6476347 },
+    { "lat": 41.8573745, "lon": -87.6475547 },
+    { "lat": 41.8572789, "lon": -87.6475510 },
+    { "lat": 41.8572772, "lon": -87.6476311 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378763"
+  }
+},
+{
+  "type": "way",
+  "id": 210224591,
+  "bounds": {
+    "minlat": 41.8576217,
+    "minlon": -87.6493698,
+    "maxlat": 41.8576953,
+    "maxlon": -87.6492843
+  },
+  "geometry": [
+    { "lat": 41.8576217, "lon": -87.6493632 },
+    { "lat": 41.8576917, "lon": -87.6493698 },
+    { "lat": 41.8576953, "lon": -87.6492890 },
+    { "lat": 41.8576253, "lon": -87.6492843 },
+    { "lat": 41.8576217, "lon": -87.6493632 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378332"
+  }
+},
+{
+  "type": "way",
+  "id": 210224693,
+  "bounds": {
+    "minlat": 41.8571158,
+    "minlon": -87.6489844,
+    "maxlat": 41.8571744,
+    "maxlon": -87.6489079
+  },
+  "geometry": [
+    { "lat": 41.8571158, "lon": -87.6489832 },
+    { "lat": 41.8571735, "lon": -87.6489844 },
+    { "lat": 41.8571744, "lon": -87.6489091 },
+    { "lat": 41.8571167, "lon": -87.6489079 },
+    { "lat": 41.8571158, "lon": -87.6489832 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379091"
+  }
+},
+{
+  "type": "way",
+  "id": 210224802,
+  "bounds": {
+    "minlat": 41.8570984,
+    "minlon": -87.6495113,
+    "maxlat": 41.8571570,
+    "maxlon": -87.6494367
+  },
+  "geometry": [
+    { "lat": 41.8570984, "lon": -87.6495064 },
+    { "lat": 41.8571546, "lon": -87.6495113 },
+    { "lat": 41.8571570, "lon": -87.6494397 },
+    { "lat": 41.8571007, "lon": -87.6494367 },
+    { "lat": 41.8570984, "lon": -87.6495064 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379125"
+  }
+},
+{
+  "type": "way",
+  "id": 210224833,
+  "bounds": {
+    "minlat": 41.8569994,
+    "minlon": -87.6492463,
+    "maxlat": 41.8570552,
+    "maxlon": -87.6491698
+  },
+  "geometry": [
+    { "lat": 41.8569994, "lon": -87.6492432 },
+    { "lat": 41.8570543, "lon": -87.6492463 },
+    { "lat": 41.8570552, "lon": -87.6491710 },
+    { "lat": 41.8570017, "lon": -87.6491698 },
+    { "lat": 41.8569994, "lon": -87.6492432 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379278"
+  }
+},
+{
+  "type": "way",
+  "id": 210224910,
+  "bounds": {
+    "minlat": 41.8570938,
+    "minlon": -87.6506683,
+    "maxlat": 41.8571478,
+    "maxlon": -87.6505802
+  },
+  "geometry": [
+    { "lat": 41.8570938, "lon": -87.6505802 },
+    { "lat": 41.8570943, "lon": -87.6506683 },
+    { "lat": 41.8571478, "lon": -87.6506677 },
+    { "lat": 41.8571473, "lon": -87.6505815 },
+    { "lat": 41.8570938, "lon": -87.6505802 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379144"
+  }
+},
+{
+  "type": "way",
+  "id": 210224997,
+  "bounds": {
+    "minlat": 41.8576236,
+    "minlon": -87.6487679,
+    "maxlat": 41.8576849,
+    "maxlon": -87.6486878
+  },
+  "geometry": [
+    { "lat": 41.8576236, "lon": -87.6487649 },
+    { "lat": 41.8576840, "lon": -87.6487679 },
+    { "lat": 41.8576849, "lon": -87.6486889 },
+    { "lat": 41.8576245, "lon": -87.6486878 },
+    { "lat": 41.8576236, "lon": -87.6487649 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378341"
+  }
+},
+{
+  "type": "way",
+  "id": 210225046,
+  "bounds": {
+    "minlat": 41.8575070,
+    "minlon": -87.6478606,
+    "maxlat": 41.8575643,
+    "maxlon": -87.6477915
+  },
+  "geometry": [
+    { "lat": 41.8575070, "lon": -87.6478576 },
+    { "lat": 41.8575633, "lon": -87.6478606 },
+    { "lat": 41.8575643, "lon": -87.6477946 },
+    { "lat": 41.8575094, "lon": -87.6477915 },
+    { "lat": 41.8575070, "lon": -87.6478576 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378493"
+  }
+},
+{
+  "type": "way",
+  "id": 210225149,
+  "bounds": {
+    "minlat": 41.8571084,
+    "minlon": -87.6488945,
+    "maxlat": 41.8571738,
+    "maxlon": -87.6488034
+  },
+  "geometry": [
+    { "lat": 41.8571084, "lon": -87.6488933 },
+    { "lat": 41.8571729, "lon": -87.6488945 },
+    { "lat": 41.8571738, "lon": -87.6488045 },
+    { "lat": 41.8571093, "lon": -87.6488034 },
+    { "lat": 41.8571084, "lon": -87.6488933 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379093"
+  }
+},
+{
+  "type": "way",
+  "id": 210225153,
+  "bounds": {
+    "minlat": 41.8569805,
+    "minlon": -87.6504559,
+    "maxlat": 41.8570432,
+    "maxlon": -87.6503850
+  },
+  "geometry": [
+    { "lat": 41.8569805, "lon": -87.6504548 },
+    { "lat": 41.8570409, "lon": -87.6504559 },
+    { "lat": 41.8570432, "lon": -87.6503880 },
+    { "lat": 41.8569815, "lon": -87.6503850 },
+    { "lat": 41.8569805, "lon": -87.6504548 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379315"
+  }
+},
+{
+  "type": "way",
+  "id": 210225302,
+  "bounds": {
+    "minlat": 41.8569985,
+    "minlon": -87.6493307,
+    "maxlat": 41.8570557,
+    "maxlon": -87.6492560
+  },
+  "geometry": [
+    { "lat": 41.8569985, "lon": -87.6493276 },
+    { "lat": 41.8570534, "lon": -87.6493307 },
+    { "lat": 41.8570557, "lon": -87.6492591 },
+    { "lat": 41.8570008, "lon": -87.6492560 },
+    { "lat": 41.8569985, "lon": -87.6493276 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379281"
+  }
+},
+{
+  "type": "way",
+  "id": 210225327,
+  "bounds": {
+    "minlat": 41.8569851,
+    "minlon": -87.6503807,
+    "maxlat": 41.8570441,
+    "maxlon": -87.6503054
+  },
+  "geometry": [
+    { "lat": 41.8569851, "lon": -87.6503060 },
+    { "lat": 41.8569856, "lon": -87.6503795 },
+    { "lat": 41.8570432, "lon": -87.6503807 },
+    { "lat": 41.8570441, "lon": -87.6503054 },
+    { "lat": 41.8569851, "lon": -87.6503060 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379313"
+  }
+},
+{
+  "type": "way",
+  "id": 210225343,
+  "bounds": {
+    "minlat": 41.8571105,
+    "minlon": -87.6492506,
+    "maxlat": 41.8571718,
+    "maxlon": -87.6491704
+  },
+  "geometry": [
+    { "lat": 41.8571105, "lon": -87.6492475 },
+    { "lat": 41.8571696, "lon": -87.6492506 },
+    { "lat": 41.8571718, "lon": -87.6491735 },
+    { "lat": 41.8571128, "lon": -87.6491704 },
+    { "lat": 41.8571105, "lon": -87.6492475 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379100"
+  }
+},
+{
+  "type": "way",
+  "id": 210225440,
+  "bounds": {
+    "minlat": 41.8571131,
+    "minlon": -87.6490779,
+    "maxlat": 41.8571831,
+    "maxlon": -87.6489942
+  },
+  "geometry": [
+    { "lat": 41.8571131, "lon": -87.6489942 },
+    { "lat": 41.8571136, "lon": -87.6490768 },
+    { "lat": 41.8571823, "lon": -87.6490779 },
+    { "lat": 41.8571831, "lon": -87.6489953 },
+    { "lat": 41.8571131, "lon": -87.6489942 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379077"
+  }
+},
+{
+  "type": "way",
+  "id": 210225471,
+  "bounds": {
+    "minlat": 41.8576415,
+    "minlon": -87.6490063,
+    "maxlat": 41.8576987,
+    "maxlon": -87.6489317
+  },
+  "geometry": [
+    { "lat": 41.8576415, "lon": -87.6490051 },
+    { "lat": 41.8576977, "lon": -87.6490063 },
+    { "lat": 41.8576987, "lon": -87.6489329 },
+    { "lat": 41.8576424, "lon": -87.6489317 },
+    { "lat": 41.8576415, "lon": -87.6490051 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 210225579,
+  "bounds": {
+    "minlat": 41.8569735,
+    "minlon": -87.6506633,
+    "maxlat": 41.8570430,
+    "maxlon": -87.6505760
+  },
+  "geometry": [
+    { "lat": 41.8569735, "lon": -87.6506604 },
+    { "lat": 41.8570408, "lon": -87.6506633 },
+    { "lat": 41.8570430, "lon": -87.6505771 },
+    { "lat": 41.8569744, "lon": -87.6505760 },
+    { "lat": 41.8569735, "lon": -87.6506604 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379318"
+  }
+},
+{
+  "type": "way",
+  "id": 210225661,
+  "bounds": {
+    "minlat": 41.8569373,
+    "minlon": -87.6505700,
+    "maxlat": 41.8570193,
+    "maxlon": -87.6504919
+  },
+  "geometry": [
+    { "lat": 41.8569373, "lon": -87.6505672 },
+    { "lat": 41.8570182, "lon": -87.6505700 },
+    { "lat": 41.8570193, "lon": -87.6505167 },
+    { "lat": 41.8569836, "lon": -87.6505171 },
+    { "lat": 41.8569849, "lon": -87.6504933 },
+    { "lat": 41.8569382, "lon": -87.6504919 },
+    { "lat": 41.8569373, "lon": -87.6505672 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "379361"
+  }
+},
+{
+  "type": "way",
+  "id": 210257148,
+  "bounds": {
+    "minlat": 41.8595733,
+    "minlon": -87.6511375,
+    "maxlat": 41.8597480,
+    "maxlon": -87.6510549
+  },
+  "geometry": [
+    { "lat": 41.8595733, "lon": -87.6510549 },
+    { "lat": 41.8595738, "lon": -87.6511375 },
+    { "lat": 41.8597480, "lon": -87.6511375 },
+    { "lat": 41.8597475, "lon": -87.6510549 },
+    { "lat": 41.8595733, "lon": -87.6510549 }
+  ],
+  "tags": {
+    "addr:housenumber": "1001",
+    "addr:street": "West 16th Street",
+    "addr:street:name": "16th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376001"
+  }
+},
+{
+  "type": "way",
+  "id": 210258183,
+  "bounds": {
+    "minlat": 41.8594536,
+    "minlon": -87.6475423,
+    "maxlat": 41.8595296,
+    "maxlon": -87.6471723
+  },
+  "geometry": [
+    { "lat": 41.8594536, "lon": -87.6475413 },
+    { "lat": 41.8595249, "lon": -87.6475423 },
+    { "lat": 41.8595296, "lon": -87.6471734 },
+    { "lat": 41.8594582, "lon": -87.6471723 },
+    { "lat": 41.8594536, "lon": -87.6475413 }
+  ],
+  "tags": {
+    "addr:housenumber": "1611",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "376177"
+  }
+},
+{
+  "type": "way",
+  "id": 210258190,
+  "bounds": {
+    "minlat": 41.8593785,
+    "minlon": -87.6513350,
+    "maxlat": 41.8594349,
+    "maxlon": -87.6510937
+  },
+  "geometry": [
+    { "lat": 41.8593785, "lon": -87.6513337 },
+    { "lat": 41.8594304, "lon": -87.6513350 },
+    { "lat": 41.8594349, "lon": -87.6510949 },
+    { "lat": 41.8593800, "lon": -87.6510937 },
+    { "lat": 41.8593785, "lon": -87.6513337 }
+  ],
+  "tags": {
+    "addr:housenumber": "1612",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376299"
+  }
+},
+{
+  "type": "way",
+  "id": 210258193,
+  "bounds": {
+    "minlat": 41.8593851,
+    "minlon": -87.6508012,
+    "maxlat": 41.8594468,
+    "maxlon": -87.6505540
+  },
+  "geometry": [
+    { "lat": 41.8593851, "lon": -87.6507981 },
+    { "lat": 41.8594428, "lon": -87.6508012 },
+    { "lat": 41.8594468, "lon": -87.6505552 },
+    { "lat": 41.8593878, "lon": -87.6505540 },
+    { "lat": 41.8593851, "lon": -87.6507981 }
+  ],
+  "tags": {
+    "addr:housenumber": "1613",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376289"
+  }
+},
+{
+  "type": "way",
+  "id": 210258199,
+  "bounds": {
+    "minlat": 41.8593119,
+    "minlon": -87.6514113,
+    "maxlat": 41.8593745,
+    "maxlon": -87.6510919
+  },
+  "geometry": [
+    { "lat": 41.8593119, "lon": -87.6514101 },
+    { "lat": 41.8593723, "lon": -87.6514113 },
+    { "lat": 41.8593745, "lon": -87.6510919 },
+    { "lat": 41.8593142, "lon": -87.6510925 },
+    { "lat": 41.8593119, "lon": -87.6514101 }
+  ],
+  "tags": {
+    "addr:housenumber": "1614",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376365"
+  }
+},
+{
+  "type": "way",
+  "id": 210258206,
+  "bounds": {
+    "minlat": 41.8593219,
+    "minlon": -87.6507780,
+    "maxlat": 41.8593850,
+    "maxlon": -87.6505344
+  },
+  "geometry": [
+    { "lat": 41.8593219, "lon": -87.6507767 },
+    { "lat": 41.8593809, "lon": -87.6507780 },
+    { "lat": 41.8593850, "lon": -87.6505356 },
+    { "lat": 41.8593259, "lon": -87.6505344 },
+    { "lat": 41.8593219, "lon": -87.6507767 }
+  ],
+  "tags": {
+    "addr:housenumber": "1615",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376350"
+  }
+},
+{
+  "type": "way",
+  "id": 210258209,
+  "bounds": {
+    "minlat": 41.8593449,
+    "minlon": -87.6475048,
+    "maxlat": 41.8594356,
+    "maxlon": -87.6472891
+  },
+  "geometry": [
+    { "lat": 41.8593449, "lon": -87.6475039 },
+    { "lat": 41.8594328, "lon": -87.6475048 },
+    { "lat": 41.8594356, "lon": -87.6472900 },
+    { "lat": 41.8593464, "lon": -87.6472891 },
+    { "lat": 41.8593449, "lon": -87.6475039 }
+  ],
+  "tags": {
+    "addr:housenumber": "1615-1617",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376282"
+  }
+},
+{
+  "type": "way",
+  "id": 210258212,
+  "bounds": {
+    "minlat": 41.8592479,
+    "minlon": -87.6514400,
+    "maxlat": 41.8593085,
+    "maxlon": -87.6511035
+  },
+  "geometry": [
+    { "lat": 41.8592924, "lon": -87.6514400 },
+    { "lat": 41.8592949, "lon": -87.6514018 },
+    { "lat": 41.8593001, "lon": -87.6514018 },
+    { "lat": 41.8593085, "lon": -87.6511131 },
+    { "lat": 41.8592514, "lon": -87.6511035 },
+    { "lat": 41.8592479, "lon": -87.6513986 },
+    { "lat": 41.8592661, "lon": -87.6514021 },
+    { "lat": 41.8592663, "lon": -87.6514352 },
+    { "lat": 41.8592924, "lon": -87.6514400 }
+  ],
+  "tags": {
+    "addr:housenumber": "1616",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "836689"
+  }
+},
+{
+  "type": "way",
+  "id": 210258217,
+  "bounds": {
+    "minlat": 41.8592574,
+    "minlon": -87.6507768,
+    "maxlat": 41.8593180,
+    "maxlon": -87.6505737
+  },
+  "geometry": [
+    { "lat": 41.8592574, "lon": -87.6507756 },
+    { "lat": 41.8593164, "lon": -87.6507768 },
+    { "lat": 41.8593180, "lon": -87.6505749 },
+    { "lat": 41.8592589, "lon": -87.6505737 },
+    { "lat": 41.8592574, "lon": -87.6507756 }
+  ],
+  "tags": {
+    "addr:housenumber": "1617",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376428"
+  }
+},
+{
+  "type": "way",
+  "id": 210258233,
+  "bounds": {
+    "minlat": 41.8591794,
+    "minlon": -87.6512696,
+    "maxlat": 41.8592305,
+    "maxlon": -87.6510939
+  },
+  "geometry": [
+    { "lat": 41.8591794, "lon": -87.6512683 },
+    { "lat": 41.8592274, "lon": -87.6512696 },
+    { "lat": 41.8592305, "lon": -87.6510952 },
+    { "lat": 41.8591811, "lon": -87.6510939 },
+    { "lat": 41.8591794, "lon": -87.6512683 }
+  ],
+  "tags": {
+    "addr:housenumber": "1620",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376521"
+  }
+},
+{
+  "type": "way",
+  "id": 210258238,
+  "bounds": {
+    "minlat": 41.8591902,
+    "minlon": -87.6507775,
+    "maxlat": 41.8592536,
+    "maxlon": -87.6505964
+  },
+  "geometry": [
+    { "lat": 41.8591902, "lon": -87.6507745 },
+    { "lat": 41.8592519, "lon": -87.6507775 },
+    { "lat": 41.8592536, "lon": -87.6505994 },
+    { "lat": 41.8591932, "lon": -87.6505964 },
+    { "lat": 41.8591902, "lon": -87.6507745 }
+  ],
+  "tags": {
+    "addr:housenumber": "1621",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376502"
+  }
+},
+{
+  "type": "way",
+  "id": 210258239,
+  "bounds": {
+    "minlat": 41.8591933,
+    "minlon": -87.6474387,
+    "maxlat": 41.8592474,
+    "maxlon": -87.6472482
+  },
+  "geometry": [
+    { "lat": 41.8591941, "lon": -87.6472482 },
+    { "lat": 41.8591933, "lon": -87.6474387 },
+    { "lat": 41.8592466, "lon": -87.6474359 },
+    { "lat": 41.8592474, "lon": -87.6472527 },
+    { "lat": 41.8591941, "lon": -87.6472482 }
+  ],
+  "tags": {
+    "addr:housenumber": "1621",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "863828"
+  }
+},
+{
+  "type": "way",
+  "id": 210258253,
+  "bounds": {
+    "minlat": 41.8591256,
+    "minlon": -87.6507617,
+    "maxlat": 41.8591900,
+    "maxlon": -87.6505200
+  },
+  "geometry": [
+    { "lat": 41.8591256, "lon": -87.6507605 },
+    { "lat": 41.8591846, "lon": -87.6507617 },
+    { "lat": 41.8591900, "lon": -87.6505212 },
+    { "lat": 41.8591310, "lon": -87.6505200 },
+    { "lat": 41.8591256, "lon": -87.6507605 }
+  ],
+  "tags": {
+    "addr:housenumber": "1623",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "376566"
+  }
+},
+{
+  "type": "way",
+  "id": 210258259,
+  "bounds": {
+    "minlat": 41.8590503,
+    "minlon": -87.6514361,
+    "maxlat": 41.8591138,
+    "maxlon": -87.6510824
+  },
+  "geometry": [
+    { "lat": 41.8590503, "lon": -87.6512587 },
+    { "lat": 41.8590613, "lon": -87.6512604 },
+    { "lat": 41.8590596, "lon": -87.6514348 },
+    { "lat": 41.8591076, "lon": -87.6514361 },
+    { "lat": 41.8591138, "lon": -87.6510836 },
+    { "lat": 41.8590534, "lon": -87.6510824 },
+    { "lat": 41.8590503, "lon": -87.6512587 }
+  ],
+  "tags": {
+    "addr:housenumber": "1624",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "376679"
+  }
+},
+{
+  "type": "way",
+  "id": 210258265,
+  "bounds": {
+    "minlat": 41.8590631,
+    "minlon": -87.6505023,
+    "maxlat": 41.8591254,
+    "maxlon": -87.6503989
+  },
+  "geometry": [
+    { "lat": 41.8590631, "lon": -87.6503996 },
+    { "lat": 41.8590637, "lon": -87.6505023 },
+    { "lat": 41.8591254, "lon": -87.6505017 },
+    { "lat": 41.8591248, "lon": -87.6503989 },
+    { "lat": 41.8590631, "lon": -87.6503996 }
+  ],
+  "tags": {
+    "addr:housenumber": "1625",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "376646"
+  }
+},
+{
+  "type": "way",
+  "id": 210258266,
+  "bounds": {
+    "minlat": 41.8590598,
+    "minlon": -87.6507807,
+    "maxlat": 41.8591242,
+    "maxlon": -87.6505188
+  },
+  "geometry": [
+    { "lat": 41.8590598, "lon": -87.6507795 },
+    { "lat": 41.8591188, "lon": -87.6507807 },
+    { "lat": 41.8591242, "lon": -87.6505219 },
+    { "lat": 41.8590652, "lon": -87.6505188 },
+    { "lat": 41.8590598, "lon": -87.6507795 }
+  ],
+  "tags": {
+    "addr:housenumber": "1625",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "376651"
+  }
+},
+{
+  "type": "way",
+  "id": 210258272,
+  "bounds": {
+    "minlat": 41.8589873,
+    "minlon": -87.6512716,
+    "maxlat": 41.8590463,
+    "maxlon": -87.6510538
+  },
+  "geometry": [
+    { "lat": 41.8589873, "lon": -87.6512704 },
+    { "lat": 41.8590463, "lon": -87.6512716 },
+    { "lat": 41.8590460, "lon": -87.6512294 },
+    { "lat": 41.8590433, "lon": -87.6512294 },
+    { "lat": 41.8590450, "lon": -87.6510550 },
+    { "lat": 41.8589887, "lon": -87.6510538 },
+    { "lat": 41.8589873, "lon": -87.6512704 }
+  ],
+  "tags": {
+    "addr:housenumber": "1626",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "376754"
+  }
+},
+{
+  "type": "way",
+  "id": 210258273,
+  "bounds": {
+    "minlat": 41.8590349,
+    "minlon": -87.6479801,
+    "maxlat": 41.8590985,
+    "maxlon": -87.6478247
+  },
+  "geometry": [
+    { "lat": 41.8590349, "lon": -87.6479789 },
+    { "lat": 41.8590981, "lon": -87.6479801 },
+    { "lat": 41.8590985, "lon": -87.6478259 },
+    { "lat": 41.8590354, "lon": -87.6478247 },
+    { "lat": 41.8590349, "lon": -87.6479789 }
+  ],
+  "tags": {
+    "addr:housenumber": "1626",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376665"
+  }
+},
+{
+  "type": "way",
+  "id": 210258357,
+  "bounds": {
+    "minlat": 41.8589638,
+    "minlon": -87.6480194,
+    "maxlat": 41.8590271,
+    "maxlon": -87.6478089
+  },
+  "geometry": [
+    { "lat": 41.8589638, "lon": -87.6480182 },
+    { "lat": 41.8590228, "lon": -87.6480194 },
+    { "lat": 41.8590271, "lon": -87.6478120 },
+    { "lat": 41.8589681, "lon": -87.6478089 },
+    { "lat": 41.8589638, "lon": -87.6480182 }
+  ],
+  "tags": {
+    "addr:housenumber": "1700",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376753"
+  }
+},
+{
+  "type": "way",
+  "id": 210258362,
+  "bounds": {
+    "minlat": 41.8589281,
+    "minlon": -87.6507803,
+    "maxlat": 41.8589904,
+    "maxlon": -87.6506377
+  },
+  "geometry": [
+    { "lat": 41.8589281, "lon": -87.6507791 },
+    { "lat": 41.8589885, "lon": -87.6507803 },
+    { "lat": 41.8589904, "lon": -87.6506389 },
+    { "lat": 41.8589300, "lon": -87.6506377 },
+    { "lat": 41.8589281, "lon": -87.6507791 }
+  ],
+  "tags": {
+    "addr:housenumber": "1701",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376811"
+  }
+},
+{
+  "type": "way",
+  "id": 210258370,
+  "bounds": {
+    "minlat": 41.8588530,
+    "minlon": -87.6512222,
+    "maxlat": 41.8589170,
+    "maxlon": -87.6510674
+  },
+  "geometry": [
+    { "lat": 41.8588530, "lon": -87.6510681 },
+    { "lat": 41.8588539, "lon": -87.6512222 },
+    { "lat": 41.8589170, "lon": -87.6512216 },
+    { "lat": 41.8589161, "lon": -87.6510674 },
+    { "lat": 41.8588530, "lon": -87.6510681 }
+  ],
+  "tags": {
+    "addr:housenumber": "1702",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "376916"
+  }
+},
+{
+  "type": "way",
+  "id": 210258372,
+  "bounds": {
+    "minlat": 41.8589066,
+    "minlon": -87.6480194,
+    "maxlat": 41.8589598,
+    "maxlon": -87.6478107
+  },
+  "geometry": [
+    { "lat": 41.8589066, "lon": -87.6478107 },
+    { "lat": 41.8589075, "lon": -87.6479634 },
+    { "lat": 41.8589226, "lon": -87.6479658 },
+    { "lat": 41.8589249, "lon": -87.6480194 },
+    { "lat": 41.8589591, "lon": -87.6480164 },
+    { "lat": 41.8589598, "lon": -87.6478127 },
+    { "lat": 41.8589066, "lon": -87.6478107 }
+  ],
+  "tags": {
+    "addr:housenumber": "1702",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "863831"
+  }
+},
+{
+  "type": "way",
+  "id": 210258377,
+  "bounds": {
+    "minlat": 41.8588596,
+    "minlon": -87.6507939,
+    "maxlat": 41.8589201,
+    "maxlon": -87.6505791
+  },
+  "geometry": [
+    { "lat": 41.8588596, "lon": -87.6507927 },
+    { "lat": 41.8589186, "lon": -87.6507939 },
+    { "lat": 41.8589201, "lon": -87.6505791 },
+    { "lat": 41.8588803, "lon": -87.6505795 },
+    { "lat": 41.8588797, "lon": -87.6507172 },
+    { "lat": 41.8588605, "lon": -87.6507156 },
+    { "lat": 41.8588596, "lon": -87.6507927 }
+  ],
+  "tags": {
+    "addr:housenumber": "1703",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "376895"
+  }
+},
+{
+  "type": "way",
+  "id": 210258378,
+  "bounds": {
+    "minlat": 41.8589126,
+    "minlon": -87.6474654,
+    "maxlat": 41.8589820,
+    "maxlon": -87.6472656
+  },
+  "geometry": [
+    { "lat": 41.8589126, "lon": -87.6474601 },
+    { "lat": 41.8589789, "lon": -87.6474654 },
+    { "lat": 41.8589820, "lon": -87.6472666 },
+    { "lat": 41.8589149, "lon": -87.6472656 },
+    { "lat": 41.8589126, "lon": -87.6474601 }
+  ],
+  "tags": {
+    "addr:housenumber": "1703",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376813"
+  }
+},
+{
+  "type": "way",
+  "id": 210258383,
+  "bounds": {
+    "minlat": 41.8588358,
+    "minlon": -87.6479841,
+    "maxlat": 41.8589007,
+    "maxlon": -87.6477901
+  },
+  "geometry": [
+    { "lat": 41.8588358, "lon": -87.6479535 },
+    { "lat": 41.8588605, "lon": -87.6479551 },
+    { "lat": 41.8588607, "lon": -87.6479826 },
+    { "lat": 41.8588964, "lon": -87.6479841 },
+    { "lat": 41.8589007, "lon": -87.6477931 },
+    { "lat": 41.8588390, "lon": -87.6477901 },
+    { "lat": 41.8588358, "lon": -87.6479535 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1704",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "376910"
+  }
+},
+{
+  "type": "way",
+  "id": 210258386,
+  "bounds": {
+    "minlat": 41.8588426,
+    "minlon": -87.6474866,
+    "maxlat": 41.8589045,
+    "maxlon": -87.6472688
+  },
+  "geometry": [
+    { "lat": 41.8588426, "lon": -87.6474854 },
+    { "lat": 41.8589030, "lon": -87.6474866 },
+    { "lat": 41.8589045, "lon": -87.6472700 },
+    { "lat": 41.8588441, "lon": -87.6472688 },
+    { "lat": 41.8588426, "lon": -87.6474854 }
+  ],
+  "tags": {
+    "addr:housenumber": "1705",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "376888"
+  }
+},
+{
+  "type": "way",
+  "id": 210258393,
+  "bounds": {
+    "minlat": 41.8587910,
+    "minlon": -87.6507909,
+    "maxlat": 41.8588569,
+    "maxlon": -87.6505658
+  },
+  "geometry": [
+    { "lat": 41.8587910, "lon": -87.6507879 },
+    { "lat": 41.8588527, "lon": -87.6507909 },
+    { "lat": 41.8588569, "lon": -87.6505669 },
+    { "lat": 41.8587951, "lon": -87.6505658 },
+    { "lat": 41.8587910, "lon": -87.6507879 }
+  ],
+  "tags": {
+    "addr:housenumber": "1707",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "376981"
+  }
+},
+{
+  "type": "way",
+  "id": 210258399,
+  "bounds": {
+    "minlat": 41.8587225,
+    "minlon": -87.6512799,
+    "maxlat": 41.8587842,
+    "maxlon": -87.6510419
+  },
+  "geometry": [
+    { "lat": 41.8587225, "lon": -87.6512769 },
+    { "lat": 41.8587802, "lon": -87.6512799 },
+    { "lat": 41.8587842, "lon": -87.6510449 },
+    { "lat": 41.8587280, "lon": -87.6510419 },
+    { "lat": 41.8587225, "lon": -87.6512769 }
+  ],
+  "tags": {
+    "addr:housenumber": "1708",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "377063"
+  }
+},
+{
+  "type": "way",
+  "id": 210258401,
+  "bounds": {
+    "minlat": 41.8587609,
+    "minlon": -87.6479965,
+    "maxlat": 41.8588333,
+    "maxlon": -87.6478123
+  },
+  "geometry": [
+    { "lat": 41.8587609, "lon": -87.6478130 },
+    { "lat": 41.8587634, "lon": -87.6479965 },
+    { "lat": 41.8588333, "lon": -87.6479957 },
+    { "lat": 41.8588312, "lon": -87.6478691 },
+    { "lat": 41.8588230, "lon": -87.6478692 },
+    { "lat": 41.8588226, "lon": -87.6478123 },
+    { "lat": 41.8587609, "lon": -87.6478130 }
+  ],
+  "tags": {
+    "addr:housenumber": "1708",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "376993"
+  }
+},
+{
+  "type": "way",
+  "id": 210258405,
+  "bounds": {
+    "minlat": 41.8587292,
+    "minlon": -87.6507843,
+    "maxlat": 41.8587895,
+    "maxlon": -87.6505389
+  },
+  "geometry": [
+    { "lat": 41.8587292, "lon": -87.6507830 },
+    { "lat": 41.8587854, "lon": -87.6507843 },
+    { "lat": 41.8587895, "lon": -87.6505401 },
+    { "lat": 41.8587332, "lon": -87.6505389 },
+    { "lat": 41.8587292, "lon": -87.6507830 }
+  ],
+  "tags": {
+    "addr:housenumber": "1709",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "377049"
+  }
+},
+{
+  "type": "way",
+  "id": 210258411,
+  "bounds": {
+    "minlat": 41.8586549,
+    "minlon": -87.6512182,
+    "maxlat": 41.8587185,
+    "maxlon": -87.6510536
+  },
+  "geometry": [
+    { "lat": 41.8586549, "lon": -87.6512133 },
+    { "lat": 41.8587126, "lon": -87.6512182 },
+    { "lat": 41.8587185, "lon": -87.6510566 },
+    { "lat": 41.8586594, "lon": -87.6510536 },
+    { "lat": 41.8586549, "lon": -87.6512133 }
+  ],
+  "tags": {
+    "addr:housenumber": "1710",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "377146"
+  }
+},
+{
+  "type": "way",
+  "id": 210258412,
+  "bounds": {
+    "minlat": 41.8586950,
+    "minlon": -87.6480581,
+    "maxlat": 41.8587588,
+    "maxlon": -87.6478034
+  },
+  "geometry": [
+    { "lat": 41.8587019, "lon": -87.6478051 },
+    { "lat": 41.8586950, "lon": -87.6480581 },
+    { "lat": 41.8587511, "lon": -87.6480575 },
+    { "lat": 41.8587588, "lon": -87.6478034 },
+    { "lat": 41.8587019, "lon": -87.6478051 }
+  ],
+  "tags": {
+    "addr:housenumber": "1710",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "886506"
+  }
+},
+{
+  "type": "way",
+  "id": 210258416,
+  "bounds": {
+    "minlat": 41.8586633,
+    "minlon": -87.6507813,
+    "maxlat": 41.8587247,
+    "maxlon": -87.6503799
+  },
+  "geometry": [
+    { "lat": 41.8586633, "lon": -87.6507801 },
+    { "lat": 41.8587196, "lon": -87.6507813 },
+    { "lat": 41.8587247, "lon": -87.6504839 },
+    { "lat": 41.8587192, "lon": -87.6504840 },
+    { "lat": 41.8587199, "lon": -87.6503812 },
+    { "lat": 41.8586705, "lon": -87.6503799 },
+    { "lat": 41.8586686, "lon": -87.6505102 },
+    { "lat": 41.8586836, "lon": -87.6505101 },
+    { "lat": 41.8586816, "lon": -87.6506257 },
+    { "lat": 41.8586665, "lon": -87.6506259 },
+    { "lat": 41.8586633, "lon": -87.6507801 }
+  ],
+  "tags": {
+    "addr:housenumber": "1711",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "377134"
+  }
+},
+{
+  "type": "way",
+  "id": 210258417,
+  "bounds": {
+    "minlat": 41.8587110,
+    "minlon": -87.6474991,
+    "maxlat": 41.8587700,
+    "maxlon": -87.6472683
+  },
+  "geometry": [
+    { "lat": 41.8587110, "lon": -87.6474960 },
+    { "lat": 41.8587631, "lon": -87.6474991 },
+    { "lat": 41.8587700, "lon": -87.6472696 },
+    { "lat": 41.8587165, "lon": -87.6472683 },
+    { "lat": 41.8587110, "lon": -87.6474960 }
+  ],
+  "tags": {
+    "addr:housenumber": "1711",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "377050"
+  }
+},
+{
+  "type": "way",
+  "id": 210258425,
+  "bounds": {
+    "minlat": 41.8586298,
+    "minlon": -87.6480582,
+    "maxlat": 41.8586875,
+    "maxlon": -87.6478008
+  },
+  "geometry": [
+    { "lat": 41.8586341, "lon": -87.6478013 },
+    { "lat": 41.8586298, "lon": -87.6480577 },
+    { "lat": 41.8586875, "lon": -87.6480582 },
+    { "lat": 41.8586868, "lon": -87.6478008 },
+    { "lat": 41.8586341, "lon": -87.6478013 }
+  ],
+  "tags": {
+    "addr:housenumber": "1712",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "886507"
+  }
+},
+{
+  "type": "way",
+  "id": 210258429,
+  "bounds": {
+    "minlat": 41.8586313,
+    "minlon": -87.6474924,
+    "maxlat": 41.8587029,
+    "maxlon": -87.6472875
+  },
+  "geometry": [
+    { "lat": 41.8586313, "lon": -87.6474895 },
+    { "lat": 41.8586986, "lon": -87.6474924 },
+    { "lat": 41.8587029, "lon": -87.6472905 },
+    { "lat": 41.8586370, "lon": -87.6472875 },
+    { "lat": 41.8586313, "lon": -87.6474895 }
+  ],
+  "tags": {
+    "addr:housenumber": "1713",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "377137"
+  }
+},
+{
+  "type": "way",
+  "id": 210258443,
+  "bounds": {
+    "minlat": 41.8585214,
+    "minlon": -87.6513848,
+    "maxlat": 41.8585881,
+    "maxlon": -87.6510550
+  },
+  "geometry": [
+    { "lat": 41.8585214, "lon": -87.6513818 },
+    { "lat": 41.8585818, "lon": -87.6513848 },
+    { "lat": 41.8585881, "lon": -87.6510562 },
+    { "lat": 41.8585277, "lon": -87.6510550 },
+    { "lat": 41.8585214, "lon": -87.6513818 }
+  ],
+  "tags": {
+    "addr:housenumber": "1716",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "377259"
+  }
+},
+{
+  "type": "way",
+  "id": 210258451,
+  "bounds": {
+    "minlat": 41.8584560,
+    "minlon": -87.6514057,
+    "maxlat": 41.8585208,
+    "maxlon": -87.6510465
+  },
+  "geometry": [
+    { "lat": 41.8584560, "lon": -87.6512246 },
+    { "lat": 41.8584576, "lon": -87.6512613 },
+    { "lat": 41.8584823, "lon": -87.6512629 },
+    { "lat": 41.8584777, "lon": -87.6514043 },
+    { "lat": 41.8585106, "lon": -87.6514057 },
+    { "lat": 41.8585165, "lon": -87.6512460 },
+    { "lat": 41.8584794, "lon": -87.6512446 },
+    { "lat": 41.8584807, "lon": -87.6512244 },
+    { "lat": 41.8585150, "lon": -87.6512277 },
+    { "lat": 41.8585208, "lon": -87.6510496 },
+    { "lat": 41.8584618, "lon": -87.6510465 },
+    { "lat": 41.8584560, "lon": -87.6512246 }
+  ],
+  "tags": {
+    "addr:housenumber": "1718",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "377323"
+  }
+},
+{
+  "type": "way",
+  "id": 210258457,
+  "bounds": {
+    "minlat": 41.8584698,
+    "minlon": -87.6507761,
+    "maxlat": 41.8585271,
+    "maxlon": -87.6504958
+  },
+  "geometry": [
+    { "lat": 41.8584698, "lon": -87.6507748 },
+    { "lat": 41.8585219, "lon": -87.6507761 },
+    { "lat": 41.8585271, "lon": -87.6504970 },
+    { "lat": 41.8584750, "lon": -87.6504958 },
+    { "lat": 41.8584698, "lon": -87.6507748 }
+  ],
+  "tags": {
+    "addr:housenumber": "1719",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "377314"
+  }
+},
+{
+  "type": "way",
+  "id": 210258459,
+  "bounds": {
+    "minlat": 41.8584900,
+    "minlon": -87.6474958,
+    "maxlat": 41.8585546,
+    "maxlon": -87.6472689
+  },
+  "geometry": [
+    { "lat": 41.8584900, "lon": -87.6474928 },
+    { "lat": 41.8585518, "lon": -87.6474958 },
+    { "lat": 41.8585546, "lon": -87.6472701 },
+    { "lat": 41.8584928, "lon": -87.6472689 },
+    { "lat": 41.8584900, "lon": -87.6474928 }
+  ],
+  "tags": {
+    "addr:housenumber": "1719",
+    "addr:street": "South Newberry Avenue",
+    "addr:street:name": "Newberry",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "377268"
+  }
+},
+{
+  "type": "way",
+  "id": 210258494,
+  "bounds": {
+    "minlat": 41.8583007,
+    "minlon": -87.6511792,
+    "maxlat": 41.8584137,
+    "maxlon": -87.6510225
+  },
+  "geometry": [
+    { "lat": 41.8583007, "lon": -87.6511749 },
+    { "lat": 41.8584118, "lon": -87.6511792 },
+    { "lat": 41.8584137, "lon": -87.6510268 },
+    { "lat": 41.8583025, "lon": -87.6510225 },
+    { "lat": 41.8583007, "lon": -87.6511749 }
+  ],
+  "tags": {
+    "addr:housenumber": "1722",
+    "addr:street": "South Morgan Street",
+    "addr:street:name": "Morgan",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "377452"
+  }
+},
+{
+  "type": "way",
+  "id": 210258531,
+  "bounds": {
+    "minlat": 41.8579035,
+    "minlon": -87.6487722,
+    "maxlat": 41.8579768,
+    "maxlon": -87.6484076
+  },
+  "geometry": [
+    { "lat": 41.8579035, "lon": -87.6487710 },
+    { "lat": 41.8579708, "lon": -87.6487722 },
+    { "lat": 41.8579768, "lon": -87.6484087 },
+    { "lat": 41.8579096, "lon": -87.6484076 },
+    { "lat": 41.8579035, "lon": -87.6487710 }
+  ],
+  "tags": {
+    "addr:housenumber": "1800",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "377986"
+  }
+},
+{
+  "type": "way",
+  "id": 210258535,
+  "bounds": {
+    "minlat": 41.8579205,
+    "minlon": -87.6481633,
+    "maxlat": 41.8579849,
+    "maxlon": -87.6479266
+  },
+  "geometry": [
+    { "lat": 41.8579205, "lon": -87.6481633 },
+    { "lat": 41.8579836, "lon": -87.6481627 },
+    { "lat": 41.8579849, "lon": -87.6479277 },
+    { "lat": 41.8579218, "lon": -87.6479266 },
+    { "lat": 41.8579205, "lon": -87.6481633 }
+  ],
+  "tags": {
+    "addr:housenumber": "1801",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "377973"
+  }
+},
+{
+  "type": "way",
+  "id": 210258540,
+  "bounds": {
+    "minlat": 41.8578435,
+    "minlon": -87.6481471,
+    "maxlat": 41.8579027,
+    "maxlon": -87.6479329
+  },
+  "geometry": [
+    { "lat": 41.8578435, "lon": -87.6481458 },
+    { "lat": 41.8578984, "lon": -87.6481471 },
+    { "lat": 41.8579027, "lon": -87.6479341 },
+    { "lat": 41.8578478, "lon": -87.6479329 },
+    { "lat": 41.8578435, "lon": -87.6481458 }
+  ],
+  "tags": {
+    "addr:housenumber": "1803",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378078"
+  }
+},
+{
+  "type": "way",
+  "id": 210258543,
+  "bounds": {
+    "minlat": 41.8577627,
+    "minlon": -87.6486233,
+    "maxlat": 41.8578245,
+    "maxlon": -87.6484073
+  },
+  "geometry": [
+    { "lat": 41.8577627, "lon": -87.6486202 },
+    { "lat": 41.8578203, "lon": -87.6486233 },
+    { "lat": 41.8578245, "lon": -87.6484103 },
+    { "lat": 41.8577655, "lon": -87.6484073 },
+    { "lat": 41.8577627, "lon": -87.6486202 }
+  ],
+  "tags": {
+    "addr:housenumber": "1806",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378178"
+  }
+},
+{
+  "type": "way",
+  "id": 210258546,
+  "bounds": {
+    "minlat": 41.8577802,
+    "minlon": -87.6481110,
+    "maxlat": 41.8578383,
+    "maxlon": -87.6479519
+  },
+  "geometry": [
+    { "lat": 41.8577802, "lon": -87.6481079 },
+    { "lat": 41.8578337, "lon": -87.6481110 },
+    { "lat": 41.8578383, "lon": -87.6479550 },
+    { "lat": 41.8577834, "lon": -87.6479519 },
+    { "lat": 41.8577802, "lon": -87.6481079 }
+  ],
+  "tags": {
+    "addr:housenumber": "1807",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378156"
+  }
+},
+{
+  "type": "way",
+  "id": 210258547,
+  "bounds": {
+    "minlat": 41.8576915,
+    "minlon": -87.6486553,
+    "maxlat": 41.8577559,
+    "maxlon": -87.6483970
+  },
+  "geometry": [
+    { "lat": 41.8576915, "lon": -87.6486540 },
+    { "lat": 41.8577409, "lon": -87.6486553 },
+    { "lat": 41.8577429, "lon": -87.6485195 },
+    { "lat": 41.8577539, "lon": -87.6485212 },
+    { "lat": 41.8577559, "lon": -87.6484000 },
+    { "lat": 41.8576955, "lon": -87.6483970 },
+    { "lat": 41.8576915, "lon": -87.6486540 }
+  ],
+  "tags": {
+    "addr:housenumber": "1808",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378245"
+  }
+},
+{
+  "type": "way",
+  "id": 210258548,
+  "bounds": {
+    "minlat": 41.8577062,
+    "minlon": -87.6481283,
+    "maxlat": 41.8577629,
+    "maxlon": -87.6479582
+  },
+  "geometry": [
+    { "lat": 41.8577062, "lon": -87.6481252 },
+    { "lat": 41.8577597, "lon": -87.6481283 },
+    { "lat": 41.8577629, "lon": -87.6479595 },
+    { "lat": 41.8577093, "lon": -87.6479582 },
+    { "lat": 41.8577062, "lon": -87.6481252 }
+  ],
+  "tags": {
+    "addr:housenumber": "1809",
+    "addr:street": "South Peoria Street",
+    "addr:street:name": "Peoria",
+    "addr:street:prefix": "South",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378237"
+  }
+},
+{
+  "type": "way",
+  "id": 210258818,
+  "bounds": {
+    "minlat": 41.8581959,
+    "minlon": -87.6474153,
+    "maxlat": 41.8583606,
+    "maxlon": -87.6473326
+  },
+  "geometry": [
+    { "lat": 41.8581959, "lon": -87.6474134 },
+    { "lat": 41.8583606, "lon": -87.6474153 },
+    { "lat": 41.8583603, "lon": -87.6473712 },
+    { "lat": 41.8583370, "lon": -87.6473715 },
+    { "lat": 41.8583368, "lon": -87.6473330 },
+    { "lat": 41.8581968, "lon": -87.6473326 },
+    { "lat": 41.8581959, "lon": -87.6474134 }
+  ],
+  "tags": {
+    "addr:housenumber": "816",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "377487"
+  }
+},
+{
+  "type": "way",
+  "id": 210258833,
+  "bounds": {
+    "minlat": 41.8581707,
+    "minlon": -87.6475206,
+    "maxlat": 41.8584557,
+    "maxlon": -87.6474208
+  },
+  "geometry": [
+    { "lat": 41.8581707, "lon": -87.6474906 },
+    { "lat": 41.8581707, "lon": -87.6474979 },
+    { "lat": 41.8581722, "lon": -87.6475053 },
+    { "lat": 41.8581763, "lon": -87.6475107 },
+    { "lat": 41.8581804, "lon": -87.6475144 },
+    { "lat": 41.8581859, "lon": -87.6475161 },
+    { "lat": 41.8581914, "lon": -87.6475142 },
+    { "lat": 41.8581955, "lon": -87.6475105 },
+    { "lat": 41.8584535, "lon": -87.6475206 },
+    { "lat": 41.8584557, "lon": -87.6474307 },
+    { "lat": 41.8581771, "lon": -87.6474208 },
+    { "lat": 41.8581761, "lon": -87.6474795 },
+    { "lat": 41.8581720, "lon": -87.6474851 },
+    { "lat": 41.8581707, "lon": -87.6474906 }
+  ],
+  "tags": {
+    "addr:housenumber": "818",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "4",
+    "chicago:building_id": "377379"
+  }
+},
+{
+  "type": "way",
+  "id": 210258924,
+  "bounds": {
+    "minlat": 41.8581984,
+    "minlon": -87.6478305,
+    "maxlat": 41.8583228,
+    "maxlon": -87.6477437
+  },
+  "geometry": [
+    { "lat": 41.8581984, "lon": -87.6478282 },
+    { "lat": 41.8583219, "lon": -87.6478305 },
+    { "lat": 41.8583228, "lon": -87.6477461 },
+    { "lat": 41.8582006, "lon": -87.6477437 },
+    { "lat": 41.8581984, "lon": -87.6478282 }
+  ],
+  "tags": {
+    "addr:housenumber": "826",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "881725"
+  }
+},
+{
+  "type": "way",
+  "id": 210258943,
+  "bounds": {
+    "minlat": 41.8581853,
+    "minlon": -87.6479291,
+    "maxlat": 41.8583754,
+    "maxlon": -87.6478282
+  },
+  "geometry": [
+    { "lat": 41.8583219, "lon": -87.6478305 },
+    { "lat": 41.8581984, "lon": -87.6478282 },
+    { "lat": 41.8581861, "lon": -87.6478283 },
+    { "lat": 41.8581853, "lon": -87.6479256 },
+    { "lat": 41.8583746, "lon": -87.6479291 },
+    { "lat": 41.8583754, "lon": -87.6478318 },
+    { "lat": 41.8583219, "lon": -87.6478305 }
+  ],
+  "tags": {
+    "addr:housenumber": "830",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "881726"
+  }
+},
+{
+  "type": "way",
+  "id": 210259171,
+  "bounds": {
+    "minlat": 41.8577600,
+    "minlon": -87.6490986,
+    "maxlat": 41.8579570,
+    "maxlon": -87.6488415
+  },
+  "geometry": [
+    { "lat": 41.8577600, "lon": -87.6490955 },
+    { "lat": 41.8579548, "lon": -87.6490986 },
+    { "lat": 41.8579570, "lon": -87.6488446 },
+    { "lat": 41.8577629, "lon": -87.6488415 },
+    { "lat": 41.8577621, "lon": -87.6489297 },
+    { "lat": 41.8578089, "lon": -87.6489305 },
+    { "lat": 41.8578083, "lon": -87.6490032 },
+    { "lat": 41.8577608, "lon": -87.6490025 },
+    { "lat": 41.8577600, "lon": -87.6490955 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "903",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:flats": "4",
+    "building:levels": "4",
+    "chicago:building_id": "377995"
+  }
+},
+{
+  "type": "way",
+  "id": 210259347,
+  "bounds": {
+    "minlat": 41.8578091,
+    "minlon": -87.6492844,
+    "maxlat": 41.8579624,
+    "maxlon": -87.6492010
+  },
+  "geometry": [
+    { "lat": 41.8578091, "lon": -87.6492750 },
+    { "lat": 41.8579601, "lon": -87.6492844 },
+    { "lat": 41.8579624, "lon": -87.6492072 },
+    { "lat": 41.8578567, "lon": -87.6492010 },
+    { "lat": 41.8578554, "lon": -87.6492084 },
+    { "lat": 41.8578115, "lon": -87.6492070 },
+    { "lat": 41.8578091, "lon": -87.6492750 }
+  ],
+  "tags": {
+    "addr:housenumber": "911",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378008"
+  }
+},
+{
+  "type": "way",
+  "id": 210259357,
+  "bounds": {
+    "minlat": 41.8577481,
+    "minlon": -87.6493945,
+    "maxlat": 41.8579589,
+    "maxlon": -87.6493013
+  },
+  "geometry": [
+    { "lat": 41.8577481, "lon": -87.6493912 },
+    { "lat": 41.8579580, "lon": -87.6493945 },
+    { "lat": 41.8579589, "lon": -87.6493046 },
+    { "lat": 41.8577489, "lon": -87.6493013 },
+    { "lat": 41.8577481, "lon": -87.6493912 }
+  ],
+  "tags": {
+    "addr:housenumber": "913",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378018"
+  }
+},
+{
+  "type": "way",
+  "id": 210259375,
+  "bounds": {
+    "minlat": 41.8576854,
+    "minlon": -87.6497219,
+    "maxlat": 41.8579688,
+    "maxlon": -87.6494304
+  },
+  "geometry": [
+    { "lat": 41.8576854, "lon": -87.6497162 },
+    { "lat": 41.8579639, "lon": -87.6497219 },
+    { "lat": 41.8579688, "lon": -87.6494420 },
+    { "lat": 41.8576920, "lon": -87.6494304 },
+    { "lat": 41.8576854, "lon": -87.6497162 }
+  ],
+  "tags": {
+    "addr:housenumber": "917-925",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "5",
+    "chicago:building_id": "378009"
+  }
+},
+{
+  "type": "way",
+  "id": 210259408,
+  "bounds": {
+    "minlat": 41.8578320,
+    "minlon": -87.6501290,
+    "maxlat": 41.8579345,
+    "maxlon": -87.6500437
+  },
+  "geometry": [
+    { "lat": 41.8578320, "lon": -87.6501263 },
+    { "lat": 41.8579240, "lon": -87.6501290 },
+    { "lat": 41.8579252, "lon": -87.6501033 },
+    { "lat": 41.8579334, "lon": -87.6501032 },
+    { "lat": 41.8579345, "lon": -87.6500463 },
+    { "lat": 41.8578343, "lon": -87.6500437 },
+    { "lat": 41.8578320, "lon": -87.6501263 }
+  ],
+  "tags": {
+    "addr:housenumber": "935",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378047"
+  }
+},
+{
+  "type": "way",
+  "id": 210259415,
+  "bounds": {
+    "minlat": 41.8578022,
+    "minlon": -87.6503200,
+    "maxlat": 41.8579445,
+    "maxlon": -87.6502329
+  },
+  "geometry": [
+    { "lat": 41.8578022, "lon": -87.6503123 },
+    { "lat": 41.8579422, "lon": -87.6503200 },
+    { "lat": 41.8579445, "lon": -87.6502484 },
+    { "lat": 41.8578978, "lon": -87.6502452 },
+    { "lat": 41.8578978, "lon": -87.6502360 },
+    { "lat": 41.8578483, "lon": -87.6502329 },
+    { "lat": 41.8578470, "lon": -87.6502421 },
+    { "lat": 41.8578045, "lon": -87.6502407 },
+    { "lat": 41.8578022, "lon": -87.6503123 }
+  ],
+  "tags": {
+    "addr:housenumber": "939",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378077"
+  }
+},
+{
+  "type": "way",
+  "id": 210259416,
+  "bounds": {
+    "minlat": 41.8577843,
+    "minlon": -87.6504134,
+    "maxlat": 41.8579403,
+    "maxlon": -87.6503306
+  },
+  "geometry": [
+    { "lat": 41.8577843, "lon": -87.6504077 },
+    { "lat": 41.8579380, "lon": -87.6504134 },
+    { "lat": 41.8579403, "lon": -87.6503363 },
+    { "lat": 41.8577852, "lon": -87.6503306 },
+    { "lat": 41.8577843, "lon": -87.6504077 }
+  ],
+  "tags": {
+    "addr:housenumber": "943",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378040"
+  }
+},
+{
+  "type": "way",
+  "id": 210259418,
+  "bounds": {
+    "minlat": 41.8581504,
+    "minlon": -87.6504444,
+    "maxlat": 41.8583041,
+    "maxlon": -87.6503709
+  },
+  "geometry": [
+    { "lat": 41.8581504, "lon": -87.6503726 },
+    { "lat": 41.8581509, "lon": -87.6504441 },
+    { "lat": 41.8583032, "lon": -87.6504444 },
+    { "lat": 41.8583041, "lon": -87.6503709 },
+    { "lat": 41.8581504, "lon": -87.6503726 }
+  ],
+  "tags": {
+    "addr:housenumber": "944",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "377572"
+  }
+},
+{
+  "type": "way",
+  "id": 210259421,
+  "bounds": {
+    "minlat": 41.8577959,
+    "minlon": -87.6505051,
+    "maxlat": 41.8579394,
+    "maxlon": -87.6504204
+  },
+  "geometry": [
+    { "lat": 41.8577959, "lon": -87.6505048 },
+    { "lat": 41.8579386, "lon": -87.6505051 },
+    { "lat": 41.8579394, "lon": -87.6504225 },
+    { "lat": 41.8577967, "lon": -87.6504204 },
+    { "lat": 41.8577959, "lon": -87.6505048 }
+  ],
+  "tags": {
+    "addr:housenumber": "945",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378042"
+  }
+},
+{
+  "type": "way",
+  "id": 210259424,
+  "bounds": {
+    "minlat": 41.8577895,
+    "minlon": -87.6506006,
+    "maxlat": 41.8579359,
+    "maxlon": -87.6505083
+  },
+  "geometry": [
+    { "lat": 41.8577895, "lon": -87.6505893 },
+    { "lat": 41.8578101, "lon": -87.6505909 },
+    { "lat": 41.8578101, "lon": -87.6505983 },
+    { "lat": 41.8579350, "lon": -87.6506006 },
+    { "lat": 41.8579359, "lon": -87.6505125 },
+    { "lat": 41.8578123, "lon": -87.6505083 },
+    { "lat": 41.8578110, "lon": -87.6505157 },
+    { "lat": 41.8577904, "lon": -87.6505140 },
+    { "lat": 41.8577895, "lon": -87.6505893 }
+  ],
+  "tags": {
+    "addr:housenumber": "947",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378049"
+  }
+},
+{
+  "type": "way",
+  "id": 210259425,
+  "bounds": {
+    "minlat": 41.8581276,
+    "minlon": -87.6506183,
+    "maxlat": 41.8583394,
+    "maxlon": -87.6505325
+  },
+  "geometry": [
+    { "lat": 41.8581276, "lon": -87.6506117 },
+    { "lat": 41.8582946, "lon": -87.6506170 },
+    { "lat": 41.8583385, "lon": -87.6506183 },
+    { "lat": 41.8583394, "lon": -87.6505357 },
+    { "lat": 41.8581281, "lon": -87.6505325 },
+    { "lat": 41.8581276, "lon": -87.6506117 }
+  ],
+  "tags": {
+    "addr:housenumber": "948",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "877065"
+  }
+},
+{
+  "type": "way",
+  "id": 210259427,
+  "bounds": {
+    "minlat": 41.8577653,
+    "minlon": -87.6506889,
+    "maxlat": 41.8579392,
+    "maxlon": -87.6506071
+  },
+  "geometry": [
+    { "lat": 41.8577653, "lon": -87.6506813 },
+    { "lat": 41.8579163, "lon": -87.6506889 },
+    { "lat": 41.8579174, "lon": -87.6506412 },
+    { "lat": 41.8579380, "lon": -87.6506410 },
+    { "lat": 41.8579392, "lon": -87.6506116 },
+    { "lat": 41.8578390, "lon": -87.6506071 },
+    { "lat": 41.8578391, "lon": -87.6506310 },
+    { "lat": 41.8578062, "lon": -87.6506295 },
+    { "lat": 41.8578061, "lon": -87.6506093 },
+    { "lat": 41.8577676, "lon": -87.6506079 },
+    { "lat": 41.8577653, "lon": -87.6506813 }
+  ],
+  "tags": {
+    "addr:housenumber": "949",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "378045"
+  }
+},
+{
+  "type": "way",
+  "id": 210259429,
+  "bounds": {
+    "minlat": 41.8594902,
+    "minlon": -87.6507358,
+    "maxlat": 41.8597626,
+    "maxlon": -87.6505694
+  },
+  "geometry": [
+    { "lat": 41.8595549, "lon": -87.6507302 },
+    { "lat": 41.8597594, "lon": -87.6507358 },
+    { "lat": 41.8597626, "lon": -87.6505793 },
+    { "lat": 41.8594922, "lon": -87.6505694 },
+    { "lat": 41.8594902, "lon": -87.6507034 },
+    { "lat": 41.8595547, "lon": -87.6507045 },
+    { "lat": 41.8595549, "lon": -87.6507302 }
+  ],
+  "tags": {
+    "addr:housenumber": "949-951",
+    "addr:street": "West 16th Street",
+    "addr:street:name": "16th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "877053"
+  }
+},
+{
+  "type": "way",
+  "id": 210259430,
+  "bounds": {
+    "minlat": 41.8581272,
+    "minlon": -87.6506955,
+    "maxlat": 41.8582946,
+    "maxlon": -87.6506117
+  },
+  "geometry": [
+    { "lat": 41.8581276, "lon": -87.6506117 },
+    { "lat": 41.8581272, "lon": -87.6506880 },
+    { "lat": 41.8582937, "lon": -87.6506955 },
+    { "lat": 41.8582946, "lon": -87.6506170 },
+    { "lat": 41.8581276, "lon": -87.6506117 }
+  ],
+  "tags": {
+    "addr:housenumber": "950",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "877064"
+  }
+},
+{
+  "type": "way",
+  "id": 210259432,
+  "bounds": {
+    "minlat": 41.8581267,
+    "minlon": -87.6507735,
+    "maxlat": 41.8584204,
+    "maxlon": -87.6506880
+  },
+  "geometry": [
+    { "lat": 41.8582937, "lon": -87.6506955 },
+    { "lat": 41.8581272, "lon": -87.6506880 },
+    { "lat": 41.8581267, "lon": -87.6507711 },
+    { "lat": 41.8584204, "lon": -87.6507735 },
+    { "lat": 41.8584199, "lon": -87.6506982 },
+    { "lat": 41.8582937, "lon": -87.6506955 }
+  ],
+  "tags": {
+    "addr:housenumber": "952",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "877063"
+  }
+},
+{
+  "type": "way",
+  "id": 210259434,
+  "bounds": {
+    "minlat": 41.8595387,
+    "minlon": -87.6508161,
+    "maxlat": 41.8597635,
+    "maxlon": -87.6507285
+  },
+  "geometry": [
+    { "lat": 41.8597594, "lon": -87.6507358 },
+    { "lat": 41.8595549, "lon": -87.6507302 },
+    { "lat": 41.8595398, "lon": -87.6507285 },
+    { "lat": 41.8595387, "lon": -87.6507855 },
+    { "lat": 41.8595552, "lon": -87.6507853 },
+    { "lat": 41.8595554, "lon": -87.6508091 },
+    { "lat": 41.8597626, "lon": -87.6508161 },
+    { "lat": 41.8597635, "lon": -87.6507390 },
+    { "lat": 41.8597594, "lon": -87.6507391 },
+    { "lat": 41.8597594, "lon": -87.6507358 }
+  ],
+  "tags": {
+    "addr:housenumber": "953",
+    "addr:street": "West 16th Street",
+    "addr:street:name": "16th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "877052"
+  }
+},
+{
+  "type": "way",
+  "id": 210259435,
+  "bounds": {
+    "minlat": 41.8577434,
+    "minlon": -87.6508010,
+    "maxlat": 41.8579353,
+    "maxlon": -87.6507146
+  },
+  "geometry": [
+    { "lat": 41.8579353, "lon": -87.6507226 },
+    { "lat": 41.8577490, "lon": -87.6507146 },
+    { "lat": 41.8577434, "lon": -87.6507829 },
+    { "lat": 41.8577975, "lon": -87.6507823 },
+    { "lat": 41.8577976, "lon": -87.6507964 },
+    { "lat": 41.8579343, "lon": -87.6508010 },
+    { "lat": 41.8579353, "lon": -87.6507226 }
+  ],
+  "tags": {
+    "addr:housenumber": "953",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "881745"
+  }
+},
+{
+  "type": "way",
+  "id": 210259436,
+  "bounds": {
+    "minlat": 41.8577885,
+    "minlon": -87.6508922,
+    "maxlat": 41.8579239,
+    "maxlon": -87.6508077
+  },
+  "geometry": [
+    { "lat": 41.8577885, "lon": -87.6508896 },
+    { "lat": 41.8579230, "lon": -87.6508922 },
+    { "lat": 41.8579239, "lon": -87.6508100 },
+    { "lat": 41.8577894, "lon": -87.6508077 },
+    { "lat": 41.8577885, "lon": -87.6508896 }
+  ],
+  "tags": {
+    "addr:housenumber": "955",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "868266"
+  }
+},
+{
+  "type": "way",
+  "id": 210259437,
+  "bounds": {
+    "minlat": 41.8577040,
+    "minlon": -87.6509825,
+    "maxlat": 41.8579341,
+    "maxlon": -87.6508891
+  },
+  "geometry": [
+    { "lat": 41.8579230, "lon": -87.6508922 },
+    { "lat": 41.8577885, "lon": -87.6508896 },
+    { "lat": 41.8577295, "lon": -87.6508891 },
+    { "lat": 41.8577297, "lon": -87.6509130 },
+    { "lat": 41.8577050, "lon": -87.6509114 },
+    { "lat": 41.8577040, "lon": -87.6509775 },
+    { "lat": 41.8579194, "lon": -87.6509825 },
+    { "lat": 41.8579206, "lon": -87.6509403 },
+    { "lat": 41.8579329, "lon": -87.6509402 },
+    { "lat": 41.8579341, "lon": -87.6509016 },
+    { "lat": 41.8579231, "lon": -87.6508999 },
+    { "lat": 41.8579230, "lon": -87.6508922 }
+  ],
+  "tags": {
+    "addr:housenumber": "957",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "4",
+    "chicago:building_id": "868267"
+  }
+},
+{
+  "type": "way",
+  "id": 210259438,
+  "bounds": {
+    "minlat": 41.8581206,
+    "minlon": -87.6511791,
+    "maxlat": 41.8582833,
+    "maxlon": -87.6510153
+  },
+  "geometry": [
+    { "lat": 41.8581206, "lon": -87.6511755 },
+    { "lat": 41.8582622, "lon": -87.6511791 },
+    { "lat": 41.8582623, "lon": -87.6511771 },
+    { "lat": 41.8582815, "lon": -87.6511769 },
+    { "lat": 41.8582833, "lon": -87.6510172 },
+    { "lat": 41.8581213, "lon": -87.6510153 },
+    { "lat": 41.8581206, "lon": -87.6511755 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "960",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "877066"
+  }
+},
+{
+  "type": "way",
+  "id": 210259439,
+  "bounds": {
+    "minlat": 41.8577251,
+    "minlon": -87.6510762,
+    "maxlat": 41.8579154,
+    "maxlon": -87.6509901
+  },
+  "geometry": [
+    { "lat": 41.8577251, "lon": -87.6510690 },
+    { "lat": 41.8579131, "lon": -87.6510762 },
+    { "lat": 41.8579154, "lon": -87.6509973 },
+    { "lat": 41.8577260, "lon": -87.6509901 },
+    { "lat": 41.8577251, "lon": -87.6510690 }
+  ],
+  "tags": {
+    "addr:housenumber": "961",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "378090"
+  }
+},
+{
+  "type": "way",
+  "id": 210259440,
+  "bounds": {
+    "minlat": 41.8577495,
+    "minlon": -87.6512577,
+    "maxlat": 41.8579384,
+    "maxlon": -87.6511642
+  },
+  "geometry": [
+    { "lat": 41.8577495, "lon": -87.6512523 },
+    { "lat": 41.8579375, "lon": -87.6512577 },
+    { "lat": 41.8579384, "lon": -87.6511714 },
+    { "lat": 41.8578588, "lon": -87.6511704 },
+    { "lat": 41.8578589, "lon": -87.6511851 },
+    { "lat": 41.8578315, "lon": -87.6511854 },
+    { "lat": 41.8578313, "lon": -87.6511670 },
+    { "lat": 41.8577504, "lon": -87.6511642 },
+    { "lat": 41.8577495, "lon": -87.6512523 }
+  ],
+  "tags": {
+    "addr:housenumber": "965",
+    "addr:street": "West 18th Street",
+    "addr:street:name": "18th",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "378051"
+  }
+},
+{
+  "type": "way",
+  "id": 210259468,
+  "bounds": {
+    "minlat": 41.8576838,
+    "minlon": -87.6501242,
+    "maxlat": 41.8577437,
+    "maxlon": -87.6500380
+  },
+  "geometry": [
+    { "lat": 41.8576838, "lon": -87.6501242 },
+    { "lat": 41.8577428, "lon": -87.6501236 },
+    { "lat": 41.8577437, "lon": -87.6500392 },
+    { "lat": 41.8576847, "lon": -87.6500380 },
+    { "lat": 41.8576838, "lon": -87.6501242 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378270"
+  }
+},
+{
+  "type": "way",
+  "id": 210259469,
+  "bounds": {
+    "minlat": 41.8576625,
+    "minlon": -87.6511532,
+    "maxlat": 41.8577485,
+    "maxlon": -87.6510752
+  },
+  "geometry": [
+    { "lat": 41.8576625, "lon": -87.6511523 },
+    { "lat": 41.8577476, "lon": -87.6511532 },
+    { "lat": 41.8577485, "lon": -87.6510761 },
+    { "lat": 41.8576648, "lon": -87.6510752 },
+    { "lat": 41.8576625, "lon": -87.6511523 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378272"
+  }
+},
+{
+  "type": "way",
+  "id": 210259490,
+  "bounds": {
+    "minlat": 41.8581335,
+    "minlon": -87.6505221,
+    "maxlat": 41.8582388,
+    "maxlon": -87.6504608
+  },
+  "geometry": [
+    { "lat": 41.8581335, "lon": -87.6505177 },
+    { "lat": 41.8582378, "lon": -87.6505221 },
+    { "lat": 41.8582388, "lon": -87.6504634 },
+    { "lat": 41.8581345, "lon": -87.6504608 },
+    { "lat": 41.8581335, "lon": -87.6505177 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "377671"
+  }
+},
+{
+  "type": "way",
+  "id": 210259495,
+  "bounds": {
+    "minlat": 41.8583814,
+    "minlon": -87.6479173,
+    "maxlat": 41.8584414,
+    "maxlon": -87.6478446
+  },
+  "geometry": [
+    { "lat": 41.8583814, "lon": -87.6479161 },
+    { "lat": 41.8584404, "lon": -87.6479173 },
+    { "lat": 41.8584414, "lon": -87.6478476 },
+    { "lat": 41.8583824, "lon": -87.6478446 },
+    { "lat": 41.8583814, "lon": -87.6479161 }
+  ],
+  "tags": {
+    "building": "garage",
+    "chicago:building_id": "377396"
+  }
+},
+{
+  "type": "way",
+  "id": 210259502,
+  "bounds": {
+    "minlat": 41.8576476,
+    "minlon": -87.6491849,
+    "maxlat": 41.8577025,
+    "maxlon": -87.6491164
+  },
+  "geometry": [
+    { "lat": 41.8576476, "lon": -87.6491170 },
+    { "lat": 41.8576480, "lon": -87.6491849 },
+    { "lat": 41.8577015, "lon": -87.6491843 },
+    { "lat": 41.8577025, "lon": -87.6491164 },
+    { "lat": 41.8576476, "lon": -87.6491170 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378324"
+  }
+},
+{
+  "type": "way",
+  "id": 210259532,
+  "bounds": {
+    "minlat": 41.8584719,
+    "minlon": -87.6504383,
+    "maxlat": 41.8585277,
+    "maxlon": -87.6503636
+  },
+  "geometry": [
+    { "lat": 41.8584719, "lon": -87.6504371 },
+    { "lat": 41.8585268, "lon": -87.6504383 },
+    { "lat": 41.8585277, "lon": -87.6503649 },
+    { "lat": 41.8584728, "lon": -87.6503636 },
+    { "lat": 41.8584719, "lon": -87.6504371 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "377311"
+  }
+},
+{
+  "type": "way",
+  "id": 210259606,
+  "bounds": {
+    "minlat": 41.8593256,
+    "minlon": -87.6504824,
+    "maxlat": 41.8593883,
+    "maxlon": -87.6503949
+  },
+  "geometry": [
+    { "lat": 41.8593256, "lon": -87.6504794 },
+    { "lat": 41.8593860, "lon": -87.6504824 },
+    { "lat": 41.8593883, "lon": -87.6503979 },
+    { "lat": 41.8593279, "lon": -87.6503949 },
+    { "lat": 41.8593256, "lon": -87.6504794 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "376343"
+  }
+},
+{
+  "type": "way",
+  "id": 210259623,
+  "bounds": {
+    "minlat": 41.8577419,
+    "minlon": -87.6492824,
+    "maxlat": 41.8578046,
+    "maxlon": -87.6492041
+  },
+  "geometry": [
+    { "lat": 41.8577419, "lon": -87.6492775 },
+    { "lat": 41.8578037, "lon": -87.6492824 },
+    { "lat": 41.8578046, "lon": -87.6492071 },
+    { "lat": 41.8577442, "lon": -87.6492041 },
+    { "lat": 41.8577419, "lon": -87.6492775 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378200"
+  }
+},
+{
+  "type": "way",
+  "id": 210259636,
+  "bounds": {
+    "minlat": 41.8588640,
+    "minlon": -87.6504531,
+    "maxlat": 41.8589275,
+    "maxlon": -87.6503716
+  },
+  "geometry": [
+    { "lat": 41.8588640, "lon": -87.6503723 },
+    { "lat": 41.8588644, "lon": -87.6504531 },
+    { "lat": 41.8589275, "lon": -87.6504524 },
+    { "lat": 41.8589271, "lon": -87.6503716 },
+    { "lat": 41.8588640, "lon": -87.6503723 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "376879"
+  }
+},
+{
+  "type": "way",
+  "id": 210259676,
+  "bounds": {
+    "minlat": 41.8587986,
+    "minlon": -87.6504642,
+    "maxlat": 41.8588571,
+    "maxlon": -87.6503730
+  },
+  "geometry": [
+    { "lat": 41.8587986, "lon": -87.6504629 },
+    { "lat": 41.8588563, "lon": -87.6504642 },
+    { "lat": 41.8588571, "lon": -87.6503742 },
+    { "lat": 41.8587995, "lon": -87.6503730 },
+    { "lat": 41.8587986, "lon": -87.6504629 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "376978"
+  }
+},
+{
+  "type": "way",
+  "id": 210259678,
+  "bounds": {
+    "minlat": 41.8576814,
+    "minlon": -87.6504097,
+    "maxlat": 41.8577714,
+    "maxlon": -87.6503151
+  },
+  "geometry": [
+    { "lat": 41.8576814, "lon": -87.6504051 },
+    { "lat": 41.8577692, "lon": -87.6504097 },
+    { "lat": 41.8577714, "lon": -87.6503197 },
+    { "lat": 41.8576836, "lon": -87.6503151 },
+    { "lat": 41.8576814, "lon": -87.6504051 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378241"
+  }
+},
+{
+  "type": "way",
+  "id": 210259699,
+  "bounds": {
+    "minlat": 41.8583864,
+    "minlon": -87.6478292,
+    "maxlat": 41.8584422,
+    "maxlon": -87.6477491
+  },
+  "geometry": [
+    { "lat": 41.8583864, "lon": -87.6478262 },
+    { "lat": 41.8584413, "lon": -87.6478292 },
+    { "lat": 41.8584422, "lon": -87.6477503 },
+    { "lat": 41.8583873, "lon": -87.6477491 },
+    { "lat": 41.8583864, "lon": -87.6478262 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "377392"
+  }
+},
+{
+  "type": "way",
+  "id": 210259738,
+  "bounds": {
+    "minlat": 41.8577631,
+    "minlon": -87.6487597,
+    "maxlat": 41.8578225,
+    "maxlon": -87.6486875
+  },
+  "geometry": [
+    { "lat": 41.8577631, "lon": -87.6486881 },
+    { "lat": 41.8577635, "lon": -87.6487597 },
+    { "lat": 41.8578225, "lon": -87.6487591 },
+    { "lat": 41.8578221, "lon": -87.6486875 },
+    { "lat": 41.8577631, "lon": -87.6486881 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378179"
+  }
+},
+{
+  "type": "way",
+  "id": 210259784,
+  "bounds": {
+    "minlat": 41.8590345,
+    "minlon": -87.6481361,
+    "maxlat": 41.8591026,
+    "maxlon": -87.6480450
+  },
+  "geometry": [
+    { "lat": 41.8590345, "lon": -87.6481331 },
+    { "lat": 41.8590990, "lon": -87.6481361 },
+    { "lat": 41.8591026, "lon": -87.6480479 },
+    { "lat": 41.8590381, "lon": -87.6480450 },
+    { "lat": 41.8590345, "lon": -87.6481331 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "376661"
+  }
+},
+{
+  "type": "way",
+  "id": 210259799,
+  "bounds": {
+    "minlat": 41.8583193,
+    "minlon": -87.6506836,
+    "maxlat": 41.8584199,
+    "maxlon": -87.6506241
+  },
+  "geometry": [
+    { "lat": 41.8583193, "lon": -87.6506241 },
+    { "lat": 41.8583197, "lon": -87.6506828 },
+    { "lat": 41.8584199, "lon": -87.6506836 },
+    { "lat": 41.8584195, "lon": -87.6506248 },
+    { "lat": 41.8583193, "lon": -87.6506241 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "377441"
+  }
+},
+{
+  "type": "way",
+  "id": 210259816,
+  "bounds": {
+    "minlat": 41.8577860,
+    "minlon": -87.6479330,
+    "maxlat": 41.8578415,
+    "maxlon": -87.6477940
+  },
+  "geometry": [
+    { "lat": 41.8577860, "lon": -87.6479317 },
+    { "lat": 41.8578382, "lon": -87.6479330 },
+    { "lat": 41.8578415, "lon": -87.6477953 },
+    { "lat": 41.8577893, "lon": -87.6477940 },
+    { "lat": 41.8577860, "lon": -87.6479317 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378151"
+  }
+},
+{
+  "type": "way",
+  "id": 210259825,
+  "bounds": {
+    "minlat": 41.8583572,
+    "minlon": -87.6505350,
+    "maxlat": 41.8584131,
+    "maxlon": -87.6504658
+  },
+  "geometry": [
+    { "lat": 41.8583572, "lon": -87.6505319 },
+    { "lat": 41.8584121, "lon": -87.6505350 },
+    { "lat": 41.8584131, "lon": -87.6504689 },
+    { "lat": 41.8583596, "lon": -87.6504658 },
+    { "lat": 41.8583572, "lon": -87.6505319 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "377449"
+  }
+},
+{
+  "type": "way",
+  "id": 210259838,
+  "bounds": {
+    "minlat": 41.8577102,
+    "minlon": -87.6478842,
+    "maxlat": 41.8577633,
+    "maxlon": -87.6477985
+  },
+  "geometry": [
+    { "lat": 41.8577102, "lon": -87.6478811 },
+    { "lat": 41.8577597, "lon": -87.6478842 },
+    { "lat": 41.8577633, "lon": -87.6478016 },
+    { "lat": 41.8577139, "lon": -87.6477985 },
+    { "lat": 41.8577102, "lon": -87.6478811 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378234"
+  }
+},
+{
+  "type": "way",
+  "id": 210259855,
+  "bounds": {
+    "minlat": 41.8592652,
+    "minlon": -87.6504776,
+    "maxlat": 41.8593196,
+    "maxlon": -87.6503937
+  },
+  "geometry": [
+    { "lat": 41.8592652, "lon": -87.6504763 },
+    { "lat": 41.8593188, "lon": -87.6504776 },
+    { "lat": 41.8593196, "lon": -87.6503950 },
+    { "lat": 41.8592661, "lon": -87.6503937 },
+    { "lat": 41.8592652, "lon": -87.6504763 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "376420"
+  }
+},
+{
+  "type": "way",
+  "id": 210259860,
+  "bounds": {
+    "minlat": 41.8587314,
+    "minlon": -87.6504612,
+    "maxlat": 41.8587912,
+    "maxlon": -87.6503737
+  },
+  "geometry": [
+    { "lat": 41.8587314, "lon": -87.6504600 },
+    { "lat": 41.8587904, "lon": -87.6504612 },
+    { "lat": 41.8587912, "lon": -87.6503749 },
+    { "lat": 41.8587336, "lon": -87.6503737 },
+    { "lat": 41.8587314, "lon": -87.6504600 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "377041"
+  }
+},
+{
+  "type": "way",
+  "id": 210259869,
+  "bounds": {
+    "minlat": 41.8576908,
+    "minlon": -87.6487653,
+    "maxlat": 41.8577512,
+    "maxlon": -87.6486907
+  },
+  "geometry": [
+    { "lat": 41.8576908, "lon": -87.6487641 },
+    { "lat": 41.8577512, "lon": -87.6487653 },
+    { "lat": 41.8577508, "lon": -87.6486919 },
+    { "lat": 41.8576917, "lon": -87.6486907 },
+    { "lat": 41.8576908, "lon": -87.6487641 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378249"
+  }
+},
+{
+  "type": "way",
+  "id": 210259874,
+  "bounds": {
+    "minlat": 41.8576718,
+    "minlon": -87.6508818,
+    "maxlat": 41.8577304,
+    "maxlon": -87.6508034
+  },
+  "geometry": [
+    { "lat": 41.8576718, "lon": -87.6508787 },
+    { "lat": 41.8577295, "lon": -87.6508818 },
+    { "lat": 41.8577304, "lon": -87.6508065 },
+    { "lat": 41.8576741, "lon": -87.6508034 },
+    { "lat": 41.8576718, "lon": -87.6508787 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378297"
+  }
+},
+{
+  "type": "way",
+  "id": 210259881,
+  "bounds": {
+    "minlat": 41.8576789,
+    "minlon": -87.6506816,
+    "maxlat": 41.8577429,
+    "maxlon": -87.6505978
+  },
+  "geometry": [
+    { "lat": 41.8576789, "lon": -87.6506786 },
+    { "lat": 41.8577406, "lon": -87.6506816 },
+    { "lat": 41.8577429, "lon": -87.6506008 },
+    { "lat": 41.8576811, "lon": -87.6505978 },
+    { "lat": 41.8576789, "lon": -87.6506786 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378278"
+  }
+},
+{
+  "type": "way",
+  "id": 210259884,
+  "bounds": {
+    "minlat": 41.8576644,
+    "minlon": -87.6512544,
+    "maxlat": 41.8577312,
+    "maxlon": -87.6511651
+  },
+  "geometry": [
+    { "lat": 41.8576644, "lon": -87.6512514 },
+    { "lat": 41.8577290, "lon": -87.6512544 },
+    { "lat": 41.8577312, "lon": -87.6511681 },
+    { "lat": 41.8576653, "lon": -87.6511651 },
+    { "lat": 41.8576644, "lon": -87.6512514 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378301"
+  }
+},
+{
+  "type": "way",
+  "id": 210259906,
+  "bounds": {
+    "minlat": 41.8578598,
+    "minlon": -87.6478753,
+    "maxlat": 41.8579101,
+    "maxlon": -87.6477987
+  },
+  "geometry": [
+    { "lat": 41.8578598, "lon": -87.6478722 },
+    { "lat": 41.8579092, "lon": -87.6478753 },
+    { "lat": 41.8579101, "lon": -87.6478000 },
+    { "lat": 41.8578621, "lon": -87.6477987 },
+    { "lat": 41.8578598, "lon": -87.6478722 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378068"
+  }
+},
+{
+  "type": "way",
+  "id": 210259914,
+  "bounds": {
+    "minlat": 41.8583779,
+    "minlon": -87.6474262,
+    "maxlat": 41.8584589,
+    "maxlon": -87.6473347
+  },
+  "geometry": [
+    { "lat": 41.8583792, "lon": -87.6473347 },
+    { "lat": 41.8583779, "lon": -87.6474224 },
+    { "lat": 41.8584561, "lon": -87.6474262 },
+    { "lat": 41.8584589, "lon": -87.6473385 },
+    { "lat": 41.8583792, "lon": -87.6473347 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "377381"
+  }
+},
+{
+  "type": "way",
+  "id": 210259923,
+  "bounds": {
+    "minlat": 41.8587795,
+    "minlon": -87.6474861,
+    "maxlat": 41.8588310,
+    "maxlon": -87.6473483
+  },
+  "geometry": [
+    { "lat": 41.8587795, "lon": -87.6474861 },
+    { "lat": 41.8588303, "lon": -87.6474855 },
+    { "lat": 41.8588310, "lon": -87.6473699 },
+    { "lat": 41.8587924, "lon": -87.6473483 },
+    { "lat": 41.8587803, "lon": -87.6473870 },
+    { "lat": 41.8587795, "lon": -87.6474861 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "376989"
+  }
+},
+{
+  "type": "way",
+  "id": 210259952,
+  "bounds": {
+    "minlat": 41.8594924,
+    "minlon": -87.6513539,
+    "maxlat": 41.8595535,
+    "maxlon": -87.6511619
+  },
+  "geometry": [
+    { "lat": 41.8594924, "lon": -87.6513523 },
+    { "lat": 41.8595507, "lon": -87.6513539 },
+    { "lat": 41.8595535, "lon": -87.6511634 },
+    { "lat": 41.8594952, "lon": -87.6511619 },
+    { "lat": 41.8594924, "lon": -87.6513523 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "376160"
+  }
+},
+{
+  "type": "way",
+  "id": 232065823,
+  "bounds": {
+    "minlat": 41.8574277,
+    "minlon": -87.6494197,
+    "maxlat": 41.8580616,
+    "maxlon": -87.6494117
+  },
+  "geometry": [
+    { "lat": 41.8574277, "lon": -87.6494117 },
+    { "lat": 41.8574644, "lon": -87.6494121 },
+    { "lat": 41.8574780, "lon": -87.6494122 },
+    { "lat": 41.8577197, "lon": -87.6494148 },
+    { "lat": 41.8579789, "lon": -87.6494185 },
+    { "lat": 41.8579985, "lon": -87.6494188 },
+    { "lat": 41.8580616, "lon": -87.6494197 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 232065828,
+  "bounds": {
+    "minlat": 41.8577197,
+    "minlon": -87.6494148,
+    "maxlat": 41.8577273,
+    "maxlon": -87.6488005
+  },
+  "geometry": [
+    { "lat": 41.8577273, "lon": -87.6488005 },
+    { "lat": 41.8577197, "lon": -87.6494148 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 232066866,
+  "bounds": {
+    "minlat": 41.8584656,
+    "minlon": -87.6480876,
+    "maxlat": 41.8584776,
+    "maxlon": -87.6471609
+  },
+  "geometry": [
+    { "lat": 41.8584776, "lon": -87.6471609 },
+    { "lat": 41.8584700, "lon": -87.6475387 },
+    { "lat": 41.8584694, "lon": -87.6475686 },
+    { "lat": 41.8584682, "lon": -87.6476291 },
+    { "lat": 41.8584676, "lon": -87.6477343 },
+    { "lat": 41.8584656, "lon": -87.6480876 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 317623330,
+  "bounds": {
+    "minlat": 41.8581464,
+    "minlon": -87.6504034,
+    "maxlat": 41.8597960,
+    "maxlon": -87.6488155
+  },
+  "geometry": [
+    { "lat": 41.8597960, "lon": -87.6488673 },
+    { "lat": 41.8581571, "lon": -87.6488155 },
+    { "lat": 41.8581485, "lon": -87.6497443 },
+    { "lat": 41.8581464, "lon": -87.6498926 },
+    { "lat": 41.8581467, "lon": -87.6499293 },
+    { "lat": 41.8585074, "lon": -87.6499321 },
+    { "lat": 41.8585070, "lon": -87.6499564 },
+    { "lat": 41.8588761, "lon": -87.6499747 },
+    { "lat": 41.8590677, "lon": -87.6500057 },
+    { "lat": 41.8592830, "lon": -87.6500521 },
+    { "lat": 41.8594829, "lon": -87.6501684 },
+    { "lat": 41.8596836, "lon": -87.6503286 },
+    { "lat": 41.8597696, "lon": -87.6504034 },
+    { "lat": 41.8597719, "lon": -87.6503471 },
+    { "lat": 41.8597771, "lon": -87.6502230 },
+    { "lat": 41.8597960, "lon": -87.6488673 }
+  ],
+  "tags": {
+    "landuse": "brownfield"
+  }
+},
+{
+  "type": "way",
+  "id": 317623331,
+  "bounds": {
+    "minlat": 41.8581619,
+    "minlon": -87.6487143,
+    "maxlat": 41.8598172,
+    "maxlon": -87.6477720
+  },
+  "geometry": [
+    { "lat": 41.8597979, "lon": -87.6487143 },
+    { "lat": 41.8581619, "lon": -87.6486696 },
+    { "lat": 41.8581700, "lon": -87.6481314 },
+    { "lat": 41.8581721, "lon": -87.6479594 },
+    { "lat": 41.8584378, "lon": -87.6479652 },
+    { "lat": 41.8584355, "lon": -87.6481610 },
+    { "lat": 41.8591119, "lon": -87.6481727 },
+    { "lat": 41.8591179, "lon": -87.6477741 },
+    { "lat": 41.8598172, "lon": -87.6477720 },
+    { "lat": 41.8597979, "lon": -87.6487143 }
+  ],
+  "tags": {
+    "landuse": "brownfield"
+  }
+},
+{
+  "type": "way",
+  "id": 516431490,
+  "bounds": {
+    "minlat": 41.8581428,
+    "minlon": -87.6505602,
+    "maxlat": 41.8597696,
+    "maxlon": -87.6499293
+  },
+  "geometry": [
+    { "lat": 41.8581428, "lon": -87.6503404 },
+    { "lat": 41.8584171, "lon": -87.6503468 },
+    { "lat": 41.8584202, "lon": -87.6502684 },
+    { "lat": 41.8595026, "lon": -87.6503069 },
+    { "lat": 41.8595057, "lon": -87.6505475 },
+    { "lat": 41.8597652, "lon": -87.6505602 },
+    { "lat": 41.8597696, "lon": -87.6504034 },
+    { "lat": 41.8596836, "lon": -87.6503286 },
+    { "lat": 41.8594829, "lon": -87.6501684 },
+    { "lat": 41.8592830, "lon": -87.6500521 },
+    { "lat": 41.8590677, "lon": -87.6500057 },
+    { "lat": 41.8588761, "lon": -87.6499747 },
+    { "lat": 41.8585070, "lon": -87.6499564 },
+    { "lat": 41.8585074, "lon": -87.6499321 },
+    { "lat": 41.8581467, "lon": -87.6499293 },
+    { "lat": 41.8581428, "lon": -87.6503404 }
+  ],
+  "tags": {
+    "access": "private",
+    "addr:city": "Chicago",
+    "addr:housenumber": "902",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "West 18th Street",
+    "amenity": "parking",
+    "operator": "Juarez Driving School",
+    "park_ride": "no",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 518378916,
+  "bounds": {
+    "minlat": 41.8585021,
+    "minlon": -87.6479613,
+    "maxlat": 41.8585561,
+    "maxlon": -87.6477951
+  },
+  "geometry": [
+    { "lat": 41.8585550, "lon": -87.6479613 },
+    { "lat": 41.8585561, "lon": -87.6477957 },
+    { "lat": 41.8585031, "lon": -87.6477951 },
+    { "lat": 41.8585021, "lon": -87.6479607 },
+    { "lat": 41.8585550, "lon": -87.6479613 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1718",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "South Newberry Avenue",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 518378917,
+  "bounds": {
+    "minlat": 41.8584973,
+    "minlon": -87.6481053,
+    "maxlat": 41.8585573,
+    "maxlon": -87.6480326
+  },
+  "geometry": [
+    { "lat": 41.8584973, "lon": -87.6481041 },
+    { "lat": 41.8585563, "lon": -87.6481053 },
+    { "lat": 41.8585573, "lon": -87.6480356 },
+    { "lat": 41.8584983, "lon": -87.6480326 },
+    { "lat": 41.8584973, "lon": -87.6481041 }
+  ],
+  "tags": {
+    "building": "garage",
+    "chicago:building_id": "377396"
+  }
+},
+{
+  "type": "way",
+  "id": 519898549,
+  "bounds": {
+    "minlat": 41.8584464,
+    "minlon": -87.6503599,
+    "maxlat": 41.8594692,
+    "maxlon": -87.6503264
+  },
+  "geometry": [
+    { "lat": 41.8594692, "lon": -87.6503599 },
+    { "lat": 41.8584464, "lon": -87.6503264 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 519898576,
+  "bounds": {
+    "minlat": 41.8584336,
+    "minlon": -87.6515933,
+    "maxlat": 41.8584464,
+    "maxlon": -87.6503264
+  },
+  "geometry": [
+    { "lat": 41.8584464, "lon": -87.6503264 },
+    { "lat": 41.8584416, "lon": -87.6508020 },
+    { "lat": 41.8584406, "lon": -87.6509018 },
+    { "lat": 41.8584400, "lon": -87.6509656 },
+    { "lat": 41.8584396, "lon": -87.6510076 },
+    { "lat": 41.8584336, "lon": -87.6515933 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 606159259,
+  "bounds": {
+    "minlat": 41.8604477,
+    "minlon": -87.6480875,
+    "maxlat": 41.8604550,
+    "maxlon": -87.6474602
+  },
+  "geometry": [
+    { "lat": 41.8604550, "lon": -87.6474602 },
+    { "lat": 41.8604491, "lon": -87.6479165 },
+    { "lat": 41.8604477, "lon": -87.6480875 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "40 mph",
+    "maxspeed:freight": "20 mph",
+    "name": "Chicago Subdivision",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "passenger_lines": "4",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "1",
+    "ref": "71",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 635292261,
+  "bounds": {
+    "minlat": 41.8527024,
+    "minlon": -87.6504940,
+    "maxlat": 41.8597719,
+    "maxlon": -87.6496388
+  },
+  "geometry": [
+    { "lat": 41.8527024, "lon": -87.6504940 },
+    { "lat": 41.8527695, "lon": -87.6503697 },
+    { "lat": 41.8528414, "lon": -87.6502590 },
+    { "lat": 41.8529184, "lon": -87.6501537 },
+    { "lat": 41.8530128, "lon": -87.6500452 },
+    { "lat": 41.8531047, "lon": -87.6499613 },
+    { "lat": 41.8533119, "lon": -87.6498124 },
+    { "lat": 41.8534273, "lon": -87.6497420 },
+    { "lat": 41.8534948, "lon": -87.6497099 },
+    { "lat": 41.8535462, "lon": -87.6496911 },
+    { "lat": 41.8536501, "lon": -87.6496616 },
+    { "lat": 41.8537869, "lon": -87.6496388 },
+    { "lat": 41.8542227, "lon": -87.6496477 },
+    { "lat": 41.8546441, "lon": -87.6496949 },
+    { "lat": 41.8581632, "lon": -87.6498208 },
+    { "lat": 41.8585289, "lon": -87.6498644 },
+    { "lat": 41.8588203, "lon": -87.6498882 },
+    { "lat": 41.8589591, "lon": -87.6499003 },
+    { "lat": 41.8590720, "lon": -87.6499151 },
+    { "lat": 41.8591775, "lon": -87.6499372 },
+    { "lat": 41.8593344, "lon": -87.6499936 },
+    { "lat": 41.8594562, "lon": -87.6500593 },
+    { "lat": 41.8595591, "lon": -87.6501317 },
+    { "lat": 41.8596320, "lon": -87.6501947 },
+    { "lat": 41.8596969, "lon": -87.6502631 },
+    { "lat": 41.8597719, "lon": -87.6503471 }
+  ],
+  "tags": {
+    "disused:railway": "rail",
+    "electrified": "no",
+    "gauge": "1435",
+    "highway": "proposed",
+    "name": "Lumber District",
+    "old_railway_operator": "CB&Q",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "proposed": "cycleway",
+    "railway": "abandoned",
+    "railway:traffic_mode": "freight",
+    "service": "yard",
+    "usage": "industrial"
+  }
+},
+{
+  "type": "way",
+  "id": 901897902,
+  "bounds": {
+    "minlat": 41.8600186,
+    "minlon": -87.6580020,
+    "maxlat": 41.8602121,
+    "maxlon": -87.6485544
+  },
+  "geometry": [
+    { "lat": 41.8600186, "lon": -87.6580020 },
+    { "lat": 41.8600363, "lon": -87.6571374 },
+    { "lat": 41.8600418, "lon": -87.6565757 },
+    { "lat": 41.8600503, "lon": -87.6560956 },
+    { "lat": 41.8601656, "lon": -87.6536971 },
+    { "lat": 41.8601931, "lon": -87.6532165 },
+    { "lat": 41.8602042, "lon": -87.6528687 },
+    { "lat": 41.8602121, "lon": -87.6521585 },
+    { "lat": 41.8601481, "lon": -87.6501245 },
+    { "lat": 41.8601462, "lon": -87.6496536 },
+    { "lat": 41.8601511, "lon": -87.6493831 },
+    { "lat": 41.8601636, "lon": -87.6491008 },
+    { "lat": 41.8601970, "lon": -87.6485544 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 901897903,
+  "bounds": {
+    "minlat": 41.8600705,
+    "minlon": -87.6571651,
+    "maxlat": 41.8602628,
+    "maxlon": -87.6475199
+  },
+  "geometry": [
+    { "lat": 41.8600705, "lon": -87.6571651 },
+    { "lat": 41.8600710, "lon": -87.6570857 },
+    { "lat": 41.8600715, "lon": -87.6570062 },
+    { "lat": 41.8600802, "lon": -87.6565769 },
+    { "lat": 41.8600886, "lon": -87.6560980 },
+    { "lat": 41.8602108, "lon": -87.6537111 },
+    { "lat": 41.8602334, "lon": -87.6532189 },
+    { "lat": 41.8602425, "lon": -87.6528700 },
+    { "lat": 41.8602505, "lon": -87.6521578 },
+    { "lat": 41.8601896, "lon": -87.6501274 },
+    { "lat": 41.8601856, "lon": -87.6496325 },
+    { "lat": 41.8601871, "lon": -87.6491799 },
+    { "lat": 41.8601970, "lon": -87.6485544 },
+    { "lat": 41.8602310, "lon": -87.6480956 },
+    { "lat": 41.8602628, "lon": -87.6475199 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "railway": "rail",
+    "service": "yard"
+  }
+},
+{
+  "type": "way",
+  "id": 942210678,
+  "bounds": {
+    "minlat": 41.8580499,
+    "minlon": -87.6502475,
+    "maxlat": 41.8594893,
+    "maxlon": -87.6501932
+  },
+  "geometry": [
+    { "lat": 41.8580499, "lon": -87.6501932 },
+    { "lat": 41.8581270, "lon": -87.6501960 },
+    { "lat": 41.8581413, "lon": -87.6501966 },
+    { "lat": 41.8594893, "lon": -87.6502475 }
+  ],
+  "tags": {
+    "access": "customers",
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 992926388,
+  "bounds": {
+    "minlat": 41.8585685,
+    "minlon": -87.6480211,
+    "maxlat": 41.8586225,
+    "maxlon": -87.6478121
+  },
+  "geometry": [
+    { "lat": 41.8585685, "lon": -87.6480211 },
+    { "lat": 41.8585693, "lon": -87.6478127 },
+    { "lat": 41.8586225, "lon": -87.6478121 },
+    { "lat": 41.8586199, "lon": -87.6480199 },
+    { "lat": 41.8585685, "lon": -87.6480211 }
+  ],
+  "tags": {
+    "addr:housenumber": "1714",
+    "addr:street": "South Newberry Avenue",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 992926389,
+  "bounds": {
+    "minlat": 41.8589842,
+    "minlon": -87.6474682,
+    "maxlat": 41.8590449,
+    "maxlon": -87.6472668
+  },
+  "geometry": [
+    { "lat": 41.8589842, "lon": -87.6474674 },
+    { "lat": 41.8589863, "lon": -87.6472668 },
+    { "lat": 41.8590449, "lon": -87.6472680 },
+    { "lat": 41.8590429, "lon": -87.6474682 },
+    { "lat": 41.8589842, "lon": -87.6474674 }
+  ],
+  "tags": {
+    "addr:housenumber": "1701",
+    "addr:street": "South Newberry Avenue",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 992926390,
+  "bounds": {
+    "minlat": 41.8590577,
+    "minlon": -87.6474732,
+    "maxlat": 41.8591184,
+    "maxlon": -87.6472718
+  },
+  "geometry": [
+    { "lat": 41.8590577, "lon": -87.6474724 },
+    { "lat": 41.8590598, "lon": -87.6472718 },
+    { "lat": 41.8591184, "lon": -87.6472730 },
+    { "lat": 41.8591163, "lon": -87.6474732 },
+    { "lat": 41.8590577, "lon": -87.6474724 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1627",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "South Newberry Avenue",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 992926391,
+  "bounds": {
+    "minlat": 41.8591255,
+    "minlon": -87.6474717,
+    "maxlat": 41.8591862,
+    "maxlon": -87.6472703
+  },
+  "geometry": [
+    { "lat": 41.8591255, "lon": -87.6474709 },
+    { "lat": 41.8591276, "lon": -87.6472703 },
+    { "lat": 41.8591862, "lon": -87.6472715 },
+    { "lat": 41.8591841, "lon": -87.6474717 },
+    { "lat": 41.8591255, "lon": -87.6474709 }
+  ],
+  "tags": {
+    "addr:housenumber": "1625",
+    "addr:street": "South Newberry Avenue",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 992926392,
+  "bounds": {
+    "minlat": 41.8592635,
+    "minlon": -87.6474576,
+    "maxlat": 41.8593325,
+    "maxlon": -87.6472566
+  },
+  "geometry": [
+    { "lat": 41.8592635, "lon": -87.6474576 },
+    { "lat": 41.8592641, "lon": -87.6472566 },
+    { "lat": 41.8593325, "lon": -87.6472596 },
+    { "lat": 41.8593314, "lon": -87.6474568 },
+    { "lat": 41.8592635, "lon": -87.6474576 }
+  ],
+  "tags": {
+    "addr:housenumber": "1619",
+    "addr:street": "South Newberry Avenue",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 1018631819,
+  "bounds": {
+    "minlat": 41.8602293,
+    "minlon": -87.6570223,
+    "maxlat": 41.8604486,
+    "maxlon": -87.6480875
+  },
+  "geometry": [
+    { "lat": 41.8604477, "lon": -87.6480875 },
+    { "lat": 41.8604353, "lon": -87.6489714 },
+    { "lat": 41.8604316, "lon": -87.6495530 },
+    { "lat": 41.8604376, "lon": -87.6503986 },
+    { "lat": 41.8604441, "lon": -87.6512636 },
+    { "lat": 41.8604486, "lon": -87.6518101 },
+    { "lat": 41.8604486, "lon": -87.6520823 },
+    { "lat": 41.8604441, "lon": -87.6523854 },
+    { "lat": 41.8604323, "lon": -87.6526950 },
+    { "lat": 41.8604133, "lon": -87.6530651 },
+    { "lat": 41.8603811, "lon": -87.6537393 },
+    { "lat": 41.8603364, "lon": -87.6546566 },
+    { "lat": 41.8602934, "lon": -87.6555756 },
+    { "lat": 41.8602502, "lon": -87.6564855 },
+    { "lat": 41.8602293, "lon": -87.6570223 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "40 mph",
+    "maxspeed:freight": "20 mph",
+    "name": "Chicago Subdivision",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "passenger_lines": "4",
+    "railway": "rail",
+    "railway:preferred_direction": "forward",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "1",
+    "ref": "71",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1018631820,
+  "bounds": {
+    "minlat": 41.8601916,
+    "minlon": -87.6570203,
+    "maxlat": 41.8604091,
+    "maxlon": -87.6474636
+  },
+  "geometry": [
+    { "lat": 41.8601916, "lon": -87.6570203 },
+    { "lat": 41.8602121, "lon": -87.6564843 },
+    { "lat": 41.8602578, "lon": -87.6555672 },
+    { "lat": 41.8603003, "lon": -87.6546539 },
+    { "lat": 41.8603427, "lon": -87.6537292 },
+    { "lat": 41.8603758, "lon": -87.6530576 },
+    { "lat": 41.8603913, "lon": -87.6526866 },
+    { "lat": 41.8604041, "lon": -87.6523793 },
+    { "lat": 41.8604091, "lon": -87.6520790 },
+    { "lat": 41.8604021, "lon": -87.6518148 },
+    { "lat": 41.8603836, "lon": -87.6512622 },
+    { "lat": 41.8603552, "lon": -87.6504019 },
+    { "lat": 41.8603439, "lon": -87.6499886 },
+    { "lat": 41.8603427, "lon": -87.6495564 },
+    { "lat": 41.8603502, "lon": -87.6489670 },
+    { "lat": 41.8603552, "lon": -87.6486693 },
+    { "lat": 41.8603612, "lon": -87.6483721 },
+    { "lat": 41.8603731, "lon": -87.6474636 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "40 mph",
+    "maxspeed:freight": "20 mph",
+    "name": "BNSF Chicago Subdivision",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "passenger_lines": "4",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "2",
+    "ref": "71",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1018631821,
+  "bounds": {
+    "minlat": 41.8601539,
+    "minlon": -87.6570183,
+    "maxlat": 41.8603706,
+    "maxlon": -87.6472531
+  },
+  "geometry": [
+    { "lat": 41.8603357, "lon": -87.6472531 },
+    { "lat": 41.8603032, "lon": -87.6489703 },
+    { "lat": 41.8603027, "lon": -87.6495685 },
+    { "lat": 41.8603059, "lon": -87.6499866 },
+    { "lat": 41.8603167, "lon": -87.6504033 },
+    { "lat": 41.8603446, "lon": -87.6512647 },
+    { "lat": 41.8603632, "lon": -87.6518229 },
+    { "lat": 41.8603706, "lon": -87.6520817 },
+    { "lat": 41.8603652, "lon": -87.6523774 },
+    { "lat": 41.8603562, "lon": -87.6526767 },
+    { "lat": 41.8603372, "lon": -87.6530513 },
+    { "lat": 41.8603047, "lon": -87.6537279 },
+    { "lat": 41.8602738, "lon": -87.6544168 },
+    { "lat": 41.8602630, "lon": -87.6546482 },
+    { "lat": 41.8602213, "lon": -87.6555564 },
+    { "lat": 41.8601751, "lon": -87.6564812 },
+    { "lat": 41.8601539, "lon": -87.6570183 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "40 mph",
+    "maxspeed:freight": "20 mph",
+    "name": "Chicago Subdivision",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "passenger_lines": "4",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "3",
+    "ref": "71",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1018631830,
+  "bounds": {
+    "minlat": 41.8601581,
+    "minlon": -87.6560316,
+    "maxlat": 41.8603716,
+    "maxlon": -87.6414024
+  },
+  "geometry": [
+    { "lat": 41.8601581, "lon": -87.6560316 },
+    { "lat": 41.8602243, "lon": -87.6546468 },
+    { "lat": 41.8602683, "lon": -87.6537286 },
+    { "lat": 41.8603032, "lon": -87.6530473 },
+    { "lat": 41.8603177, "lon": -87.6526764 },
+    { "lat": 41.8603282, "lon": -87.6523774 },
+    { "lat": 41.8603299, "lon": -87.6520834 },
+    { "lat": 41.8603252, "lon": -87.6518188 },
+    { "lat": 41.8603067, "lon": -87.6512623 },
+    { "lat": 41.8602783, "lon": -87.6504026 },
+    { "lat": 41.8602503, "lon": -87.6495644 },
+    { "lat": 41.8602438, "lon": -87.6489710 },
+    { "lat": 41.8602473, "lon": -87.6486713 },
+    { "lat": 41.8602628, "lon": -87.6475199 },
+    { "lat": 41.8602663, "lon": -87.6472450 },
+    { "lat": 41.8602768, "lon": -87.6465570 },
+    { "lat": 41.8602877, "lon": -87.6462238 },
+    { "lat": 41.8603077, "lon": -87.6457872 },
+    { "lat": 41.8603327, "lon": -87.6453500 },
+    { "lat": 41.8603467, "lon": -87.6450314 },
+    { "lat": 41.8603582, "lon": -87.6447076 },
+    { "lat": 41.8603716, "lon": -87.6440276 },
+    { "lat": 41.8603706, "lon": -87.6435824 },
+    { "lat": 41.8603681, "lon": -87.6431807 },
+    { "lat": 41.8603612, "lon": -87.6428321 },
+    { "lat": 41.8603429, "lon": -87.6422487 },
+    { "lat": 41.8603269, "lon": -87.6417609 },
+    { "lat": 41.8603137, "lon": -87.6414024 }
+  ],
+  "tags": {
+    "electrified": "no",
+    "gauge": "1435",
+    "maxspeed": "10 mph",
+    "name": "BNSF Chicago Subdivision",
+    "operator": "BNSF Railway",
+    "operator:wikidata": "Q267122",
+    "passenger_lines": "4",
+    "railway": "rail",
+    "railway:ptc": "yes",
+    "railway:track_class": "2",
+    "railway:track_ref": "4",
+    "ref": "71",
+    "usage": "main"
+  }
+},
+{
+  "type": "way",
+  "id": 1022737008,
+  "bounds": {
+    "minlat": 41.8585710,
+    "minlon": -87.6474389,
+    "maxlat": 41.8586250,
+    "maxlon": -87.6472727
+  },
+  "geometry": [
+    { "lat": 41.8586239, "lon": -87.6474389 },
+    { "lat": 41.8586250, "lon": -87.6472733 },
+    { "lat": 41.8585720, "lon": -87.6472727 },
+    { "lat": 41.8585710, "lon": -87.6474383 },
+    { "lat": 41.8586239, "lon": -87.6474389 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1715",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "South Newberry Avenue",
+    "building": "house"
+  }
+},
+{
+  "type": "way",
+  "id": 1022764776,
+  "bounds": {
+    "minlat": 41.8590031,
+    "minlon": -87.6504618,
+    "maxlat": 41.8590557,
+    "maxlon": -87.6503841
+  },
+  "geometry": [
+    { "lat": 41.8590031, "lon": -87.6503847 },
+    { "lat": 41.8590035, "lon": -87.6504618 },
+    { "lat": 41.8590557, "lon": -87.6504612 },
+    { "lat": 41.8590552, "lon": -87.6503841 },
+    { "lat": 41.8590031, "lon": -87.6503847 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "381733"
+  }
+},
+{
+  "type": "way",
+  "id": 1022764777,
+  "bounds": {
+    "minlat": 41.8589985,
+    "minlon": -87.6507785,
+    "maxlat": 41.8590540,
+    "maxlon": -87.6505490
+  },
+  "geometry": [
+    { "lat": 41.8590513, "lon": -87.6507785 },
+    { "lat": 41.8590540, "lon": -87.6505502 },
+    { "lat": 41.8590012, "lon": -87.6505490 },
+    { "lat": 41.8589985, "lon": -87.6507761 },
+    { "lat": 41.8590513, "lon": -87.6507785 }
+  ],
+  "tags": {
+    "addr:housenumber": "1627",
+    "addr:street": "South Morgan Street",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1025997893,
+  "bounds": {
+    "minlat": 41.8575801,
+    "minlon": -87.6503029,
+    "maxlat": 41.8576318,
+    "maxlon": -87.6502319
+  },
+  "geometry": [
+    { "lat": 41.8575801, "lon": -87.6503016 },
+    { "lat": 41.8576309, "lon": -87.6503029 },
+    { "lat": 41.8576318, "lon": -87.6502332 },
+    { "lat": 41.8575811, "lon": -87.6502319 },
+    { "lat": 41.8575801, "lon": -87.6503016 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "380086"
+  }
+},
+{
+  "type": "way",
+  "id": 1025997896,
+  "bounds": {
+    "minlat": 41.8587923,
+    "minlon": -87.6513936,
+    "maxlat": 41.8588458,
+    "maxlon": -87.6510691
+  },
+  "geometry": [
+    { "lat": 41.8587923, "lon": -87.6513923 },
+    { "lat": 41.8588431, "lon": -87.6513936 },
+    { "lat": 41.8588458, "lon": -87.6510712 },
+    { "lat": 41.8587963, "lon": -87.6510691 },
+    { "lat": 41.8587923, "lon": -87.6513923 }
+  ],
+  "tags": {
+    "addr:housenumber": "1706",
+    "addr:street": "South Morgan Street",
+    "building": "yes",
+    "chicago:building_id": "380086"
+  }
+},
+{
+  "type": "way",
+  "id": 1025997897,
+  "bounds": {
+    "minlat": 41.8589257,
+    "minlon": -87.6513648,
+    "maxlat": 41.8589822,
+    "maxlon": -87.6510784
+  },
+  "geometry": [
+    { "lat": 41.8589257, "lon": -87.6513635 },
+    { "lat": 41.8589765, "lon": -87.6513648 },
+    { "lat": 41.8589822, "lon": -87.6510784 },
+    { "lat": 41.8589279, "lon": -87.6510795 },
+    { "lat": 41.8589257, "lon": -87.6513635 }
+  ],
+  "tags": {
+    "addr:housenumber": "1700",
+    "addr:street": "South Morgan Street",
+    "building": "yes",
+    "chicago:building_id": "380086"
+  }
+},
+{
+  "type": "way",
+  "id": 1025997898,
+  "bounds": {
+    "minlat": 41.8591247,
+    "minlon": -87.6513762,
+    "maxlat": 41.8591783,
+    "maxlon": -87.6510898
+  },
+  "geometry": [
+    { "lat": 41.8591764, "lon": -87.6513762 },
+    { "lat": 41.8591783, "lon": -87.6510904 },
+    { "lat": 41.8591266, "lon": -87.6510898 },
+    { "lat": 41.8591247, "lon": -87.6513755 },
+    { "lat": 41.8591764, "lon": -87.6513762 }
+  ],
+  "tags": {
+    "addr:housenumber": "1622",
+    "addr:street": "South Morgan Street",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1025999631,
+  "bounds": {
+    "minlat": 41.8576496,
+    "minlon": -87.6489126,
+    "maxlat": 41.8577068,
+    "maxlon": -87.6488380
+  },
+  "geometry": [
+    { "lat": 41.8576496, "lon": -87.6489114 },
+    { "lat": 41.8577058, "lon": -87.6489126 },
+    { "lat": 41.8577068, "lon": -87.6488392 },
+    { "lat": 41.8576505, "lon": -87.6488380 },
+    { "lat": 41.8576496, "lon": -87.6489114 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 1025999632,
+  "bounds": {
+    "minlat": 41.8578402,
+    "minlon": -87.6487639,
+    "maxlat": 41.8578974,
+    "maxlon": -87.6486893
+  },
+  "geometry": [
+    { "lat": 41.8578402, "lon": -87.6487627 },
+    { "lat": 41.8578964, "lon": -87.6487639 },
+    { "lat": 41.8578974, "lon": -87.6486905 },
+    { "lat": 41.8578411, "lon": -87.6486893 },
+    { "lat": 41.8578402, "lon": -87.6487627 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 1025999633,
+  "bounds": {
+    "minlat": 41.8578371,
+    "minlon": -87.6486401,
+    "maxlat": 41.8579015,
+    "maxlon": -87.6484232
+  },
+  "geometry": [
+    { "lat": 41.8578970, "lon": -87.6486376 },
+    { "lat": 41.8579015, "lon": -87.6484232 },
+    { "lat": 41.8578416, "lon": -87.6484256 },
+    { "lat": 41.8578371, "lon": -87.6486401 },
+    { "lat": 41.8578970, "lon": -87.6486376 }
+  ],
+  "tags": {
+    "addr:housenumber": "1802",
+    "addr:street": "South Peoria Street",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1025999634,
+  "bounds": {
+    "minlat": 41.8571894,
+    "minlon": -87.6487648,
+    "maxlat": 41.8572466,
+    "maxlon": -87.6486902
+  },
+  "geometry": [
+    { "lat": 41.8571894, "lon": -87.6487636 },
+    { "lat": 41.8572456, "lon": -87.6487648 },
+    { "lat": 41.8572466, "lon": -87.6486914 },
+    { "lat": 41.8571903, "lon": -87.6486902 },
+    { "lat": 41.8571894, "lon": -87.6487636 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 1025999635,
+  "bounds": {
+    "minlat": 41.8574419,
+    "minlon": -87.6478683,
+    "maxlat": 41.8574991,
+    "maxlon": -87.6477937
+  },
+  "geometry": [
+    { "lat": 41.8574419, "lon": -87.6478671 },
+    { "lat": 41.8574981, "lon": -87.6478683 },
+    { "lat": 41.8574991, "lon": -87.6477949 },
+    { "lat": 41.8574428, "lon": -87.6477937 },
+    { "lat": 41.8574419, "lon": -87.6478671 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 1025999636,
+  "bounds": {
+    "minlat": 41.8569624,
+    "minlon": -87.6502949,
+    "maxlat": 41.8570481,
+    "maxlon": -87.6502178
+  },
+  "geometry": [
+    { "lat": 41.8569624, "lon": -87.6502949 },
+    { "lat": 41.8570471, "lon": -87.6502924 },
+    { "lat": 41.8570481, "lon": -87.6502190 },
+    { "lat": 41.8569633, "lon": -87.6502178 },
+    { "lat": 41.8569624, "lon": -87.6502949 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 1033093091,
+  "bounds": {
+    "minlat": 41.8581296,
+    "minlon": -87.6487421,
+    "maxlat": 41.8598584,
+    "maxlon": -87.6476941
+  },
+  "geometry": [
+    { "lat": 41.8581296, "lon": -87.6486981 },
+    { "lat": 41.8581397, "lon": -87.6476941 },
+    { "lat": 41.8598584, "lon": -87.6477456 },
+    { "lat": 41.8598392, "lon": -87.6487421 },
+    { "lat": 41.8581296, "lon": -87.6486981 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1033093094,
+  "bounds": {
+    "minlat": 41.8567814,
+    "minlon": -87.6482353,
+    "maxlat": 41.8580257,
+    "maxlon": -87.6471325
+  },
+  "geometry": [
+    { "lat": 41.8567814, "lon": -87.6478683 },
+    { "lat": 41.8567939, "lon": -87.6471325 },
+    { "lat": 41.8568169, "lon": -87.6471328 },
+    { "lat": 41.8568291, "lon": -87.6471331 },
+    { "lat": 41.8572629, "lon": -87.6471389 },
+    { "lat": 41.8574128, "lon": -87.6471408 },
+    { "lat": 41.8575422, "lon": -87.6471455 },
+    { "lat": 41.8579658, "lon": -87.6471594 },
+    { "lat": 41.8580111, "lon": -87.6471610 },
+    { "lat": 41.8580257, "lon": -87.6471614 },
+    { "lat": 41.8580150, "lon": -87.6482353 },
+    { "lat": 41.8571915, "lon": -87.6482071 },
+    { "lat": 41.8571955, "lon": -87.6478774 },
+    { "lat": 41.8567814, "lon": -87.6478683 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1033093095,
+  "bounds": {
+    "minlat": 41.8573129,
+    "minlon": -87.6477194,
+    "maxlat": 41.8573701,
+    "maxlon": -87.6476447
+  },
+  "geometry": [
+    { "lat": 41.8573129, "lon": -87.6477181 },
+    { "lat": 41.8573691, "lon": -87.6477194 },
+    { "lat": 41.8573701, "lon": -87.6476460 },
+    { "lat": 41.8573138, "lon": -87.6476447 },
+    { "lat": 41.8573129, "lon": -87.6477181 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 1033093114,
+  "bounds": {
+    "minlat": 41.8574093,
+    "minlon": -87.6499062,
+    "maxlat": 41.8579985,
+    "maxlon": -87.6494121
+  },
+  "geometry": [
+    { "lat": 41.8579985, "lon": -87.6494188 },
+    { "lat": 41.8579924, "lon": -87.6499062 },
+    { "lat": 41.8579596, "lon": -87.6499052 },
+    { "lat": 41.8574370, "lon": -87.6498886 },
+    { "lat": 41.8574093, "lon": -87.6498877 },
+    { "lat": 41.8574629, "lon": -87.6496987 },
+    { "lat": 41.8574644, "lon": -87.6494121 },
+    { "lat": 41.8574780, "lon": -87.6494122 },
+    { "lat": 41.8577197, "lon": -87.6494148 },
+    { "lat": 41.8579789, "lon": -87.6494185 },
+    { "lat": 41.8579985, "lon": -87.6494188 }
+  ],
+  "tags": {
+    "landuse": "commercial"
+  }
+},
+{
+  "type": "way",
+  "id": 1033093115,
+  "bounds": {
+    "minlat": 41.8574644,
+    "minlon": -87.6494188,
+    "maxlat": 41.8580153,
+    "maxlon": -87.6483262
+  },
+  "geometry": [
+    { "lat": 41.8579985, "lon": -87.6494188 },
+    { "lat": 41.8580153, "lon": -87.6483529 },
+    { "lat": 41.8574751, "lon": -87.6483262 },
+    { "lat": 41.8574644, "lon": -87.6494121 },
+    { "lat": 41.8579985, "lon": -87.6494188 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1033093122,
+  "bounds": {
+    "minlat": 41.8580949,
+    "minlon": -87.6508684,
+    "maxlat": 41.8598426,
+    "maxlon": -87.6487963
+  },
+  "geometry": [
+    { "lat": 41.8598114, "lon": -87.6505731 },
+    { "lat": 41.8598426, "lon": -87.6488388 },
+    { "lat": 41.8581192, "lon": -87.6487963 },
+    { "lat": 41.8580949, "lon": -87.6508236 },
+    { "lat": 41.8594621, "lon": -87.6508684 },
+    { "lat": 41.8594626, "lon": -87.6508373 },
+    { "lat": 41.8594665, "lon": -87.6505552 },
+    { "lat": 41.8598114, "lon": -87.6505731 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1033655301,
+  "bounds": {
+    "minlat": 41.8576581,
+    "minlon": -87.6504228,
+    "maxlat": 41.8579877,
+    "maxlon": -87.6501300
+  },
+  "geometry": [
+    { "lat": 41.8579827, "lon": -87.6504228 },
+    { "lat": 41.8579877, "lon": -87.6501413 },
+    { "lat": 41.8576626, "lon": -87.6501300 },
+    { "lat": 41.8576581, "lon": -87.6504082 },
+    { "lat": 41.8579827, "lon": -87.6504228 }
+  ],
+  "tags": {
+    "landuse": "retail"
+  }
+},
+{
+  "type": "way",
+  "id": 1033655302,
+  "bounds": {
+    "minlat": 41.8573847,
+    "minlon": -87.6514947,
+    "maxlat": 41.8579902,
+    "maxlon": -87.6499792
+  },
+  "geometry": [
+    { "lat": 41.8579877, "lon": -87.6501413 },
+    { "lat": 41.8579902, "lon": -87.6500096 },
+    { "lat": 41.8574099, "lon": -87.6499792 },
+    { "lat": 41.8573847, "lon": -87.6514880 },
+    { "lat": 41.8576404, "lon": -87.6514947 },
+    { "lat": 41.8576408, "lon": -87.6514662 },
+    { "lat": 41.8576459, "lon": -87.6511547 },
+    { "lat": 41.8579759, "lon": -87.6511614 },
+    { "lat": 41.8579827, "lon": -87.6504228 },
+    { "lat": 41.8576581, "lon": -87.6504082 },
+    { "lat": 41.8576626, "lon": -87.6501300 },
+    { "lat": 41.8579877, "lon": -87.6501413 }
+  ],
+  "tags": {
+    "landuse": "residential"
+  }
+},
+{
+  "type": "way",
+  "id": 1044569972,
+  "bounds": {
+    "minlat": 41.8600208,
+    "minlon": -87.6490244,
+    "maxlat": 41.8600500,
+    "maxlon": -87.6489262
+  },
+  "geometry": [
+    { "lat": 41.8600214, "lon": -87.6490244 },
+    { "lat": 41.8600208, "lon": -87.6489262 },
+    { "lat": 41.8600488, "lon": -87.6489262 },
+    { "lat": 41.8600500, "lon": -87.6490236 },
+    { "lat": 41.8600214, "lon": -87.6490244 }
+  ],
+  "tags": {
+    "area": "yes",
+    "building": "service",
+    "building:prefabricated": "yes",
+    "colour": "silver",
+    "railway": "signal_box"
+  }
+},
+{
+  "type": "way",
+  "id": 1069141752,
+  "bounds": {
+    "minlat": 41.8579486,
+    "minlon": -87.6514864,
+    "maxlat": 41.8579698,
+    "maxlon": -87.6500180
+  },
+  "geometry": [
+    { "lat": 41.8579698, "lon": -87.6500180 },
+    { "lat": 41.8579696, "lon": -87.6500343 },
+    { "lat": 41.8579586, "lon": -87.6507921 },
+    { "lat": 41.8579489, "lon": -87.6514630 },
+    { "lat": 41.8579488, "lon": -87.6514721 },
+    { "lat": 41.8579486, "lon": -87.6514864 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1069141781,
+  "bounds": {
+    "minlat": 41.8581489,
+    "minlon": -87.6488579,
+    "maxlat": 41.8598053,
+    "maxlon": -87.6488118
+  },
+  "geometry": [
+    { "lat": 41.8581489, "lon": -87.6488118 },
+    { "lat": 41.8598053, "lon": -87.6488579 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1069141789,
+  "bounds": {
+    "minlat": 41.8581520,
+    "minlon": -87.6487258,
+    "maxlat": 41.8598064,
+    "maxlon": -87.6486835
+  },
+  "geometry": [
+    { "lat": 41.8581520, "lon": -87.6486835 },
+    { "lat": 41.8598064, "lon": -87.6487258 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1069141790,
+  "bounds": {
+    "minlat": 41.8579717,
+    "minlon": -87.6498957,
+    "maxlat": 41.8579950,
+    "maxlon": -87.6483620
+  },
+  "geometry": [
+    { "lat": 41.8579717, "lon": -87.6498957 },
+    { "lat": 41.8579789, "lon": -87.6494185 },
+    { "lat": 41.8579882, "lon": -87.6488065 },
+    { "lat": 41.8579946, "lon": -87.6483857 },
+    { "lat": 41.8579950, "lon": -87.6483620 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1069141807,
+  "bounds": {
+    "minlat": 41.8567835,
+    "minlon": -87.6481990,
+    "maxlat": 41.8580094,
+    "maxlon": -87.6481475
+  },
+  "geometry": [
+    { "lat": 41.8580094, "lon": -87.6481990 },
+    { "lat": 41.8579988, "lon": -87.6481986 },
+    { "lat": 41.8568069, "lon": -87.6481485 },
+    { "lat": 41.8567835, "lon": -87.6481475 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1096809915,
+  "bounds": {
+    "minlat": 41.8579698,
+    "minlon": -87.6500180,
+    "maxlat": 41.8579717,
+    "maxlon": -87.6498957
+  },
+  "geometry": [
+    { "lat": 41.8579698, "lon": -87.6500180 },
+    { "lat": 41.8579709, "lon": -87.6499444 },
+    { "lat": 41.8579717, "lon": -87.6498957 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "no",
+    "crossing:markings": "ladder",
+    "footway": "crossing",
+    "highway": "footway",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1096809933,
+  "bounds": {
+    "minlat": 41.8580094,
+    "minlon": -87.6482144,
+    "maxlat": 41.8581369,
+    "maxlon": -87.6481990
+  },
+  "geometry": [
+    { "lat": 41.8581369, "lon": -87.6482144 },
+    { "lat": 41.8580801, "lon": -87.6482060 },
+    { "lat": 41.8580094, "lon": -87.6481990 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "no",
+    "crossing:markings": "ladder",
+    "footway": "crossing",
+    "highway": "footway",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1096809934,
+  "bounds": {
+    "minlat": 41.8579950,
+    "minlon": -87.6483620,
+    "maxlat": 41.8579985,
+    "maxlon": -87.6482192
+  },
+  "geometry": [
+    { "lat": 41.8579950, "lon": -87.6483620 },
+    { "lat": 41.8579970, "lon": -87.6482814 },
+    { "lat": 41.8579985, "lon": -87.6482192 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "no",
+    "crossing:markings": "ladder",
+    "footway": "crossing",
+    "highway": "footway",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1096809935,
+  "bounds": {
+    "minlat": 41.8580074,
+    "minlon": -87.6483861,
+    "maxlat": 41.8581401,
+    "maxlon": -87.6483848
+  },
+  "geometry": [
+    { "lat": 41.8580074, "lon": -87.6483861 },
+    { "lat": 41.8580774, "lon": -87.6483848 },
+    { "lat": 41.8581401, "lon": -87.6483861 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "no",
+    "crossing:markings": "ladder",
+    "footway": "crossing",
+    "highway": "footway",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1096809936,
+  "bounds": {
+    "minlat": 41.8581490,
+    "minlon": -87.6488045,
+    "maxlat": 41.8581519,
+    "maxlon": -87.6487022
+  },
+  "geometry": [
+    { "lat": 41.8581519, "lon": -87.6487022 },
+    { "lat": 41.8581508, "lon": -87.6487390 },
+    { "lat": 41.8581490, "lon": -87.6488045 }
+  ],
+  "tags": {
+    "crossing": "uncontrolled",
+    "crossing:island": "no",
+    "crossing:markings": "ladder",
+    "footway": "crossing",
+    "highway": "footway",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1096809938,
+  "bounds": {
+    "minlat": 41.8579985,
+    "minlon": -87.6482192,
+    "maxlat": 41.8580157,
+    "maxlon": -87.6467636
+  },
+  "geometry": [
+    { "lat": 41.8579985, "lon": -87.6482192 },
+    { "lat": 41.8579988, "lon": -87.6481986 },
+    { "lat": 41.8580040, "lon": -87.6477644 },
+    { "lat": 41.8580059, "lon": -87.6476037 },
+    { "lat": 41.8580069, "lon": -87.6475209 },
+    { "lat": 41.8580111, "lon": -87.6471610 },
+    { "lat": 41.8580123, "lon": -87.6470567 },
+    { "lat": 41.8580157, "lon": -87.6467636 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1125781939,
+  "bounds": {
+    "minlat": 41.8570763,
+    "minlon": -87.6499469,
+    "maxlat": 41.8580536,
+    "maxlon": -87.6499184
+  },
+  "geometry": [
+    { "lat": 41.8580536, "lon": -87.6499469 },
+    { "lat": 41.8579709, "lon": -87.6499444 },
+    { "lat": 41.8576657, "lon": -87.6499356 },
+    { "lat": 41.8574280, "lon": -87.6499282 },
+    { "lat": 41.8573683, "lon": -87.6499269 },
+    { "lat": 41.8573232, "lon": -87.6499256 },
+    { "lat": 41.8570763, "lon": -87.6499184 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "name": "South Sangamon Street",
+    "tiger:cfcc": "A41",
+    "tiger:county": "Cook, IL",
+    "tiger:name_base": "Sangamon",
+    "tiger:name_direction_prefix": "S",
+    "tiger:name_type": "St",
+    "tiger:reviewed": "no"
+  }
+},
+{
+  "type": "way",
+  "id": 1156187484,
+  "bounds": {
+    "minlat": 41.8575882,
+    "minlon": -87.6478816,
+    "maxlat": 41.8576454,
+    "maxlon": -87.6478070
+  },
+  "geometry": [
+    { "lat": 41.8575882, "lon": -87.6478804 },
+    { "lat": 41.8576444, "lon": -87.6478816 },
+    { "lat": 41.8576454, "lon": -87.6478082 },
+    { "lat": 41.8575891, "lon": -87.6478070 },
+    { "lat": 41.8575882, "lon": -87.6478804 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "378328"
+  }
+},
+{
+  "type": "way",
+  "id": 1156187485,
+  "bounds": {
+    "minlat": 41.8585327,
+    "minlon": -87.6507786,
+    "maxlat": 41.8586615,
+    "maxlon": -87.6505032
+  },
+  "geometry": [
+    { "lat": 41.8585327, "lon": -87.6507766 },
+    { "lat": 41.8585378, "lon": -87.6505032 },
+    { "lat": 41.8586615, "lon": -87.6505061 },
+    { "lat": 41.8586557, "lon": -87.6507786 },
+    { "lat": 41.8585327, "lon": -87.6507766 }
+  ],
+  "tags": {
+    "addr:housenumber": "1713-1717",
+    "addr:street": "South Morgan Street",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1164799191,
+  "bounds": {
+    "minlat": 41.8585399,
+    "minlon": -87.6504447,
+    "maxlat": 41.8586630,
+    "maxlon": -87.6503708
+  },
+  "geometry": [
+    { "lat": 41.8585399, "lon": -87.6504411 },
+    { "lat": 41.8585399, "lon": -87.6503708 },
+    { "lat": 41.8586630, "lon": -87.6503720 },
+    { "lat": 41.8586630, "lon": -87.6504447 },
+    { "lat": 41.8585399, "lon": -87.6504411 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1213157510,
+  "bounds": {
+    "minlat": 41.8595874,
+    "minlon": -87.6513583,
+    "maxlat": 41.8597258,
+    "maxlon": -87.6511601
+  },
+  "geometry": [
+    { "lat": 41.8597244, "lon": -87.6513583 },
+    { "lat": 41.8597258, "lon": -87.6511622 },
+    { "lat": 41.8595879, "lon": -87.6511601 },
+    { "lat": 41.8595874, "lon": -87.6513550 },
+    { "lat": 41.8597244, "lon": -87.6513583 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "1003",
+    "addr:postcode": "60608",
+    "addr:state": "IL",
+    "addr:street": "West 16th Street",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1263884149,
+  "bounds": {
+    "minlat": 41.8581183,
+    "minlon": -87.6508199,
+    "maxlat": 41.8581490,
+    "maxlon": -87.6488045
+  },
+  "geometry": [
+    { "lat": 41.8581183, "lon": -87.6508199 },
+    { "lat": 41.8581187, "lon": -87.6507909 },
+    { "lat": 41.8581270, "lon": -87.6501960 },
+    { "lat": 41.8581489, "lon": -87.6488118 },
+    { "lat": 41.8581490, "lon": -87.6488045 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1271289701,
+  "bounds": {
+    "minlat": 41.8574363,
+    "minlon": -87.6499052,
+    "maxlat": 41.8579640,
+    "maxlon": -87.6497157
+  },
+  "geometry": [
+    { "lat": 41.8574796, "lon": -87.6497157 },
+    { "lat": 41.8574363, "lon": -87.6498628 },
+    { "lat": 41.8574370, "lon": -87.6498886 },
+    { "lat": 41.8579596, "lon": -87.6499052 },
+    { "lat": 41.8579640, "lon": -87.6497255 },
+    { "lat": 41.8574796, "lon": -87.6497157 }
+  ],
+  "tags": {
+    "landuse": "grass"
+  }
+},
+{
+  "type": "way",
+  "id": 1445864128,
+  "bounds": {
+    "minlat": 41.8574140,
+    "minlon": -87.6500343,
+    "maxlat": 41.8579696,
+    "maxlon": -87.6500217
+  },
+  "geometry": [
+    { "lat": 41.8574140, "lon": -87.6500217 },
+    { "lat": 41.8574172, "lon": -87.6500217 },
+    { "lat": 41.8574286, "lon": -87.6500220 },
+    { "lat": 41.8576643, "lon": -87.6500274 },
+    { "lat": 41.8579696, "lon": -87.6500343 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1445864130,
+  "bounds": {
+    "minlat": 41.8574826,
+    "minlon": -87.6483861,
+    "maxlat": 41.8580074,
+    "maxlon": -87.6483708
+  },
+  "geometry": [
+    { "lat": 41.8574826, "lon": -87.6483708 },
+    { "lat": 41.8574892, "lon": -87.6483710 },
+    { "lat": 41.8579946, "lon": -87.6483857 },
+    { "lat": 41.8580074, "lon": -87.6483861 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1445864140,
+  "bounds": {
+    "minlat": 41.8581519,
+    "minlon": -87.6487022,
+    "maxlat": 41.8581657,
+    "maxlon": -87.6477020
+  },
+  "geometry": [
+    { "lat": 41.8581657, "lon": -87.6477020 },
+    { "lat": 41.8581653, "lon": -87.6477276 },
+    { "lat": 41.8581571, "lon": -87.6482161 },
+    { "lat": 41.8581540, "lon": -87.6483856 },
+    { "lat": 41.8581520, "lon": -87.6486835 },
+    { "lat": 41.8581519, "lon": -87.6487022 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1445864142,
+  "bounds": {
+    "minlat": 41.8581401,
+    "minlon": -87.6483861,
+    "maxlat": 41.8581540,
+    "maxlon": -87.6483856
+  },
+  "geometry": [
+    { "lat": 41.8581401, "lon": -87.6483861 },
+    { "lat": 41.8581540, "lon": -87.6483856 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1445864143,
+  "bounds": {
+    "minlat": 41.8581369,
+    "minlon": -87.6482161,
+    "maxlat": 41.8581571,
+    "maxlon": -87.6482144
+  },
+  "geometry": [
+    { "lat": 41.8581369, "lon": -87.6482144 },
+    { "lat": 41.8581571, "lon": -87.6482161 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1453591556,
+  "bounds": {
+    "minlat": 41.8571785,
+    "minlon": -87.6476770,
+    "maxlat": 41.8572362,
+    "maxlon": -87.6475887
+  },
+  "geometry": [
+    { "lat": 41.8572336, "lon": -87.6476770 },
+    { "lat": 41.8572362, "lon": -87.6475917 },
+    { "lat": 41.8571811, "lon": -87.6475887 },
+    { "lat": 41.8571785, "lon": -87.6476740 },
+    { "lat": 41.8572336, "lon": -87.6476770 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 1547616180,
+  "bounds": {
+    "minlat": 41.8583684,
+    "minlon": -87.6506125,
+    "maxlat": 41.8584243,
+    "maxlon": -87.6505433
+  },
+  "geometry": [
+    { "lat": 41.8583684, "lon": -87.6506094 },
+    { "lat": 41.8584233, "lon": -87.6506125 },
+    { "lat": 41.8584243, "lon": -87.6505464 },
+    { "lat": 41.8583708, "lon": -87.6505433 },
+    { "lat": 41.8583684, "lon": -87.6506094 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+}
+
+  ]
+}
+
