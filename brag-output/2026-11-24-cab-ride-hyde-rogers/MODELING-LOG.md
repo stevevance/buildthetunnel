@@ -10,6 +10,81 @@ A split model has a row per job. "Peak context" is what a tier's token cap means
 | Date | Run | Model, effort | Minutes | Tool calls | Peak context | Cost | Result |
 |---|---|---|---|---|---|---|---|
 
+## Library scan, 2026-12-21
+
+Every model through `model-views.mjs --check`, with no tier: 102 scanned, 54 pass, 46 flicker. Nothing was fixed (Steven: list only).
+The other two aren't defects: `rle-kit` is parts, not a model, and `kiss-train` imports a three.js file on purpose (its flicker
+wasn't checked; it's too big for the linter). The areas are for ranking, not measurements: the 8 biggest pairs per model, as
+seen from one direction each. Scanned with each builder's default options, so a part the Development Map turns off may count.
+Looked at by eye and real: `museum-park`, `mccormick-square`, `roosevelt-collection`, `old-post-office`.
+
+| Model | Flicker shown, m² | Pairs | On the Development Map | Worst place (x, y, z) |
+|---|---|---|---|---|
+| `museum-park` | 3490.2 | 21 | yes | 59, 20.5, 118.73 |
+| `mccormick-square` | 702.2 | 8 | yes | 131.5, 2, 37.57 |
+| `rle-michigan` | 266.8 | 34 | yes | 27.41, -0.04, -28.82 |
+| `howard-clark` | 115.4 | 4 |  | 28.14, 5, 155.34 |
+| `crosstowner-train` | 93.6 | 46 |  | -0.13, 3.918, 2.55 |
+| `rle-111th` | 69.0 | 36 | yes | 8.25, 11.08, -136.94 |
+| `north-ave-yard` | 64.3 | 13 | yes | -3415.93, 4.338, -4890.92 |
+| `roosevelt-collection` | 63.6 | 4 | yes | 57, 18.6, 96.33 |
+| `rle-103rd` | 63.4 | 27 | yes | -0.07, 11.645, 30.91 |
+| `rle-130th` | 38.1 | 20 | yes | -61.3, 2.848, -141.14 |
+| `target-clark` | 21.7 | 2 | yes | 36.31, 3.683, -101.24 |
+| `roosevelt-road-bridge` | 18.7 | 5 | yes | 261.9, 7.6, -21.71 |
+| `chicago-halsted-area` | 17.4 | 15 | yes | -160.25, 1.9, -56.66 |
+| `old-post-office` | 14.9 | 3 | yes | 54.8, 25.367, 61.7 |
+| `amtrak-cardinal` | 12.1 | 10 |  | -13.6, 2.333, 1.52 |
+| `clybourn-station-house` | 11.7 | 4 | yes | 9.89, 6.017, -26.21 |
+| `roosevelt-yards` | 11.0 | 8 | yes | 23.42, 2.783, 151.37 |
+| `willis-tower` | 10.8 | 4 | yes | -34.42, 4.451, 27.68 |
+| `union-station-chicago` | 10.0 | 2 | yes | -17.22, 17.4, -18.83 |
+| `south-portal` | 8.7 | 3 | yes | -17.08, -0.564, -59.78 |
+| `ogilvie-embankment` | 7.9 | 1 | yes | -20.3, 4.44, 25.8 |
+| `fire-stadium-78` | 7.7 | 4 | yes | -22.67, 2.367, -10.1 |
+| `st-charles-air-line` | 6.9 | 4 | yes | 580.37, 6.33, -7.99 |
+| `mccormick-place` | 6.8 | 3 | yes | -480.5, 32.4, 172 |
+| `river-city` | 6.5 | 1 | yes | -38.27, -1.843, 23.6 |
+| `ballys-resort` | 5.9 | 23 | yes | -2159.83, 2.533, -3531.1 |
+| `station-63rd` | 5.2 | 1 | yes | 9.7, 5.4, -14.48 |
+| `division-orleans` | 4.6 | 5 |  | -0.77, 17.62, -45.78 |
+| `howard-clark-area` | 4.1 | 3 | yes | 248.7, 6.367, 192.57 |
+| `soldier-field` | 3.8 | 3 | yes | -99.2, 4.5, -5.92 |
+| `foundry-park` | 3.8 | 1 | yes | 49.35, 20.25, -100.69 |
+| `chicago-halsted-station` | 2.4 | 5 | yes | -15.83, 0.8, -43.24 |
+| `lake-park-4160` | 2.1 | 2 | yes | 7.03, 2.5, -2.64 |
+| `griffin-msi` | 1.8 | 1 | yes | 8.33, 10.4, -48.5 |
+| `fifth-third-arena` | 1.6 | 1 | yes | 110.97, 6.867, 17.69 |
+| `chicago-blue-entrance` | 1.5 | 4 | yes | -1.94, 3.333, 0.22 |
+| `woodlawn-central` | 1.4 | 1 | yes | 79.05, 48.768, -90.95 |
+| `rock-island-connection` | 1.3 | 2 | yes | -136.04, 4.544, 135.39 |
+| `hobson-school-playscape` | 1.1 | 3 |  | -0.65, 0.809, -8.15 |
+| `damen-green-line` | 0.7 | 1 | yes | 12.89, 6.283, 19.55 |
+| `hub32-kedzie` | 0.6 | 2 | yes | 31.87, 9.567, 9.15 |
+| `north-portal` | 0.6 | 1 | yes | 50.64, 0.742, 62.5 |
+| `chicago-halsted-viaducts` | 0.5 | 1 | yes | 7.79, 13.725, 3.86 |
+| `obama-center` | 0.4 | 1 | yes | 2.16, 3.4, 122.18 |
+| `forest-hill-flyover` | 0.3 | 1 | yes | -2.51, 1.716, -651.82 |
+| `lake-shore-drive-bridge` | 0.3 | 1 | yes | 16.58, 5.8, -18.96 |
+
+Worth a look:
+
+- `auburn-park`: reaches 44.5 m past its bbox
+- `chicago-halsted-area`: 94 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+- `division-orleans-area`: 1026 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+- `division-orleans`: 70 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+- `hobson-school-playscape`: reaches 5.4 m past its bbox
+- `hobson-school-playscape`: stair-stepped ground edges (27 steps, first near x -58, z -116)
+- `maggie-daley-park`: 79 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+- `millennium-park`: stair-stepped ground edges (109 steps, first near x -84.5, z -191)
+- `north-ave-yard`: 69 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+- `ohare-global-terminal`: 244 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+- `project-1901`: reaches 5.1 m past its bbox
+- `roosevelt-yards`: 191 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+- `roosevelt-yards`: reaches 41.1 m past its bbox
+- `shedd-aquarium`: reaches 20.2 m past its bbox
+- `woodlawn-central`: 55 pieces with nothing holding them up (may be right: overhead wires, or parts whose support is left out)
+
 ## Before 2026-12-21 (Opus 5.5)
 
 Context tokens and wall time per run, as the runs reported them. "Rule" is the cap the brief gave.
