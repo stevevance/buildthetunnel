@@ -1,0 +1,4 @@
+{"note":"Metres above the ground at 179.3 m NAVD88. All assumed: estimated from the massing views on p. 9; no elevation was available. [low, use, high]",
+"perimeter_fence":[2.4,2.7,3.0],"deck_top_north_west_corners":[5.0,5.8,6.8],"deck_top_southeast_northeast_blocks":[4.5,5.2,6.2],"west_deck_top":[5.5,6.5,7.5],
+"stand_front_row":[0.8,1.2,1.6],"east_stand_back_row":[6.0,7.2,8.5],"hospitality_eave":[11.5,13.0,14.5],"hospitality_ridge":[13.5,15.0,17.0],"stair_towers":[9.5,11.0,12.5],
+"video_board_bottom":[4.0,6.5,7.5],"video_board_top":[16.0,18.5,23.0],"deck_canopies_above_deck":[2.5,3.0,3.5],"broadcast_tent":[4.0,5.0,6.0],"trailers_containers":[2.6,2.9,4.0],"kiosk_tents":[2.8,3.5,4.0]}

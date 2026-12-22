@@ -1,0 +1,35 @@
+{
+  "source": "private/cpc-2026-12-17-presentation.pdf page 12, building section (draft of 2026-12-10)",
+  "labelled": {
+    "three_tiered_structure_top_m": 15.7,
+    "three_tiered_structure_note": "drawing says 51'-5 1/2\" (15.7 m), the page's text 51'-1 1/2\" (15.6 m)",
+    "spectator_stands_m": [
+      4.9,
+      8.0
+    ],
+    "perimeter_fence_m": 2.4
+  },
+  "read_off_drawing_m": {
+    "ridge_px": 15.3,
+    "eave": 12.8,
+    "video_board_top": 19.1,
+    "video_board_bottom": 8.6,
+    "east_stand_top": 8.3,
+    "glass_boxes_top": 8.3,
+    "deck_north_stand": 5.4,
+    "west_stand_top_deck": 4.9,
+    "east_lower_walkway": 4.8,
+    "north_stand_front": 2.1,
+    "tents_low": 2.7
+  },
+  "tolerance_m": 0.3,
+  "also_shown": [
+    "East stand: lower rake of about 14 rows, a walkway, then a short steeper upper rake of about 6 rows with a rail; its back wall is vertical and closed to the ground, with no overhang",
+    "West stand: about 11 rows up to the deck in front of the three-tiered structure",
+    "Three glazed boxes with thin flat roofs on the north stand deck, the middle one widest, with a door",
+    "Two low openings in the north stand front",
+    "A video board seen behind the west deck, on posts"
+  ],
+  "lighting": "page 15 says \"Pending submission from applicant\": no light poles are shown",
+  "supersedes": "heights-assumed.json where they differ"
+}
