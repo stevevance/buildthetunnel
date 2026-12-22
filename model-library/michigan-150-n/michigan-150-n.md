@@ -6,7 +6,7 @@ for Chicago Cityscape's Development Map. The research, with every measurement, i
 - Module: `michigan-150-n.js`. Builder `buildMichigan150N({ THREE, origin })`; also `MICHIGAN_150_N_CENTRE`, `MICHIGAN_150_N_BBOX`,
   `michigan150NSite(origin)` and `michigan150NBuildingFootprints(origin)`.
 - Replaces OpenStreetMap ways 210671717, 284816227, 284816228 and 284816229.
-- y = 0 is 181.24 m NAVD88 (Randolph's sidewalk). 27,258 triangles, 15 materials.
+- y = 0 is 181.24 m NAVD88 (Randolph's sidewalk). 27,649 triangles, 16 materials.
 
 ## How the shape is made
 
@@ -29,19 +29,31 @@ points. OpenStreetMap's diagonal has a kink of about 0.5 m, which is straightene
 **Floor count.** The southeast notch's face has 29 window bands on the 2015 photo and 29 in the model. Projected into that photo, the model's rows
 land within 3 pixels of the photo's on a 1,000-pixel-tall copy (a floor is about 19), and within 5 for the 17 rows checked down Randolph's west corner. Counting the lobby
 as floor 1, the band under Randolph's west corner is floor 39, which matches the 39 tenant floors; two more bands fit under the flat
-roof, which matches CTBUH's 41. A third band (row 39) at 148.6 m on the west, north and northwest faces is assumed.
+roof, which matches CTBUH's 41. A third glass band (row 39, 148.6 m) shows
+on the north and west faces in the 2026 aerials.
 
 `n150-west-side-2020.jpg` is misnamed: it looks up at the building's southeast corner, not its west side.
 
+## Checked against the 2026 aerial views
+
+Nearmap's angled views of 2026-03-09, looking south and looking east, were looked at only; nothing was copied from them. Heights here are
+counted in window rows, good to about half a meter.
+
+- Already right: the bands on the north, west and northwest faces and how the roof cuts them, glass up to row 39, the white margin at the north
+  face's west end, the slot, the glass sides of the notch.
+- Corrected: only three open bands (rows 41 to 43) on the north and west walls above the flat roof, with white braces behind them, plain panel at row 40
+  and above row 43 (there were more open bands, running to the tip); the northwest face's parapet is 154 m, not 151; its windows
+  meet the west face's at the corner; the slot's northeast side has pale frames.
+- Randolph's sidewalk and the corner are tan now, as in the 2022 photo, with red granite in the notch and a few slabs round the sharp corner.
+
 ## Assumed
 
-- The west, north and northwest faces: no photo shows them. They repeat the bands of the faces that are photographed.
-- The walls above the flat roof on the west and north: white strips with open bands between them, so sky shows through the open panes, as it does
-  in the photos. The real frame behind the slopes is not known.
+- The exact shape of the braces, and the flat roof's surface and units: the aerials barely show the roof.
+- The north and west walls' lowest floors, which other buildings hide.
 - Which exact panes are open, the struts in them, and the openings in the slot's glass sides.
 - Randolph's arcade (its height, depth, columns), column spacing on Michigan, doors, and the service doors on Garland Court.
-- Curbs away from the Randolph crossing (OpenStreetMap has the curb only there); slab sizes; granite carried over the whole of both sidewalks. The
-  2022 photo shows red granite in the notch and tan paving on Randolph.
+- Curbs away from the Randolph crossing (OpenStreetMap has the curb only there); slab sizes; red granite on Michigan's sidewalk north of the
+  corner, which no photo shows; tan paving under Randolph's arcade.
 - Six street trees and four twin-globe lamps: the photos show a lamp on Randolph, but no tree clearly at this building.
 - The roof units in the slot, roof stains, rain streaks, and the tones of single panes.
 - The clouds and sky in the glass are painted, because the map removes real shine.
@@ -60,7 +72,8 @@ Left out: signs and names, the window-washing rig in the 2020 photo, the rods at
 | n150-corner-ground-2022.jpg, Chris Rycroft, Wikimedia Commons, 2022 | CC BY 2.0 | Lobby, sharp corner, paving |
 | n150-from-south-michigan.jpg, Tony Hisgett, Wikimedia Commons, 2014 | CC BY 2.0 | Colors, outline |
 
-The photos and their links are in `../millennium-park-towers/refs/`. No Nearmap picture of this tower was there during the build. The Cook
+The photos and their links are in `../millennium-park-towers/refs/`. The Nearmap views (approved by the user for this
+task, look only) stay in that folder's `private/`. The Cook
 County orthophoto server failed its certificate check, so it wasn't used.
 
 `refs/` holds the scripts that found each photo's camera (`camera-from-photo.mjs`), re-aimed the photos for `--ref` (`reaim-photos.py`) and

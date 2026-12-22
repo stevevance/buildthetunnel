@@ -15,9 +15,10 @@
  *   - 29 window bands on the southeast notch, and the rows at Randolph's west corner: counted on the 2015 photo; the model's
  *     rows land within a quarter of a floor of the photo's
  *   - roof grid, openings near both tips: read off the 2020 photo from the southeast
- * Assumed: the west, north and northwest faces, everything behind the slopes, trees, lamps, curb lines away from the corner,
+ *   - west, north and northwest faces, their open bands and the slot: checked against 2026 aerial views from north and west
+ * Assumed: the ground floor's west and north sides, the frame behind the slopes, trees, lamps, curb lines away from the corner,
  * roof units, aging. The whole list, and every source, is in michigan-150-n.md.
- * About 27,000 triangles and 15 materials.
+ * About 27,000 triangles and 16 materials.
  */
 export const MICHIGAN_150_N_CENTRE = [-87.624972, 41.884826];
 const KZ = 111070, kx = (lat) => 111320 * Math.cos((lat * Math.PI) / 180);
@@ -44,7 +45,7 @@ const M = cross(NT, F, W, G), S1 = [-10.03, W[1] + ((-10.03 - W[0]) * F[1]) / F[
 const BC = cross(NT, F, C, FACE);                                         // the northeast half's slip edge, carried on to the notch's face
 
 // ---------- heights ----------
-const TOP = 177.4, FLAT = 150, PARAPET = 151;
+const TOP = 177.4, FLAT = 150, PARAPET = 154;
 const plane = (p, q, r) => {                                              // the plane through three [x, z, height] points
   const [ax, az, ah] = p, d = (q[0] - ax) * (r[1] - az) - (r[0] - ax) * (q[1] - az);
   const a = ((q[2] - ah) * (r[1] - az) - (r[2] - ah) * (q[1] - az)) / d, b = ((q[0] - ax) * (r[2] - ah) - (r[0] - ax) * (q[2] - ah)) / d;
@@ -100,13 +101,13 @@ function panelTexture(THREE) {
   g.fillStyle = "rgba(110,112,112,0.32)"; for (let i = 0; i < 4; i++) g.fillRect(0, (i * S) / 4, S, 2);
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
-// Reddish granite: big slabs in a few close tones, pale joints. One tile is 6 m.
-function graniteTexture(THREE) {
+// Paving: big slabs in a few close tones. One tile is 6 m.
+function slabTexture(THREE, tones, joint) {
   const S = 512, N = 4, c = document.createElement("canvas"); c.width = c.height = S;
-  const g = c.getContext("2d"), q = S / N, tones = ["#806255", "#79594d", "#8a6d5f", "#725347", "#93796a"];
+  const g = c.getContext("2d"), q = S / N;
   for (let i = 0; i < N; i++) for (let j = 0; j < N; j++) { g.fillStyle = tones[Math.floor(rnd(i, j, 9) * 5)]; g.fillRect(i * q, j * q, q, q); }
   for (let i = 0; i < 2600; i++) { g.fillStyle = rnd(i, 7) < 0.5 ? "rgba(40,26,20,0.16)" : "rgba(225,200,180,0.14)"; g.fillRect(rnd(i, 8) * S, rnd(i, 9) * S, 2, 2); }
-  g.fillStyle = "#b9a390"; for (let i = 0; i < N; i++) { g.fillRect(i * q, 0, 3, S); g.fillRect(0, i * q, S, 3); }
+  g.fillStyle = joint; for (let i = 0; i < N; i++) { g.fillRect(i * q, 0, 3, S); g.fillRect(0, i * q, S, 3); }
   const t = new THREE.CanvasTexture(c); t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t;
 }
 // The flat roof: grey, stained where water stands
@@ -124,7 +125,7 @@ export function buildMichigan150N({ THREE, origin = MICHIGAN_150_N_CENTRE } = {}
   const bags = {}, mats = {}, col = (h) => new THREE.Color(h), WHITE = col(0xffffff);
   const mat = (name, color, o = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: 0.88, metalness: 0, vertexColors: true, ...o }); m.name = `m150-${name}`; mats[name] = m; bags[name] = { p: [], n: [], t: [], c: [] }; };
   mat("panel", 0xe9ebe8, { map: panelTexture(THREE) }); mat("glass", 0xffffff, { roughness: 0.8 }); mat("mullion", 0x4c5763); mat("grid", 0x6c7c95);
-  mat("steel", 0x515a66); mat("trim", 0xdfe2e1); mat("gutter", 0x747d88); mat("roof", 0xffffff, { map: roofTexture(THREE) }); mat("granite", 0xffffff, { map: graniteTexture(THREE) });
+  mat("steel", 0x515a66); mat("trim", 0xdfe2e1); mat("gutter", 0x747d88); mat("roof", 0xffffff, { map: roofTexture(THREE) }); mat("granite", 0xffffff, { map: slabTexture(THREE, ["#806255", "#79594d", "#8a6d5f", "#725347", "#93796a"], "#b9a390") }); mat("tan", 0xffffff, { map: slabTexture(THREE, ["#b3a083", "#aa9779", "#b9a78c", "#a69478", "#b0a08a"], "#8b7c67") });
   mat("walk", 0xb8ae9d); mat("soil", 0x55493b); mat("lamp", 0x39423f); mat("globe", 0xf2ecda); mat("bark", 0x65574a); mat("leaf", 0xffffff);
 
   // ---------- geometry helpers: every triangle goes in its material's bag ----------
@@ -165,18 +166,21 @@ export function buildMichigan150N({ THREE, origin = MICHIGAN_150_N_CENTRE } = {}
   /*
    * A banded wall. top(s) is its sloped or level edge, `off` the white strip under it, sl and sr the white margins at its ends.
    * White panels lie on the face; window glass sits 10 cm in, in front of one dark sheet that shows between panes as mullions.
-   * From band `open` up there's no glass and no sheet: those bands are open, like the roof behind them.
+   * tip: the wall rises past the flat roof. Its glass stops at row 39, row 40 is plain panel, rows 41 to 43 are open bands with
+   * white braces behind them, and the tip above is plain panel (2026 aerial views).
    */
-  const banded = (w, y0, top, { off = RAKE, sl = 0.07, sr = 0.07, k0 = 0, k1 = 38, open = 99 } = {}) => {
+  const banded = (w, y0, top, { off = RAKE, sl = 0.07, sr = 0.07, k0 = 0, k1 = 38, tip = false } = {}) => {
     const under = (o) => ([s, y]) => top(s) - o - y, whole = (a, b) => clip(rect(0, w.L, a, b), under(0)), hi = Math.max(top(0), top(w.L));
     const lit = (k) => { const v = 0.965 + 0.035 * rnd(w.id, k, 6); return new THREE.Color(v, v, v * 0.995); };
-    const sheetTop = BAND0 + open * PITCH - HALF - 0.5;
+    const open = tip ? 41 : 99, sheetTop = tip ? BAND0 + 40 * PITCH : 999, L0 = sl;
     onWall("mullion", w, clip(rect(0.1, w.L - 0.1, y0 + 0.05, Math.min(hi, sheetTop)), under(0.3)), -0.15);
     const n = Math.max(1, Math.round((w.L - sl - sr) / MOD)), W0 = (w.L - sl - sr) / n;
     let y = y0;
     for (let k = k0; ; k++) {
-      const a = BAND0 + k * PITCH - HALF, b = a + 2 * HALF, last = (k > k1 && k < open) || a > hi - 0.3;
-      if (last && !(k <= 46 && open < 99 && a < hi - 0.3)) { onWall("panel", w, whole(y, hi), 0, lit(k)); break; }
+      const a = BAND0 + k * PITCH - HALF, b = a + 2 * HALF;
+      if (a > hi - 0.3 || k > (tip ? 43 : k1)) { onWall("panel", w, whole(y, hi), 0, lit(k)); break; }
+      if (tip && k === 40) continue;
+      sl = k >= open ? Math.max(L0, 1.5) : L0;
       onWall("panel", w, whole(y, a), 0, lit(k)); y = b;
       const row = whole(a, b);
       if (sl > 0) onWall(sl < 0.1 ? "mullion" : "panel", w, clip(row, ([s]) => sl - s), 0, lit(k));
@@ -185,36 +189,37 @@ export function buildMichigan150N({ THREE, origin = MICHIGAN_150_N_CENTRE } = {}
       onWall("panel", w, clip(mid, (p) => -under(off)(p)), 0, lit(k));
       const hole = clip(mid, under(off));
       if (!hole.length) continue;
-      if (k >= open && Math.max(...hole.map((p) => p[0])) - Math.min(...hole.map((p) => p[0])) < 3) { onWall("panel", w, hole, 0, lit(k)); continue; }   // too small to leave open, up in the tip
       const deep = k >= open ? 0.3 : 0.12;                                // the opening's own edges, all round it
       hole.forEach((p, i) => { const q = hole[(i + 1) % hole.length]; if (Math.hypot(q[0] - p[0], q[1] - p[1]) > 0.02) poly("trim", [w.at(...p, 0), w.at(...p, -deep), w.at(...q, -deep), w.at(...q, 0)]); });
       for (let i = 0; i < n; i++) {
-        const s0 = sl + i * W0, s1 = s0 + W0;
-        if (k >= open) { if (i && i % 2 === 0 && top(s0) - off > b) box("trim", w, s0 - 0.07, s0 + 0.07, a, b, -0.28, -0.08, "td"); continue; }
+        const s0 = L0 + i * W0, s1 = s0 + W0;
+        if (k >= open) {                                                    // posts, and white braces zigzagging behind them
+          if (i % 2 || s0 < sl + 0.2 || s0 > w.L - sr - 0.2 || top(s0) - off < b) continue;
+          box("trim", w, s0 - 0.07, s0 + 0.07, a, b, -0.28, -0.08, "td");
+          const t = s0 + 2 * W0; if (t < w.L - sr && top(t) - off > b) for (const [y0, y1, m] of [[a, b, s0], [b, a, s0 + W0]]) bar("trim", w.at(m, y0, -0.7), w.at(m + W0, y1, -0.7), 0.05, 0.05, 0.05, 0.05);
+          continue;
+        }
         const g = clip(rect(s0 + 0.045, s1 - 0.045, a + 0.03, b - 0.03), under(off));
         if (g.length) onWall("glass", w, g, -0.1, g.map(([s, v]) => bandGlass(w, s, v, i, k)));
       }
     }
     // the back of the wall where it stands free above the flat roof
-    if (hi > FLAT + 4) for (let k = 38; k < 47; k++) {
-      const a = k === 38 ? FLAT - 0.2 : BAND0 + (k - 1) * PITCH + HALF, b = BAND0 + k * PITCH - HALF; if (k >= open || k === 38 || k === 39) {
-        const lo = k < open ? a : Math.max(a, FLAT - 0.2), P = clip(rect(0.3, w.L - 0.3, lo, k < open ? BAND0 + k * PITCH + HALF : b), under(0.35));
-        if (P.length) poly("steel", P.map(([s, v]) => w.at(s, v, -0.31)).reverse());
-      }
+    if (tip) for (const [a, b] of [[FLAT - 0.2, 41], [41, 42], [42, 43], [43, 60]].map(([a, b]) => [a < 60 ? BAND0 + a * PITCH + HALF : a, BAND0 + b * PITCH - HALF])) {
+      const P = clip(rect(0.3, w.L - 0.3, a, Math.min(b, hi)), under(0.35)); if (P.length) poly("steel", P.map(([s, v]) => w.at(s, v, -0.31)).reverse());
     }
   };
   /*
    * An all-glass wall: panes on a pale sheet, over the area between lo(s) and hi(s). mirror: tones alternate by floor, as the
    * notches' glass sides reflect the banded face beside them.
    */
-  const curtain = (w, s0, s1, lo, hi, { mirror = 0, gone = () => false } = {}) => {
+  const curtain = (w, s0, s1, lo, hi, { mirror = 0, gone = () => false, frame = "grid" } = {}) => {
     const n = Math.round((s1 - s0) / MOD), W0 = (s1 - s0) / n, V = PITCH / 2, y0 = Math.min(lo(s0), lo(s1)), y1 = Math.max(hi(s0), hi(s1));
     const inside = (p, e = 0) => clip(clip(p, ([s, y]) => y - lo(s) - e), ([s, y]) => hi(s) - e - y);
     for (let i = 0; i < n; i++) for (let j = Math.floor(y0 / V); j * V < y1; j++) {
       const a = s0 + i * W0, b = a + W0, c = j * V + (BAND0 - V / 2) % V, d = c + V;
       if (gone(i, (c + d) / 2)) continue;
       const cell = inside(rect(a, b, c, d)); if (!cell.length) continue;
-      onWall("grid", w, cell);
+      onWall(frame, w, cell);
       const g = inside(rect(a + 0.04, b - 0.04, c + 0.035, d - 0.035), 0.03), band = Math.abs((((c + d) / 2 - BAND0 + PITCH / 2) % PITCH + PITCH) % PITCH - PITCH / 2) < 0.6;
       const base = mix(band ? NAVY : col(0x5d6c80), NAVY, 1 - (mirror ? 0.95 : 0.12));
       if (g.length) onWall("glass", w, g, 0.03, g.map(([s, y]) => mix(mix(base, BAND[Math.floor(rnd(i, j, w.id) * 4)], 0.25), sky(s, y, w.id), 0.17)));
@@ -225,13 +230,13 @@ export function buildMichigan150N({ THREE, origin = MICHIGAN_150_N_CENTRE } = {}
   // ---------- the walls ----------
   const topOf = (w, h) => { const a = h(...w.p), b = h(...w.q); return (s) => a + ((b - a) * s) / w.L; };
   const wS = wall(SW, A, 1), wR = wall(A, B, 2), wF = wall(B, C, 3), wE = wall(C, NE, 4), wN = wall(NE, NT, 5), wQ = wall(NT, M, 6), wP = wall(M, W, 7), wW = wall(W, SW, 8);
-  const LOW = 4.85, LOBBY = 7.4, KNIFE = 7.4, OPEN = 40;                  // soffits on Randolph and Michigan; the solid length at the sharp corner
+  const LOW = 4.85, LOBBY = 7.4, KNIFE = 7.4;                  // soffits on Randolph and Michigan; the solid length at the sharp corner
   banded(wS, LOW, topOf(wS, HS), { sr: 1.5, k0: -1 });
   banded(wF, LOBBY, topOf(wF, HN), { off: 0.55, sl: 1.5 });
   banded(wE, LOBBY, topOf(wE, HN));
-  banded(wN, 0, topOf(wN, HN), { sr: 1.5, k0: -1, open: OPEN });
-  banded(wP, 0, () => PARAPET, { off: 0.6, sl: 0.6, sr: 0.6, k0: -1, k1: 39 });
-  banded(wW, 0, topOf(wW, HS), { sl: 1.5, k0: -1, open: OPEN });
+  banded(wN, 0, topOf(wN, HN), { sr: 1.5, k0: -1, tip: true });
+  banded(wP, 0, () => PARAPET, { off: 0.6, sl: 1.3, k0: -1, k1: 39 });
+  banded(wW, 0, topOf(wW, HS), { k0: -1, tip: true });
   // the notches' glass sides, then the slip between the halves and the walls of the slot
   const slip = wall(A, W, 9), edge2 = wall(NT, S2, 10), along = (w, p) => (p[0] - w.p[0]) * w.e[0] + (p[1] - w.p[1]) * w.e[1];
   const hiS = topOf(slip, HS), hiN = topOf(edge2, HN), sB = along(slip, B), s1 = along(slip, S1), sM = along(edge2, M);
@@ -242,7 +247,7 @@ export function buildMichigan150N({ THREE, origin = MICHIGAN_150_N_CENTRE } = {}
   curtain(slip, sB, s1, (s) => nAt(s) - 0.25, hiS);
   curtain(slip, s1, slip.L, () => FLAT - 0.1, hiS, { gone: (i, y) => i === Math.round((slip.L - s1) / MOD) - 2 && y > 158 && y < 171 && Math.floor(y / 1.778) % 3 > 0 });
   curtain(edge2, 0, sM, () => 0, hiN, { mirror: 1 });
-  curtain(edge2, sM, edge2.L, () => FLAT - 0.1, hiN, { gone: (i, y) => i === 0 && y > 158 && y < 167 && Math.floor(y / 1.778) % 3 > 0 });
+  curtain(edge2, sM, edge2.L, () => FLAT - 0.1, hiN, { frame: "trim", gone: (i, y) => i === 0 && y > 158 && y < 167 && Math.floor(y / 1.778) % 3 > 0 });
   const wEnd = wall(S2, S1, 11); curtain(wEnd, 0, wEnd.L, () => FLAT - 0.1, topOf(wEnd, HN));
 
   // ---------- the two sloped roofs ----------
@@ -333,13 +338,14 @@ export function buildMichigan150N({ THREE, origin = MICHIGAN_150_N_CENTRE } = {}
   // ---------- sidewalks ----------
   const paved = (m, pts, dy = 0) => { for (const [a, b] of [[-60, 4], [4, 20], [20, 60]]) { const q = clip(clip(pts, (p) => p[1] - a), (p) => b - p[1]); if (q.length) level(m, q, (x, z) => gy(x, z) + dy, 6); } };
   const CURB = 28.4, K = 0.55, CM = [[24.3, NE[1] - 0.02], [25.2, 13], [27.5, 17]];   // Randolph's curb; Michigan's, wider at the crossing
-  paved("granite", [wS.p, add(wS.p, [0, 1], CURB - K - wS.p[1]), [A[0], CURB - K], A]);
-  paved("granite", [A, [A[0], CURB - K], [25.4, CURB - K], [27.5 - K, 26.3], [27.5 - K, 17.2], [A[0], 17.2]].filter(Boolean));
+  paved("tan", [wS.p, add(wS.p, [0, 1], CURB - K - wS.p[1]), [A[0], CURB - K], A]);
+  paved("tan", [A, [A[0], CURB - K], [25.4, CURB - K], [27.5 - K, 26.3], [27.5 - K, 17.2], [A[0], 17.2]]);
+  paved("granite", [add(A, [-0.9, 0.06]), [A[0] - 0.5, A[1] + 1.5], [A[0] + 1.3, A[1] + 1.1], [A[0] + 0.5, A[1] - 0.6], add(A, [0.03, 0])], 0.02);   // a few red slabs round the sharp corner
   paved("granite", [[A[0], 17.2], [27.5 - K, 17.2], [25.2 - K, 13], [A[0], 13]]);
   paved("granite", [[A[0], 13], [25.2 - K, 13], [24.3 - K, NE[1]], [A[0], NE[1]]]);
   paved("granite", [B, A, [A[0], C[1]], C]);                                                 // the notch
   paved("granite", [C, [A[0], C[1]], [A[0], NE[1]], NE]);
-  paved("granite", [b1, B, C, c1]); paved("granite", [c1, C, eEnd, e1]); paved("granite", [xz(p0, 0), xz(p1, 0), xz(p1, -2.4), xz(p0, -2.4)]);
+  paved("granite", [b1, B, C, c1]); paved("granite", [c1, C, eEnd, e1]); paved("tan", [xz(p0, 0), xz(p1, 0), xz(p1, -2.4), xz(p0, -2.4)]);
   // pale concrete along the curb, then the curb's edge
   const outer = [[SW[0], CURB], [25.6, CURB], [27.5, 26.5], [27.5, 17], [25.2, 13], [24.3, NE[1]]], inner = [[SW[0], CURB - K], [25.4, CURB - K], [27.5 - K, 26.3], [27.5 - K, 17.2], [25.2 - K, 13], [24.3 - K, NE[1]]];
   for (let i = 0; i < 5; i++) { paved("walk", [outer[i], outer[i + 1], inner[i + 1], inner[i]]); const [a, b] = [outer[i], outer[i + 1]]; poly("walk", [[a[0], -0.05, a[1]], [b[0], -0.05, b[1]], [b[0], gy(...b), b[1]], [a[0], gy(...a), a[1]]]); }

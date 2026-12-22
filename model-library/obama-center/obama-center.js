@@ -22,10 +22,10 @@
 //   - The plaza: features and rough places from the photographs (from the tower's top and from the ground), give or take a few metres.
 //   Assumed: how deep the openings are set (0.7-1.9 m), the roof's plant boxes and hatch path, the interior behind the letters, the
 //   exact places of planters, trees, tables, benches, lamp posts, low walls, the beds west and north of the tower, the stair and
-//   bank beside the Library, the berm's slope beyond the tower (its 7 m height at the east face is on the drawings). The sunken
+//   bank beside the Library, the berm's outline and slope beyond the tower (its 7 m height at the east face is on the drawings). The sunken
 //   courtyards are left out: the glass there stops at the plaza's level. The low buildings and Home Court keep their earlier, simpler
-//   shapes (glass walls, roof slabs, planted roofs, the 2.5 m terrace, a 15 m gymnasium box and an 8 m wing).
-//   About 59,500 triangles, 22 materials. Reference images: model-library/obama-center/obama-center.md
+//   shapes (glass walls, roof slabs, the 2.5 m terrace, a 15 m gymnasium box and an 8 m wing).
+//   Their planted roofs' paths, terraces and beds follow the look of the photographs, not a survey. About 59,000 triangles, 24 materials. Reference images: model-library/obama-center/obama-center.md
 //
 //   import * as THREE from "three";
 //   import { buildObamaCenter } from "./obama-center.js";
@@ -102,18 +102,18 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
     for (let y = course; y < h; y += course) c.fillRect(0, y - 0.02, w, 0.04);   // the joints between courses
   };
   // the tiled facades: one tile covers TILE.w x TILE.h metres
-  const TILE = { stone: [4, 2.85], glass: [4, 4], concrete: [4, 4], green: [8, 8], metal: [4, 15], masonry: [4, 4], soffit: [4, 4], roof: [8, 8] };
+  const TILE = { stone: [4, 2.85], glass: [16, 4], concrete: [4, 4], metal: [4, 15], masonry: [4, 4], soffit: [4, 4], roof: [8, 8] };
   const PAINT = {
     stone: (c) => granite(c, 4, 2.85, 7.3),
-    glass: (c) => {                                                 // dark glass behind bronze mullions
-      c.fillStyle = "#3f5262"; c.fillRect(0, 0, 4, 4); c.fillStyle = "#5f7384"; c.fillRect(0, 0, 4, 0.9);
-      c.fillStyle = "#5a4a38"; for (const x of [0, 1.33, 2.67]) c.fillRect(x, 0, 0.06, 4); c.fillRect(0, 3.92, 4, 0.08);
+    glass: (c) => {                                                 // calm blue-grey glass with a soft painted sky, like the tower's, behind bronze mullions
+      const f = (x, k, p) => Math.sin(x / 16 * 2 * Math.PI * k + p);
+      for (let x = 0; x < 16; x += 0.25) for (let y = 0; y < 4; y += 0.25) {
+        const t = Math.min(1, Math.max(0, 0.42 + 0.2 * f(x, 1, y * 0.5) + 0.16 * f(x, 3, 1.7 - y * 0.8) + 0.12 * (1 - y / 4))), m = (a, b) => Math.round(a + (b - a) * t);
+        c.fillStyle = `rgb(${m(62, 118)},${m(80, 146)},${m(91, 160)})`; c.fillRect(x, y, 0.26, 0.26);
+      }
+      c.fillStyle = "#5a4a38"; for (let i = 0; i < 12; i++) c.fillRect(i * 4 / 3, 0, 0.07, 4); c.fillRect(0, 3.9, 16, 0.1); c.fillRect(0, 0.9, 16, 0.06);
     },
     concrete: (c) => { c.fillStyle = "#cfcdc6"; c.fillRect(0, 0, 4, 4); c.fillStyle = "#c3c1ba"; c.fillRect(0, 1.98, 4, 0.04); c.fillRect(1.98, 0, 0.04, 4); },
-    green: (c) => {                                                 // a planted roof or lawn, mottled
-      c.fillStyle = "#6c9a4e"; c.fillRect(0, 0, 8, 8);
-      for (let i = 0; i < 90; i++) { c.fillStyle = hash(i * 0.7) < 0.5 ? "#5f8c44" : "#7aa65a"; c.beginPath(); c.arc(8 * hash(i * 0.31), 8 * hash(i * 0.53), 0.3 + 0.5 * hash(i * 0.77), 0, 7); c.fill(); }
-    },
     metal: (c) => {                                                 // the gymnasium's ribbed panels, the full 15 m, with a clerestory band near the top
       c.fillStyle = "#b9bcbe"; c.fillRect(0, 0, 4, 15); c.fillStyle = "#9da1a4"; for (let x = 0; x < 4; x += 0.5) c.fillRect(x, 0, 0.05, 15);
       c.fillStyle = "#4b5661"; c.fillRect(0, 2.2, 4, 1.6); c.fillStyle = "#8c9ba8"; for (let x = 0.4; x < 4; x += 1.2) c.fillRect(x, 2.2, 0.06, 1.6);
@@ -432,39 +432,66 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   }
 
   /* ---- the ground round the tower ---- */
-  // the planted berm: 23 ft up the east face, falling to the park, held by a low concrete wall on each side
-  const rise = (x) => 7 * (1 - ease(Math.min(1, Math.max(0, (x - 21) / 34)))), zn = (x) => -17.4 - 0.42 * (x - 16.9), zs = () => 16.9;
+  /*
+   * The planted berm: 23 ft up the east face, falling by itself to the park's level (y = 0) on every open side, on a wavering
+   * outline, where its green pales to the Development Map's park colour and then fades out. Two walls hold it: the one east from
+   * the north entrance, which ends where the lawn outside has climbed to its top, and the one along the plaza. Neither stands
+   * higher than the ground behind it.
+   */
+  const WALLN = 33, zn = (x) => (x < 16.9 ? -16.95 : -17.4 - 0.42 * (x - 16.9)), ZS = 16.9;   // where the north wall ends; its line; the plaza wall's line
+  // how far out a place is, from 0 on top of the berm to 1 at its outline
+  const outward = (x, z) => { const dx = Math.max(0, x - 21), dz = Math.max(0, -13 - z), a = Math.atan2(-z, x - 12); return Math.hypot(dx, dz) / (33 * (1 + 0.1 * Math.sin(3 * a + 0.8) + 0.06 * Math.sin(7 * a + 2))); };
+  const hill = (x, z) => 0.04 + 7 * (1 - ease(Math.min(1, outward(x, z) / 0.88)));
+  const outside = (x, z) => 0.04 + (hill(x, z) - 0.04) * ease(Math.min(1, Math.max(0, (x - 18.5) / (WALLN - 18.5))));   // the lawn north of the wall
   {
-    const G = { p: [], uv: [], ix: [] }, at = (x, v) => { const z = zn(x) + (zs(x) - zn(x)) * v; return [x, 0.02 + rise(x) * (1 - 0.1 * Math.sin(v * Math.PI * 2.3 + x * 0.1) * Math.sin(v * Math.PI)), z]; };
-    const lawn = (NX, NZ, f) => {
-      const n = G.p.length / 3;
-      for (let i = 0; i <= NX; i++) for (let j = 0; j <= NZ; j++) { const q = f(i / NX, j / NZ); G.p.push(...q); G.uv.push(q[0] / 12, q[2] / 12); }
-      for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) { const a = n + i * (NZ + 1) + j, b = a + NZ + 1; G.ix.push(a, a + 1, b, b, a + 1, b + 1); }
+    const LAWN = new THREE.Color(0x87a262), BED = new THREE.Color(0x76855a), PARK = new THREE.Color(0xd3e5c5), solid = { p: [], n: [], c: [], uv: [] }, fade = { p: [], n: [], c: [], uv: [] };
+    const field = (NX, NZ, place, h, reach, planted) => {
+      const V = [];
+      for (let i = 0; i <= NX; i++) for (let j = 0; j <= NZ; j++) {
+        const [x, z] = place(i / NX, j / NZ), t = reach(x, z), e = 0.4, n = new THREE.Vector3(h(x - e, z) - h(x + e, z), 2 * e, h(x, z - e) - h(x, z + e)).normalize();
+        const c = LAWN.clone().lerp(BED, planted * ease(Math.min(1, Math.max(0, (27 - x) / 2)))).multiplyScalar(0.94 + 0.12 * soft(x / 6, z / 6, 21)).lerp(PARK, ease(Math.min(1, Math.max(0, (t - 0.42) / 0.44))));
+        V.push({ q: [x, h(x, z), z], n, c, a: 1 - ease(Math.min(1, Math.max(0, (t - 0.8) / 0.2))) });
+      }
+      for (let i = 0; i < NX; i++) for (let j = 0; j < NZ; j++) {
+        const a = V[i * (NZ + 1) + j], b = V[i * (NZ + 1) + j + 1], c = V[(i + 1) * (NZ + 1) + j], d = V[(i + 1) * (NZ + 1) + j + 1];
+        for (const f of [[a, b, c], [c, b, d]]) {
+          if (f.every((v) => v.a < 0.002)) continue;              // nothing to see out there
+          const G = f.some((v) => v.a < 0.999) ? fade : solid;
+          for (const v of f) { G.p.push(...v.q); G.n.push(v.n.x, v.n.y, v.n.z); G.c.push(v.c.r, v.c.g, v.c.b, ...(G === fade ? [v.a] : [])); G.uv.push(v.q[0] / 12, v.q[2] / 12); }
+        }
+      }
     };
-    lawn(20, 10, (u, v) => at(16.9 + 38.1 * u, v));
-    // on the north side the lawn climbs from the entrance's level up to the wall, and dies away toward the park
-    lawn(14, 6, (u, v) => { const x = 21 + 38 * u, z1 = zn(Math.min(x, 55)) - 0.35; return [x, 0.02 + 3.6 * ease(Math.min(1, u * 2.4)) * ease(Math.min(1, (1 - u) * 1.7)) * ease(v), z1 - 20 * (1 - v)]; });
-    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uv, 2)); g.setIndex(G.ix); g.computeVertexNormals(); buckets.grass = { geometry: g };
-    for (const [f, sgn] of [[zn, -1], [zs, 1]]) for (let i = 0; i < 12; i++) {   // the walls, a hand's width above the planting
-      const x0 = 16.9 + 38.1 * i / 12, x1 = 16.9 + 38.1 * (i + 1) / 12, z0 = f(x0), z1 = f(x1), h0 = rise(x0) + 0.4, h1 = rise(x1) + 0.4, t = sgn * 0.4;
-      four("paint", [x0, 0, z0 + t], [x1, 0, z1 + t], [x1, h1, z1 + t], [x0, h0, z0 + t], i % 2 ? 0xc3c4c1 : 0xc8c9c6); four("paint", [x0, h0, z0 + t], [x1, h1, z1 + t], [x1, h1, z1], [x0, h0, z0], 0xd6d6d2);
-      four("paint", [x0, h0 - 1.2, z0], [x1, h1 - 1.2, z1], [x1, h1, z1], [x0, h0, z0], 0xb4b6b3);
-      if (i === 11) four("paint", [x1, 0, z1 + t], [x1, 0, z1], [x1, h1, z1], [x1, h1, z1 + t], 0xc0c1be);
+    field(18, 11, (u, v) => { const x = 16.9 + 42 * u; return [x, zn(x) + (ZS - zn(x)) * v]; }, hill, outward, 1);
+    // west of the wall the lawn lies flat before the north entrance, and thins out toward the street
+    field(20, 9, (u, v) => { const x = -6 + 64.9 * u ** 0.95; return [x, zn(x) + (-56 - zn(x)) * (1 - v) ** 1.15]; }, outside, (x, z) => Math.max(outward(x, z), (9 - x + 2.5 * Math.sin(z * 0.3)) / 13), 0);
+    for (const [name, G, size] of [["grass", solid, 3], ["grass-edge", fade, 4]]) {
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(G.p, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(G.n, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(G.c, size)); g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uv, 2)); buckets[name] = { geometry: g };
     }
-    for (let j = 0; j < 14; j++) {                                 // the stone kerb between the planting by the tower and the lawn
-      const x = (v) => 25.5 + 2.2 * Math.sin(v * 2.6 + 0.4), v0 = j / 14, v1 = (j + 1) / 14, p = (v, dx, h) => { const q = at(x(v) + dx, v); return [q[0], q[1] + h, q[2]]; };
-      four("paint", p(v0, 0.45, -0.3), p(v1, 0.45, -0.3), p(v1, 0.45, 0.3), p(v0, 0.45, 0.3), 0xb9bcbc); four("paint", p(v0, 0.45, 0.3), p(v1, 0.45, 0.3), p(v1, 0, 0.35), p(v0, 0, 0.35), 0xcfd1d0); four("paint", p(v0, 0, -0.3), p(v1, 0, -0.3), p(v1, 0, 0.35), p(v0, 0, 0.35), 0xb0b3b3);
+    // the walls: a face toward the lower side and a coping level with the ground they hold, thinning to nothing at the far end
+    for (const [f, sgn, x1, low] of [[zn, -1, WALLN, (x, z) => outside(x, z) - 0.3], [() => ZS, 1, 49, () => 0]]) for (let i = 0; i < 14; i++) {
+      const at = (k) => { const x = 16.9 + (x1 - 16.9) * k / 14, z = f(x), t = 0.4 * Math.min(1, (14 - k) / 2), top = hill(x, z); return [x, z, z + sgn * t, top, Math.min(top, low(x, z + sgn * t))]; }, a = at(i), b = at(i + 1);
+      four("paint", [a[0], a[4], a[2]], [b[0], b[4], b[2]], [b[0], b[3], b[2]], [a[0], a[3], a[2]], i % 2 ? 0xc3c4c1 : 0xc8c9c6); four("paint", [a[0], a[3], a[2]], [b[0], b[3], b[2]], [b[0], b[3], b[1]], [a[0], a[3], a[1]], 0xd6d6d2);
+    }
+    for (let j = 0; j < 12; j++) {                                 // the low stone kerb between the planting by the tower and the lawn
+      const p = (v, dx, h) => { const x = 26.5 + 1.8 * Math.sin(v * 2.6 + 0.4) + dx, z = -19 + 33.5 * v; return [x, hill(x, z) + h, z]; }, v0 = j / 12, v1 = (j + 1) / 12;
+      four("paint", p(v0, 0.45, -0.3), p(v1, 0.45, -0.3), p(v1, 0.45, 0.28), p(v0, 0.45, 0.28), 0xb9bcbc); four("paint", p(v0, 0.45, 0.28), p(v1, 0.45, 0.28), p(v1, 0, 0.22), p(v0, 0, 0.22), 0xcfd1d0); four("paint", p(v0, 0, -0.3), p(v1, 0, -0.3), p(v1, 0, 0.22), p(v0, 0, 0.22), 0xb0b3b3);
     }
   }
   const trees = [], shrubs = [];                                   // [x, y, z, size]
   const scatter = (n, seed, at) => { for (let i = 0; i < n; i++) { const p = at(hash(seed + i * 0.31), hash(seed + i * 0.73), i); if (p) shrubs.push([...p, 0.5 + 0.7 * hash(seed + i * 0.53)]); } };
-  scatter(46, 3, (u, v) => { const x = 18 + 6.4 * u, z = zn(x) + 1.4 + (zs(x) - zn(x) - 2.8) * v; return [x, rise(x) * 0.95, z]; });
-  for (const [u, v, s] of [[20, -13, 0.7], [22, -2, 1.05], [21, 8, 0.6], [23.5, 13, 0.7], [23.5, -17, 0.75], [34, -14, 0.8], [40, 6, 0.85], [33, 11, 0.7]]) trees.push([u, rise(u) * 0.93, v, s]);
+  scatter(46, 3, (u, v) => { const x = 18 + 6.4 * u, z = zn(x) + 1.4 + (ZS - zn(x) - 2.8) * v; return [x, hill(x, z) - 0.1, z]; });
+  for (const [u, v, s] of [[20, -13, 0.7], [22, -2, 1.05], [21, 8, 0.6], [23.5, 13, 0.7], [23.5, -17, 0.75], [34, -13, 0.8], [38, 5, 0.85], [32, 11, 0.7]]) trees.push([u, hill(u, v) - 0.1, v, s]);
   // planting beds on the west and north sides, behind low stone walls
   const bed = (x0, x1, z0, z1, h = 0.55) => { block("paint", x0, x1, 0, h, z0, z1, 0xc3c5c4); four("mulch", [x0 + 0.35, h + 0.03, z1 - 0.35], [x1 - 0.35, h + 0.03, z1 - 0.35], [x1 - 0.35, h + 0.03, z0 + 0.35], [x0 + 0.35, h + 0.03, z0 + 0.35], UP, [[x0 / 4, z1 / 4], [x1 / 4, z1 / 4], [x1 / 4, z0 / 4], [x0 / 4, z0 / 4]]);
     scatter(Math.round((x1 - x0) * (z1 - z0) / 4.2), x0 + z0, (u, v) => [x0 + 0.9 + (x1 - x0 - 1.8) * u, h, z0 + 0.9 + (z1 - z0 - 1.8) * v]); };
   bed(-32, -27.6, -17, 13.5); bed(-23.2, -18.6, -4.4, 10.5); bed(-16, -1.5, -23.4, -18.6);
   trees.push([-29.8, 0.5, -13, 0.75], [-29.6, 0.5, -3, 0.65], [-30, 0.5, 7.5, 0.8], [-20.8, 0.5, 1.5, 0.6], [-21, 0.5, 8, 0.7], [-12.5, 0.5, -21, 0.7], [-5, 0.5, -21, 0.8]);
+
+  // low stone-edged beds and shrubs on the low buildings' planted roofs (the roofs themselves are further down)
+  for (const [y, list] of [[7.33, [[28, 41, 58.4, 60.6], [15, 17.4, 62, 76], [36, 39.5, 80, 90], [30, 38, 33, 35.4]]], [11.63, [[-6, 1, 115.4, 118.4], [15, 24, 115, 118]]], [2.53, [[20, 23, 126, 134], [-1.4, 1, 134.5, 142], [21, 38, 156.6, 159.6]]]]) for (const [x0, x1, z0, z1] of list) {
+    block("paint", x0, x1, y - 0.05, y + 0.4, z0, z1, 0xd0cfc8); four("mulch", [x0 + 0.2, y + 0.43, z1 - 0.2], [x1 - 0.2, y + 0.43, z1 - 0.2], [x1 - 0.2, y + 0.43, z0 + 0.2], [x0 + 0.2, y + 0.43, z0 + 0.2], 0xe4e8d4, [[x0 / 4, z1 / 4], [x1 / 4, z1 / 4], [x1 / 4, z0 / 4], [x0 / 4, z0 / 4]]);
+    scatter(4, x0 + z1, (u, v, i) => [x0 + 0.8 + (x1 - x0 - 1.6) * (x1 - x0 > z1 - z0 ? (i + u) / 4 : u), y + 0.35, z0 + 0.8 + (z1 - z0 - 1.6) * (x1 - x0 > z1 - z0 ? v : (i + v) / 4)]);
+  }
 
   /* ---- the plaza ---- */
   // the whole floor, pale granite in long bands; in it a darker field of mixed greys for the tables, inside a black line
@@ -477,7 +504,7 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   paved("paving", [-27.6, -5, 10.5, 17.4], 0.04, 24); paved("paving", [-27.6, -23.2, -17, 10.5], 0.04, 24); paved("paving", [-23.2, -16.2, -17, -4.4], 0.04, 24);
   // the round planters: a thick pale granite ring, dark soil heaped inside, shrubs and trees
   const planter = (x, z, r, n, seed) => {
-    const N = 32, y = 0.52, w = 0.42, c = (R, i, h) => [x + R * Math.cos(i / N * 2 * Math.PI), h, z + R * Math.sin(i / N * 2 * Math.PI)];
+    const N = 26, y = 0.52, w = 0.42, c = (R, i, h) => [x + R * Math.cos(i / N * 2 * Math.PI), h, z + R * Math.sin(i / N * 2 * Math.PI)];
     for (let i = 0; i < N; i++) {
       const q = i / N * 4;
       four("paint", c(r, i, 0.02), c(r, i + 1, 0.02), c(r - 0.07, i + 1, y), c(r - 0.07, i, y), i % 4 ? 0xc2c0bb : 0xb8b6b2); four("paint", c(r - 0.07, i, y), c(r - 0.07, i + 1, y), c(r - w, i + 1, y), c(r - w, i, y), 0xd3d1cc);
@@ -485,7 +512,7 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
       four("mulch", c(r - w, i, y - 0.1), c(r - w, i + 1, y - 0.1), c(r * 0.5, i + 1, y + 0.12), c(r * 0.5, i, y + 0.12), UP, [[q, 0], [q + 0.12, 0], [q + 0.12, 0.6], [q, 0.6]]);
       tri("mulch", c(r * 0.5, i, y + 0.12), c(r * 0.5, i + 1, y + 0.12), [x, y + 0.2, z], UP, [q, 0.6], [q + 0.12, 0.6], [q, 1]);
     }
-    scatter(Math.round(r * r * 1.2), seed, (u, v) => { const a = u * 2 * Math.PI, R = (r - 1) * Math.sqrt(v); return [x + R * Math.cos(a), y, z + R * Math.sin(a)]; });
+    scatter(Math.round(r * r * 0.95), seed, (u, v) => { const a = u * 2 * Math.PI, R = (r - 1) * Math.sqrt(v); return [x + R * Math.cos(a), y, z + R * Math.sin(a)]; });
     for (let i = 0; i < n; i++) { const a = seed + i / n * 2 * Math.PI, R = n > 1 ? r * 0.52 : 0; trees.push([x + R * Math.cos(a), 0.45, z + R * Math.sin(a), 0.85 + 0.35 * hash(seed + i)]); }
   };
   planter(-28, 72, 5.4, 3, 1.2); planter(-20.5, 57, 4, 2, 2.6); planter(-29.5, 51.5, 3.6, 2, 3.9); planter(-20.5, 87, 4.2, 2, 5.1); planter(-24.5, 36, 4.4, 3, 6.3); planter(-31, 90.5, 3.6, 2, 7.7); planter(-31, 27, 3.2, 1, 8.8);
@@ -505,7 +532,7 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   block("paint", -19.18, -10.9, 0, 1.75, 100.85, 108.5, 0xb9bbb9); paved("mulch", [-19.1, -11, 100.95, 108.4], 1.79, 4); scatter(26, 9.4, (u, v) => [-18.4 + 6.8 * u, 1.75, 101.6 + 6 * v]); trees.push([-16.8, 1.72, 104.5, 0.6], [-13, 1.72, 105.5, 0.65]);
   // the slender stainless arch near the Library, tapering a little toward its crown, on two round pads
   {
-    const A = [1.4, 92.4], B = [-11.4, 95.4], N = 40, M = 10, up = 9.6, rr = (t) => 0.3 - 0.1 * Math.sin(t * Math.PI), G = { p: [], ix: [] }, ux = (B[0] - A[0]) / Math.hypot(B[0] - A[0], B[1] - A[1]), uz = (B[1] - A[1]) / Math.hypot(B[0] - A[0], B[1] - A[1]), half = Math.hypot(B[0] - A[0], B[1] - A[1]) / 2, mx = (A[0] + B[0]) / 2, mz = (A[1] + B[1]) / 2;
+    const A = [1.4, 92.4], B = [-11.4, 95.4], N = 32, M = 8, up = 9.6, rr = (t) => 0.3 - 0.1 * Math.sin(t * Math.PI), G = { p: [], ix: [] }, ux = (B[0] - A[0]) / Math.hypot(B[0] - A[0], B[1] - A[1]), uz = (B[1] - A[1]) / Math.hypot(B[0] - A[0], B[1] - A[1]), half = Math.hypot(B[0] - A[0], B[1] - A[1]) / 2, mx = (A[0] + B[0]) / 2, mz = (A[1] + B[1]) / 2;
     for (let i = 0; i <= N; i++) {
       const t = i / N, a = Math.PI * (1 - t), ca = Math.sign(Math.cos(a)) * Math.abs(Math.cos(a)) ** 0.8, sa = Math.sin(a) ** 0.9, e = 1e-3, a2 = a - e, dx = -half * (Math.sign(Math.cos(a2)) * Math.abs(Math.cos(a2)) ** 0.8 - ca), dy = up * (Math.max(0, Math.sin(a2)) ** 0.9 - sa), l = Math.hypot(dx, dy) || 1, end = i === 0 || i === N;
       const nx = i === 0 ? 1 : i === N ? -1 : dy / l, ny = end ? 0 : dx / l;            // across the tube, in its own plane
@@ -517,7 +544,7 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   }
   // lamp posts and the steel bollards along the street
   for (const [x, z] of [[-34, 22], [-34.6, 55.5], [-16.6, 65.5], [-34.6, 97], [6.8, 95.5], [5.8, 50]]) { block("paint", x - 0.09, x + 0.09, 0.04, 9.2, z - 0.09, z + 0.09, 0x24272a); block("paint", x - 0.2, x + 0.2, 0.04, 0.5, z - 0.2, z + 0.2, 0x24272a); for (const y of [7.9, 8.5, 9.05]) block("paint", x - 0.62, x + 0.62, y, y + 0.12, z - 0.13, z + 0.13, 0x2d3033, true); }
-  for (let i = 0; i < 12; i++) { const z = 58 + i * 1.55, x = -36.6, N = 8; for (let j = 0; j < N; j++) { const c = (k, y) => [x + 0.14 * Math.cos(k / N * 2 * Math.PI), y, z + 0.14 * Math.sin(k / N * 2 * Math.PI)]; four("paint", c(j, 0.04), c(j + 1, 0.04), c(j + 1, 0.95), c(j, 0.95), j % 2 ? 0xaeb2b4 : 0x9da1a4); tri("paint", c(j, 0.95), c(j + 1, 0.95), [x, 0.97, z], 0xc3c6c7); } }
+  for (let i = 0; i < 12; i++) { const z = 58 + i * 1.55, x = -36.6, N = 6; for (let j = 0; j < N; j++) { const c = (k, y) => [x + 0.14 * Math.cos(k / N * 2 * Math.PI), y, z + 0.14 * Math.sin(k / N * 2 * Math.PI)]; four("paint", c(j, 0.04), c(j + 1, 0.04), c(j + 1, 0.95), c(j, 0.95), j % 2 ? 0xaeb2b4 : 0x9da1a4); tri("paint", c(j, 0.95), c(j + 1, 0.95), [x, 0.97, z], 0xc3c6c7); } }
 
   /* ---- the materials, all matte ---- */
   const canvasOf = (w, h, W, D, paint) => { const [cv, c] = canvas(w, h); c.scale(w / W, h / D); paint(c); return texture(cv); };
@@ -557,6 +584,8 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
   };
   const dots = (W, base, list, n, r0, r1, seed) => (c) => { c.fillStyle = base; c.fillRect(0, 0, W, W); for (let i = 0; i < n; i++) { const x = W * hash(seed + i * 0.31), y = W * hash(seed + i * 0.57), r = r0 + (r1 - r0) * hash(seed + i * 0.83); c.fillStyle = list[i % list.length]; for (const dx of [-W, 0, W]) for (const dy of [-W, 0, W]) { c.beginPath(); c.ellipse(x + dx, y + dy, r, r * 0.6, i, 0, 7); c.fill(); } } };
   const std = (more) => new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.95, metalness: 0, side: THREE.DoubleSide, ...more });
+  let turfMap = null;
+  const turf = () => (turfMap ||= canvasOf(512, 512, 12, 12, dots(12, "#f4f5f1", ["#ffffff", "#e9ece3", "#fbfcf8", "#eef0e8"], 900, 0.06, 0.4, 6)));   // a pale mottle; the ground's own colours make it green
   const MATERIAL = {
     stone: () => std({ map: canvasOf(1024, 1024, TW, TW, figured(0.66, 203, 4)) }), "stone-low": () => std({ map: canvasOf(1024, 1024, TW, TW, figured(0.58, 201, 31)) }),
     paint: () => std({}), glass: () => std({ roughness: 0.6 }), milk: () => std({ roughness: 0.7 }), steel: () => std({ vertexColors: false, color: 0xb9bdbf, roughness: 0.55, metalness: 0.15 }),
@@ -564,28 +593,28 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
       c.fillStyle = "#5d6c86"; c.fillRect(0, 0, 7.6, 25.3); const T = ["112,136,170", "142,128,168", "176,140,152", "196,176,140", "92,124,148", "150,172,186", "84,92,128"];
       for (let i = 0; i < 260; i++) { c.fillStyle = `rgba(${T[Math.floor(hash(i * 1.1) * T.length)]},0.34)`; c.save(); c.translate(7.6 * hash(i * 0.37), 25.3 * hash(i * 0.71)); c.rotate(3 * hash(i * 0.9)); c.beginPath(); c.ellipse(0, 0, 0.3 + 1.3 * hash(i * 0.53), 0.2 + 0.6 * hash(i * 0.67), 0, 0, 7); c.fill(); c.restore(); } }) }),
     paving: () => std({ map: canvasOf(1024, 1024, 24, 24, slabs(24, 24, [[197, 0.5], [186, 0.27], [206, 0.13], [166, 0.07], [148, 0.03]], 2)) }), field: () => std({ map: canvasOf(1024, 1024, 19, 19, slabs(19, 21, [[172, 0.3], [150, 0.25], [126, 0.2], [96, 0.15], [74, 0.1]], 8)) }),
-    mulch: () => std({ map: canvasOf(256, 256, 4, 4, dots(4, "#4b3a2f", ["#5a4738", "#3d2f27", "#65513f", "#55663c"], 420, 0.03, 0.1, 5)) }), grass: () => std({ vertexColors: false, map: canvasOf(512, 512, 12, 12, dots(12, "#6f8f4c", ["#789856", "#658645", "#7f9c5c", "#6b8b49"], 900, 0.06, 0.4, 6)) }),
+    mulch: () => std({ map: canvasOf(256, 256, 4, 4, dots(4, "#4b3a2f", ["#5a4738", "#3d2f27", "#65513f", "#55663c"], 420, 0.03, 0.1, 5)) }), grass: () => std({ map: turf() }), "grass-edge": () => std({ map: turf(), transparent: true, depthWrite: false }),
   };
   for (const [k, G] of Object.entries(buckets)) {
     let g = G.geometry;
     if (!g) { g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(G.pos, 3)); g.setAttribute("color", new THREE.Float32BufferAttribute(G.col, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uvs, 2)); g.computeVertexNormals(); }
-    const m = new THREE.Mesh(g, MATERIAL[k]()); m.name = `museum-${k}`; m.castShadow = m.receiveShadow = true; core.add(m);
+    const m = new THREE.Mesh(g, MATERIAL[k]()); m.name = `museum-${k}`; m.castShadow = m.receiveShadow = true; if (k === "grass-edge") { m.castShadow = false; m.renderOrder = 1; } core.add(m);
   }
 
   /* ---- the low buildings: granite ends, glass sides, a deep roof slab with a planted roof on top ---- */
   // the Forum, east of the plaza (22 ft): its outline is OSM's; the slab overhangs on every side, most toward the plaza
   const FORUM = ring([[-87.585718, 41.785997], [-87.585745, 41.785996], [-87.585744, 41.785949], [-87.585743, 41.785895], [-87.585741, 41.785831], [-87.58574, 41.785787], [-87.585775, 41.785787], [-87.585774, 41.785722], [-87.585739, 41.785722], [-87.585738, 41.785704], [-87.585735, 41.785551], [-87.585731, 41.785409], [-87.585363, 41.785414], [-87.585368, 41.785605], [-87.585309, 41.785607], [-87.585318, 41.785893], [-87.585379, 41.785892], [-87.585382, 41.786001]]);
   extrude(FORUM, 0, 5.8, ends, null, WHITE);
-  extrude(shrink(FORUM, 1.09), 5.8, 6.7, "concrete", "roof", STONE);
-  extrude(FORUM, 6.7, 7.3, "concrete", "green", STONE, WHITE);
+  extrude(shrink(FORUM, 1.09), 5.8, 6.7, "concrete", "concrete", STONE);
+  extrude(FORUM, 6.7, 7.3, "concrete", "concrete", STONE);
   // the Library, south of the plaza (36 ft), and its roof garden; the garden runs on south over the parking structure, with
   // the Nancy Pelosi Garden Pavilion on it
   const LIB = box(-87.586007, -87.585545, 41.785162, 41.785359);
   extrude(LIB, 0, 10.2, sides, null, WHITE);
-  extrude(shrink(LIB, 1.06), 10.2, 11.0, "concrete", "roof", STONE);
-  extrude(shrink(LIB, 0.96), 11.0, 11.6, "concrete", "green", STONE, WHITE);
+  extrude(shrink(LIB, 1.06), 10.2, 11.0, "concrete", "concrete", STONE);
+  extrude(shrink(LIB, 0.96), 11.0, 11.6, "concrete", "concrete", STONE);
   const TERRACE = box(-87.585913, -87.585386, 41.784813, 41.785162);
-  extrude(TERRACE.map((v, i) => (i % 2 ? v + 0.05 : v)), 0, 2.5, "concrete", "green", STONE, WHITE);
+  extrude(TERRACE.map((v, i) => (i % 2 ? v + 0.05 : v)), 0, 2.5, "concrete", "concrete", STONE);
   const PAV = box(-87.585659, -87.585316, 41.785005, 41.785108);
   extrude(PAV, 2.5, 6.0, "glass", null, WHITE);
   extrude(shrink(PAV, 1.08), 6.0, 6.6, "soffit", "roof", WHITE);
@@ -599,14 +628,40 @@ export function buildObamaCenter({ THREE, origin = FILM_ORIGIN, res = 1 }) {
     g.setAttribute("position", new THREE.Float32BufferAttribute(G.pos, 3));
     g.setAttribute("color", new THREE.Float32BufferAttribute(G.col, 3));
     g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uvs, 2));
-    const [cv, c] = canvas(256, 256);
-    c.scale(256 / TILE[k][0], 256 / TILE[k][1]);
+    const wide = k === "glass" ? 1024 : 256, [cv, c] = canvas(wide, 256);
+    c.scale(wide / TILE[k][0], 256 / TILE[k][1]);
     PAINT[k](c);
     const mesh = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ vertexColors: true, map: texture(cv), roughness: 0.95, side: THREE.DoubleSide }));
     mesh.name = k;
     group.add(mesh);
   }
 
+  /*
+   * The planted roofs, each painted as a plan: muted sedum and grasses in drifts, pale paths, small paved terraces, inside a pale
+   * stone rim (the roof slab's own edge, left showing). The paths and terraces follow the look of the roofs in the photographs
+   * from the tower's top, not a survey. A few low stone-edged beds stand on them.
+   */
+  const roofPlan = (name, edges, box, paths, terraces, seed) => {   // edges: [ring, height] pairs, box: [x0, x1, z0, z1] the canvas covers (from the tower's centre)
+    const [x0, x1, z0, z1] = box, W = x1 - x0, D = z1 - z0, [cv, c] = canvas(768, 1024), G = { pos: [], uvs: [] };
+    c.scale(768 / W, 1024 / D); c.translate(-x0, -z0); c.fillStyle = "#8f9b74"; c.fillRect(x0, z0, W, D);
+    const T = ["124,138,96", "150,160,118", "166,166,128", "108,126,88", "158,148,120", "136,150,112", "176,178,146"];
+    for (const [n, a, r0, r1] of [[260, 0.2, 1.2, 3.6], [1500, 0.3, 0.25, 0.9], [5200, 0.34, 0.07, 0.24]]) for (let i = 0; i < n; i++) {
+      const x = x0 + W * hash(seed + n + i * 0.317), z = z0 + D * hash(seed + n + i * 0.713), q = r0 + (r1 - r0) * hash(seed + i * 0.53), drift = Math.floor(T.length * (0.75 * soft(x / 7, z / 7, seed) + 0.25 * hash(i * 1.9)));
+      c.fillStyle = `rgba(${T[Math.min(T.length - 1, drift)]},${a})`; c.beginPath(); c.ellipse(x, z, q, q * 0.65, 3 * hash(i), 0, 7); c.fill();
+    }
+    c.lineJoin = c.lineCap = "round";
+    for (const [w, col] of [[2.7, "#a5a797"], [2.35, "#d6d4cc"]]) for (const pts of paths) { c.strokeStyle = col; c.lineWidth = w; c.beginPath(); c.moveTo(...pts[0]); for (let i = 1; i + 1 < pts.length; i++) c.quadraticCurveTo(...pts[i], (pts[i][0] + pts[i + 1][0]) / 2, (pts[i][1] + pts[i + 1][1]) / 2); c.lineTo(...pts[pts.length - 1]); c.stroke(); }
+    for (const [a, b, d, e] of terraces) { c.fillStyle = "#d2d0c8"; c.fillRect(a, d, b - a, e - d); c.fillStyle = "rgba(120,120,112,0.35)"; for (let x = a; x < b; x += 1.2) c.fillRect(x, d, 0.05, e - d); for (let z = d; z < e; z += 0.8) c.fillRect(a, z, b - a, 0.05); }
+    for (const [p, y] of edges) {
+      const q = p.map((v, i) => v - (i % 2 ? cz : cx)), v = []; for (let i = 0; i < q.length / 2 - 1; i++) v.push(new THREE.Vector2(q[i * 2], q[i * 2 + 1]));
+      for (const t of THREE.ShapeUtils.triangulateShape(v, [])) for (const k of ((v[t[1]].x - v[t[0]].x) * (v[t[2]].y - v[t[0]].y) - (v[t[1]].y - v[t[0]].y) * (v[t[2]].x - v[t[0]].x) > 0 ? [t[0], t[2], t[1]] : t)) { G.pos.push(v[k].x, y, v[k].y); /* facing up */ G.uvs.push((v[k].x - x0) / W, 1 - (v[k].y - z0) / D); }
+    }
+    const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(G.pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(G.uvs, 2)); g.setAttribute("normal", new THREE.Float32BufferAttribute(G.pos.map((_, i) => (i % 3 === 1 ? 1 : 0)), 3));
+    const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ map: texture(cv, false), roughness: 0.95, side: THREE.DoubleSide })); m.name = name; m.receiveShadow = true; core.add(m);
+  };
+  const ROOFS = { forum: 7.33, library: 11.63, garden: 2.53 };
+  roofPlan("forum-roof", [[shrink(FORUM, 0.965), ROOFS.forum]], [10, 48, 28, 96], [[[15, 30], [21, 38], [17, 50], [25, 60], [23, 72], [30, 82], [27, 95]], [[21, 55], [31, 54], [38, 48], [43, 44]]], [[29, 40, 62, 74]], 5);
+  roofPlan("garden-roofs", [[shrink(LIB, 0.91), ROOFS.library], [shrink(TERRACE, 0.965), ROOFS.garden]], [-12, 42, 100, 162], [[[-9, 104], [2, 111], [12, 106], [27, 112]], [[2, 123], [4, 134], [-1, 146], [8, 161]], [[4, 150], [18, 146], [28, 152], [40, 149]]], [[6, 17, 126, 140]], 11);
   /* ---- trees and shrubs: a branching trunk under clumps of leaves, cut to a ragged edge; a full one and a light one ---- */
   const spots = trees.map(([x, y, z, k]) => [x + cx, y, z + cz, k, true]);
   const row = (a, b, every) => { const [ax, az] = L(...a), [bx, bz] = L(...b), n = Math.floor(Math.hypot(bx - ax, bz - az) / every); for (let i = 0; i <= n; i++) spots.push([ax + (bx - ax) * i / n, 0, az + (bz - az) * i / n, 0.85 + 0.35 * hash(i + a[1] * 1e4), false]); };

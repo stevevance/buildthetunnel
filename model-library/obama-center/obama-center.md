@@ -52,6 +52,19 @@ o32, o33, o36, o38. Nothing from them is copied here.
 a planter and the arch, 04 the plaza from the tower's top, 05 the letters and the facet, 06 the south face from the plaza, 07 the
 aerial from the south-west, 08 the south-east side. The `in-film-*`, `export-preview`, `obama-center` and `sheet` pictures show the old model.
 
+## Notes: the berm and the planted roofs (December 22, 2026, second pass)
+
+- **The berm** now comes down to the map's flat ground (y = 0) by itself on every open side, on a wavering outline; its green pales to
+  the Development Map's park colour (#d3e5c5) and fades out (a second, transparent grass material). Two walls remain: one running east
+  from the north entrance, as in o18 and o19, which ends where the lawn outside has climbed to its top, and one along the plaza, from
+  the south elevation. Neither stands above the ground it holds. A flat lawn lies before the north entrance.
+- **The roofs** of the Forum, the Library and the garden are painted as plans: muted sedum and grasses, pale paths, paved terraces, a
+  pale stone rim, a few low stone-edged beds with shrubs. **Assumed:** where each path, terrace and bed lies; o32 and o33 show the look,
+  and the model's simple roof shapes can't hold the real layout. Shapes unchanged.
+- **The low buildings' glass** is a calm blue-grey with a soft painted sky, close to the tower's.
+- To stay under the triangle cap: rounder parts of the planters, bollards and arch have fewer sides, and the planters fewer shrubs.
+- Stills: 09 the berm from the northeast, 10 the roofs from above, 11 the whole from the southwest.
+
 ## Openly licensed (in this folder)
 
 All six are Wikimedia Commons originals reduced to 1600 px on the long side (from Commons' 1920 px thumbnails).
