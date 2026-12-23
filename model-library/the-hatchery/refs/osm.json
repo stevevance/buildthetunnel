@@ -1,0 +1,825 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-23T06:57:51Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 163779338,
+  "bounds": {
+    "minlat": 41.8830879,
+    "minlon": -87.7066882,
+    "maxlat": 41.8832024,
+    "maxlon": -87.7063698
+  },
+  "geometry": [
+    { "lat": 41.8830879, "lon": -87.7065148 },
+    { "lat": 41.8831211, "lon": -87.7065641 },
+    { "lat": 41.8831190, "lon": -87.7066853 },
+    { "lat": 41.8831972, "lon": -87.7066882 },
+    { "lat": 41.8832024, "lon": -87.7063723 },
+    { "lat": 41.8830898, "lon": -87.7063698 },
+    { "lat": 41.8830879, "lon": -87.7065148 }
+  ],
+  "tags": {
+    "addr:housenumber": "100-102",
+    "addr:street": "North Kedzie Avenue",
+    "addr:street:name": "Kedzie",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 163779352,
+  "bounds": {
+    "minlat": 41.8831818,
+    "minlon": -87.7058565,
+    "maxlat": 41.8834616,
+    "maxlon": -87.7056090
+  },
+  "geometry": [
+    { "lat": 41.8831818, "lon": -87.7056179 },
+    { "lat": 41.8831872, "lon": -87.7058565 },
+    { "lat": 41.8834616, "lon": -87.7058447 },
+    { "lat": 41.8834563, "lon": -87.7056354 },
+    { "lat": 41.8833356, "lon": -87.7056421 },
+    { "lat": 41.8833354, "lon": -87.7056090 },
+    { "lat": 41.8831818, "lon": -87.7056179 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "111",
+    "addr:postcode": "60612",
+    "addr:state": "IL",
+    "addr:street": "North Kedzie Avenue",
+    "addr:street:name": "Kedzie",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 163779477,
+  "bounds": {
+    "minlat": 41.8829728,
+    "minlon": -87.7051312,
+    "maxlat": 41.8831952,
+    "maxlon": -87.7050341
+  },
+  "geometry": [
+    { "lat": 41.8829728, "lon": -87.7050471 },
+    { "lat": 41.8829744, "lon": -87.7050728 },
+    { "lat": 41.8829854, "lon": -87.7050910 },
+    { "lat": 41.8829843, "lon": -87.7051259 },
+    { "lat": 41.8830638, "lon": -87.7051251 },
+    { "lat": 41.8830734, "lon": -87.7051122 },
+    { "lat": 41.8830858, "lon": -87.7051267 },
+    { "lat": 41.8831928, "lon": -87.7051312 },
+    { "lat": 41.8831952, "lon": -87.7050522 },
+    { "lat": 41.8830552, "lon": -87.7050463 },
+    { "lat": 41.8830482, "lon": -87.7050353 },
+    { "lat": 41.8829838, "lon": -87.7050341 },
+    { "lat": 41.8829728, "lon": -87.7050471 }
+  ],
+  "tags": {
+    "addr:housenumber": "3132",
+    "addr:street": "West Washington Boulevard",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Boulevard",
+    "building": "yes",
+    "building:levels": "3"
+  }
+},
+{
+  "type": "way",
+  "id": 163779489,
+  "bounds": {
+    "minlat": 41.8844091,
+    "minlon": -87.7053390,
+    "maxlat": 41.8846671,
+    "maxlon": -87.7052386
+  },
+  "geometry": [
+    { "lat": 41.8844149, "lon": -87.7053344 },
+    { "lat": 41.8846649, "lon": -87.7053390 },
+    { "lat": 41.8846671, "lon": -87.7052490 },
+    { "lat": 41.8844596, "lon": -87.7052406 },
+    { "lat": 41.8844091, "lon": -87.7052386 },
+    { "lat": 41.8844149, "lon": -87.7053344 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "3138",
+    "addr:postcode": "60612",
+    "addr:state": "IL",
+    "addr:street": "West Lake Street",
+    "addr:street:name": "Lake",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "fire_station",
+    "building:levels": "2",
+    "disused:amenity": "fire_station",
+    "name": "Former CFD Firehouse E66"
+  }
+},
+{
+  "type": "way",
+  "id": 163779492,
+  "bounds": {
+    "minlat": 41.8829687,
+    "minlon": -87.7053164,
+    "maxlat": 41.8832235,
+    "maxlon": -87.7052159
+  },
+  "geometry": [
+    { "lat": 41.8829782, "lon": -87.7053100 },
+    { "lat": 41.8831774, "lon": -87.7053150 },
+    { "lat": 41.8832213, "lon": -87.7053164 },
+    { "lat": 41.8832235, "lon": -87.7052227 },
+    { "lat": 41.8831508, "lon": -87.7052198 },
+    { "lat": 41.8831454, "lon": -87.7052327 },
+    { "lat": 41.8831193, "lon": -87.7052329 },
+    { "lat": 41.8831110, "lon": -87.7052201 },
+    { "lat": 41.8830547, "lon": -87.7052189 },
+    { "lat": 41.8830452, "lon": -87.7052336 },
+    { "lat": 41.8830301, "lon": -87.7052338 },
+    { "lat": 41.8830314, "lon": -87.7052191 },
+    { "lat": 41.8829806, "lon": -87.7052159 },
+    { "lat": 41.8829795, "lon": -87.7052545 },
+    { "lat": 41.8829699, "lon": -87.7052674 },
+    { "lat": 41.8829687, "lon": -87.7052950 },
+    { "lat": 41.8829784, "lon": -87.7053041 },
+    { "lat": 41.8829782, "lon": -87.7053100 }
+  ],
+  "tags": {
+    "addr:housenumber": "3138",
+    "addr:street": "West Washington Boulevard",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Boulevard",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 163779501,
+  "bounds": {
+    "minlat": 41.8829678,
+    "minlon": -87.7054060,
+    "maxlat": 41.8831774,
+    "maxlon": -87.7053100
+  },
+  "geometry": [
+    { "lat": 41.8829782, "lon": -87.7053100 },
+    { "lat": 41.8829772, "lon": -87.7053500 },
+    { "lat": 41.8829691, "lon": -87.7053592 },
+    { "lat": 41.8829678, "lon": -87.7053868 },
+    { "lat": 41.8829775, "lon": -87.7053996 },
+    { "lat": 41.8830709, "lon": -87.7054060 },
+    { "lat": 41.8830720, "lon": -87.7053729 },
+    { "lat": 41.8831764, "lon": -87.7053792 },
+    { "lat": 41.8831774, "lon": -87.7053150 },
+    { "lat": 41.8829782, "lon": -87.7053100 }
+  ],
+  "tags": {
+    "addr:housenumber": "3140",
+    "addr:street": "West Washington Boulevard",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Boulevard",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 163779511,
+  "bounds": {
+    "minlat": 41.8844743,
+    "minlon": -87.7056167,
+    "maxlat": 41.8846248,
+    "maxlon": -87.7055244
+  },
+  "geometry": [
+    { "lat": 41.8844743, "lon": -87.7056071 },
+    { "lat": 41.8845429, "lon": -87.7056119 },
+    { "lat": 41.8845428, "lon": -87.7056009 },
+    { "lat": 41.8845579, "lon": -87.7056026 },
+    { "lat": 41.8845580, "lon": -87.7056118 },
+    { "lat": 41.8846211, "lon": -87.7056167 },
+    { "lat": 41.8846248, "lon": -87.7055358 },
+    { "lat": 41.8844766, "lon": -87.7055244 },
+    { "lat": 41.8844743, "lon": -87.7056071 }
+  ],
+  "tags": {
+    "addr:housenumber": "3144",
+    "addr:street": "West Lake Street",
+    "addr:street:name": "Lake",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2"
+  }
+},
+{
+  "type": "way",
+  "id": 163779531,
+  "bounds": {
+    "minlat": 41.8849236,
+    "minlon": -87.7057662,
+    "maxlat": 41.8852889,
+    "maxlon": -87.7039620
+  },
+  "geometry": [
+    { "lat": 41.8849236, "lon": -87.7042219 },
+    { "lat": 41.8850773, "lon": -87.7042240 },
+    { "lat": 41.8850771, "lon": -87.7041910 },
+    { "lat": 41.8850949, "lon": -87.7041908 },
+    { "lat": 41.8850866, "lon": -87.7049272 },
+    { "lat": 41.8850962, "lon": -87.7049271 },
+    { "lat": 41.8850958, "lon": -87.7049415 },
+    { "lat": 41.8850947, "lon": -87.7050472 },
+    { "lat": 41.8849948, "lon": -87.7050428 },
+    { "lat": 41.8849851, "lon": -87.7057643 },
+    { "lat": 41.8852748, "lon": -87.7057662 },
+    { "lat": 41.8852889, "lon": -87.7050490 },
+    { "lat": 41.8852498, "lon": -87.7050475 },
+    { "lat": 41.8852484, "lon": -87.7049890 },
+    { "lat": 41.8852493, "lon": -87.7049349 },
+    { "lat": 41.8852761, "lon": -87.7049346 },
+    { "lat": 41.8852803, "lon": -87.7039631 },
+    { "lat": 41.8852048, "lon": -87.7039620 },
+    { "lat": 41.8852050, "lon": -87.7039859 },
+    { "lat": 41.8851810, "lon": -87.7039861 },
+    { "lat": 41.8851734, "lon": -87.7039862 },
+    { "lat": 41.8851734, "lon": -87.7039807 },
+    { "lat": 41.8849566, "lon": -87.7039773 },
+    { "lat": 41.8849567, "lon": -87.7039994 },
+    { "lat": 41.8849251, "lon": -87.7039978 },
+    { "lat": 41.8849236, "lon": -87.7042219 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "3151",
+    "addr:postcode": "60612",
+    "addr:state": "IL",
+    "addr:street": "West Walnut Street",
+    "addr:street:name": "Walnut",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "school"
+  }
+},
+{
+  "type": "way",
+  "id": 163781803,
+  "bounds": {
+    "minlat": 41.8847632,
+    "minlon": -87.7055055,
+    "maxlat": 41.8848307,
+    "maxlon": -87.7054460
+  },
+  "geometry": [
+    { "lat": 41.8847632, "lon": -87.7054460 },
+    { "lat": 41.8847635, "lon": -87.7055029 },
+    { "lat": 41.8848307, "lon": -87.7055055 },
+    { "lat": 41.8848280, "lon": -87.7054519 },
+    { "lat": 41.8847632, "lon": -87.7054460 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 163781820,
+  "bounds": {
+    "minlat": 41.8833627,
+    "minlon": -87.7054049,
+    "maxlat": 41.8834413,
+    "maxlon": -87.7053197
+  },
+  "geometry": [
+    { "lat": 41.8833627, "lon": -87.7053223 },
+    { "lat": 41.8833645, "lon": -87.7054049 },
+    { "lat": 41.8834413, "lon": -87.7054042 },
+    { "lat": 41.8834409, "lon": -87.7053197 },
+    { "lat": 41.8833627, "lon": -87.7053223 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 163782190,
+  "bounds": {
+    "minlat": 41.8847213,
+    "minlon": -87.7056169,
+    "maxlat": 41.8847881,
+    "maxlon": -87.7055349
+  },
+  "geometry": [
+    { "lat": 41.8847213, "lon": -87.7056138 },
+    { "lat": 41.8847858, "lon": -87.7056169 },
+    { "lat": 41.8847881, "lon": -87.7055361 },
+    { "lat": 41.8847236, "lon": -87.7055349 },
+    { "lat": 41.8847213, "lon": -87.7056138 }
+  ],
+  "tags": {
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 209382932,
+  "bounds": {
+    "minlat": 41.8837703,
+    "minlon": -87.7044218,
+    "maxlat": 41.8841458,
+    "maxlon": -87.7039082
+  },
+  "geometry": [
+    { "lat": 41.8837709, "lon": -87.7044195 },
+    { "lat": 41.8841074, "lon": -87.7044218 },
+    { "lat": 41.8841458, "lon": -87.7044212 },
+    { "lat": 41.8841229, "lon": -87.7041517 },
+    { "lat": 41.8841054, "lon": -87.7041516 },
+    { "lat": 41.8840867, "lon": -87.7039098 },
+    { "lat": 41.8840087, "lon": -87.7039082 },
+    { "lat": 41.8840048, "lon": -87.7040506 },
+    { "lat": 41.8839233, "lon": -87.7040461 },
+    { "lat": 41.8839224, "lon": -87.7041501 },
+    { "lat": 41.8837703, "lon": -87.7041488 },
+    { "lat": 41.8837709, "lon": -87.7044195 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "3109",
+    "addr:postcode": "60612",
+    "addr:state": "IL",
+    "addr:street": "West Lake Street",
+    "addr:street:name": "Lake",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "354993"
+  }
+},
+{
+  "type": "way",
+  "id": 209382955,
+  "bounds": {
+    "minlat": 41.8843616,
+    "minlon": -87.7045630,
+    "maxlat": 41.8846402,
+    "maxlon": -87.7044023
+  },
+  "geometry": [
+    { "lat": 41.8843720, "lon": -87.7045601 },
+    { "lat": 41.8845985, "lon": -87.7045615 },
+    { "lat": 41.8846328, "lon": -87.7045630 },
+    { "lat": 41.8846402, "lon": -87.7044105 },
+    { "lat": 41.8843616, "lon": -87.7044023 },
+    { "lat": 41.8843720, "lon": -87.7045601 }
+  ],
+  "tags": {
+    "addr:housenumber": "3114",
+    "addr:street": "West Lake Street",
+    "addr:street:name": "Lake",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "872663"
+  }
+},
+{
+  "type": "way",
+  "id": 209382964,
+  "bounds": {
+    "minlat": 41.8829638,
+    "minlon": -87.7044874,
+    "maxlat": 41.8832113,
+    "maxlon": -87.7043906
+  },
+  "geometry": [
+    { "lat": 41.8829638, "lon": -87.7043953 },
+    { "lat": 41.8829656, "lon": -87.7044834 },
+    { "lat": 41.8830713, "lon": -87.7044806 },
+    { "lat": 41.8830795, "lon": -87.7044750 },
+    { "lat": 41.8831193, "lon": -87.7044728 },
+    { "lat": 41.8831276, "lon": -87.7044874 },
+    { "lat": 41.8832113, "lon": -87.7044847 },
+    { "lat": 41.8832080, "lon": -87.7043966 },
+    { "lat": 41.8831230, "lon": -87.7044011 },
+    { "lat": 41.8831162, "lon": -87.7044085 },
+    { "lat": 41.8830818, "lon": -87.7044052 },
+    { "lat": 41.8830735, "lon": -87.7043906 },
+    { "lat": 41.8829638, "lon": -87.7043953 }
+  ],
+  "tags": {
+    "addr:housenumber": "3116",
+    "addr:street": "West Washington Boulevard",
+    "addr:street:name": "Washington",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Boulevard",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "355924"
+  }
+},
+{
+  "type": "way",
+  "id": 209382967,
+  "bounds": {
+    "minlat": 41.8843720,
+    "minlon": -87.7046340,
+    "maxlat": 41.8845985,
+    "maxlon": -87.7045601
+  },
+  "geometry": [
+    { "lat": 41.8843720, "lon": -87.7045601 },
+    { "lat": 41.8843767, "lon": -87.7046312 },
+    { "lat": 41.8843894, "lon": -87.7046318 },
+    { "lat": 41.8844314, "lon": -87.7046329 },
+    { "lat": 41.8844327, "lon": -87.7046182 },
+    { "lat": 41.8844492, "lon": -87.7046181 },
+    { "lat": 41.8844479, "lon": -87.7046328 },
+    { "lat": 41.8845083, "lon": -87.7046340 },
+    { "lat": 41.8845082, "lon": -87.7046175 },
+    { "lat": 41.8845974, "lon": -87.7046203 },
+    { "lat": 41.8845985, "lon": -87.7045615 },
+    { "lat": 41.8843720, "lon": -87.7045601 }
+  ],
+  "tags": {
+    "addr:housenumber": "3118",
+    "addr:street": "West Lake Street",
+    "addr:street:name": "Lake",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "872662"
+  }
+},
+{
+  "type": "way",
+  "id": 524259805,
+  "bounds": {
+    "minlat": 41.8837138,
+    "minlon": -87.7059929,
+    "maxlat": 41.8842255,
+    "maxlon": -87.7044195
+  },
+  "geometry": [
+    { "lat": 41.8842255, "lon": -87.7059692 },
+    { "lat": 41.8842004, "lon": -87.7055212 },
+    { "lat": 41.8841133, "lon": -87.7055269 },
+    { "lat": 41.8841058, "lon": -87.7053840 },
+    { "lat": 41.8841905, "lon": -87.7053724 },
+    { "lat": 41.8841398, "lon": -87.7044824 },
+    { "lat": 41.8841112, "lon": -87.7044873 },
+    { "lat": 41.8841074, "lon": -87.7044218 },
+    { "lat": 41.8837709, "lon": -87.7044195 },
+    { "lat": 41.8837714, "lon": -87.7044591 },
+    { "lat": 41.8837985, "lon": -87.7044587 },
+    { "lat": 41.8838044, "lon": -87.7045257 },
+    { "lat": 41.8837138, "lon": -87.7045320 },
+    { "lat": 41.8837567, "lon": -87.7052914 },
+    { "lat": 41.8837783, "lon": -87.7052926 },
+    { "lat": 41.8837850, "lon": -87.7054166 },
+    { "lat": 41.8837385, "lon": -87.7054198 },
+    { "lat": 41.8837477, "lon": -87.7056776 },
+    { "lat": 41.8837192, "lon": -87.7056739 },
+    { "lat": 41.8837220, "lon": -87.7057344 },
+    { "lat": 41.8840176, "lon": -87.7057239 },
+    { "lat": 41.8840354, "lon": -87.7059929 },
+    { "lat": 41.8842255, "lon": -87.7059692 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "135",
+    "addr:postcode": "60612",
+    "addr:state": "IL",
+    "addr:street": "North Kedzie Avenue",
+    "building": "commercial",
+    "building:levels": "1",
+    "name": "The Hatchery",
+    "website": "https://thehatcherychicago.org/"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322565,
+  "bounds": {
+    "minlat": 41.8842777,
+    "minlon": -87.7064967,
+    "maxlat": 41.8843062,
+    "maxlon": -87.7064644
+  },
+  "geometry": [
+    { "lat": 41.8843045, "lon": -87.7064644 },
+    { "lat": 41.8843062, "lon": -87.7064940 },
+    { "lat": 41.8842794, "lon": -87.7064967 },
+    { "lat": 41.8842777, "lon": -87.7064671 },
+    { "lat": 41.8842892, "lon": -87.7064659 },
+    { "lat": 41.8843045, "lon": -87.7064644 }
+  ],
+  "tags": {
+    "building": "yes",
+    "elevator": "yes",
+    "indoor": "room",
+    "layer": "1",
+    "level": "1;2"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322566,
+  "bounds": {
+    "minlat": 41.8844425,
+    "minlon": -87.7064802,
+    "maxlat": 41.8844705,
+    "maxlon": -87.7064477
+  },
+  "geometry": [
+    { "lat": 41.8844425, "lon": -87.7064501 },
+    { "lat": 41.8844443, "lon": -87.7064802 },
+    { "lat": 41.8844705, "lon": -87.7064777 },
+    { "lat": 41.8844683, "lon": -87.7064477 },
+    { "lat": 41.8844571, "lon": -87.7064488 },
+    { "lat": 41.8844425, "lon": -87.7064501 }
+  ],
+  "tags": {
+    "building": "yes",
+    "elevator": "yes",
+    "indoor": "room",
+    "layer": "1",
+    "level": "1;2"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322569,
+  "bounds": {
+    "minlat": 41.8842523,
+    "minlon": -87.7060697,
+    "maxlat": 41.8842816,
+    "maxlon": -87.7060290
+  },
+  "geometry": [
+    { "lat": 41.8842816, "lon": -87.7060672 },
+    { "lat": 41.8842664, "lon": -87.7060686 },
+    { "lat": 41.8842542, "lon": -87.7060697 },
+    { "lat": 41.8842523, "lon": -87.7060315 },
+    { "lat": 41.8842545, "lon": -87.7060313 },
+    { "lat": 41.8842797, "lon": -87.7060290 },
+    { "lat": 41.8842816, "lon": -87.7060672 }
+  ],
+  "tags": {
+    "building": "yes",
+    "elevator": "yes",
+    "indoor": "room",
+    "level": "0;1"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322570,
+  "bounds": {
+    "minlat": 41.8842337,
+    "minlon": -87.7060313,
+    "maxlat": 41.8842797,
+    "maxlon": -87.7056565
+  },
+  "geometry": [
+    { "lat": 41.8842545, "lon": -87.7060313 },
+    { "lat": 41.8842337, "lon": -87.7056589 },
+    { "lat": 41.8842579, "lon": -87.7056565 },
+    { "lat": 41.8842797, "lon": -87.7060290 },
+    { "lat": 41.8842545, "lon": -87.7060313 }
+  ],
+  "tags": {
+    "building": "yes",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322574,
+  "bounds": {
+    "minlat": 41.8844074,
+    "minlon": -87.7067033,
+    "maxlat": 41.8844573,
+    "maxlon": -87.7063247
+  },
+  "geometry": [
+    { "lat": 41.8844074, "lon": -87.7063247 },
+    { "lat": 41.8844291, "lon": -87.7067033 },
+    { "lat": 41.8844573, "lon": -87.7067004 },
+    { "lat": 41.8844443, "lon": -87.7064802 },
+    { "lat": 41.8844425, "lon": -87.7064501 },
+    { "lat": 41.8844349, "lon": -87.7063259 },
+    { "lat": 41.8844074, "lon": -87.7063247 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "layer": "2",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322575,
+  "bounds": {
+    "minlat": 41.8842963,
+    "minlon": -87.7067151,
+    "maxlat": 41.8843460,
+    "maxlon": -87.7063194
+  },
+  "geometry": [
+    { "lat": 41.8842963, "lon": -87.7063194 },
+    { "lat": 41.8843026, "lon": -87.7064308 },
+    { "lat": 41.8843045, "lon": -87.7064644 },
+    { "lat": 41.8843062, "lon": -87.7064940 },
+    { "lat": 41.8843154, "lon": -87.7066533 },
+    { "lat": 41.8842989, "lon": -87.7066544 },
+    { "lat": 41.8843016, "lon": -87.7067007 },
+    { "lat": 41.8843095, "lon": -87.7066999 },
+    { "lat": 41.8843180, "lon": -87.7066993 },
+    { "lat": 41.8843189, "lon": -87.7067151 },
+    { "lat": 41.8843460, "lon": -87.7067131 },
+    { "lat": 41.8843239, "lon": -87.7063211 },
+    { "lat": 41.8842963, "lon": -87.7063194 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "layer": "2",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322576,
+  "bounds": {
+    "minlat": 41.8842562,
+    "minlon": -87.7063224,
+    "maxlat": 41.8843455,
+    "maxlon": -87.7061079
+  },
+  "geometry": [
+    { "lat": 41.8842682, "lon": -87.7063176 },
+    { "lat": 41.8842674, "lon": -87.7063030 },
+    { "lat": 41.8842666, "lon": -87.7062889 },
+    { "lat": 41.8842627, "lon": -87.7062166 },
+    { "lat": 41.8842607, "lon": -87.7061884 },
+    { "lat": 41.8842572, "lon": -87.7061258 },
+    { "lat": 41.8842562, "lon": -87.7061079 },
+    { "lat": 41.8842838, "lon": -87.7061098 },
+    { "lat": 41.8843118, "lon": -87.7061115 },
+    { "lat": 41.8843329, "lon": -87.7061129 },
+    { "lat": 41.8843455, "lon": -87.7063224 },
+    { "lat": 41.8843239, "lon": -87.7063211 },
+    { "lat": 41.8842963, "lon": -87.7063194 },
+    { "lat": 41.8842769, "lon": -87.7063182 },
+    { "lat": 41.8842682, "lon": -87.7063176 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "layer": "2",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322578,
+  "bounds": {
+    "minlat": 41.8843736,
+    "minlon": -87.7063271,
+    "maxlat": 41.8844625,
+    "maxlon": -87.7061150
+  },
+  "geometry": [
+    { "lat": 41.8844625, "lon": -87.7063271 },
+    { "lat": 41.8844349, "lon": -87.7063259 },
+    { "lat": 41.8844074, "lon": -87.7063247 },
+    { "lat": 41.8843860, "lon": -87.7063238 },
+    { "lat": 41.8843736, "lon": -87.7061150 },
+    { "lat": 41.8843958, "lon": -87.7061156 },
+    { "lat": 41.8844226, "lon": -87.7061163 },
+    { "lat": 41.8844520, "lon": -87.7061170 },
+    { "lat": 41.8844625, "lon": -87.7063271 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "layer": "2",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322579,
+  "bounds": {
+    "minlat": 41.8843681,
+    "minlon": -87.7061163,
+    "maxlat": 41.8844226,
+    "maxlon": -87.7056426
+  },
+  "geometry": [
+    { "lat": 41.8843947, "lon": -87.7056426 },
+    { "lat": 41.8843681, "lon": -87.7056442 },
+    { "lat": 41.8843958, "lon": -87.7061156 },
+    { "lat": 41.8844226, "lon": -87.7061163 },
+    { "lat": 41.8844052, "lon": -87.7058216 },
+    { "lat": 41.8844142, "lon": -87.7058208 },
+    { "lat": 41.8844214, "lon": -87.7058200 },
+    { "lat": 41.8844177, "lon": -87.7057579 },
+    { "lat": 41.8844015, "lon": -87.7057594 },
+    { "lat": 41.8843947, "lon": -87.7056426 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "layer": "2",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1496322584,
+  "bounds": {
+    "minlat": 41.8842023,
+    "minlon": -87.7063030,
+    "maxlat": 41.8842873,
+    "maxlon": -87.7060672
+  },
+  "geometry": [
+    { "lat": 41.8842674, "lon": -87.7063030 },
+    { "lat": 41.8842124, "lon": -87.7062991 },
+    { "lat": 41.8842117, "lon": -87.7062873 },
+    { "lat": 41.8842031, "lon": -87.7061364 },
+    { "lat": 41.8842023, "lon": -87.7061227 },
+    { "lat": 41.8842572, "lon": -87.7061258 },
+    { "lat": 41.8842562, "lon": -87.7061079 },
+    { "lat": 41.8842542, "lon": -87.7060697 },
+    { "lat": 41.8842664, "lon": -87.7060686 },
+    { "lat": 41.8842816, "lon": -87.7060672 },
+    { "lat": 41.8842838, "lon": -87.7061098 },
+    { "lat": 41.8842873, "lon": -87.7061777 },
+    { "lat": 41.8842812, "lon": -87.7061880 },
+    { "lat": 41.8842607, "lon": -87.7061884 },
+    { "lat": 41.8842627, "lon": -87.7062166 },
+    { "lat": 41.8842666, "lon": -87.7062889 },
+    { "lat": 41.8842674, "lon": -87.7063030 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "3200",
+    "addr:postcode": "60612",
+    "addr:state": "IL",
+    "addr:street": "West Lake Street",
+    "addr:street:name": "Lake",
+    "addr:street:prefix": "W",
+    "addr:street:type": "St",
+    "building": "train_station",
+    "building:levels": "1",
+    "layer": "1",
+    "level": "1",
+    "name": "Kedzie (Green Line) CTA Station",
+    "operator": "Chicago Transit Authority",
+    "wikidata": "Q3194609",
+    "wikimedia_commons": "Category:Kedzie (CTA Green Line)",
+    "wikipedia": "en:Kedzie station (CTA Green Line)"
+  }
+}
+
+  ]
+}
+

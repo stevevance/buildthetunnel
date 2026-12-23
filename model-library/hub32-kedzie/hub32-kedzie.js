@@ -18,7 +18,7 @@
 //      up; the station house south of it, over the street between the two stairs, 10.9 m; the bridge over the tracks at x -13
 //      to -10, 15.7 m; its two lifts 22.4 m; the street lift 17.3 m; the low room east of it 10.4 m. Two covered street stairs
 //      (42 steps) stand at Kedzie's curbs, x 1.6 and 13.95, their feet 32 to 33 m south of the axis; two 27-step stairs climb
-//      from the platforms to the bridge; two exit stairs come down to Lake St. Assumed: undersides, posts, the lifts' brick,
+//      from the platforms to the bridge; two exit stairs come down to Lake St. Assumed: undersides, posts, the lifts' slot spacing,
 //      the glass's colours by pane; the exit stairs stand 1.4 m farther out than mapped, to clear the platform's edge.
 //   3. Hub32, in feet in its own frame (u north from its south face, d west from its east face), read off sheets A0.00,
 //      A3.31, A3.41, A3.60, A4.00 and A4.01 (September 25, 2025). Floors: 1st 0, 2nd 14.5, 3rd 25.7, 4th 36.8, 5th 48 ft;
@@ -167,15 +167,6 @@ export function buildHub32Kedzie({ THREE, origin = FILM_ORIGIN, only = null } = 
     t.anisotropy = 4;
     return t;
   };
-  // Running-bond brick, 6 bricks by 20 courses per tile (1.29 x 1.354 m)
-  const brickTex = (base, mortar, seed, vary) => canvasTex(256, 256, (g, w, h) => {
-    const r = rng(seed), bw = w / 6, bh = h / 20;
-    g.fillStyle = mortar; g.fillRect(0, 0, w, h);
-    for (let j = 0; j < 20; j++) for (let i = -1; i < 6; i++) {
-      g.fillStyle = shade(base, 1 + (r() - 0.5) * vary);
-      g.fillRect(i * bw + (j % 2) * bw / 2 + 1, j * bh + 1, bw - 2, bh - 2);
-    }
-  }, 1 / 1.29, 1 / 1.354);
   const longBrick = canvasTex(512, 512, (g, w, h) => {         // long white bricks, 0.4 x 0.085 m, uneven in tone
     const r = rng(11); g.fillStyle = "#b3aea4"; g.fillRect(0, 0, w, h);
     for (let j = 0; j < 24; j++) for (let i = -1; i < 5; i++) { g.fillStyle = shade(0xeeebe4, 0.86 + r() * 0.17); g.fillRect(i * 102.4 + (j % 3) * 34 + 1.5, j * 21.33 + 1.5, 99.5, 18.5); }
@@ -258,7 +249,8 @@ export function buildHub32Kedzie({ THREE, origin = FILM_ORIGIN, only = null } = 
   mat("glassBlue", 0x2f62b8, glassy(0.6));
   mat("bench", 0x3a3c3e, { roughness: 0.6, metalness: 0.2 });
   tmat("sign", 0x151515, kedzieTex, { roughness: 0.6, metalness: 0 });
-  tmat("liftBrick", 0x8a5a44, brickTex(0x8a5a44, "#b0a596", 3, 0.25), { roughness: 0.9, metalness: 0 });
+  mat("liftWall", 0xd3d5d4, { roughness: 0.65, metalness: 0.1 });   // the lifts: light gray metal (photos of 2018 and later)
+  mat("liftSlot", 0x55595c, { roughness: 0.8, metalness: 0 });
   mat("step", 0x7d8186, { roughness: 0.8, metalness: 0.1 });
   // Hub32
   tmat("brick", 0xe9e5dc, longBrick, { roughness: 0.9, metalness: 0 });   // white brick
@@ -519,12 +511,19 @@ export function buildHub32Kedzie({ THREE, origin = FILM_ORIGIN, only = null } = 
   // Lifts: two from the platforms up to the bridge over the tracks (west of Kedzie), one from the street to the station
   // house (south side, east of Kedzie). Places from OpenStreetMap; tops from the 2022 LiDAR.
   const lift = (s0, s1, t0, t1, y0, top, doorY, doorSide) => {
-    box(L("liftBrick"), s0, s1, y0, top - 0.6, t0, t1);
-    box(L("green"), s0 - 0.1, s1 + 0.1, top - 0.6, top, t0 - 0.1, t1 + 0.1);
+    box(L("liftWall"), s0, s1, y0, top - 0.25, t0, t1);
+    box(L("white"), s0 - 0.06, s1 + 0.06, top - 0.25, top, t0 - 0.06, t1 + 0.06);
     const x = doorSide > 0 ? s1 + 0.02 : s0 - 0.02, tm = (t0 + t1) / 2, n = [doorSide, 0, 0];
     for (const y of doorY) quad(L("frame"), [x, y, tm - 0.6], [x, y, tm + 0.6], [x, y + 2.2, tm + 0.6], [x, y + 2.2, tm - 0.6], n);
-    const ts = Math.abs(t1) > Math.abs(t0) ? t1 : t0, sg = Math.sign(ts), z = ts + sg * 0.02, sm = (s0 + s1) / 2;
-    quad(L("glass"), [sm - 0.5, y0 + 1, z], [sm + 0.5, y0 + 1, z], [sm + 0.5, top - 1.2, z], [sm - 0.5, top - 1.2, z], [0, 0, sg]);
+    // rows of dark horizontal slots up all four sides, except beside the doors
+    for (let y = y0 + 0.7; y < top - 0.7; y += 0.62) {
+      const h = y + 0.09;
+      for (const [z, sg] of [[t0 - 0.02, -1], [t1 + 0.02, 1]]) quad(L("liftSlot"), [s0 + 0.28, y, z], [s1 - 0.28, y, z], [s1 - 0.28, h, z], [s0 + 0.28, h, z], [0, 0, sg]);
+      for (const [xx, sg] of [[s0 - 0.02, -1], [s1 + 0.02, 1]]) {
+        if (sg === doorSide && doorY.some((d) => h > d - 0.1 && y < d + 2.3)) continue;
+        quad(L("liftSlot"), [xx, y, t0 + 0.28], [xx, y, t1 - 0.28], [xx, h, t1 - 0.28], [xx, h, t0 + 0.28], [sg, 0, 0]);
+      }
+    }
   };
   lift(-15.6, -13.05, 7.9, 11, PLAT - 0.7, LIFT, [PLAT], -1); lift(-15.6, -13.05, -11, -7.9, PLAT - 0.7, LIFT, [PLAT], -1);
   lift(19.9, 23.1, 8.95, 11.9, 0, LIFT_STREET, [0.15, PLAT], -1);

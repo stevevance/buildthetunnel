@@ -1,0 +1,629 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-23T07:03:53Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 210679092,
+  "bounds": {
+    "minlat": 41.8953221,
+    "minlon": -87.6355531,
+    "maxlat": 41.8954787,
+    "maxlon": -87.6354538
+  },
+  "geometry": [
+    { "lat": 41.8953236, "lon": -87.6354721 },
+    { "lat": 41.8953268, "lon": -87.6355492 },
+    { "lat": 41.8954764, "lon": -87.6355531 },
+    { "lat": 41.8954787, "lon": -87.6354723 },
+    { "lat": 41.8954704, "lon": -87.6354724 },
+    { "lat": 41.8954731, "lon": -87.6354577 },
+    { "lat": 41.8953221, "lon": -87.6354538 },
+    { "lat": 41.8953222, "lon": -87.6354666 },
+    { "lat": 41.8953236, "lon": -87.6354721 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "233",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "813713",
+    "cuisine": "breakfast;sandwich",
+    "name": "Brett's Kitchen",
+    "opening_hours": "Mo-Fr 06:00-16:00; Sa 08:00-16:00",
+    "phone": "+1-312-664-6354",
+    "website": "http://www.brettskitchen.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 210679698,
+  "bounds": {
+    "minlat": 41.8943926,
+    "minlon": -87.6355446,
+    "maxlat": 41.8946788,
+    "maxlon": -87.6347560
+  },
+  "geometry": [
+    { "lat": 41.8943926, "lon": -87.6355403 },
+    { "lat": 41.8946698, "lon": -87.6355446 },
+    { "lat": 41.8946788, "lon": -87.6347604 },
+    { "lat": 41.8944016, "lon": -87.6347560 },
+    { "lat": 41.8943926, "lon": -87.6355403 }
+  ],
+  "tags": {
+    "addr:housenumber": "215-233",
+    "addr:street": "West Huron Street",
+    "addr:street:name": "Huron",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "6",
+    "chicago:building_id": "341916"
+  }
+},
+{
+  "type": "way",
+  "id": 210679724,
+  "bounds": {
+    "minlat": 41.8948753,
+    "minlon": -87.6355438,
+    "maxlat": 41.8951532,
+    "maxlon": -87.6352015
+  },
+  "geometry": [
+    { "lat": 41.8948788, "lon": -87.6352015 },
+    { "lat": 41.8948753, "lon": -87.6355376 },
+    { "lat": 41.8951484, "lon": -87.6355438 },
+    { "lat": 41.8951532, "lon": -87.6352059 },
+    { "lat": 41.8948788, "lon": -87.6352015 }
+  ],
+  "tags": {
+    "addr:housenumber": "224-230",
+    "addr:street": "West Huron Street",
+    "addr:street:name": "Huron",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "7",
+    "chicago:building_id": "341089"
+  }
+},
+{
+  "type": "way",
+  "id": 210679740,
+  "bounds": {
+    "minlat": 41.8956836,
+    "minlon": -87.6355636,
+    "maxlat": 41.8960314,
+    "maxlon": -87.6354022
+  },
+  "geometry": [
+    { "lat": 41.8958475, "lon": -87.6354051 },
+    { "lat": 41.8956846, "lon": -87.6354022 },
+    { "lat": 41.8956836, "lon": -87.6355582 },
+    { "lat": 41.8960308, "lon": -87.6355636 },
+    { "lat": 41.8960314, "lon": -87.6354424 },
+    { "lat": 41.8959381, "lon": -87.6354397 },
+    { "lat": 41.8959380, "lon": -87.6354140 },
+    { "lat": 41.8958474, "lon": -87.6354113 },
+    { "lat": 41.8958475, "lon": -87.6354051 }
+  ],
+  "tags": {
+    "addr:housenumber": "230",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "879988"
+  }
+},
+{
+  "type": "way",
+  "id": 210679815,
+  "bounds": {
+    "minlat": 41.8956688,
+    "minlon": -87.6361851,
+    "maxlat": 41.8960277,
+    "maxlon": -87.6358096
+  },
+  "geometry": [
+    { "lat": 41.8956688, "lon": -87.6361764 },
+    { "lat": 41.8960224, "lon": -87.6361851 },
+    { "lat": 41.8960277, "lon": -87.6358195 },
+    { "lat": 41.8956740, "lon": -87.6358096 },
+    { "lat": 41.8956688, "lon": -87.6361764 }
+  ],
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "7",
+    "chicago:building_id": "870822"
+  }
+},
+{
+  "type": "way",
+  "id": 210679824,
+  "bounds": {
+    "minlat": 41.8956663,
+    "minlon": -87.6363678,
+    "maxlat": 41.8960224,
+    "maxlon": -87.6361764
+  },
+  "geometry": [
+    { "lat": 41.8956663, "lon": -87.6363584 },
+    { "lat": 41.8960194, "lon": -87.6363678 },
+    { "lat": 41.8960224, "lon": -87.6361851 },
+    { "lat": 41.8956688, "lon": -87.6361764 },
+    { "lat": 41.8956663, "lon": -87.6363584 }
+  ],
+  "tags": {
+    "addr:housenumber": "310",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "870841"
+  }
+},
+{
+  "type": "way",
+  "id": 210679831,
+  "bounds": {
+    "minlat": 41.8956596,
+    "minlon": -87.6368241,
+    "maxlat": 41.8960194,
+    "maxlon": -87.6363584
+  },
+  "geometry": [
+    { "lat": 41.8956663, "lon": -87.6363584 },
+    { "lat": 41.8956596, "lon": -87.6368148 },
+    { "lat": 41.8960127, "lon": -87.6368241 },
+    { "lat": 41.8960194, "lon": -87.6363678 },
+    { "lat": 41.8956663, "lon": -87.6363584 }
+  ],
+  "tags": {
+    "addr:housenumber": "314",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "6",
+    "chicago:building_id": "870842"
+  }
+},
+{
+  "type": "way",
+  "id": 210680189,
+  "bounds": {
+    "minlat": 41.8943750,
+    "minlon": -87.6375328,
+    "maxlat": 41.8944728,
+    "maxlon": -87.6372583
+  },
+  "geometry": [
+    { "lat": 41.8944700, "lon": -87.6374528 },
+    { "lat": 41.8944726, "lon": -87.6372717 },
+    { "lat": 41.8944728, "lon": -87.6372608 },
+    { "lat": 41.8943784, "lon": -87.6372583 },
+    { "lat": 41.8943750, "lon": -87.6374861 },
+    { "lat": 41.8944204, "lon": -87.6374873 },
+    { "lat": 41.8944197, "lon": -87.6375315 },
+    { "lat": 41.8944689, "lon": -87.6375328 },
+    { "lat": 41.8944700, "lon": -87.6374528 }
+  ],
+  "tags": {
+    "addr:housenumber": "668",
+    "addr:street": "North Orleans Street",
+    "addr:street:name": "Orleans",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "870784"
+  }
+},
+{
+  "type": "way",
+  "id": 210680198,
+  "bounds": {
+    "minlat": 41.8944700,
+    "minlon": -87.6374542,
+    "maxlat": 41.8945245,
+    "maxlon": -87.6372717
+  },
+  "geometry": [
+    { "lat": 41.8945219, "lon": -87.6374542 },
+    { "lat": 41.8945245, "lon": -87.6372731 },
+    { "lat": 41.8944726, "lon": -87.6372717 },
+    { "lat": 41.8944700, "lon": -87.6374528 },
+    { "lat": 41.8945219, "lon": -87.6374542 }
+  ],
+  "tags": {
+    "addr:housenumber": "674",
+    "addr:street": "North Orleans Street",
+    "addr:street:name": "Orleans",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "870785"
+  }
+},
+{
+  "type": "way",
+  "id": 210680200,
+  "bounds": {
+    "minlat": 41.8945206,
+    "minlon": -87.6375406,
+    "maxlat": 41.8945842,
+    "maxlon": -87.6372731
+  },
+  "geometry": [
+    { "lat": 41.8945803, "lon": -87.6375406 },
+    { "lat": 41.8945842, "lon": -87.6372747 },
+    { "lat": 41.8945245, "lon": -87.6372731 },
+    { "lat": 41.8945219, "lon": -87.6374542 },
+    { "lat": 41.8945206, "lon": -87.6375391 },
+    { "lat": 41.8945803, "lon": -87.6375406 }
+  ],
+  "tags": {
+    "addr:housenumber": "676",
+    "addr:street": "North Orleans Street",
+    "addr:street:name": "Orleans",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "870786"
+  }
+},
+{
+  "type": "way",
+  "id": 210680201,
+  "bounds": {
+    "minlat": 41.8945803,
+    "minlon": -87.6375424,
+    "maxlat": 41.8946598,
+    "maxlon": -87.6372620
+  },
+  "geometry": [
+    { "lat": 41.8945842, "lon": -87.6372747 },
+    { "lat": 41.8945803, "lon": -87.6375406 },
+    { "lat": 41.8946462, "lon": -87.6375424 },
+    { "lat": 41.8946479, "lon": -87.6374296 },
+    { "lat": 41.8946573, "lon": -87.6374299 },
+    { "lat": 41.8946598, "lon": -87.6372640 },
+    { "lat": 41.8945843, "lon": -87.6372620 },
+    { "lat": 41.8945842, "lon": -87.6372747 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "678",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "North Orleans Street",
+    "addr:street:name": "Orleans",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "amenity": "restaurant",
+    "building": "yes",
+    "building:levels": "2",
+    "check_date": "2024-11-09",
+    "chicago:building_id": "870787",
+    "food": "yes",
+    "name": "The Green Door Tavern",
+    "opening_hours": "Mo-Fr 11:30-02:00; Sa 11:30-03:00; Su 12:00-21:00",
+    "phone": "+1-312-664-5496",
+    "start_date": "1872",
+    "website": "https://www.greendoorchicago.com/",
+    "wikidata": "Q16947573",
+    "wikipedia": "en:Green Door Tavern"
+  }
+},
+{
+  "type": "way",
+  "id": 210680227,
+  "bounds": {
+    "minlat": 41.8951944,
+    "minlon": -87.6361534,
+    "maxlat": 41.8954761,
+    "maxlon": -87.6357961
+  },
+  "geometry": [
+    { "lat": 41.8951944, "lon": -87.6361442 },
+    { "lat": 41.8954696, "lon": -87.6361534 },
+    { "lat": 41.8954724, "lon": -87.6360036 },
+    { "lat": 41.8954761, "lon": -87.6358053 },
+    { "lat": 41.8952009, "lon": -87.6357961 },
+    { "lat": 41.8951944, "lon": -87.6361442 }
+  ],
+  "tags": {
+    "addr:housenumber": "712-720",
+    "addr:street": "North Franklin Street",
+    "addr:street:name": "Franklin",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "6",
+    "chicago:building_id": "340480"
+  }
+},
+{
+  "type": "way",
+  "id": 210680230,
+  "bounds": {
+    "minlat": 41.8951978,
+    "minlon": -87.6355513,
+    "maxlat": 41.8953236,
+    "maxlon": -87.6354496
+  },
+  "geometry": [
+    { "lat": 41.8953236, "lon": -87.6354721 },
+    { "lat": 41.8953222, "lon": -87.6354666 },
+    { "lat": 41.8953221, "lon": -87.6354538 },
+    { "lat": 41.8951986, "lon": -87.6354496 },
+    { "lat": 41.8951978, "lon": -87.6355488 },
+    { "lat": 41.8953104, "lon": -87.6355513 },
+    { "lat": 41.8953113, "lon": -87.6354723 },
+    { "lat": 41.8953236, "lon": -87.6354721 }
+  ],
+  "tags": {
+    "addr:housenumber": "715",
+    "addr:street": "North Franklin Street",
+    "addr:street:name": "Franklin",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "813727"
+  }
+},
+{
+  "type": "way",
+  "id": 210680474,
+  "bounds": {
+    "minlat": 41.8951855,
+    "minlon": -87.6368842,
+    "maxlat": 41.8954714,
+    "maxlon": -87.6361936
+  },
+  "geometry": [
+    { "lat": 41.8954649, "lon": -87.6368842 },
+    { "lat": 41.8954657, "lon": -87.6368146 },
+    { "lat": 41.8954684, "lon": -87.6365560 },
+    { "lat": 41.8954714, "lon": -87.6362767 },
+    { "lat": 41.8954714, "lon": -87.6361989 },
+    { "lat": 41.8951977, "lon": -87.6361936 },
+    { "lat": 41.8951855, "lon": -87.6368712 },
+    { "lat": 41.8954649, "lon": -87.6368842 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "311",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "5",
+    "chicago:building_id": "340504"
+  }
+},
+{
+  "type": "way",
+  "id": 210680503,
+  "bounds": {
+    "minlat": 41.8951986,
+    "minlon": -87.6354577,
+    "maxlat": 41.8954787,
+    "maxlon": -87.6349587
+  },
+  "geometry": [
+    { "lat": 41.8954731, "lon": -87.6354577 },
+    { "lat": 41.8954787, "lon": -87.6350315 },
+    { "lat": 41.8954197, "lon": -87.6350303 },
+    { "lat": 41.8954206, "lon": -87.6349587 },
+    { "lat": 41.8952052, "lon": -87.6349592 },
+    { "lat": 41.8951986, "lon": -87.6354496 },
+    { "lat": 41.8953221, "lon": -87.6354538 },
+    { "lat": 41.8954731, "lon": -87.6354577 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "225",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "813712",
+    "name": "Seven"
+  }
+},
+{
+  "type": "way",
+  "id": 210680542,
+  "bounds": {
+    "minlat": 41.8943803,
+    "minlon": -87.6369722,
+    "maxlat": 41.8946596,
+    "maxlon": -87.6363345
+  },
+  "geometry": [
+    { "lat": 41.8943803, "lon": -87.6369643 },
+    { "lat": 41.8946525, "lon": -87.6369722 },
+    { "lat": 41.8946596, "lon": -87.6363413 },
+    { "lat": 41.8944462, "lon": -87.6363345 },
+    { "lat": 41.8944412, "lon": -87.6366125 },
+    { "lat": 41.8943889, "lon": -87.6366114 },
+    { "lat": 41.8943803, "lon": -87.6369643 }
+  ],
+  "tags": {
+    "addr:housenumber": "321-325",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Huron Street",
+    "addr:street:name": "Huron",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "8",
+    "chicago:building_id": "341969",
+    "name": "Urban Innovations"
+  }
+},
+{
+  "type": "way",
+  "id": 210680676,
+  "bounds": {
+    "minlat": 41.8956846,
+    "minlon": -87.6354051,
+    "maxlat": 41.8960384,
+    "maxlon": -87.6352295
+  },
+  "geometry": [
+    { "lat": 41.8956846, "lon": -87.6354022 },
+    { "lat": 41.8958475, "lon": -87.6354051 },
+    { "lat": 41.8958485, "lon": -87.6353636 },
+    { "lat": 41.8960200, "lon": -87.6353654 },
+    { "lat": 41.8960363, "lon": -87.6353450 },
+    { "lat": 41.8960384, "lon": -87.6352330 },
+    { "lat": 41.8956857, "lon": -87.6352295 },
+    { "lat": 41.8956846, "lon": -87.6354022 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "879989"
+  }
+},
+{
+  "type": "way",
+  "id": 240073322,
+  "bounds": {
+    "minlat": 41.8948658,
+    "minlon": -87.6366976,
+    "maxlat": 41.8951055,
+    "maxlon": -87.6357943
+  },
+  "geometry": [
+    { "lat": 41.8948658, "lon": -87.6366940 },
+    { "lat": 41.8950977, "lon": -87.6366976 },
+    { "lat": 41.8951055, "lon": -87.6357980 },
+    { "lat": 41.8948737, "lon": -87.6357943 },
+    { "lat": 41.8948713, "lon": -87.6360681 },
+    { "lat": 41.8948658, "lon": -87.6366940 }
+  ],
+  "tags": {
+    "access": "yes",
+    "addr:city": "Chicago",
+    "addr:housenumber": "310",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Huron Street",
+    "building": "construction",
+    "building:levels": "7",
+    "fee": "yes",
+    "name": "310 W Huron",
+    "parking": "surface"
+  }
+},
+{
+  "type": "way",
+  "id": 240806164,
+  "bounds": {
+    "minlat": 41.8951853,
+    "minlon": -87.6370046,
+    "maxlat": 41.8954649,
+    "maxlon": -87.6368712
+  },
+  "geometry": [
+    { "lat": 41.8954649, "lon": -87.6368842 },
+    { "lat": 41.8954625, "lon": -87.6369717 },
+    { "lat": 41.8954374, "lon": -87.6370046 },
+    { "lat": 41.8951853, "lon": -87.6369990 },
+    { "lat": 41.8951855, "lon": -87.6368712 },
+    { "lat": 41.8954649, "lon": -87.6368842 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:country": "US",
+    "addr:housenumber": "331",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "amenity": "restaurant",
+    "building": "commercial",
+    "building:levels": "5",
+    "check_date": "2025-10-31",
+    "cuisine": "italian",
+    "name": "Club Lago",
+    "opening_hours": "Mo-Th 11:00-22:00; Fr-Sa 11:00-23:00",
+    "phone": "+1-312-951-2849",
+    "url": "http://www.clublago.com/home.html",
+    "website": "https://clublago.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1079691176,
+  "bounds": {
+    "minlat": 41.8943822,
+    "minlon": -87.6363413,
+    "maxlat": 41.8946637,
+    "maxlon": -87.6357754
+  },
+  "geometry": [
+    { "lat": 41.8946596, "lon": -87.6363413 },
+    { "lat": 41.8944462, "lon": -87.6363345 },
+    { "lat": 41.8943822, "lon": -87.6363336 },
+    { "lat": 41.8943902, "lon": -87.6357754 },
+    { "lat": 41.8946637, "lon": -87.6357847 },
+    { "lat": 41.8946596, "lon": -87.6363413 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "311",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Huron Street",
+    "architect": "NORR",
+    "building": "apartments",
+    "building:levels": "15",
+    "check_date": "2026-12-13",
+    "name": "311 W Huron",
+    "website": "https://311whuron.com/"
+  }
+}
+
+  ]
+}
+

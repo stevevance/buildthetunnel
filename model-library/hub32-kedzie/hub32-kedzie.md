@@ -11,6 +11,7 @@
 - v3 (same day, on the Mac, the user: the roof "is not arched that much and it doesn't cover the center - the center is open"; "the support structure is too low to the road ... trucks would hit it"): the station house's arch has 0.4 m of rise and its roof covers only the platforms, the trusses open over the tracks; the cross girders are framed flush with the track girders (bottoms about 4.7 m over Lake St, 4.5 m over Kedzie Ave, was 3.8 and 3.0), and the span girders over Kedzie are 1.4 m deep (was 1.9). Clearances assumed, not measured. Stills: model-library/hub32-kedzie/stills/v3-*.
 
 - v4.1 (2026-12-23): Kedzie's bike lane lines are solid, with bike symbols. The street has one travel lane each way; its real dashes made it read as six lanes.
+- v4.2 (2026-12-23): the station's lifts are light gray metal with rows of dark slots, as photos of the Hatchery next door show, not brick with green caps.
 - v4 (2026-12-23, on the Mac): Hub32 rebuilt and moved; the station's stairs corrected; the streets added. The user saw that the building and the
   street stair were much too close together. Two causes: v1 took the module's centre for Kedzie Ave's centre line (which is 6 to 8 m east of it), so the
   building stood about 9 m too far west, and the stair was drawn at x -9.8 instead of at the curb, with nothing on the east side of the street.
