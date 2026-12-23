@@ -1,3 +1,26 @@
+## Version 5 (December 22, 2026): realism and finish
+
+Platforms, tracks, stairs, stationhouse, elevators and piers are where version 4 had them.
+
+**The finish** comes from the kit: `rleKit({ THREE, finish: "fine" })` (listed in `rle-kit.js`'s header). It is off by default, so
+Michigan and 130th keep their looks until their own upgrade. Repeated pieces are InstancedMesh. The perforated red metal is a
+low-opacity texture with no alpha test, so it settles to an even see-through red at a distance.
+
+**Errors fixed:** the crosswalk bars ran across the traffic instead of along it; the railroad crossing was a sheet 0.55 m up with
+103rd St running flat underneath (now short ramps up to panels at the rails' height); many surfaces shared a plane.
+Until this version the elevator towers had a glass strip on their outer face; CTA's renderings show solid red, so it's gone.
+
+**Options:** `train` (true; false leaves out the stopped train), `makeTrain` (null; a function that builds the train instead).
+Chicago Cityscape's 360-page copy had both already; the library file and that copy now need to differ only in import paths.
+New exports: `RLE_103RD_BBOX`, `rle103rdBuildingFootprints(origin)`.
+
+**Assumed (no source shows them):** roof plant, lobby interior, cable trays' size, bracing, the pipes' route, curb ramps' plates, stop
+lines, lane lines, the ramps to the crossing, plant species, the service buildings' doors and louvres, light staining.
+
+Sources: the CTA renderings already listed here (VIS01 to VIS04, April 2025 aerial and stationhouse), looked at only. CTA's
+renderings page had nothing newer than June 18, 2026 on December 22, 2026. Side-by-sides: `private/compare-2026-12-22/`.
+Stills in the Development Map's light: `stills/`.
+
 ## RLE 103rd v4: the stationhouse from the January 2026 plan, two elevators in it (model-library/rle-103rd/rle-103rd.js, 2026-12-04)
 
 Steven, watching the tour: "are there really 3 elevators? usually cta would put the elevators connected to the station house, not this far away".

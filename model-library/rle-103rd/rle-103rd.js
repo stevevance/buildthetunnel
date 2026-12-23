@@ -90,13 +90,14 @@
 // two service buildings' height and use. Not changed, though the plan differs: the plan's piers stand 70 and 21.5 m north
 // and 10.5, 31.4 and 54.5 m south of 103rd St (the model's: 86, 54 and 22 north; 13, 35 and 57 south), and its outline of
 // the structure overhead is 21 m wide (the model's deck: 15.9 m).
-// Counts (version 4): 178,330 triangles, 65 materials (glTF).
+// Version 5 (December 22, 2026): the kit's "fine" finish and new streets; see rle-103rd.md. Counts: about 198,000 triangles, 59 materials.
 //
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]). Pass { origin: RLE_103RD_CENTRE } to put
 // the guideway's centre line over the middle of 103rd St at (0, 0, 0). It needs a browser (or another DOM with <canvas>):
 // the textures are painted on canvas. Nothing is random.
 import { rleKit } from "../rle-kit/rle-kit.js";
 
+export const RLE_103RD_BBOX = [-87.63440, 41.70516, -87.63265, 41.70872];   // [west, south, east, north], round everything drawn
 export const RLE_103RD_CENTRE = [-87.633411, 41.707051];         // the middle of OSM's two RLE ways, over the 103rd St centre line
 const FILM_ORIGIN = [-87.620063, 41.863968];
 
@@ -162,9 +163,17 @@ export function rle103rdSite(origin = FILM_ORIGIN) {
   return [[...r, r[0], r[1]]];
 }
 
+// The new buildings' outlines (the stationhouse with its towers, the two service buildings, the two exit enclosures), as
+// closed rings [x0, z0, ...] of local metres round origin, for a map's own buildings standing there
+export function rle103rdBuildingFootprints(origin = RLE_103RD_CENTRE) {
+  const P = frame(...local(origin)(...RLE_103RD_CENTRE)), su = DECKW / 2 + 1.45;
+  return [[ST.u0, ST.u1, ST.v0, ST.v1], [-6.3, -3.1, -80.2, -69.7], [3.1, 6.3, -77.6, -69.7], [-su - 2.4, -su + 2.4, 24, 33], [su - 2.4, su + 2.4, 24, 33]]
+    .map(([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d], [a, c]].flatMap(([u, v]) => P(u, v)));
+}
+
 export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeTrain = null }) {   // 360-page patch: makeTrain(opts) builds the stopped train in place of the kit's train() (Chicago Cityscape passes its CTA 7000-series, model/cta-7000.js)   // 360-page patch: train: false leaves out the stopped train (Chicago Cityscape's platform view, where it would hide everything west of the line)
   const [cx, cz] = local(origin)(...RLE_103RD_CENTRE);
-  const K = rleKit({ THREE });
+  const K = rleKit({ THREE, finish: "fine" });
   const g = new THREE.Group();
   g.name = "rle-103rd";
   g.position.set(cx, 0, cz);
@@ -186,13 +195,6 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
     if (repeat) t.wrapS = t.wrapT = THREE.RepeatWrapping;
     return t;
   };
-  const sawtooth = canvas(256, 128, (x, w, h) => {               // 8 m of the red screen, 3.6 m tall: sawtooth top, mesh
-    x.clearRect(0, 0, w, h);
-    x.fillStyle = "rgba(201,42,48,0.62)";
-    for (let i = 0; i < 2; i++) { x.beginPath(); x.moveTo(i * 128, h); x.lineTo(i * 128, 40); x.lineTo(i * 128 + 128, 6); x.lineTo(i * 128 + 128, h); x.fill(); }
-    x.fillStyle = "rgba(160,24,30,0.85)";
-    for (let i = 0; i < 2; i++) { x.beginPath(); x.moveTo(i * 128 + 64, h); x.lineTo(i * 128 + 128, 6); x.lineTo(i * 128 + 128, h); x.fill(); }
-  });
   const signText = (txt, opts = {}) => canvas(opts.w || 512, opts.h || 128, (x, w, h) => {
     x.fillStyle = opts.bg || "#ffffff"; x.fillRect(0, 0, w, h);
     x.fillStyle = opts.fg || "#1d1d1b"; x.textAlign = "center"; x.textBaseline = "middle";
@@ -201,13 +203,13 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
   });
   const M = {};
   const mat = (k, o) => (M[k] = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.DoubleSide, ...o }));
-  mat("screen", { map: tex(sawtooth), transparent: true, alphaTest: 0.2 });
   mat("rail", { color: 0x6a6460, roughness: 0.4, metalness: 0.6 });
-  mat("tie", { color: 0x8d8780 });
   mat("ballast", { color: 0x7d766e });
-  mat("asphalt", { color: 0x55565a });
-  mat("sidewalk", { color: 0xbdbab3 });
-  mat("lawn", { color: 0x7d8c5a });
+  mat("lawn", { map: tex(canvas(256, 256, (x, w, h) => {          // 8 m of mown grass, faintly mottled
+    x.fillStyle = "#86965f"; x.fillRect(0, 0, w, h);
+    for (let i = 0; i < 5000; i++) { x.fillStyle = K.hash(i * 1.3) < 0.5 ? "rgba(60,80,30,0.14)" : "rgba(190,200,130,0.12)"; x.fillRect(K.hash(i * 2.1) * w, K.hash(i * 3.7) * h, 3, 3); }
+  })), roughness: 1 });
+  M.asphalt = K.M.asphalt; M.sidewalk = K.M.walk; M.formed = K.M.formed; M.curb = K.M.concreteDark;   // the kit's
   mat("white", { color: 0xf3f3f1 });
   mat("yellow", { color: 0xe9b92a });
   mat("busRed", { color: 0xa8382f });
@@ -254,7 +256,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
     // (ALONG_W turns the part's +x to the south, toward v1, so a positive turn about its z raises the v1 end)
     put(K.guideway(wide ? { length: len, width: DECKW, depth: DEPTH - TOR_D, soffitWidth: 8.4, parapets: [false, false] }
       : { length: len, width: 9.24, depth: DEPTH - TOR_D, soffitWidth: 5.2, parapets: [true, true] }), 0, (y0 + y1) / 2, vm, ALONG_W).rotation.z = pitch;
-    put(K.trackPair({ length: len, centres: 2 * TC }), 0, (y0 + y1) / 2, vm, ALONG_W).rotation.z = pitch;
+    put(K.trackPair({ length: len, centres: 2 * TC, fasteners: false }), 0, (y0 + y1) / 2, vm, ALONG_W).rotation.z = pitch;
   }
   for (const v of PIERS) {
     const station = v >= D_N && v <= D_S;
@@ -280,13 +282,13 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
   // deep below the treads, and the landing at the top down to the deck, with no posts; the kit's stairEnclosure (legs: false)
   // draws the treads, the mesh enclosure and the landing
   const skirt = (uc, foot, run, rise) => {
-    const w = STAIR_W / 2 + 0.03, d = 1.4, y = (t) => rise * t - 0.36;
+    const w = STAIR_W / 2 + 0.06, d = 1.4, y = (t) => rise * t - 0.2;
     for (const sg of [-1, 1]) quad("red", [uc + sg * w, Math.max(0, y(0) - d), foot], [uc + sg * w, y(1) - d, foot + run], [uc + sg * w, y(1), foot + run], [uc + sg * w, Math.max(0.05, y(0)), foot],
       [0, 0], [run / 2, 0], [run / 2, 0.7], [0, 0.7]);
     quad("red", [uc - w, y(1) - d, foot + run], [uc + w, y(1) - d, foot + run], [uc + w, Math.max(0, y(0) - d), foot], [uc - w, Math.max(0, y(0) - d), foot], [0, 0], [2, 0], [2, run / 2], [0, run / 2]);
-    for (const sg of [-1, 1]) quad("red", [uc + sg * w, rise - 0.36 - d, foot + run], [uc + sg * w, rise - 0.36 - d, foot + run + 3.5], [uc + sg * w, rise - 0.3, foot + run + 3.5], [uc + sg * w, rise - 0.3, foot + run],
+    for (const sg of [-1, 1]) quad("red", [uc + sg * w, rise - 0.2 - d, foot + run], [uc + sg * w, rise - 0.2 - d, foot + run + 3.5], [uc + sg * w, rise - 0.2, foot + run + 3.5], [uc + sg * w, rise - 0.2, foot + run],
       [0, 0], [1.75, 0], [1.75, 0.7], [0, 0.7]);
-    quad("red", [uc - w, rise - 0.36 - d, foot + run], [uc + w, rise - 0.36 - d, foot + run], [uc + w, rise - 0.36 - d, foot + run + 3.5], [uc - w, rise - 0.36 - d, foot + run + 3.5]);
+    quad("red", [uc - w, rise - 0.2 - d, foot + run], [uc + w, rise - 0.2 - d, foot + run], [uc + w, rise - 0.2 - d, foot + run + 3.5], [uc - w, rise - 0.2 - d, foot + run + 3.5]);
   };
 
   // ======== the main stationhouse (north of 103rd), with the elevators, the escalators and the stairs in it ========
@@ -307,14 +309,18 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
     const enc = { rise, run, width: STAIR_W / 2, height: 4.2, landingBottom: 0.1, landingTop: 3.5, legs: false };
     const boxN = EL.v + EL.w / 2 - 0.05;                          // the box's north face, just inside the tower's south face
     put(K.elevatorTower({ width: foot - boxN, depth: 5.0, height: 6.0, glass: false, doors: [] }), s * (SU + 0.4), 0, (foot + boxN) / 2, side(s));
-    put(K.stairEnclosure({ ...enc, landings: 0 }), s * (SU + STAIR_W / 4), 0, foot, ALONG_W);
-    put(K.stairEnclosure({ ...enc, kind: "escalator" }), s * (SU - STAIR_W / 4), 0, foot, ALONG_W);
+    put(K.stairEnclosure({ ...enc, landings: 0, walls: s > 0 ? [true, false] : [false, true] }), s * (SU + STAIR_W / 4), 0, foot, ALONG_W);
+    put(K.stairEnclosure({ ...enc, kind: "escalator", walls: s > 0 ? [false, true] : [true, false] }), s * (SU - STAIR_W / 4), 0, foot, ALONG_W);
     skirt(s * SU, foot, run, rise);
   }
   // two low service buildings north of the stationhouse, under the deck: the plan's two small rectangles in a paved yard
   // (their use isn't labelled; 3.2 m tall is assumed)
-  flat("sidewalk", -8.9, 8.4, -83.3, -67.6, 0.03);
-  box("concreteDark", -6.3, -3.1, 0, 3.2, -80.2, -69.7); box("concreteDark", 3.1, 6.3, 0, 3.2, -77.6, -69.7);
+  { const sb = K.builder("service buildings");                   // formed concrete, a metal coping, steel doors and louvres (assumed)
+    for (const [u0, u1, v0, v1] of [[-6.3, -3.1, -80.2, -69.7], [3.1, 6.3, -77.6, -69.7]]) {
+      sb.box("formed", u0, u1, 0, 3.2, v0, v1, 3, "y-"); K.ibox(sb, "darkSteel", u0 - 0.06, u1 + 0.06, 3.1, 3.3, v0 - 0.06, v1 + 0.06); K.ibox(sb, "platform", u0 + 0.2, u1 - 0.2, 3.28, 3.33, v0 + 0.2, v1 - 0.2);
+      for (const v of [v0 + 2, v1 - 2.4]) { const w = u0 < 0 ? u0 : u1, o = Math.sign(w); K.ibox(sb, "stainless", w - o * 0.02, w + o * 0.05, 0, 2.2, v - 0.55, v + 0.55); for (let k = 0; k < 5; k++) K.ibox(sb, "darkSteel", w - o * 0.02, w + o * 0.05, 1.3 + k * 0.2, 1.4 + k * 0.2, v + 1, v + 2.2); }
+    }
+    put(sb.done(), 0, 0, 0); }
 
   // ======== the exit-only auxiliary entrance (south of 103rd) ========
   for (const s of SIDES) {
@@ -329,8 +335,8 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
 
   // ======== the plazas ========
   const plazaU0 = EGG[1] + 0.1, plazaU1 = 14.2;
-  const pav = (v0, v1) => put(K.pavers({ width: plazaU1 - plazaU0, depth: v1 - v0, bandEvery: 7, bandWidth: 1.2, bands: "z" }), (plazaU0 + plazaU1) / 2, 0.0, (v0 + v1) / 2);
-  pav(-78, -10.2); pav(10.2, 60);
+  const pav = (v0, v1) => put(K.pavers({ width: plazaU1 - plazaU0, depth: v1 - v0, bandEvery: 7, bands: "z", colours: ["#b0aaa3", "#a69e96", "#9a8f86", "#a69e96", "#b0aaa3", "#b5b2ae", "#938478"] }), (plazaU0 + plazaU1) / 2, 0.0, (v0 + v1) / 2);
+  pav(-83.3, -10.2); pav(10.2, 60);
   // planters: the prairie beds at the plaza corners on 103rd (VIS01, VIS04) and along the stationhouse
   for (const [u, v, w, d, sd] of [[-6.5, -13.8, 8, 3.4, 1], [9.5, -15, 6, 3.6, 2], [-6.8, 13.6, 7.5, 3.4, 3], [10.2, 14.5, 6.5, 3.6, 4],
     [10.5, 44, 5, 2.6, 5]]) put(K.planter({ width: w, depth: d, seed: sd }), u, 0, v);
@@ -351,8 +357,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
   // bus shelters on 103rd, west of Eggleston and east of the plaza
   put(K.busShelter(), -27, 0, -9.0); put(K.busShelter(), -27, 0, 9.0, Math.PI);
   // the red sawtooth screen along the east side, toward the railroad (VIS02)
-  for (const [v0, v1] of [[-78, -11], [11, 60]])
-    quad("screen", [14.6, 0, v0], [14.6, 0, v1], [14.6, 3.6, v1], [14.6, 3.6, v0], [0, 0], [(v1 - v0) / 8, 0], [(v1 - v0) / 8, 1], [0, 1]);
+  for (const [v0, v1] of [[-78, -11], [11, 60]]) put(K.fence({ length: v1 - v0, pitch: 8, lo: 2.4, hi: 3.7, saw: true }), 14.6, 0, v0, ALONG_W);
 
   // ======== trees, people, the bus ========
   const T = [];
@@ -361,8 +366,9 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
     [30, -16, 8], [-24, 60, 9], [-36, -40, 11]]) T.push({ u, v, height: 8 + (i % 3) * 1.2, crown: 2.6 + (i % 2) * 0.7, seed: 40 + i });
   put(K.trees(T.map(({ u, v, ...t }) => ({ x: u, z: v, ...t }))), 0, 0, 0);
   // tree grates (2026-11-28: no tree stands on bare paving): Eggleston's street trees in its west sidewalk, the plazas' on the pavers
-  { const gg = new THREE.BoxGeometry(1.5, 0.065, 1.5), gm = new THREE.MeshStandardMaterial({ color: 0x3b3b3a, roughness: 0.9 }); gm.name = "treeGrate";
-    for (const t of T) if ((t.u > EGG[0] - 3.2 && t.u < EGG[0]) || (t.u > plazaU0 && t.u < plazaU1 && Math.abs(t.v) > 10.2)) put(new THREE.Mesh(gg, gm), t.u, 0.0325, t.v); }
+  { const gb = K.builder("tree grates");
+    for (const t of T) if ((t.u > EGG[0] - 3.2 && t.u < EGG[0]) || (t.u > plazaU0 && t.u < plazaU1 && Math.abs(t.v) > 10.2)) K.ibox(gb, "darkSteel", t.u - 0.75, t.u + 0.75, 0, 0.08, t.v - 0.75, t.v + 0.75);
+    put(gb.done(), 0, 0, 0); }
   // people: on the platforms, in the plazas, at the stops
   for (const s of SIDES) put(K.crowd({ n: 14, width: 80, depth: 2.6, seed: s > 0 ? 11 : 12, walkers: 0.3 }), s * (EDGE + 2.0), surf(-10), -14, side(s));
   put(K.crowd({ n: 14, width: 16, depth: 9, seed: 21, walkers: 0.6 }), 0, 0, -16);
@@ -373,31 +379,48 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
 
   // ======== the streets, the railroad beside the station ========
   flat("lawn", -45, 32, -84, 64, -0.03);
-  flat("asphalt", -60, 40, -7, 7, 0.0);                                                     // W 103rd St
-  flat("sidewalk", -60, plazaU0, -10.2, -7, 0.02); flat("sidewalk", -60, plazaU0, 7, 10.2, 0.02);
-  flat("sidewalk", plazaU0, 14.6, -10.2, -7, 0.02); flat("sidewalk", plazaU0, 14.6, 7, 10.2, 0.02);
-  for (const dv of [-0.12, 0.12]) flat("yellow", -60, 40, dv - 0.05, dv + 0.05, 0.01);
-  flat("busRed", -60, EGG[0], -7, -3.6, 0.008); flat("busRed", EGG[1], 14, 3.6, 7, 0.008);   // bus-only lanes
-  for (let u = EGG[1] + 0.6; u <= EGG[1] + 3.6; u += 0.6) flat("white", u, u + 0.4, -6.8, 6.8, 0.012);  // zebra across 103rd
-  flat("asphalt", EGG[0], EGG[1], -84, -7, 0.0); flat("asphalt", EGG[0], EGG[1], 7, 64, 0.0);    // S Eggleston Ave, two-way
-  flat("sidewalk", EGG[0] - 3.2, EGG[0], -84, -7, 0.02); flat("sidewalk", EGG[0] - 3.2, EGG[0], 7, 64, 0.02);
-  for (const dv of [-0.08, 0.08]) { flat("yellow", (EGG[0] + EGG[1]) / 2 + dv - 0.05, (EGG[0] + EGG[1]) / 2 + dv + 0.05, -84, -7, 0.01); flat("yellow", (EGG[0] + EGG[1]) / 2 + dv - 0.05, (EGG[0] + EGG[1]) / 2 + dv + 0.05, 7, 64, 0.01); }
-  for (let v = -9.8; v <= -7.2; v += 0.6) flat("white", EGG[0], EGG[1], v, v + 0.35, 0.012);   // zebras across Eggleston
-  for (let v = 7.2; v <= 9.8; v += 0.6) flat("white", EGG[0], EGG[1], v, v + 0.35, 0.012);
-  quad("busOnly", [-36, 0.02, -6.6], [-31, 0.02, -6.6], [-31, 0.02, -4.0], [-36, 0.02, -4.0]);
-  quad("busOnly", [8, 0.02, 6.6], [3, 0.02, 6.6], [3, 0.02, 4.0], [8, 0.02, 4.0]);
+  // Each layer lies 2 cm or more above the one under it: lawn -0.03, asphalt 0, bus lanes 0.022, paint 0.045, sidewalks 0.05,
+  // curbs and ramp plates 0.08
+  const EG0 = EGG[0], EG1 = EGG[1], EGM = (EG0 + EG1) / 2, RAMP_W = 12;                        // RAMP_W: where 103rd starts up to the railroad
+  flat("asphalt", -60, RAMP_W, -7, 7, 0.0);                                                  // W 103rd St
+  flat("asphalt", EG0, EG1, -84, -7, 0.0); flat("asphalt", EG0, EG1, 7, 64, 0.0);            // S Eggleston Ave, two-way
+  for (const s of SIDES) { const v = (a, b, k, u0, u1, y) => flat(k, u0, u1, Math.min(s * a, s * b), Math.max(s * a, s * b), y), far = s < 0 ? 84 : 64;
+    v(7, 10.2, "sidewalk", -60, EG0, 0.05); v(7, 10.2, "sidewalk", EG1, 14.6, 0.05); v(10.2, far, "sidewalk", EG0 - 3.2, EG0, 0.05);
+    v(s < 0 ? 83.3 : 60, far, "sidewalk", EG1, EG1 + 1.6, 0.05);
+    const curb = (u0, u1, v0, v1) => box("curb", u0, u1, 0, 0.08, Math.min(s * v0, s * v1), Math.max(s * v0, s * v1));
+    curb(-60, EG0 - 4, 6.98, 7.16); curb(EG0 - 0.4, EG0 + 0.0, 6.98, 7.16); curb(EG1 + 4, 14.6, 6.98, 7.16); curb(EG0 - 0.16, EG0 + 0.02, 10.4, far); curb(EG1 - 0.02, EG1 + 0.12, 10.4, far);
+    // curb ramps: brick-red tactile plates where each crosswalk meets the sidewalk
+    for (const u of [EG0 - 3.4, EG1 + 1.0]) box("busRed", u + 0.2, u + 2.4, 0, 0.08, Math.min(s * 7.15, s * 7.75), Math.max(s * 7.15, s * 7.75));
+    for (const [a, b] of [[EG0 - 0.75, EG0 - 0.15], [EG1 + 0.15, EG1 + 0.75]]) box("busRed", a, b, 0, 0.08, Math.min(s * 7.9, s * 9.7), Math.max(s * 7.9, s * 9.7));
+    // crosswalks: bars laid along the traffic, stepped across the street (VIS01, the aerial; until December 2026 they ran the wrong way)
+    for (let k = 0; k < 7; k++) { const u = EG0 + 0.45 + k * 1.15; box2(u, u + 0.6, s * 7.4, s * 10); }
+    for (let u = EG0 + (s < 0 ? 0.3 : 4.3); u < EG0 + 0.4 + (s < 0 ? 0 : 4); u += 9) box2(u, u + 3.6, s * 11, s * 11.45);          // stop lines
+  }
+  function box2(u0, u1, v0, v1) { flat("white", u0, u1, Math.min(v0, v1), Math.max(v0, v1), 0.045); }
+  for (const u of [EG0 - 3.4, EG1 + 0.8]) for (let k = 0; k < 11; k++) box2(u, u + 2.8, -6.6 + k * 1.24, -6.0 + k * 1.24);
+  box2(EG0 - 4.9, EG0 - 4.45, 0.3, 6.7); box2(EG1 + 4.6, EG1 + 5.05, -6.7, -0.3);             // stop lines on 103rd
+  for (const [a, b] of [[-60, EG0 - 5], [EG1 + 5.2, RAMP_W]]) { for (const dv of [-0.14, 0.14]) flat("yellow", a, b, dv - 0.05, dv + 0.05, 0.045); for (let u = a + 1; u < b - 2; u += 6) box2(u, u + 2.4, (a < EG0 ? 1 : -1) * 3.48, (a < EG0 ? 1 : -1) * 3.6); }
+  for (const [a, b] of [[-84, -12], [12, 64]]) for (const du of [-0.14, 0.14]) flat("yellow", EGM + du - 0.05, EGM + du + 0.05, a, b, 0.045);
+  flat("busRed", -60, EG0 - 5, -6.95, -3.6, 0.022); flat("busRed", EG1 + 5.2, RAMP_W, 3.6, 6.95, 0.022);   // bus-only lanes, softly edged in white
+  box2(-60, EG0 - 5, -3.62, -3.5); box2(EG1 + 5.2, RAMP_W, 3.5, 3.62);
+  quad("busOnly", [-36, 0.045, -6.6], [-31, 0.045, -6.6], [-31, 0.045, -4.0], [-36, 0.045, -4.0]);
+  quad("busOnly", [8, 0.045, 6.6], [3, 0.045, 6.6], [3, 0.045, 4.0], [8, 0.045, 4.0]);
   // the Union Pacific: ballast, ties, rails; its crossing of 103rd; the gates
   for (const t of UP_TRACKS) {
     prismV("ballast", -84, 64, [[t - 2.4, 0], [t + 2.4, 0], [t + 1.6, 0.35], [t - 1.6, 0.35]]);
-    for (let v = -83.6; v < 64; v += 0.6) box("tie", t - 1.3, t + 1.3, 0.35, 0.5, v - 0.11, v + 0.11);
+    const tb = K.builder("ties"); for (let v = -83.6; v < 64; v += 0.6) if (Math.abs(v) > 7.2) K.ibox(tb, "wood", t - 1.3, t + 1.3, 0.3, 0.48, v - 0.11, v + 0.11); put(tb.done(), 0, 0, 0);
     for (const r of [-0.7175, 0.7175]) box("rail", t + r - 0.035, t + r + 0.035, 0.5, 0.67, -84, 64);
   }
-  flat("concreteDark", 18.0, 27.2, -7, 7, 0.55);
+  // 103rd St climbs to the crossing on short ramps, its panels just under the rails' heads (until December 2026 the panels
+  // were a sheet 0.55 m up with the street running flat underneath)
+  prismV("asphalt", -7, 7, [[RAMP_W, 0], [40, 0], [33.4, 0.0], [27.6, 0.6], [17.6, 0.6]]);
+  for (const t of UP_TRACKS) { box("formed", t - 0.62, t + 0.62, 0.55, 0.645, -6.9, 6.9); for (const o of [-1.25, 1.25]) box("formed", t + o - 0.42, t + o + 0.42, 0.55, 0.645, -6.9, 6.9); }
+  flat("asphalt", 33.4, 40, -7, 7, 0.02);
   // Each gate stands at the right-hand curb of the lanes it stops (west of the tracks on the south curb for eastbound
   // traffic, east of them on the north curb for westbound), its arm across those lanes to 1.3 m short of the centre line.
   // (Until 2026-12-04 the arms ran along 103rd St, beside it, from the opposite corners.)
   for (const [u, v, dir] of [[17.6, 8.6, 1], [27.6, -8.6, -1]]) {
-    box("darkSteel", u - 0.12, u + 0.12, 0, 4.2, v - 0.12, v + 0.12);
+    box("darkSteel", u - 0.12, u + 0.12, 0, 4.2, v - 0.12, v + 0.12); box("darkSteel", u - 0.1, u + 0.1, 1.05, 1.37, Math.min(v + dir * 0.7, v - dir * 0.36), Math.max(v + dir * 0.7, v - dir * 0.36));   // the arm's pivot and counterweight
     for (let i = 0; i < 7; i++) { const a = v - dir * (0.3 + i), b = v - dir * (1.3 + i); box(i % 2 ? "busRed" : "white", u - 0.06, u + 0.06, 1.15, 1.27, Math.min(a, b), Math.max(a, b)); }
   }
 

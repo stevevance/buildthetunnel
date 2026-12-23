@@ -8,7 +8,8 @@
 // grid address, mid-landings on the stairs, the monolith sign, one merged mesh per material through K.bake) and rebuilds the
 // plaza from CTA's June 18, 2026 plaza renderings, each matched from a solved camera (VIS02 from above the Agape Center's roof,
 // VIS03 at eye level under the deck's east edge looking south, VIS04A and VIS04B from the plaza's north end looking south-west):
-// see "the plaza" below. Counts (v3): 184,129 triangles, 65 meshes (one instanced), 64 materials in the glTF; builds in
+// see "the plaza" below. Version 3 (December 22, 2026): the kit's "fine" finish, about 207,000 triangles,
+// 61 materials; see rle-111th.md. Counts before it: 184,129 triangles, 65 meshes (one instanced), 64 materials in the glTF; builds in
 // about 0.3 s. Camera solves and side-by-sides: the session scratchpad's rle/111th-v3/ (solve.mjs, cams-r2.json).
 //
 // What it draws (kit parts unless marked "module"):
@@ -71,6 +72,7 @@
 
 import { rleKit, KIT_DEFAULTS } from "../rle-kit/rle-kit.js";
 
+export const RLE_111TH_BBOX = [-87.63338, 41.69072, -87.63112, 41.69515];   // [west, south, east, north], round everything drawn
 export const RLE_111TH_CENTRE = [-87.632524, 41.69247];          // stations_cta gid 151: on 111th Street, at the guideway
 
 // ---- the guideway's centreline, local metres from the centre, north to south (OpenStreetMap's two tracks' midpoint, made
@@ -161,14 +163,25 @@ function centreline() {
   return { len, at, sAtZ };
 }
 
+// The new buildings' outlines (the stationhouse, the two towers, the two exit enclosures), as closed rings [x0, z0, ...] of
+// local metres round origin, for a map's own buildings standing there
+export function rle111thBuildingFootprints(origin = RLE_111TH_CENTRE) {
+  const [cx, cz] = local(origin)(...RLE_111TH_CENTRE), path = centreline(), s0 = path.sAtZ(0), sTow = path.sAtZ(-17), sTop = s0 + (PLAT_N_STA - STA0) * FT + 12, rise = torAtSta(PLAT_N_STA + 12 / FT) + PLAT_H;
+  const box = (s, u, a, b) => { const p = path.at(s), q = (da, du) => [cx + p.x + p.tx * da + p.ex * (u + du), cz + p.z + p.tz * da + p.ez * (u + du)]; return [q(-a, -b), q(a, -b), q(a, b), q(-a, b), q(-a, -b)].flat(); };
+  const house = [[1, -33], [18.5, -33], [18.5, -11], [1, -11], [1, -33]].flatMap(([x, z]) => [cx + x, cz + z]);
+  return [house, box(sTow, 10.1, 2.2, 2), box(sTow, -10.1, 2.2, 2), ...[1, -1].map((e) => box(sTop - rise * 1.6 - 4.5, e * 9.8, 2.5, 1.7))];
+}
+
 // train: false leaves out the stopped train (a platform view); parkingLot: false leaves out the parking lot south of 111th
 // Street and its trees (Chicago Cityscape's development map draws the station without it)
 // makeTrain(opts) builds the stopped train in place of the kit's train() (Chicago Cityscape passes in its CTA 7000-series)
-export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, parkingLot = true, makeTrain = null }) {
+// street: false leaves out 111th Street (its pavement, markings, curbs and sidewalks) and upTracks: false the Union
+// Pacific's tracks: Chicago Cityscape's 360 views draw their own
+export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, street = true, upTracks = true, parkingLot = true, makeTrain = null }) {
   const L = local(origin), [cx, cz] = L(...RLE_111TH_CENTRE), g = new THREE.Group();
   g.name = "rle-111th";
   g.position.set(cx, 0, cz);
-  const K = rleKit({ THREE, seed: 111 }), M = K.M;
+  const K = rleKit({ THREE, seed: 111, finish: "fine" }), M = K.M;
   const path = centreline();
   const s0 = path.sAtZ(0);
   const sOf = (sta) => s0 + (sta - STA0) * FT;                                      // arc length at a station (ft)
@@ -209,7 +222,7 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
     while (s < path.len - 0.01) {
       let next;
       if (s >= sPN - 3 - 0.01 && s < sPS + 3 - 0.01) next = sPS + 3;                 // the straight station deck: one piece
-      else if ((s >= sPN - 15 - 0.01 && s < sPN - 3) || (s >= sPS + 3 - 0.01 && s < sPS + 15)) next = s + 2;   // tapers
+      else if ((s >= sPN - 15 - 0.01 && s < sPN - 3) || (s >= sPS + 3 - 0.01 && s < sPS + 15)) next = s + 12;   // the tapers: one piece each (until December 2026 six steps)
       else next = s + 8;
       if (s < sPN - 15 && next > sPN - 15) next = sPN - 15;
       if (s < sPS + 15 && next > sPS + 15 && s >= sPS + 3) next = sPS + 15;
@@ -219,9 +232,16 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
   for (const [a, b] of breaks) {
     const mid = (a + b) / 2, w = wAt(mid), station = w > W_LINE + 0.01;
     const depth = SOFFIT_BELOW_TOR - TOR_D;
-    const piece = K.guideway({ length: chord(a, b) + 0.25, width: w, depth, soffitWidth: station ? 9.0 : 5.4, parapets: station && mid > sPN && mid < sPS ? [false, false] : [true, true] });
+    const deck = station && mid > sPN && mid < sPS, L = chord(a, b) + (station && !deck ? 0.02 : 0.25);
+    const piece = K.guideway({ length: L, width: deck ? w : W_LINE, depth, soffitWidth: deck ? 9.0 : 5.4, parapets: deck ? [false, false] : [true, true] });
+    // a taper is a line girder splayed out to the station deck's section at its station end
+    if (station && !deck) piece.traverse((o) => { if (!o.isMesh || o.isInstancedMesh) return; const p = o.geometry.attributes.position, toStation = mid < sPN ? 1 : -1;
+      for (let i = 0; i < p.count; i++) { const f = Math.max(0, Math.min(1, 0.5 + toStation * p.getX(i) / L)), z = p.getZ(i), q = Math.abs(z); if (q > 2) p.setZ(i, z + Math.sign(z) * f * (q > 3.45 ? (W_STATION - W_LINE) / 2 : 1.8)); }
+      o.geometry.computeVertexNormals(); });
     span(piece, a, b, 0, deckY(a), deckY(b));
   }
+  // the wide deck's end faces, closing its edge beams where the tapers meet it
+  for (const s of [sPN - 3, sPS + 3]) for (const e of [-1, 1]) { const b = K.builder("deck end"); b.box("girder", -0.12, 0.12, -1.17, -0.02, -0.45, 0.45, 3); stand(b.done(), s, e * (W_STATION / 2 - 0.44), deckY(s)); }
   // the tracks (the same chords; plinths and rails)
   for (const [a, b] of breaks) span(K.trackPair({ length: chord(a, b) + 0.02, centres: 2 * TC, fasteners: false }), a, b, 0, deckY(a), deckY(b));
   // the scissors crossover (module): two diagonals between the tracks, each pair of rails eased from one track to the other
@@ -232,7 +252,7 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
       const f0 = i / n, f1 = (i + 1) / n, e = (f) => 0.5 - 0.5 * Math.cos(Math.PI * f);
       const sa = xa + (xb - xa) * f0, sb = xa + (xb - xa) * f1, ua = dir * TC * (1 - 2 * e(f0)) + r, ub = dir * TC * (1 - 2 * e(f1)) + r;
       const [x0, z0] = at(sa, ua), [x1, z1] = at(sb, ub), len = Math.hypot(x1 - x0, z1 - z0);
-      list.push([(x0 + x1) / 2, (torY(sa) + torY(sb)) / 2 - 0.075, (z0 + z1) / 2, Math.atan2(-(z1 - z0), x1 - x0), len]);
+      list.push([(x0 + x1) / 2, (torY(sa) + torY(sb)) / 2 - 0.1, (z0 + z1) / 2, Math.atan2(-(z1 - z0), x1 - x0), len]);
     }
     const im = new THREE.InstancedMesh(railGeo, M.rail, list.length), o = new THREE.Object3D();
     list.forEach(([x, y, z, yaw, len], i) => { o.position.set(x, y, z); o.rotation.set(0, yaw, 0); o.scale.set(len + 0.02, 1, 1); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
@@ -249,14 +269,16 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
       const w = wAt(s), station = w > W_LINE + 0.01;
       // kit v6: station piers are hammerheads, a crossbeam across the deck out under the edge beams (Steven, November 28)
       const opts = station ? { style: "crossbeam", carryWidth: w - 0.5, depth: SOFFIT_BELOW_TOR - TOR_D, spine: 9.0 } : { capWidth: 6.4 };
-      stand(K.pier({ height: torY(s) - SOFFIT_BELOW_TOR, radius: station ? 1.22 : 1.1, ...opts }), s, 0);
+      stand(K.pier({ height: torY(s) - SOFFIT_BELOW_TOR, radius: station ? 1.22 : 1.1, ...opts }), s, 0, 0, true);   // (turned so the drainpipe is on the north face, VIS03)
     }
   }
-  // the roundel on each side of the girder over 111th Street
-  { const s = path.sAtZ(-1), rg = new THREE.PlaneGeometry(2.0, 2.0), y = deckY(s) - 1.0;
+  // the roundel on each side of the girder over 111th Street (at z 3.2, clear of the deck's taper, which hid half of it at z -1)
+  { const s = path.sAtZ(3.2), rg = new THREE.PlaneGeometry(2.0, 2.0), y = deckY(s) - 1.0;
     for (const side of [-1, 1]) {
-      const [x, z] = at(s, side * (W_LINE / 2 + 0.02)), m = new THREE.Mesh(rg, K.signs.roundel("blue"));
-      m.position.set(x, y, z); m.rotation.y = yawAt(s) + (side > 0 ? Math.PI / 2 : -Math.PI / 2); m.name = "CTA roundel"; g.add(m);
+      const [x, z] = at(s, side * (W_LINE / 2 + 0.12)), m = new THREE.Mesh(rg, K.signs.roundel("blue"));
+      m.position.set(x, y, z); m.rotation.y = yawAt(s) + (side > 0 ? Math.PI : 0);   // facing out from the deck (until December 2026 it faced along the line)
+      m.name = "CTA roundel"; g.add(m);
+      const back = new THREE.Mesh(new THREE.CylinderGeometry(0.97, 0.97, 0.12, 32), M.darkSteel), [bx, bz] = at(s, side * (W_LINE / 2 + 0.04)); back.position.set(bx, y, bz); back.rotation.set(Math.PI / 2, m.rotation.y, 0, "YXZ"); g.add(back);   // its casing, fixed to the deck's edge
     } }
 
   // ======== the platforms and canopies ========
@@ -281,23 +303,37 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
     stand(K.stairEnclosure({ rise, run, width: 3.2, landingTop: LT, legs: false, stringers: true }), sFoot, 11.2, 0, false);   // against the deck edge
     // the bridge at platform level from the stair's top landing across to the platform
     const sBr = sTop + LT / 2, [x, z] = at(sBr, 9.4);
-    const br = new THREE.Group(); br.add(boxMeshG(M.red, -1.5, 1.5, -0.3, 3.0, -2.6, 2.6)); br.position.set(x, rise, z); br.rotation.y = yawAt(sBr); br.name = "east stair bridge"; g.add(br); }
+    // a short covered bridge in the stair's own panels: a concrete floor, perforated sides on a dark frame, folded edges
+    const bb = K.builder("east stair bridge"), tile = (w, h) => [[0, 0], [w / 0.6, 0], [w / 0.6, h / 0.6], [0, h / 0.6]];
+    bb.box("concrete", -1.44, 1.44, -0.28, -0.03, -2.55, 0.15, 2); bb.quad("redMesh", [-1.5, 3.16, 0.2], [1.5, 3.16, 0.2], [1.5, 3.16, -2.6], [-1.5, 3.16, -2.6], 1, tile(3, 2.8));
+    for (const q of [-1, 1]) { bb.quad("redMesh", [q * 1.5, 0, 0.2], [q * 1.5, 0, -2.6], [q * 1.5, 3.1, -2.6], [q * 1.5, 3.1, 0.2], 1, tile(2.8, 3.1)); for (const [ya, yb] of [[-0.34, 0.06], [2.96, 3.2]]) K.ibox(bb, "redSolid", q * 1.47, q * 1.58, ya, yb, -2.6, 0.2); for (const zz of [-2.5, -1.7, -0.9, -0.1]) K.ibox(bb, "redSolid", q * 1.49, q * 1.57, 0.04, 2.98, zz - 0.02, zz + 0.02); K.ibox(bb, "redDark", q * 1.36, q * 1.46, -0.02, 3.1, -1.35, -1.25); }
+    const br = bb.done(); br.position.set(x, rise, z); br.rotation.y = yawAt(sBr); br.name = "east stair bridge"; g.add(br); }
   // the exit-only auxiliary stairs at the north end: down from each platform, their feet to the north
   { const sTop = sPN + 12, rise = surfY(sTop), run = rise * 1.6;
     for (const side of [1, -1]) stand(K.stairEnclosure({ rise, run, width: 3.0, landingTop: 3 }), sTop - run, side * 9.8, 0, false);
     for (const side of [1, -1]) stand(K.exitEnclosure({ width: 5, depth: 3.4, sign: "Exit only" }), sTop - run - 4.5, side * 9.8, 0, side < 0); }
 
-  function boxMeshG(mat, x0, x1, y0, y1, z0, z1) { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, y1 - y0, z1 - z0), mat); m.position.set((x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2); return m; }
 
   // ======== the stationhouse (square to 111th Street; its front faces south) ========
   const SH = { x0: 1.0, x1: 18.5, z0: -33, z1: -11, h: 4.8 };
   put(K.stationhouse({ width: SH.x1 - SH.x0, depth: SH.z1 - SH.z0, height: SH.h, brick: "brown", name: "111th", front: { x0: -4.5, x1: 4.5 }, sideGlass: true }), (SH.x0 + SH.x1) / 2, 0, (SH.z0 + SH.z1) / 2);
 
   // ======== the street, sidewalks and plaza (module: the site) ========
-  boxMesh(M.asphalt, -70, 80, 0, 0.3, -7.5, 7.5, "111th Street");
-  boxMesh(M.concrete, -70, 80, 0, 0.42, -11, -7.5, "sidewalk (north)");
-  boxMesh(M.concrete, -70, 80, 0, 0.42, 7.5, 11, "sidewalk (south)");
-  { const p = K.pavers({ width: 5, depth: 25, bands: "none" }); put(p, 24.5, 0.02, -23.5); p.name = "walkway beside the Agape Center"; }
+  // (each layer 2 cm or more above the last: asphalt 0.3, paint 0.345, sidewalks 0.42, curbs 0.44)
+  if (street) {
+    const b = K.builder("111th Street"), T0 = -26.4, T1 = -10.2, paint = (k, x0, x1, z0, z1, y = 0.345) => b.box(k, x0, x1, 0.29, y, z0, z1, 1, "y-x+x-z+z-");   // T0..T1: the railroad crossing
+    b.box("asphalt", -70, 80, 0, 0.3, -7.5, 7.5, 6, "y-");
+    for (const sg of [-1, 1]) {
+      b.box("walk", -70, 80, 0, 0.42, sg * 7.66, sg * 11, 6, "y-"); b.box("concreteDark", -70, 80, 0, 0.44, sg * 7.48, sg * 7.68, 2, "y-");   // the walk; its curb
+      for (const x of [T0 - 1.6, T1 + 0.4]) b.box("redDark", x, x + 0.6, 0.4, 0.445, sg * 8.4, sg * 10.4, 1, "y-");       // tactile plates at the crossing
+      for (const [xa, xb] of [[-70, T0 - 3], [T1 + 3, 80]]) { paint("white", xa, xb, sg * 4.2 - 0.05, sg * 4.2 + 0.05); paint("tactileLine", xa, xb, sg * 0.14 - 0.05, sg * 0.14 + 0.05); }
+    }
+    paint("white", T1 + 2, T1 + 2.5, -7, -0.4); paint("white", T0 - 2.5, T0 - 2, 0.4, 7);     // stop lines at the crossing
+    for (const x of [26, 49.9]) paint("white", x, x + 0.12, 4.35, 7.4);      // the bus stop's box, where the bus stands
+    g.add(b.done());
+    put(K.busShelter(), 47, 0.42, 9.4, Math.PI);
+  }
+  { const p = K.pavers({ width: 5, depth: 25, bands: "none", colours: ["#c9b792", "#d2c19d", "#c4b18b"] }); put(p, 24.5, 0.03, -23.5); p.name = "walkway beside the Agape Center"; }
   plaza();
   put(K.bikeRack({ n: 5 }), 24.6, 0, -16.5, Math.PI / 2);
   for (let x = -6; x < 26; x += 2.4) put(K.bollard(), x, 0.42, -8.3);
@@ -305,7 +341,8 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
 
   // ======== the parking lot south of 111th Street (module): under and east of the structure, 119+00 to 123+80 ========
   const lotOutline = [];                     // its outline, [x, z] in the model's metres: the west edge, then the east edge back (out.userData.parkingLot)
-  if (parkingLot) { const a = sOf(11900), b = Math.min(sOf(12380), path.len - 1), u0 = -8, u1 = 62, n = 24, pos = [], uv = [], idx = [];
+  if (parkingLot) {
+    const a = sOf(11900), b = Math.min(sOf(12380), path.len - 1), u0 = -8, u1 = 62, n = 24, pos = [], uv = [], idx = [];
     for (let i = 0; i <= n; i++) {
       const s = a + (b - a) * i / n;
       for (const u of [u0, u1]) { const [x, z] = at(s, u); pos.push(x, 0.03, z); uv.push(u / 18, (s - a) / 2.7); }
@@ -353,7 +390,7 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
   // At 111th Street (z = 0) the crossing is at grade: the rails come down flush with the asphalt (top 0.3, the ballast
   // buried under it) between z -7.5 and 7.5 and with the sidewalks (top 0.42) out to z ±11, on 14 m ramps either side
   // (Steven, 2026-11-28: "the railroad crossing needs to be same level as the asphalt")
-  { const upX = (z) => -18.3 + 0.0455 * z, RAISED = 1.0, ROAD = 0.31, WALK = 0.43;
+  if (upTracks) { const upX = (z) => -18.3 + 0.0455 * z, RAISED = 1.0, ROAD = 0.31, WALK = 0.43;
     const piece = (za, zb, ya, yb) => {                            // ya, yb: the rails' top at each end
       const xa = upX(za) + 2.4, xb = upX(zb) + 2.4, run = Math.hypot(xb - xa, zb - za);
       const t = K.ballastedTrack({ length: Math.hypot(run, yb - ya), tracks: [-2.4, 2.4], railTop: RAISED, thirdRail: "none" });
@@ -363,13 +400,9 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
     piece(-150, -25, RAISED, RAISED); piece(-25, -11, RAISED, WALK); piece(-11, -7.5, WALK, WALK); piece(-7.5, 7.5, ROAD, ROAD);
     piece(7.5, 11, WALK, WALK); piece(11, 25, WALK, RAISED); piece(25, 40, RAISED, RAISED); }
 
-  // ======== merge: one mesh per material (kit v3's bake), keeping the instanced crossover rails as they are ========
+  // ======== merge: one mesh per material (kit v3's bake), its copies kept instanced ========
   g.updateMatrixWorld(true);
-  const inv = new THREE.Matrix4().copy(g.matrixWorld).invert(), inst = [];
-  g.traverse((o) => { if (o.isInstancedMesh) inst.push(o); });
-  for (const o of inst) { o.matrix.multiplyMatrices(inv, o.matrixWorld); o.matrix.decompose(o.position, o.quaternion, o.scale); o.parent.remove(o); }
   const out = K.bake(g, "rle-111th"); out.name = "rle-111th"; out.position.copy(g.position);
-  for (const o of inst) out.add(o);
   out.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
   out.userData.parkingLot = lotOutline;      // (the merge drops the lot's own mesh name, so a scene clearing buildings off the lot reads this)
   return out;
@@ -383,17 +416,17 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
   // meeting the plaza's east side (the fall 2025 boards' aerial). Sizes and positions read off the solved views; assumed. ========
   function plaza() {
     const mat = (hex, o = {}) => new THREE.MeshStandardMaterial({ color: hex, roughness: 0.95, ...o });
-    const PM = { beige: mat(0xd8c7a3), grey: mat(0x9d9b95), ground: mat(0x55633a), lawn: mat(0x7d984d), rock: mat(0x8e8c87, { flatShading: true }),
+    const PM = { beige: mat(0xd8c7a3), grey: mat(0x9d9b95), ground: mat(0x55633a), lawn: mat(0x86995c),
       wood: mat(0x9a7350, { roughness: 0.8 }), redPave: mat(0xbf3b30), post: mat(0x2b2d30, { roughness: 0.6, metalness: 0.4 }) };
     const hh = (n) => { const v = K.hash(n); return v - Math.floor(v); };
     const sz = (z) => path.sAtZ(z), xz = (z, u) => at(sz(z), u);
     // a flat slab along the line: z from zA to zB (north negative), u0..u1 east of the centreline, its top at y
-    const slab = (m, zA, zB, u0, u1, y = 0.05, t = 0.06, name) => {
-      const a = sz(zA), b = sz(zB), mid = (a + b) / 2, [x, z] = at(mid, (u0 + u1) / 2);
-      const o = new THREE.Mesh(new THREE.BoxGeometry(Math.abs(b - a), t, u1 - u0), m); o.position.set(x, y - t / 2, z); o.rotation.y = yawAt(mid);
-      if (name) o.name = name; g.add(o); return o;
+    const slab = (m, zA, zB, u0, u1, y = 0.05, t = 0.06, name = "slab") => {
+      const a = sz(zA), b = sz(zB), mid = (a + b) / 2, [x, z] = at(mid, (u0 + u1) / 2), L = Math.abs(b - a) / 2, W = (u1 - u0) / 2;
+      const q = K.builder(name); q.box(m, -L, L, y - t, y, -W, W, m === M.bed ? 3 : m === M.asphalt ? 6 : 6, "y-");
+      const o = q.done(); o.position.set(x, 0, z); o.rotation.y = yawAt(mid); g.add(o); return o;
     };
-    const disc = (m, z, u, r, y, rot = 0, seg = 6) => { const s = sz(z), [x, zz] = at(s, u), o = new THREE.Mesh(new THREE.CircleGeometry(r, seg), m); o.rotation.set(-Math.PI / 2, 0, rot + yawAt(s)); o.position.set(x, y, zz); g.add(o); return o; };
+    const disc = (m, z, u, r, y, rot = 0, seg = 6) => { const s = sz(z), [x, zz] = at(s, u), gm = new THREE.CircleGeometry(r, seg); if (m !== PM.play) { const U = gm.attributes.uv, k = 2 * r / 6; for (let i = 0; i < U.count; i++) U.setXY(i, U.getX(i) * k, U.getY(i) * k); } const o = new THREE.Mesh(gm, m); o.rotation.set(-Math.PI / 2, 0, rot + yawAt(s)); o.position.set(x, y, zz); g.add(o); return o; };
     // the play court's game lines
     const cv = document.createElement("canvas"); cv.width = cv.height = 512; const c = cv.getContext("2d");
     c.fillStyle = "#e5d5b3"; c.fillRect(0, 0, 512, 512); c.strokeStyle = "#ffffff"; c.lineWidth = 8;
@@ -402,63 +435,63 @@ export function buildRle111th({ THREE, origin = RLE_111TH_CENTRE, train = true, 
     for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3 + Math.PI / 6; c.beginPath(); c.moveTo(256 + 50 * Math.cos(a), 256 + 50 * Math.sin(a)); c.lineTo(256 + 200 * Math.cos(a), 256 + 200 * Math.sin(a)); c.stroke(); }
     for (let i = 0; i < 3; i++) c.strokeRect(226, 300 + i * 50, 60, 50);
     const pt = new THREE.CanvasTexture(cv); pt.colorSpace = THREE.SRGBColorSpace; PM.play = new THREE.MeshStandardMaterial({ map: pt, roughness: 0.9 });
+    // the walks' beige concrete (VIS03): 1.5 m squares; the courts' purple-grey stone setts (VIS02, VIS04A)
+    { const paint = (w, draw) => { const k = document.createElement("canvas"); k.width = k.height = w; draw(k.getContext("2d")); const t = new THREE.CanvasTexture(k); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; };
+      PM.beige = new THREE.MeshStandardMaterial({ roughness: 0.95, map: paint(512, (k) => { for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const v = Math.round((hh(i * 5 + j * 3) - 0.5) * 14); k.fillStyle = `rgb(${216 + v},${201 + v},${168 + v})`; k.fillRect(i * 128, j * 128, 128, 128); }
+        for (let i = 0; i < 6000; i++) { k.fillStyle = hh(i * 1.7) < 0.5 ? "rgba(0,0,0,0.035)" : "rgba(255,255,255,0.05)"; k.fillRect(hh(i * 2.3) * 512, hh(i * 3.1) * 512, 2, 2); } k.fillStyle = "rgba(110,92,60,0.5)"; for (let i = 0; i < 512; i += 128) { k.fillRect(i, 0, 2, 512); k.fillRect(0, i, 512, 2); } }) });
+      PM.grey = new THREE.MeshStandardMaterial({ roughness: 0.95, map: paint(512, (k) => { k.fillStyle = "#807d80"; k.fillRect(0, 0, 512, 512); for (let r = 0; r < 24; r++) for (let q = -1; q < 12; q++) { const v = Math.round((hh(r * 13 + ((q + 12) % 12) * 1.7) - 0.5) * 26); k.fillStyle = `rgb(${154 + v},${150 + v},${154 + v})`; k.fillRect((q + (r % 2) / 2) * 42.67 + 1, r * 21.33 + 1, 40.6, 19.3); } }) }); }
 
     // ground, walks, paths, lawn
-    slab(PM.ground, -36, -205, -12, 14.5, 0.02, 0.04, "plaza planting ground");
+    slab(M.bed, -36, -205, -12, 14.5, 0.0, 0.04, "plaza planting ground");
     slab(PM.beige, -34, -205, 5, 8.5, 0.05, 0.06, "plaza walk");
-    slab(M.asphalt, -36, -205, 14.5, 19, 0.045, 0.06, "plaza east path");
-    slab(PM.lawn, -41, -205, 19, 34, 0.03, 0.04, "lawn");
-    slab(PM.beige, -96, -105, 8.5, 14.5, 0.05, 0.06);                                   // to the cul-de-sac
-    for (const z of [-66, -118, -141, -163]) slab(PM.beige, z, z - 3, -4.5, 5, 0.05, 0.06);   // cross walks between the beds
-    slab(PM.beige, -179, -205, -9.5, 14.5, 0.055, 0.06, "market court");
-    slab(M.asphalt, -95, -107, 19, 46, 0.05, 0.06, "110th Place"); disc(M.asphalt, -101, 27, 9.5, 0.052, 0, 24);
+    slab(M.asphalt, -36, -205, 14.5, 19, 0.03, 0.06, "plaza east path");
+    slab(PM.lawn, -41, -205, 19, 34, 0.0, 0.04, "lawn");
+    slab(PM.beige, -96, -105, 8.52, 14.5, 0.055, 0.06);                                   // to the cul-de-sac
+    for (const z of [-66, -118, -141, -163]) slab(PM.beige, z, z - 3, -4.5, 4.98, 0.05, 0.06);   // cross walks between the beds
+    slab(PM.beige, -179, -205, -9.5, 14.48, 0.075, 0.08, "market court");
+    slab(M.asphalt, -95, -107, 19, 46, 0.055, 0.06, "110th Place"); disc(M.asphalt, -101, 27, 9.5, 0.08, 0, 32);
     // the courts
-    disc(PM.grey, -50, 4.5, 8.2, 0.054, 0.3);
-    disc(PM.play, -53, 6.5, 5.2, 0.065);
-    disc(PM.grey, -43, 1.6, 4.4, 0.056, 0.5);
-    disc(PM.grey, -77, 5.5, 6.6, 0.054, 0.1);
-    for (const [dz, du] of [[-2, -1], [1.6, 1.2], [0.4, -3.2], [-3.2, 2.4], [2.9, -1.6], [-0.8, 3.6]]) disc(PM.redPave, -77 + dz, 5.5 + du, 0.95, 0.062);
+    disc(PM.grey, -50, 4.5, 8.2, 0.078, 0.3);
+    disc(PM.play, -53, 6.5, 5.2, 0.125);
+    disc(PM.grey, -43, 1.6, 4.4, 0.1, 0.5);
+    disc(PM.grey, -77, 5.5, 6.6, 0.078, 0.1);
+    for (const [dz, du] of [[-2, -1], [1.6, 1.2], [0.4, -3.2], [-3.2, 2.4], [2.9, -1.6], [-0.8, 3.6]]) disc(PM.redPave, -77 + dz, 5.5 + du, 0.95, 0.1);
     // tables with chairs (VIS02: wooden lounge chairs; VIS04A: cafe tables)
     const table = (z, u, n = 4, rot = 0) => { const [x, zz] = xz(z, u);
-      const add = (w, h, d, dx, dy, dz) => { const o = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), PM.wood); o.position.set(x + dx, dy, zz + dz); o.rotation.y = rot; g.add(o); };
-      add(0.9, 0.05, 0.9, 0, 0.73, 0); add(0.1, 0.7, 0.1, 0, 0.38, 0);
-      for (let k = 0; k < n; k++) { const a = rot + k * 2 * Math.PI / n + Math.PI / 4, dx = Math.cos(a) * 0.9, dz = Math.sin(a) * 0.9; add(0.5, 0.45, 0.5, dx, 0.28, dz); add(0.5, 0.5, 0.5, dx * 1.3, 0.55, dz * 1.3); }
+      const b = K.builder("table"), cr = Math.cos(rot), sr = Math.sin(rot);   // a slatted top on a steel post; low wooden armchairs with slatted, leaning backs
+      for (let k = 0; k < 4; k++) K.ibox(b, PM.wood, -0.45, 0.45, 0.72, 0.755, -0.45 + k * 0.23, -0.25 + k * 0.23); K.ibox(b, "darkSteel", -0.04, 0.04, 0, 0.72, -0.04, 0.04); K.ibox(b, "darkSteel", -0.28, 0.28, 0, 0.03, -0.28, 0.28);
+      const o = b.done(); o.position.set(x, 0.08, zz); o.rotation.y = rot; g.add(o);
+      for (let k = 0; k < n; k++) { const a = k * 2 * Math.PI / n + Math.PI / 4, c = K.builder("chair");
+        for (let j = 0; j < 3; j++) { K.ibox(c, PM.wood, -0.27, 0.27, 0.36, 0.39, -0.25 + j * 0.17, -0.1 + j * 0.17); K.ibox(c, PM.wood, -0.26 + j * 0.18, -0.1 + j * 0.18, 0.4, 0.92, 0.27, 0.3, [0.22, 0, 0]); }
+        for (const q of [-0.27, 0.27]) { K.ibox(c, PM.wood, q - 0.03, q + 0.03, 0, 0.58, -0.25, -0.19); K.ibox(c, PM.wood, q - 0.03, q + 0.03, 0, 0.58, 0.21, 0.27); K.ibox(c, PM.wood, q - 0.04, q + 0.04, 0.58, 0.61, -0.28, 0.3); }
+        const p = c.done(), dx = Math.cos(a) * 1.05, dz = Math.sin(a) * 1.05; p.position.set(x + dx * cr + dz * sr, 0.08, zz - dx * sr + dz * cr); p.rotation.y = rot + Math.atan2(dx, dz); g.add(p); }
     };
     table(-42.5, 2.6); table(-45.2, 4.9, 4, 0.5); table(-75, 4.2); table(-79.4, 7.2, 4, 0.4);
     table(-190.5, 9.2, 2); table(-196.8, 10.2, 2, 0.6); table(-193.6, 12.4, 2, 0.3);
     // planting beds (low curbs: the renderings' beds are flush), boulders
-    const bed = (zA, zB, u0, u1, sd, rot = 0) => { const [x, zz] = xz((zA + zB) / 2, (u0 + u1) / 2); put(K.planter({ width: u1 - u0, depth: Math.abs(zB - zA), curb: 0.12, seed: sd, density: 0.5 }), x, 0, zz, rot); };
+    const bed = (zA, zB, u0, u1, sd, rot = 0) => { const [x, zz] = xz((zA + zB) / 2, (u0 + u1) / 2); put(K.planter({ width: u1 - u0, depth: Math.abs(zB - zA), curb: 0.12, seed: sd, density: 0.36 }), x, 0.03, zz, rot); };
     [[-36, -45], [-60, -70], [-84, -95], [-106, -117], [-121, -137], [-143, -158]].forEach(([a, b], i) => bed(a, b, 9.0, 14.2, 50 + i, i % 2 ? 0.05 : -0.04));
     [[-38, -62], [-68, -88], [-93, -113], [-120, -138], [-144, -160]].forEach(([a, b], i) => bed(a, b, -10.8, -4.4, 60 + i, i % 2 ? -0.03 : 0.03));
     [[-58.5, -64], [-84.5, -89], [-108, -114], [-123, -136], [-146, -158]].forEach(([a, b], i) => bed(a, b, -3, 4, 70 + i, 0.1));
+    const rocks = [];
     [[-40, 9.5], [-41.4, 10.1], [-39.2, 10.8], [-61.5, 9.4], [-63, 9.9], [-65.6, 4.3], [-66.8, 5.0], [-65.2, 3.5], [-88.2, 9.6], [-90, 9.3],
      [-110, 9.5], [-127.5, 9.7], [-129.4, 9.3], [-60.8, 1.6], [-62.2, 2.3], [-150, 9.5], [-71.5, 4.6], [-72.6, 3.8]].forEach(([z, u], i) => {
-      const [x, zz] = xz(z, u), r = 0.42 + hh(i * 7 + 3) * 0.38, o = new THREE.Mesh(new THREE.IcosahedronGeometry(r, 0), PM.rock);
-      o.scale.set(1.35, 0.7, 1); o.rotation.y = i * 1.3; o.position.set(x, r * 0.3, zz); g.add(o); });
+      const [x, zz] = xz(z, u); rocks.push({ x, z: zz, y: 0.06, r: 0.46 + hh(i * 7 + 3) * 0.4, seed: i + 1 }); });
+    g.add(K.boulders(rocks));
     // double-headed light poles along the walk (VIS03), bollards along the east path (VIS02)
     for (let z = -46; z > -200; z -= 15) { const s = sz(z), [x, zz] = at(s, 4.3); for (const r of [0, Math.PI]) put(K.lightPole({ height: 5.0, arm: 0.75 }), x, 0, zz, yawAt(s) + Math.PI / 2 + r); }
-    for (let z = -40; z > -204; z -= 4.5) { const [x, zz] = xz(z, 14.7); put(K.bollard(), x, 0.05, zz); }
+    for (let z = -40; z > -204; z -= 4.5) { const [x, zz] = xz(z, 14.7); put(K.bollard(), x, 0.03, zz); }
     // the monolith at the plaza's south end, where the walk beside the Agape Center meets it, facing 111th Street
     { const [x, zz] = xz(-38.5, 15.5); put(K.monolith({ name: "111th", line2: "Station" }), x, 0.05, zz, yawAt(sz(-38.5)) + Math.PI / 2); }
     // the red screen along the west side: perforated red panels in a zigzag 2.6 to 4.4 m tall with a solid red band inside the
     // zigzag (VIS03: the band; VIS04A: the panels' height against the people), on posts; 12.5 m west of the centreline
-    { const P = 7.0, lo = 2.6, hi = 4.4, u = -12.5, za = -36, zb = -205, pan = [], puv = [], band = [], posts = [];
-      const tri = (arr, uv, A, B, C) => { arr.push(...A, ...B, ...C, ...A, ...C, ...B); if (uv) uv.push(A[3], A[4], B[3], B[4], C[3], C[4], A[3], A[4], C[3], C[4], B[3], B[4]); };
-      for (let i = 0; za - (i + 1) * P / 2 >= zb; i++) {
-        const z0 = za - i * P / 2, z1 = z0 - P / 2, h0 = i % 2 ? hi : lo, h1 = i % 2 ? lo : hi, [x0, w0] = xz(z0, u), [x1, w1] = xz(z1, u), l0 = -z0 / 2, l1 = -z1 / 2;
-        const v = (x, y, z, l) => [x, y, z, l, y / 2];
-        tri(pan, puv, v(x0, 0, w0, l0), v(x1, 0, w1, l1), v(x1, h1, w1, l1)); tri(pan, puv, v(x0, 0, w0, l0), v(x1, h1, w1, l1), v(x0, h0, w0, l0));
-        tri(band, null, [x0, h0 - 1.35, w0], [x1, h1 - 1.35, w1], [x1, h1 - 0.55, w1]); tri(band, null, [x0, h0 - 1.35, w0], [x1, h1 - 0.55, w1], [x0, h0 - 0.55, w0]);
-        const p = new THREE.Mesh(new THREE.BoxGeometry(0.1, h0, 0.1), PM.post); p.position.set(x0, h0 / 2, w0); g.add(p);
-      }
-      const strip = (arr) => { const out = []; for (let k = 0; k < arr.length; k += 5) out.push(arr[k], arr[k + 1], arr[k + 2]); return out; };
-      const mk = (pos, uv, m, name) => { const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-        geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv || new Array(pos.length / 3 * 2).fill(0), 2)); geo.computeVertexNormals(); const o = new THREE.Mesh(geo, m); o.name = name; g.add(o); };
-      mk(strip(pan), puv, M.redMesh, "red zigzag screen"); mk(band, null, M.red, "red zigzag band"); }
+    // (December 2026: the kit's fence(), a 7 m length at a time so it follows the line: perforated panels with the band as a
+    // second layer of the same metal, a folded cap, dark posts and rails behind)
+    for (let z = -36; z - 7 >= -205; z -= 7) { const [x, zz] = xz(z, -12.5); put(K.fence({ length: 7, pitch: 7, lo: 2.6, hi: 4.4, last: z - 14 < -205 }), x, 0, zz, yawAt(sz(z - 3.5)) + Math.PI); }
     // the "Farmers' Market" banner on the screen (VIS04A)
     { const bc = document.createElement("canvas"); bc.width = 1024; bc.height = 256; const b = bc.getContext("2d");
       b.fillStyle = "#f3f0e8"; b.fillRect(0, 0, 1024, 256); b.fillStyle = "#b5322a"; b.font = "bold 150px 'Arial Narrow', Arial, sans-serif"; b.textAlign = "center"; b.textBaseline = "middle"; b.fillText("FARMERS' MARKET", 512, 136, 980);
-      const t = new THREE.CanvasTexture(bc); t.colorSpace = THREE.SRGBColorSpace; const s = sz(-180), [x, zz] = at(s, -12.35);
+      const t = new THREE.CanvasTexture(bc); t.colorSpace = THREE.SRGBColorSpace; const s = sz(-180), [x, zz] = at(s, -12.3);
       const o = new THREE.Mesh(new THREE.PlaneGeometry(6, 1.5), new THREE.MeshStandardMaterial({ map: t, roughness: 0.85 })); o.position.set(x, 2.3, zz); o.rotation.y = yawAt(s) + Math.PI; o.name = "market banner"; g.add(o); }
     // produce stands (VIS04A): a wooden base, a sloped tray and a back rack of crates
     { const pc = document.createElement("canvas"); pc.width = 256; pc.height = 128; const p = pc.getContext("2d"); p.fillStyle = "#6e4c2f"; p.fillRect(0, 0, 256, 128);

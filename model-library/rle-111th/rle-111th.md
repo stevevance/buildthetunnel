@@ -1,3 +1,37 @@
+## Version 3 (December 22, 2026): realism and finish
+
+Platforms, tracks, stairs, stationhouse, towers and piers are where version 2 had them.
+
+**The finish** comes from the kit: `rleKit({ THREE, finish: "fine" })` (listed in `rle-kit.js`'s header). It is off by default, so
+Michigan and 130th keep their looks until their own upgrade. Repeated pieces are InstancedMesh. The perforated red metal is a
+low-opacity texture with no alpha test, so it settles to an even see-through red at a distance.
+
+**Errors fixed:** the blue roundels faced along the line and were half buried in the deck's taper (now facing out, 4 m farther south,
+with a casing); the deck widened to the station in six steps (now one smooth taper at each end); many surfaces shared a plane.
+Each pier is turned half round so its new drainpipe is on the north face (VIS03); no pier moved.
+
+**Options** (each keeps the full model by default):
+
+| Option | Default | What it does |
+|---|---|---|
+| `train` | true | false leaves out the stopped train |
+| `makeTrain` | null | a function that builds the train instead of the kit's |
+| `parkingLot` | true | false leaves out the lot south of 111th St and its trees |
+| `street` | true | false leaves out 111th St: pavement, paint, curbs, sidewalks, bus shelter |
+| `upTracks` | true | false leaves out the Union Pacific's tracks |
+
+`street` and `upTracks` come from Chicago Cityscape's 360-page copy, which now needs to differ only in import paths.
+New exports: `RLE_111TH_BBOX`, `rle111thBuildingFootprints(origin)`.
+
+The sidecar's ground elevation, 184.7 m NAVD88, is worked out from the drawings' 26.33 ft above Chicago City Datum, not measured.
+
+**Assumed (no source shows them):** roof plant, lobby interior, cable trays' size, bracing, the pipes' route, 111th St's paint, bus stop box and
+shelter, the crossing's tactile plates, plant species, light staining. No crosswalk or bus lane: no source shows one here.
+
+Sources: the CTA renderings already listed here (VIS01 to VIS04B, April 2025 aerial), looked at only. CTA's renderings page had
+nothing newer than June 18, 2026 on December 22, 2026. Side-by-sides: `private/compare-2026-12-22/`. Stills in the
+Development Map's light: `stills/`.
+
 # Sources: CTA Red Line Extension, 111th Street station (model-library/rle-111th/rle-111th.js)
 
 Everything in `private/` is not openly licensed (CTA renderings and documents, Nearmap screenshots). The folder is

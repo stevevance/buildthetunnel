@@ -100,6 +100,25 @@
 // Also on the kit: P (the palette), M (shared materials), hash(n), and bake(group) (merges a group's meshes by material,
 // for a station module that has placed many kit parts).
 //
+// rleKit({ THREE, seed [1], peopleDetail ["low"], finish ["standard" | "fine"] }). finish "fine" (December 22, 2026; used by
+// all four RLE stations; the library's default stays "standard") swaps in closer drawings of
+// the same parts, with the same names, sizes and parameters:
+//   - stairEnclosure, exitEnclosure: see-through perforated panels (a low-opacity texture, no alpha test), ribs outside, a
+//     darker frame inside, folded edges; also walls [[true, true]] (the -z and +z side walls), for enclosures side by side;
+//   - elevatorTower: panel seams, corner trims, a sunk roof, glazed doors; glass defaults to false (CTA's towers are solid);
+//   - canopy: H-columns with brackets, a 13 cm roof with standing seams, a gutter and spouts; platform: picket and solid
+//     railing panels, the blue tactile strip between white lines, glazed windbreaks;
+//   - guideway: outriggers and bracing under the wings, a cable tray, scored fascia; pier: a flared head under the crossbeam,
+//     framed arms, form joints and stains, a bent drainpipe; stationhouse: fine brick, a lit lobby behind glass doors, roof plant;
+//   - trees (leaf clusters), planter (grasses and perennials in drifts), pavers (colours [[...]] and bands), asphalt.
+//   New parts, only with "fine": fence({ length, pitch [7], lo [2.6], hi [4.4], saw [false] }), boulders([{ x, z, r, seed }]),
+//   plantBed(builder, x0, x1, z0, z1, y, seed, perSquareMetre, size), builder(name), ibox, strut; for walls a station draws
+//   itself (Michigan's angled door wall, 130th's entrance block): brick(hex), the fine brick's material, a 2 m tile;
+//   glassFront({ width, height [3.4], brick, recess [1.3], lobby [6], canopy [true] }), a recessed glass front on a lit lobby, for
+//   an opening in a wall facing +z in the plane z = 0; picketRail(builder, [x, y, z], [x, y, z]); materials M.walk, M.bed,
+//   M.under, M.formed, M.column, M.pipe, M.lobby, M.leaf, M.plant.
+// Repeated pieces are InstancedMesh; bake() keeps them, grouped by shape and material.
+//
 // For the glTF export: everything is MeshStandardMaterial except the people, whose matcap materials the exporter swaps for
 // standard ones (tools/export-models.mjs does). Trees are plain meshes with vertex colours (glTF COLOR_0).
 
@@ -154,7 +173,7 @@ export const KIT_DEFAULTS = {
   bus: { length: 12.2, width: 2.59, height: 3.2 },                  // a New Flyer XD40
 };
 
-export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
+export function rleKit({ THREE, seed = 1, peopleDetail = "low", finish = "standard" } = {}) {
   const D = KIT_DEFAULTS, P = PALETTE, S = SIGN_STYLES;
   const hash = (n) => { const x = Math.sin((n + seed * 0.618) * 91.7 + 17.3) * 43758.5453; return x - Math.floor(x); };
 
@@ -385,7 +404,7 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
 
   // ======== geometry: a builder that bins triangles by material and merges them ========
   function builder(name) {
-    const bins = new Map(), extra = [];
+    const bins = new Map(), extra = [], insts = new Map();
     const bin = (k) => {
       const m = typeof k === "string" ? M[k] : k;
       if (!m) throw new Error(`rle-kit: no material "${k}"`);
@@ -464,6 +483,12 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
         B.quad(m, at(-w / 2, -h / 2), at(w / 2, -h / 2), at(w / 2, h / 2), at(-w / 2, h / 2), 1, [[U[0], U[1]], [U[2], U[1]], [U[2], U[3]], [U[0], U[3]]]);
       },
       add(o) { extra.push(o); return o; },
+      // one copy of a repeated shape: material, a geometry shared by every copy, its Matrix4, and a tint (THREE.Color) if any
+      inst(k, geo, matrix, tint = null) {
+        const m = typeof k === "string" ? M[k] : k, key = `${m.uuid}|${geo.uuid}`;
+        if (!insts.has(key)) insts.set(key, { m, geo, list: [], tinted: false });
+        const o = insts.get(key); o.list.push([matrix, tint]); if (tint) o.tinted = true;
+      },
       done() {
         const g = new THREE.Group(); g.name = name;
         for (const [m, o] of bins) {
@@ -475,6 +500,11 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
           geo.computeBoundingSphere();
           const mesh = new THREE.Mesh(geo, m); mesh.name = `${name}-${Object.keys(M).find((k) => M[k] === m) || "mat"}`;
           g.add(mesh);
+        }
+        for (const { m, geo, list, tinted } of insts.values()) {
+          const im = new THREE.InstancedMesh(geo, m, list.length), white = new THREE.Color(1, 1, 1);
+          list.forEach(([mx, t], i) => { im.setMatrixAt(i, mx); if (tinted) im.setColorAt(i, t || white); });
+          im.name = `${name}-${Object.keys(M).find((k) => M[k] === m) || "mat"}-copies`; g.add(im);
         }
         extra.forEach((o) => g.add(o));
         return g;
@@ -495,16 +525,16 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     if (edgeBeam > 0.32) for (const sg of [-1, 1]) {
       const zo = sg * W, zi = sg * (W - edgeBeamWidth);
       b.box("girder", x0, x1, -edgeBeam, -0.32, zo, zi, segment, "x+x-");
-      b.box("concreteDark", x0, x1, -edgeBeam - 0.04, -edgeBeam, zo + sg * 0.02, zo - sg * 0.06, 1, "x+x-");   // a drip edge
+      b.box("concreteDark", x0, x1, -edgeBeam - 0.04, -edgeBeam + 0.04, zo + sg * 0.025, zo - sg * 0.06, 1, "x+x-");   // a drip edge
     } else {
-      b.box("concreteDark", x0, x1, -0.36, -0.32, W - 0.06, W + 0.02);             // drip edges under the wing tips
-      b.box("concreteDark", x0, x1, -0.36, -0.32, -W - 0.02, -W + 0.06);
+      b.box("concreteDark", x0, x1, -0.38, -0.27, W - 0.06, W + 0.025);             // drip edges under the wing tips
+      b.box("concreteDark", x0, x1, -0.38, -0.27, -W - 0.025, -W + 0.06);
     }
     parapets.forEach((on, i) => {
       if (!on) return;
       const sg = i ? 1 : -1, z0 = sg * W, z1 = sg * (W - D.parapetThick);
-      b.box("panel", x0, x1, 0, parapetHeight, z0, z1, segment);
-      b.box("concreteDark", x0, x1, parapetHeight, parapetHeight + 0.05, z0 + sg * 0.03, z1 - sg * 0.03);
+      b.box("panel", x0, x1, 0, parapetHeight, z0, z1, segment, "y-");
+      b.box("concreteDark", x0, x1, parapetHeight - 0.03, parapetHeight + 0.05, z0 + sg * 0.03, z1 - sg * 0.03);
     });
     return b.done();
   }
@@ -677,16 +707,16 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     for (const sg of [-1, 1]) {
       const z = zc + sg * (gauge / 2 + 0.035);
       b.box("rail", x0, x1, top - 0.172, top - 0.157, z - 0.075, z + 0.075, 1, "x+x-");
-      b.box("rail", x0, x1, top - 0.157, top - 0.045, z - 0.009, z + 0.009, 1, "x+x-");
-      b.box("railHead", x0, x1, top - 0.045, top, z - 0.036, z + 0.036, 1, "x+x-");
+      b.box("rail", x0, x1, top - 0.157, top - 0.03, z - 0.009, z + 0.009, 1, "x+x-");
+      b.box("railHead", x0, x1, top - 0.05, top, z - 0.036, z + 0.036, 1, "x+x-");
     }
   }
   function thirdRailAt(b, x0, x1, z, top, cover) {
     b.box("rail", x0, x1, top - 0.08, top + 0.05, z - 0.04, z + 0.04, 1, "x+x-");
-    for (let x = x0 + 1.5; x < x1; x += 3) b.box("insulator", x - 0.08, x + 0.08, top - 0.2, top - 0.08, z - 0.06, z + 0.06);
+    for (let x = x0 + 1.5; x < x1; x += 3) b.box("insulator", x - 0.08, x + 0.08, top - 0.2, top - 0.055, z - 0.06, z + 0.06, 1, "y-");
     if (cover) {
       b.box("coverBoard", x0, x1, top + 0.16, top + 0.19, z - 0.16, z + 0.16, 1, "x+x-");
-      for (let x = x0 + 1.5; x < x1; x += 3) b.box("darkSteel", x - 0.03, x + 0.03, top - 0.2, top + 0.16, z + 0.12, z + 0.15);
+      for (let x = x0 + 1.5; x < x1; x += 3) b.box("darkSteel", x - 0.03, x + 0.03, top - 0.2, top + 0.175, z + 0.12, z + 0.145);
     }
   }
   function trackPair({ length = 40, centres = D.trackCentres, gauge = D.gauge, tor = D.tor, thirdRail = "inside", coverBoard = true,
@@ -696,14 +726,14 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     zs.forEach((zc, ti) => {
       for (const sg of [-1, 1]) {
         const z = zc + sg * (gauge / 2 + 0.035);
-        for (let x = x0; x < x1 - 0.01; x += plinthGap) b.box("plinth", x + 0.06, Math.min(x1, x + plinthGap) - 0.06, 0, tor - 0.172, z - 0.32, z + 0.32);
+        for (let x = x0; x < x1 - 0.01; x += plinthGap) b.box("plinth", x + 0.06, Math.min(x1, x + plinthGap) - 0.06, -0.02, tor - 0.195, z - 0.32, z + 0.32, 1, "y-");
         if (fasteners) for (let x = x0 + 0.38; x < x1; x += 0.76) b.box("darkSteel", x - 0.08, x + 0.08, tor - 0.19, tor - 0.15, z - 0.17, z + 0.17, 1, "y-z+z-");
       }
       railPair(b, x0, x1, zc, gauge, tor);
       if (thirdRail !== "none") {
         const toward = zs.length > 1 ? (zc < (zs[0] + zs[zs.length - 1]) / 2 ? 1 : -1) : 1;   // the side facing the other track
         const sg = thirdRail === "inside" ? toward : -toward, z = zc + sg * (gauge / 2 + 0.75);
-        for (let x = x0; x < x1 - 0.01; x += plinthGap) b.box("plinth", x + 0.06, Math.min(x1, x + plinthGap) - 0.06, 0, tor - 0.2, z - 0.15, z + 0.15);
+        for (let x = x0; x < x1 - 0.01; x += plinthGap) b.box("plinth", x + 0.06, Math.min(x1, x + plinthGap) - 0.06, -0.02, tor - 0.225, z - 0.15, z + 0.15);
         thirdRailAt(b, x0, x1, z, tor + 0.03, coverBoard);
       }
     });
@@ -724,10 +754,10 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
   }
   function ballastedTrack({ length = 40, tracks = [-2.25, 2.25], railTop = 0.5, gauge = D.gauge, tieSpacing = 0.6, thirdRail = "outside" } = {}) {
     const b = builder("ballastedTrack"), x0 = -length / 2, x1 = length / 2, tieTop = railTop - 0.172;
-    const zMin = Math.min(...tracks) - 2.2, zMax = Math.max(...tracks) + 2.2, h = tieTop - 0.02;
+    const zMin = Math.min(...tracks) - 2.2, zMax = Math.max(...tracks) + 2.2, h = tieTop - 0.05;
     b.prismX("ballast", x0, x1, [[zMin - h * 1.5, 0], [zMax + h * 1.5, 0], [zMax, h], [zMin, h]], 3);
     tracks.forEach((zc, ti) => {
-      for (let x = x0 + tieSpacing / 2; x < x1; x += tieSpacing) b.box("tie", x - 0.13, x + 0.13, tieTop - 0.18, tieTop, zc - 1.3, zc + 1.3, 1, "y-z+z-");
+      for (let x = x0 + tieSpacing / 2; x < x1; x += tieSpacing) b.box("tie", x - 0.13, x + 0.13, tieTop - 0.18, tieTop - 0.025, zc - 1.3, zc + 1.3, 1, "y-z+z-");
       railPair(b, x0, x1, zc, gauge, railTop);
       if (thirdRail !== "none") {
         const mid = (Math.min(...tracks) + Math.max(...tracks)) / 2, out = zc < mid ? -1 : 1, sg = thirdRail === "outside" ? out : -out;
@@ -765,8 +795,8 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     b.box("concreteDark", x0 + 0.2, x1 - 0.2, base, top - 0.25, z0 + 0.25, z1 - 0.25, 4, "y+");      // the slab's support wall
     for (const [ze, d] of edges) {
       b.box("face", x0, x1, top - 0.32, top - 0.02, ze - d * 0.02, ze + d * 0.1);                    // the edge's face (the nosing)
-      b.box("tactile", x0, x1, top, top + 0.012, ze, ze + d * tactile, 0.6);
-      b.box("white", x0, x1, top, top + 0.008, ze + d * tactile, ze + d * (tactile + 0.1));          // a white line behind it
+      b.box("tactile", x0, x1, top - 0.02, top + 0.024, ze, ze + d * tactile, 0.6, "y-");
+      b.box("white", x0, x1, top - 0.02, top + 0.022, ze + d * tactile, ze + d * (tactile + 0.1), 1, "y-");          // a white line behind it
     }
     // railings on the side platform's back edge and on the ends
     if (railing) {
@@ -1072,10 +1102,10 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     for (const x of [-w, w]) b.box("windscreen", x - 0.01, x + 0.01, 0.1, height - 0.15, -d, d * 0.2);
     for (const x of [-w, w]) for (const z of [-d, d * 0.2]) b.box("darkSteel", x - 0.05, x + 0.05, 0, height, z - 0.05, z + 0.05);
     b.box("darkSteel", -w - 0.2, w + 0.2, height, height + 0.12, -d - 0.1, d + 0.25);             // the roof
-    b.box("white", -w - 0.2, w + 0.2, height - 0.02, height, -d - 0.1, d + 0.25);
+    b.box("white", -w - 0.17, w + 0.17, height - 0.03, height + 0.03, -d - 0.07, d + 0.22, 1, "y+");
     b.box("lamp", -w + 0.1, -w + 1.3, 0.3, 2.1, -d + 0.03, -d + 0.1);                             // the lit ad panel
     addBench(b, 0.6, 0, -d + 0.35, 2.0, 0);
-    b.sign(signs.roundel("white"), [w - 0.4, height - 0.4, d * 0.2 + 0.06], 0.4, 0.4);
+    b.sign(signs.roundel("white"), [w - 0.4, height - 0.25, d * 0.2 + 0.075], 0.4, 0.4);
     return b.done();
   }
   function seatBlock({ text = "ROSELAND", length = 2.6, height = 0.55, depth = 0.7 } = {}) {
@@ -1195,16 +1225,16 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     const cap = new THREE.Shape([[F, y0], [l, y0], [l, 1.05], [l - 0.14, 2.5], [l - 0.2, H - 0.12], [F, H]].map(([x, y]) => new THREE.Vector2(x, y)));
     b.geo("busWhite", new THREE.ExtrudeGeometry(cap, { depth: W - 0.06, bevelEnabled: false }), [0, 0, -w + 0.03]);
     const slope = (y) => l - 0.14 * (y - 1.05) / 1.45;                                       // the windscreen's face, x at height y
-    for (const [ya, yb] of [[1.1, 2.46]]) b.quad("busGlass", [slope(ya) + 0.012, ya, -w + 0.1], [slope(ya) + 0.012, ya, w - 0.1], [slope(yb) + 0.012, yb, w - 0.1], [slope(yb) + 0.012, yb, -w + 0.1]);
+    for (const [ya, yb] of [[1.1, 2.46]]) b.quad("busGlass", [slope(ya) + 0.025, ya, -w + 0.1], [slope(ya) + 0.025, ya, w - 0.1], [slope(yb) + 0.025, yb, w - 0.1], [slope(yb) + 0.025, yb, -w + 0.1]);
     b.box("black", l - 0.035, l + 0.004, 1.05, 1.12, -w + 0.06, w - 0.06);                  // the windscreen's lower frame
     // the black mask wrapping round onto each side of the cap, and the driver's and door's front windows behind it
     for (const sg of [-1, 1]) {
-      const z = sg * (w - 0.025);
+      const z = sg * (w + 0.022);
       b.quad("busGlass", [F - 0.9, 1.15, z], [slope(1.15) - 0.03, 1.15, z], [slope(2.45) - 0.03, 2.45, z], [F - 0.9, 2.45, z]);
     }
     // the destination sign in a black header, above the windscreen
-    b.box("black", l - 0.22, l - 0.15, 2.56, H - 0.14, -w + 0.12, w - 0.12);
-    b.sign(labels.busFront(route, dest), [l - 0.14, 2.78, 0], W - 0.5, 0.26, Math.PI / 2);
+    b.box("black", l - 0.22, l - 0.12, 2.56, H - 0.14, -w + 0.12, w - 0.12);
+    b.sign(labels.busFront(route, dest), [l - 0.095, 2.78, 0], W - 0.5, 0.26, Math.PI / 2);
     // bumper, headlights (paired, low at the corners), the folded bike rack
     b.box("black", l - 0.04, l + 0.07, 0.26, 0.56, -w + 0.02, w - 0.02);
     for (const sg of [-1, 1]) for (const dz of [0, 0.24]) b.box("headlight", l, l + 0.02, 0.66, 0.8, sg * (w - 0.22 - dz) - 0.09, sg * (w - 0.22 - dz) + 0.09);
@@ -1222,32 +1252,32 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     for (const sg of [-1, 1]) {
       const z = sg * (w + 0.006);
       for (const [x0, x1] of runs(sg)) {
-        b.box("black", x0 - 0.04, x1 + 0.04, 1.24, 2.5, z - 0.004, z + 0.004);
-        b.box("busGlass", x0, x1, 1.3, 2.44, z - 0.007, z + 0.007);
-        for (let x = x0 + 1.4; x < x1 - 0.3; x += 1.4) b.box("black", x - 0.05, x + 0.05, 1.3, 2.44, z - 0.009, z + 0.009);
+        b.box("black", x0 - 0.04, x1 + 0.04, 1.24, 2.5, z - 0.02, z + 0.018);
+        b.box("busGlass", x0, x1, 1.3, 2.44, z - 0.043, z + 0.043);
+        for (let x = x0 + 1.4; x < x1 - 0.3; x += 1.4) b.box("black", x - 0.05, x + 0.05, 1.33, 2.41, z - 0.066, z + 0.066);
       }
       // the stripes, blue over red, broken at the doors
       for (const [x0, x1] of sg > 0 ? [[-l + 0.15, doors[1][0] - 0.05], [doors[1][1] + 0.05, doors[0][0] - 0.05], [doors[0][1] + 0.05, l - 0.05]] : [[-l + 0.15, l - 0.05]]) {
-        b.box("busBlue", x0, x1, 1.0, 1.12, z - 0.005, z + 0.005);
-        b.box("busRed", x0, x1, 0.88, 0.98, z - 0.005, z + 0.005);
+        b.box("busBlue", x0, x1, 1.0, 1.12, z - 0.02, z + 0.018);
+        b.box("busRed", x0, x1, 0.88, 0.98, z - 0.02, z + 0.018);
       }
     }
     // the doors on the curb side: two leaves each, glazed nearly full height, in stainless frames
     for (const [xa, xb] of doors) {
       const z = w + 0.012, xm = (xa + xb) / 2;
-      b.box("stainless", xa, xb, 0.36, 2.5, z - 0.006, z + 0.002);
-      for (const [p, q] of [[xa + 0.06, xm - 0.03], [xm + 0.03, xb - 0.06]]) b.box("busGlass", p, q, 0.5, 2.42, z + 0.002, z + 0.006);
-      b.box("black", xm - 0.02, xm + 0.02, 0.36, 2.5, z + 0.002, z + 0.007);
+      b.box("stainless", xa, xb, 0.36, 2.52, z - 0.03, z + 0.012);
+      for (const [p, q] of [[xa + 0.06, xm - 0.03], [xm + 0.03, xb - 0.06]]) b.box("busGlass", p, q, 0.5, 2.42, z - 0.01, z + 0.036);
+      b.box("black", xm - 0.02, xm + 0.02, 0.38, 2.48, z - 0.01, z + 0.06);
     }
-    b.sign(labels.number(number), [-l + 2.2, 2.75, w + 0.012], 0.7, 0.26);
+    b.sign(labels.number(number), [-l + 2.2, 2.75, w + 0.026], 0.7, 0.26);
     // the wheels, seen in black arches; their tyres and hubs drawn on the side and as short cylinders underneath
     for (const x of [l - 2.4, -l + 3.4]) for (const sg of [-1, 1]) {
-      const z = sg * (w + 0.004);
+      const z = sg * (w + 0.024);
       b.geo("black", new THREE.CircleGeometry(0.64, 24, 0, Math.PI), [x, 0.5, z]);
-      b.box("black", x - 0.64, x + 0.64, y0, 0.5, z - 0.002, z + 0.002);
-      b.geo("rubber", new THREE.CircleGeometry(0.5, 24), [x, 0.5, z + sg * 0.004]);
-      b.geo("hub", new THREE.CircleGeometry(0.29, 20), [x, 0.5, z + sg * 0.008]);
-      b.geo("darkSteel", new THREE.CircleGeometry(0.08, 12), [x, 0.5, z + sg * 0.011]);
+      b.box("black", x - 0.64, x + 0.64, y0 + 0.02, 0.5, z - 0.03, z);
+      b.geo("rubber", new THREE.CircleGeometry(0.5, 24), [x, 0.5, z + sg * 0.022]);
+      b.geo("hub", new THREE.CircleGeometry(0.29, 20), [x, 0.5, z + sg * 0.044]);
+      b.geo("darkSteel", new THREE.CircleGeometry(0.08, 12), [x, 0.5, z + sg * 0.066]);
       b.geo("rubber", new THREE.CylinderGeometry(0.5, 0.5, 0.3, 18), [x, 0.5, sg * (w - 0.17)], [Math.PI / 2, 0, 0]);
     }
     // mirrors: an arm from each front corner forward and out, a tall black head at its end
@@ -1259,8 +1289,8 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     b.prismX("busWhite", -l + 0.6, -l + 3.6, [[-0.98, H], [0.98, H], [0.92, H + 0.24], [0.76, H + 0.32], [-0.76, H + 0.32], [-0.92, H + 0.24]], 1, true);
     for (const x of [0.6, 2.8]) b.box("darkSteel", x - 0.45, x + 0.45, H, H + 0.04, -0.4, 0.4);
     // the back: the engine's louvres, a small window, the tail lights, the bumper
-    b.box("busGlass", -l - 0.012, -l - 0.004, 1.9, 2.45, -w + 0.35, w - 0.35);
-    for (let y = 0.62; y < 1.5; y += 0.11) b.box("black", -l - 0.012, -l - 0.004, y, y + 0.05, -0.85, 0.85);
+    b.box("busGlass", -l - 0.024, -l + 0.02, 1.9, 2.45, -w + 0.35, w - 0.35);
+    for (let y = 0.62; y < 1.5; y += 0.11) b.box("black", -l - 0.024, -l + 0.02, y, y + 0.05, -0.85, 0.85);
     for (const sg of [-1, 1]) b.box("tail", -l - 0.03, -l, 0.6, 1.2, sg * (w - 0.17) - 0.1, sg * (w - 0.17) + 0.1);
     b.box("black", -l - 0.06, -l + 0.02, 0.26, 0.52, -w + 0.02, w - 0.02);
     return b.done();
@@ -1272,30 +1302,30 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     const sec = [[-w + 0.08, yb], [w - 0.08, yb], [w, 1.3], [w, H - 0.45], [w - 0.18, H - 0.15], [w - 0.5, H], [-w + 0.5, H], [-w + 0.18, H - 0.15], [-w, H - 0.45], [-w, 1.3]];
     b.prismX("stainless", -l + 0.05, l - 0.05, sec, 1, false);
     for (const sg of [-1, 1]) {
-      const z = sg * (w + 0.008);
-      b.box("black", -l + 0.3, l - 0.3, F + 0.85, F + 1.75, z - 0.004, z + 0.004);             // the black window band
-      b.box("ctaRed", -l + 0.3, l - 0.3, F + 0.62, F + 0.7, z - 0.004, z + 0.004);             // red and blue stripes
-      b.box("busBlue", -l + 0.3, l - 0.3, F + 0.52, F + 0.6, z - 0.004, z + 0.004);
+      const z = sg * (w + 0.004);
+      b.box("black", -l + 0.3, l - 0.3, F + 0.85, F + 1.75, z - 0.02, z + 0.02);             // the black window band
+      b.box("ctaRed", -l + 0.3, l - 0.3, F + 0.62, F + 0.7, z - 0.02, z + 0.02);             // red and blue stripes
+      b.box("busBlue", -l + 0.3, l - 0.3, F + 0.52, F + 0.6, z - 0.02, z + 0.02);
       for (const xd of [-L / 4, L / 4]) {                                                     // two double doors a side
-        b.box("stainless", xd - 0.68, xd + 0.68, F, F + 1.95, z, z + sg * 0.012);
-        b.box("glassPlain", xd - 0.6, xd - 0.06, F + 1.0, F + 1.75, z + sg * 0.013, z + sg * 0.016);
-        b.box("glassPlain", xd + 0.06, xd + 0.6, F + 1.0, F + 1.75, z + sg * 0.013, z + sg * 0.016);
-        b.box("black", xd - 0.015, xd + 0.015, F, F + 1.95, z + sg * 0.012, z + sg * 0.016);
+        b.box("stainless", xd - 0.68, xd + 0.68, F, F + 1.95, z - sg * 0.02, z + sg * 0.042);
+        b.box("glassPlain", xd - 0.6, xd - 0.06, F + 1.0, F + 1.75, z + sg * 0.03, z + sg * 0.064);
+        b.box("glassPlain", xd + 0.06, xd + 0.6, F + 1.0, F + 1.75, z + sg * 0.03, z + sg * 0.064);
+        b.box("black", xd - 0.015, xd + 0.015, F, F + 1.95, z + sg * 0.03, z + sg * 0.086);
       }
-      b.sign(labels.number(number, "#c4c8cb"), [l - 1.2, F + 0.3, z + sg * 0.004], 0.6, 0.22, sg > 0 ? 0 : Math.PI);
+      b.sign(labels.number(number, "#c4c8cb"), [l - 1.2, F + 0.3, z + sg * 0.022], 0.6, 0.22, sg > 0 ? 0 : Math.PI);
     }
     const end = (x, isCab) => {
       const s = Math.sign(x);
       b.quad(isCab ? "black" : "stainless", [x, yb, -w + 0.08], [x, yb, w - 0.08], [x, H - 0.1, w - 0.4], [x, H - 0.1, -w + 0.4]);
       if (isCab) {
-        b.box("glassPlain", x - 0.01 * s, x + 0.01 * s, F + 0.95, F + 1.85, -w + 0.25, w - 0.25);
+        b.box("glassPlain", x - 0.01 * s, x + 0.022 * s, F + 0.95, F + 1.85, -w + 0.25, w - 0.25);
         b.sign(labels.trainFront(route, dest), [x + 0.025 * s, F + 2.1, 0], 1.3, 0.32, s > 0 ? Math.PI / 2 : -Math.PI / 2);
         for (const sg of [-1, 1]) b.box("headlight", x, x + 0.04 * s, F + 0.25, F + 0.4, sg * 0.95 - 0.12, sg * 0.95 + 0.12);
-        b.box("ctaRed", x, x + 0.02 * s, F + 0.6, F + 0.7, -w + 0.1, w - 0.1);
-      } else b.box("darkSteel", x - 0.01 * s, x + 0.02 * s, F, F + 2.0, -0.45, 0.45);           // the end door
+        b.box("ctaRed", x - 0.02 * s, x + 0.024 * s, F + 0.6, F + 0.7, -w + 0.1, w - 0.1);
+      } else b.box("darkSteel", x - 0.01 * s, x + 0.024 * s, F, F + 2.0, -0.45, 0.45);           // the end door
     };
     end(l - 0.05, cab === "+x" || cab === "both"); end(-l + 0.05, cab === "-x" || cab === "both");
-    b.box("darkSteel", -l + 2.8, l - 2.8, 0.55, yb, -w + 0.3, w - 0.3);                           // underfloor equipment
+    b.box("darkSteel", -l + 2.8, l - 2.8, 0.55, yb + 0.03, -w + 0.3, w - 0.3);                           // underfloor equipment
     for (const xt of [-l + 2.3, l - 2.3]) {                                                    // trucks
       b.box("darkSteel", xt - 1.3, xt + 1.3, 0.3, 0.72, -1.05, 1.05);
       for (const dx of [-0.95, 0.95]) for (const sg of [-1, 1]) b.geo("darkSteel", new THREE.CylinderGeometry(0.36, 0.36, 0.12, 10), [xt + dx, 0.36, sg * 0.75], [Math.PI / 2, 0, 0]);
@@ -1313,12 +1343,472 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     return g;
   }
 
+  // ======== finish: "fine" (December 22, 2026; 103rd and 111th) ========
+  // The same parts, in the same places and sizes, drawn closer to CTA's renderings. rleKit({ finish: "fine" }) swaps these in
+  // for the builders of the same names; without it every builder is as it was. What each one adds is in
+  // this file's header. Repeated pieces are InstancedMesh (builder's inst()), which bake() keeps and groups.
+  const fineKit = () => {
+    // ---- textures ----
+    const grain = (x, w, h, n, a, k, r = 1.5) => { for (let i = 0; i < n; i++) { const v = hash(k + i * 0.37); x.fillStyle = v < 0.5 ? `rgba(0,0,0,${a})` : `rgba(255,255,255,${a})`; x.fillRect(hash(k + i * 1.31) * w, hash(k + i * 2.17) * h, r, r); } };
+    const blotch = (x, w, h, n, a, k, R = 40) => { for (let i = 0; i < n; i++) { const cx = hash(k + i * 1.9) * w, cy = hash(k + i * 3.3) * h, r = R * (0.4 + hash(k + i * 5.7)), c = hash(k + i * 7.1) < 0.5 ? "0,0,0" : "255,255,255";
+      for (const ox of [-w, 0, w]) for (const oy of [-h, 0, h]) { if (cx + ox + r < 0 || cx + ox - r > w || cy + oy + r < 0 || cy + oy - r > h) continue; const g = x.createRadialGradient(cx + ox, cy + oy, 0, cx + ox, cy + oy, r); g.addColorStop(0, `rgba(${c},${a})`); g.addColorStop(1, `rgba(${c},0)`); x.fillStyle = g; x.fillRect(cx + ox - r, cy + oy - r, 2 * r, 2 * r); } } };
+    const rgb = (hex) => { const n = parseInt(hex.slice(1), 16); return [n >> 16, (n >> 8) & 255, n & 255]; };
+    // 0.45 m of perforated red metal: 12 x 12 staggered holes, drawn as low alpha, so far off the mipmaps settle on one even,
+    // see-through red (no alphaTest: nothing to sparkle)
+    const perfC = cv(256, 256, (x, w, h) => {
+      const im = x.createImageData(w, h), [r, g, b] = rgb(P.towerRed), p = w / 12;
+      for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) {
+        const row = Math.floor(j / p), dx = ((i + (row % 2) * p / 2) % p) - p / 2, dy = (j % p) - p / 2, e = Math.max(0, Math.min(1, (Math.hypot(dx, dy) - p * 0.27) / 2.5));
+        const k = (j * w + i) * 4; im.data[k] = r; im.data[k + 1] = g; im.data[k + 2] = b; im.data[k + 3] = 255 * (0.2 + 0.7 * e);
+      }
+      x.putImageData(im, 0, 0);
+    });
+    const redC = cv(512, 512, (x, w, h) => {              // 4.8 m: 1.2 x 2.4 m panels, folded seams with a lit and a shaded edge
+      x.fillStyle = P.towerRed; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 2; j++) { x.fillStyle = `rgba(${hash(i * 3 + j) < 0.5 ? "0,0,0" : "255,120,90"},${0.02 + 0.05 * hash(i * 5 + j * 11)})`; x.fillRect(i * 128, j * 256, 128, 256); }
+      for (let i = 0; i < w; i += 128) { x.fillStyle = "rgba(70,0,0,0.6)"; x.fillRect(i, 0, 4, h); x.fillStyle = "rgba(255,150,130,0.35)"; x.fillRect(i + 4, 0, 2, h); }
+      for (let i = 64; i < w; i += 128) { x.fillStyle = "rgba(70,0,0,0.16)"; x.fillRect(i, 0, 2, h); }
+      for (let j = 0; j < h; j += 256) { x.fillStyle = "rgba(70,0,0,0.6)"; x.fillRect(0, j, w, 4); }
+    });
+    const brickC = (base) => cv(512, 512, (x, w, h) => {  // 2 m: 28 fine courses of long bricks, raked joints
+      x.fillStyle = shade(base, -0.34); x.fillRect(0, 0, w, h); const ch = h / 28, bw = w / 7;
+      for (let r = 0; r < 28; r++) for (let c = 0; c < 8; c++) {
+        const v = hash(r * 7 + (c % 7) * 1.7), x0 = (c + (r % 2) * 0.5) * bw - bw * (r % 2 ? 1 : 0);
+        x.fillStyle = shade(base, (v - 0.5) * 0.3); x.fillRect(x0 + 1.5, r * ch + 2, bw - 3, ch - 4);
+        x.fillStyle = "rgba(255,255,255,0.07)"; x.fillRect(x0 + 1.5, r * ch + 2, bw - 3, 2);
+      }
+      grain(x, w, h, 5000, 0.05, 41);
+    });
+    const concC = cv(512, 512, (x, w, h) => {             // 3 m of formed concrete: soft clouding, a form joint each way, tie holes
+      x.fillStyle = "#cfccc5"; x.fillRect(0, 0, w, h); blotch(x, w, h, 26, 0.035, 51, 110); grain(x, w, h, 5000, 0.035, 53);
+      x.fillStyle = "rgba(70,66,60,0.3)"; x.fillRect(0, 0, w, 2); x.fillRect(0, 0, 2, h);
+      x.fillStyle = "rgba(60,56,50,0.35)"; for (const i of [128, 384]) for (const j of [128, 384]) { x.beginPath(); x.arc(i, j, 4, 0, 7); x.fill(); }
+    });
+    const colC = cv(1024, 512, (x, w, h) => {             // a round column, once round and its whole height: lifts, two seams, rain streaks from the cap
+      x.fillStyle = "#cfccc5"; x.fillRect(0, 0, w, h); blotch(x, w, h, 40, 0.035, 61, 120); grain(x, w, h, 7000, 0.03, 63);
+      for (let i = 0; i < 46; i++) { const sx = hash(i * 2.3 + 65) * w, L = h * (0.12 + 0.5 * hash(i * 3.1 + 66)), ww = 4 + 16 * hash(i * 4.7 + 67), g = x.createLinearGradient(0, 0, 0, L); g.addColorStop(0, `rgba(92,84,72,${0.05 + 0.12 * hash(i * 1.3 + 68)})`); g.addColorStop(1, "rgba(92,84,72,0)"); x.fillStyle = g; x.fillRect(sx, 0, ww, L); }
+      x.fillStyle = "rgba(70,66,60,0.32)"; for (const j of [0.34, 0.67]) x.fillRect(0, h * j, w, 2); for (const i of [0.25, 0.75]) x.fillRect(w * i, 0, 2, h);
+      const g = x.createLinearGradient(0, h, 0, h * 0.9); g.addColorStop(0, "rgba(80,74,64,0.22)"); g.addColorStop(1, "rgba(80,74,64,0)"); x.fillStyle = g; x.fillRect(0, h * 0.9, w, h * 0.1);
+    });
+    const railC = cv(256, 256, (x, w, h) => {             // 1 m of white picket railing panel: nine flat pickets in a frame
+      x.fillStyle = "rgba(240,241,239,0.04)"; x.fillRect(0, 0, w, h); x.fillStyle = "#eef0ee";
+      for (let i = 0; i < 9; i++) x.fillRect((i + 0.5) * w / 9 - 5, 0, 10, h); x.fillRect(0, 0, w, 12); x.fillRect(0, h - 22, w, 14);
+    });
+    const tacC = cv(128, 128, (x, w, h) => {              // 0.6 m: the renderings' blue tactile strip
+      x.fillStyle = "#3f93cf"; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 8; i++) for (let j = 0; j < 8; j++) { const cx = 8 + i * 16, cy = 8 + j * 16; x.fillStyle = "rgba(0,30,60,0.35)"; x.beginPath(); x.arc(cx + 1, cy + 1, 4.6, 0, 7); x.fill(); x.fillStyle = "#79bde8"; x.beginPath(); x.arc(cx, cy, 4, 0, 7); x.fill(); }
+    });
+    // foliage, four cells of one picture: top left a spray of leaves and top right a tuft of plain blades (both neutral, tinted
+    // by vertex colour); bottom left a feather-reed grass in flower, bottom right a fern-like perennial, in their own greens
+    const leafC = cv(512, 512, (x) => {
+      const cell = (cx, cy, base, f) => { x.save(); x.beginPath(); x.rect(cx, cy, 256, 256); x.clip(); x.translate(cx, cy); x.fillStyle = base; x.fillRect(0, 0, 256, 256); f(); x.restore(); };
+      cell(0, 0, "rgba(170,180,150,0.03)", () => {
+        for (let i = 0; i < 420; i++) { const a = hash(i * 1.7 + 71) * 6.283, r = Math.sqrt(hash(i * 2.9 + 72)) * 108 * (0.82 + 0.18 * Math.sin(a * 5 + 1)), v = 95 + 150 * (i / 420) * (0.7 + 0.3 * hash(i * 3.7 + 73));
+          x.save(); x.translate(128 + Math.cos(a) * r, 128 + Math.sin(a) * r); x.rotate(hash(i * 4.1 + 74) * 6.283); x.fillStyle = `rgb(${v * 0.96},${v},${v * 0.86})`; x.beginPath(); x.ellipse(0, 0, 9, 4.4, 0, 0, 7); x.fill(); x.restore(); } });
+      const blades = (n, k, top, colour, plume) => { for (let i = 0; i < n; i++) { const u = hash(i * 1.9 + k) - 0.5, L = top * (0.6 + 0.4 * hash(i * 2.7 + k)), x0 = 128 + u * 70, x1 = 128 + u * 235, y1 = 254 - L, xm = 128 + u * 110; x.strokeStyle = colour(i / n, hash(i * 3.3 + k)); x.lineWidth = 2.6; x.beginPath(); x.moveTo(x0, 256); x.quadraticCurveTo(xm, 256 - L * 0.7, x1, y1); x.stroke();
+        if (plume && i % 4 === 0) { x.save(); x.translate(128 + u * 170, 256 - top * (0.86 + 0.1 * hash(i + k))); x.rotate(u * 0.7); x.fillStyle = ["#cdb58a", "#b89a6c", "#dcc9a2"][i % 3]; x.beginPath(); x.ellipse(0, 0, 4.6, 24, 0, 0, 7); x.fill(); x.restore(); } } };
+      cell(256, 0, "rgba(170,180,140,0.03)", () => blades(130, 201, 238, (t, h) => { const v = 120 + 120 * t * (0.6 + 0.4 * h); return `rgb(${v * 0.95},${v},${v * 0.8})`; }));
+      cell(0, 256, "rgba(120,120,70,0.03)", () => blades(130, 301, 224, (t, h) => { const v = 0.6 + 0.6 * t * (0.6 + 0.4 * h); return `rgb(${112 * v},${124 * v},${62 * v})`; }, true));
+      cell(256, 256, "rgba(90,120,60,0.03)", () => { for (let i = 0; i < 240; i++) { const a = -Math.PI / 2 + (hash(i * 1.7 + 401) - 0.5) * 2.7, r = 235 * Math.sqrt(hash(i * 2.3 + 402)), v = 0.55 + 0.6 * (i / 240); x.save(); x.translate(128 + Math.cos(a) * r * 0.52, 250 + Math.sin(a) * r * 0.86); x.rotate(a + (hash(i * 3.1) - 0.5) * 1.8); x.fillStyle = `rgb(${84 * v},${122 * v},${54 * v})`; x.beginPath(); x.ellipse(0, 0, 14, 4.2, 0, 0, 7); x.fill(); x.restore(); } });
+    });
+    const bedC = cv(256, 256, (x, w, h) => {              // 3 m of a planted bed's floor: dark mulch, mostly hidden by low leaves
+      x.fillStyle = "#5d5540"; x.fillRect(0, 0, w, h); const cs = ["#5f6a40", "#6a7448", "#665c44", "#55603a", "#544a38"];
+      for (let i = 0; i < 5000; i++) { x.fillStyle = cs[Math.floor(hash(i * 1.1 + 81) * 5)]; x.beginPath(); x.ellipse(hash(i * 2.3 + 82) * w, hash(i * 3.1 + 83) * h, 3, 1.4, hash(i) * 6.28, 0, 7); x.fill(); }
+    });
+    const lobbyC = cv(512, 256, (x, w, h) => {            // the lobby's back wall, lit: warm panels, a darker doorway and base
+      const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#fff0c9"); g.addColorStop(1, "#d9bd8a"); x.fillStyle = g; x.fillRect(0, 0, w, h);
+      x.fillStyle = "rgba(120,90,50,0.35)"; for (let i = 0; i < w; i += 64) x.fillRect(i, 0, 2, h); x.fillRect(0, h * 0.42, w, 2);
+      x.fillStyle = "#7d6a52"; x.fillRect(0, h - 20, w, 20); x.fillStyle = "#6b7178"; x.fillRect(70, h * 0.3, 80, h * 0.7); x.fillRect(330, h * 0.3, 110, h * 0.7); x.fillStyle = "#c9d3d6"; x.fillRect(78, h * 0.36, 30, h * 0.5); x.fillRect(112, h * 0.36, 30, h * 0.5);
+    });
+    const asphC = cv(512, 512, (x, w, h) => { x.fillStyle = "#6c6c6e"; x.fillRect(0, 0, w, h); blotch(x, w, h, 30, 0.02, 91, 90); grain(x, w, h, 14000, 0.05, 93); });
+    const walkC = cv(512, 512, (x, w, h) => {             // 6 m of sidewalk: 1.5 m squares, tooled joints, slight differences
+      x.fillStyle = "#c9c6bf"; x.fillRect(0, 0, w, h);
+      for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { x.fillStyle = `rgba(${hash(i * 4 + j + 95) < 0.5 ? "0,0,0" : "255,255,255"},${0.05 * hash(i * 7 + j * 3)})`; x.fillRect(i * 128, j * 128, 128, 128); }
+      grain(x, w, h, 6000, 0.035, 97); x.fillStyle = "rgba(90,86,78,0.45)"; for (let i = 0; i < w; i += 128) { x.fillRect(i, 0, 2, h); x.fillRect(0, i, w, 2); }
+    });
+    const seamC = cv(256, 64, (x, w, h) => { x.fillStyle = "#93a3b4"; x.fillRect(0, 0, w, h); blotch(x, w, h, 10, 0.03, 99, 50); });
+
+    // ---- materials: the shared names restyled, plus a few new ones ----
+    const restyle = (k, c, o = {}) => { M[k].map = tex(c); M[k].color.set(0xffffff); Object.assign(M[k], o); M[k].needsUpdate = true; };
+    restyle("red", redC); restyle("redMesh", perfC, { transparent: true, alphaTest: 0, depthWrite: false });
+    restyle("railing", railC, { alphaTest: 0, depthWrite: false }); restyle("tactile", tacC); restyle("asphalt", asphC); restyle("roof", seamC, { metalness: 0.1, roughness: 0.6 });
+    M.stainless.metalness = 0.25; M.stainless.roughness = 0.5; M.girder.emissive.set("#3d3b37"); M.rail.metalness = 0.3; M.railHead.metalness = 0.4; M.concreteDark.color.set("#aeaba3");
+    const add = (k, o) => { M[k] = std(o); M[k].name = `rle-${k}`; };
+    add("formed", { map: tex(concC), emissive: col("#1c1b19") }); add("column", { map: tex(colC) }); add("under", { color: col("#aeaca6"), emissive: col("#262522"), roughness: 0.8 });
+    add("walk", { map: tex(walkC) }); add("bed", { map: tex(bedC), roughness: 1 }); add("pipe", { color: col("#8d8070"), roughness: 0.55, metalness: 0.2 });
+    add("tactileLine", { color: col("#e3ad2c") }); add("lobby", { map: tex(lobbyC), emissive: col("#a88850"), roughness: 0.9 });
+    add("leaf", { map: tex(leafC, false), emissive: col("#39431f"), alphaTest: 0.4, vertexColors: true, roughness: 1 }); M.leaf.emissiveMap = M.leaf.map; add("plant", { vertexColors: true, roughness: 1 });
+    M.face = M.concreteDark; M.tie2 = M.wood;
+    const bricks = {}, fineBrick = (b) => { const hex = { dark: "#6a615b", brown: "#6b5f57", red: P.brickRed }[b] || b; return bricks[hex] || (bricks[hex] = std({ name: `rle-brick-${hex}`, map: tex(brickC(hex)) })); };
+
+    // ---- instanced shapes ----
+    const UB = new THREE.BoxGeometry(1, 1, 1), I4 = new THREE.Object3D();
+    const m4 = (p, s = [1, 1, 1], r = [0, 0, 0]) => { I4.position.set(...p); I4.rotation.set(...r); I4.scale.set(...s); I4.updateMatrix(); return I4.matrix.clone(); };
+    const ibox = (b, k, x0, x1, y0, y1, z0, z1, r) => b.inst(k, UB, m4([(x0 + x1) / 2, (y0 + y1) / 2, (z0 + z1) / 2], [Math.abs(x1 - x0), Math.abs(y1 - y0), Math.abs(z1 - z0)], r));
+    const strut = (b, k, p, q, t = 0.08, w = t) => {      // a square bar from p to q
+      const d = [q[0] - p[0], q[1] - p[1], q[2] - p[2]], L = Math.hypot(...d), Q = new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(1, 0, 0), new THREE.Vector3(...d).normalize());
+      b.inst(k, UB, new THREE.Matrix4().compose(new THREE.Vector3((p[0] + q[0]) / 2, (p[1] + q[1]) / 2, (p[2] + q[2]) / 2), Q, new THREE.Vector3(L, t, w)));
+    };
+    // a bar following a slope in x-y, z0..z1 wide, from ya (its foot) to ya + h at each end: a parallelepiped with vertical ends
+    const slope = (b, k, x0, y0, x1, y1, h, z0, z1, tile = 1) => {
+      const a = [x0, y0], c = [x1, y1], v = (p, dy, z) => [p[0], p[1] + dy, z]; if (z0 > z1) [z0, z1] = [z1, z0];
+      b.quad(k, v(a, 0, z1), v(c, 0, z1), v(c, h, z1), v(a, h, z1), tile); b.quad(k, v(c, 0, z0), v(a, 0, z0), v(a, h, z0), v(c, h, z0), tile);
+      b.quad(k, v(a, h, z1), v(c, h, z1), v(c, h, z0), v(a, h, z0), tile); b.quad(k, v(a, 0, z0), v(c, 0, z0), v(c, 0, z1), v(a, 0, z1), tile);
+      b.quad(k, v(a, 0, z0), v(a, 0, z1), v(a, h, z1), v(a, h, z0), tile); b.quad(k, v(c, 0, z1), v(c, 0, z0), v(c, h, z0), v(c, h, z1), tile);
+    };
+    const geoOf = (pos, nor, colr, uv) => { const g = new THREE.BufferGeometry(); for (const [k, a, n] of [["position", pos, 3], ["normal", nor, 3], ["color", colr, 3], ["uv", uv, 2]]) if (a) g.setAttribute(k, new THREE.Float32BufferAttribute(a, n)); g.computeBoundingSphere(); return g; };
+    const card = (o, c, n, size, turn, tint, up) => {     // a leaf spray facing n at c; `up`: the normal it's lit with
+      const N = new THREE.Vector3(...n).normalize(), A = new THREE.Vector3(Math.cos(turn), Math.sin(turn), 0).applyQuaternion(new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 0, 1), N)), Bv = N.clone().cross(A), h = size / 2;
+      const v = [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([s, t]) => [c[0] + (A.x * s + Bv.x * t) * h, c[1] + (A.y * s + Bv.y * t) * h, c[2] + (A.z * s + Bv.z * t) * h]), U = [[0.005, 0.505], [0.495, 0.505], [0.495, 0.995], [0.005, 0.995]];
+      for (const i of [0, 1, 2, 0, 2, 3]) { o.p.push(...v[i]); o.n.push(...up); o.u.push(...U[i]); o.c.push(...tint); }
+    };
+    // a tree: a crown of leaf clusters (each a dark core under sprays of leaves), a tapering trunk and limbs reaching into it.
+    // Unit size: the crown's radius is 1 about its own centre; the wood's height is 1 from the ground to that centre
+    const crownGeos = [0, 1, 2].map((sh) => {
+      const o = { p: [], n: [], u: [], c: [] }, core = { p: [], n: [], c: [] }, hh = (k) => hash(sh * 57 + k + 900), N = 13;
+      for (let k = 0; k < N; k++) {
+        const t = (k + 0.5) / N, y = 0.86 - 1.42 * t, R = Math.sqrt(Math.max(0, 1 - (y * 0.95) ** 2)) * (0.62 + 0.14 * hh(k)), a = k * 2.399 + hh(k + 20) * 0.7, r = 0.42 + 0.14 * hh(k + 40), cx = Math.cos(a) * R, cz = Math.sin(a) * R, cy = y * 0.72, tone = 0.8 + 0.3 * hh(k + 60);
+        const g = new THREE.IcosahedronGeometry(r * 0.86, 0), q = g.attributes.position;
+        for (let i = 0; i < q.count; i++) { const px = q.getX(i), py = q.getY(i), pz = q.getZ(i), f = 0.3 * tone * (0.8 + 0.35 * (cy + py)); core.p.push(cx + px, cy + py, cz + pz); const l = Math.hypot(px, py, pz); core.n.push(px / l, py / l, pz / l); core.c.push(f * 0.5, f * 0.7, f * 0.32); }
+        g.dispose();
+        for (let j = 0; j < 13; j++) {                    // sprays over the cluster's outer side
+          const u = 1 - 1.55 * ((j + 0.5) / 13), b = j * 2.399 + k, s = Math.sqrt(1 - u * u); let d = [Math.cos(b) * s + cx * 0.55, u + cy * 0.5 + 0.1, Math.sin(b) * s + cz * 0.55]; const l = Math.hypot(...d); d = d.map((v) => v / l);
+          const c = [cx + d[0] * r * 0.92, cy + d[1] * r * 0.88, cz + d[2] * r * 0.92], w = Math.hypot(c[0], c[1] + 0.5, c[2]), lit = tone * (0.6 + 0.4 * Math.min(1, Math.max(0, (c[1] + 0.6) / 1.2))) * (0.88 + 0.24 * hh(k * 13 + j + 100));
+          card(o, c, [d[0] + (hh(j + k * 3) - 0.5) * 0.7, d[1] + (hh(j + k * 5 + 9) - 0.5) * 0.7, d[2] + (hh(j + k * 7 + 5) - 0.5) * 0.7], 0.62 + 0.16 * hh(j * 3 + k), hh(j * 7 + k) * 6.28, [lit * 0.46, lit * 0.62, lit * 0.27], [c[0] / w, (c[1] + 0.5) / w, c[2] / w]);
+        }
+      }
+      return [geoOf(o.p, o.n, o.c, o.u), geoOf(core.p, core.n, core.c, null)];
+    });
+    const woodGeo = (() => {
+      const o = { p: [], n: [], c: [] }, tube = (a, b, ra, rb, seg = 6) => { const d = new THREE.Vector3(b[0] - a[0], b[1] - a[1], b[2] - a[2]), L = d.length(), g = new THREE.CylinderGeometry(rb, ra, L, seg, 1, true).toNonIndexed(); g.applyMatrix4(new THREE.Matrix4().compose(new THREE.Vector3((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2), new THREE.Quaternion().setFromUnitVectors(new THREE.Vector3(0, 1, 0), d.normalize()), new THREE.Vector3(1, 1, 1)));
+        for (let i = 0; i < g.attributes.position.count; i++) { o.p.push(g.attributes.position.getX(i), g.attributes.position.getY(i), g.attributes.position.getZ(i)); o.n.push(g.attributes.normal.getX(i), g.attributes.normal.getY(i), g.attributes.normal.getZ(i)); o.c.push(0.13, 0.1, 0.075); } g.dispose(); };
+      tube([0, 0, 0], [0.01, 0.1, 0], 0.05, 0.034, 7); tube([0.01, 0.1, 0], [0.02, 0.62, 0.01], 0.034, 0.024, 7); tube([0.02, 0.62, 0.01], [0, 1.1, 0], 0.024, 0.01, 5);
+      for (let k = 0; k < 5; k++) { const a = k * 2.4 + 0.4, y = 0.5 + k * 0.06; tube([0.015, y, 0], [Math.cos(a) * 0.24, y + 0.3, Math.sin(a) * 0.24], 0.015, 0.006, 4); }
+      return geoOf(o.p, o.n, o.c, null);
+    })();
+    const treeTints = [[1, 1, 1], [0.88, 0.95, 0.9], [1.1, 1.06, 0.9], [0.94, 1.03, 0.98]].map((c) => new THREE.Color(...c));
+    const plantTree = (b, { x = 0, y = 0, z = 0, height = 9, crown = 3, seed: sd = 1 }) => {
+      const h = height * (0.92 + hash(sd * 3.3) * 0.16), r = crown * (0.92 + hash(sd * 5.1) * 0.2), hr = r * 1.02, yc = h - hr * 0.95, [cg, kg] = crownGeos[Math.floor(hash(sd * 1.7) * 3)], tint = treeTints[Math.floor(hash(sd * 9.7) * 4)];
+      const m = m4([x, y + yc, z], [r, hr, r * (0.92 + 0.16 * hash(sd * 7.3))], [0, hash(sd) * 6.28, 0]);
+      b.inst("leaf", cg, m, tint); b.inst("plant", kg, m, tint); b.inst("plant", woodGeo, m4([x, y, z], [r * 1.3, yc, r * 1.3], [0, sd * 1.3, 0]));
+    };
+    const fTree = (o = {}) => { const b = builder("tree"); plantTree(b, o); return b.done(); };
+    const fTrees = (spots) => { const b = builder("trees"); spots.forEach((s, i) => plantTree(b, { ...s, seed: s.seed ?? i + 1 })); return b.done(); };
+
+    // ---- planting: feather-reed and switch grasses, perennials, planted in drifts ----
+    // a tuft: cards of fine blades leaning out all round a middle, so it's full from the side and from above. cell: which of the
+    // foliage picture's cells; lean: how far the tips stand out
+    const tuftGeo = (cell, n, lean, w, tint) => {
+      const o = { p: [], n: [], u: [], c: [] }, [cu, cvv] = [(cell % 2) * 0.5, cell < 2 ? 0.5 : 0], U = [[cu + 0.01, cvv + 0.004], [cu + 0.49, cvv + 0.004], [cu + 0.49, cvv + 0.495], [cu + 0.01, cvv + 0.495]];
+      for (let i = 0; i < n; i++) { const a = i * 6.283 / n + 0.3 * hash(i + cell), out = lean * (i % 2 ? 1 : 0.45), c = Math.cos(a), s = Math.sin(a), h = 1 - out * 0.35, v = [[-s * -w / 2 + c * 0.04, 0, c * -w / 2 + s * 0.04], [-s * w / 2 + c * 0.04, 0, c * w / 2 + s * 0.04], [-s * w / 2 + c * out, h, c * w / 2 + s * out], [-s * -w / 2 + c * out, h, c * -w / 2 + s * out]];
+        for (const k of [0, 1, 2, 0, 2, 3]) { const f = k > 1 ? 1 : 0.55; o.p.push(...v[k]); o.n.push(c * 0.9, 0.42, s * 0.9); o.u.push(...U[k]); o.c.push(tint[0] * f, tint[1] * f, tint[2] * f); } }
+      return geoOf(o.p, o.n, o.c, o.u);
+    };
+    const moundGeo = (sd) => { const o = { p: [], n: [], u: [], c: [] }; for (let i = 0; i < 7; i++) { const a = i * 1.047, top = i === 6, d = top ? [0, 1, 0] : [Math.cos(a) * 0.75, 0.75, Math.sin(a) * 0.75], t = 0.75 + 0.25 * hash(sd + i); card(o, top ? [0, 0.5, 0] : [Math.cos(a) * 0.26, 0.3, Math.sin(a) * 0.26], d, 0.8, i * 1.3, [t * 0.42, t * 0.6, t * 0.26], [d[0] * 0.5, 1, d[2] * 0.5]); } return geoOf(o.p, o.n, o.c, o.u); };
+    const bloomGeo = (() => { const o = { p: [], n: [], c: [] }; for (let i = 0; i < 9; i++) { const a = i * 2.399, r = 0.36 * Math.sqrt((i + 0.4) / 9), x = Math.cos(a) * r, z = Math.sin(a) * r, y = 0.62 - r * 0.45 + 0.06 * hash(i + 5), s = 0.034; for (const [p, q, t] of [[[-s * 1.2, 0, -s], [0, 0.015, s * 1.4], [s * 1.2, 0, -s]]]) for (const v of [p, q, t]) { o.p.push(x + v[0], y + v[1], z + v[2]); o.n.push(0, 1, 0); o.c.push(1, 1, 1); } } return geoOf(o.p, o.n, o.c, null); })();
+    const reed = tuftGeo(2, 7, 0.42, 0.85, [1.1, 1.1, 1.05]), blue = tuftGeo(1, 7, 0.6, 1, [0.36, 0.5, 0.36]), gold = tuftGeo(1, 7, 0.55, 0.9, [0.6, 0.6, 0.25]), fern = tuftGeo(3, 6, 0.6, 1, [1, 1, 1]), mounds = [moundGeo(1), fern];
+    const blooms = ["#f0c22e", "#a487c9", "#f3efe2", "#d98ba6"].map(col);
+    // plants over a rectangle x0..x1, z0..z1 of the builder's frame, their feet at y; n: plants per square metre
+    const plantBed = (b, x0, x1, z0, z1, y, sd, n = 1.6, size = 1) => {
+      const W = x1 - x0, H = z1 - z0, count = Math.round(W * H * n), K = Math.max(3, Math.round(W * H / 7)), cen = Array.from({ length: K }, (_, i) => [hash(sd * 3.1 + i * 1.7) * W, hash(sd * 5.3 + i * 2.9) * H, Math.floor(hash(sd * 7.7 + i * 4.1) * 6)]);
+      const cols = Math.max(1, Math.round(Math.sqrt(count * W / H))), rows = Math.max(1, Math.round(count / cols));
+      for (let i = 0; i < cols; i++) for (let j = 0; j < rows; j++) {
+        const k = sd * 131 + i * 17.3 + j * 5.9, u = (i + 0.15 + 0.7 * hash(k)) / cols * W, v = (j + 0.15 + 0.7 * hash(k + 0.7)) / rows * H; let best = 1e9, sp = 0; for (const [cu, cvv, s] of cen) { const d = (cu - u) ** 2 + (cvv - v) ** 2; if (d < best) { best = d; sp = s; } }
+        const s = size * (0.8 + 0.45 * hash(k + 1.9)), t = 0.85 + 0.3 * hash(k + 2.7), tint = new THREE.Color(t, t, t * 0.95), p = [x0 + u, y, z0 + v], r = [0, hash(k + 3.1) * 6.28, 0];
+        if (sp < 3) b.inst("leaf", [reed, blue, gold][sp], m4(p, [s * 1.1, s * [1.3, 0.7, 0.85][sp], s * 1.1], r), tint);
+        else { b.inst("leaf", mounds[i % 2], m4(p, [s * 1.1, s * 0.85, s * 1.1], r), tint); if (hash(k + 4.4) < 0.6) b.inst("plant", bloomGeo, m4([p[0], y + 0.04, p[2]], [s * 1.1, s * 0.95, s * 1.1], r), blooms[(sp - 3 + Math.floor(sd)) % 4]); }
+      }
+    };
+    const fPlanter = ({ width = 6, depth = 2.4, curb = 0.45, seed: sd = 1, density = 1 } = {}) => {
+      const b = builder("planter"), w = width / 2, d = depth / 2, t = 0.2;
+      // (a curb under 0.2 m is a flush bed, as at 111th: no frame, the plants spilling a little over its edges)
+      if (curb < 0.2) { plantBed(b, -w, w, -d, d, 0, sd, 3.2 * density, 1.25); return b.done(); }
+      b.box("formed", -w, w, -0.02, curb, -d, -d + t, 3, "y-"); b.box("formed", -w, w, -0.02, curb, d - t, d, 3, "y-");
+      b.box("formed", -w, -w + t, -0.02, curb, -d + t, d - t, 3, "y-z+z-"); b.box("formed", w - t, w, -0.02, curb, -d + t, d - t, 3, "y-z+z-");
+      b.box("bed", -w + t, w - t, 0, curb - 0.06, -d + t, d - t, 3, "y-x+x-z+z-");
+      plantBed(b, -w + t + 0.15, w - t - 0.15, -d + t + 0.15, d - t - 0.15, curb - 0.07, sd, 2.9 * density, 1);
+      return b.done();
+    };
+    // boulders: rough, flat-faced stones, [{ x, z, r, seed }]
+    const rockGeos = [1, 2, 3].map((s) => { const g = new THREE.IcosahedronGeometry(1, 1), a = g.attributes.position; for (let i = 0; i < a.count; i++) { const x = a.getX(i), y = a.getY(i), z = a.getZ(i), f = 0.84 + 0.3 * hash(Math.round(x * 50) * 1.3 + Math.round(y * 50) * 2.1 + Math.round(z * 50) * 3.7 + s * 9); a.setXYZ(i, x * f, Math.max(-0.5, Math.min(0.72, y * f)), z * f); } g.computeVertexNormals(); return g; });
+    const boulders = (list) => { const b = builder("boulders"); list.forEach(({ x, y = 0, z, r = 0.6, seed: s = 1 }) => { const t = 0.85 + 0.25 * hash(s * 3.3); b.inst("under", rockGeos[Math.floor(hash(s) * 3)], m4([x, y + r * 0.28, z], [r * 1.3, r * 0.85, r], [0, s * 1.7, 0]), new THREE.Color(t, t * 0.99, t * 0.97)); }); return b.done(); };
+
+    // ---- the structure ----
+    const fGuideway = (o = {}) => {
+      const { length = 40, depth = D.girderDepth, width = D.girderWidth, soffitWidth = D.soffitWidth, parapets = [true, true], parapetHeight = D.parapetHeight, brackets = true } = o;
+      const g = guideway(o), b = builder("guideway"), x0 = -length / 2, x1 = length / 2, W = width / 2, s = soffitWidth / 2, t = Math.min(W - 0.6, s + 0.7), wide = width > 12;
+      const n = Math.max(1, Math.round(length / (wide ? 3.05 : 4))), dx = length / n, zo = W - (wide ? 0.53 : 0.12), yo = wide ? -1.0 : -0.42;
+      if (brackets && zo - t > 0.4) for (let i = 0; i < n; i++) {
+        const x = x0 + (i + 0.5) * dx;                    // steel outriggers under the wings, square to the line
+        for (const sg of [-1, 1]) { b.prismX("under", x - 0.05, x + 0.05, [[sg * (t - 0.1), -0.6], [sg * zo, -0.3], [sg * zo, yo], [sg * (t - 0.28), wide ? -1.45 : -1.0]], 1);
+          if (wide) { strut(b, "under", [x, -0.72, sg * (t + 0.05)], [x + (i < n - 1 ? dx : 0.3), -0.72, sg * zo], 0.07); strut(b, "under", [x, -0.8, sg * zo], [x + (i < n - 1 ? dx : 0.3), -0.8, sg * (t + 0.05)], 0.07); } }
+      }
+      if (wide) for (const sg of [-1, 1]) {               // a cable tray hung under the outriggers, on hangers
+        const z = sg * (t + 0.75), y = -1.42; for (const dz of [-0.2, 0.2]) b.box("darkSteel", x0, x1, y, y + 0.09, z + dz - 0.015, z + dz + 0.015, 1, "x+x-");
+        for (let x = x0 + 0.6; x < x1; x += 1.8) ibox(b, "darkSteel", x - 0.02, x + 0.02, y + 0.02, y + 0.05, z - 0.18, z + 0.18);
+        for (let i = 0; i < n; i++) { const x = x0 + (i + 0.5) * dx; ibox(b, "darkSteel", x - 0.02, x + 0.02, y, -0.55, z - 0.24, z - 0.2); }
+      }
+      // scored lines along the fascia: the parapets', and the station deck's edge beams with their panel joints
+      parapets.forEach((on, i) => { const sg = i ? 1 : -1; if (on) for (const y of [0.24, 0.5, 0.76]) b.box("under", x0, x1, y, y + 0.03, sg * (W - 0.05), sg * (W + 0.022), 1, `x+x-${sg > 0 ? "z-" : "z+"}`); });
+      if (wide) for (const sg of [-1, 1]) { b.box("under", x0, x1, -0.62, -0.58, sg * (W - 0.05), sg * (W + 0.022), 1, "x+x-"); for (let i = 0; i <= n; i += 2) { const x = Math.max(x0 + 0.03, Math.min(x1 - 0.03, x0 + i * dx)); ibox(b, "under", x - 0.02, x + 0.02, -1.1, -0.34, sg * (W - 0.05), sg * (W + 0.024)); } }
+      const extra = b.done(); [...extra.children].forEach((c) => g.add(c)); return g;
+    };
+    // a rainwater pipe from under the deck, in along the pier's cap, bending down the column to a shoe at its foot
+    const downpipe = (b, pts, r = 0.1) => { for (let i = 1; i < pts.length; i++) b.rod("pipe", pts[i - 1], pts[i], r, 6); for (let i = 1; i < pts.length - 1; i++) b.geo("pipe", new THREE.SphereGeometry(r * 1.12, 6, 4), pts[i]); };
+    const fPier = (o = {}) => {
+      const g = pier(o), h = o.height ?? D.pierHeight, r = o.radius ?? (o.style === "crossbeam" ? 1.22 : D.columnRadius), b = builder("pier");
+      g.traverse((m) => { if (m.isMesh && m.material === M.concrete) m.material = M.formed; });
+      const collar = (y, x, z) => { b.box("pipe", x - 0.05, x + 0.14, y, y + 0.07, z - 0.16, z + 0.16); };
+      if (o.style === "crossbeam") {
+        const depth = o.depth ?? D.girderDepth, dw = o.deckWidth ?? (o.carryWidth ? o.carryWidth + 0.5 : D.carryWidth + 0.5), yT = Math.max(h, h + depth - (dw > 12 ? D.edgeBeam : 0.36) - 0.06), root = Math.min(o.capDepth ?? 2.4, yT - 1.5), tipD = Math.min(o.band ?? o.tipDepth ?? 0.9, root), c0 = yT - root, hw = Math.max((o.carryWidth ?? dw - 0.5) / 2, r + 1), hx = Math.max(o.capLength ?? 2.7, 2 * r + 0.2) / 2;
+        // the column's flared head: an eight-sided collar opening from the round shaft up into the crossbeam (VIS02, VIS04)
+        const ring = (ax, az, c) => [[ax, -(az - c)], [ax, az - c], [ax - c, az], [-(ax - c), az], [-ax, az - c], [-ax, -(az - c)], [-(ax - c), -az], [ax - c, -az]], q = r + 0.03, lo = ring(q, q, q * 0.586), hi = ring(hx - 0.03, r + 1.05, 0.5), ya = c0 - 0.95, yb = c0 + 0.32;
+        for (let i = 0; i < 8; i++) { const j = (i + 1) % 8; b.quad("formed", [lo[j][0], ya, lo[j][1]], [lo[i][0], ya, lo[i][1]], [hi[i][0], yb, hi[i][1]], [hi[j][0], yb, hi[j][1]], 3); b.quad("formed", [lo[j][0], ya - 0.12, lo[j][1]], [lo[i][0], ya - 0.12, lo[i][1]], [lo[i][0], ya, lo[i][1]], [lo[j][0], ya, lo[j][1]], 3); }
+        // the arms' faces: a raised border round a sunk panel, both sides (VIS02)
+        const low = (z) => yT - tipD - (root - tipD) * Math.max(0, (hw - Math.abs(z)) / (hw - r - 0.05)), zA = r + 1.35, zB = hw - 0.3;
+        for (const sx of [-1, 1]) for (const sz of [-1, 1]) { const xo = sx * (hx + 0.045), xi = sx * (hx - 0.03), bar = (za, ya0, ya1, zb, yb0, yb1) => { const f = (z, y, x) => [x, y, sz * z]; for (const [p, q1, u, v] of [[f(za, ya0, xo), f(zb, yb0, xo), f(zb, yb1, xo), f(za, ya1, xo)], [f(za, ya0, xi), f(zb, yb0, xi), f(zb, yb0, xo), f(za, ya0, xo)], [f(za, ya1, xi), f(zb, yb1, xi), f(zb, yb1, xo), f(za, ya1, xo)]]) b.quad("formed", p, q1, u, v, 3); };
+          bar(zA, yT - 0.2, yT - 0.03, zB, yT - 0.2, yT - 0.03); bar(zA, low(zA) + 0.05, low(zA) + 0.23, zB, low(zB) + 0.05, low(zB) + 0.23); bar(zB - 0.16, low(zB) + 0.26, yT - 0.23, zB, low(zB) + 0.26, yT - 0.23); bar(zA, low(zA) + 0.26, yT - 0.23, zA + 0.16, low(zA + 0.16) + 0.26, yT - 0.23); }
+        const px = r + 0.16, pz = 0.55;                   // its pipe: out of the deck beside the spine, down the arm's face and the shaft
+        downpipe(b, [[hx + 0.17, yT + 0.25, 3.3], [hx + 0.17, yT - 0.55, 3.0], [hx + 0.17, c0 + 0.45, pz + 0.5], [px, ya - 0.35, pz], [px, 0.45, pz], [px + 0.22, 0.12, pz]]);
+        for (const y of [ya - 0.6, (ya - 0.6) / 2 + 0.3, 0.7]) collar(y, px - 0.06, pz);
+        // the shaft, drawn again just outside the plain one with its own once-round texture
+        b.geo("column", new THREE.CylinderGeometry(r + 0.022, r + 0.022, ya + 0.02, 32, 1, true), [0, (ya + 0.02) / 2 - 0.01, 0]);
+      } else {
+        const cd = Math.min(o.capDepth ?? D.capDepth, h - 1), top = h - cd - 0.7, px = r + 0.14;
+        b.geo("column", new THREE.CylinderGeometry(r + 0.022, r + 0.022, top, 32, 1, true), [0, top / 2, 0]);
+        downpipe(b, [[1.98, h - 0.5, 0.9], [1.98, h - 1.1, 0.85], [px, top + 0.05, 0.4], [px, 0.45, 0.4], [px + 0.22, 0.12, 0.4]], 0.09); for (const y of [top - 0.5, 0.7]) collar(y, px - 0.05, 0.4);
+      }
+      const extra = b.done(); [...extra.children].forEach((c) => g.add(c)); return g;
+    };
+
+    // ---- platforms and canopies ----
+    const fPlatform = ({ kind = "side", length = D.platformLength, width, tor = D.tor, height = D.platformHeight, base = 0, tactile = D.tactileWidth, railing = true, screens = [], benches, bins, signs: signXs, name = "103rd", signHeight = 2.6, grid = null } = {}) => {
+      const b = builder(`platform-${kind}`), x0 = -length / 2, x1 = length / 2, top = tor + height, side = kind === "side", RH = D.railingHeight;
+      width = width ?? (side ? D.sidePlatformWidth : D.islandPlatformWidth); const [z0, z1] = side ? [0, width] : [-width / 2, width / 2];
+      b.box("platform", x0, x1, top - 0.25, top, z0, z1, 4); b.box("concreteDark", x0 + 0.2, x1 - 0.2, base - 0.02, top - 0.24, z0 + 0.35, z1 - 0.3, 4, "y+y-");
+      for (const [ze, d] of side ? [[z0, 1]] : [[z0, 1], [z1, -1]]) {     // the edge: a white nosing, the blue tactile strip, a white line behind it (VIS01, 111th VIS02)
+        b.box("white", x0 + 0.03, x1 - 0.03, top - 0.2, top + 0.024, ze - d * 0.025, ze + d * 0.1, 1, "y-"); b.box("tactile", x0 + 0.03, x1 - 0.03, top - 0.02, top + 0.026, ze + d * 0.1, ze + d * (0.1 + tactile), 0.6, "y-"); b.box("white", x0 + 0.03, x1 - 0.03, top - 0.02, top + 0.024, ze + d * (0.1 + tactile), ze + d * (0.24 + tactile), 1, "y-");
+      }
+      if (railing) {                                      // picket panels between posts, a top rail and a kick plate; every third bay a solid panel
+        const rails = []; if (side) rails.push([[x0, z1 - 0.06], [x1, z1 - 0.06]]); rails.push([[x0 + 0.06, z0 + 0.1], [x0 + 0.06, z1 - 0.1]], [[x1 - 0.06, z0 + 0.1], [x1 - 0.06, z1 - 0.1]]);
+        for (const [[ax, az], [bx, bz]] of rails) {
+          const L = Math.hypot(bx - ax, bz - az), nx = (bx - ax) / L, nz = (bz - az) / L, n = Math.max(1, Math.round(L / 2.4)), st = L / n, P3 = (s, y) => [ax + nx * s, top + y, az + nz * s];
+          strut(b, "steel", P3(0, RH), P3(L, RH), 0.07, 0.09); strut(b, "steel", P3(0, 0.07), P3(L, 0.07), 0.06, 0.05);
+          for (let i = 0; i <= n; i++) { const p = P3(i * st, 0); ibox(b, "steel", p[0] - 0.04, p[0] + 0.04, top - 0.06, top + RH + 0.06, p[2] - 0.045, p[2] + 0.045);
+            if (i < n) { const a = P3(i * st + 0.05, 0.1), c = P3((i + 1) * st - 0.05, 0.1), w = st - 0.1; if (n > 6 && i % 4 === 2) strut(b, "steel", P3(i * st + 0.12, 0.55), P3((i + 1) * st - 0.12, 0.55), 0.78, 0.025); else b.quad("railing", a, c, [c[0], top + RH - 0.03, c[2]], [a[0], top + RH - 0.03, a[2]], 1, [[0, 0], [w, 0], [w, 1], [0, 1]]); } }
+        }
+      }
+      const zs = side ? z1 - 0.32 : 0;                    // windbreaks: glass in white frames with short returns and a glazed hood; inside, a bench
+      for (const [a, c] of screens) for (let xa = a; xa < c - 2; xa += 9) {
+        const xb = Math.min(c, xa + 6), n = Math.max(1, Math.round((xb - xa) / 1.5)), st = (xb - xa) / n, zi = zs - 1.15;
+        b.box("windscreen", xa, xb, top + 0.15, top + 2.35, zs - 0.012, zs + 0.012);
+        for (let i = 0; i <= n; i++) { const x = xa + i * st; ibox(b, "steel", x - 0.035, x + 0.035, top - 0.03, top + 2.45, zs - 0.04, zs + 0.04); }
+        for (const x of side ? [xa, xb] : []) { b.box("windscreen", x - 0.012, x + 0.012, top + 0.15, top + 2.35, zi, zs - 0.05); ibox(b, "steel", x - 0.035, x + 0.035, top - 0.03, top + 2.45, zi - 0.07, zi); ibox(b, "steel", x - 0.03, x + 0.03, top + 2.35, top + 2.42, zi, zs - 0.04); }
+        ibox(b, "steel", xa - 0.06, xb + 0.06, top + 2.44, top + 2.5, side ? zi - 0.12 : zs - 0.08, zs + 0.08); ibox(b, "steel", xa, xb, top + 0.09, top + 0.15, zs - 0.03, zs + 0.03);
+      }
+      const step = (n, off) => Array.from({ length: n }, (_, i) => x0 + (i + off) * (length / n)), nb = Math.max(1, Math.round(length / 30)), zb = side ? z1 - 0.95 : 0;
+      for (const x of benches ?? step(nb, 0.5)) { if (side) addBench(b, x, top, zb, 1.8, 1); else { addBench(b, x, top, -0.45, 1.8, 1); addBench(b, x, top, 0.45, 1.8, 0); } }
+      for (const x of bins ?? step(nb, 0.5).map((x) => x + 1.6)) addBin(b, x, top, side ? z1 - 0.62 : 0);
+      for (const x of signXs ?? step(Math.max(2, Math.round(length / 35)), 0.5).map((x) => x + 5)) {
+        const y = top + signHeight, z = side ? z1 - 0.62 : 0;
+        ibox(b, "darkSteel", x - 1.23, x + 1.23, y - 0.03, y + 0.63, z - 0.03, z + 0.03); for (const s of [-1, 1]) b.sign(labels.platformSign(name, grid), [x, y + 0.3, z + s * 0.055], 2.4, 0.6, s > 0 ? 0 : Math.PI);
+        if (side) for (const dx of [-1.0, 1.0]) ibox(b, "darkSteel", x + dx - 0.03, x + dx + 0.03, top - 0.02, y, z - 0.025, z + 0.025); else for (const dx of [-0.9, 0.9]) ibox(b, "darkSteel", x + dx - 0.015, x + dx + 0.015, y + 0.6, y + 1.8, z - 0.015, z + 0.015);
+      }
+      return b.done();
+    };
+    const fCanopy = ({ length = 100, kind = "single", width, z0, z1, columns, clear = D.canopyClear, bay = D.canopyBay, pitch = 0.3, screens = false } = {}) => {
+      const b = builder(`canopy-${kind}`), x0 = -length / 2, x1 = length / 2, dbl = kind === "double";
+      width = width ?? (dbl ? D.canopyDoubleWidth : D.sidePlatformWidth + 0.3); if (z0 === undefined) [z0, z1] = dbl ? [-width / 2, width / 2] : [-0.3, width - 0.3];
+      columns = columns ?? (dbl ? [z0 + 0.6, z1 - 0.6] : [z1 - 0.5]);
+      const y = (z) => clear + pitch * (z - z0) / (z1 - z0), th = 0.13, nb = Math.max(1, Math.round(length / bay)), bx = length / nb, beamD = dbl ? 0.75 : 0.46, ang = -Math.atan2(pitch, z1 - z0), zm = (z0 + z1) / 2, wr = Math.hypot(z1 - z0, pitch);
+      b.quad("roof", [x0, y(z0) + th, z0], [x0, y(z1) + th, z1], [x1, y(z1) + th, z1], [x1, y(z0) + th, z0], 4); b.quad("soffit", [x0, y(z0), z0], [x1, y(z0), z0], [x1, y(z1), z1], [x0, y(z1), z1], 4);
+      // a thin white edge all round; standing seams across the roof every 0.6 m
+      for (const [z, s] of [[z0, -1], [z1, 1]]) b.box("white", x0 - 0.05, x1 + 0.05, y(z) - 0.03, y(z) + th + 0.03, z, z + s * 0.05);
+      for (const [x, s] of [[x0, -1], [x1, 1]]) b.prismX("white", Math.min(x, x + s * 0.05), Math.max(x, x + s * 0.05), [[z0, y(z0) - 0.03], [z1, y(z1) - 0.03], [z1, y(z1) + th + 0.03], [z0, y(z0) + th + 0.03]]);
+      const ns = Math.round(length / 0.62); for (let i = 1; i < ns; i++) b.inst("roof", UB, m4([x0 + i * length / ns, y(zm) + th + 0.012, zm], [0.03, 0.07, wr - 0.02], [ang, 0, 0]));
+      // the gutter along the low edge, an open trough on straps, with a spout down each third column
+      const gl = pitch >= 0 ? z0 : z1, gs = pitch >= 0 ? -1 : 1, gy = y(gl) - 0.05; b.box("steel", x0, x1, gy - 0.03, gy, gl + gs * 0.05, gl + gs * 0.2, 1, "x+x-"); b.box("steel", x0, x1, gy - 0.03, gy + 0.1, gl + gs * 0.2, gl + gs * 0.23, 1, "x+x-");
+      for (let i = 0; i <= nb; i++) {                     // the frames: a slim column, its arm tapering out to the roof's edges, a bracket under it
+        const x = Math.max(x0 + 0.12, Math.min(x1 - 0.12, x0 + i * bx)), pr = [[z0 + 0.04, y(z0) - 0.02], [z1 - 0.04, y(z1) - 0.02], [z1 - 0.04, y(z1) - 0.14]];
+        if (dbl) pr.push([columns[1], y(columns[1]) - beamD], [columns[0], y(columns[0]) - beamD]); else pr.push([columns[0], y(columns[0]) - beamD]); pr.push([z0 + 0.04, y(z0) - 0.13]);
+        b.prismX("steelUnder", x - 0.06, x + 0.06, pr);
+        for (const z of columns) {
+          for (const dx of [-0.11, 0.11]) ibox(b, "steel", x + dx - 0.015, x + dx + 0.015, -0.04, y(z) - 0.16, z - 0.1, z + 0.1); ibox(b, "steel", x - 0.1, x + 0.1, -0.04, y(z) - 0.2, z - 0.02, z + 0.02);   // a rolled H-section
+          ibox(b, "steel", x - 0.2, x + 0.2, -0.02, 0.04, z - 0.2, z + 0.2); strut(b, "steel", [x, y(z) - 1.15, z - 0.12], [x, y(z - 1.1) - 0.36, z - 1.1], 0.07);
+          if (i % 3 === 1) b.rod("steel", [x + 0.2, 0.02, z + 0.16], [x + 0.2, y(z) - 0.02, z + 0.16], 0.045, 6);
+        }
+      }
+      for (const f of [0.18, 0.5, 0.82]) { const z = z0 + f * (z1 - z0); b.box("steelUnder", x0 + 0.06, x1 - 0.06, y(z) - 0.12, y(z) - 0.0, z - 0.04, z + 0.04, 1, "x+x-y+"); }
+      for (const f of [0.34, 0.66]) { const z = z0 + f * (z1 - z0); for (let i = 0; i < nb; i++) for (const q of [0.28, 0.72]) { const x = x0 + (i + q) * bx; ibox(b, "lamp", x - 0.75, x + 0.75, y(z) - 0.08, y(z) - 0.03, z - 0.06, z + 0.06); } }
+      if (screens) for (const z of columns) for (let i = 0; i < nb; i++) { const xa = x0 + i * bx + 0.2, xb = x0 + (i + 1) * bx - 0.2; b.box("windscreen", xa, xb, 0.15, 2.4, z - 0.012, z + 0.012); ibox(b, "steel", xa, xb, 2.4, 2.46, z - 0.03, z + 0.03); }
+      return b.done();
+    };
+
+    // ---- the red parts ----
+    const PERF = 0.45;                                     // metres a perforated tile covers
+    const fTower = ({ width = D.towerWidth, depth = D.towerDepth, height = D.towerHeight, doors = [{ face: "+z", y: 0 }], glass = false } = {}) => {
+      const b = builder("elevatorTower"), w = width / 2, d = depth / 2, H = height;
+      b.box("red", -w, w, -0.02, H - 0.35, -d, d, 4.8, "y-y+"); b.box("concreteDark", -w + 0.2, w - 0.2, H - 0.5, H - 0.3, -d + 0.2, d - 0.2, 2, "y-");   // the roof, sunk behind a folded parapet
+      for (const s of [-1, 1]) { b.box("redSolid", -w - 0.09, w + 0.09, H - 0.55, H, s * (d + 0.09), s * (d - 0.2)); b.box("redSolid", s * (w + 0.09), s * (w - 0.2), H - 0.55, H, -d + 0.2, d - 0.2, 1, "z+z-"); }
+      ibox(b, "steel", -0.7, 0.5, H - 0.32, H + 0.35, -0.5, 0.5); ibox(b, "darkSteel", -0.5, 0.3, H + 0.34, H + 0.4, -0.34, 0.34);   // a vent on it
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) ibox(b, "redDark", sx * w - 0.07, sx * w + 0.07, -0.02, H - 0.55, sz * d - 0.07, sz * d + 0.07);
+      const fin = (len, put2) => { const n = Math.max(1, Math.round(len / 1.2)); for (let i = 1; i < n; i++) put2(-len / 2 + i * len / n); };   // standing seams between the panels
+      fin(width, (x) => { for (const s of [-1, 1]) ibox(b, "redSolid", x - 0.02, x + 0.02, 0, H - 0.55, s * (d - 0.02), s * (d + 0.045)); }); fin(depth, (z) => { for (const s of [-1, 1]) ibox(b, "redSolid", s * (w - 0.02), s * (w + 0.045), 0, H - 0.55, z - 0.02, z + 0.02); });
+      for (let y = 2.4; y < H - 1; y += 2.4) ibox(b, "redDark", -w - 0.024, w + 0.024, y - 0.015, y + 0.015, -d - 0.024, d + 0.024);
+      if (glass) b.box("glassPlain", -0.45, 0.45, 2.8, H - 1.4, d - 0.02, d + 0.07);
+      for (const { face = "+z", y = 0 } of doors) {      // a frame, two leaves with vision glass, a header
+        const isZ = face.includes("z"), s = face[0] === "+" ? 1 : -1, at = (k, a0, a1, ya, yb, o0, o1) => isZ ? b.box(k, a0, a1, ya, yb, s * (d + o0), s * (d + o1)) : b.box(k, s * (w + o0), s * (w + o1), ya, yb, a0, a1);
+        at("darkSteel", -0.72, 0.72, y, y + 2.45, -0.02, 0.07); at("stainless", -0.6, -0.012, y + 0.02, y + 2.3, 0.05, 0.095); at("stainless", 0.012, 0.6, y + 0.02, y + 2.3, 0.05, 0.095); for (const q of [-1, 1]) at("glassPlain", q * 0.3 - 0.17, q * 0.3 + 0.17, y + 0.9, y + 2.0, 0.09, 0.12); at("steel", -0.85, 0.85, y + 2.45, y + 2.52, -0.02, 0.5);
+      }
+      return b.done();
+    };
+    // the stairs: walls [-z, +z] says which side walls to draw (false where another enclosure stands against that side)
+    const fStair = ({ kind = "stair", rise = D.platformDeck, run, width = D.stairWidth, height = 3.2, landingBottom = 2, landingTop = 3, legs = true, stringers = false, landings, landingLength = 1.8, walls = [true, true] } = {}) => {
+      run = run ?? rise * 1.7; const b = builder(kind === "escalator" ? "escalatorEnclosure" : "stairEnclosure"), w = width / 2;
+      let nl = kind === "stair" ? (landings ?? Math.max(0, Math.ceil(rise / 3.7) - 1)) : 0; while (nl > 0 && run - nl * landingLength < rise * 1.25) nl--;
+      const fr = (run - nl * landingLength) / (nl + 1), fh = rise / (nl + 1), knots = [[0, 0]];
+      for (let i = 0; i <= nl; i++) { const x = knots[knots.length - 1][0], y = i * fh; knots.push([x + fr, y + fh]); if (i < nl) knots.push([x + fr + landingLength, y + fh]); }
+      const xa = -landingBottom, xb = run + landingTop, yAt = (x) => { if (x <= 0) return 0; if (x >= run) return rise; for (let i = 1; i < knots.length; i++) { const [p, q] = knots[i - 1], [r, s] = knots[i]; if (x <= r) return q + (s - q) * (x - p) / (r - p || 1); } return rise; };
+      // the floor: landings, soffits, precast treads with a shadow under each nosing, handrails
+      b.box("concrete", run, xb - 0.03, rise - 0.3, rise, -w + 0.03, w - 0.03, 2); b.box("concrete", xa, 0, -0.02, 0.09, -w + 0.03, w - 0.03, 2, "y-");
+      for (let i = 1; i < knots.length; i++) { const [p, q] = knots[i - 1], [r, s] = knots[i]; b.quad("under", [p, q - 0.35, w - 0.03], [r, s - 0.35, w - 0.03], [r, s - 0.35, -w + 0.03], [p, q - 0.35, -w + 0.03], 2); if (s === q) b.box("concrete", p, r, q - 0.05, q, -w + 0.05, w - 0.05, 2, "y-"); }
+      if (kind === "stair") {
+        const n = Math.max(2, Math.round(fh / 0.178)), tr = fr / n, rr = fh / n;
+        for (let f = 0; f <= nl; f++) { const fx = f * (fr + landingLength), fy = f * fh; for (let i = 0; i < n; i++) { ibox(b, "platform", fx + i * tr - 0.03, fx + (i + 1) * tr, fy + (i + 1) * rr - 0.06, fy + (i + 1) * rr, -w + 0.06, w - 0.06); b.quad("concreteDark", [fx + i * tr, fy + i * rr, -w + 0.06], [fx + i * tr, fy + i * rr, w - 0.06], [fx + i * tr, fy + (i + 1) * rr - 0.05, w - 0.06], [fx + i * tr, fy + (i + 1) * rr - 0.05, -w + 0.06]); } }
+        for (const z of [-w + 0.14, 0, w - 0.14]) for (let i = 1; i < knots.length; i++) b.rod("stainless", [knots[i - 1][0], knots[i - 1][1] + 0.92, z], [knots[i][0], knots[i][1] + 0.92, z], 0.028);
+      } else for (const zc of [-w / 2, w / 2]) {          // two escalators: dark steps, stainless skirts, glass balustrades, black handrails
+        const uw = w - 0.2; b.quad("darkSteel", [-0.8, 0.12, zc + uw / 2 - 0.08], [run + 0.8, rise + 0.08, zc + uw / 2 - 0.08], [run + 0.8, rise + 0.08, zc - uw / 2 + 0.08], [-0.8, 0.12, zc - uw / 2 + 0.08]);
+        for (let i = 0, n = Math.round(run / 0.8); i < n; i++) ibox(b, "stainless", (i + 0.5) * run / n - 0.03, (i + 0.5) * run / n + 0.03, yAt((i + 0.5) * run / n) + 0.1, yAt((i + 0.5) * run / n) + 0.17, zc - uw / 2 + 0.1, zc + uw / 2 - 0.1);
+        for (const s of [-1, 1]) { const z = zc + s * uw / 2; b.quad("windscreen", [-0.8, 0.25, z], [run + 0.8, rise + 0.2, z], [run + 0.8, rise + 0.95, z], [-0.8, 0.95, z]); b.rod("black", [-1, 0.98, z], [run + 1, rise + 0.98, z], 0.05); slope(b, "stainless", -0.9, 0.02, run + 0.9, rise + 0.02, 0.24, z - 0.04, z + 0.04); }
+      }
+      // the enclosure. Perforated red panels, see-through, on a dark red frame inside; ribs outside at each panel's fold;
+      // the panels turned in along the top and bottom edges
+      const ys = (x) => yAt(x) + height, pts = [xa, ...knots.map(([x]) => x).filter((x) => x > xa + 0.05), xb], both = [-1, 1].filter((s) => walls[s < 0 ? 0 : 1]);
+      for (let i = 0; i < pts.length - 1; i++) {
+        const a = pts[i], c = pts[i + 1], L = Math.hypot(c - a, yAt(c) - yAt(a)), uv = (u, v) => [u / PERF, v / PERF]; if (c - a < 0.02) continue;
+        for (const s of both) { b.quad("redMesh", [a, yAt(a), s * w], [c, yAt(c), s * w], [c, ys(c), s * w], [a, ys(a), s * w], 1, [uv(a, yAt(a)), uv(c, yAt(c)), uv(c, ys(c)), uv(a, ys(a))]);
+          slope(b, "redSolid", a, ys(a) - 0.2, c, ys(c) - 0.2, 0.26, s * (w - 0.06), s * (w + 0.1)); slope(b, "redSolid", a, yAt(a) - 0.26, c, yAt(c) - 0.26, 0.36, s * (w - 0.025), s * (w + 0.1)); slope(b, "redDark", a, yAt(a) + height * 0.5, c, yAt(c) + height * 0.5, 0.09, s * (w - 0.14), s * (w - 0.05)); }
+        b.quad("redMesh", [a, ys(a), -w], [c, ys(c), -w], [c, ys(c), w], [a, ys(a), w], 1, [uv(0, -w), uv(L, -w), uv(L, w), uv(0, w)]);
+      }
+      for (let x = xa + 0.4; x < xb - 0.1; x += 0.8) for (const s of both) ibox(b, "redSolid", x - 0.02, x + 0.02, yAt(x) + 0.08, ys(x) - 0.18, s * (w - 0.01), s * (w + 0.08));
+      const nf = Math.max(1, Math.round((xb - xa) / 2.4)); for (let i = 0; i <= nf; i++) { const x = Math.max(xa + 0.06, Math.min(xb - 0.06, xa + i * (xb - xa) / nf)); for (const s of both) ibox(b, "redDark", x - 0.05, x + 0.05, yAt(x) - 0.05, ys(x) - 0.03, s * (w - 0.15), s * (w - 0.04)); ibox(b, "redDark", x - 0.05, x + 0.05, ys(x) - 0.14, ys(x) - 0.03, -w + 0.02, w - 0.02); }
+      for (let x = xa + 0.8; x < xb - 0.2; x += 1.6) ibox(b, "redSolid", x - 0.025, x + 0.025, ys(x) - 0.01, ys(x) + 0.075, -w + 0.02, w - 0.02, [0, 0, Math.atan2(yAt(x + 0.1) - yAt(x - 0.1), 0.2)]);
+      b.quad("redMesh", [xb, rise, -w], [xb, rise, w], [xb, ys(xb), w], [xb, ys(xb), -w], 1, [[0, 0], [2 * w / PERF, 0], [2 * w / PERF, height / PERF], [0, height / PERF]]); ibox(b, "redSolid", xb - 0.05, xb + 0.08, ys(xb) - 0.2, ys(xb) + 0.065, -w - 0.09, w + 0.09);
+      const post = (x, y) => { for (const s of [-1, 1]) ibox(b, "redSolid", x - 0.15, x + 0.15, -0.02, y - 0.34, s * (w - 0.2) - 0.15, s * (w - 0.2) + 0.15); };
+      if (legs) for (let x = run; x <= xb + 0.01; x += Math.max(1, landingTop)) post(Math.min(x, xb - 0.2), rise); if (legs && rise > 4) for (const f of [0.55, 0.8]) post(run * f, yAt(run * f));
+      if (stringers) {                                    // the plate girders under both edges, with stiffeners and a bottom flange
+        const sp = [...knots, [xb, rise]]; for (let i = 1; i < sp.length; i++) { const [p, q] = sp[i - 1], [r, s] = sp[i]; for (const sg of [-1, 1]) { slope(b, "redSolid", p, q - 1.25, r, s - 1.25, 1.02, sg * (w + 0.03), sg * (w + 0.075)); slope(b, "redSolid", p, q - 1.29, r, s - 1.29, 0.06, sg * (w - 0.08), sg * (w + 0.18)); } }
+        for (let x = 1.2; x < xb; x += 1.6) for (const sg of [-1, 1]) ibox(b, "redDark", x - 0.02, x + 0.02, yAt(x) - 1.22, yAt(x) - 0.27, sg * (w + 0.07), sg * (w + 0.15)); ibox(b, "redSolid", xb - 0.3, xb - 0.02, rise - 1.25, rise - 0.32, -w, w);
+      }
+      return b.done();
+    };
+    const fExit = ({ width = 5, depth = 3.4, height = 3.2, turnstiles = 3, sign = "Exit only" } = {}) => {
+      const b = builder("exitEnclosure"), w = width / 2, d = depth / 2, H = height, q = (a, c, L) => b.quad("redMesh", [a[0], 0.05, a[1]], [c[0], 0.05, c[1]], [c[0], H, c[1]], [a[0], H, a[1]], 1, [[0, 0], [L / PERF, 0], [L / PERF, H / PERF], [0, H / PERF]]);
+      b.box("concrete", -w, w, -0.02, 0.09, -d, d, 2, "y-"); q([-w, -d], [-w, d], depth); q([w, -d], [w, d], depth); q([w, -d], [-w, -d], width); b.quad("redMesh", [-w, 2.5, d], [w, 2.5, d], [w, H, d], [-w, H, d], 1, [[0, 0], [width / PERF, 0], [width / PERF, (H - 2.5) / PERF], [0, (H - 2.5) / PERF]]);
+      b.quad("redMesh", [-w, H + 0.1, d], [w, H + 0.1, d], [w, H + 0.1, -d], [-w, H + 0.1, -d], 1, [[0, 0], [width / PERF, 0], [width / PERF, depth / PERF], [0, depth / PERF]]);
+      for (const s of [-1, 1]) { ibox(b, "redSolid", -w - 0.1, w + 0.1, H - 0.1, H + 0.2, s * (d - 0.05), s * (d + 0.1)); ibox(b, "redSolid", s * (w - 0.05), s * (w + 0.1), H - 0.1, H + 0.2, -d + 0.05, d - 0.05); ibox(b, "redSolid", s * (w - 0.03), s * (w + 0.08), 0, 0.3, -d, d - 0.05); } ibox(b, "redSolid", -w, w, 0, 0.3, -d - 0.08, -d + 0.03);
+      const along = (len, st, f) => { const n = Math.max(1, Math.round(len / st)); for (let i = 0; i <= n; i++) f(-len / 2 + i * len / n); };
+      along(depth - 0.1, 0.8, (z) => { for (const s of [-1, 1]) ibox(b, "redSolid", s * (w - 0.01), s * (w + 0.07), 0.28, H - 0.08, z - 0.02, z + 0.02); }); along(width - 0.1, 0.8, (x) => { ibox(b, "redSolid", x - 0.02, x + 0.02, 0.28, H - 0.08, -d - 0.07, -d + 0.01); ibox(b, "redSolid", x - 0.02, x + 0.02, 2.5, H - 0.08, d - 0.01, d + 0.07); });
+      along(depth - 0.3, 2.4, (z) => { for (const s of [-1, 1]) ibox(b, "redDark", s * (w - 0.15), s * (w - 0.05), 0.05, H, z - 0.05, z + 0.05); ibox(b, "redDark", -w + 0.05, w - 0.05, H - 0.08, H + 0.06, z - 0.05, z + 0.05); }); for (const s of [-1, 1]) for (const y of [H * 0.35, H * 0.68]) ibox(b, "redDark", s * (w - 0.13), s * (w - 0.05), y, y + 0.08, -d + 0.1, d - 0.1);
+      ibox(b, "redSolid", -w, w, 2.36, 2.52, d - 0.06, d + 0.09);
+      const tw = width / turnstiles; for (let i = 0; i < turnstiles; i++) { const xc = -w + tw * (i + 0.5); b.cyl("stainless", xc, d - 0.7, 0.05, 0.05, 2.3, 8); for (let k = 0; k < 8; k++) { const a = (k % 4) * 0.785 + 0.2, y = 0.3 + k * 0.24; strut(b, "stainless", [xc - Math.cos(a) * 0.55, y, d - 0.7 - Math.sin(a) * 0.55], [xc + Math.cos(a) * 0.55, y, d - 0.7 + Math.sin(a) * 0.55], 0.035); }
+        ibox(b, "darkSteel", xc - tw / 2 + 0.03, xc - tw / 2 + 0.1, 0.05, 2.35, d - 1.3, d - 0.08); } ibox(b, "darkSteel", w - 0.1, w - 0.03, 0.05, 2.35, d - 1.3, d - 0.08); ibox(b, "darkSteel", -w + 0.05, w - 0.05, 2.28, 2.35, d - 1.3, d - 0.08);
+      b.sign(labels.exitSign(sign), [0, 2.85, d + 0.1], 1.8, 0.45); return b.done();
+    };
+
+    // ---- the stationhouse: fine brick, a recessed glass front onto a lit lobby, a thin canopy over it, a flat roof with its plant ----
+    const fHouse = ({ width = D.stationhouse[0], depth = D.stationhouse[1], height = D.stationhouse[2], brick = "dark", front, name = "103rd", roundel = true, sideGlass = false } = {}) => {
+      const b = builder("stationhouse"), w = width / 2, d = depth / 2, bm = fineBrick(brick), f = front ?? { x0: -width * 0.3, x1: width * 0.3 }, gh = Math.min(3.4, height - 1.2), RC = 1.3, LB = 6;
+      const face = (s, open) => {                         // the wall on side s (+1 the front), with its opening
+        const z = s * d, q = (xa, xb, ya, yb) => s > 0 ? b.quad(bm, [xa, ya, z], [xb, ya, z], [xb, yb, z], [xa, yb, z], 2) : b.quad(bm, [xb, ya, z], [xa, ya, z], [xa, yb, z], [xb, yb, z], 2);
+        if (!open) return q(-w, w, 0, height); q(-w, f.x0, 0, height); q(f.x1, w, 0, height); q(f.x0, f.x1, gh, height);
+        const zg = z - s * RC, zl = z - s * LB;           // reveal, glass line, the lobby's back wall
+        for (const x of [f.x0, f.x1]) { b.quad(bm, [x, 0, z], [x, 0, zg], [x, gh, zg], [x, gh, z], 2); b.quad("lobby", [x, 0, zg], [x, 0, zl], [x, gh, zl], [x, gh, zg], 1, [[0, 0], [0.45, 0], [0.45, 1], [0, 1]]); }
+        b.quad("soffit", [f.x0, gh, z], [f.x1, gh, z], [f.x1, gh, zl], [f.x0, gh, zl], 4); b.quad("platform", [f.x0, 0.07, z], [f.x1, 0.07, z], [f.x1, 0.07, zl], [f.x0, 0.07, zl], 4); const nu = Math.max(1, Math.round((f.x1 - f.x0) / 6.5)); b.quad("lobby", [f.x0, 0, zl], [f.x1, 0, zl], [f.x1, gh, zl], [f.x0, gh, zl], 1, [[0, 0], [nu, 0], [nu, 1], [0, 1]]);
+        b.box("windscreen", f.x0, f.x1, 0.1, gh, zg - 0.012, zg + 0.012); const n = Math.max(4, Math.round((f.x1 - f.x0) / 1.1)), st = (f.x1 - f.x0) / n;
+        for (let i = 0; i <= n; i++) ibox(b, "darkSteel", f.x0 + i * st - 0.035, f.x0 + i * st + 0.035, 0.05, gh, zg - 0.07, zg + 0.07); for (const [ya, yb] of [[0.05, 0.16], [2.35, 2.43], [gh - 0.1, gh - 0.0]]) ibox(b, "darkSteel", f.x0, f.x1, ya, yb, zg - 0.055, zg + 0.055);
+        for (let i = 1; i < n - 1; i++) if (i % 3) ibox(b, "stainless", f.x0 + (i + (i % 3 === 1 ? 0.86 : 0.14)) * st - 0.02, f.x0 + (i + (i % 3 === 1 ? 0.86 : 0.14)) * st + 0.02, 0.85, 1.5, zg + s * 0.05, zg + s * 0.12);   // door pulls
+        for (let i = 0; i < nu * 2; i++) { const x = f.x0 + (i + 0.5) * (f.x1 - f.x0) / (nu * 2); ibox(b, "lamp", x - 0.6, x + 0.6, gh - 0.07, gh - 0.025, z - s * (RC + 1.2) - 0.08, z - s * (RC + 1.2) + 0.08); ibox(b, "lamp", x - 0.12, x + 0.12, gh - 0.07, gh - 0.025, z - s * 0.6 - 0.12, z - s * 0.6 + 0.12); }
+        for (let i = 0; i < 5; i++) { const x = (f.x0 + f.x1) / 2 + (i - 2) * 0.85; ibox(b, "stainless", x - 0.1, x + 0.1, 0.07, 1.05, zl + s * 1.2, zl + s * 2.4); }   // fare gates
+        ibox(b, "darkSteel", f.x0 - 0.25, f.x1 + 0.25, gh + 0.0, gh + 0.13, z - s * 0.05, z + s * 1.1); ibox(b, "white", f.x0 - 0.2, f.x1 + 0.2, gh - 0.03, gh + 0.02, z + s * 0.03, z + s * 1.05);   // the canopy over the doors
+      };
+      face(1, true); face(-1, sideGlass); b.quad(bm, [w, 0, d], [w, 0, -d], [w, height, -d], [w, height, d], 2); b.quad(bm, [-w, 0, -d], [-w, 0, d], [-w, height, d], [-w, height, -d], 2);
+      for (const s of [-1, 1]) { ibox(b, "darkSteel", -w - 0.06, w + 0.06, height - 0.02, height + 0.12, s * (d + 0.06), s * (d - 0.3)); ibox(b, "darkSteel", s * (w + 0.06), s * (w - 0.3), height - 0.02, height + 0.12, -d + 0.3, d - 0.3); ibox(b, "formed", s * (w - 0.1), s * (w + 0.04), -0.02, 0.3, -d - 0.04, d + 0.04); }   // the coping; a low concrete base
+      for (const [xa, xb, s, on] of [[-w, f.x0, 1, 1], [f.x1, w, 1, 1], [-w, f.x0, -1, 1], [f.x1, w, -1, 1], [f.x0, f.x1, -1, !sideGlass]]) if (on) ibox(b, "formed", xa, xb, -0.02, 0.3, s * (d - 0.1), s * (d + 0.04));
+      b.quad("platform", [-w + 0.3, height - 0.12, d - 0.3], [w - 0.3, height - 0.12, d - 0.3], [w - 0.3, height - 0.12, -d + 0.3], [-w + 0.3, height - 0.12, -d + 0.3], 4);
+      // roof plant, in the middle third: two air handlers with louvres, a duct between them, a hatch, vents
+      const ry = height - 0.14, u = Math.min(2.2, w * 0.3); for (const [x, z] of [[-u, -d * 0.45], [u * 0.8, -d * 0.1]]) { ibox(b, "darkSteel", x - 1.2, x + 1.2, ry, ry + 0.2, z - 0.7, z + 0.7); ibox(b, "steel", x - 1.3, x + 1.3, ry + 0.18, ry + 1.15, z - 0.8, z + 0.8); for (let k = 0; k < 5; k++) ibox(b, "under", x - 1.05, x - 0.1, ry + 0.32 + k * 0.14, ry + 0.38 + k * 0.14, z - 0.825, z + 0.825); b.cyl("darkSteel", x + 0.6, z, 0.42, ry + 1.13, ry + 1.2, 14); }
+      ibox(b, "steel", -u, u * 0.8, ry, ry + 0.5, -d * 0.29 - 0.25, -d * 0.29 + 0.25); ibox(b, "steel", -0.5, 0.5, ry, ry + 0.4, d * 0.4 - 0.5, d * 0.4 + 0.5); for (const [x, z] of [[u * 0.9, d * 0.3], [-u * 0.9, d * 0.15], [u * 0.2, -d * 0.75]]) b.cyl("steel", x, z, 0.09, ry, ry + 0.6, 8);
+      const sw = Math.min(6.4, f.x1 - f.x0), sh = sw / 6.4; b.sign(labels.stationSign(name), [f.x0 + sw / 2, gh + 0.2 + sh / 2, d + 0.03], sw, Math.min(sh, height - gh - 0.3)); if (roundel && f.x1 + 2 < w) b.sign(signs.roundel("white"), [f.x1 + 1.2, gh - 0.4, d + 0.03], 1.4, 1.4);
+      return b.done();
+    };
+
+    // ---- for walls a station draws itself: the stationhouse's glass front alone, and a run of the platforms' picket railing ----
+    const glassFront = ({ width = 6, height = 3.4, brick = "dark", recess = 1.3, lobby = 6, canopy = true } = {}) => {
+      const b = builder("glassFront"), w = width / 2, gh = height, bm = fineBrick(brick), zg = -recess, zl = -lobby, n = Math.max(3, Math.round(width / 1.1)), st = width / n;
+      for (const x of [-w, w]) { b.quad(bm, [x, 0, 0], [x, 0, zg], [x, gh, zg], [x, gh, 0], 2); b.quad("lobby", [x, 0, zg], [x, 0, zl], [x, gh, zl], [x, gh, zg], 1, [[0, 0], [0.45, 0], [0.45, 1], [0, 1]]); }
+      b.quad("soffit", [-w, gh, 0], [w, gh, 0], [w, gh, zl], [-w, gh, zl], 4); b.quad("platform", [-w, 0.1, 0], [w, 0.1, 0], [w, 0.1, zl], [-w, 0.1, zl], 4);
+      const nu = Math.max(1, Math.round(width / 6.5)); b.quad("lobby", [-w, 0, zl], [w, 0, zl], [w, gh, zl], [-w, gh, zl], 1, [[0, 0], [nu, 0], [nu, 1], [0, 1]]);
+      b.box("windscreen", -w, w, 0.12, gh, zg - 0.012, zg + 0.012);
+      for (let i = 0; i <= n; i++) ibox(b, "darkSteel", -w + i * st - 0.035, -w + i * st + 0.035, 0.05, gh, zg - 0.07, zg + 0.07);
+      for (const [ya, yb] of [[0.05, 0.18], [2.35, 2.43], [gh - 0.1, gh - 0.02]]) ibox(b, "darkSteel", -w, w, ya, yb, zg - 0.05, zg + 0.05);
+      for (let i = 1; i < n - 1; i++) if (i % 3) { const x = -w + (i + (i % 3 === 1 ? 0.86 : 0.14)) * st; ibox(b, "stainless", x - 0.02, x + 0.02, 0.85, 1.5, zg + 0.05, zg + 0.12); }   // door pulls
+      for (let i = 0; i < nu * 2; i++) { const x = -w + (i + 0.5) * width / (nu * 2); if (lobby > recess + 1.4) ibox(b, "lamp", x - 0.6, x + 0.6, gh - 0.07, gh - 0.025, zg - 1.2, zg - 1.04); ibox(b, "lamp", x - 0.12, x + 0.12, gh - 0.07, gh - 0.025, -0.72, -0.48); }
+      if (canopy) { ibox(b, "darkSteel", -w - 0.25, w + 0.25, gh, gh + 0.13, -0.05, 1.1); ibox(b, "white", -w - 0.2, w + 0.2, gh - 0.03, gh + 0.02, 0.03, 1.05); }
+      return b.done();
+    };
+    const picketRail = (b, p, q) => {                      // posts, a top rail, a kick plate and picket panels from p to q (its foot)
+      const L = Math.hypot(q[0] - p[0], q[2] - p[2]), n = Math.max(1, Math.round(L / 2.4)), RH = D.railingHeight, at = (f, y) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f + y, p[2] + (q[2] - p[2]) * f];
+      strut(b, "steel", at(0, RH), at(1, RH), 0.07, 0.09); strut(b, "steel", at(0, 0.07), at(1, 0.07), 0.06, 0.05);
+      for (let i = 0; i <= n; i++) { const c = at(i / n, 0); ibox(b, "steel", c[0] - 0.04, c[0] + 0.04, c[1] - 0.06, c[1] + RH + 0.06, c[2] - 0.045, c[2] + 0.045); if (i < n) b.quad("railing", at(i / n, 0.1), at((i + 1) / n, 0.1), at((i + 1) / n, RH - 0.03), at(i / n, RH - 0.03), 1, [[0, 0], [L / n, 0], [L / n, 1], [0, 1]]); }
+    };
+
+    // ---- the red fence along the railroad: from x = 0 to `length`, facing +z; zigzag (111th) or sawtooth (103rd) along the top ----
+    // Perforated panels hung clear of the ground on dark posts, a second, denser layer making the darker band with its own
+    // zigzag foot, a folded cap along the top edge
+    const fence = ({ length = 60, pitch = 7, lo = 2.6, hi = 4.4, saw = false, last = true } = {}) => {
+      const b = builder("fence"), hp = pitch / 2, n = Math.floor(length / hp), top = (i, end) => saw ? (end ? hi : lo) : ((i + (end ? 1 : 0)) % 2 ? hi : lo), mid = (lo + hi) / 2;
+      const pan = (z, xa, a0, a1, xb, b0, b1) => b.quad("redMesh", [xa, a0, z], [xb, b0, z], [xb, b1, z], [xa, a1, z], 1, [[xa / PERF, a0 / PERF], [xb / PERF, b0 / PERF], [xb / PERF, b1 / PERF], [xa / PERF, a1 / PERF]]);
+      for (let i = 0; i < n; i++) {
+        const xa = i * hp, xb = xa + hp, ha = top(i, 0), hb = top(i, 1), fold = i % 2 ? 0.12 : -0.12;
+        pan(0, xa, 0.14, ha, xb, 0.14, hb); pan(fold * 0.5, xa, mid - (ha - mid) * 0.6 - 1.75, ha - 1.0, xb, mid - (hb - mid) * 0.6 - 1.75, hb - 1.0);
+        strut(b, "redSolid", [xa, ha, 0], [xb, hb, 0], 0.07, 0.09); if (saw) ibox(b, "redSolid", xb - 0.04, xb + 0.04, lo, hi, -0.045, 0.045);
+        ibox(b, "darkSteel", xa - 0.05, xa + 0.05, -0.02, Math.min(ha, saw ? lo : ha) - 0.03, -0.17, -0.07); for (const y of [0.3, 2.1]) ibox(b, "darkSteel", xa, xb, y, y + 0.06, -0.12, -0.07);
+        for (let k = 1; k < 4; k++) { const x = xa + k * hp / 4; ibox(b, "redSolid", x - 0.015, x + 0.015, 0.14, ha + (hb - ha) * k / 4 - 0.03, 0.0, 0.06); }
+      }
+      if (last) ibox(b, "darkSteel", n * hp - 0.05, n * hp + 0.05, -0.02, lo - 0.03, -0.17, -0.07); return b.done();
+    };
+
+    // ---- plaza paving in the renderings' mixed stones: stripes of colour across x or z, or one colour ----
+    const stoneCache = {};
+    const fPavers = ({ width = 20, depth = 12, paver = 0.6, bandEvery = 6, bands = "x", colours = ["#b9b4ac", "#a59d94", "#b9b4ac", "#8f8078", "#c4c0b9", "#9d948c"] } = {}) => {
+      const span = bandEvery * 2, key = [paver, span, bands, colours].join("|"), m = stoneCache[key] || (stoneCache[key] = std({ name: "rle-pavers", map: tex(cv(1024, 1024, (x, w, h) => {
+        const rows = Math.round(span / 0.3), cols = Math.round(span / paver), rh = h / rows, cw = w / cols, n = colours.length;
+        x.save(); if (bands === "x") { x.translate(w, 0); x.rotate(Math.PI / 2); }
+        for (let r = 0; r < rows; r++) { const base = colours[Math.floor(r / rows * n) % n]; for (let c = -1; c <= cols; c++) { const v = hash(((c + cols) % cols) * 3.7 + r * 1.9 + 7), pick = hash(((c + cols) % cols) * 1.3 + r * 5.1) < 0.05 && bands !== "none" ? colours[(Math.floor(r / rows * n) + 1) % n] : base; x.fillStyle = shade(pick, (v - 0.5) * 0.12); x.fillRect((c + (r % 2) * 0.5) * cw + 0.8, r * rh + 0.8, cw - 1.6, rh - 1.6); } }
+        x.restore(); x.globalCompositeOperation = "destination-over"; x.fillStyle = shade(colours[0], -0.28); x.fillRect(0, 0, w, h); x.globalCompositeOperation = "source-over"; grain(x, w, h, 9000, 0.03, 17);
+      })) }));
+      const b = builder("pavers"); b.box(m, -width / 2, width / 2, -0.02, 0.05, -depth / 2, depth / 2, span, "y-"); return b.done();
+    };
+    // small furniture is built once and instanced: the same geometry each time, so bake() groups the copies
+    const protos = {}, once = (name, f) => (o = {}) => { const k = name + JSON.stringify(o), g = protos[k] || (protos[k] = f(o)), out = new THREE.Group(); out.name = g.name; g.updateMatrixWorld(true);
+      g.traverse((m) => { if (!m.isMesh) return; const i = new THREE.InstancedMesh(m.geometry, m.material, m.isInstancedMesh ? m.count : 1); if (m.isInstancedMesh) { i.instanceMatrix.copy(m.instanceMatrix); } else i.setMatrixAt(0, m.matrixWorld); i.name = m.name; out.add(i); }); return out; };
+    return { guideway: fGuideway, pier: fPier, platform: fPlatform, canopy: fCanopy, elevatorTower: fTower, stairEnclosure: fStair, exitEnclosure: fExit, stationhouse: fHouse, planter: fPlanter, plantBed, boulders, fence, pavers: fPavers, tree: fTree, trees: fTrees,
+      bollard: once("bollard", bollard), lightPole: once("lightPole", lightPole), bikeRack: once("bikeRack", bikeRack), bench: once("bench", bench), trashCan: once("trashCan", trashCan), builder, ibox, strut,
+      brick: fineBrick, glassFront, picketRail };
+  };
+
   // merge a group's meshes by material (world transforms baked in), e.g. after placing many kit parts
   function bake(group, name = group.name) {
     group.updateMatrixWorld(true);
     const inv = new THREE.Matrix4().copy(group.matrixWorld).invert(), b = builder(name), keep = [];
     group.traverse((o) => {
-      if (!o.isMesh || o.isInstancedMesh) return;
+      if (!o.isMesh) return;
+      if (o.isInstancedMesh) {                               // copies stay copies, grouped by shape and material across the model
+        const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld);
+        for (let i = 0; i < o.count; i++) { const x = new THREE.Matrix4(); o.getMatrixAt(i, x); let t = null; if (o.instanceColor) { t = new THREE.Color(); o.getColorAt(i, t); } b.inst(o.material, o.geometry, x.premultiply(m), t); }
+        return;
+      }
       if (o.geometry.attributes.color || Array.isArray(o.material) || o.material.isMeshMatcapMaterial) { keep.push(o); return; }
       const m = new THREE.Matrix4().multiplyMatrices(inv, o.matrixWorld), h = o.geometry.clone().applyMatrix4(m);
       b.geo(o.material, h); h.dispose();
@@ -1379,5 +1869,6 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low" } = {}) {
     platform, canopy, elevatorTower, stairEnclosure, exitEnclosure, stationhouse,
     pylon, monolith, lightPole, bollard, trashCan, bench, planter, bikeRack, divvyDock, busShelter, seatBlock, pavers,
     tree, trees, person, crowd, people: pk, bus, railcar, train,
+    ...(finish === "fine" ? fineKit() : {}),
   };
 }
