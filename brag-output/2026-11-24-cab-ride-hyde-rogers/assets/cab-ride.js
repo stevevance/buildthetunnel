@@ -38,6 +38,7 @@ import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "../model-lib
 import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.js";
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { createMotionBlur } from "./motion-blur.js";
+import { createSurfaces } from "./surfaces.js";
 import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.js";
 import { buildBallysResort, ballysPlan } from "../model-library/ballys-resort/ballys-resort.js";
 import { peopleKit } from "../model-library/_lib/people.js";
@@ -434,6 +435,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const HAZE = new THREE.Color(0xc4d3e0), DARK = new THREE.Color(0x030506), HAZE_DENSITY = 0.00026;
   scene.background = HAZE.clone();
   scene.fog = new THREE.FogExp2(HAZE.getHex(), HAZE_DENSITY);
+
+  // opts.look (index.html, unless ?nolook): textured ground, ballast, grass, roads and concrete, and leafy trees
+  // (assets/surfaces.js; Steven approved it 2026-12-22).
+  const LOOK = opts.look ? createSurfaces({ THREE, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }) : null;
+  const grain = (material, kind) => (LOOK ? LOOK.grain(material, kind) : material);
 
   /* ---- the alignment: straight legs joined by circular arcs ---- */
   const smooth = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 * x); };
@@ -941,15 +947,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // which leaves a hole down to the water and its banks. The streets ignore it, so the bridges carry on across.
   // (the streets' dips under the UP North set 2 the same way: the ground is drawn only where neither is set)
   const BELOW_RIVER = { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.EqualStencilFunc };
-  const flatShape = (outline, y, color, holes = [], extra = {}) => {
+  const flatShape = (outline, y, color, holes = [], extra = {}, kind = "ballast") => {
     const s = new THREE.Shape(outline);
     holes.forEach((h) => s.holes.push(new THREE.Path(h)));
     const g = new THREE.ShapeGeometry(s);
     g.rotateX(-Math.PI / 2); g.translate(0, y, 0);
     // (in hq the ground is lit, so the shadows of the buildings and the viaducts fall on it: about half the colour,
     // since the sun and the sky together light it about twice as bright as the flat colour)
-    if (HQ) { const m = new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.5), roughness: 1, ...extra })); m.receiveShadow = true; scene.add(m); return; }
-    scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color, ...extra })));
+    if (HQ) { const m = new THREE.Mesh(g, grain(new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.5), roughness: 1, ...extra }), kind)); m.receiveShadow = true; scene.add(m); return; }
+    scene.add(new THREE.Mesh(g, grain(new THREE.MeshBasicMaterial({ color, ...extra }), kind)));
   };
   const trenchOutline = (d0, d1) => {
     const c = [];
@@ -962,7 +968,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // the ground: at least the main film's rectangle, and out past every point of the plan (its holes must lie inside it)
     let x0 = -12000, x1 = 9000, y0 = -9000, y1 = 12000;            // shape coordinates: x, -z
     for (const p of plan) { x0 = Math.min(x0, p.x - 3000); x1 = Math.max(x1, p.x + 3000); y0 = Math.min(y0, -p.y - 3000); y1 = Math.max(y1, -p.y + 3000); }
-    flatShape([V2(x0, y0), V2(x1, y0), V2(x1, y1), V2(x0, y1)], 0, 0x8d928c, [SOUTH.outline(), NORTH_A.outline(), NORTH_B.outline()], BELOW_RIVER);
+    flatShape([V2(x0, y0), V2(x1, y0), V2(x1, y1), V2(x0, y1)], 0, 0x8d928c, [SOUTH.outline(), NORTH_A.outline(), NORTH_B.outline()], BELOW_RIVER, "ground");
   }
   flatShape(SOUTH.outline(), -0.16, 0x6b6660, [trenchOutline(...TRENCH1)]);
   flatShape(NORTH_A.outline(), -0.16, 0x6b6660, [trenchOutline(...TRENCH2)], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });   // (not over a street's dip)
@@ -990,7 +996,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const m = new THREE.Mesh(g, material || new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
     scene.add(m); return m;
   };
-  flatPolys(city.parks, 0.02, 0, new THREE.MeshBasicMaterial({ color: 0x7fa56a, side: THREE.DoubleSide, ...BELOW_RIVER }));
+  flatPolys(city.parks, 0.02, 0, grain(new THREE.MeshBasicMaterial({ color: 0x7fa56a, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass"));
   // The water, 8 ft (2.44 m) below the street, with a wall down to it along every bank
   const RIVER_DOWN = 2.44;
   flatPolys(city.water, -RIVER_DOWN, 0x5d8fc0, null, offRailway);
@@ -1122,7 +1128,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    scene.add(new THREE.Mesh(g, new THREE.MeshBasicMaterial({ color: 0x5c6063, side: THREE.DoubleSide })));
+    scene.add(new THREE.Mesh(g, grain(new THREE.MeshBasicMaterial({ color: 0x5c6063, side: THREE.DoubleSide }), "asphalt")));
     const gs = new THREE.BufferGeometry();
     gs.setAttribute("position", new THREE.Float32BufferAttribute(sides, 3));
     scene.add(new THREE.Mesh(gs, new THREE.MeshBasicMaterial({ color: 0x3e4245, side: THREE.DoubleSide })));
@@ -1270,7 +1276,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const q = at((e0 + e1) / 2, mid((e0 + e1) / 2)).p;
       return inside(q.x, q.z, b.p) ? [hole] : [];
     });
-    flatShape(ring, COVER_UP - 0.02, 0x4f5153, holes, { side: THREE.DoubleSide });
+    flatShape(ring, COVER_UP - 0.02, 0x4f5153, holes, { side: THREE.DoubleSide }, "concrete");
     for (let d = SOUTH.d0; d < SOUTH.d0 + SOUTH.len; d += 4) { const q = at(d).p; if (inside(q.x, q.z, b.p)) { COVER[0] = Math.min(COVER[0], d); COVER[1] = Math.max(COVER[1], d); COVER_IN.add(Math.round(d / 4)); } }
   };
   /* ---- buildings: real footprints and parts at their real heights, in their
@@ -1667,7 +1673,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
 
   /* ---- track: bed, rails, ties ---- */
-  const bedMat = new THREE.MeshStandardMaterial({ color: 0x4a4744, roughness: 1, side: THREE.DoubleSide });
+  const bedMat = grain(new THREE.MeshStandardMaterial({ color: 0x4a4744, roughness: 1, side: THREE.DoubleSide }), "ballast");
   const railMat = new THREE.MeshStandardMaterial({ color: 0xcfd6da, roughness: 0.3, metalness: 0.5,
     emissive: 0x39424a, emissiveIntensity: 0.45 });
   const tieMat = new THREE.MeshStandardMaterial({ color: 0x3a3632, roughness: 1 });
@@ -2009,9 +2015,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           the corridor is too narrow for a slope), and over each street that passes under (GAPS) a plate-girder bridge
           between concrete abutments ---- */
   {
-    const slopeMat = new THREE.MeshStandardMaterial({ color: 0x76805a, roughness: 1, side: THREE.DoubleSide });    // grassed
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0x9d9e97, roughness: 0.95, side: THREE.DoubleSide });  // concrete
-    const topMat = new THREE.MeshStandardMaterial({ color: 0x6b6660, roughness: 1, side: THREE.DoubleSide });      // ballast
+    const slopeMat = grain(new THREE.MeshStandardMaterial({ color: 0x76805a, roughness: 1, side: THREE.DoubleSide }), "grass");
+    const wallMat = grain(new THREE.MeshStandardMaterial({ color: 0x9d9e97, roughness: 0.95, side: THREE.DoubleSide }), "concrete");
+    const topMat = grain(new THREE.MeshStandardMaterial({ color: 0x6b6660, roughness: 1, side: THREE.DoubleSide }), "ballast");
     const girderMat = new THREE.MeshStandardMaterial({ color: 0x6d7773, roughness: 0.75, metalness: 0.15, side: THREE.DoubleSide });
     const soffitMat = new THREE.MeshStandardMaterial({ color: 0x8d8f89, emissive: 0x2a2b28, roughness: 1, side: THREE.DoubleSide });   // (in shade: lit a little)
     const DECK = 1.3, PARAPET = 0.6, STEP = 4;
@@ -2199,7 +2205,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const p = at(dd, lat).p;
       spots.push({ x: p.x, z: p.z, h: 7 + hash(k + 0.9) * 7, r: 2.6 + hash(k + 0.3) * 2.2, c: hash(k + 0.1) });
     }
-    plantTrees(spots);
+    if (!LOOK) plantTrees(spots);
+    else {                                                         // leafy ones, on grass out to the last row
+      scene.add(...LOOK.leafyTrees(spots));
+      const grassMat = grain(new THREE.MeshBasicMaterial({ color: 0x7c9a5f, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass");
+      const a = K47.d + 50, n = Math.ceil((K27.d - 50 - a) / 6), P = (i, lat) => at(a + i * 6, lat).p.setY(0.015);
+      for (const sg of [-1, 1]) ribbon((i) => [P(i, sg * 20), P(i, sg * 36)], n, grassMat);
+    }
   }
 
   /* ---- the opening's area, south of 59th (city.introArea: tools/build-intro-area.mjs): trees thick in its woods and
@@ -2300,7 +2312,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         }
       }
     });
-    plantTrees(spots, 0);
+    if (LOOK) {                                                    // (in full beside the railway, where the camera passes; a lighter kind beyond)
+      const beside = (t) => nearRailway(t.x, t.z, 45);
+      scene.add(...LOOK.leafyTrees(spots.filter(beside)), ...LOOK.leafyTrees(spots.filter((t) => !beside(t)), true));
+    } else plantTrees(spots, 0);
   }
   /* ---- McCormick Place's undercroft (COVER): columns every 9 m along each side of the tracks and on the island ---- */
   if (COVER[0] < COVER[1]) {
@@ -2922,7 +2937,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
 
   /* ---- the ramps' retaining walls and the two portals ---- */
-  const concrete = new THREE.MeshStandardMaterial({ color: 0xa3a69f, roughness: 0.95, side: THREE.DoubleSide });
+  const concrete = grain(new THREE.MeshStandardMaterial({ color: 0xa3a69f, roughness: 0.95, side: THREE.DoubleSide }), "concrete");
   for (const [d0, d1] of [TRENCH1]) for (const side of [-TRENCH, TRENCH]) {   // (TRENCH2's walls: assets/north-portal.js)
     const n = Math.ceil((d1 - d0) / 3);
     ribbon((i) => {
@@ -3313,7 +3328,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const openStation = (S, stair) => {
     const F = S.platFrom, T = S.platTo, OUT = PLAT_OUT, IN = 6.1;
     const std = (color, rough = 0.95) => new THREE.MeshStandardMaterial({ color, roughness: rough, side: THREE.DoubleSide });
-    const conc = std(0xb4b7b0), paving = std(0x9da19c), face = std(0x3a3d3f), roofMat = new THREE.MeshStandardMaterial({ color: 0xc3c9cb, roughness: 0.8, side: THREE.DoubleSide, emissive: 0xc3c9cb, emissiveIntensity: 0.35 }), stepConc = std(0xa6aaa5), noseMat = std(0x2a2d2f, 0.7);
+    const conc = grain(std(0xb4b7b0), "concrete"), paving = grain(std(0x9da19c), "concrete"), face = std(0x3a3d3f), roofMat = new THREE.MeshStandardMaterial({ color: 0xc3c9cb, roughness: 0.8, side: THREE.DoubleSide, emissive: 0xc3c9cb, emissiveIntensity: 0.35 }), stepConc = std(0xa6aaa5), noseMat = std(0x2a2d2f, 0.7);
     // an upright post from `lo` to `hi` above the rail
     const post = (d, side, lo, hi, w = 0.2, mat = steel) => {
       const m = new THREE.Mesh(new THREE.BoxGeometry(w, hi - lo, w), mat), q = at(d, side, (lo + hi) / 2);
@@ -3888,7 +3903,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const islandStation = (S, edges, stair = null) => {
     const F = S.platFrom, T = S.platTo, STEP = 3;
     const std = (color, rough = 0.95) => new THREE.MeshStandardMaterial({ color, roughness: rough, side: THREE.DoubleSide });
-    const conc = std(0xb4b7b0), paving = std(0x9da19c), face = std(0x3a3d3f), stepConc = std(0xa6aaa5), dim = std(0x16191b);
+    const conc = grain(std(0xb4b7b0), "concrete"), paving = grain(std(0x9da19c), "concrete"), face = std(0x3a3d3f), stepConc = std(0xa6aaa5), dim = std(0x16191b);
     const roofMat = new THREE.MeshStandardMaterial({ color: 0xc3c9cb, roughness: 0.8, side: THREE.DoubleSide, emissive: 0xc3c9cb, emissiveIntensity: 0.35 });
     const lo = (d) => edges(d)[0], hi = (d) => edges(d)[1], mid = (d) => (lo(d) + hi(d)) / 2, off = (f, k) => (d) => f(d) + k;
     // a strip from d0 to d1 between lateral a(d) at height ya and b(d) at yb
@@ -5638,10 +5653,22 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     const MAXW = 390 * K, LINE = 25 * K;
     ctx.font = `600 ${19 * K}px ${SANS}`;
-    const lines = [];
-    for (const word of card.text.split(" ")) {
-      const tryLine = lines.length ? lines[lines.length - 1] + " " + word : word;
-      if (lines.length && ctx.measureText(tryLine).width <= MAXW) lines[lines.length - 1] = tryLine; else lines.push(word);
+    const wrap = (most) => {
+      const lines = [];
+      for (const word of card.text.split(" ")) {
+        const tryLine = lines.length ? lines[lines.length - 1] + " " + word : word;
+        if (lines.length && ctx.measureText(tryLine).width <= most) lines[lines.length - 1] = tryLine; else lines.push(word);
+      }
+      return lines;
+    };
+    // No last line of just one word (Steven, 2026-12-22): a card up to a fifth wider if that saves the line, else narrower
+    // lines, as many as before, until the last has two words
+    let lines = wrap(MAXW);
+    const alone = (l) => l.length > 1 && !l[l.length - 1].includes(" ");
+    if (alone(lines)) {
+      const sizes = Array.from({ length: 41 }, (_, i) => 1 + i * 0.005);
+      lines = sizes.map((f) => wrap(MAXW * f)).find((l) => l.length < lines.length && !alone(l))
+        || sizes.map((f) => wrap(MAXW * (2 - f))).find((l) => l.length === lines.length && !alone(l)) || lines;
     }
     const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + PAD * 2 + 8 * K;
     const h = 30 * K + lines.length * LINE + (card.note ? 22 * K : 0) + PAD;

@@ -1944,6 +1944,11 @@ A trial on the whole scene, outside the repo (2026-12-22; not in the film):
   motion (`assets/motion-blur.js`), not 8 or more averaged: 1.2 min against 2.3 for the frames of 70-80 s at 720p on the M1.
   Steven couldn't tell which looked better in motion. Known flaw: at 8x beside 31st St's trees, poles and tree edges step
   when a frame is enlarged. `--blur old` (stills: `PARAMS=blur=old`) goes back; `--hq` and the river shot still average.
+- Since 2026-12-22 (Steven: "it looks good") the ground, ballast, grass, streets, abutments and open-air platforms carry a fine
+  texture laid on the world in metres, and the trees from 47th to 27th and in the opening are leafy (`assets/surfaces.js`); a
+  strip of grass runs under the trees from 47th to 27th (assumed, after the aerials). It costs about 15% of the speed in both
+  places. `--no-look` (stills: `PARAMS=nolook`) goes back. The library models' own trees and the 360 views aren't changed; the
+  GLB export (`sceneGlb()`) hasn't been tried with it.
 - `direct-render.mjs --draft`: 2 motion-blur samples instead of 8 or more; 2.8 to 3.8 times as fast a frame at t = 44-47.
 - `direct-render.mjs --workers N` / `--parts N`: the film in parts, joined without re-encoding. Checked at 44-48 s: same frame
   count and sound as one render. Two workers on the 16 GB Mac were slower than one; not yet timed on a server.
