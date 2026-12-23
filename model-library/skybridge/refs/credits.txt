@@ -1,0 +1,5 @@
+file | title on Wikimedia Commons | author | date | license | page
+skybridge-from-south-east-2006.jpg | Skybridge-Chicago.jpg | Jarred Trost | 2006-09-08 | CC BY 2.5 | https://commons.wikimedia.org/wiki/File:Skybridge-Chicago.jpg
+skybridge-from-the-expressway-2022-01.jpg | I-90 & I-94 EB at Randolph St - JBI project - 22 Jan 2022.jpg | AlphaBeta135 | 2022-01-22 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:I-90_%26_I-94_EB_at_Randolph_St_-_JBI_project_-_22_Jan_2022.jpg
+podium-south-east-corner-2015-02.jpg | Whole Foods Coming Soon (15932942123).jpg | Arvell Dorsey Jr. | 2015-02-16 | CC BY 2.0 | https://commons.wikimedia.org/wiki/File:Whole_Foods_Coming_Soon_(15932942123).jpg
+view-north-from-monroe-2025-08.jpg | I-90-I-94 WB from Monroe Street Chicago overpass.jpeg | Dough4872 | 2025-08-23 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:I-90-I-94_WB_from_Monroe_Street_Chicago_overpass.jpeg
