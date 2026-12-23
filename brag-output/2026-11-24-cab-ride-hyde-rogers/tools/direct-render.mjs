@@ -120,7 +120,7 @@ await page.setViewport({ width: 1280, height: 720 });
 page.on("console", (m) => { const t = m.text(); if (t.startsWith("[direct]")) console.log(t.slice(9)); });
 page.on("pageerror", (e) => console.error("page error:", e.message));
 const overlays = ["web", "nocards", "nominimap", "nocaptions", "hq", "draft"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
-await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load" });
+await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load", timeout: 180000 });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 
 const t0 = Date.now();

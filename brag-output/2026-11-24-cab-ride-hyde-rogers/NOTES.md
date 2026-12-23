@@ -1927,9 +1927,18 @@ and landed on the tracks at 31st St) and `griffin-msi` (the film has its own, `a
 
 ## Faster renders and stills (2026-12-22)
 
-Measured on the M1 at 720p: 11,209 meshes and 3,393 materials, 6,000-50,000 draw calls a frame, about 270 ms a frame. Most of
-it is three.js's work per object in JavaScript, not the GPU: with every draw call skipped, about 60-90% of the time stayed. So
-the frame size matters little, and fewer meshes and materials would help most.
+Measured on the M1 at 720p: 11,209 meshes and 3,393 materials, 6,000-50,000 draw calls and 47-118 million triangles a frame (8
+blur passes), about 220-270 ms a frame. JavaScript (three.js's work per object) and the GPU (mostly triangles) run side by side,
+and both are near the limit, so cutting only one hardly helps. The frame size matters little. The time grows with the number of
+blur passes.
+
+A trial on the whole scene, outside the repo (2026-12-22; not in the film):
+
+| Change | Frame time |
+|---|---|
+| Skip anything under 1 pixel (40% fewer draws) | about 5% less |
+| Also cut the big city meshes and the trees into 800 m blocks, so those out of view are skipped, and merge static meshes by material | about 25% less (10-30% by place), pictures the same to the eye |
+| 2 blur passes instead of 8 | about 60% less |
 
 - `direct-render.mjs --draft`: 2 motion-blur samples instead of 8 or more; 2.8 to 3.8 times as fast a frame at t = 44-47.
 - `direct-render.mjs --workers N` / `--parts N`: the film in parts, joined without re-encoding. Checked at 44-48 s: same frame

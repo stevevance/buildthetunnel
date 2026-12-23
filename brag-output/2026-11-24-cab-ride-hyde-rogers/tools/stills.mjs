@@ -46,7 +46,7 @@ async function openFilm() {
     used.clear(); loaded = null; errors = [];
     page = await browser.newPage();
     page.on("pageerror", (e) => { errors.push(e.message); console.error("page error:", e.message); });
-    await page.goto(`http://127.0.0.1:${server.address().port}/index.html${params ? "?" + params : ""}`, { waitUntil: "load" });
+    await page.goto(`http://127.0.0.1:${server.address().port}/index.html${params ? "?" + params : ""}`, { waitUntil: "load", timeout: 180000 });
     await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 }).catch((e) => { throw new Error(errors[0] ? `the film didn't load: ${errors[0]}` : e.message); });
     loaded = params;
     page.on("error", () => { loaded = null; });                    // the page crashed: load it again for the next picture
