@@ -1,0 +1,788 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-23T07:25:18Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 210679101,
+  "bounds": {
+    "minlat": 41.8961852,
+    "minlon": -87.6347529,
+    "maxlat": 41.8963357,
+    "maxlon": -87.6344813
+  },
+  "geometry": [
+    { "lat": 41.8961909, "lon": -87.6345573 },
+    { "lat": 41.8961852, "lon": -87.6347451 },
+    { "lat": 41.8963302, "lon": -87.6347529 },
+    { "lat": 41.8963357, "lon": -87.6345678 },
+    { "lat": 41.8963280, "lon": -87.6345674 },
+    { "lat": 41.8963298, "lon": -87.6345056 },
+    { "lat": 41.8962695, "lon": -87.6345022 },
+    { "lat": 41.8962701, "lon": -87.6344829 },
+    { "lat": 41.8962425, "lon": -87.6344813 },
+    { "lat": 41.8962420, "lon": -87.6344973 },
+    { "lat": 41.8961929, "lon": -87.6344945 },
+    { "lat": 41.8961909, "lon": -87.6345573 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "750",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "North Wells Street",
+    "addr:street:name": "Wells",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "brand": "BP Shop",
+    "brand:wikidata": "Q152057",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date": "2023-07-18",
+    "chicago:building_id": "338543",
+    "name": "BP Shop",
+    "opening_hours": "24/7",
+    "shop": "convenience"
+  }
+},
+{
+  "type": "way",
+  "id": 210679102,
+  "bounds": {
+    "minlat": 41.8963741,
+    "minlon": -87.6346944,
+    "maxlat": 41.8964412,
+    "maxlon": -87.6344945
+  },
+  "geometry": [
+    { "lat": 41.8963741, "lon": -87.6346928 },
+    { "lat": 41.8964386, "lon": -87.6346944 },
+    { "lat": 41.8964393, "lon": -87.6346466 },
+    { "lat": 41.8964404, "lon": -87.6345586 },
+    { "lat": 41.8964412, "lon": -87.6344960 },
+    { "lat": 41.8963767, "lon": -87.6344945 },
+    { "lat": 41.8963759, "lon": -87.6345547 },
+    { "lat": 41.8963748, "lon": -87.6346434 },
+    { "lat": 41.8963741, "lon": -87.6346928 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "750",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "North Wells Street",
+    "addr:street:name": "Wells",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "roof",
+    "building:levels": "1",
+    "chicago:building_id": "338271"
+  }
+},
+{
+  "type": "way",
+  "id": 210679152,
+  "bounds": {
+    "minlat": 41.8956857,
+    "minlon": -87.6352330,
+    "maxlat": 41.8960405,
+    "maxlon": -87.6350403
+  },
+  "geometry": [
+    { "lat": 41.8960384, "lon": -87.6352330 },
+    { "lat": 41.8960405, "lon": -87.6351319 },
+    { "lat": 41.8960239, "lon": -87.6351119 },
+    { "lat": 41.8959636, "lon": -87.6351107 },
+    { "lat": 41.8959632, "lon": -87.6350501 },
+    { "lat": 41.8956873, "lon": -87.6350403 },
+    { "lat": 41.8956857, "lon": -87.6352295 },
+    { "lat": 41.8960384, "lon": -87.6352330 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "222",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "6",
+    "chicago:building_id": "813669",
+    "name": "Gruen Gallery",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "way",
+  "id": 210679671,
+  "bounds": {
+    "minlat": 41.8967217,
+    "minlon": -87.6349852,
+    "maxlat": 41.8970294,
+    "maxlon": -87.6346799
+  },
+  "geometry": [
+    { "lat": 41.8967274, "lon": -87.6346799 },
+    { "lat": 41.8967217, "lon": -87.6349755 },
+    { "lat": 41.8969977, "lon": -87.6349852 },
+    { "lat": 41.8970023, "lon": -87.6347661 },
+    { "lat": 41.8970294, "lon": -87.6347371 },
+    { "lat": 41.8970293, "lon": -87.6347017 },
+    { "lat": 41.8967274, "lon": -87.6346799 }
+  ],
+  "tags": {
+    "addr:housenumber": "210",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "861238"
+  }
+},
+{
+  "type": "way",
+  "id": 210679729,
+  "bounds": {
+    "minlat": 41.8967140,
+    "minlon": -87.6353541,
+    "maxlat": 41.8968940,
+    "maxlon": -87.6352747
+  },
+  "geometry": [
+    { "lat": 41.8967140, "lon": -87.6353540 },
+    { "lat": 41.8968940, "lon": -87.6353541 },
+    { "lat": 41.8968940, "lon": -87.6352749 },
+    { "lat": 41.8967140, "lon": -87.6352747 },
+    { "lat": 41.8967140, "lon": -87.6353540 }
+  ],
+  "tags": {
+    "addr:housenumber": "226",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "861296"
+  }
+},
+{
+  "type": "way",
+  "id": 210679732,
+  "bounds": {
+    "minlat": 41.8967140,
+    "minlon": -87.6354306,
+    "maxlat": 41.8969915,
+    "maxlon": -87.6353540
+  },
+  "geometry": [
+    { "lat": 41.8967140, "lon": -87.6354305 },
+    { "lat": 41.8969915, "lon": -87.6354306 },
+    { "lat": 41.8969915, "lon": -87.6353542 },
+    { "lat": 41.8968940, "lon": -87.6353541 },
+    { "lat": 41.8967140, "lon": -87.6353540 },
+    { "lat": 41.8967140, "lon": -87.6354305 }
+  ],
+  "tags": {
+    "addr:housenumber": "228",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "861297"
+  }
+},
+{
+  "type": "way",
+  "id": 210679738,
+  "bounds": {
+    "minlat": 41.8967140,
+    "minlon": -87.6354985,
+    "maxlat": 41.8969915,
+    "maxlon": -87.6354305
+  },
+  "geometry": [
+    { "lat": 41.8967220, "lon": -87.6354983 },
+    { "lat": 41.8969915, "lon": -87.6354985 },
+    { "lat": 41.8969915, "lon": -87.6354306 },
+    { "lat": 41.8967140, "lon": -87.6354305 },
+    { "lat": 41.8967140, "lon": -87.6354983 },
+    { "lat": 41.8967220, "lon": -87.6354983 }
+  ],
+  "tags": {
+    "addr:housenumber": "230",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "861298"
+  }
+},
+{
+  "type": "way",
+  "id": 210679740,
+  "bounds": {
+    "minlat": 41.8956836,
+    "minlon": -87.6355636,
+    "maxlat": 41.8960314,
+    "maxlon": -87.6354022
+  },
+  "geometry": [
+    { "lat": 41.8958475, "lon": -87.6354051 },
+    { "lat": 41.8956846, "lon": -87.6354022 },
+    { "lat": 41.8956836, "lon": -87.6355582 },
+    { "lat": 41.8960308, "lon": -87.6355636 },
+    { "lat": 41.8960314, "lon": -87.6354424 },
+    { "lat": 41.8959381, "lon": -87.6354397 },
+    { "lat": 41.8959380, "lon": -87.6354140 },
+    { "lat": 41.8958474, "lon": -87.6354113 },
+    { "lat": 41.8958475, "lon": -87.6354051 }
+  ],
+  "tags": {
+    "addr:housenumber": "230",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "879988"
+  }
+},
+{
+  "type": "way",
+  "id": 210679743,
+  "bounds": {
+    "minlat": 41.8967079,
+    "minlon": -87.6355854,
+    "maxlat": 41.8969917,
+    "maxlon": -87.6354983
+  },
+  "geometry": [
+    { "lat": 41.8967220, "lon": -87.6354983 },
+    { "lat": 41.8967218, "lon": -87.6355505 },
+    { "lat": 41.8967142, "lon": -87.6355537 },
+    { "lat": 41.8967079, "lon": -87.6355621 },
+    { "lat": 41.8967080, "lon": -87.6355749 },
+    { "lat": 41.8967128, "lon": -87.6355835 },
+    { "lat": 41.8967195, "lon": -87.6355854 },
+    { "lat": 41.8967274, "lon": -87.6355840 },
+    { "lat": 41.8967331, "lon": -87.6355756 },
+    { "lat": 41.8967335, "lon": -87.6355665 },
+    { "lat": 41.8968004, "lon": -87.6355670 },
+    { "lat": 41.8968004, "lon": -87.6355813 },
+    { "lat": 41.8968260, "lon": -87.6355816 },
+    { "lat": 41.8968261, "lon": -87.6355687 },
+    { "lat": 41.8969917, "lon": -87.6355701 },
+    { "lat": 41.8969915, "lon": -87.6354985 },
+    { "lat": 41.8967220, "lon": -87.6354983 }
+  ],
+  "tags": {
+    "addr:housenumber": "232",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "chicago:building_id": "861299",
+    "layer": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 210679815,
+  "bounds": {
+    "minlat": 41.8956688,
+    "minlon": -87.6361851,
+    "maxlat": 41.8960277,
+    "maxlon": -87.6358096
+  },
+  "geometry": [
+    { "lat": 41.8956688, "lon": -87.6361764 },
+    { "lat": 41.8960224, "lon": -87.6361851 },
+    { "lat": 41.8960277, "lon": -87.6358195 },
+    { "lat": 41.8956740, "lon": -87.6358096 },
+    { "lat": 41.8956688, "lon": -87.6361764 }
+  ],
+  "tags": {
+    "addr:housenumber": "300",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "7",
+    "chicago:building_id": "870822"
+  }
+},
+{
+  "type": "way",
+  "id": 210679820,
+  "bounds": {
+    "minlat": 41.8960744,
+    "minlon": -87.6361988,
+    "maxlat": 41.8964419,
+    "maxlon": -87.6361011
+  },
+  "geometry": [
+    { "lat": 41.8962281, "lon": -87.6361914 },
+    { "lat": 41.8964390, "lon": -87.6361988 },
+    { "lat": 41.8964419, "lon": -87.6361033 },
+    { "lat": 41.8961910, "lon": -87.6361011 },
+    { "lat": 41.8961894, "lon": -87.6361441 },
+    { "lat": 41.8961647, "lon": -87.6361443 },
+    { "lat": 41.8961645, "lon": -87.6361149 },
+    { "lat": 41.8960753, "lon": -87.6361122 },
+    { "lat": 41.8960744, "lon": -87.6361875 },
+    { "lat": 41.8962281, "lon": -87.6361914 }
+  ],
+  "tags": {
+    "addr:housenumber": "309",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "chicago:building_id": "870873"
+  }
+},
+{
+  "type": "way",
+  "id": 210679825,
+  "bounds": {
+    "minlat": 41.8960777,
+    "minlon": -87.6362882,
+    "maxlat": 41.8964390,
+    "maxlon": -87.6361914
+  },
+  "geometry": [
+    { "lat": 41.8962281, "lon": -87.6361914 },
+    { "lat": 41.8962283, "lon": -87.6362263 },
+    { "lat": 41.8960787, "lon": -87.6362224 },
+    { "lat": 41.8960777, "lon": -87.6362757 },
+    { "lat": 41.8964381, "lon": -87.6362882 },
+    { "lat": 41.8964390, "lon": -87.6361988 },
+    { "lat": 41.8962281, "lon": -87.6361914 }
+  ],
+  "tags": {
+    "addr:housenumber": "311",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "apartments",
+    "building:levels": "4",
+    "chicago:building_id": "870872"
+  }
+},
+{
+  "type": "way",
+  "id": 210680248,
+  "bounds": {
+    "minlat": 41.8958249,
+    "minlon": -87.6347281,
+    "maxlat": 41.8958986,
+    "maxlon": -87.6343282
+  },
+  "geometry": [
+    { "lat": 41.8958298, "lon": -87.6343282 },
+    { "lat": 41.8958249, "lon": -87.6347269 },
+    { "lat": 41.8958938, "lon": -87.6347281 },
+    { "lat": 41.8958986, "lon": -87.6343293 },
+    { "lat": 41.8958298, "lon": -87.6343282 }
+  ],
+  "tags": {
+    "addr:housenumber": "736",
+    "addr:street": "North Wells Street",
+    "addr:street:name": "Wells",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876160"
+  }
+},
+{
+  "type": "way",
+  "id": 210680256,
+  "bounds": {
+    "minlat": 41.8958938,
+    "minlon": -87.6347290,
+    "maxlat": 41.8959561,
+    "maxlon": -87.6343293
+  },
+  "geometry": [
+    { "lat": 41.8958986, "lon": -87.6343293 },
+    { "lat": 41.8958938, "lon": -87.6347281 },
+    { "lat": 41.8959407, "lon": -87.6347290 },
+    { "lat": 41.8959423, "lon": -87.6345490 },
+    { "lat": 41.8959547, "lon": -87.6345489 },
+    { "lat": 41.8959561, "lon": -87.6343303 },
+    { "lat": 41.8958986, "lon": -87.6343293 }
+  ],
+  "tags": {
+    "addr:housenumber": "738",
+    "addr:street": "North Wells Street",
+    "addr:street:name": "Wells",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "876159"
+  }
+},
+{
+  "type": "way",
+  "id": 210680277,
+  "bounds": {
+    "minlat": 41.8960131,
+    "minlon": -87.6345844,
+    "maxlat": 41.8960752,
+    "maxlon": -87.6343311
+  },
+  "geometry": [
+    { "lat": 41.8960735, "lon": -87.6345552 },
+    { "lat": 41.8960752, "lon": -87.6343318 },
+    { "lat": 41.8960172, "lon": -87.6343311 },
+    { "lat": 41.8960131, "lon": -87.6345840 },
+    { "lat": 41.8960646, "lon": -87.6345844 },
+    { "lat": 41.8960645, "lon": -87.6345550 },
+    { "lat": 41.8960735, "lon": -87.6345552 }
+  ],
+  "tags": {
+    "addr:housenumber": "742",
+    "addr:street": "North Wells Street",
+    "addr:street:name": "Wells",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "880559"
+  }
+},
+{
+  "type": "way",
+  "id": 210680281,
+  "bounds": {
+    "minlat": 41.8960735,
+    "minlon": -87.6345562,
+    "maxlat": 41.8961332,
+    "maxlon": -87.6343318
+  },
+  "geometry": [
+    { "lat": 41.8961316, "lon": -87.6345562 },
+    { "lat": 41.8961332, "lon": -87.6343325 },
+    { "lat": 41.8960752, "lon": -87.6343318 },
+    { "lat": 41.8960735, "lon": -87.6345552 },
+    { "lat": 41.8961316, "lon": -87.6345562 }
+  ],
+  "tags": {
+    "addr:housenumber": "744",
+    "addr:street": "North Wells Street",
+    "addr:street:name": "Wells",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "880560"
+  }
+},
+{
+  "type": "way",
+  "id": 210680284,
+  "bounds": {
+    "minlat": 41.8961316,
+    "minlon": -87.6345573,
+    "maxlat": 41.8961929,
+    "maxlon": -87.6343325
+  },
+  "geometry": [
+    { "lat": 41.8961332, "lon": -87.6343325 },
+    { "lat": 41.8961316, "lon": -87.6345562 },
+    { "lat": 41.8961909, "lon": -87.6345573 },
+    { "lat": 41.8961929, "lon": -87.6344945 },
+    { "lat": 41.8961907, "lon": -87.6343332 },
+    { "lat": 41.8961332, "lon": -87.6343325 }
+  ],
+  "tags": {
+    "addr:housenumber": "746",
+    "addr:street": "North Wells Street",
+    "addr:street:name": "Wells",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "chicago:building_id": "880561"
+  }
+},
+{
+  "type": "way",
+  "id": 210680455,
+  "bounds": {
+    "minlat": 41.8962521,
+    "minlon": -87.6351793,
+    "maxlat": 41.8964550,
+    "maxlon": -87.6349837
+  },
+  "geometry": [
+    { "lat": 41.8964538, "lon": -87.6351793 },
+    { "lat": 41.8964550, "lon": -87.6349907 },
+    { "lat": 41.8962543, "lon": -87.6349837 },
+    { "lat": 41.8962521, "lon": -87.6351758 },
+    { "lat": 41.8962672, "lon": -87.6351760 },
+    { "lat": 41.8964428, "lon": -87.6351790 },
+    { "lat": 41.8964538, "lon": -87.6351793 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "219",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "6",
+    "chicago:building_id": "813636",
+    "name": "Mercedes Building",
+    "not:brand:wikidata": "Q36008"
+  }
+},
+{
+  "type": "way",
+  "id": 210680484,
+  "bounds": {
+    "minlat": 41.8961090,
+    "minlon": -87.6355802,
+    "maxlat": 41.8964428,
+    "maxlon": -87.6351760
+  },
+  "geometry": [
+    { "lat": 41.8964428, "lon": -87.6351790 },
+    { "lat": 41.8962672, "lon": -87.6351760 },
+    { "lat": 41.8962670, "lon": -87.6351957 },
+    { "lat": 41.8961126, "lon": -87.6351931 },
+    { "lat": 41.8961090, "lon": -87.6355746 },
+    { "lat": 41.8964390, "lon": -87.6355802 },
+    { "lat": 41.8964428, "lon": -87.6351790 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "227",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Chicago Avenue",
+    "addr:street:name": "Chicago",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Avenue",
+    "building": "construction",
+    "building:levels": "9",
+    "chicago:building_id": "338255",
+    "name": "227 W Chicago"
+  }
+},
+{
+  "type": "way",
+  "id": 210680486,
+  "bounds": {
+    "minlat": 41.8956873,
+    "minlon": -87.6350501,
+    "maxlat": 41.8960453,
+    "maxlon": -87.6347813
+  },
+  "geometry": [
+    { "lat": 41.8959632, "lon": -87.6350501 },
+    { "lat": 41.8959643, "lon": -87.6350134 },
+    { "lat": 41.8960247, "lon": -87.6350127 },
+    { "lat": 41.8960438, "lon": -87.6349978 },
+    { "lat": 41.8960453, "lon": -87.6347866 },
+    { "lat": 41.8956899, "lon": -87.6347813 },
+    { "lat": 41.8956873, "lon": -87.6350403 },
+    { "lat": 41.8959632, "lon": -87.6350501 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "210-212",
+    "addr:postcode": "60654",
+    "addr:state": "IL",
+    "addr:street": "West Superior Street",
+    "addr:street:name": "Superior",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "7",
+    "chicago:building_id": "813668",
+    "name": "Perimeter Gallery",
+    "tourism": "gallery"
+  }
+},
+{
+  "type": "way",
+  "id": 210680511,
+  "bounds": {
+    "minlat": 41.8960692,
+    "minlon": -87.6361033,
+    "maxlat": 41.8964432,
+    "maxlon": -87.6358124
+  },
+  "geometry": [
+    { "lat": 41.8961910, "lon": -87.6361011 },
+    { "lat": 41.8964419, "lon": -87.6361033 },
+    { "lat": 41.8964432, "lon": -87.6358156 },
+    { "lat": 41.8960705, "lon": -87.6358124 },
+    { "lat": 41.8960692, "lon": -87.6360889 },
+    { "lat": 41.8961910, "lon": -87.6360900 },
+    { "lat": 41.8961910, "lon": -87.6361011 }
+  ],
+  "tags": {
+    "addr:housenumber": "750",
+    "addr:street": "North Franklin Street",
+    "addr:street:name": "Franklin",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1"
+  }
+},
+{
+  "type": "way",
+  "id": 210680676,
+  "bounds": {
+    "minlat": 41.8956846,
+    "minlon": -87.6354051,
+    "maxlat": 41.8960384,
+    "maxlon": -87.6352295
+  },
+  "geometry": [
+    { "lat": 41.8956846, "lon": -87.6354022 },
+    { "lat": 41.8958475, "lon": -87.6354051 },
+    { "lat": 41.8958485, "lon": -87.6353636 },
+    { "lat": 41.8960200, "lon": -87.6353654 },
+    { "lat": 41.8960363, "lon": -87.6353450 },
+    { "lat": 41.8960384, "lon": -87.6352330 },
+    { "lat": 41.8956857, "lon": -87.6352295 },
+    { "lat": 41.8956846, "lon": -87.6354022 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "879989"
+  }
+},
+{
+  "type": "way",
+  "id": 210680678,
+  "bounds": {
+    "minlat": 41.8960925,
+    "minlon": -87.6349907,
+    "maxlat": 41.8964550,
+    "maxlon": -87.6347984
+  },
+  "geometry": [
+    { "lat": 41.8962543, "lon": -87.6349837 },
+    { "lat": 41.8964550, "lon": -87.6349907 },
+    { "lat": 41.8964548, "lon": -87.6348071 },
+    { "lat": 41.8961218, "lon": -87.6347984 },
+    { "lat": 41.8961005, "lon": -87.6348559 },
+    { "lat": 41.8960944, "lon": -87.6348564 },
+    { "lat": 41.8960925, "lon": -87.6349805 },
+    { "lat": 41.8962543, "lon": -87.6349837 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "813635"
+  }
+},
+{
+  "type": "way",
+  "id": 1333108780,
+  "bounds": {
+    "minlat": 41.8967155,
+    "minlon": -87.6360655,
+    "maxlat": 41.8968373,
+    "maxlon": -87.6359060
+  },
+  "geometry": [
+    { "lat": 41.8967155, "lon": -87.6359982 },
+    { "lat": 41.8967164, "lon": -87.6359504 },
+    { "lat": 41.8967175, "lon": -87.6359060 },
+    { "lat": 41.8967706, "lon": -87.6359064 },
+    { "lat": 41.8968373, "lon": -87.6359877 },
+    { "lat": 41.8967854, "lon": -87.6360655 },
+    { "lat": 41.8967309, "lon": -87.6359980 },
+    { "lat": 41.8967155, "lon": -87.6359982 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "300",
+    "addr:postcode": "60610",
+    "addr:state": "IL",
+    "addr:street": "West Chicago Avenue",
+    "building": "service",
+    "building:levels": "1",
+    "description": "The station opened on May 31, 1900, as part of the original Northwestern Elevated Railroad. This station entrances was closed in 2008 and converted to house communication, electrical, and signal equipment necessary to operate the new modern station.",
+    "name": "Historic Chicago CTA Station",
+    "old_name": "Chicago CTA Station"
+  }
+},
+{
+  "type": "way",
+  "id": 1333108790,
+  "bounds": {
+    "minlat": 41.8958644,
+    "minlon": -87.6357778,
+    "maxlat": 41.8961175,
+    "maxlon": -87.6357351
+  },
+  "geometry": [
+    { "lat": 41.8958652, "lon": -87.6357351 },
+    { "lat": 41.8958644, "lon": -87.6357707 },
+    { "lat": 41.8961167, "lon": -87.6357778 },
+    { "lat": 41.8961175, "lon": -87.6357420 },
+    { "lat": 41.8958652, "lon": -87.6357351 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "heating": "yes",
+    "layer": "3",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+},
+{
+  "type": "way",
+  "id": 1333108791,
+  "bounds": {
+    "minlat": 41.8958495,
+    "minlon": -87.6356606,
+    "maxlat": 41.8961481,
+    "maxlon": -87.6356152
+  },
+  "geometry": [
+    { "lat": 41.8961481, "lon": -87.6356606 },
+    { "lat": 41.8961478, "lon": -87.6356223 },
+    { "lat": 41.8958502, "lon": -87.6356152 },
+    { "lat": 41.8958495, "lon": -87.6356526 },
+    { "lat": 41.8961481, "lon": -87.6356606 }
+  ],
+  "tags": {
+    "amenity": "shelter",
+    "bench": "yes",
+    "bin": "yes",
+    "building": "roof",
+    "heating": "yes",
+    "layer": "3",
+    "lit": "yes",
+    "shelter_type": "public_transport"
+  }
+}
+
+  ]
+}
+
