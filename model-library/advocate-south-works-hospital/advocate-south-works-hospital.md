@@ -21,56 +21,80 @@ fins; the three-storey inpatient bar on top, set back over a dark recessed band,
 face one framed ribbon of glass with irregular vertical fins, its south face patient-room ribbons, punched windows
 at its ends; the mechanical penthouse (to the 97 ft maximum); the main-entry canopy on the north, the emergency
 walk-in canopy wrapping the north-east corner, the ambulance canopy on the east and the loading-dock canopy on the
-west; rooftop units. Landscaping from the site plan (option `landscape`): the west lawn with its woods and walking
-path, the detention pond and its lawn east of the building, the dining patio, the drop-off and ambulance aprons and
-trees along the frontage, the drives and the pond.
+west; rooftop units. The site (option `landscape`), line by line from the plans: the ring road, the main drive from DuSable
+Lake Shore Dr. opposite S. Farragut Dr. with its planted median, the access at 81st St, the drop-off court, the emergency
+and ambulance drives and the dock yard, with curbs, lane lines, arrows, stop bars and crosswalks; the walks, the lawn path,
+the pond paths and their two seating pads, the plaza at Brandon Ave, the dining terrace; the west lawn, the woods, the
+detention pond with a planted edge, the planting beds, the shrubs and every tree the landscape plan draws; the garden west
+of the ring road (the community garden, by its raised beds; the plan doesn't label it); the bike racks; two blank entrance
+signs. The parking lots (option `parking`): islands, stall lines, accessible stalls and aisles.
 
-NOT DRAWN: the 368 parking spaces (all surface lots on the site plan; there is no garage), the drives, the
-Illinois Quantum and Microelectronics Park buildings (their own module, quantum-park-south-works, 1.5 km south; no
-overlap), the community garden (not placed on any drawing found), signs, people and cars.
+NOT DRAWN: DuSable Lake Shore Dr., Brandon Ave and the street changes there (the map draws the streets); site lights (the plan
+shows none); the red and orange dots on the west lawn, the hatched band along its north edge and the containers and
+equipment in the dock yard (the plan doesn't say what they are); the Illinois Quantum and Microelectronics Park (its own
+module, quantum-park-south-works); lettering, people and cars.
 
 Coordinates: local metres, x east, y up, z south, about ADVOCATE_SOUTH_WORKS_HOSPITAL_CENTRE; correct for any origin.
-y = 0 is the ground, 182.6 m NAVD88. The building is square to true north (the floor plans' north arrow points
-straight up) and built in a building frame: u east from the west wing's west wall, w south from the lobby's north
-wall; x = u + BX, z = w + BZ.
+y = 0 is the ground, 182.6 m NAVD88; the site is flat. Everything is built in the building's frame: u east from the west
+wing's west wall, w south from the lobby's north wall. The plan is square to state plane north, so the frame is turned
+0.55 degrees counter-clockwise from true north: x = BX + u cos + w sin, z = BZ - u sin + w cos.
 
 MEASURED
   - Ground: 2022 Cook County LiDAR bare earth 182.38-182.84 m NAVD88 along a 288 m line across the site
     (model-library/advocate-south-works-hospital/refs/lidar-diag.csv; before construction, flat fill). y = 0 = 182.6 m.
-  - The parcel (the site ring and the bbox): OSM way 1527332343 (landuse=construction, "New Advocate Trinity
-    Hospital"). The site plan was georeferenced to it: its west edge, the main access opposite S. Farragut Dr.
-    (OSM 340815604) and the panhandle's south-east corner all fall within about 3 m.
-FROM THE DESIGN (CannonDesign, Plan Commission set, March 2026, as published by Chicago YIMBY; refs/.../SOURCES.md)
-  - Position: the site plan ("Site map"), scaled to 0.59 m a pixel from OSM: the west wing's west wall 200 m east
-    of the parcel's west edge, the lobby's north wall 99 m north of its south edge.
-  - Footprint, from the level 1 floor plan (scaled so it is 106 m long, as on the site plan): west wing u 0-35.7,
-    w 9.7-50.4; lobby and diagnostic block u 35.7-105.8, w 0-64; receiving wing u 25.5-42, w 50-85.9 (the
-    dock yard west of it, u 13-25.5). These give 6,400 m2 a floor below and about 17,300 m2 in all, i.e. the
-    published 183,000 sq ft.
-  - The bed tower from the level 3 plan: u 0-87, w 9-33.4 (the lighter roof east of it is the podium's).
+  - Position: the colour site plan was fitted to a current aerial photo and to OSM's streets and paths, over the
+    whole sheet (the bus loop, Farragut Dr., both Lake Shore Dr. crossings, Brandon Ave and its cross streets): 0.2062 m a
+    pixel across and 0.1993 m down (the slide was stretched 3.5%), turned 0.55 degrees. The streets agree within about 1 m.
+    The black-and-white civil plan, laid over it, has the same scale both ways (0.468 m a pixel; its own scale bar gives
+    0.469). This put the building 6.7 m west and 20.5 m north of the first version, which had been fitted to OSM way
+    1527332343, whose west and north-west edges aren't the property line.
+  - The sidewalks along DuSable Lake Shore Dr. and Brandon Ave: OSM's lines, so they meet the map's.
+FROM THE DESIGN (Plan Commission presentation, March 2026: the civil "Site Plan" and the "Site Landscape Plan" sheets)
+  - Every road edge, curb, island, walk, bed, stall row, crosswalk and tree: traced in refs/site-plan.py and below, good to
+    about 0.5 m.
+  - Parking: the sheet's table has Lot A 124 + 15 accessible, B 161 + 12, D 19 + 4, E 4 + 1 and 3 ambulances, F 23 + 2: 368 in
+    all. The stalls here are the ones its lines draw: the same everywhere but Lot A, where the lines make 130 + 15 (374 in all).
+  - Footprint, from the level 1 floor plan: west wing u 0-35.7, w 9.7-50.4; lobby and diagnostic block u 35.7-105.8,
+    w 0-64; receiving wing u 25.5-42, w 50-85.9. The site plan agrees within 0.5 m. The bed tower from the level 3 plan: u 0-87,
+    w 9-33.4 (the lighter roof east of it is the podium's).
   - Five storeys, 97 ft (29.6 m) at the most (Chicago YIMBY, Urbanize): the penthouse top.
   - Materials and pattern from the renderings and the massing views: grey panel podium with tall glazed bays and
     dark fins, a dark recessed band under the light metal bar, the framed north ribbon with vertical fins, a long
-    thin entry canopy, the emergency canopy on the north-east corner (floor plan, "Emergency walk-in entry"), the
-    ambulance canopy on the east (level 1 plan), the dock on the west (level 1 plan, "Loading dock").
-  - Landscaping: the site plan's west lawn and woods, path, pond, tree rows.
+    thin entry canopy, the emergency canopy on the north-east corner, the ambulance canopy (u to 117.4, w 50-63.5, as on the
+    site plan), the dock on the west.
 ASSUMED
   - Storeys: podium 2 x 5.5 m to an 11.0 m roof, parapet 11.8 m; the bar's recessed band 10.5-12.6 m (set back
     1.2 m), its three floors to a 25.0 m roof, parapet 25.8 m; penthouse u 30-58, w 14-28, to 29.5 m.
-  - Canopies: main u 40-100, 7 m deep, 5.6-6.2 m; emergency 4.8-5.4 m, to u 114 and w 14; ambulance u to 121,
-    w 49-65, 5.0-5.7 m; dock 4.8-5.3 m. Columns 0.4 m square.
-  - Bay and window sizes (glass panels 10 cm proud, fins 0.3-0.6 m deep), rooftop units, tree sizes and places
-    (all from a seed), lawn 6 cm and paving 12-15 cm above the ground.
+  - Canopies: main u 40-100, 7 m deep, 5.6-6.2 m; emergency 4.8-5.4 m, to u 114 and w 14; ambulance 5.0-5.7 m; dock 4.8-5.3 m.
+    Columns 0.4 m square, kept out of the drives.
+  - Bay and window sizes, rooftop units; curbs 15 cm; the colours of the paving, of the lane lines (yellow between
+    opposing lanes) and the accessible stalls' plain blue squares; the arrows' exact shapes.
+  - Trees drawn a little smaller than the plan's 3.9 m circles (3.1-3.8 m), 8.5-11.5 m tall; the woods filled at the plan's
+    spacing; the sizes of shrubs, raised beds, bike racks and signs.
 
 Sources: model-library/advocate-south-works-hospital/advocate-south-works-hospital.md. Counts are on the group as userData.counts (and in
-model-library/advocate-south-works-hospital/stills/advocate-south-works-hospital.json). Options: `landscape`, `canopies`,
-`rooftop` (all on); the footprints function honours `canopies`. No canvas textures (plain matte colours), so the
-GLB matches the map.
+model-library/advocate-south-works-hospital/stills/advocate-south-works-hospital.json). Options: `landscape`,
+`parking` (off: lawn where Lots A, B and F are, without their stalls, islands and trees; Lots D and E stay, since the
+emergency and ambulance drives run through them), `canopies`, `rooftop` (all on); the footprints function honours `canopies`.
+No canvas textures (plain matte colours), so the GLB matches the map.
 ```
+
+## The site plan (2026-12-23)
+
+The first version stood on a bare slab with guessed rows of trees, 21 m too far south-south-east. The site was redrawn from
+the hospital's own plans, and the building moved to where they put it. `refs/site-plan.py` holds the traced outlines (roads,
+curbs, lots, walks, beds) and cuts them into the pieces in the module's `SITE` block, so to change the site edit it and run
+`python3 refs/site-plan.py advocate-south-works-hospital.js`. Stalls, markings and trees are lists in the module itself.
 
 ## Sources
 
-As listed in the header above. The images in `refs/` are this model's own renders (contact sheets of its stills);
-no outside image is committed. Anything not openly licensed stays in the gitignored `private/`.
+- "Site Plan" (civil, black and white, with the parking table), "Site Landscape Plan (Preferred Plan)" and the site
+  traffic plan: Advocate New Trinity Hospital, Chicago Plan Commission presentation, March 2026 (CannonDesign),
+  https://www.chicago.gov/content/dam/city/depts/zlup/Planning_and_Policy/Agendas/cpc_materials/03_2026/Advocate_New_Trinity_Hospital_CPC_PD_ppt.pdf
+  The largest copies found: the traffic plan at Chicago YIMBY (3126 x 2085 pixels),
+  https://chicagoyimby.com/2026/03/plan-commission-approves-new-advocate-trinity-hospital-in-quantum-park.html, and the
+  civil plan at Urbanize Chicago (1771 x 1027), https://chicago.urbanize.city/post/advocate-health-care-details-new-trinity-hospital-plan.
+  Look-only: kept out of the repository.
+- OpenStreetMap (ODbL) for the streets and sidewalks the plan was fitted to; the Esri World Imagery aerial, look-only.
 
-Not verified when committed: this file was written from the header, not by the run that built the model.
+The building's sources are in the header above. No outside image is committed. Anything not openly licensed stays in the gitignored `private/`.
