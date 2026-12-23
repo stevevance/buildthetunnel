@@ -1,0 +1,841 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-23T07:23:15Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "way",
+  "id": 209401152,
+  "bounds": {
+    "minlat": 41.9208402,
+    "minlon": -87.6966066,
+    "maxlat": 41.9210259,
+    "maxlon": -87.6963155
+  },
+  "geometry": [
+    { "lat": 41.9208402, "lon": -87.6965027 },
+    { "lat": 41.9208494, "lon": -87.6965169 },
+    { "lat": 41.9208905, "lon": -87.6965809 },
+    { "lat": 41.9209024, "lon": -87.6965995 },
+    { "lat": 41.9209120, "lon": -87.6965883 },
+    { "lat": 41.9209231, "lon": -87.6966066 },
+    { "lat": 41.9210144, "lon": -87.6965010 },
+    { "lat": 41.9209992, "lon": -87.6964772 },
+    { "lat": 41.9210115, "lon": -87.6964642 },
+    { "lat": 41.9209768, "lon": -87.6964095 },
+    { "lat": 41.9210259, "lon": -87.6963520 },
+    { "lat": 41.9210024, "lon": -87.6963155 },
+    { "lat": 41.9208402, "lon": -87.6965027 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "2179",
+    "addr:postcode": "60647",
+    "addr:state": "IL",
+    "addr:street": "North Stave Street",
+    "addr:street:name": "Stave",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "amenity": "fire_station",
+    "building": "fire_station",
+    "building:levels": "2",
+    "chicago:building_id": "275612",
+    "name": "Chicago Fire Department Engine Company 43",
+    "operator": "Chicago Fire Department",
+    "operator:wikidata": "Q2963308",
+    "operator:wikipedia": "en:Chicago Fire Department"
+  }
+},
+{
+  "type": "way",
+  "id": 209404537,
+  "bounds": {
+    "minlat": 41.9206328,
+    "minlon": -87.6945624,
+    "maxlat": 41.9209028,
+    "maxlon": -87.6942309
+  },
+  "geometry": [
+    { "lat": 41.9206746, "lon": -87.6945624 },
+    { "lat": 41.9209028, "lon": -87.6942978 },
+    { "lat": 41.9208618, "lon": -87.6942309 },
+    { "lat": 41.9206328, "lon": -87.6944926 },
+    { "lat": 41.9206746, "lon": -87.6945624 }
+  ],
+  "tags": {
+    "addr:housenumber": "2208",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "852374"
+  }
+},
+{
+  "type": "way",
+  "id": 209404544,
+  "bounds": {
+    "minlat": 41.9206746,
+    "minlon": -87.6946384,
+    "maxlat": 41.9209477,
+    "maxlon": -87.6942978
+  },
+  "geometry": [
+    { "lat": 41.9207200, "lon": -87.6946384 },
+    { "lat": 41.9207773, "lon": -87.6945772 },
+    { "lat": 41.9209477, "lon": -87.6943712 },
+    { "lat": 41.9209028, "lon": -87.6942978 },
+    { "lat": 41.9206746, "lon": -87.6945624 },
+    { "lat": 41.9207200, "lon": -87.6946384 }
+  ],
+  "tags": {
+    "addr:housenumber": "2210",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "852375"
+  }
+},
+{
+  "type": "way",
+  "id": 209404561,
+  "bounds": {
+    "minlat": 41.9207773,
+    "minlon": -87.6946466,
+    "maxlat": 41.9209937,
+    "maxlon": -87.6943712
+  },
+  "geometry": [
+    { "lat": 41.9208202, "lon": -87.6946466 },
+    { "lat": 41.9209937, "lon": -87.6944461 },
+    { "lat": 41.9209906, "lon": -87.6944409 },
+    { "lat": 41.9209905, "lon": -87.6944189 },
+    { "lat": 41.9209781, "lon": -87.6944043 },
+    { "lat": 41.9209671, "lon": -87.6944026 },
+    { "lat": 41.9209477, "lon": -87.6943712 },
+    { "lat": 41.9207773, "lon": -87.6945772 },
+    { "lat": 41.9208202, "lon": -87.6946466 }
+  ],
+  "tags": {
+    "addr:housenumber": "2214",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "852373"
+  }
+},
+{
+  "type": "way",
+  "id": 209404593,
+  "bounds": {
+    "minlat": 41.9207848,
+    "minlon": -87.6947440,
+    "maxlat": 41.9210335,
+    "maxlon": -87.6944461
+  },
+  "geometry": [
+    { "lat": 41.9208194, "lon": -87.6947440 },
+    { "lat": 41.9210335, "lon": -87.6945122 },
+    { "lat": 41.9209937, "lon": -87.6944461 },
+    { "lat": 41.9208202, "lon": -87.6946466 },
+    { "lat": 41.9207848, "lon": -87.6946855 },
+    { "lat": 41.9208194, "lon": -87.6947440 }
+  ],
+  "tags": {
+    "addr:housenumber": "2218",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "852376"
+  }
+},
+{
+  "type": "way",
+  "id": 209404672,
+  "bounds": {
+    "minlat": 41.9208567,
+    "minlon": -87.6952341,
+    "maxlat": 41.9212967,
+    "maxlon": -87.6946328
+  },
+  "geometry": [
+    { "lat": 41.9208567, "lon": -87.6949142 },
+    { "lat": 41.9210528, "lon": -87.6952341 },
+    { "lat": 41.9212967, "lon": -87.6949450 },
+    { "lat": 41.9210987, "lon": -87.6946328 },
+    { "lat": 41.9208567, "lon": -87.6949142 }
+  ],
+  "tags": {
+    "addr:housenumber": "2222-2228",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "building": "yes",
+    "chicago:building_id": "274549"
+  }
+},
+{
+  "type": "way",
+  "id": 209404755,
+  "bounds": {
+    "minlat": 41.9214631,
+    "minlon": -87.6948340,
+    "maxlat": 41.9219045,
+    "maxlon": -87.6943826
+  },
+  "geometry": [
+    { "lat": 41.9214631, "lon": -87.6947706 },
+    { "lat": 41.9214963, "lon": -87.6948254 },
+    { "lat": 41.9215499, "lon": -87.6948340 },
+    { "lat": 41.9215894, "lon": -87.6947896 },
+    { "lat": 41.9215700, "lon": -87.6947585 },
+    { "lat": 41.9215946, "lon": -87.6947326 },
+    { "lat": 41.9216140, "lon": -87.6947636 },
+    { "lat": 41.9217640, "lon": -87.6945986 },
+    { "lat": 41.9217460, "lon": -87.6945694 },
+    { "lat": 41.9217719, "lon": -87.6945415 },
+    { "lat": 41.9217954, "lon": -87.6945799 },
+    { "lat": 41.9218418, "lon": -87.6945280 },
+    { "lat": 41.9218376, "lon": -87.6945207 },
+    { "lat": 41.9218778, "lon": -87.6944762 },
+    { "lat": 41.9219045, "lon": -87.6944465 },
+    { "lat": 41.9218657, "lon": -87.6943826 },
+    { "lat": 41.9218345, "lon": -87.6944172 },
+    { "lat": 41.9217989, "lon": -87.6944568 },
+    { "lat": 41.9217151, "lon": -87.6944447 },
+    { "lat": 41.9215133, "lon": -87.6946654 },
+    { "lat": 41.9215326, "lon": -87.6946946 },
+    { "lat": 41.9214631, "lon": -87.6947706 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "2235",
+    "addr:postcode": "60647",
+    "addr:state": "IL",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "amenity": "bank",
+    "atm": "yes",
+    "branch": "Logan Square",
+    "brand": "Chase",
+    "brand:wikidata": "Q524629",
+    "building": "retail",
+    "building:levels": "2",
+    "check_date": "2024-09-17",
+    "check_date:opening_hours": "2024-09-17",
+    "chicago:building_id": "272579",
+    "currency:USD": "yes",
+    "drive_through": "yes",
+    "name": "Chase",
+    "opening_hours": "Mo-Fr 09:00-17:00; Sa 09:00-14:00; Su closed",
+    "phone": "+1 773-276-8539",
+    "website": "https://locator.chase.com/il/chicago/2235-n-milwaukee-ave"
+  }
+},
+{
+  "type": "way",
+  "id": 209404898,
+  "bounds": {
+    "minlat": 41.9214319,
+    "minlon": -87.6958473,
+    "maxlat": 41.9216882,
+    "maxlon": -87.6955394
+  },
+  "geometry": [
+    { "lat": 41.9214319, "lon": -87.6957909 },
+    { "lat": 41.9214681, "lon": -87.6958473 },
+    { "lat": 41.9216882, "lon": -87.6955950 },
+    { "lat": 41.9216550, "lon": -87.6955394 },
+    { "lat": 41.9214319, "lon": -87.6957909 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "2246",
+    "addr:postcode": "60647",
+    "addr:state": "IL",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "amenity": "restaurant",
+    "branch": "Logan Square",
+    "building": "retail",
+    "building:levels": "1",
+    "chicago:building_id": "273261",
+    "cuisine": "pizza",
+    "name": "Dimo's Pizza",
+    "website": "https://dimospizza.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 209404924,
+  "bounds": {
+    "minlat": 41.9215066,
+    "minlon": -87.6961884,
+    "maxlat": 41.9219087,
+    "maxlon": -87.6956737
+  },
+  "geometry": [
+    { "lat": 41.9215066, "lon": -87.6959368 },
+    { "lat": 41.9216367, "lon": -87.6961413 },
+    { "lat": 41.9216558, "lon": -87.6961191 },
+    { "lat": 41.9216987, "lon": -87.6961884 },
+    { "lat": 41.9219087, "lon": -87.6959457 },
+    { "lat": 41.9217343, "lon": -87.6956737 },
+    { "lat": 41.9215066, "lon": -87.6959368 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "2252",
+    "addr:postcode": "60647",
+    "addr:state": "IL",
+    "addr:street": "North Milwaukee Avenue",
+    "addr:street:name": "Milwaukee",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Avenue",
+    "brand": "Dollar Tree",
+    "brand:wikidata": "Q5289230",
+    "building": "retail",
+    "building:levels": "1",
+    "check_date": "2024-07-11",
+    "check_date:opening_hours": "2024-07-11",
+    "chicago:building_id": "272602",
+    "name": "Dollar Tree",
+    "opening_hours": "Mo-Sa 08:00-22:00; Su 09:00-20:00",
+    "shop": "variety_store",
+    "website": "https://www.dollartree.com/locations/il/chicago/6407/"
+  }
+},
+{
+  "type": "way",
+  "id": 209406293,
+  "bounds": {
+    "minlat": 41.9212927,
+    "minlon": -87.6960943,
+    "maxlat": 41.9214085,
+    "maxlon": -87.6959054
+  },
+  "geometry": [
+    { "lat": 41.9212927, "lon": -87.6959592 },
+    { "lat": 41.9213744, "lon": -87.6960943 },
+    { "lat": 41.9214085, "lon": -87.6960591 },
+    { "lat": 41.9213877, "lon": -87.6960243 },
+    { "lat": 41.9214041, "lon": -87.6960058 },
+    { "lat": 41.9213432, "lon": -87.6959054 },
+    { "lat": 41.9212927, "lon": -87.6959592 }
+  ],
+  "tags": {
+    "addr:housenumber": "2716",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "274168"
+  }
+},
+{
+  "type": "way",
+  "id": 209406297,
+  "bounds": {
+    "minlat": 41.9212519,
+    "minlon": -87.6961407,
+    "maxlat": 41.9213634,
+    "maxlon": -87.6959812
+  },
+  "geometry": [
+    { "lat": 41.9212519, "lon": -87.6960257 },
+    { "lat": 41.9213225, "lon": -87.6961407 },
+    { "lat": 41.9213634, "lon": -87.6960962 },
+    { "lat": 41.9212942, "lon": -87.6959812 },
+    { "lat": 41.9212519, "lon": -87.6960257 }
+  ],
+  "tags": {
+    "addr:housenumber": "2718",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "274317"
+  }
+},
+{
+  "type": "way",
+  "id": 209406301,
+  "bounds": {
+    "minlat": 41.9210635,
+    "minlon": -87.6958558,
+    "maxlat": 41.9211999,
+    "maxlon": -87.6956560
+  },
+  "geometry": [
+    { "lat": 41.9210635, "lon": -87.6957061 },
+    { "lat": 41.9211549, "lon": -87.6958558 },
+    { "lat": 41.9211999, "lon": -87.6958076 },
+    { "lat": 41.9211085, "lon": -87.6956560 },
+    { "lat": 41.9210635, "lon": -87.6957061 }
+  ],
+  "tags": {
+    "addr:housenumber": "2719",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "274929"
+  }
+},
+{
+  "type": "way",
+  "id": 209406302,
+  "bounds": {
+    "minlat": 41.9213889,
+    "minlon": -87.6964055,
+    "maxlat": 41.9215364,
+    "maxlon": -87.6961892
+  },
+  "geometry": [
+    { "lat": 41.9213889, "lon": -87.6962411 },
+    { "lat": 41.9214886, "lon": -87.6964055 },
+    { "lat": 41.9215364, "lon": -87.6963554 },
+    { "lat": 41.9214367, "lon": -87.6961892 },
+    { "lat": 41.9213889, "lon": -87.6962411 }
+  ],
+  "tags": {
+    "addr:housenumber": "2719",
+    "addr:street": "West Saint Georges Court",
+    "addr:street:name": "Saint Georges",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Court",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "273735"
+  }
+},
+{
+  "type": "way",
+  "id": 209406307,
+  "bounds": {
+    "minlat": 41.9211931,
+    "minlon": -87.6961891,
+    "maxlat": 41.9213115,
+    "maxlon": -87.6960203
+  },
+  "geometry": [
+    { "lat": 41.9211931, "lon": -87.6960685 },
+    { "lat": 41.9212651, "lon": -87.6961891 },
+    { "lat": 41.9213115, "lon": -87.6961390 },
+    { "lat": 41.9212395, "lon": -87.6960203 },
+    { "lat": 41.9211931, "lon": -87.6960685 }
+  ],
+  "tags": {
+    "addr:housenumber": "2720",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "274511"
+  }
+},
+{
+  "type": "way",
+  "id": 209406310,
+  "bounds": {
+    "minlat": 41.9210255,
+    "minlon": -87.6959242,
+    "maxlat": 41.9211495,
+    "maxlon": -87.6957428
+  },
+  "geometry": [
+    { "lat": 41.9210255, "lon": -87.6957891 },
+    { "lat": 41.9211086, "lon": -87.6959242 },
+    { "lat": 41.9211495, "lon": -87.6958779 },
+    { "lat": 41.9210678, "lon": -87.6957428 },
+    { "lat": 41.9210255, "lon": -87.6957891 }
+  ],
+  "tags": {
+    "addr:housenumber": "2721",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "275121"
+  }
+},
+{
+  "type": "way",
+  "id": 209406311,
+  "bounds": {
+    "minlat": 41.9213482,
+    "minlon": -87.6964557,
+    "maxlat": 41.9214790,
+    "maxlon": -87.6962668
+  },
+  "geometry": [
+    { "lat": 41.9213482, "lon": -87.6963169 },
+    { "lat": 41.9214326, "lon": -87.6964557 },
+    { "lat": 41.9214790, "lon": -87.6964056 },
+    { "lat": 41.9213946, "lon": -87.6962668 },
+    { "lat": 41.9213482, "lon": -87.6963169 }
+  ],
+  "tags": {
+    "addr:housenumber": "2721",
+    "addr:street": "West Saint Georges Court",
+    "addr:street:name": "Saint Georges",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Court",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "273942"
+  }
+},
+{
+  "type": "way",
+  "id": 209406314,
+  "bounds": {
+    "minlat": 41.9211401,
+    "minlon": -87.6962814,
+    "maxlat": 41.9212613,
+    "maxlon": -87.6961072
+  },
+  "geometry": [
+    { "lat": 41.9211401, "lon": -87.6961573 },
+    { "lat": 41.9212149, "lon": -87.6962814 },
+    { "lat": 41.9212613, "lon": -87.6962314 },
+    { "lat": 41.9211865, "lon": -87.6961072 },
+    { "lat": 41.9211401, "lon": -87.6961573 }
+  ],
+  "tags": {
+    "addr:housenumber": "2722-2724",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "274727"
+  }
+},
+{
+  "type": "way",
+  "id": 209406315,
+  "bounds": {
+    "minlat": 41.9209475,
+    "minlon": -87.6959727,
+    "maxlat": 41.9210908,
+    "maxlon": -87.6957637
+  },
+  "geometry": [
+    { "lat": 41.9209475, "lon": -87.6958175 },
+    { "lat": 41.9210430, "lon": -87.6959727 },
+    { "lat": 41.9210908, "lon": -87.6959207 },
+    { "lat": 41.9209952, "lon": -87.6957637 },
+    { "lat": 41.9209475, "lon": -87.6958175 }
+  ],
+  "tags": {
+    "addr:housenumber": "2723",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "275347"
+  }
+},
+{
+  "type": "way",
+  "id": 209406316,
+  "bounds": {
+    "minlat": 41.9212936,
+    "minlon": -87.6965113,
+    "maxlat": 41.9214231,
+    "maxlon": -87.6963225
+  },
+  "geometry": [
+    { "lat": 41.9212936, "lon": -87.6963688 },
+    { "lat": 41.9213808, "lon": -87.6965113 },
+    { "lat": 41.9214231, "lon": -87.6964649 },
+    { "lat": 41.9213359, "lon": -87.6963225 },
+    { "lat": 41.9212936, "lon": -87.6963688 }
+  ],
+  "tags": {
+    "addr:housenumber": "2723",
+    "addr:street": "West Saint Georges Court",
+    "addr:street:name": "Saint Georges",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Court",
+    "building": "yes",
+    "building:levels": "1",
+    "chicago:building_id": "274124"
+  }
+},
+{
+  "type": "way",
+  "id": 209406322,
+  "bounds": {
+    "minlat": 41.9205988,
+    "minlon": -87.6956010,
+    "maxlat": 41.9208772,
+    "maxlon": -87.6951908
+  },
+  "geometry": [
+    { "lat": 41.9205988, "lon": -87.6953778 },
+    { "lat": 41.9207353, "lon": -87.6956010 },
+    { "lat": 41.9208772, "lon": -87.6954442 },
+    { "lat": 41.9207223, "lon": -87.6951908 },
+    { "lat": 41.9206419, "lon": -87.6952796 },
+    { "lat": 41.9206604, "lon": -87.6953097 },
+    { "lat": 41.9205988, "lon": -87.6953778 }
+  ],
+  "tags": {
+    "addr:housenumber": "2725",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "276032"
+  }
+},
+{
+  "type": "way",
+  "id": 209406325,
+  "bounds": {
+    "minlat": 41.9210637,
+    "minlon": -87.6963594,
+    "maxlat": 41.9211821,
+    "maxlon": -87.6961871
+  },
+  "geometry": [
+    { "lat": 41.9210637, "lon": -87.6962444 },
+    { "lat": 41.9211330, "lon": -87.6963594 },
+    { "lat": 41.9211821, "lon": -87.6963057 },
+    { "lat": 41.9211129, "lon": -87.6961924 },
+    { "lat": 41.9211060, "lon": -87.6961999 },
+    { "lat": 41.9210991, "lon": -87.6961871 },
+    { "lat": 41.9210759, "lon": -87.6962130 },
+    { "lat": 41.9210829, "lon": -87.6962258 },
+    { "lat": 41.9210637, "lon": -87.6962444 }
+  ],
+  "tags": {
+    "addr:housenumber": "2726",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "3",
+    "chicago:building_id": "275015"
+  }
+},
+{
+  "type": "way",
+  "id": 209406327,
+  "bounds": {
+    "minlat": 41.9212446,
+    "minlon": -87.6965743,
+    "maxlat": 41.9213685,
+    "maxlon": -87.6963964
+  },
+  "geometry": [
+    { "lat": 41.9212446, "lon": -87.6964483 },
+    { "lat": 41.9213222, "lon": -87.6965743 },
+    { "lat": 41.9213685, "lon": -87.6965243 },
+    { "lat": 41.9212924, "lon": -87.6963964 },
+    { "lat": 41.9212446, "lon": -87.6964483 }
+  ],
+  "tags": {
+    "addr:housenumber": "2727",
+    "addr:street": "West Saint Georges Court",
+    "addr:street:name": "Saint Georges",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Court",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "274313"
+  }
+},
+{
+  "type": "way",
+  "id": 209406334,
+  "bounds": {
+    "minlat": 41.9208253,
+    "minlon": -87.6961632,
+    "maxlat": 41.9209724,
+    "maxlon": -87.6959760
+  },
+  "geometry": [
+    { "lat": 41.9208253, "lon": -87.6960520 },
+    { "lat": 41.9208571, "lon": -87.6961031 },
+    { "lat": 41.9208722, "lon": -87.6960883 },
+    { "lat": 41.9209165, "lon": -87.6961632 },
+    { "lat": 41.9209316, "lon": -87.6961630 },
+    { "lat": 41.9209466, "lon": -87.6961463 },
+    { "lat": 41.9209465, "lon": -87.6961316 },
+    { "lat": 41.9209724, "lon": -87.6961038 },
+    { "lat": 41.9208949, "lon": -87.6959760 },
+    { "lat": 41.9208253, "lon": -87.6960520 }
+  ],
+  "tags": {
+    "addr:housenumber": "2731",
+    "addr:street": "West Prindiville Street",
+    "addr:street:name": "Prindiville",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "275739"
+  }
+},
+{
+  "type": "way",
+  "id": 209408134,
+  "bounds": {
+    "minlat": 41.9207420,
+    "minlon": -87.6959386,
+    "maxlat": 41.9208285,
+    "maxlon": -87.6958227
+  },
+  "geometry": [
+    { "lat": 41.9207420, "lon": -87.6958820 },
+    { "lat": 41.9207767, "lon": -87.6959386 },
+    { "lat": 41.9208285, "lon": -87.6958811 },
+    { "lat": 41.9207938, "lon": -87.6958227 },
+    { "lat": 41.9207420, "lon": -87.6958820 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "276163"
+  }
+},
+{
+  "type": "way",
+  "id": 209408199,
+  "bounds": {
+    "minlat": 41.9212629,
+    "minlon": -87.6963157,
+    "maxlat": 41.9213082,
+    "maxlon": -87.6962532
+  },
+  "geometry": [
+    { "lat": 41.9212629, "lon": -87.6962791 },
+    { "lat": 41.9212851, "lon": -87.6963157 },
+    { "lat": 41.9213082, "lon": -87.6962915 },
+    { "lat": 41.9212861, "lon": -87.6962532 },
+    { "lat": 41.9212629, "lon": -87.6962791 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "274526"
+  }
+},
+{
+  "type": "way",
+  "id": 209408574,
+  "bounds": {
+    "minlat": 41.9212138,
+    "minlon": -87.6963584,
+    "maxlat": 41.9212522,
+    "maxlon": -87.6963088
+  },
+  "geometry": [
+    { "lat": 41.9212138, "lon": -87.6963329 },
+    { "lat": 41.9212318, "lon": -87.6963584 },
+    { "lat": 41.9212522, "lon": -87.6963344 },
+    { "lat": 41.9212342, "lon": -87.6963088 },
+    { "lat": 41.9212138, "lon": -87.6963329 }
+  ],
+  "tags": {
+    "building": "yes",
+    "chicago:building_id": "274761"
+  }
+},
+{
+  "type": "way",
+  "id": 317046526,
+  "bounds": {
+    "minlat": 41.9208704,
+    "minlon": -87.6946961,
+    "maxlat": 41.9216733,
+    "maxlon": -87.6937896
+  },
+  "geometry": [
+    { "lat": 41.9214104, "lon": -87.6946961 },
+    { "lat": 41.9209856, "lon": -87.6939948 },
+    { "lat": 41.9208704, "lon": -87.6937896 },
+    { "lat": 41.9212961, "lon": -87.6938046 },
+    { "lat": 41.9216733, "lon": -87.6943944 },
+    { "lat": 41.9214104, "lon": -87.6946961 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:country": "US",
+    "addr:housenumber": "2211",
+    "addr:postcode": "60647",
+    "addr:state": "IL",
+    "addr:street": "North Milwaukee Avenue",
+    "building": "apartments",
+    "name": "L Logan Square Apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 410609406,
+  "bounds": {
+    "minlat": 41.9220568,
+    "minlon": -87.6960419,
+    "maxlat": 41.9223585,
+    "maxlon": -87.6956680
+  },
+  "geometry": [
+    { "lat": 41.9222446, "lon": -87.6960419 },
+    { "lat": 41.9222874, "lon": -87.6959923 },
+    { "lat": 41.9223518, "lon": -87.6959180 },
+    { "lat": 41.9223585, "lon": -87.6956788 },
+    { "lat": 41.9221093, "lon": -87.6956680 },
+    { "lat": 41.9220568, "lon": -87.6957281 },
+    { "lat": 41.9222446, "lon": -87.6960419 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "2210",
+    "addr:postcode": "60647",
+    "addr:state": "IL",
+    "addr:street": "North Washtenaw Avenue",
+    "building": "apartments",
+    "name": "MiCa Apartments"
+  }
+}
+
+  ]
+}
+
