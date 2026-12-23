@@ -193,7 +193,7 @@
         city.buildings = city.buildings.filter((b) => { const xs = b.p.filter((_, i) => i % 2 === 0), zs = b.p.filter((_, i) => i % 2 === 1); const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2; return !rings.some((r) => inRingD(cx, cz, r)); });
       }
       const ride = createCabRide(THREE, city, document.getElementById("cab"), W, H, { img, geo }, logos, captions, USE_HUMANS ? humans : null, artwork,
-        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), hq });
+        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), draft: params.has("draft"), hq });
       for (const { slug, m } of devmapMods) {
         const build = Object.keys(m).find((k) => k.startsWith("build"));
         if (!build) { devmapFailed.push(`${slug}: no build* export`); continue; }

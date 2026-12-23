@@ -121,7 +121,9 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 - **Two tries, then move on.** Don't rerun something that failed twice the same way (e.g. Nearmap's obliques never
   rendered). Note it and use another source.
 - **Use the shared tools** rather than writing new ones: `tools/model-views.mjs` for the check, stills, photo comparisons and
-  the GLB, and `tools/stills.mjs` for film frames.
+  the GLB, and `tools/stills.mjs` for film frames. For more than one
+  round of film frames on the Mac, keep the film loaded with `node tools/stills.mjs --serve` (as a background task), and end it with
+  `--stop`: it saves the 35-40 s load each time, and holds a few GB.
 - **Brief a fresh subagent; don't fork the coordinator.** A fork starts with the coordinator's whole context. Malcolm X
   College and Damen Green Line, both forks, ended at about 320,000 tokens each, against about 200,000 for briefed
   agents doing similar work.

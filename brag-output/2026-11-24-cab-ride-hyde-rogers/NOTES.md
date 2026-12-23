@@ -1924,3 +1924,14 @@ replaces, options. The 30 in it each changed at least 18 pixels of a 480 x 270 f
 except the Heritage and the Bulls training center, added without that check. Left out: `chicago-theatre` (it ignores `origin`
 and landed on the tracks at 31st St) and `griffin-msi` (the film has its own, `assets/msi.js`). The rendered videos and the
 360 views predate this; render them again to show it.
+
+## Faster renders and stills (2026-12-22)
+
+Measured on the M1 at 720p: 11,209 meshes and 3,393 materials, 6,000-50,000 draw calls a frame, about 270 ms a frame. Most of
+it is three.js's work per object in JavaScript, not the GPU: with every draw call skipped, about 60-90% of the time stayed. So
+the frame size matters little, and fewer meshes and materials would help most.
+
+- `direct-render.mjs --draft`: 2 motion-blur samples instead of 8 or more; 2.8 to 3.8 times as fast a frame at t = 44-47.
+- `direct-render.mjs --workers N` / `--parts N`: the film in parts, joined without re-encoding. Checked at 44-48 s: same frame
+  count and sound as one render. Two workers on the 16 GB Mac were slower than one; not yet timed on a server.
+- `stills.mjs --serve`: keeps the film loaded between calls, and reloads when a file it uses changes.

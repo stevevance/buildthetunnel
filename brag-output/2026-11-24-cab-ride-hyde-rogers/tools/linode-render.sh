@@ -6,6 +6,7 @@
 #   tools/linode-render.sh cab-ride-hyde-rogers-preview-v5-720.mp4 [type] [region]
 #   FRAME=1080 tools/linode-render.sh ...   # frame size for tools/direct-render.mjs --size (default 720)
 #   RENDER_ARGS="--no-cards" tools/linode-render.sh ...   # more of direct-render.mjs's options (--no-minimap, --web, ...)
+#   RENDER_ARGS="--workers 3" tools/linode-render.sh ...   # three Chromes at once, each on a part of the film (not yet timed on a server)
 #
 # Defaults: an RTX 4000 Ada, 8 vCPU (g2-gpu-rtx4000a1-m, $0.67/hr) in Chicago (us-ord). Which regions have one changes:
 #   curl -s -H "Authorization: Bearer $(cat .linode-token)" https://api.linode.com/v4/regions/us-ord/availability

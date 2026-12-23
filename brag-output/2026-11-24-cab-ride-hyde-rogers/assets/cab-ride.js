@@ -394,7 +394,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const ring = [...shore, [s1[0] + LAKE_OUT, s1[1]], [s0[0] + LAKE_OUT, s0[1]], s0].flat();
     city = { ...city, water: [...city.water, ring] };
   }
-  const FPS = 30, SUBFRAMES = 8, SHUTTER = 0.6;   // motion blur: 8 samples over 60% of a frame
+  const FPS = 30, SUBFRAMES = 8, SHUTTER = 0.6, DRAFT_SAMPLES = 2;   // motion blur: 8 samples over 60% of a frame (2 in a draft)
   const RES = Math.max(1, Math.round(height / 1080));   // drawn textures (facades, signs, the cab's screens) get this many times the pixels: 2 at 4K
   // A canvas `w` x `h` in drawing units, RES times as many pixels, its context scaled to match.
   const hiCanvas = (w, h) => { const cv = document.createElement("canvas"); cv.width = w * RES; cv.height = h * RES; const c = cv.getContext("2d"); c.scale(RES, RES); return [cv, c]; };
@@ -5856,7 +5856,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // no longer than at SPEEDUP: otherwise the overhead line's frames show as separate ghosts
     const shutter = SHUTTER * SPEEDUP / speedupAt(distAt(t));
     // and more samples where the train still moves more than ~0.3 m between them (at 79 mph and 8x, twice as many)
-    const samples = Math.max(SUBFRAMES, Math.ceil(speedAt(t) * shutter / FPS / 0.3));
+    // (a draft, index.html?draft, takes DRAFT_SAMPLES and no more: about 2.5 times as fast, its blur a double image)
+    const samples = opts.draft ? DRAFT_SAMPLES : Math.max(SUBFRAMES, Math.ceil(speedAt(t) * shutter / FPS / 0.3));
     const accumulate = (c, sh) => {
       for (let k = 0; k < samples; k++) {
         drawScene(t + ((k + 0.5) / samples - 0.5) * shutter / FPS, sh);

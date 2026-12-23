@@ -4,7 +4,7 @@
  *
  *   node tools/direct-render.mjs [--size 720|1080|2k|4k] [--output file.mp4] [--start 0] [--end 157] [--bitrate 30]
  *                                [--web | --no-cards --no-minimap --no-captions]
- *                                [--hq]
+ *                                [--hq] [--draft] [--workers N] [--parts N]
  *
  * Every frame of the film is a pure function of time (assets/cab-ride.js: render(t)), so this opens
  * index.html in Google Chrome (new headless mode, which draws on the GPU), steps t through the film a
@@ -24,6 +24,14 @@
  * --hq renders the high-quality look (index.html?hq): the sky's light and reflections, shadows from everything near the
  * camera, and ambient occlusion (HQ in assets/cab-ride.js). Slower; without it the film looks as it always has.
  *
+ * --draft renders with 2 motion-blur samples a frame instead of 8 or more (index.html?draft): for checking timing, cards and
+ * shots, not the look. Fast-moving things show as double images.
+ *
+ * --workers N renders the film in N parts at once, each in its own Chrome, and joins them. One Chrome keeps only one CPU
+ * core busy (three.js's work per object, not the GPU, sets the pace), so this helps on a server with cores to spare. Each
+ * Chrome takes several GB: on the 16 GB Mac, leave it at 1. --parts N cuts the film into more parts than workers:
+ * `--parts 4` alone renders four parts one after another, each in a fresh Chrome, for a film too long for one Chrome's memory.
+ *
  * Where Chrome has no H.264 encoder for the frame size (Linux has none at 4K), or with RAW=1, each frame is sent back
  * as a JPEG (quality 0.97: raw pixels are 33 MB a frame at 4K, far too slow to send) and ffmpeg encodes them: on an
  * NVIDIA GPU with NVENC (h264_nvenc), else with x264.
@@ -31,6 +39,7 @@
  */
 import fs from "node:fs";
 import http from "node:http";
+import os from "node:os";
 import path from "node:path";
 import { execFileSync, spawn } from "node:child_process";
 import { fileURLToPath } from "node:url";
@@ -49,6 +58,10 @@ if (!SIZES[sizeArg]) { console.error(`--size must be one of: ${Object.keys(SIZES
 const [frameW, frameH, defaultMbps] = SIZES[sizeArg];
 const startT = +arg("start", 0), endArg = arg("end", null), bitrate = +arg("bitrate", defaultMbps) * 1e6;
 const videoOnly = output.replace(/\.mp4$/, "") + ".video.mp4";
+const count = (name, fallback) => { const v = arg(name, fallback); if (!/^[1-9]\d*$/.test(String(v))) { console.error(`--${name} must be a whole number, 1 or more`); process.exit(1); } return +v; };
+const workers = count("workers", 1), parts = Math.max(count("parts", workers), workers);
+const part = arg("part", null)?.split("/").map(Number) ?? null;    // (internal: [k, n], this process renders only part k of n, without sound)
+if (parts > 1 && !part) { await renderParts(); process.exit(0); }
 
 /* ---- a small server: the project's files, and a place for the browser to send the encoded video ---- */
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json",
@@ -106,13 +119,13 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 720 });
 page.on("console", (m) => { const t = m.text(); if (t.startsWith("[direct]")) console.log(t.slice(9)); });
 page.on("pageerror", (e) => console.error("page error:", e.message));
-const overlays = ["web", "nocards", "nominimap", "nocaptions", "hq"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
+const overlays = ["web", "nocards", "nominimap", "nocaptions", "hq", "draft"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
 await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load" });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 
 const t0 = Date.now();
 const forceRaw = process.env.RAW === "1";
-const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw) => {
+const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw, part) => {
   const { Muxer, StreamTarget } = await import("/tools/vendor/mp4-muxer.mjs");
   const ride = window.__cabRide, canvas = document.getElementById("cab");
   const W = canvas.width, H = canvas.height, endT = endArg === null ? ride.duration : +endArg;
@@ -124,7 +137,8 @@ const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw) 
     const c = { codec, width: W, height: H, bitrate, framerate: FPS, hardwareAcceleration: "prefer-hardware", avc: { format: "avc" } };
     if ((await VideoEncoder.isConfigSupported(c)).supported) { config = c; break; }
   }
-  const first = Math.round(startT * FPS), last = Math.round(endT * FPS), n = last - first, began = performance.now();
+  const from = Math.round(startT * FPS), to = Math.round(endT * FPS), cut = (k) => from + Math.round((to - from) * k / part[1]);
+  const first = part ? cut(part[0]) : from, last = part ? cut(part[0] + 1) : to, n = last - first, began = performance.now();
   const progress = (k) => {
     if (k % 150 === 0 || k === n) {
       const s = (performance.now() - began) / 1000;
@@ -173,28 +187,66 @@ const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw) 
   muxer.finalize();
   await Promise.all(sends);
   return { W, H, endT, codec: config.codec, frames: n };
-}, startT, endArg, FPS, bitrate, forceRaw);
+}, startT, endArg, FPS, bitrate, forceRaw, part);
 await browser.close();
 server.close();
 if (enc) { enc.stdin.end(); await new Promise((r) => enc.on("close", r)); }
 else fs.closeSync(fd);
 console.log(`video: ${info.frames} frames (${info.codec}) in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
 
+if (!part) addSound(info.endT);
+
+/* ---- the film in parts: this script again for each part, `workers` at a time, then the parts joined without re-encoding ---- */
+async function renderParts() {
+  const began = Date.now(), name = (k) => output.replace(/\.mp4$/, "") + `.part${k + 1}of${parts}.mp4`, running = new Set();
+  const files = Array.from({ length: parts }, (_, k) => name(k)), pieces = files.map((f) => f.replace(/\.mp4$/, "") + ".video.mp4");
+  if (workers > 1 && os.totalmem() / workers < 7e9) console.log(`Warning: ${workers} Chromes on ${Math.round(os.totalmem() / 2 ** 30)} GB of memory; each takes several GB`);
+  let next = 0, failed = null;
+  const rest = process.argv.slice(2);
+  for (const k of ["--output", "--workers", "--parts"]) { const i = rest.indexOf(k); if (i >= 0) rest.splice(i, 2); }
+  const one = (k) => new Promise((done) => {
+    const child = spawn(process.execPath, [fileURLToPath(import.meta.url), ...rest, "--output", files[k], "--part", `${k}/${parts}`], { stdio: ["ignore", "pipe", "pipe"] });
+    running.add(child);
+    for (const s of [child.stdout, child.stderr]) {              // each line marked with its part
+      let held = "";
+      s.on("data", (d) => { const lines = (held + d).split("\n"); held = lines.pop(); for (const l of lines) console.log(`[${k + 1}/${parts}] ${l}`); });
+      s.on("end", () => { if (held) console.log(`[${k + 1}/${parts}] ${held}`); });
+    }
+    child.on("close", (code) => {
+      running.delete(child);
+      if (code !== 0 && !failed) { failed = `part ${k + 1} of ${parts} failed`; for (const c of running) c.kill(); }
+      done();
+    });
+  });
+  for (const sig of ["SIGINT", "SIGTERM"]) process.on(sig, () => { for (const c of running) c.kill(); process.exit(1); });
+  await Promise.all(Array.from({ length: workers }, async () => { while (next < parts && !failed) await one(next++); }));
+  if (failed) { for (const p of pieces) fs.rmSync(p, { force: true }); console.error(failed); process.exit(1); }
+  const list = videoOnly + ".txt";
+  fs.writeFileSync(list, pieces.map((p) => `file '${p.replace(/'/g, "'\\''")}'`).join("\n") + "\n");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", videoOnly], { stdio: "inherit" });
+  for (const f of [list, ...pieces]) fs.unlinkSync(f);
+  const frames = +execFileSync("ffprobe", ["-v", "error", "-select_streams", "v", "-count_packets", "-show_entries", "stream=nb_read_packets", "-of", "csv=p=0", videoOnly]).toString().replace(/\D/g, "");
+  console.log(`video: ${frames} frames in ${parts} parts, ${workers} at a time, in ${((Date.now() - began) / 60000).toFixed(1)} min`);
+  addSound((Math.round(startT * FPS) + frames) / FPS);
+}
+
 /* ---- the sound: index.html's clips, mixed by ffmpeg at their times and volumes ---- */
+function addSound(endT) {
 const html = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 const clips = [...html.matchAll(/<audio id="([^"]+)"[^>]*src="([^"]+)" data-start="([\d.]+)" data-duration="([\d.]+)"[^>]*data-volume="([\d.]+)"/g)]
   .map(([, id, src, s, d, v]) => ({ id, src, s: +s, d: +d, v: +v }))
-  .filter((c) => c.s + c.d > startT && c.s < info.endT);
+  .filter((c) => c.s + c.d > startT && c.s < endT);
 const inputs = [], filters = [];
 clips.forEach((c, i) => {
   inputs.push("-i", path.join(ROOT, c.src));
   const skip = Math.max(0, startT - c.s), delay = Math.round(Math.max(0, c.s - startT) * 1000);
   filters.push(`[${i + 1}:a]atrim=start=${skip.toFixed(3)},asetpts=PTS-STARTPTS,volume=${c.v},adelay=${delay}:all=1[a${i}]`);
 });
-const len = (info.endT - startT).toFixed(3);
+const len = (endT - startT).toFixed(3);
 const mix = clips.length ? `${filters.join(";")};${clips.map((_, i) => `[a${i}]`).join("")}amix=inputs=${clips.length}:normalize=0:dropout_transition=0[mix]` : null;
 execFileSync("ffmpeg", ["-v", "error", "-y", "-i", videoOnly, ...inputs,
   ...(mix ? ["-filter_complex", mix, "-map", "0:v", "-map", "[mix]", "-c:a", "aac", "-b:a", "192k"] : ["-map", "0:v"]),
   "-c:v", "copy", "-t", len, "-movflags", "+faststart", output], { stdio: "inherit" });
 fs.unlinkSync(videoOnly);
 console.log(`Done: ${output}`);
+}

@@ -5,6 +5,7 @@
 #   tools/droplet-render.sh cab-ride-full-route-v18.mp4 [size] [region]
 #   FRAME=1080 tools/droplet-render.sh ...  # frame size for tools/direct-render.mjs --size (default 4k)
 #   RENDER_ARGS="--no-cards" tools/droplet-render.sh ...   # more of direct-render.mjs's options (--no-minimap, --web, ...)
+#   RENDER_ARGS="--workers 3" tools/droplet-render.sh ...   # three Chromes at once, each on a part of the film (not yet timed on a server)
 #
 # Defaults: an RTX 6000 Ada (gpu-6000adax1-48gb, $1.57/hr) in tor1. Which GPU sizes a region has changes; see
 #   doctl compute size list --output json      (each size's "regions")
