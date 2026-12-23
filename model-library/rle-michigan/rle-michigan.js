@@ -16,7 +16,7 @@
 //   - The stationhouse under the guideway, west of Michigan Avenue: 21 m long (v3), grey-brown brick, glass front facing the
 //     plaza with "Michigan Avenue Station" and the roundel.
 //   - Own: the plaza between the station and the new street on its north side (pale concrete with diagonal red-brick bands),
-//     the "Roseland" sign, a short piece of Michigan Avenue (red bus lanes, brick crosswalks) and of the new street, the
+//     the "Roseland" sign, a short piece of Michigan Avenue (brick crosswalks) and of the new street, the
 //     lawn east of Michigan Avenue, the utility building, the blue roundel on the deck's fascia.
 //   - Kit furniture and life: planters, benches, bollards, bike racks under the main stair, two bus shelters, light poles,
 //     trees, people, a CTA bus at the shelters and one on the new street, and an 8-car 7000-series train stopped at the far
@@ -90,7 +90,22 @@
 // span, now centred on the real centre line, so they stand at X -105.05 ... 76.30 (24.49 and 50.39 either side of Michigan),
 // 2.7 m back from the curbs, 1.47 m clear of the stationhouse's tip.
 
+//
+// Version 9 (December 22, 2026): the finish 103rd and 111th Streets got (the kit's finish "fine"), and what the renderings of
+// June 18, 2026 show round it. Nothing on the tracks moved. Michigan Avenue
+// has plain asphalt (VIS01), not the 2025 aerial's red bus lanes. The stationhouse is fine brick with a recessed glass front onto a
+// lit lobby, roof plant and a metal coping; the plaza is laid in broad diagonal bands of grey and taupe stone with one brick
+// walk from the corner to the stair (VIS01), its beds flush and planted in drifts; the bus shelters are VIS01's folded
+// standing-seam roofs on posts; a red zigzag fence stands behind the station toward the railroad (VIS01, VIS02), on the
+// plaza's edge, which runs 3.5 m further to meet it; kerbs, softer asphalt, brick panels in Michigan Avenue's west walk.
+// Errors put right: the ground's layers were 0.5 to 1 cm apart, or in one plane, and flickered (now 2 cm or more); the
+// auxiliary stair's foot stood past the end of its paving; the planter by the pier moved 2.6 m for the walk. New options
+// (as at 103rd): train: false leaves out the stopped train; makeTrain(opts) builds it instead of the kit.
+// 192,846 triangles, 54 materials.
+
 import { rleKit } from "../rle-kit/rle-kit.js";
+
+export const RLE_MICHIGAN_BBOX = [-87.62340, 41.68200, -87.61890, 41.68490];   // [west, south, east, north], round everything drawn
 
 export const RLE_MICHIGAN_CENTRE = [-87.621052, 41.683564];       // the middle of the station, on the guideway's centre line
 
@@ -149,8 +164,17 @@ export function rleMichiganSite(origin = RLE_MICHIGAN_CENTRE) {
   ];
 }
 
-export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
-  const K = rleKit({ THREE });
+// the buildings the station stands in place of, for the Development Map's `replaces`: the stationhouse, the elevator towers and
+// the utility building, as closed rings of local metres
+export function rleMichiganBuildingFootprints(origin = RLE_MICHIGAN_CENTRE) {
+  const F = frame(origin), TZ = DECK_HALF + 0.1, rect = (a, b, c, d) => [[a, c], [b, c], [b, d], [a, d]];
+  return [[[AX0, AZ0], [AX1 + TW, AZ0], BW, [wallX(AZ1), AZ1], [AX0, AZ1]],
+    rect(TOWER_FAR_X - TW / 2, TOWER_FAR_X + TW / 2, TZ, TZ + TD), rect(-54, -44, -14.5, -9.5)]
+    .map((q) => [...q, q[0]].flatMap(([X, Z]) => F(X, Z)));
+}
+
+export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = true, makeTrain = null }) {
+  const K = rleKit({ THREE, finish: "fine" });
   const root = new THREE.Group();
   root.name = "rle-michigan";
   const F = frame(origin), [ox, oz] = F(0, 0);
@@ -178,34 +202,22 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
     const n = parseInt(hex.slice(1), 16), f = (x) => Math.max(0, Math.min(255, Math.round(x * (1 + v))));
     return `rgb(${f(n >> 16)},${f((n >> 8) & 255)},${f(n & 255)})`;
   };
-  const concreteTex = (col, seed) => tex(256, 256, (c, w, h) => {
-    c.fillStyle = col; c.fillRect(0, 0, w, h); speckle(c, w, h, 900, 0.05, seed);
-    c.fillStyle = "rgba(0,0,0,0.10)"; c.fillRect(0, 0, w, 1.5); c.fillRect(0, 0, 1.5, h);
+  // the plaza (VIS01): broad diagonal bands of pale grey, warm grey and taupe stone, in long pavers; 16 m a repeat
+  const plazaTex = tex(1024, 1024, (c, w, h) => {
+    const cols = ["#c6c4bf", "#aea69f", "#bdbab4", "#a0948c"], bw = w / 4, len = Math.SQRT2 * w;
+    for (let k = -4; k < 4; k++) { c.fillStyle = cols[(k + 8) % 4]; c.beginPath(); c.moveTo(k * bw, h); c.lineTo((k + 1) * bw + 1, h); c.lineTo((k + 1) * bw + 1 + w, 0); c.lineTo(k * bw + w, 0); c.fill(); }
+    for (let i = 0; i < 1100; i++) { c.fillStyle = hash(i * 3 + 1) > 0.5 ? "rgba(255,255,255,0.10)" : "rgba(40,30,25,0.08)"; c.fillRect(Math.floor(hash(i * 3 + 2) * 27) * 38.4 / 1.0, Math.floor(hash(i * 3 + 3) * 53) * 19.3, 38.4, 19.3); }
+    speckle(c, w, h, 7000, 0.05, 7);
+    c.fillStyle = "rgba(60,54,48,0.20)"; for (let y = 0, j = 0; y < h; y += h / 53, j++) { c.fillRect(0, y, w, 1.3); for (let x = (j % 2) * 19; x < w; x += w / 27) c.fillRect(x, y, 1.3, h / 53); }
+    c.strokeStyle = "rgba(70,62,56,0.45)"; c.lineWidth = 2.5; for (let k = -4; k <= 4; k++) { c.beginPath(); c.moveTo(k * bw, h); c.lineTo(k * bw + w, 0); c.stroke(); }
   });
-  // the plaza: 16 m tile, pale concrete slabs with diagonal red-brick bands (VIS01, the January 2026 plan)
-  const plazaTex = tex(512, 512, (c, w, h) => {
-    c.fillStyle = "#cfccc6"; c.fillRect(0, 0, w, h); speckle(c, w, h, 2500, 0.05, 7);
-    c.strokeStyle = "rgba(0,0,0,0.10)"; c.lineWidth = 1.5;
-    for (let x = 0; x <= w; x += 64) { c.beginPath(); c.moveTo(x, 0); c.lineTo(x, h); c.stroke(); }
-    for (let y = 0; y <= h; y += 128) { c.beginPath(); c.moveTo(0, y); c.lineTo(w, y); c.stroke(); }
-    c.save(); c.beginPath(); c.rect(0, 0, w, h); c.clip();
-    for (let k = -1; k <= 1; k++) {
-      const x0 = k * w + 120;
-      c.fillStyle = "#9c4a38"; c.beginPath();
-      c.moveTo(x0, h); c.lineTo(x0 + 36, h); c.lineTo(x0 + 36 + w, 0); c.lineTo(x0 + w, 0); c.fill();
-      c.strokeStyle = "rgba(60,20,12,0.35)"; c.lineWidth = 1;
-      for (let j = 0; j < 36; j += 9) { c.beginPath(); c.moveTo(x0 + j, h); c.lineTo(x0 + j + w, 0); c.stroke(); }
-    }
-    c.restore();
-  });
-  const brickPaveTex = tex(128, 128, (c, w, h) => {
-    c.fillStyle = "#8a3f30"; c.fillRect(0, 0, w, h);
-    for (let r = 0; r < 8; r++) for (let k = -1; k < 5; k++) {
-      c.fillStyle = shade("#a24c39", hash(r * 9 + k) * 0.2 - 0.1);
+  const brickPaveTex = tex(256, 256, (c, w, h) => {
+    c.fillStyle = "#7d4a3c"; c.fillRect(0, 0, w, h);
+    for (let r = 0; r < 16; r++) for (let k = -1; k < 9; k++) {
+      c.fillStyle = shade("#9c5443", hash(r * 9 + ((k + 8) % 8) * 1.7) * 0.36 - 0.18);
       c.fillRect(k * 32 + (r % 2) * 16 + 1, r * 16 + 1, 30, 14);
     }
   });
-  const asphaltTex = tex(256, 256, (c, w, h) => { c.fillStyle = "#4a4b4d"; c.fillRect(0, 0, w, h); speckle(c, w, h, 1600, 0.06, 3); });
   const grassTex = tex(256, 256, (c, w, h) => {
     c.fillStyle = "#6f8f45"; c.fillRect(0, 0, w, h);
     for (let i = 0; i < 3000; i++) { c.fillStyle = hash(i) > 0.5 ? "rgba(40,70,20,0.18)" : "rgba(170,190,90,0.15)"; c.fillRect(hash(i + 7) * w, hash(i + 13) * h, 2, 3); }
@@ -228,22 +240,15 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
 
   const M = {};
   const mat = (k, opts, tile = 1) => { M[k] = { m: new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...opts }), tile }; M[k].m.name = `rle-michigan-${k}`; };
-  mat("utility", { map: concreteTex("#cfd0cf", 9) }, 4);
-  mat("roofFlat", { color: 0x8d8f91, roughness: 0.9 });
+  // the kit's own where it has the look, so the model stays light; [the kit's name, metres a repeat]
+  for (const [k, kk, tile] of [["sidewalk", "walk", 6], ["asphalt", "asphalt", 8], ["dark", "darkSteel", 1], ["stone", "under", 1], ["white", "white", 1], ["bed", "bed", 3], ["bedRoof", "platform", 4], ["concrete", "formed", 3]]) M[k] = { m: K.M[kk], tile };
   mat("plaza", { map: plazaTex }, 16);
-  mat("brickPave", { map: brickPaveTex }, 1.5);
-  mat("sidewalk", { map: concreteTex("#c4c1bb", 11) }, 1.5);
-  mat("asphalt", { map: asphaltTex }, 4);
+  mat("brickPave", { map: brickPaveTex }, 1.8);
   mat("grass", { map: grassTex }, 6);
   mat("gravel", { map: gravelTex }, 4);
-  mat("dark", { color: 0x3b3d40, roughness: 0.6, metalness: 0.3 });
-  mat("stone", { color: 0x6f6f72, roughness: 0.8 });
-  mat("white", { color: 0xf4f4f4 });
-  mat("yellow", { color: 0xe9b824 });
-  mat("busLane", { color: 0x9a3f33, roughness: 0.95 });
-  mat("roundel", { map: roundelTex, transparent: true, alphaTest: 0.05 });
+  mat("yellow", { color: 0xd9ab2c });
+  mat("roundel", { map: roundelTex, transparent: true, alphaTest: 0.5 });
   mat("roseland", { map: roselandTex });
-  mat("brick", { color: 0xc2a292, roughness: 0.9 });               // v6: the angled wing (VIS01's grey-brown #6d5a50, lightened for the deck's shade)
 
   // ======== the site's own geometry helpers (station frame, metres) ========
   const add = (geo, k, parent = S) => { const m = new THREE.Mesh(geo, M[k].m); parent.add(m); return m; };
@@ -259,6 +264,13 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
     for (let i = 0; i < p.count; i++) uv.setXY(i, p.getX(i) / t, -p.getZ(i) / t);
     const m = add(geo, k, parent); m.position.y = y; return m;
   };
+  // a kerb: a thin concrete upstand along a path of [[X, Z], ...], w wide to its right, top at y
+  const kerb = (path, w = 0.16, y = 0.12) => { const b = K.builder("kerb");
+    const off = path.map(([X, Z], i) => { const a = path[Math.max(0, i - 1)], c = path[Math.min(path.length - 1, i + 1)], l = Math.hypot(c[0] - a[0], c[1] - a[1]); return [X - (c[1] - a[1]) / l * w, Z + (c[0] - a[0]) / l * w]; });
+    for (let i = 1; i < path.length; i++) { const [p, q, u, v] = [path[i - 1], path[i], off[i], off[i - 1]];
+      b.quad("formed", [v[0], y, v[1]], [u[0], y, u[1]], [q[0], y, q[1]], [p[0], y, p[1]], 3);
+      b.quad("formed", [q[0], -0.03, q[1]], [p[0], -0.03, p[1]], [p[0], y, p[1]], [q[0], y, q[1]], 3); b.quad("formed", [v[0], -0.03, v[1]], [u[0], -0.03, u[1]], [u[0], y, u[1]], [v[0], y, v[1]], 3); }
+    S.add(b.done()); };
   const plane = (k, w, h, parent = S) => add(new THREE.PlaneGeometry(w, h), k, parent);
 
   // ======== the guideway (kit) ========
@@ -266,7 +278,7 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
   put(K.guideway({ length: ST0 - END0, width: 9.2, depth: DECK - SOFFIT }), (END0 + ST0) / 2, DECK, 0);
   put(K.guideway({ length: END1 - ST1, width: 9.2, depth: DECK - SOFFIT }), (ST1 + END1) / 2, DECK, 0);
   // the station deck's ends: a white fascia across the step from 15.9 m to 9.2 m
-  for (const x of [ST0, ST1]) for (const sg of [-1, 1]) box("white", x - 0.15, x + 0.15, DECK - 0.6, PLAT - 0.05, sg * 4.6, sg * DECK_HALF);
+  for (const x of [ST0, ST1]) for (const sg of [-1, 1]) box("concrete", x - 0.15, x + 0.15, DECK - 1.1, PLAT - 0.35, Math.min(sg * 4.55, sg * (DECK_HALF - 0.05)), Math.max(sg * 4.55, sg * (DECK_HALF - 0.05)));
   // piers: the station's every 85 ft (a hammerhead across the whole deck), the approaches' every 85 ft too
   for (const X of PIERS) {
     const inHouse = X > AX0 - 1.5 && X < wallX(AZ1) + 1.5;         // a lower cap where it would stand inside the stationhouse (v7: none does)
@@ -274,15 +286,15 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
     put(K.pier(inHouse ? { height: SOFFIT, capWidth: 14.5, capDepth: 0.9, radius: 1.1, pedestal: DECK - SOFFIT - 1.15, carryWidth: 2 * DECK_HALF - 0.5 }
       : { style: "crossbeam", height: SOFFIT, radius: 1.22, carryWidth: 2 * DECK_HALF - 0.5, depth: DECK - SOFFIT, spine: 11 }), X, 0, 0);
   }
-  for (let X = ST0 - SPAN; X > END0 + 5; X -= SPAN) put(K.pier({ height: SOFFIT, capWidth: 6.4 }), X, 0, 0);
-  for (let X = ST1 + SPAN; X < END1 - 5; X += SPAN) put(K.pier({ height: SOFFIT, capWidth: 6.4 }), X, 0, 0);
+  for (let X = ST0 - SPAN; X > END0 + 5; X -= SPAN) put(K.pier({ height: SOFFIT + 0.025, capWidth: 6.4 }), X, 0, 0);
+  for (let X = ST1 + SPAN; X < END1 - 5; X += SPAN) put(K.pier({ height: SOFFIT + 0.025, capWidth: 6.4 }), X, 0, 0);
   put(K.trackPair({ length: END1 - END0, centres: 2 * TC, tor: TOR - DECK, thirdRail: "inside" }), (END0 + END1) / 2, DECK, 0);
   // the blue roundel on the deck's fascia, facing the plaza
   const rd = plane("roundel", 2.0, 2.0); rd.position.set(5, DECK - 0.9, -DECK_HALF - 0.05); rd.rotation.y = Math.PI;
 
   // ======== platforms and canopy (kit) ========
   const plat = { kind: "side", length: P1 - P0, width: PW, tor: TOR - DECK, height: PLAT - TOR, name: "Michigan Ave", grid: "100 E | 11600 S",
-    benches: [-50, -30, -8, 14, 36], signs: [-55, -20, 20, 45] };
+    benches: [-50, -30, -8, 14, 36], signs: [-55, -20, 20, 45], screens: [[-46, -34], [2, 14]] };
   put(K.platform(plat), (P0 + P1) / 2, DECK, -EDGE, Math.PI);       // the near (northbound) platform, on the northeast side
   put(K.platform(plat), (P0 + P1) / 2, DECK, EDGE);                 // the far (southbound) platform
   put(K.canopy({ length: C1 - C0, kind: "double", z0: -DECK_HALF + 0.05, z1: DECK_HALF - 0.05, columns: [-DECK_HALF + 0.55, DECK_HALF - 0.55],
@@ -292,11 +304,8 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
   const TZ = DECK_HALF + TD / 2 + 0.1, SZ = DECK_HALF + SW / 2 + 0.15;
   put(K.elevatorTower({ width: TW, depth: TD, height: TH, doors: [{ face: "+z", y: PLAT }] }), TOWER_X, 0, -TZ);   // v6: no plaza-level door (Steven; VIS01 shows none)
   put(K.elevatorTower({ width: TW, depth: TD, height: TH, doors: [{ face: "+z", y: 0 }, { face: "-z", y: PLAT }] }), TOWER_FAR_X, 0, TZ);
-  // v4 (VIS01): open perforated-mesh enclosures on red plate stringers, no posts; the mesh a little see-through, so the
-  // treads and frames show (a clone of the kit's redMesh, for the stairs only)
-  const openMesh = K.M.redMesh.clone(); openMesh.name = "rle-michigan-stairMesh"; openMesh.transparent = true; openMesh.opacity = 0.62; openMesh.depthWrite = false;
-  const stair = (lb = 2, run = RUN) => { const g = K.stairEnclosure({ rise: PLAT, run, width: SW, height: 4.2, landingBottom: lb, landingTop: 3, landings: 0, legs: false, stringers: true });
-    g.traverse((o) => { if (o.isMesh && o.material === K.M.redMesh) o.material = openMesh; }); return g; };
+  // perforated, see-through enclosures on red plate stringers with no posts (VIS01); v9: the kit's
+  const stair = (lb = 2, run = RUN) => K.stairEnclosure({ rise: PLAT, run, width: SW, height: 4.2, landingBottom: lb, landingTop: 3, landings: 0, legs: false, stringers: true });
   // the main stair: v7: its foot against the stationhouse's part A (its north-west face), 7.1 m clear of the near tower, rising
   // to the northwest, its top landing (X -16.7 to -19.7) under the canopy at the platform's edge (Steven's sketch, VIS01)
   const STAIR_FOOT = AX0 - 2;   // v7: its bottom landing (2 m) against A's north-west face, its north-east side about on A's north-east face's line
@@ -311,16 +320,35 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
   // Avenue; the notch at A's east corner holds the tower (overlapping it 3 cm, so no faces coincide). B's own wall stands 0.25 m
   // behind the door wall, a thin kit stationhouse (glass doors, the "Michigan Avenue Station" band, the roundel by the tower)
   // turned to face Michigan; A's other walls are plain brick, as VIS01 shows them
-  { const e = 0.03, g = 0.08, house = [[AX0, AZ0], [AX1 + e, AZ0], [AX1 + e, BZ0 - e], [wallX(BZ0 - e, -0.25), BZ0 - e], [wallX(AZ1, -0.25), AZ1], [AX0, AZ1]];
-    const cope = [[AX0 - g, AZ0 - g], [AX1 + g, AZ0 - g], [AX1 + g, BZ0 - g], [wallX(BZ0 - g, g), BZ0 - g], [wallX(AZ1 + g, g), AZ1 + g], [AX0 - g, AZ1 + g]];
-    for (const [pts, mm, y0, y1] of [[house, M.brick.m, 0, HH], [cope, K.M.steel, HH, HH + 0.24]]) {   // the light coping, as the kit's (v6)
-      const geo = new THREE.ExtrudeGeometry(new THREE.Shape(pts.map(([X, Z]) => new THREE.Vector2(X, -Z))), { depth: y1 - y0, bevelEnabled: false });
-      geo.rotateX(-Math.PI / 2); const m = new THREE.Mesh(geo, mm); m.position.y = y0; S.add(m); }
-    const KL = WLEN - 0.4, kw = KL / 2, c = [BW[0] + kw * DM[0] - 0.4 * NM[0], BW[1] + kw * DM[1] - 0.4 * NM[1]];   // stops 0.4 m short of the tip
-    put(K.stationhouse({ width: KL, depth: 0.8, height: HH, brick: "#c2a292", name: "Michigan Avenue", front: { x0: kw - 8.3, x1: kw - 2.7 } }),
-      c[0], 0, c[1], Math.atan2(NM[0], NM[1])); }   // the kit's front (+z) to the east, its +x north to the tower: 5.6 m of glass, 2.7 m short of the tower
-  box("utility", -54, -44, 0, 4.2, -14.5, -9.5);                  // v5: 2 m shorter, clear of the moved stair's stringers
-  box("roofFlat", -54.2, -43.8, 4.2, 4.35, -14.7, -9.3);
+  // v9: walls of fine brick with a formed base and a dark metal coping, a sunk roof with its plant, and in the door wall the
+  // kit's recessed glass front onto a lit lobby (3.9 m deep, what the wedge has room for)
+  { const br = K.brick("#8b7b71"), e = 0.03, RIM = 0.3, house = [[AX0, AZ0], [AX1 + e, AZ0], [AX1 + e, BZ0 - e], [BW[0], BZ0 - e], [wallX(AZ1), AZ1], [AX0, AZ1]];
+    const b = K.builder("stationhouse"), W2 = house.length, inward = (pts, d) => pts.map((p, i) => {   // the outline moved in by d (its walls run with the inside on their right, seen from above)
+      const a = pts[(i + W2 - 1) % W2], c = pts[(i + 1) % W2], n = (u, v) => { const l = Math.hypot(v[0] - u[0], v[1] - u[1]); return [-(v[1] - u[1]) / l, (v[0] - u[0]) / l]; }, n1 = n(a, p), n2 = n(p, c), k = d / (1 + n1[0] * n2[0] + n1[1] * n2[1]);
+      return [p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k]; });
+    const wall = (m, p, q, y0, y1, t = 2) => b.quad(m, [q[0], y0, q[1]], [p[0], y0, p[1]], [p[0], y1, p[1]], [q[0], y1, q[1]], t);
+    const s0 = 2.7, s1 = 8.3, GH = 3.4, on = (s, o = 0) => [BW[0] + s * DM[0] + o * NM[0], BW[1] + s * DM[1] + o * NM[1]], base = inward(house, -0.05), out = inward(house, -0.07), rim = inward(house, RIM);
+    house.forEach((p, i) => { const q = house[(i + 1) % W2];
+      if (i === 3) { wall(br, p, on(s0), 0, HH); wall(br, on(s1), q, 0, HH); wall(br, on(s0), on(s1), GH, HH); wall("formed", base[3], on(s0, 0.05), -0.02, 0.3, 3); wall("formed", on(s1, 0.05), base[4], -0.02, 0.3, 3); }
+      else { wall(br, p, q, 0, HH); if (i !== 1 && i !== 2) wall("formed", base[i], base[(i + 1) % W2], -0.02, 0.3, 3); }
+      const j = (i + 1) % W2;                                      // the coping: its outer face, its top, its inner face
+      wall("darkSteel", out[i], out[j], HH - 0.1, HH + 0.14, 1); wall("darkSteel", rim[j], rim[i], HH - 0.2, HH + 0.14, 1);
+      b.quad("darkSteel", [out[i][0], HH + 0.14, out[i][1]], [rim[i][0], HH + 0.14, rim[i][1]], [rim[j][0], HH + 0.14, rim[j][1]], [out[j][0], HH + 0.14, out[j][1]], 1); });
+    // the roof plant, on the part no higher than the deck allows: two air handlers, a duct, a hatch, vents
+    for (const [X, Z, w, d] of [[7.4, -1.6, 2.4, 1.5], [12.4, -3.4, 2.4, 1.5]]) { K.ibox(b, "darkSteel", X - w / 2 + 0.1, X + w / 2 - 0.1, HH - 0.1, HH + 0.1, Z - d / 2 + 0.1, Z + d / 2 - 0.1); K.ibox(b, "steel", X - w / 2, X + w / 2, HH + 0.08, HH + 0.85, Z - d / 2, Z + d / 2);
+      for (let k = 0; k < 4; k++) K.ibox(b, "darkSteel", X - w / 2 + 0.2, X + w / 2 - 0.2, HH + 0.2 + k * 0.15, HH + 0.26 + k * 0.15, Z + d / 2 - 0.02, Z + d / 2 + 0.03); }
+    K.ibox(b, "steel", 8.55, 11.25, HH - 0.1, HH + 0.35, -2.7, -2.25); K.ibox(b, "steel", 5.6, 6.6, HH - 0.1, HH + 0.3, -10.4, -9.4); for (const [X, Z] of [[8.6, -9.6], [9.8, -10.2], [15.6, -3.4]]) b.cyl("steel", X, Z, 0.09, HH - 0.1, HH + 0.5, 8);
+    S.add(b.done()); flat("bedRoof", inward(house, RIM - 0.02), HH - 0.08);
+    const yaw = Math.atan2(NM[0], NM[1]), mid = on((s0 + s1) / 2);
+    put(K.glassFront({ width: s1 - s0, height: GH, brick: "#8b7b71", lobby: 3.9 }), mid[0], 0, mid[1], yaw);   // its +z out to Michigan, its +x north to the tower
+    // the lettering it had: the station's name over the doors, the roundel toward the tower
+    const sg = K.builder("station signs"), sw = s1 - s0, sh = sw / 6.4; sg.sign(K.labels.stationSign("Michigan Avenue"), [0, GH + 0.25 + sh / 2, 0.04], sw, sh); sg.sign(K.signs.roundel("white"), [sw / 2 + 1.2, GH - 0.3, 0.05], 1.4, 1.4);
+    put(sg.done(), mid[0], 0, mid[1], yaw); }
+  { const b = K.builder("utility");                               // the utility building (VIS01): pale formed panels, steel doors, louvres
+    b.box("formed", -54, -44, 0, 4.2, -14.5, -9.5, 3, "y-y+"); K.ibox(b, "steel", -54.12, -43.88, 4.1, 4.36, -14.62, -9.38); K.ibox(b, "platform", -53.8, -44.2, 4.3, 4.4, -14.3, -9.7);
+    for (const X of [-52, -47.5]) { K.ibox(b, "stainless", X - 0.9, X + 0.9, 0, 2.3, -14.55, -14.4); K.ibox(b, "darkSteel", X - 0.015, X + 0.015, 0.05, 2.28, -14.58, -14.5); }
+    for (let k = 0; k < 7; k++) K.ibox(b, "darkSteel", -50.4, -49, 1.2 + k * 0.2, 1.31 + k * 0.2, -14.57, -14.4);
+    K.ibox(b, "steel", -51, -48.6, 4.38, 5.2, -12.8, -11.4); S.add(b.done()); }
 
   // ======== the ground: plaza, Michigan Avenue, the new street, lawn (own) ========
   // Michigan Avenue's lines, as X at a given Z, off m east of its centre line (v8: at OSM's bearing, 178.47 degrees, 54.16 to
@@ -348,23 +376,32 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
   const roadDist = (X, Z) => { let d = 1e9; for (let u = 0; u <= U_END; u += 1) { const [x, z] = road(u); d = Math.min(d, Math.hypot(X - x, Z - z)); } return d; };
   const inside = (poly, X, Z) => { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const [xi, zi] = poly[i], [xj, zj] = poly[j];
     if ((zi > Z) !== (zj > Z) && X < (xj - xi) * (Z - zi) / (zj - zi) + xi) c = !c; } return c; };
-  flat("asphalt", band(0, U_END, -RHW, RHW), -0.03);
-  flat("sidewalk", band(0, U_ROW, -RHW - 2, -RHW), 0.0);                                   // its north sidewalk, to Michigan's
-  flat("brickPave", band(U_ROW - 6, U_ROW - 2, -RHW, RHW), -0.025);                        // the crosswalk across it by Michigan Ave (VIS01)
+  // (v9: each layer 2 cm or more above the one under it: gravel and lawn 0.02, asphalt 0, lanes 0.022, paint 0.045, paving 0.07, brick
+  // in it 0.092, kerbs 0.12)
+  flat("asphalt", band(0, U_END, -RHW, RHW), 0);
+  flat("sidewalk", band(0, U_ROW, -RHW - 2, -RHW - 0.1), 0.07);                                   // its north sidewalk, to Michigan's
+  flat("brickPave", band(U_ROW - 6, U_ROW - 2, -RHW, RHW), 0.024); for (const u of [U_ROW - 6.6, U_ROW - 1.8]) flat("white", band(u, u + 0.4, -RHW, RHW), 0.046);                        // the crosswalk across it by Michigan Ave (VIS01)
   // arrows toward Michigan Avenue in the lane's middle; no centre line
   for (const u of [40, 75, U_END - 28, U_END - 12]) { const [X, Z, dx, dz] = road(u), P = (a, b) => [X + dx * a - dz * b, Z + dz * a + dx * b];
-    flat("white", [P(-2.2, -0.15), P(0.6, -0.15), P(0.6, -0.55), P(2.2, 0), P(0.6, 0.55), P(0.6, 0.15), P(-2.2, 0.15)], -0.02); }
+    flat("white", [P(-2.2, -0.15), P(0.6, -0.15), P(0.6, -0.55), P(2.2, 0), P(0.6, 0.55), P(0.6, 0.15), P(-2.2, 0.15)], 0.045); }
   // the plaza west of Michigan Avenue: from the station to the bus road's curb and Michigan's right-of-way
-  const PLAZA_W = [[-70, 9], [-70, -8], ...roadUs(uAtX(-66), U_ROW).map((u) => roadPt(u, RHW)), [mX(-MROW, 9), 9]];
-  flat("plaza", PLAZA_W, 0.02);
+  const ZF = 12.5;                                                  // the plaza's back edge, at the red fence (v9; was 9)
+  const PLAZA_W = [[-70, ZF], [-70, -8], ...roadUs(uAtX(-66), U_ROW).map((u) => roadPt(u, RHW + 0.1)), [mX(-MROW, ZF), ZF]];
+  flat("plaza", PLAZA_W, 0.07);
+  kerb(roadUs(uAtX(-66), U_ROW - 6).map((u) => roadPt(u, RHW))); kerb(roadUs(0, U_ROW - 6).map((u) => roadPt(u, -RHW)).reverse());
+  // the brick walk from the corner to the stair and the towers (VIS01: the crosswalk's brick carried on across the plaza)
+  { const a = roadPt(U_ROW - 4, RHW + 0.2), c = [-0.6, AZ0 - 1.2], l = Math.hypot(c[0] - a[0], c[1] - a[1]), n = [-(c[1] - a[1]) / l * 1.75, (c[0] - a[0]) / l * 1.75];
+    flat("brickPave", [[a[0] + n[0], a[1] + n[1]], [c[0] + n[0], c[1] + n[1]], [c[0] - n[0], c[1] - n[1]], [a[0] - n[0], a[1] - n[1]]], 0.092); }
+  // the red zigzag fence behind the station, toward the railroad (VIS01, VIS02: its peaks under the deck)
+  { const x1 = mX(-MROW, ZF - 0.2) - 0.8; put(K.fence({ length: x1 + 69.5, pitch: 8, lo: 2.4, hi: 4.0 }), -69.5, 0.05, ZF - 0.25, 0).rotation.y = 0; }
   // v7: the walk from Michigan Avenue's sidewalk to the doors, square to the door wall (VIS01's light walk)
   { const at = (s, o) => [BW[0] + s * DM[0] + o * NM[0], BW[1] + s * DM[1] + o * NM[1]];
     const toRow = (s) => { const [X, Z] = at(s, 0); return -MROW - (X - MICH_X - Z * kz) * DM[1]; };   // metres out to Michigan's right-of-way
-    flat("sidewalk", [at(2.3, 0), at(8.6, 0), at(8.6, toRow(8.6)), at(2.3, toRow(2.3))], 0.03); }
-  flat("plaza", [[mX(MROW, -18), -18], [86, -18], [86, 12], [mX(MROW, 12), 12]], 0.02);
-  flat("grass", [[mX(MROW, -60), -60], [130, -60], [130, -18], [mX(MROW, -18), -18]], 0.01);
-  flat("gravel", [[END0, -7], [-70, -7], [-70, 7], [END0, 7]], 0.005);
-  flat("gravel", [[86, -7], [END1, -7], [END1, 7], [86, 7]], 0.005);
+    flat("sidewalk", [at(2.3, 0), at(8.6, 0), at(8.6, toRow(8.6)), at(2.3, toRow(2.3))], 0.092); }
+  flat("plaza", [[mX(MROW, -18), -18], [101, -18], [101, -7.05], [86, -7.05], [86, 12], [mX(MROW, 12), 12]], 0.07);   // v9: on to the auxiliary stair's foot (X 97)
+  flat("grass", [[mX(MROW, -60), -60], [130, -60], [130, -18], [mX(MROW, -18), -18]], 0.02);
+  flat("gravel", [[END0, -7], [-70, -7], [-70, 7], [END0, 7]], 0.02);
+  flat("gravel", [[86, -7], [END1, -7], [END1, 7], [86, 7]], 0.02);
   const W = new THREE.Group(); W.name = "rle-michigan-streets"; root.add(W);
   {
     // v8: at OSM's position and bearing: the strips are laid out across (x, east) and along (z, south) the street in a group
@@ -378,30 +415,48 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
       const m = add(geo, k, MG); m.position.set((x0 + x1) / 2, y, (z0 + z1) / 2); return m;
     };
     const zN = -90, zS = 30;
-    strip("asphalt", -C, C, zN, zS, -0.04);
+    strip("asphalt", -C, C, zN, zS, 0);
     // v4: the west sidewalk stops for the bus road, which meets Michigan Avenue square
     const ja = along(F(...roadPt(U_END, -RHW))), jb = along(F(...roadPt(U_END, RHW)));
-    strip("sidewalk", -R, -C, zN, ja, 0.0); strip("sidewalk", -R, -C, jb, zS, 0.0); strip("sidewalk", C, R, zN, zS, 0.0);
-    // lane markings: double yellow, dashed white, red bus lanes along the curbs (the 2025 aerial)
-    for (const x of [-0.12, 0.12]) strip("yellow", x - 0.06, x + 0.06, zN, zS, -0.03);
-    strip("busLane", -C + 0.1, -3.35, zN, zS, -0.035); strip("busLane", 3.35, C - 0.1, zN, zS, -0.035);   // v8: four 3.3 m lanes
-    for (let z = zN; z < zS; z += 9) for (const x of [-3.27, 3.27]) strip("white", x - 0.06, x + 0.06, z, z + 3, -0.03);
-    strip("brickPave", -C, C, jb + 1, jb + 5, -0.025);   // v4: the crosswalk at the plaza's corner, south of the bus road (VIS01)
+    strip("sidewalk", -R, -C - 0.16, zN, ja, 0.07); strip("sidewalk", -R, -C - 0.16, jb, zS, 0.07); strip("sidewalk", C + 0.16, R, zN, zS, 0.07);
+    { const kb = K.builder("kerbs"); for (const [a, b, z0, z1] of [[-C - 0.16, -C, zN, ja], [-C - 0.16, -C, jb + 5.4, zS], [C, C + 0.16, zN, jb + 0.6], [C, C + 0.16, jb + 5.4, zS]]) K.ibox(kb, "formed", a, b, -0.03, 0.12, z0, z1); MG.add(kb.done()); }
+    // brick panels in the walks beside the kerb, with gaps between (VIS01, VIS02)
+    for (let z = zN + 2; z < zS - 9; z += 11) { if (z + 8 < ja - 1 || z > jb + 6) strip("brickPave", -C - 1.7, -C - 0.4, z, z + 8, 0.092); if (z + 8 < jb || z > jb + 6) strip("brickPave", C + 0.4, C + 1.7, z, z + 8, 0.092); }
+    // lane markings: double yellow, dashed white
+    for (const x of [-0.12, 0.12]) { strip("yellow", x - 0.06, x + 0.06, zN, jb + 0.3, 0.045); strip("yellow", x - 0.06, x + 0.06, jb + 5.7, zS, 0.045); }
+    // (v9: no red bus lanes: the 2025 aerial had them, the newer VIS01 shows plain asphalt)   // v8: four 3.3 m lanes
+    for (let z = zN; z < zS; z += 9) for (const x of [-3.27, 3.27]) if (z + 3 < jb + 0.4 || z > jb + 5.6) strip("white", x - 0.06, x + 0.06, z, z + 3, 0.045);
+    strip("brickPave", -C, C, jb + 1, jb + 5, 0.024); for (const z of [jb + 0.6, jb + 5]) strip("white", -C, C, z, z + 0.4, 0.045);   // v4: the crosswalk at the plaza's corner, south of the bus road (VIS01)
   }
 
   // ======== the plaza's furniture (kit) and the Roseland sign (own) ========
-  for (const [X, Z, w, d, sd] of [[-24, -20, 9, 4, 2], [-8, -24, 10, 4, 3], [5, -18.5, 8, 4, 5], [-40, -24, 8, 4, 7], [-30, -14, 6, 2.6, 11], [12.5, -14.9, 4, 2.6, 13]])
-    put(K.planter({ width: w, depth: d, seed: sd }), X, 0, Z);
-  for (const [X, Z, r] of [[-24, -17.3, 0], [-8, -21.3, 0], [5, -15.8, 0], [-36, -21.3, 0], [-30, -27, Math.PI]]) put(K.bench(), X, 0, Z, r);
-  for (let u = uAtX(-62); u < U_ROW - 1; u += 2.6) { const [X, Z] = roadPt(u, RHW + 1.4); put(K.bollard(), X, 0, Z); }   // v4: along the bus road's curb
-  for (let Z = roadPt(U_ROW, RHW)[1] + 2; Z < 8; Z += 2.6) { const X = mX(-MROW, Z) - 1.0; if (PIERS.every((p) => Math.hypot(X - p, Z) > 2.2)) put(K.bollard(), X, 0, Z); }   // v8: none against a pier
-  put(K.bikeRack({ n: 7 }), STAIR_FOOT - 9, 0, -SZ);               // under the main stair's low end, 6-12 m up the flight (VIS01)
-  for (const X of [-44, -58]) put(K.busShelter({ length: 9, depth: 3.0, height: 3.2 }), X, 0, -30.4, Math.PI);   // on the bus road's straight leg (VIS01)
-  for (const u of [uAtX(-60), U_ROW - 24, U_ROW - 10]) { const [X, Z] = roadPt(u, RHW + 0.7); put(K.lightPole({ height: 7 }), X, 0, Z, -Math.PI / 2 + roadDir(u)); }
+  const PY = 0.07;                                                  // the paving's surface
+  for (const [X, Z, w, d, sd] of [[-24, -20, 9, 4, 2], [-10.6, -24, 10, 4, 3], [5, -18.5, 8, 4, 5], [-40, -24, 8, 4, 7], [-30, -14, 6, 2.6, 11], [12.5, -14.9, 4, 2.6, 13]])
+    { flat("bed", [[X - w / 2, Z - d / 2], [X + w / 2, Z - d / 2], [X + w / 2, Z + d / 2], [X - w / 2, Z + d / 2]], 0.115); put(K.planter({ width: w - 0.7, depth: d - 0.7, curb: 0.1, seed: sd, density: 0.8 }), X, 0.1, Z); }
+  for (const [X, Z, r] of [[-24, -17.3, 0], [-10.6, -21.3, 0], [5, -15.8, 0], [-36, -21.3, 0], [-30, -27, Math.PI]]) put(K.bench(), X, PY, Z, r);
+  for (let u = uAtX(-62); u < U_ROW - 1; u += 2.6) { const [X, Z] = roadPt(u, RHW + 1.4); put(K.bollard(), X, PY, Z); }   // v4: along the bus road's curb
+  for (let Z = roadPt(U_ROW, RHW)[1] + 2; Z < 8; Z += 2.6) { const X = mX(-MROW, Z) - 1.0; if (PIERS.every((p) => Math.hypot(X - p, Z) > 2.2)) put(K.bollard(), X, PY, Z); }   // v8: none against a pier
+  for (const dz of [-0.9, 1.0]) put(K.bikeRack({ n: 7 }), STAIR_FOOT - 9, PY, -SZ + dz);               // under the main stair's low end, 6-12 m up the flight (VIS01)
+  // v9: VIS01's shelters: two standing-seam wings folded up from a valley beam, on a row of paired posts; a bench under each
+  const shelter = K.builder("bus canopy");
+  { const L = 10, w = 2.6, yv = 3.5, rise = 0.75, t = 0.1, n = 4;
+    for (const sg of [-1, 1]) { const zi = sg * 0.12, zo = sg * w, P = (x, z, y) => [x, y, z], yo = yv + rise;
+      const up = [P(-L / 2, zi, yv + t), P(L / 2, zi, yv + t), P(L / 2, zo, yo + t), P(-L / 2, zo, yo + t)], dn = [P(-L / 2, zi, yv), P(L / 2, zi, yv), P(L / 2, zo, yo), P(-L / 2, zo, yo)];
+      if (sg > 0) { shelter.quad("roof", up[3], up[2], up[1], up[0], 4); shelter.quad("soffit", ...dn, 4); } else { shelter.quad("roof", ...up, 4); shelter.quad("soffit", dn[3], dn[2], dn[1], dn[0], 4); }
+      const a = sg * -Math.atan2(rise, w - 0.12), zc = (zi + zo) / 2, yc = yv + rise / 2 + t, len = Math.hypot(rise, w - 0.12);
+      for (let i = 1; i < 16; i++) { const x = -L / 2 + i * L / 16; K.ibox(shelter, "roof", x - 0.015, x + 0.015, yc - 0.03, yc + 0.045, zc - len / 2, zc + len / 2, [a, 0, 0]); }
+      K.ibox(shelter, "white", -L / 2 - 0.05, L / 2 + 0.05, yo - 0.04, yo + t + 0.04, zo - sg * 0.02, zo + sg * 0.06);
+      for (let i = 0; i < n; i++) { const x = -L / 2 + 1.1 + i * (L - 2.2) / (n - 1); K.strut(shelter, "steel", [x, yv - 0.1, 0], [x, yo - 0.08, sg * (w - 0.15)], 0.14, 0.09); } }
+    K.ibox(shelter, "steel", -L / 2, L / 2, yv - 0.14, yv + 0.05, -0.16, 0.16);
+    for (let i = 0; i < n; i++) { const x = -L / 2 + 1.1 + i * (L - 2.2) / (n - 1); for (const d of [-0.12, 0.12]) K.ibox(shelter, "steel", x + d - 0.05, x + d + 0.05, -0.02, yv - 0.1, -0.08, 0.08); K.ibox(shelter, "steel", x - 0.26, x + 0.26, -0.02, 0.04, -0.2, 0.2); }
+  }
+  const shelter0 = shelter.done();
+  for (const X of [-44, -58]) { put(shelter0.clone(), X, PY, -30.4); put(K.bench({ length: 2.4 }), X, PY, -29.6); }   // on the bus road's straight leg (VIS01)
+  for (const u of [uAtX(-60), U_ROW - 24, U_ROW - 10]) { const [X, Z] = roadPt(u, RHW + 0.7); put(K.lightPole({ height: 7 }), X, PY, Z, -Math.PI / 2 + roadDir(u)); }
   { const [X, Z] = roadPt(U_ROW - 9, RHW + 3); put(K.pylon({ name: "Michigan Ave" }), X, 0, Z); }   // v4: at the plaza's corner (it stood in Michigan Ave)
   // the "Roseland" sign in the planting southeast of the entrance, facing southeast (VIS03; VIS02 shows it by the pier)
-  box("stone", 24.3, 24.7, 0, 1.3, 3.2, 6.8);   // v7: by the pier south-east of the doors (the stair now crosses its old place)
-  const rs = plane("roseland", 3.4, 1.2); rs.position.set(24.72, 0.7, 5); rs.rotation.y = Math.PI / 2;
+  box("stone", 24.3, 24.7, 0, 1.36, 3.2, 6.8); box("bed", 23.4, 26.0, 0, 0.115, 2.4, 7.6); { const pb = K.builder("sign bed"); K.plantBed(pb, 24.95, 25.85, 2.6, 7.4, 0.1, 17, 3, 0.36); K.plantBed(pb, 23.5, 24.1, 2.6, 7.4, 0.1, 18, 3, 0.8); S.add(pb.done()); }   // low in front, so the sign reads   // v7: by the pier south-east of the doors (the stair now crosses its old place)
+  const rs = plane("roseland", 3.4, 1.2); rs.position.set(24.725, 0.74, 5); rs.rotation.y = Math.PI / 2;
 
   // ======== trees, people, buses and a train (kit) ========
   const T = [];
@@ -411,18 +466,18 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE }) {
     T.push({ x: X, z: Z, height: 10, crown: 3.4 });
   const TT = T.map((t, i) => ({ ...t, seed: i + 3, detail: 1 })).filter((t) => roadDist(t.x, t.z) > RHW + 2.5);   // v4: none on the bus road or its sidewalk
   // tree grates for the trees on paving (2026-11-28: no tree stands on bare paving; v4: and on the west plaza)
-  { const gg = new THREE.BoxGeometry(1.5, 0.065, 1.5), gm = new THREE.MeshStandardMaterial({ color: 0x3b3b3a, roughness: 0.9 }); gm.name = "treeGrate";
-    for (const t of TT) if ((t.z > -18 && t.z < 12 && t.x > mX(MROW, t.z) && t.x < 86) || inside(PLAZA_W, t.x, t.z)) put(new THREE.Mesh(gg, gm), t.x, 0.0325, t.z); }
+  { const gg = new THREE.BoxGeometry(1.5, 0.1, 1.5), gm = K.M.darkSteel;
+    for (const t of TT) if ((t.z > -18 && t.z < 12 && t.x > mX(MROW, t.z) && t.x < 86) || inside(PLAZA_W, t.x, t.z)) put(new THREE.Mesh(gg, gm), t.x, 0.05, t.z); }
   put(K.trees(TT), 0, 0, 0);   // detail 1: a lighter glTF
-  put(K.crowd({ n: 36, width: 60, depth: 12, seed: 4, walkers: 0.6 }), -22, 0, -22);
-  put(K.crowd({ n: 8, width: 18, depth: 6, seed: 8, walkers: 0.6 }), 60, 0, -14);
-  put(K.crowd({ n: 6, width: 7, depth: 3, seed: 9, walkers: 0.6 }), BW[0] + 5.5 * DM[0] + 3.2 * NM[0], 0, BW[1] + 5.5 * DM[1] + 3.2 * NM[1], Math.atan2(NM[0], NM[1]));   // v7: at the doors
-  put(K.crowd({ n: 12, width: 90, depth: 1.6, seed: 5 }), -8, PLAT, -EDGE - 2.4);
-  put(K.crowd({ n: 6, width: 70, depth: 1.6, seed: 6 }), -8, PLAT, EDGE + 2.4);
+  put(K.crowd({ n: 26, width: 60, depth: 12, seed: 4, walkers: 0.6 }), -22, PY, -22);
+  put(K.crowd({ n: 8, width: 18, depth: 6, seed: 8, walkers: 0.6 }), 60, PY, -14);
+  put(K.crowd({ n: 6, width: 7, depth: 3, seed: 9, walkers: 0.6 }), BW[0] + 5.5 * DM[0] + 3.2 * NM[0], 0.095, BW[1] + 5.5 * DM[1] + 3.2 * NM[1], Math.atan2(NM[0], NM[1]));   // v7: at the doors
+  put(K.crowd({ n: 9, width: 90, depth: 1.6, seed: 5 }), -8, PLAT + 0.01, -EDGE - 2.4);
+  put(K.crowd({ n: 6, width: 70, depth: 1.6, seed: 6 }), -8, PLAT + 0.01, EDGE + 2.4);
   // v4: the bus road is one-way toward Michigan Avenue, so both buses face that way: one at the shelters, one on the leg
   put(K.bus({ route: "119", dest: "119 Michigan", number: "1844" }), -51, 0, RZ + 1.2, 0);
   { const u = U_END - 20, [X, Z] = road(u); put(K.bus({ route: "115", dest: "115 Pullman", number: "1902" }), X, 0, Z, roadDir(u)); }
-  put(K.train({ cars: 8, number: 7101, dest: "130th" }), (P0 + P1) / 2, TOR, TC);
+  if (train) put((makeTrain || K.train)({ cars: 8, number: 7101, dest: "130th" }), (P0 + P1) / 2, TOR, TC);
 
   // merge the station's meshes by material (fewer draw calls, a smaller glTF), then turn it into place
   const baked = K.bake(S, "rle-michigan-station");

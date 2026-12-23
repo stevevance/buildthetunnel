@@ -84,8 +84,20 @@
 // lakefront). Pass { origin: RLE_130TH_CENTRE } to put the frame's origin (version 3's island centre line at 293+40; since
 // version 4 the running tracks' centre line is at s = -3.375 and the stub end at t = -103.8) at (0, 0, 0), on the ground. (Version 1 put that point at OpenStreetMap's bumpers, 24 m further south-south-east.) It needs a
 // browser (or another DOM with <canvas>): the textures are painted on canvas, here and in the kit. Nothing random.
+//
+// Version 8 (December 22, 2026): the finish 103rd and 111th Streets got (the kit's finish "fine"), for what this ground-level
+// station has. The walls are fine brick (dark, and red round the entrance); the entrance's glass is a real recessed front on
+// each side of its corner, on lit lobbies, between red piers (VIS02, VIS03); the stationhouse has windows with frames and
+// glass; the screen over the west wall is see-through perforated red panels in frames; the platforms have picket railings,
+// blue-and-white edges and white canopies with standing seams; the plaza (VIS02) has gravel tree pits, grey discs and a winding
+// band in its paving, planted beds of grasses, warm brick terraces; leafy trees, softer asphalt, cars with cabins and wheels.
+// Errors put right: the terraces hid the lower half of the white panel (steps 0.3 m, not 0.45); the overpass's side slopes faced inward and didn't show, and its ends stood open (now solid fill
+// with wing walls); round seats, crossovers, stall paint and paving shared planes and flickered; the floating pieces. New option:
+// parkingLot: false leaves out the park-and-ride (the Development Map draws no parking lots).
+// 202,870 triangles, 55 materials.
 import { rleKit } from "../rle-kit/rle-kit.js";
 
+export const RLE_130TH_BBOX = [-87.59712, 41.65528, -87.59262, 41.66034];   // [west, south, east, north], round everything drawn
 export const RLE_130TH_CENTRE = [-87.593221, 41.656015];         // the frame's origin: v3's island centre line at 293+40
 const FILM_ORIGIN = [-87.620063, 41.863968];
 
@@ -146,9 +158,17 @@ export function rle130thSite(origin = FILM_ORIGIN) {
   ];
 }
 
-export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
+// the station's buildings, for the Development Map's `replaces`, as closed rings of local meters: the entrance block, the
+// stationhouse's two parts, and the closed section over the platforms' south end
+export function rle130thBuildingFootprints(origin = RLE_130TH_CENTRE) {
+  const [cx, cz] = local(origin)(...RLE_130TH_CENTRE), t1 = EN_T0 + 18, e = WALL_S + 0.2;
+  return [[-26, e, EN_T0, t1], [-25, e, t1, -43], [-22, e, -43, -12], [WALL_S - 0.45, PLAT.eE + PLAT.w + 0.3, SHED_T, EN_T0]]
+    .map(([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d], [a, c]].flatMap(([s, t]) => [cx + s * EX[0] + t * AX[0], cz + s * EX[1] + t * AX[1]]));
+}
+
+export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }) {
   const [cx, cz] = local(origin)(...RLE_130TH_CENTRE);
-  const K = rleKit({ THREE });
+  const K = rleKit({ THREE, finish: "fine" });
   const g = new THREE.Group();
   g.name = "rle-130th";
   g.position.set(cx, 0, cz);
@@ -165,6 +185,10 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
     o.position.set(-t, y, s); o.rotation.y = Math.atan2(-dir[0], -dir[1]); into.add(o); return o;
   };
 
+  // the kit's boxes, instanced, given in this frame: s0..s1, y0..y1, t0..t1 (the kit's x is -t, its z is s)
+  const kb = K.builder("fittings"), ib = (k, s0, s1, y0, y1, t0, t1) => K.ibox(kb, k, -t1, -t0, y0, y1, s0, s1);
+  const beds = K.builder("beds"), plants = (s0, s1, t0, t1, y, seed, n = 1.6, size = 1) => K.plantBed(beds, -t1, -t0, s0, s1, y, seed, n, size);
+
   // ======== textures, painted in code ========
   const canvas = (w, h) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; return [cv, cv.getContext("2d")]; };
   const texOf = (cv, repeat = true) => {
@@ -174,20 +198,6 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
     return t;
   };
   const hash = K.hash;
-  const brick = (base, mortar) => {                              // 2 m wide, 1 m tall: 13 courses
-    const [cv, c] = canvas(256, 128);
-    c.fillStyle = base; c.fillRect(0, 0, 256, 128);
-    for (let r = 0; r < 13; r++) {
-      const y = r * 128 / 13;
-      for (let b = -1; b < 5; b++) {
-        const x = b * 77 + (r % 2) * 38;
-        c.fillStyle = `rgba(0,0,0,${0.05 + 0.1 * hash(r * 7 + b)})`; c.fillRect(x, y, 77, 128 / 13);
-      }
-      c.fillStyle = mortar; c.fillRect(0, y, 256, 1.4);
-      for (let b = 0; b < 5; b++) c.fillRect(b * 77 + (r % 2) * 38, y, 1.4, 128 / 13);
-    }
-    return texOf(cv);
-  };
   const grid = (base, line, n, noise) => {                       // pavers, concrete, asphalt: n x n cells a repeat
     const [cv, c] = canvas(256, 256);
     c.fillStyle = base; c.fillRect(0, 0, 256, 256);
@@ -196,30 +206,6 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
     for (let i = 0; i <= n; i++) { const p = i * 256 / n; c.beginPath(); c.moveTo(p, 0); c.lineTo(p, 256); c.moveTo(0, p); c.lineTo(256, p); c.stroke(); }
     return texOf(cv);
   };
-  const redScreenTex = (() => {                                  // the red glass screen: 1.5 m bays, a band at mid height
-    const [cv, c] = canvas(128, 128);
-    c.fillStyle = "#d8342a"; c.fillRect(0, 0, 128, 128);
-    c.fillStyle = "#ea5a48"; c.fillRect(6, 6, 116, 50);
-    c.fillStyle = "#9a1d16"; c.fillRect(0, 0, 6, 128); c.fillRect(0, 60, 128, 6); c.fillRect(0, 0, 128, 4); c.fillRect(0, 124, 128, 4);
-    return texOf(cv);
-  })();
-  const windowTex = (() => {                                     // a punched window, 6 m bays
-    const [cv, c] = canvas(256, 128);
-    c.fillStyle = "#3a393c"; c.fillRect(0, 0, 256, 128);
-    c.fillStyle = "#dcdcd8"; c.fillRect(78, 30, 100, 64);
-    c.fillStyle = "#4b5d6c"; c.fillRect(82, 34, 92, 56);
-    c.fillStyle = "#8ea3b3"; c.fillRect(82, 34, 92, 14);
-    c.fillStyle = "#dcdcd8"; c.fillRect(126, 34, 4, 56);
-    return texOf(cv);
-  })();
-  const storefrontTex = (() => {                                 // the entrance's glass between red brick piers, 2.4 m bays
-    const [cv, c] = canvas(256, 128);
-    c.fillStyle = "#c22a26"; c.fillRect(0, 0, 256, 128);
-    c.fillStyle = "#33424e"; c.fillRect(40, 0, 176, 128);
-    c.fillStyle = "#6f8797"; c.fillRect(40, 0, 176, 36);
-    c.fillStyle = "#1f2226"; c.fillRect(40, 38, 176, 4); c.fillRect(126, 0, 4, 128);
-    return texOf(cv);
-  })();
   const roundel = (c, x, y, r) => {
     c.fillStyle = "#ffffff"; c.beginPath(); c.arc(x, y, r, 0, 7); c.fill();
     c.fillStyle = "#c60c30"; c.beginPath(); c.arc(x, y, r * 0.86, 0, 7); c.fill();
@@ -228,7 +214,7 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   };
   const signTex = (() => {                                       // on the red brick: "130th Station" and the roundel, 9 m x 1.8 m
     const [cv, c] = canvas(1024, 205);
-    c.fillStyle = "#c22a26"; c.fillRect(0, 0, 1024, 205);
+    c.clearRect(0, 0, 1024, 205);                                // (v8: on the brick itself)
     c.fillStyle = "#ffffff"; c.font = "500 70px Helvetica, Arial, sans-serif"; c.textAlign = "right"; c.textBaseline = "middle";
     c.fillText("130th Station", 820, 106);
     roundel(c, 920, 102, 80);
@@ -241,42 +227,30 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
     c.fillText("ALTGELD GARDENS", 512, 84);
     return texOf(cv, false);
   })();
-  const stallTex = (() => {                                      // a parking row: white stripes every 2.7 m on asphalt
-    const [cv, c] = canvas(128, 128);
-    c.fillStyle = "#4f5055"; c.fillRect(0, 0, 128, 128);
-    c.fillStyle = "#e8e8e4"; c.fillRect(0, 0, 4, 128);
+  const grassTex = (() => {                                      // mown lawn, 8 m
+    const [cv, c] = canvas(256, 256); c.fillStyle = "#829e54"; c.fillRect(0, 0, 256, 256);
+    for (let i = 0; i < 5000; i++) { c.fillStyle = hash(i) > 0.5 ? "rgba(45,75,25,0.16)" : "rgba(180,195,105,0.14)"; c.fillRect(hash(i + 7) * 256, hash(i + 13) * 256, 2, 3); }
     return texOf(cv);
   })();
-
+  const gravelTex = (() => { const [cv, c] = canvas(128, 128); c.fillStyle = "#a9a7a2"; c.fillRect(0, 0, 128, 128);
+    for (let i = 0; i < 2600; i++) { c.fillStyle = ["rgba(60,58,55,0.35)", "rgba(255,255,255,0.35)", "rgba(120,115,108,0.4)"][Math.floor(hash(i * 1.7) * 3)]; c.fillRect(hash(i + 3) * 128, hash(i + 11) * 128, 2.5, 2.5); } return texOf(cv); })();
   const M = {};
   const mat = (k, o, map, scale) => { M[k] = { m: new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...o, map: map || null }), scale: scale || null }; };
-  mat("brickDark", {}, brick("#45444a", "#5c5b61"), [2, 1]);
-  mat("brickRed", {}, brick("#c42c27", "#a8231f"), [2, 1]);
-  mat("coping", { color: 0xe9e9e6 });
-  mat("roof", { color: 0xe4e4e1 });
-  mat("pavers", {}, grid("#cfcdc7", "#bab8b2", 6, 1), [3.6, 3.6]);
-  mat("paversWarm", {}, grid("#c9a58c", "#b08c74", 8, 1), [2.4, 2.4]);
-  mat("concrete", {}, grid("#c4c2bb", "#adaba4", 2, 1), [3, 3]);
-  mat("asphalt", {}, grid("#55565b", "#55565b", 1, 2), [6, 6]);
-  mat("stalls", {}, stallTex, [2.7, 5.5]);
-  mat("grass", { color: 0x86a457 });
-  mat("fill", { color: 0x8f9c64 });                              // the grassed slopes of the track fill
+  // the kit's materials where it has the look; [the kit's, metres a repeat]
+  const use = (k, m, t = 1) => { M[k] = { m, scale: [t, t] }; };
+  use("brickDark", K.brick("#61585c"), 2); use("brickRed", K.brick("#b22c2b"), 2); use("brickWarm", K.brick("#ad6a54"), 2);
+  use("coping", K.M.white); use("white", K.M.white); use("steel", K.M.darkSteel); use("concrete", K.M.formed, 3); use("walk", K.M.walk, 6);
+  use("asphalt", K.M.asphalt, 8); use("bridge", K.M.formed, 3); use("glass", K.M.windscreen); use("disc", K.M.under); use("bed", K.M.bed, 3);
+  mat("roof", { color: 0xe8e8e5, roughness: 0.75 });
+  mat("pavers", {}, grid("#c4c3be", "#adaca7", 6, 2), [3.6, 3.6]);
+  mat("paversWarm", {}, grid("#cbab92", "#b39078", 8, 2), [2.4, 2.4]);
+  mat("grass", {}, grassTex, [8, 8]);
+  mat("fill", { color: 0xe6e2c4 }, M.grass.m.map, [8, 8]);                              // the grassed slopes of the track fill
   mat("subgrade", { color: 0x7d776d });
-  mat("steel", { color: 0x2b2c30, metalness: 0.4, roughness: 0.5 });
-  mat("white", { color: 0xf3f3f0 });
-  mat("redScreen", { transparent: true, opacity: 0.88, roughness: 0.35 }, redScreenTex, [1.5, 2.4]);
-  mat("glass", { color: 0x9fb4c0, transparent: true, opacity: 0.4, roughness: 0.1 });
-  mat("windows", {}, windowTex, [6, 6]);
-  mat("storefront", { roughness: 0.4 }, storefrontTex, [2.4, 4.2]);
-  mat("sign", { roughness: 0.6 }, signTex);
+  mat("sign", { roughness: 0.6, transparent: true, alphaTest: 0.4 }, signTex);
   mat("mural", {}, muralTex);
-  mat("bridge", { color: 0xb9b6ae });
-  mat("car", { color: 0x9aa1a8, metalness: 0.3, roughness: 0.4 });
-  mat("car2", { color: 0x3e4653, metalness: 0.3, roughness: 0.4 });
-  mat("car3", { color: 0xa83a32, metalness: 0.3, roughness: 0.4 });
-  mat("car4", { color: 0xeeeeea, metalness: 0.3, roughness: 0.4 });
-  mat("carGlass", { color: 0x2a3036, roughness: 0.2 });
-  mat("gravel", { color: 0x9c9890 });
+  mat("gravel", {}, gravelTex, [1.5, 1.5]);
+  mat("yellow", { color: 0xd9ab2c });
 
   // ======== geometry of our own, collected a material at a time in the frame's coordinates (s, y, t) ========
   const B = {};
@@ -295,7 +269,7 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
     const R = (v) => [v[0] * cs + v[2] * sn, v[1], -v[0] * sn + v[2] * cs];
     const hx = ws / 2, hz = wt / 2;
     const uv = (w, hh) => whole ? [[0, 0], [1, 0], [1, 1], [0, 1]] : [[0, 0], [w / sc[0], 0], [w / sc[0], hh / sc[1]], [0, hh / sc[1]]];
-    const F = o.faces || "nsewtb";
+    const F = o.faces || (y <= 0.001 ? "nsewt" : "nsewtb");      // (v8: no underside on the ground)
     if (F.includes("e")) face(k, P(hx, 0, hz), P(hx, 0, -hz), P(hx, h, -hz), P(hx, h, hz), R([1, 0, 0]), uv(wt, h));
     if (F.includes("w")) face(k, P(-hx, 0, -hz), P(-hx, 0, hz), P(-hx, h, hz), P(-hx, h, -hz), R([-1, 0, 0]), uv(wt, h));
     if (F.includes("s")) face(k, P(-hx, 0, hz), P(hx, 0, hz), P(hx, h, hz), P(-hx, h, hz), R([0, 0, 1]), uv(ws, h));
@@ -343,24 +317,28 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   // ======== the track fill: a low embankment, its top 0.5 m under the rails, 2:1 grassed slopes ========
   {
     const tEnd = EN_T0 + 1, n = 60;                               // to the entrance block (v4: no tail tracks beyond)
-    for (let i = 0; i < n; i++) {
-      const ta = NORTH + (tEnd - NORTH) * i / n, tb = NORTH + (tEnd - NORTH) * (i + 1) / n;
-      const sec = (t) => { const w0 = S_YL - 3.0, w1 = PLAT.eE + PLAT.w + 1.0, h = torY(t) - 0.5; return [[w0 - 2 * h, 0], [w0, h], [w1, h], [w1 + 2 * h, 0]]; };
+    // (v8: from the platforms' north end on, the station's west wall holds the fill in; its slope ran on through the wall and
+    // over the terraces and the entrance's corner)
+    const ts = Array.from({ length: n + 1 }, (_, i) => NORTH + (tEnd - NORTH) * i / n), cutT = PLAT.t0 + 0.02; ts.push(cutT); ts.sort((a, b) => a - b);
+    { const h = torY(cutT) - 0.5, w0 = S_YL - 3.0; face("fill", [w0 - 2 * h, 0, cutT], [w0, 0, cutT], [w0, h, cutT], [w0, h, cutT], [0, 0, 1], [[0, 0], [0.5, 0], [0.5, 0.2], [0.5, 0.2]]); }
+    for (let i = 0; i <= n; i++) {
+      const ta = ts[i], tb = ts[i + 1], held = ta >= cutT - 0.001;
+      const sec = (t) => { const w0 = held ? WALL_S - 0.1 : S_YL - 3.0, w1 = PLAT.eE + PLAT.w + 1.0, h = torY(t) - 0.5; return [[held ? w0 - 0.01 : w0 - 2 * h, 0], [w0, h], [w1, h], [w1 + 2 * h, 0]]; };
       const A = sec(ta), Bq = sec(tb);
       for (let j = 0; j < 3; j++) {
         const k = j === 1 ? "subgrade" : "fill";
         const a = [A[j][0], A[j][1], ta], b = [A[j + 1][0], A[j + 1][1], ta], c = [Bq[j + 1][0], Bq[j + 1][1], tb], d = [Bq[j][0], Bq[j][1], tb];
         const nn = [-(A[j + 1][1] - A[j][1]), A[j + 1][0] - A[j][0], 0], l = Math.hypot(nn[0], nn[1]);
-        face(k, a, d, c, b, [nn[0] / l, nn[1] / l, 0], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+        face(k, a, d, c, b, [nn[0] / l, nn[1] / l, 0], [[0, 0], [1.06, 0], [1.06, 0.35], [0, 0.35]]);
       }
-      if (i === n - 1) { const q = Bq; face("fill", [q[0][0], 0, tb], [q[3][0], 0, tb], [q[2][0], q[2][1], tb], [q[1][0], q[1][1], tb], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]]); }
+      if (i === n) { const q = Bq; face("fill", [q[0][0], 0, tb], [q[3][0], 0, tb], [q[2][0], q[2][1], tb], [q[1][0], q[1][1], tb], [0, 0, 1], [[0, 0], [1, 0], [1, 1], [0, 1]]); }
     }
   }
 
   // ======== the tracks: the kit's ballasted track, chained in short straight pieces along each centre line ========
   // A piece's rails sit at the profile's height at its middle; the line itself is straight here (OpenStreetMap's ways bend
   // less than 0.3 m over the model's 500 m), so only Track 2's swing and the crossovers need the short pieces.
-  const trackPath = (path, side, step) => {                      // path: [[s, t], ...]; side: the third rail "inside"/"outside"/"none"
+  const trackPath = (path, side, step, dy = 0) => {                      // path: [[s, t], ...]; side: the third rail "inside"/"outside"/"none"
     for (let i = 0; i + 1 < path.length; i++) {
       const [sa, ta] = path[i], [sb, tb] = path[i + 1];
       const L = Math.hypot(sb - sa, tb - ta), n = Math.max(1, Math.ceil(L / step));
@@ -368,7 +346,7 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
         const s0 = sa + (sb - sa) * j / n, t0 = ta + (tb - ta) * j / n, s1 = sa + (sb - sa) * (j + 1) / n, t1 = ta + (tb - ta) * (j + 1) / n;
         const l = Math.hypot(s1 - s0, t1 - t0), tm = (t0 + t1) / 2;
         const p = K.ballastedTrack({ length: l + 0.02, tracks: [0], railTop: 0.5, thirdRail: side });
-        put(p, (s0 + s1) / 2, torY(tm) - 0.5, tm, [s0 - s1, t0 - t1]);
+        put(p, (s0 + s1) / 2, torY(tm) - 0.5 + dy, tm, [s0 - s1, t0 - t1]);
       }
     }
   };
@@ -377,11 +355,11 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   trackPath([[S_T2N, NORTH], [S_T2N, T_RAIL]], "outside", 40);                    // Track 2, the same
   // crossovers: a double crossover between Tracks 1 and 2 (279+00 to 280+80), and Track 1 to the yard lead (282+60 to 284+00)
   const XA = [T_OF(27900), T_OF(28080)], XB = [T_OF(28260), T_OF(28400)];
-  trackPath([[S_T1, XA[0]], [S_T2N, XA[1]]], "none", 60);
-  trackPath([[S_T2N, XA[0]], [S_T1, XA[1]]], "none", 60);
-  trackPath([[S_T1, XB[0]], [S_YL, XB[1]]], "none", 60);
+  trackPath([[S_T1, XA[0]], [S_T2N, XA[1]]], "none", 60, -0.004);   // (v8: 4 and 8 mm lower, so rails that cross don't share a plane)
+  trackPath([[S_T2N, XA[0]], [S_T1, XA[1]]], "none", 60, -0.008);
+  trackPath([[S_T1, XB[0]], [S_YL, XB[1]]], "none", 60, -0.004);
   // bumpers at the ends: their heads face north, their frames run back to the end of the rails
-  for (const [s, t] of [[S_T1, T_RAIL], [S_T2N, T_RAIL], [S_YL, YL_END]]) put(K.bumper({ tor: 0.5 }), s, torY(t) - 0.5, t - 2.6, [0, 1]);
+  for (const [s, t] of [[S_T1, T_RAIL], [S_T2N, T_RAIL], [S_YL, YL_END]]) put(K.bumper({ tor: 0.5 }), s, torY(t) - 0.478, t - 2.6, [0, 1]);
 
   // ======== the side platforms (kit), their canopies (kit), the stub-end concourse and the closed section ========
   // v4: two side platforms outside Tracks 1 and 2, the west one backing onto the station's west wall, the east one onto the
@@ -390,7 +368,7 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   const pmid = (PLAT.t0 + PLAT.t1) / 2, plen = PLAT.t1 - PLAT.t0;
   const yN = torY(PLAT.t0), yS = torY(PLAT.t1), ymid = (yN + yS) / 2, grade = Math.atan2(yS - yN, plen);
   const platTop = (t) => yN + (yS - yN) * (t - PLAT.t0) / plen + PLAT.h;  // the walking surface at t
-  const whiteRoof = new THREE.MeshStandardMaterial({ color: 0xe8e8e5, roughness: 0.7 });   // the renderings' roofs are white
+  const whiteRoof = M.roof.m;   // the renderings' roofs are white
   const tc0 = P3_T0 + 4, tc1 = SHED_T;                            // the open canopies: over version 3's stretch; the north 30 m open
   for (const [se, dir, rz] of [[PLAT.eW, [0, 1], grade], [PLAT.eE, [0, -1], -grade]]) {   // west (facing -s), east (+s)
     const p = K.platform({ kind: "side", length: plen, width: PLAT.w, tor: 0.5, height: PLAT.h, base: -(ymid - 0.5), name: "130th",
@@ -403,42 +381,57 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   }
   const BACK_E = PLAT.eE + PLAT.w, BACK_W = PLAT.eW - PLAT.w;     // the platforms' back edges (s)
   // railings: the east platform's back edge under the open sky and canopy (glass in steel), both platforms' north ends
-  span("glass", BACK_E - 0.06, BACK_E, platTop(PLAT.t0), platTop(SHED_T) + 1.1, PLAT.t0, SHED_T);
-  span("steel", BACK_E - 0.08, BACK_E + 0.02, platTop(SHED_T) + 1.1, platTop(SHED_T) + 1.16, PLAT.t0, SHED_T);
-  for (const [a, b] of [[BACK_W, PLAT.eW], [PLAT.eE, BACK_E]]) span("steel", a, b, platTop(PLAT.t0) + 1.05, platTop(PLAT.t0) + 1.11, PLAT.t0, PLAT.t0 + 0.06);
+  // (v8: the kit's white picket railing)
+  { const at = (s, t) => [-t, platTop(t), s];
+    K.picketRail(kb, at(BACK_E - 0.06, PLAT.t0 + 0.06), at(BACK_E - 0.06, SHED_T));
+    for (const [a, b] of [[BACK_W + 0.1, PLAT.eW - 0.1], [PLAT.eE + 0.1, BACK_E - 0.1]]) K.picketRail(kb, at(a, PLAT.t0 + 0.06), at(b, PLAT.t0 + 0.06)); }
   // the strip between the west platform's back and the wall, just under the platform's surface
-  span("concrete", WALL_S, BACK_W, 0, Math.min(platTop(PLAT.t0), platTop(PLAT.t1)) - 0.03, PLAT.t0, PLAT.t1);
+  span("concrete", WALL_S - 0.05, BACK_W, 0, Math.min(platTop(PLAT.t0), platTop(PLAT.t1)) - 0.03, PLAT.t0 + 0.05, PLAT.t1);
   // the concourse across the track ends, at platform level, its north face over the rail ends (a glass guard along it)
   const yC = platTop(PLAT.t1);
   span("concrete", BACK_W, BACK_E, 0, yC, PLAT.t1, EN_T0);
   span("glass", PLAT.eW, PLAT.eE, yC, yC + 1.1, PLAT.t1, PLAT.t1 + 0.06);
+  for (let k = 0; k <= 4; k++) { const s = PLAT.eW + 0.05 + k * (PLAT.eE - PLAT.eW - 0.1) / 4; ib("darkSteel", s - 0.03, s + 0.03, yC - 0.05, yC + 1.1, PLAT.t1 - 0.02, PLAT.t1 + 0.08); }
   span("steel", PLAT.eW, PLAT.eE, yC + 1.1, yC + 1.16, PLAT.t1 - 0.01, PLAT.t1 + 0.07);
   const shedY = platTop(SHED_T) + 3.0;                            // the closed section's roof (underside), level with the canopies
   span("roof", WALL_S - 0.3, BACK_E + 0.4, shedY, shedY + 0.45, SHED_T, EN_T0);
-  span("white", WALL_S - 0.4, BACK_E + 0.5, shedY + 0.2, shedY + 0.7, SHED_T, SHED_T + 0.3);
+  span("white", WALL_S - 0.42, BACK_E + 0.52, shedY + 0.2, shedY + 0.72, SHED_T - 0.05, SHED_T + 0.3);
+  for (let t = SHED_T + 0.9; t < EN_T0 - 0.2; t += 0.62) ib(M.roof.m, WALL_S + 0.12, BACK_E + 0.28, shedY + 0.43, shedY + 0.52, t - 0.015, t + 0.015);   // standing seams
   span("white", BACK_E + 0.3, BACK_E + 0.5, shedY - 0.2, shedY + 0.7, SHED_T, EN_T0);
   span("brickRed", WALL_S - 0.45, WALL_S + 0.1, shedY + 0.2, shedY + 0.75, SHED_T, EN_T0);   // the red parapet over the screen
-  for (let t = SHED_T + 4; t < PLAT.t1; t += 9) box("white", BACK_E - 0.3, platTop(t), t, 0.35, shedY - platTop(t), 0.35);   // columns on the east platform
+  for (let t = SHED_T + 4; t < PLAT.t1; t += 9) box("white", BACK_E - 0.3, platTop(t), t, 0.35, shedY - platTop(t) + 0.05, 0.35);   // columns on the east platform
   span("brickDark", BACK_E, BACK_E + 0.3, 0, platTop(SHED_T) + 1.1, SHED_T, EN_T0);          // the closed section's east wall
-  span("glass", BACK_E + 0.25, BACK_E + 0.3, platTop(SHED_T) + 1.1, shedY, SHED_T, EN_T0);    // and its glass above
+  for (let t = SHED_T; t <= EN_T0; t += 2.25) ib("darkSteel", BACK_E + 0.2, BACK_E + 0.34, platTop(SHED_T) + 1.05, shedY + 0.02, Math.min(t, EN_T0 - 0.05) - 0.035, Math.min(t, EN_T0 - 0.05) + 0.035);
+  span("glass", BACK_E + 0.25, BACK_E + 0.28, platTop(SHED_T) + 1.1, shedY, SHED_T, EN_T0);    // and its glass above
 
   // ======== the west wall: dark brick to above the platform, the red screen over it to the roofs ========
   const WALL_H = 3.4;
   span("brickDark", WALL_S - 0.45, WALL_S, 0, WALL_H, PLAT.t0, EN_T0);
-  span("coping", WALL_S - 0.5, WALL_S + 0.05, WALL_H, WALL_H + 0.12, PLAT.t0, SHED_T);
-  span("redScreen", WALL_S - 0.3, WALL_S - 0.15, WALL_H, shedY + 0.2, SHED_T, EN_T0);
-  for (let t = SHED_T; t <= EN_T0; t += 4.5) box("steel", WALL_S - 0.22, WALL_H, t, 0.12, shedY - WALL_H, 0.12);
-  span("glass", WALL_S - 0.3, WALL_S - 0.2, WALL_H, platTop(PLAT.t0) + 2.6, PLAT.t0, SHED_T);     // a glass screen above the wall
+  span("coping", WALL_S - 0.5, WALL_S + 0.05, WALL_H, WALL_H + 0.12, PLAT.t0, EN_T0);
+  span("concrete", WALL_S - 0.5, WALL_S - 0.4, 0, 0.3, PLAT.t0, EN_T0);                       // its base course
+  // v8: perforated panels, see-through, in frames 1.5 m apart, heavier every third, a rail at mid height (VIS03)
+  { const y0 = WALL_H + 0.12, y1 = shedY + 0.2, sc = WALL_S - 0.38, n = Math.round((EN_T0 - SHED_T) / 1.5), st = (EN_T0 - SHED_T) / n, u = (EN_T0 - SHED_T) / 0.45, v = (y1 - y0) / 0.45;
+    kb.quad("redMesh", [-SHED_T, y0, sc], [-EN_T0, y0, sc], [-EN_T0, y1, sc], [-SHED_T, y1, sc], 1, [[0, 0], [u, 0], [u, v], [0, v]]);
+    for (let i = 0; i <= n; i++) { const t = Math.max(SHED_T + 0.05, Math.min(EN_T0 - 0.05, SHED_T + i * st)), w = i % 3 ? 0.03 : 0.055; ib("redSolid", sc - 0.05, sc + 0.06, y0 - 0.02, y1 + 0.02, t - w, t + w); if (i % 3 === 0) ib("darkSteel", sc + 0.06, sc + 0.2, y0 - 0.02, y1 + 0.02, t - 0.06, t + 0.06); }
+    for (const y of [y0, (y0 + y1) / 2, y1 - 0.1]) ib("redSolid", sc - 0.03, sc + 0.04, y, y + 0.08, SHED_T, EN_T0); }
+  for (let t = PLAT.t0; t <= SHED_T; t += 3) ib("steel", WALL_S - 0.3, WALL_S - 0.18, WALL_H + 0.1, platTop(PLAT.t0) + 2.66, t - 0.035 + 0.04, t + 0.035 + 0.04);
+  ib("steel", WALL_S - 0.31, WALL_S - 0.17, platTop(PLAT.t0) + 2.6, platTop(PLAT.t0) + 2.68, PLAT.t0, SHED_T);
+  span("glass", WALL_S - 0.26, WALL_S - 0.23, WALL_H + 0.1, platTop(PLAT.t0) + 2.6, PLAT.t0, SHED_T);     // a glass screen above the wall
   panel("mural", "w", WALL_S - 0.45, 2.0, EN_T0 - 14, 17, 2.6);
 
   // ======== the entrance block and the stationhouse ========
   const EN = { s0: -26, s1: WALL_S + 0.2, t0: EN_T0, t1: EN_T0 + 18, h: 8.2 };
-  span("brickRed", EN.s0, EN.s1, 0, EN.h, EN.t0, EN.t1);
+  // v8: red brick with two openings, one each side of the plaza corner, each a recessed glass front onto its own lit lobby
+  const GH = 4.7, ENW = [EN.t0 + 4, EN.t0 + 17], ENN = [EN.s0 + 0.9, EN.s0 + 8.1];
+  span("brickRed", EN.s0, EN.s1, 0, EN.h, EN.t0, EN.t1, { faces: "es" });
+  for (const [a, b, y0, y1] of [[EN.t0, ENW[0], 0, EN.h], [ENW[1], EN.t1, 0, EN.h], [ENW[0], ENW[1], GH, EN.h]]) span("brickRed", EN.s0, EN.s1, y0, y1, a, b, { faces: "w" });
+  for (const [a, b, y0, y1] of [[EN.s0, ENN[0], 0, EN.h], [ENN[1], EN.s1, 0, EN.h], [ENN[0], ENN[1], GH, EN.h]]) span("brickRed", a, b, y0, y1, EN.t0, EN.t1, { faces: "n" });
+  put(K.glassFront({ width: 13, height: GH, brick: "#b22c2b", recess: 0.9, lobby: 6, canopy: false }), EN.s0, 0, (ENW[0] + ENW[1]) / 2, [0, 1]);
+  put(K.glassFront({ width: 7.2, height: GH, brick: "#b22c2b", recess: 0.7, lobby: 3.7, canopy: false }), (ENN[0] + ENN[1]) / 2, 0, EN.t0, [-1, 0]);
+  for (let i = 1; i < 5; i++) span("brickRed", EN.s0 + 0.02, EN.s0 + 0.8, 0.02, GH, ENW[0] + i * 2.6 - 0.4, ENW[0] + i * 2.6 + 0.4);   // the piers between its panes (VIS02)
   span("coping", EN.s0 - 0.1, EN.s1 + 0.1, EN.h, EN.h + 0.25, EN.t0 - 0.1, EN.t1 + 0.1);
-  span("roof", EN.s0 + 0.3, EN.s1 - 0.3, EN.h + 0.05, EN.h + 0.27, EN.t0 + 0.3, EN.t1 - 0.3, { faces: "t" });
-  panel("storefront", "w", EN.s0, 2.4, EN.t0 + 10.5, 13, 4.8);   // the glass front to the plaza, between red piers
-  panel("storefront", "n", EN.s0 + 4.5, 2.4, EN.t0, 7.2, 4.8);    // and round the corner, to the terraces
-  span("steel", EN.s0 - 2.2, EN.s0, 4.9, 5.25, EN.t0 - 2.2, EN.t0 + 17.5);     // the dark canopy over the doors
+  span("roof", EN.s0 + 0.3, EN.s1 - 0.3, EN.h + 0.05, EN.h + 0.29, EN.t0 + 0.3, EN.t1 - 0.3, { faces: "t" });
+  span("steel", EN.s0 - 2.2, EN.s0, 4.9, 5.25, EN.t0, EN.t0 + 17.5);     // the dark canopy over the doors
   span("steel", EN.s0 - 2.2, EN.s0 + 9, 4.9, 5.25, EN.t0 - 2.2, EN.t0);
   panel("sign", "w", EN.s0, 6.9, EN.t0 + 9, 8.5, 1.7);
   panel("sign", "n", EN.s0 + 6.5, 6.9, EN.t0, 8.5, 1.7);
@@ -447,37 +440,52 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   for (const p of SH) {
     span("brickDark", p.s0, WALL_S + 0.2, 0, SH_H, p.t0, p.t1);
     span("coping", p.s0 - 0.1, WALL_S + 0.3, SH_H, SH_H + 0.25, p.t0, p.t1 + 0.1);
-    span("roof", p.s0 + 0.2, WALL_S, SH_H + 0.05, SH_H + 0.27, p.t0, p.t1, { faces: "t" });
-    panel("windows", "w", p.s0, SH_H / 2, (p.t0 + p.t1) / 2 + 1, p.t1 - p.t0 - 6, SH_H);
+    span("roof", p.s0 + 0.2, WALL_S, SH_H + 0.05, SH_H + 0.29, p.t0, p.t1, { faces: "t" });
+    span("concrete", p.s0 - 0.05, p.s0 + 0.05, 0, 0.3, p.t0 + 0.05, p.t1 + 0.05);
+    // v8: windows in pairs with a plain bay between (VIS02), a light frame proud of the brick, glass, a mullion and a sill
+    const n = Math.floor((p.t1 - p.t0 - 3) / 2.6); for (let i = 0; i < n; i++) { if (i % 3 === 2) continue; const t = p.t0 + 2.4 + i * 2.6;
+      ib("steel", p.s0 - 0.05, p.s0 + 0.05, 1.05, 3.45, t - 0.8, t + 0.8); ib("busGlass", p.s0 - 0.075, p.s0 + 0.03, 1.15, 3.35, t - 0.7, t + 0.7); ib("steel", p.s0 - 0.1, p.s0, 1.15, 3.35, t - 0.03, t + 0.03); ib("steel", p.s0 - 0.1, p.s0, 2.6, 2.66, t - 0.7, t + 0.7); ib("steel", p.s0 - 0.13, p.s0, 0.98, 1.06, t - 0.86, t + 0.86); }
   }
-  panel("windows", "s", (SH[1].s0 + WALL_S) / 2, SH_H / 2, SH[1].t1, WALL_S - SH[1].s0 - 2, SH_H);
+  for (let i = 0; i < 3; i++) { const s = SH[1].s0 + 2.2 + i * 2.7, t = SH[1].t1; ib("steel", s - 0.8, s + 0.8, 1.05, 3.45, t - 0.05, t + 0.05); ib("busGlass", s - 0.7, s + 0.7, 1.15, 3.35, t - 0.03, t + 0.075); ib("steel", s - 0.03, s + 0.03, 1.15, 3.35, t, t + 0.1); }
+  ib("stainless", -25.06, -24.9, 0, 2.3, -45.6, -44.4);           // a staff door
   span("brickDark", -21, -15, SH_H, SH_H + 2.2, EN.t1 + 2, EN.t1 + 26);   // the penthouse over the north end
   span("coping", -21.1, -14.9, SH_H + 2.2, SH_H + 2.4, EN.t1 + 1.9, EN.t1 + 26.1);
-  for (let i = 0; i < 5; i++) box("steel", -18 + (i % 2) * 2.6, SH_H + 0.27, -36 + i * 5, 1.6, 1.0, 2.2);   // rooftop units
+  for (let i = 0; i < 5; i++) { const s = -18 + (i % 2) * 2.6, t = -36 + i * 5, y = SH_H + 0.25;   // rooftop units: a curb, a cabinet with louvres, a fan
+    ib("darkSteel", s - 0.7, s + 0.7, y, y + 0.2, t - 1, t + 1); ib("steel", s - 0.8, s + 0.8, y + 0.18, y + 1.15, t - 1.1, t + 1.1); ib("darkSteel", s - 0.45, s + 0.45, y + 1.14, y + 1.24, t - 0.45, t + 0.45);
+    for (let k = 0; k < 5; k++) ib("darkSteel", s - 0.84, s - 0.78, y + 0.32 + k * 0.16, y + 0.38 + k * 0.16, t - 0.9, t + 0.9); if (i < 4) ib("steel", -17.2, -16.7, y, y + 0.45, t + 1.05, t + 3.95); }
+  for (const [s, t] of [[-20, -88], [-16, -82], [-18.5, -84]]) { ib("steel", s - 0.6, s + 0.6, EN.h + 0.25, EN.h + 0.9, t - 0.6, t + 0.6); ib("darkSteel", s - 0.35, s + 0.35, EN.h + 0.88, EN.h + 0.98, t - 0.35, t + 0.35); }
 
   // ======== the plaza, the seat terraces, the walk to the road ========
   const PZ = { s0: -62, t0: SHED_T + 2, t1: EN.t1 };
-  flat("pavers", PZ.s0, WALL_S - 0.45, PZ.t0, EN.t0 - 2.2, 0.04);
-  flat("pavers", PZ.s0, EN.s0, EN.t0 - 2.2, PZ.t1, 0.04);
-  flat("pavers", -96, PZ.s0, -126, -104, 0.04);                   // the walk west to the road's crosswalk
-  flat("paversWarm", -30, WALL_S - 0.45, PZ.t0 + 4, EN.t0 - 3, 0.05);   // the terraces' warm paving
+  flat("pavers", PZ.s0, WALL_S - 0.45, PZ.t0, EN.t0 - 2.2, 0.06);
+  flat("pavers", PZ.s0, EN.s0, EN.t0 - 2.2, PZ.t1, 0.06); flat("pavers", EN.s0, WALL_S - 0.45, EN.t0 - 2.2, EN.t0, 0.06);   // (v8: up to the doors; grass showed there)
+  flat("pavers", -96, PZ.s0, -126, -104, 0.06);                   // the walk west to the road's crosswalk
+  flat("paversWarm", -30, WALL_S - 0.45, PZ.t0 + 4, EN.t0 - 3, 0.085);   // the terraces' warm paving
   // brick seat terraces, stepping down from the wall to the plaza, with planting between
-  for (let i = 0; i < 4; i++) span("brickRed", WALL_S - 0.45 - 4 - i * 2.2, WALL_S - 0.45 - 4 - i * 2.2 + 2.2, 0, 0.45 * (4 - i), PZ.t0 + 10 + i * 1.5, EN.t0 - 6 - i * 0.8);
-  for (let i = 0; i < 3; i++) span("brickRed", -27 + i * 0.9, -25.5 + i * 0.9, 0, 0.45 * (i + 1), PZ.t0 + 6, PZ.t0 + 20);
-  span("grass", WALL_S - 4.4, WALL_S - 0.45, 0, 0.5, PZ.t0 + 2, PZ.t0 + 9);
+  for (let i = 0; i < 4; i++) span("brickWarm", WALL_S - 0.45 - 4 - i * 2.2, WALL_S - 0.45 - 4 - i * 2.2 + 2.2, 0, 0.3 * (4 - i), PZ.t0 + 10 + i * 1.5, EN.t0 - 6 - i * 0.8);
+  for (let i = 0; i < 3; i++) span("brickWarm", -27 + i * 0.9, -25.5 + i * 0.9, 0, 0.45 * (i + 1), PZ.t0 + 6, PZ.t0 + 20);
+  // the bed behind the terraces, along the wall as far as the white panel, tall grasses in it (VIS03)
+  span("brickWarm", WALL_S - 4.44, WALL_S - 0.5, 0, 0.5, PZ.t0 + 2, EN_T0 - 23.5); span("bed", WALL_S - 4.2, WALL_S - 0.52, 0.4, 0.53, PZ.t0 + 2.24, EN_T0 - 23.74, { faces: "t" });
+  plants(WALL_S - 4.1, WALL_S - 0.8, PZ.t0 + 2.4, EN_T0 - 23.9, 0.52, 4, 1.5, 1.15);
   for (const [s, t] of [[-36, -112], [-33, -108], [-38, -104], [-44, -110], [-41, -100]]) {     // round concrete seats
-    const seg = 12, r = 0.8;
-    for (let i = 0; i < seg; i++) box("concrete", s, 0, t, 2 * r * Math.sin(Math.PI / seg) + 0.02, 0.45, 2 * r * Math.cos(Math.PI / seg), { yaw: (i * Math.PI) / seg });
+    kb.cyl("formed", -t, s, 0.8, 0, 0.47, 24);        // v8: true cylinders
   }
-  // planted strips with gravel under the plaza's tree grid
-  for (let s = -58; s <= -34; s += 8) span("gravel", s - 1.2, s + 1.2, 0.04, 0.06, PZ.t0 + 6, PZ.t1 - 4, { faces: "t" });
+  // v8 (VIS02): gravel tree pits instead of strips; grey discs and a winding band set in the paving
+  const PITS = []; for (let s = -58; s <= -34; s += 8) for (let t = PZ.t0 + 9; t <= -96; t += 8) PITS.push([s, t]);
+  for (const [s, t] of PITS) flat("gravel", s - 1.25, s + 1.25, t - 1.5, t + 1.5, 0.085);
+  const disc = (s, t, rr) => { const q = bin("disc"); for (let k = 0; k < 28; k++) { const a = k * Math.PI / 14, b = a + Math.PI / 14; for (const p of [[s, t], [s + rr * Math.cos(b), t + rr * Math.sin(b)], [s + rr * Math.cos(a), t + rr * Math.sin(a)]]) { q.p.push(p[0], 0.085, p[1]); q.n.push(0, 1, 0); q.u.push(0, 0); } } };
+  for (const [s, t, rr] of [[-90, -109, 1.5], [-82, -121.5, 1.1], [-72, -108.5, 1.7], [-66.5, -122, 1], [-54, -109, 1.6], [-46, -125.4, 1.4], [-46, -108.6, 1.1], [-38, -125, 1.6], [-54, -101.4, 1.2], [-54, -125, 1]]) disc(s, t, rr);
+  { const bt = (s) => -117 + 1.55 * Math.sin((s + 95) / 7.2), N = 72, at = (i) => -95.5 + i * 60 / N; for (let i = 0; i < N; i++) { const a = at(i), b = at(i + 1); face("disc", [a, 0.085, bt(a) + 0.38], [b, 0.085, bt(b) + 0.38], [b, 0.085, bt(b) - 0.38], [a, 0.085, bt(a) - 0.38], [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]]); } }
+  // planted bed between the plaza and the parking (VIS01)
+  span("bed", PZ.s0 + 1, -19, 0, 0.05, PZ.t0 - 2.7, PZ.t0 - 0.2, { faces: "t" }); plants(PZ.s0 + 1.3, -19.3, PZ.t0 - 2.5, PZ.t0 - 0.4, 0.04, 9, 1.1, 1);
 
   // ======== the park road, the bus apron and its canopy, the parking ========
   flat("asphalt", -105, -96, NORTH + 60, 30, 0.03);              // the park road
-  flat("concrete", -110, -105, NORTH + 60, 30, 0.04);            // its sidewalk
+  flat("walk", -110, -105.16, NORTH + 60, 30, 0.07); span("concrete", -105.16, -105, 0, 0.11, NORTH + 60, 30);
+  for (let t = NORTH + 63; t < 26; t += 9) if (t < -132 || t > -104) flat("white", -100.56, -100.44, t, t + 3, 0.055);   // lane dashes            // its sidewalk
   // the crosswalk over the road (S Greenwood Ave) to the walk. Version 6: the second one, at t -60 to -40, ended in the bus
   // apron's open asphalt (no sidewalk on the road's east side there) and is gone
-  for (let t = -126; t < -106; t += 1.4) flat("white", -105, -96, t, t + 0.7, 0.035);
+  for (let t = -126; t < -106; t += 1.4) flat("white", -105, -96, t, t + 0.7, 0.055);
   // the bus apron, from the road to the stationhouse
   flat("asphalt", -96, -22, EN.t1 - 6, -6, 0.03);
   flat("asphalt", -96, PZ.s0, EN.t0 - 4, EN.t1 - 6, 0.03);
@@ -500,54 +508,68 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   for (let s = BC.s0 + 2; s <= BC.s1 - 1; s += 8) for (const t of [BC.t0 + 2.5, BC.t1 - 2.5]) box("white", s, 0.18, t, 0.35, BC.y - 0.18, 0.35);
   span("white", BC.s0 - 2, BC.s1 + 1.5, BC.y, BC.y + 0.5, BC.t0 - 1.5, BC.t1 + 1.5);
   span("roof", BC.s0 - 1.9, BC.s1 + 1.4, BC.y + 0.5, BC.y + 0.55, BC.t0 - 1.4, BC.t1 + 1.4, { faces: "t" });
+  // v8: the canopy's ribbed roof, beams on each pair of columns, base plates, lights (VIS01)
+  for (let s = BC.s0 - 1.3; s < BC.s1 + 1; s += 0.62) ib("steel", s - 0.015, s + 0.015, BC.y + 0.53, BC.y + 0.61, BC.t0 - 1.38, BC.t1 + 1.38);
+  for (let s = BC.s0 + 2; s <= BC.s1 - 1; s += 8) { ib("steel", s - 0.13, s + 0.13, BC.y - 0.32, BC.y + 0.02, BC.t0 - 0.9, BC.t1 + 0.9); for (const t of [BC.t0 + 2.5, BC.t1 - 2.5]) ib("darkSteel", s - 0.28, s + 0.28, 0.16, 0.22, t - 0.28, t + 0.28); for (const t of [BC.t0 + 4.2, BC.t1 - 4.2]) ib("lamp", s + 2.4, s + 4.8, BC.y - 0.06, BC.y + 0.01, t - 0.08, t + 0.08); }
   for (let s = BC.s0 + 4; s < BC.s1; s += 9.6) for (const t of [BC.t0 + 4.5, BC.t1 - 4.5]) put(K.bench({ length: 2.2 }), s, 0.18, t, [1, 0]);
   // bus bay markings
   // bus bay markings (v5): each bay's outer edge, a line parallel to its curb 3.3 m out, the length of a bus
   for (let i = 0; i < 5; i++) {
     const [ps, pt] = bayCurb(i), a = 0.5 + 6.25, o = 3.3;
-    box("white", ps + a * BAY_U[0] + o * BAY_N[0], 0.03, pt + a * BAY_U[1] + o * BAY_N[1], 0.15, 0.01, 12.5, { yaw: Math.atan2(BAY_U[0], BAY_U[1]) });
+    box("white", ps + a * BAY_U[0] + o * BAY_N[0], 0.03, pt + a * BAY_U[1] + o * BAY_N[1], 0.15, 0.025, 12.5, { yaw: Math.atan2(BAY_U[0], BAY_U[1]) });
   }
   // Version 6 (Steven, 2026-11-28: "we cant have trees growing out of asphalt or a crosswalk to nowhere"): curbed planted
   // strips under the trees that stood on the apron's asphalt: one along the plaza's south edge, broken for a crosswalk to the
   // bus island (paved where it breaks; the plaza is flush, so no ramp there, and a curb ramp up onto the island's north
   // curb), and one along the apron's west edge by the road, south of the buses' way in
-  const plantedStrip = (s0, s1, t0, t1) => { span("concrete", s0, s1, 0, 0.15, t0, t1); span("grass", s0 + 0.15, s1 - 0.15, 0, 0.17, t0 + 0.15, t1 - 0.15); };
+  const plantedStrip = (s0, s1, t0, t1) => { span("concrete", s0, s1, 0, 0.15, t0, t1); span("bed", s0 + 0.15, s1 - 0.15, 0, 0.175, t0 + 0.15, t1 - 0.15, { faces: "t" }); plants(s0 + 0.35, s1 - 0.35, t0 + 0.35, t1 - 0.35, 0.16, Math.round(-s0), 0.9, 1); };
   plantedStrip(-66, -49, EN.t1, EN.t1 + 3); plantedStrip(-44, -36, EN.t1, EN.t1 + 3);
   plantedStrip(-96, -89, -46, -6);
-  flat("pavers", -49, -44, EN.t1, EN.t1 + 3, 0.04);
-  for (let s = -49; s < -44; s += 1.4) flat("white", s, s + 0.7, EN.t1 + 3.2, BC.t0 - 1.6, 0.035);
+  flat("pavers", -49, -44, EN.t1, EN.t1 + 3, 0.06);
+  for (let s = -49; s < -44; s += 1.4) flat("white", s, s + 0.7, EN.t1 + 3.2, BC.t0 - 1.6, 0.055);
   face("concrete", [-49, 0.03, BC.t0 - 1.4], [-44, 0.03, BC.t0 - 1.4], [-44, 0.18, BC.t0], [-49, 0.18, BC.t0], [0, 0.994, -0.107], [[0, 0], [1, 0], [1, 1], [0, 1]]);
   // the park-and-ride, north of the plaza: rows of 2.7 m stalls, a planted strip along the wall
   const LOT = { t0: P3_T0 - 10, t1: PZ.t0 - 3 };
-  flat("asphalt", -96, WALL_S - 6, LOT.t0, LOT.t1, 0.03);
-  span("grass", WALL_S - 6, WALL_S - 0.45, 0, 0.15, P3_T0 + 2, PZ.t0);
+  if (parkingLot) flat("asphalt", -96, WALL_S - 6, LOT.t0, LOT.t1, 0.03);
+  span("grass", WALL_S - 6, WALL_S - 0.5, 0, 0.15, P3_T0 + 2, PZ.t0);
   const STALL = [[-24.5, -19], [-37, -31.5], [-42.5, -37], [-55, -49.5], [-60.5, -55], [-73, -67.5], [-78.5, -73]];
-  for (const [s0, s1] of STALL) flat("stalls", s0, s1, LOT.t0 + 4, LOT.t1 - 4, 0.035);
-  for (const s of [-39.75, -57.75, -75.75]) span("grass", s - 0.6, s + 0.6, 0, 0.2, LOT.t0 + 6, LOT.t1 - 6);
-  let car = 0;
-  for (const [s0, s1] of STALL) {
-    for (let t = LOT.t0 + 5.35; t < LOT.t1 - 5; t += 2.7) {
-      car++;
-      if (hash(car * 1.7) < 0.35) continue;                      // about two thirds full, the same every build
-      const k = ["car", "car2", "car3", "car4", "car", "car4"][Math.floor(hash(car + 9) * 6)], sc = (s0 + s1) / 2, d = s0 < -45 && (STALL.findIndex((r) => r[0] === s0) % 2) ? 0.3 : -0.3;
-      box(k, sc, 0.25, t, 4.5, 0.7, 1.8); box("carGlass", sc + d, 0.95, t, 2.3, 0.5, 1.6); box(k, sc + d, 1.42, t, 2.1, 0.06, 1.5);
-    }
-  }
+  if (parkingLot) {
+    for (const [s0, s1] of STALL) for (let t = LOT.t0 + 4; t <= LOT.t1 - 3.9; t += 2.7) flat("white", s0, s1, t - 0.05, t + 0.05, 0.052);
+    for (const s of [-39.75, -57.75, -75.75]) { span("concrete", s - 0.75, s + 0.75, 0, 0.17, LOT.t0 + 6, LOT.t1 - 6); span("grass", s - 0.6, s + 0.6, 0, 0.2, LOT.t0 + 6.15, LOT.t1 - 6.15, { faces: "t" }); }
+    // the cars, about two thirds full, the same every build: a body, a tapered glass cabin, a roof, two axles of wheels
+    const UB = new THREE.BoxGeometry(1, 1, 1), cab = new THREE.BoxGeometry(1, 1, 1), axle = new THREE.CylinderGeometry(0.33, 0.33, 1, 8); axle.rotateX(Math.PI / 2);
+    { const a = cab.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) { a.setX(i, a.getX(i) * 0.7); a.setZ(i, a.getZ(i) * 0.84); } cab.computeVertexNormals(); }
+    const cars = K.builder("cars"), paints = ["#9aa1a8", "#3e4653", "#a83a32", "#eeeeea", "#70777d", "#e6e6e2", "#2e3134"].map((c) => new THREE.Color(c)), O = new THREE.Object3D();
+    const at = (k, geo, x, y, z, l, h, w, tint) => { O.position.set(x, y, z); O.scale.set(l, h, w); O.updateMatrix(); cars.inst(k, geo, O.matrix.clone(), tint); };   // x along the car
+    let car = 0;
+    STALL.forEach(([s0, s1], row) => { for (let t = LOT.t0 + 5.35; t < LOT.t1 - 5; t += 2.7) {
+      car++; if (hash(car * 1.7) < 0.35) continue;
+      const sc = (s0 + s1) / 2, d = row % 2 ? 0.2 : -0.2, c = paints[Math.floor(hash(car + 9) * paints.length)], suv = hash(car + 4) > 0.5 ? 0.18 : 0;
+      at("white", UB, sc, 0.62, t, 4.5, 0.62, 1.8, c); at("busGlass", cab, sc + d, 1.17 + suv / 2, t, suv ? 3.3 : 2.7, 0.52 + suv, 1.66); at("white", UB, sc + d, 1.435 + suv, t, (suv ? 3.3 : 2.7) * 0.72, 0.07, 1.42, c);
+      for (const e of [-1.4, 1.4]) at("black", axle, sc + e, 0.36, t, 1, 1, 1.84);
+    } });
+    const cg = cars.done(); put(cg, 0, 0, 0, [1, 0]); }             // (its x is s, its z is t)
 
   // ======== the 130th St overpass: a deck over the three tracks, the road on fill either side ========
   {
     const t0 = OVERPASS.t - OVERPASS.w / 2, t1 = OVERPASS.t + OVERPASS.w / 2, yr = OVERPASS.road;
     const a0 = S_YL - 7, a1 = S_T2N + 9;                          // the abutments
     span("bridge", a0, a1, yr - 1.6, yr, t0, t1);                  // the deck and its girders
-    for (const tt of [t0 + 0.25, t1 - 0.25]) span("bridge", a0 - 40, a1 + 30, yr, yr + 1.0, tt - 0.25, tt + 0.25);   // parapets
+    for (const tt of [t0 + 0.25, t1 - 0.25]) span("bridge", a0 - 40, a1 + 30, yr - 0.05, yr + 1.0, tt - 0.25, tt + 0.25);   // parapets
     flat("asphalt", a0 - 40, a1 + 30, t0 + 0.5, t1 - 0.5, yr + 0.02);
     for (const [s0, s1] of [[a0 - 1.2, a0], [a1, a1 + 1.2]]) span("bridge", s0, s1, 0, yr - 1.6, t0 - 0.5, t1 + 0.5);
-    // the road's fill, sloping 2:1 away from the deck's edges
+    // girders under the deck, the road's lines
+    for (let i = 0; i < 8; i++) { const t = t0 + 1.2 + i * (t1 - t0 - 2.4) / 7; ib("formed", a0 + 0.02, a1 - 0.02, yr - 2.1, yr - 1.55, t - 0.25, t + 0.25); }
+    const tm = (t0 + t1) / 2; for (const d of [-0.14, 0.14]) flat("yellow", a0 - 40, a1 + 30, tm + d - 0.05, tm + d + 0.05, yr + 0.045); for (let s = a0 - 39; s < a1 + 27; s += 6) for (const d of [-3.6, 3.6]) flat("white", s, s + 2.4, tm + d - 0.06, tm + d + 0.06, yr + 0.045);
+    // the road's fill, sloping 2:1 away from the deck's edges. v8: solid, its slopes facing out (they faced in, and didn't show),
+    // a concrete wing wall at the abutment's end and a grassed face where the model stops
+    const g2 = 2 * yr, slopeN = [0, 0.894, -0.447], slopeS = [0, 0.894, 0.447], uvF = (w) => [[0, 0], [w / 8, 0], [w / 8, 2.08], [0, 2.08]];
     for (const [s0, s1] of [[a0 - 40, a0 - 1.2], [a1 + 1.2, a1 + 30]]) {
-      sweep("fill", [[s0, 0], [s0, yr]], t0 - 2 * yr, t0, 1, () => 0, (t, y) => y ? 0 : 0);
-      face("fill", [s0, 0, t0 - 2 * yr], [s1, 0, t0 - 2 * yr], [s1, yr, t0], [s0, yr, t0], [0, 0.89, -0.45], [[0, 0], [1, 0], [1, 1], [0, 1]]);
-      face("fill", [s1, 0, t1 + 2 * yr], [s0, 0, t1 + 2 * yr], [s0, yr, t1], [s1, yr, t1], [0, 0.89, 0.45], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+      face("fill", [s1, 0, t0 - g2], [s0, 0, t0 - g2], [s0, yr, t0], [s1, yr, t0], slopeN, uvF(s1 - s0)); face("fill", [s0, 0, t1 + g2], [s1, 0, t1 + g2], [s1, yr, t1], [s0, yr, t1], slopeS, uvF(s1 - s0));
       flat("fill", s0, s1, t0, t1, yr);
+      const k = (s) => (s === a0 - 1.2 || s === a1 + 1.2) ? "bridge" : "fill";
+      face(k(s0), [s0, 0, t0 - g2], [s0, 0, t1 + g2], [s0, yr, t1], [s0, yr, t0], [-1, 0, 0], [[0, 0], [16, 0], [11, 2.5], [5, 2.5]]);
+      face(k(s1), [s1, 0, t1 + g2], [s1, 0, t0 - g2], [s1, yr, t0], [s1, yr, t1], [1, 0, 0], [[0, 0], [16, 0], [11, 2.5], [5, 2.5]]);
     }
   }
 
@@ -563,16 +585,16 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
     if (t > -104 && t < -46) { if (t < -95) tt = -105; else s = -107.5; }
     put(K.lightPole({ height: 8 }), s, 0, tt, [1, 0]);
   }
-  for (let t = LOT.t0 + 12; t <= LOT.t1 - 6; t += 24) put(K.lightPole({ height: 8 }), -75.75, 0.2, t, [1, 0]);
-  for (const [s, t] of [[-56, -132], [-46, -120], [-36, -126], [-56, -110], [-46, -98], [-30, -100], [-66, -122], [-80, -122], [-66, -108], [-80, -108]]) put(K.lightPole({ height: 7 }), s, 0, t, [1, 0]);
-  for (let s = -93; s <= -63; s += 3) for (const t of [-127.5, -102.5]) put(K.bollard(), s, 0.04, t);
-  for (let t = PZ.t0 + 1; t <= -100; t += 2.6) put(K.bollard(), PZ.s0 - 0.5, 0.04, t);
-  for (let s = -60; s <= -30; s += 2.6) put(K.bollard(), s, 0.04, EN.t1 - 6.5);
-  put(K.bikeRack({ n: 8, spacing: 0.9 }), EN.s0 - 5, 0.04, EN.t1 - 9, [0, 1]);
-  put(K.bikeRack({ n: 6, spacing: 0.9 }), EN.s0 - 8, 0.04, EN.t1 - 9, [0, 1]);
-  put(K.divvyDock({ n: 9 }), -78, 0.04, -101, [1, 0]);
-  put(K.pylon({ height: 4.6, name: "130th" }), -93, 0.04, -114, [0, 1]);
-  for (const [s, t] of [[-48, -12], [-26, -12]]) put(K.trashCan(), s, 0.04, t);
+  if (parkingLot) for (let t = LOT.t0 + 12; t <= LOT.t1 - 6; t += 24) put(K.lightPole({ height: 8 }), -75.75, 0.2, t, [1, 0]);
+  for (const [s, t] of [[-56, -132], [-46, -120], [-36, -126], [-56, -110], [-46, -98], [-30, -100], [-66, -122], [-80, -122], [-66, -108], [-80, -108]]) put(K.lightPole({ height: 7 }), s, 0.04, t, [1, 0]);
+  for (let s = -93; s <= -63; s += 3) for (const t of [-125.6, -104.4]) put(K.bollard(), s, 0.06, t);
+  for (let t = PZ.t0 + 1; t <= -100; t += 2.6) put(K.bollard(), PZ.s0 - 0.5, 0.06, t);
+  for (let s = -60; s <= -30; s += 2.6) put(K.bollard(), s, 0.06, EN.t1 - 6.5);
+  put(K.bikeRack({ n: 8, spacing: 0.9 }), EN.s0 - 5, 0.06, EN.t1 - 9, [0, 1]);
+  put(K.bikeRack({ n: 6, spacing: 0.9 }), EN.s0 - 8, 0.06, EN.t1 - 9, [0, 1]);
+  flat("pavers", -84, -72, -103.9, -99.3, 0.06); put(K.divvyDock({ n: 9 }), -78, 0.085, -101, [1, 0]);
+  put(K.pylon({ height: 4.6, name: "130th" }), -93, 0.06, -114, [0, 1]);
+  for (const [s, t] of [[-48, -12], [-26, -12]]) put(K.trashCan(), s, 0.06, t);
   // CTA buses: three in the sawtooth bays, one on the apron, one on the road. Version 5: each bus lies along its bay's long
   // curb (heading west, -s, and 17.7 degrees toward the island), its right side 0.3 m off the curb with the front door at it,
   // its nose 1 m short of the next tooth's step (v4 had them square to the canopy, noses to the curb)
@@ -587,9 +609,9 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
   const spots = [];
   let ti = 0;
   const tr = (s, t, h = 9, c = 3, detail = 1) => spots.push({ x: -t, z: s, height: h * (0.9 + 0.2 * hash(ti * 3.1)), crown: c * (0.9 + 0.2 * hash(ti * 5.3)), seed: ++ti, detail });
-  for (let s = -58; s <= -34; s += 8) for (let t = PZ.t0 + 9; t <= -96; t += 8) tr(s + (hash(t) - 0.5), t, 15, 3.6, 2);   // the plaza's tree grid
+  for (const [s, t] of PITS) tr(s + (hash(t) - 0.5) * 0.8, t, 13, 3.6, 2);   // the plaza's tree grid
   for (let s = -92; s <= -64; s += 7) for (const t of [-129, -100]) tr(s, t, 15, 3.4);                            // the walk to the road (detail 1, v3)
-  for (let t = LOT.t0 + 6; t <= LOT.t1 - 6; t += 12) for (const s of [-39.75, -57.75, -75.75]) tr(s, t, 8, 2.8);    // the lot's islands
+  if (parkingLot) for (let t = LOT.t0 + 8; t <= LOT.t1 - 8; t += 12) for (const s of [-39.75, -57.75, -75.75]) tr(s, t, 8, 2.8);    // the lot's islands
   for (let t = P3_T0 + 6; t <= PZ.t0; t += 11) tr(WALL_S - 3.2, t, 8, 2.4);                                    // along the wall
   for (let t = -44; t <= 0; t += 12) tr(-92, t, 9, 3);                                                           // the apron's road edge, on its strip (v6)
   for (let s = -86; s <= -40; s += 11) if (s < -66) ti++; else tr(s, -76, 8, 2.6);   // between the plaza and the bus apron, on its strip (v6: the two west of the plaza, on the apron's lane, dropped)
@@ -599,13 +621,13 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
 
   // ======== people (kit, from people.js) ========
   const crowds = new THREE.Group(); crowds.name = "people"; loose.add(crowds);
-  const people = (n, s, t, ws, wt, seed, y = 0.04, walkers = 0.5) => { const c = K.crowd({ n, width: wt, depth: ws, seed, walkers }); put(c, s, y, t, [0, -1], crowds); };
-  people(15, -42, -112, 30, 36, 3);                              // the plaza
-  people(4, -22, PZ.t0 + 14, 6, 18, 5, 0.5);                    // on the terraces
-  people(5, -79, -115, 26, 18, 7, 0.04, 0.8);                   // the walk
-  people(6, -60, -59, 40, 3, 9, 0.18, 0.2);                     // waiting for buses
-  people(5, PLAT.eE + 2.4, PLAT.t1 - 40, 2.4, 60, 11, platTop(PLAT.t1 - 40) + 0.012, 0.3);   // on the platforms
-  people(4, PLAT.eW - 2.4, PLAT.t1 - 50, 2.4, 50, 13, platTop(PLAT.t1 - 50) + 0.012, 0.3);
+  const people = (n, s, t, ws, wt, seed, y = 0.07, walkers = 0.5) => { const c = K.crowd({ n, width: wt, depth: ws, seed, walkers }); put(c, s, y, t, [0, -1], crowds); };
+  people(11, -42, -112, 30, 36, 3);                              // the plaza
+  people(3, -26, PZ.t0 + 29, 3, 12, 5, 0.09);                    // on the terraces
+  people(4, -79, -115, 26, 18, 7, 0.07, 0.8);                   // the walk
+  people(4, -60, -59, 40, 3, 9, 0.19, 0.2);                     // waiting for buses
+  people(4, PLAT.eE + 2.4, PLAT.t1 - 40, 2.4, 60, 11, platTop(PLAT.t1 - 40) + 0.012, 0.3);   // on the platforms
+  people(3, PLAT.eW - 2.4, PLAT.t1 - 50, 2.4, 50, 13, platTop(PLAT.t1 - 50) + 0.012, 0.3);
   loose.remove(crowds); loose.add(K.bake(crowds, "people"));   // one mesh and one material for all the people (v3)
 
   // ======== one mesh per material for our own geometry; the kit parts baked by material ========
@@ -618,6 +640,7 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN }) {
     mesh.name = k;
     f.add(mesh);
   }
+  kitParts.add(kb.done()); kitParts.add(beds.done());
   const baked = K.bake(kitParts, "kit-parts");
   kf.remove(kitParts);
   kf.add(baked);

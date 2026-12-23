@@ -72,3 +72,24 @@ The renderings were matched by camera (side-by-sides in `~/Desktop/model-preview
 VIS03, the April 2025 aerial and the April 2025 stationhouse view.
 
 Not used: Google Maps in any form, YoChicago, Mapillary.
+
+## Version 8 (December 22, 2026): the finish of 103rd and 111th Streets
+
+Nothing new was downloaded: CTA's renderings page has nothing newer than the June 18, 2026 set. Tracks, platforms, buildings
+and heights are version 7's. Side by sides are in `private/compare-2026-12-22/` (cameras set by eye).
+
+| What | From |
+|---|---|
+| Red brick entrance: recessed glass on both sides of its corner, piers, lit lobbies | VIS02, VIS03 |
+| See-through red panels over the dark brick wall, in frames | VIS03 |
+| Stationhouse windows in pairs, with frames | VIS02 (the spacing is assumed) |
+| Gravel tree pits, grey discs and a winding band in the paving | VIS02 (their places are assumed) |
+| Warm brick terraces, tall grasses along the wall | VIS03 |
+| White ribbed roofs on the platforms, the closed section and the bus canopy | VIS01 |
+
+- **Errors fixed:** the overpass's side slopes faced inward, so they didn't show, and its ends were open; the track fill's
+  slope ran through the west wall and over the entrance's corner; grass showed between the plaza and the doors; the
+  terraces hid the lower half of the white panel (steps now 0.3 m, not 0.45 m); 15 floating pieces.
+- **Assumed:** the plants, roof units, cars, road markings on the overpass, the lobbies' insides.
+- `parkingLot: false` leaves out the park-and-ride, for the Development Map.
+- Limit for this version: 210,000 triangles, 75 materials (the user's), so the check's tier L triangle line fails.

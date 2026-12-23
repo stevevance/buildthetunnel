@@ -1747,7 +1747,8 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low", finish = "standa
     const glassFront = ({ width = 6, height = 3.4, brick = "dark", recess = 1.3, lobby = 6, canopy = true } = {}) => {
       const b = builder("glassFront"), w = width / 2, gh = height, bm = fineBrick(brick), zg = -recess, zl = -lobby, n = Math.max(3, Math.round(width / 1.1)), st = width / n;
       for (const x of [-w, w]) { b.quad(bm, [x, 0, 0], [x, 0, zg], [x, gh, zg], [x, gh, 0], 2); b.quad("lobby", [x, 0, zg], [x, 0, zl], [x, gh, zl], [x, gh, zg], 1, [[0, 0], [0.45, 0], [0.45, 1], [0, 1]]); }
-      b.quad("soffit", [-w, gh, 0], [w, gh, 0], [w, gh, zl], [-w, gh, zl], 4); b.quad("platform", [-w, 0.1, 0], [w, 0.1, 0], [w, 0.1, zl], [-w, 0.1, zl], 4);
+      b.quad("soffit", [-w, gh, 0], [w, gh, 0], [w, gh, zl], [-w, gh, zl], 4); b.quad("platform", [-w, 0.1, zg], [w, 0.1, zg], [w, 0.1, zl], [-w, 0.1, zl], 4);
+      b.box("formed", -w, w, -0.02, 0.098, zg, 0.02, 3, "y-x+x-");      // the threshold
       const nu = Math.max(1, Math.round(width / 6.5)); b.quad("lobby", [-w, 0, zl], [w, 0, zl], [w, gh, zl], [-w, gh, zl], 1, [[0, 0], [nu, 0], [nu, 1], [0, 1]]);
       b.box("windscreen", -w, w, 0.12, gh, zg - 0.012, zg + 0.012);
       for (let i = 0; i <= n; i++) ibox(b, "darkSteel", -w + i * st - 0.035, -w + i * st + 0.035, 0.05, gh, zg - 0.07, zg + 0.07);

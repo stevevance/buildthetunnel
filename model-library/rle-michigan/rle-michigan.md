@@ -94,3 +94,24 @@ to the northwest, the reverse of version 1), the stationhouse to the tower's sou
 Not resolved: VIS02 shows open space under the deck southeast of the tower (version 2 has the stationhouse there, as
 VIS01, VIS03 and the board show); the renderings' stairs have intermediate landings (the kit's stair has one flight);
 the plaza is deeper in the model than in VIS01; the canopy's red accent lines (VIS02) aren't drawn.
+
+## Version 9 (December 22, 2026): the finish of 103rd and 111th Streets
+
+Nothing new was downloaded: CTA's renderings page has nothing newer than the June 18, 2026 set. Tracks, piers, platforms,
+canopy, towers, stairs and stationhouse stand where version 8 had them. Side by sides are in `private/compare-2026-12-22/`
+(cameras set by eye).
+
+| What | From |
+|---|---|
+| See-through red stairs, picket railings, blue-and-white platform edges, flared piers with drainpipes, form joints | the kit's `finish: "fine"`; VIS01, VIS02 |
+| Stationhouse: fine brick, recessed glass front, lit lobby, metal coping | VIS03, the March 2026 board |
+| Plaza in broad diagonal bands of grey and taupe stone, one brick walk from the corner, brick panels by the curb | VIS01, VIS02 |
+| Bus shelters: two folded standing-seam wings on paired posts | VIS01 |
+| Red zigzag fence behind the station | VIS01, VIS02 (its place, at the plaza's back edge, is assumed) |
+| Plain asphalt on Michigan Avenue | VIS01; the April 2025 aerial's red bus lanes are gone |
+
+- **Moved or enlarged:** the planter by the brick walk, 2.6 m northwest; the plaza's back edge, 3.5 m toward the
+  railroad to reach the fence; the paving east of Michigan Avenue, on to the auxiliary stair's foot, which stood off it.
+- **Assumed:** the plants, the roof units, the utility building's doors and louvres, the lobby's inside, the windbreaks.
+- **Not drawn:** the market tents (VIS02), the second station sign and window on the March 2026 board.
+- Limit for this version: 210,000 triangles, 75 materials (the user's), so the check's tier L triangle line fails.
