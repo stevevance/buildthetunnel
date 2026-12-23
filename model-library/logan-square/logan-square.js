@@ -8,7 +8,7 @@
 //     crossings elsewhere: the City's plan of the two-way layout, checked against the user's June 2026 photos.
 //   Monument heights: published (base 15 ft 3 in, column 42 ft 6 in, eagle 10 ft = 20.7 m) and the 2022 LiDAR (top 20.6 m over
 //     its terrace). The rise of the lawn, the terrace and the steps, and the tree heights: 2022 LiDAR.
-//   Assumed: lane line positions away from the north side (about 1 m), lamp places on the walk, the relief's exact figures.
+//   Assumed: lane line positions away from the north side (about 1 m; refs/check-markings.mjs tests widths, arrows and crossings), lamp places on the walk, the relief's exact figures.
 //   y = 0 is 181.96 m NAVD88, as in la-placita. Asphalt 2 cm, lines 6 cm, curbs and lawns 17 cm.
 // The reliefs are figures suggested by shape; no lettering. { trees: false } leaves the trees out.
 import { shift, rings, arc, beside, band, smooth, cut, loganSquareKit } from "../_lib/logan-square-kit.js";
@@ -17,8 +17,8 @@ export const LOGAN_SQUARE_CENTRE = [-87.70680, 41.92832];
 export const LOGAN_SQUARE_BBOX = [-87.70816, 41.92755, -87.70496, 41.92923];
 
 // ---------- outlines, [east, north] from [-87.7080, 41.9295] ----------
-// the square's curb, clockwise from the north (OpenStreetMap way 1394180015, May 2026)
-const ISLAND = [[112.9, -85.4], [148.7, -84.6], [154.4, -85], [161, -86.4], [166.6, -89.1], [172.7, -93.1], [177.4, -97.1], [181, -103], [183.3, -109.2], [184.1, -114.3], [184, -130.9], [183.8, -133.3], [183.3, -136.5], [182.8, -139.3], [181.5, -141.5], [179.7, -143.4], [165.6, -152], [163.8, -153], [162.4, -153.7], [155, -157.4], [145.9, -160.9], [138.6, -162.4], [115.8, -163.8], [56.9, -164.2], [53.1, -164.2], [45.3, -163.7], [41.1, -162.5], [34.6, -159.5], [28.2, -153.1], [24.2, -147.7], [21.7, -143], [20.4, -138.3], [19.5, -133.2], [19.4, -118.3], [19.5, -115.9], [20.1, -111.6], [20.8, -107.8], [22.7, -103.3], [25.6, -102.7], [34.4, -93.2], [45.3, -82.5], [45.9, -79.4], [51.3, -74.7], [52.7, -73.6], [54.8, -71.8], [59.5, -71.3], [63.5, -72], [65, -73], [66.7, -74.3], [69.8, -76.5], [75.7, -79.9], [85.9, -83], [92.9, -84.5], [99.1, -85]];
+// the square's curb, clockwise from the north (OpenStreetMap way 1394180015, May 2026; its north side by eye)
+const ISLAND = [[112.9, -86.4], [130, -86.2], [148.7, -85.6], [154.4, -85.9], [161, -87.2], [166.6, -89.8], [172.7, -93.6], [177.4, -97.1], [181, -103], [183.3, -109.2], [184.1, -114.3], [184, -130.9], [183.8, -133.3], [183.3, -136.5], [182.8, -139.3], [181.5, -141.5], [179.7, -143.4], [165.6, -152], [163.8, -153], [162.4, -153.7], [155, -157.4], [145.9, -160.9], [138.6, -162.4], [115.8, -163.8], [56.9, -164.2], [53.1, -164.2], [45.3, -163.7], [41.1, -162.5], [34.6, -159.5], [28.2, -153.1], [24.2, -147.7], [21.7, -143], [20.4, -138.3], [19.5, -133.2], [19.4, -118.3], [19.5, -115.9], [20.1, -111.6], [20.8, -107.8], [22.7, -103.3], [25.6, -102.7], [34.4, -93.2], [45.9, -83.1], [46.7, -80.3], [51.8, -75.4], [52.8, -73.9], [55, -72.6], [59.5, -72.1], [63.5, -72.9], [65, -73.8], [66.7, -75], [69.8, -77.2], [75.7, -80.6], [85.9, -84], [92.9, -85.5], [99.1, -86.1]];
 const SQUARE = smooth(ISLAND, 1, true);
 // north curb from la-placita's edge to Troy Street, then on to the Logan Boulevard slip lane
 const NORTH = [[70, -61.6], [73.6, -66], [78, -69.4], [83, -72], [90, -74.2], [97, -75.3], [102, -75.9], [103.6, -75.2], [106.4, -72.8], [109, -72.4], [135, -72.4], [138, -73], [141.5, -74.7], [146, -75.1], [150, -74.7], [153, -72.6], [154.6, -69.5], [154.8, -62]];
@@ -48,6 +48,74 @@ const RING = smooth([[180.9, -134.4], [178.2, -139.2], [176, -140.6], [162.4, -1
 const PATHS = [[[91.9, -97.3], [92.5, -122], [93, -148.8], [93, -162.7]], [[59.5, -79.3], [58.7, -82], [58.8, -84.2], [59.5, -89.7], [60.9, -93.6], [64.8, -97.9], [70.3, -101], [74.9, -102.7]], [[56.8, -162], [56.8, -159.1], [57.4, -154.3], [59.8, -149.2], [63.1, -144.8], [66.9, -141.9], [72.6, -138.2]],
   [[91.9, -97.3], [83.6, -97.6], [78.2, -100.1], [74.9, -102.7], [72.5, -105.9], [70.9, -109.2], [69.1, -114.5], [68.4, -122.4], [69, -127.8], [69.9, -133.1], [72.6, -138.2], [76.8, -143.1], [83.7, -147.3], [93, -148.8]], [[148.6, -86], [148.8, -88.1], [149.2, -99.4], [151.5, -101.5], [151.6, -105.3], [144.5, -114]]];
 
+// ---------- lane markings ----------
+// One smooth centre line per roadway, the yellow; every other line is that curve moved sideways. Traffic keeps right: lanes to the right of
+// a centre line (positive offsets, metres) run the way its points go, lanes to the left run back. Layout: the City's two-way plan, the
+// fall 2026 view on the north side, OpenStreetMap's lane counts. refs/check-markings.mjs tests all of this against the curbs.
+//   lines:  [offset, from, to, "solid" | "dash"], from and to being the nearest points on the centre line (null = its end)
+//   lanes:  [inner offset, outer offset or "curb", from, to], what the check measures
+//   arrows: [inner offset, outer offset or curb width, where, "t" | "l" | "r" and so on]; each is centred in its lane and points with its traffic
+export const LOGAN_SQUARE_LEGS = [
+  { id: "west, Wrightwood to Kedzie", c: [[13.5, -126.2], [13.2, -131], [13.7, -137], [15.8, -143], [19.6, -148.7], [25.9, -156.4], [31.6, -163.5], [34, -166.4]],
+    lines: [[3.2, null, null, "dash"], [-3, null, [13.9, -138.4], "solid"]],
+    lanes: [[0, 3.2, null, null], [3.2, "curb", null, null], [0, -3, null, [13.9, -138.4]], [-3, "curb", null, [13.9, -138.4]], [0, "-curb", [15.8, -143], null]],
+    arrows: [[0, 3.2, [28.6, -159.8], "l"], [3.2, 6.4, [28.6, -159.8], "t"], [0, -3, [13.3, -134], "l"], [-3, -5.9, [13.3, -134], "t"]] },
+  { id: "northwest, Milwaukee to Wrightwood", c: [[45.1, -72.3], [36.6, -80.05], [28.1, -87.8], [23.3, -92.8], [19.4, -97.9], [16.5, -102.4], [14.7, -106]],
+    lines: [[3.4, null, [16, -103.4], "dash"], [6.7, [38, -78.8], [29.6, -86.4], "solid"], [-3.4, null, [26.4, -89.5], "solid"], [-6.8, [40.6, -76.4], [28.8, -87.2], "solid"]],
+    lanes: [[0, 3.4, null, [16, -103.4]], [3.4, "curb", null, [14.9, -105.6]], [0, -3.4, null, [26.4, -89.5]], [-3.4, "curb", null, [26.4, -89.5]], [0, "-curb", [22, -94], null]],
+    arrows: [[0, 3.4, [22, -94.4], "t"], [3.4, 6.6, [22, -94.4], "tr"], [0, -3.4, [40.4, -76.6], "l"], [-3.4, -6.8, [40.4, -76.6], "r"]] },
+  { id: "north, Milwaukee to Troy", c: [[70, -72.6], [75.6, -76], [80, -78.3], [85, -80.2], [92.4, -82], [98, -82.6], [106, -82.8], [118, -82.7], [140.6, -82.2]],
+    lines: [[-3.3, null, [100, -82.7], "solid"], [-3.3, [100, -82.7], [112, -82.8], "dash"], [-6.5, [104.4, -82.8], [137.6, -82.3], "solid"]],
+    lanes: [[0, "curb", null, null], [0, -3.3, null, [112, -82.8]], [-3.3, "curb", null, [112, -82.8]]],
+    arrows: [[0, -3.3, [79, -77.8], "l"], [0, -3.3, [94, -82.2], "l"], [-3.3, -6.5, [79, -77.8], "t"]] },
+  { id: "northeast, Troy to Logan", c: [[177.6, -89], [182.4, -94.4], [185.9, -100], [188.3, -105.6], [189.9, -111.4], [190.6, -117.6], [190.7, -125.6]],
+    lines: [[3, [179, -90.4], null, "dash"]],
+    lanes: [[0, 3, [179, -90.4], null], [3, "curb", [180, -91.5], null], [0, "-curb", null, null]],
+    arrows: [[0, 3, [190.6, -118.4], "t"], [3, 6.4, [190.6, -118.4], "r"], [0, -4.6, [189.4, -109.4], "t"]] },
+  { id: "Logan Boulevard, east", c: [[205.6, -135], [211, -132.5], [218, -129.3], [225, -126.5], [232, -124.3], [238, -122.8], [241.8, -122.1]],
+    lines: [[3.3, [211, -132.5], null, "dash"], [6.7, [228, -125.5], null, "solid"], [-2.9, null, null, "dash"], [-5.75, [228.4, -125.4], null, "dash"]],
+    lanes: [[0, 3.3, [211, -132.5], null], [3.3, "curb", [212, -132], null], [0, -2.9, null, null], [-2.9, "curb", null, [225, -126.5]], [-2.9, -5.75, [228.4, -125.4], null], [-5.75, "curb", [230, -124.9], null]],
+    arrows: [[0, -2.9, [212.6, -131.8], "t"], [-2.9, -5.9, [212.6, -131.8], "t"]] },
+  { id: "Milwaukee, southeast", c: [[193.1, -166.1], [199.75, -171.42], [241.4, -206.14]],
+    lines: [[3.2, [199.75, -171.42], null, "solid"], [3.8, [199.75, -171.42], null, "solid"], [-2.9, null, null, "solid"], [-5.8, null, null, "solid"]],
+    lanes: [[0, 3.2, [199.75, -171.42], null], [0, -2.9, null, null], [-2.9, -5.8, null, null]],
+    arrows: [[0, -2.9, [201.6, -173], "l"], [-2.9, -5.8, [201.6, -173], "t"]] },
+  { id: "Logan, south side", c: [[61.8, -170.1], [90, -170], [116, -169.9], [128, -169.4], [138, -168.5], [147, -166.6], [156, -163.2], [165.3, -158.8]],
+    lines: [[3.15, [93, -170], null, "dash"], [6.35, [92, -170], [139, -168.4], "solid"], [6.35, [141, -168], null, "dash"], [-2.95, null, [78, -170], "solid"], [-2.95, [78, -170], [159, -161.9], "dash"]],
+    lanes: [[0, 3.15, [93, -170], null], [3.15, 6.35, [92, -170], null], [6.35, "curb", [150, -165.6], null], [0, -2.95, null, [159, -161.9]], [-2.95, "curb", null, [159, -161.9]]],
+    arrows: [[0, 3.15, [157, -162.8], "t"], [3.15, 6.35, [157, -162.8], "t"], [6.35, 9.5, [157, -162.8], "r"], [0, -2.95, [70, -170.1], "l"], [-2.95, -5.9, [70, -170.1], "t"]] },
+  { id: "Kedzie Boulevard", c: [[49.9, -187.8], [51.7, -191.4], [53.7, -196], [55.6, -201.6], [56.7, -207.4], [57.1, -214.4]],
+    lines: [[3.4, null, null, "dash"], [-2.87, [55.2, -199.6], null, "solid"], [-5.73, [56.6, -206], null, "solid"]],
+    lanes: [[0, 3.4, null, null], [3.4, "curb", null, null], [0, -2.87, [55.2, -199.6], null], [0, "-curb", null, [53, -193.4]], [-2.87, -5.73, [56.6, -206], null], [-5.73, "curb", [56.6, -206], null]],
+    arrows: [[0, -2.87, [56.9, -209], "t"], [-2.87, -5.73, [56.9, -209], "r"], [-5.73, -8.6, [56.9, -209], "r"]] },
+  // the right-turn road from Kedzie into Logan: two lanes one way, so its middle line is white
+  { id: "Kedzie to Logan turn", white: true, c: [[62.6, -205.6], [62.9, -200], [63.9, -194.6], [65.1, -191]], lines: [], lanes: [[0, "curb", [63.9, -194.6], null], [0, "-curb", [63.4, -197.4], null]], arrows: [] },
+  { id: "Logan Boulevard's right-turn lane", white: true, bare: true, c: [[236, -116.4], [221, -116.7], [206, -116.8]], lines: [], lanes: [[0, "curb", [226, -116.6], [207, -116.8]], [0, "-curb", [226, -116.6], [207, -116.8]]], arrows: [[0, 0, [214, -116.8], "r"]] },   // one lane: nothing painted but its arrow
+  { id: "Kedzie to Logan turn, past the crosswalk", white: true, c: [[69.2, -183.2], [72, -180], [75.6, -177.2], [80, -175], [85.6, -173.6], [93, -173.15]], lines: [], lanes: [[0, "curb", null, null], [0, "-curb", null, [71.4, -180.6]]], arrows: [[0, 3.6, [73.6, -178.6], "t"], [0, -3.6, [73.6, -178.6], "t"]] },
+];
+// a centre line drawn fine: a smooth curve through its points, a point about every metre, with the distance run
+export const spline = (p) => {
+  const o = []; for (let i = 0; i + 1 < p.length; i++) { const b = p[i], c = p[i + 1], a = p[i - 1] || [2 * b[0] - c[0], 2 * b[1] - c[1]], d = p[i + 2] || [2 * c[0] - b[0], 2 * c[1] - b[1]], L = (u, v) => Math.sqrt(Math.hypot(v[0] - u[0], v[1] - u[1])), t1 = L(a, b), t2 = t1 + L(b, c), t3 = t2 + L(c, d), n = Math.max(1, Math.round((t2 - t1) ** 2));
+    for (let k = 0; k < n; k++) { const t = t1 + (t2 - t1) * k / n, m = (u, v, x, y) => [0, 1].map((j) => (u[j] * (y - t) + v[j] * (t - x)) / (y - x)), A1 = m(a, b, 0, t1), A2 = m(b, c, t1, t2), A3 = m(c, d, t2, t3); o.push(m(m(A1, A2, 0, t2), m(A2, A3, t1, t3), t1, t2)); } } o.push(p.at(-1)); return o; };
+const nearest = (q, c) => c.reduce((b, p, i) => { const d = Math.hypot(p[0] - q[0], p[1] - q[1]); return d < b[0] ? [d, i] : b; }, [1e9, 0])[1];
+// a leg's line at an offset to the right, between two places
+export const legLine = (leg, off, a = null, b = null) => { const c = spline(leg.c); return beside(c, -off).slice(a ? nearest(a, c) : 0, b ? nearest(b, c) + 1 : c.length); };
+// where a leg's arrow goes: [east, north, heading in degrees]
+export const legArrow = (leg, [o1, o2, where]) => { const c = spline(leg.c), i = Math.min(c.length - 2, Math.max(1, nearest(where, c))), m = (o1 + o2) / 2, q = beside(c, -m)[i], h = Math.atan2(c[i + 1][1] - c[i - 1][1], c[i + 1][0] - c[i - 1][0]) * 180 / Math.PI; return [q[0], q[1], m > 0 || leg.white ? h : h + 180]; };
+// the painted medians: the taper west of the refuge island, and the long nose east of it [outline, cross strokes]
+export const HATCHES = [[[[104, -82.65], [112, -82.1], [122, -81.1], [131, -80.1], [140.6, -79.5]], [[113, -82.2, 114.4, -82.6], [119, -81.7, 120.8, -82.55], [125, -81, 127.4, -82.45], [131, -80.4, 134, -82.35]]],
+  [[[177.6, -89], [174.4, -86], [171, -83.8], [167, -82], [164.2, -80.9], [162.3, -80.7], [161.2, -81.4], [161.4, -82.4], [163.2, -83.3], [167, -84.4], [171.2, -85.7], [174.6, -87.2], [177.6, -89]], [[164.6, -81.1, 165.4, -83.9], [168.6, -82.8, 169.4, -85], [172.4, -84.8, 172.8, -86.2]]]];
+// stop lines, each across its approaching lanes only
+export const STOPS = [[[34.1, -166.3], [29, -171.4]], [[45.6, -72.5], [50.4, -76.8]], [[69.8, -72.3], [73.9, -67.4]], [[190.6, -125.8], [184.5, -127.9]], [[205.5, -134.9], [205.5, -127.6]], [[193.2, -166], [197.5, -162.4]], [[165.6, -159], [173.8, -166]], [[61.8, -170], [61.8, -164.5]], [[50.3, -187.9], [53.6, -187.9]], [[60.9, -190.4], [69.2, -190.9]], [[-5.6, -126.2], [-5.6, -130.4]]];
+// white ladder crosswalks, and the green crossings beside them that carry the bikeway over every road: [from, to, width]
+export const CROSSWALKS = [[[-3.4, -121.6], [-3.4, -130.4], 3], [[6.4, -115.6], [12, -115.6], 3], [[14.7, -115.6], [19.4, -115.6], 3], [[148.1, -75.2], [148.1, -79.3], 3], [[148.1, -82.4], [148.1, -85.5], 3], [[41, -162.7], [31.9, -172.6], 2.8], [[29, -175.8], [23.7, -181], 2.6], [[40.9, -185.4], [52.4, -185.4], 3], [[63.6, -184.9], [72.6, -185.2], 2.8], [[57.4, -164.4], [57.4, -177.8], 3], [[184.2, -130.6], [195.9, -126.6], 2.6], [[163.8, -153.4], [179.4, -166.8], 3.6], [[186, -168.9], [197.4, -159.5], 2.6], [[202.9, -114.3], [202.9, -119.2], 3], [[203, -128.4], [203, -148.6], 3]];
+export const BIKE_CROSSINGS = [[[54, -164.4], [54.4, -178.2], 1.8], [[44.8, -163.8], [33.8, -175.6], 1.8], [[61.8, -187.6], [70.1, -188.2], 1.8], [[6.6, -118.6], [11.6, -118.6], 1.8], [[14.6, -118.6], [19.2, -118.6], 1.8], [[42.4, -60.2], [52.6, -73], 1.6], [[70, -63.2], [62.8, -71.6], 1.6], [[154.9, -67.8], [159.3, -67.8], 2], [[200.4, -114.1], [200.4, -119.2], 2], [[200.5, -129.6], [200.2, -148.6], 1.8], [[184.2, -133.7], [196.2, -129.4], 1.8], [[167, -151.4], [182.6, -165.5], 1.8], [[183.8, -166.7], [197.8, -154.7], 1.8], [[205.9, -146.4], [211.4, -144.5], 1.8]];
+// the bikeway across the corner of Milwaukee and Logan
+const BIKE_CORNER = [[204, -165.9], [201.6, -162.6], [199.6, -158.4], [199, -154.4], [199.4, -151.4], [200.2, -149.2]];
+
+// for refs/check-markings.mjs: everything with a curb, and the bikeway's lines off the road
+export const LOGAN_SQUARE_CURBS = { closed: [SQUARE, LOGAN_POINT, LOGAN_BED, DELTA, ...MEDIANS], open: [NORTH, EAST, CORNER, SOUTH, KEDZIE, WEST, WRIGHT], road: ROAD };
+
 const BASE = [55.8, -123.4], T = 1.53;                                                                              // the monument's centre and its terrace's height
 // the lawn's rise to the terrace, over the curb's height: a mound with a stairway cut in its east side (2022 LiDAR)
 const soft = (t) => { const k = Math.min(1, Math.max(0, t)); return k * k * (3 - 2 * k); };
@@ -69,7 +137,9 @@ export function buildLoganSquare({ THREE, origin = LOGAN_SQUARE_CENTRE, trees = 
   // the curbs along everything outside the square
   for (const c of [NORTH, EAST, CORNER, SOUTH.slice(0), KEDZIE.slice(0, 6), KEDZIE.slice(6), WEST, WRIGHT.slice(0, 2).concat(WRIGHT.slice(2)), [...LOGAN_DRIVE], KEDZIE_DRIVE]) kerb(M.rim, beside(c, c === LOGAN_DRIVE || c === KEDZIE_DRIVE ? -.1 : .1), .2, 0, C + .035);
   const raised = (m, ring, uv) => { flat(m, ring, C, uv); sides(M.rim, ring, 0, C); lane(M.rim, beside([...K.ccw(ring), K.ccw(ring)[0]], .1), .2, C + .035); };
-  raised(M.grass, LOGAN_POINT, t6); raised(M.grass, LOGAN_BED, t6); raised(M.grass, DELTA, t6); MEDIANS.forEach((m) => raised(M.concrete, m, t6));
+  raised(M.grass, LOGAN_POINT, t6); raised(M.grass, LOGAN_BED, t6); raised(M.grass, DELTA, t6);
+  flat(M.concrete, [[196, -117], [199.2, -119.25], [204.6, -119.6], [204.6, -127.4], [200.5, -129], [196.3, -132.8]], C + .02, t6);                    // where the crossings land, on both islands
+  lane(M.concrete, [[52.4, -184.9], [63.6, -185]], 2.8, C + .02, t6); lane(M.concrete, [[57.8, -178], [57.8, -184]], 2.4, C + .02, t6); lane(M.path, smooth([[54.6, -178.6], [55.2, -183], [57.6, -186.6], [61.4, -187.6]], 2), 1.8, C + .045); MEDIANS.forEach((m) => raised(M.concrete, m, t6));
 
   // ---------- ground outside the roads: walks, verges and corners, a curb higher than the street ----------
   const up = (m, ring, y = C, uv = t6) => flat(m, ring, y, uv);
@@ -108,6 +178,7 @@ export function buildLoganSquare({ THREE, origin = LOGAN_SQUARE_CENTRE, trees = 
     // the paved belt inside the curb (east corner, south, west and north), with the shared path in lighter concrete
     const belt = [...SQUARE.slice(from), ...SQUARE.slice(0, 3)]; for (let i = 0; i + 1 < belt.length; i++) { const s = belt.slice(Math.max(0, i - 1), i + 3), k = i ? 1 : 0, A = beside(s, -.2), B = beside(s, belt[i][1] < -150 ? -6.4 : -5.1); quad(M.concrete, [...B[k], C + .04], [...B[k + 1], C + .04], [...A[k + 1], C + .04], [...A[k], C + .04], t6); }
     lane(M.pad, [...RING, RING[0]], 3, C + .06, t6);
+    on(M.concrete, [[175, -141], [179.4, -135.6], [181, -131], [183.6, -131], [183.4, -136.4], [182.4, -139.6], [181, -141.6], [179.2, -143.2], [176, -145]], C + .048);   // the square's southeast corner
     PATHS.forEach((p) => { const q = smooth(p, 2), f = [q[0]]; q.forEach((b, i) => { if (!i) return; const a = q[i - 1], l = Math.hypot(b[0] - a[0], b[1] - a[1]), k = Math.ceil(l / 2.2); for (let j = 1; j <= k; j++) f.push([a[0] + (b[0] - a[0]) * j / k, a[1] + (b[1] - a[1]) * j / k]); }); lane(M.concrete, f, 2.4, C + .05 + PATHS.indexOf(p) * .004, t6); });
     on(M.concrete, [[75.6, -119.4], [75.6, -126], [93, -125.2], [93, -119.6]], C + .068, t6, 2.2);
     lane(M.concrete, [[93.6, -122], [110, -121.8], [128, -121.6]], 3.2, C + .068, t6);
@@ -118,40 +189,27 @@ export function buildLoganSquare({ THREE, origin = LOGAN_SQUARE_CENTRE, trees = 
   strip(M.concrete, -1.4, 1.4, C + .075, wuv(5)); strip(M.pad, 1.4, 6.3, C + .075, wuv(9)); strip(M.planks, 6.3, 15.2, C + .075, wuv(4)); strip(M.pad, 15.2, 16.9, C + .075, wuv(9)); strip(M.concrete, 16.9, 19.4, C + .075, wuv(5));
   // red-brown pavers and green pads where paths meet the crossings
   for (const r of [[[57.4, -77.6], [60.6, -76.4], [67.6, -82.4], [64.6, -84.8]], [[53, -80.6], [55.4, -78], [58, -80.4], [55.8, -83]], [[20, -113.6], [26, -113.6], [26, -119], [20, -119]], [[45.6, -157.2], [61, -157.2], [61, -163.8], [45.6, -163.4]], [[145.4, -85], [151.6, -85.2], [151.6, -89.8], [145.4, -89.8]]]) flat(M.paver, r, C + .1, K.tile(2.6));
-  for (const r of [[[58.4, -73.9], [60.6, -72.6], [63, -73], [63.8, -74.4], [61.6, -76]], [[53.6, -76.6], [55.2, -74.6], [57, -76], [55.2, -78.2]]]) flat(M.green, r, C + .12);
+  for (const r of [[[58.6, -74.6], [60.6, -73.2], [62.6, -73.7], [63.4, -75.2], [61.6, -76.6]], [[53.4, -76.8], [54.8, -74.8], [56.8, -76.4], [55.2, -78.4]]]) flat(M.green, r, C + .12);
   lane(M.path, [[59.4, -76], [57.2, -78.2], [52.3, -83.2]], 2, C + .085); ladder([58.4, -82.4], [62.2, -78.4], 2, M.line, C + .13, .4);
 
   // ---------- the bikeway ----------
-  lane(M.path, BIKE_NORTH.filter(([x]) => x < 152), 2.1, C + .05); lane(M.path, BIKE_NORTH.filter(([x, n]) => x > 160 && n > -113), 2.1, C + .05); lane(M.path, [[200.35, -119.8], [200.5, -128.2]], 2.1, C + .05);
+  lane(M.path, BIKE_NORTH.filter(([x]) => x < 152), 2.1, C + .05); lane(M.path, [...BIKE_NORTH.filter(([x, n]) => x > 160 && n > -112.6), [200.2, -113.8]], 2.1, C + .05); lane(M.path, [[200.4, -119.5], [200.5, -128.9]], 2.1, C + .05);
   for (const p of [[[71, -60.4], [75.2, -63.9], [80, -67.2], [84, -69]], [[148.6, -68.9], [151, -68.2], [154.5, -67.9]], [[159.7, -67.8], [165.5, -67.8]], [[190.4, -82.2], [192.8, -85.2], [194.7, -89]]]) lane(M.green, p, 2.1, C + .07);
   lane(M.concrete, [[157.1, -64.4], [157.1, -71]], 4.4, .1, t6);                                                   // Troy Street's raised crossing
   for (const [x, n, d] of [[100, -71.6, 175], [125, -70.1, 180], [181, -75, 143], [196.6, -100, 95]]) { arrow(x, n, d, "t", M.line, .55, C + .08); }
-  // painted bike lanes on Milwaukee, and green crossings beside the crosswalks
-  const milw = (d) => [[196.1 + .64 * d, -175.8 + .768 * d], [240 + .64 * d, -212.4 + .768 * d]];
-  lane(M.line, milw(2.3), .12, L); lane(M.line, milw(2.9), .12, L); lane(M.line, milw(11.2), .12, L); lane(M.line, milw(10.6), .12, L);
-  ladder([54, -164.6], [55, -177.8], 1.8, M.green, .1); ladder([39.4, -161.8], [32.8, -174.2], 1.8, M.green, .1); ladder([184.3, -133.6], [195.8, -129.4], 1.8, M.green, .1); ladder([166.2, -152.2], [181.6, -165.4], 1.8, M.green, .1); ladder([72.6, -68.6], [66.6, -75.4], 1.6, M.green, .1); ladder([6.6, -118.6], [11.6, -118.6], 1.8, M.green, .1); ladder([14.6, -118.6], [19.2, -118.6], 1.8, M.green, .1); ladder([200.5, -130.6], [200.2, -147.8], 1.8, M.green, .1);
+  // Milwaukee's bike lanes, at street level between the painted lines and the curbs, step up to the bikeway at the corner
+  lane(M.path, BIKE_CORNER, 1.9, C + .05); for (const w of [[3.8, 5.7, [204, -175]], [-5.8, -7.5, [208, -178.5]]]) arrow(...legArrow(LOGAN_SQUARE_LEGS[5], w), "t", M.line, .55);
+  BIKE_CROSSINGS.forEach(([a, b, w], i) => ladder(a, b, w, M.green, i === 7 ? .13 : .1));
 
-  // ---------- lane lines ----------
-  // north side: one lane by the square, a widening yellow median, two lanes, then parking
-  double([[70.2, -71.4], [76, -76], [84, -79.9], [92, -81.9], [100, -82.5], [140, -82.5]]); lane(M.yellow, [[104, -82.2], [120, -81.1], [132, -79.9], [140.4, -79.5]], .12, .08); for (let i = 0; i < 5; i++) { const x = 114 + i * 5.4; lane(M.yellow, [[x, -81.5 + i * .34], [x + 2.2, -82.3]], .2, .08); }
-  dashes([[78, -72.9], [90, -77.8], [98, -79.1], [130, -79.1]], 3, 5); lane(M.line, [[104, -75.9], [137, -75.9]], .12, L); lane(M.line, [[168.6, -76.2], [174, -77.2], [180, -80.8], [186, -86.8], [189.4, -93]], .12, L);
-  const hatchA = [[163, -80.4], [171, -83.4], [178, -88.4], [183, -95.4], [187, -106]], hatchB = [[161.2, -81.8], [164, -83.6], [170, -86.4], [176, -91.4], [181, -98], [186.8, -106]]; lane(M.yellow, [hatchA[0], hatchB[0], ...hatchB.slice(1)], .14, .08); lane(M.yellow, hatchA, .14, .08); [[166, -81.8, 167, -84.6], [171.4, -84, 172, -87.6], [176.6, -87.6, 176, -91], [181, -92.8, 179.4, -95.4]].forEach(([a, b, c, d]) => lane(M.yellow, [[a, b], [c, d]], .2, .08));
-  // east side: two lanes toward the lights, one away
-  double([[187, -106.4], [189.6, -114], [190.4, -120], [190.5, -127.4]]); dashes([[177, -94.6], [182.6, -103.4], [186.4, -113], [187.2, -121], [187.2, -127]], 2.4, 3.6); lane(M.line, [[184.3, -128.6], [190.4, -128.1]], .5, L);
-  // Logan Boulevard, its slip lane, and Milwaukee
-  double([[204.6, -137.4], [211, -132.4], [220, -127.6], [232, -124], [243, -122.6]]); dashes([[206, -132.4], [214, -127.6], [226, -122.8], [243, -118.2]], 3, 5); dashes([[213, -136.2], [222, -131.6], [234, -128], [243, -127]], 3, 5); lane(M.line, [[204.4, -130.2], [206.6, -136.2]], .5, L);
-  double([[193.6, -164.8], ...milw(5.8)]); dashes([[198, -163.6], ...milw(8.4)], 3, 5); lane(M.line, [[195.4, -167.4], [200.6, -163.4]], .5, L);
-  // south side
-  double([[62, -170.4], [120, -170.1], [138, -168.8], [150, -165.4], [163.6, -158.4]]); dashes([[62, -167.3], [118, -167.1], [138, -165.6], [152, -161]], 3, 5); lane(M.line, [[90, -175.4], [138, -175], [152, -171.6]], .12, L); dashes([[134, -172], [150, -168.6], [166.6, -160.6]], 2, 2); dashes([[150, -172.2], [168.6, -163.4]], 2, 2); lane(M.line, [[163.2, -157.6], [171, -166.6]], .5, L); lane(M.line, [[60.8, -164.6], [60.9, -170.2]], .5, L);
-  // west side and Kedzie Boulevard
-  double([[17, -127.4], [16.9, -136], [18.6, -143], [23.6, -151.4], [30.4, -159.6], [36.4, -166.4]]); dashes([[19.8, -146.6], [27.4, -156.2], [34.4, -163.4]], 2, 3); lane(M.line, [[10.2, -133], [10.6, -146], [20.6, -160.4]], .12, L); lane(M.line, [[30.6, -172.6], [36.6, -167.2]], .5, L);
-  double([[41, -76.6], [34.4, -82], [26.6, -89.4], [20, -97.6], [17, -105.4]]); dashes([[46, -78.6], [38.4, -85.6], [30, -93.6], [24, -99.6]], 3, 4); dashes([[37.4, -73.4], [30, -80], [20, -91.4], [13.6, -103]], 3, 4); lane(M.line, [[43.4, -75.2], [47.8, -80]], .5, L);
-  double([[-12.1, -126], [-4.8, -126]]); lane(M.line, [[-5.6, -126.2], [-5.6, -130.4]], .5, L);
-  double([[57, -215], [56.9, -204], [56.4, -197.6]]); dashes([[53.4, -215], [52.6, -206], [49, -196], [45.4, -188]], 3, 5); dashes([[60, -215], [60.2, -204], [61.8, -196.4]], 3, 5); dashes([[62.9, -215], [62.9, -205], [64.6, -196]], 3, 5); lane(M.line, [[61.8, -189.2], [68.8, -190.6]], .5, L);
-  // crosswalks
-  for (const [a, b, w] of [[[-3.4, -121.6], [-3.4, -130.4]], [[6.4, -115.6], [12, -115.6]], [[14.7, -115.6], [19.4, -115.6]], [[148.1, -75.2], [148.1, -79.3]], [[148.1, -82.4], [148.1, -84.7]], [[41.8, -163], [35.8, -174.6], 3.4], [[30.4, -178.4], [25.4, -182.2], 2.6], [[40.9, -185.4], [52.4, -185.4]], [[63, -186], [72, -186.6]], [[57.4, -164.4], [58, -177.8]], [[184.2, -130.6], [195.9, -126.6], 2.6], [[164.4, -153.4], [179.8, -166.8], 4], [[186.6, -169.6], [199, -160.2]], [[202.9, -114.3], [202.9, -119.2]], [[203, -128.4], [203, -148.6]], [[156.9, -72.4], [156.9, -72.6], 0]]) if (w !== 0) ladder(a, b, w || 3);
-  // arrows, by the City's plan
-  for (const [x, n, d, k] of [[88, -75.6, 172, "t"], [88, -78.8, 170, "tl"], [189, -110.6, 110, "t"], [185.6, -120.6, -91, "t"], [189, -120.6, -91, "tl"], [80, -165.7, 180, "tr"], [80, -168.8, 180, "l"], [156, -160.2, 27, "tl"], [157.4, -163.4, 27, "t"], [158.8, -166.6, 27, "r"], [26.6, -161.6, -49, "t"], [35.4, -83.2, 42, "t"], [38, -86.6, 42, "tr"], [58.4, -206, 90, "l"], [61.5, -206, 90, "r"], [64.3, -206, 88, "r"], [212, -127.2, 208, "t"], [213.4, -131, 208, "tl"], [206.6, -170.6, 140, "tl"], [208.6, -168.6, 140, "tr"], [226, -142.6, 0, ""]]) if (k) arrow(x, n, d, k);
+  // ---------- lane lines, all from the centre lines above ----------
+  for (const leg of LOGAN_SQUARE_LEGS) {
+    if (leg.white && !leg.bare) dashes(spline(leg.c), 2.4, 3.6); else if (!leg.white) double(spline(leg.c));
+    for (const [off, a, b, how] of leg.lines) { const p = legLine(leg, off, a, b); if (how === "dash") dashes(p, 2.4, 3.6); else lane(M.line, p, .12, L); }
+    for (const a of leg.arrows) arrow(...legArrow(leg, a), a[3], M.line, .85);
+  }
+  for (const [outline, strokes] of HATCHES) { const o = spline(outline); lane(M.yellow, o, .13, .08); for (const [a, b, c, d] of strokes) lane(M.yellow, [[a, b], [c, d]], .2, .08); }
+  STOPS.forEach((p) => lane(M.line, p, .5, L));
+  CROSSWALKS.forEach(([a, b, w]) => ladder(a, b, w));
 
   // ---------- the monument ----------
   const deck = [[45, -134.1], [66.7, -134.1], [66.7, -112.3], [45, -112.3]]; K.prism(M.concrete, deck, 1.1, T, 5); flat(M.concrete, [[66.7, -126.2], [71.4, -126.2], [71.4, -119.3], [66.7, -119.3]], T, K.tile(5)); sides(M.concrete, [[66.7, -126.2], [71.4, -126.2], [71.4, -119.3], [66.7, -119.3]], .8, T);
