@@ -51,7 +51,11 @@ in `../washington-county-temple/washington-county-temple.md`. Not in the film.
   Nearmap views, looked at only). Colors by eye.
 - Small roof items (drains, vents, rigging sockets) are placed by eye; sidewalks are drawn level.
 
-Left out: the Miro (OpenStreetMap way 145625872), and all signs, plaques, seals, flags and the bus shelter.
+Left out: the Miro (OpenStreetMap way 145625872), and all signs, plaques, seals and the bus shelter.
+
+Flags added 2026-12-23: four on the Washington St front, from OpenStreetMap (nodes 9337890809 to 9337890812: Chicago, Cook
+County, U.S., Chicago, east to west). The 2008 and 2010 photos (`both-2008.jpg`, `county-1.jpg`) show angled poles; where they
+meet the building, their length and their angle are assumed. The flags are the shared `_lib/flags.js`.
 
 ## Sources
 

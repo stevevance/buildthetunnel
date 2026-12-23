@@ -16,9 +16,14 @@
  * CALCULATED: bay 2.845 m, floor 3.84 m. SCALED from photos: band underside 7.9, panel, column and spandrel sizes, piers.
  * ASSUMED: the window recess (0.9 m), the lobby's set-back and core, the annex's south and west faces (13 and 5 bays),
  *   its ground floor, the court structure's use, planters, benches, and the wear. The full list is in the .md.
- * Left out: the Miro in the court (OSM way 145625872), every sign, flag and letter.
+ * Flags (option `flags`, 2026-12-23): Chicago, U.S., Cook County and Chicago, west to east, on the Washington St front (OSM
+ *   nodes 9337890812, -811, -810 and -809). Angled poles as in the 2008-2010 photos; fixed to the band's lower edge, 2.8 m
+ *   long at 50 degrees: ASSUMED.
+ * Left out: the Miro in the court (OSM way 145625872), every sign and letter.
  * Sources: cook-county-admin-69-w-washington.md. 38,496 triangles, 25 materials, about 5,150 instances.
  */
+import { angledFlags } from "../_lib/flags.js";
+
 export const COOK_COUNTY_ADMIN_CENTRE = [-87.6302, 41.88286];
 export const COOK_COUNTY_ADMIN_BBOX = [-87.63045, 41.88259, -87.62951, 41.88315];   // west, south, east, north
 
@@ -124,7 +129,7 @@ class Soup {
 }
 const at = (f, u, y, n) => [f.o[0] + f.u[0] * u + f.n[0] * n, y, f.o[1] + f.u[1] * u + f.n[1] * n];
 
-export function buildCookCountyAdmin({ THREE, origin = COOK_COUNTY_ADMIN_CENTRE, court = true, trees = true } = {}) {
+export function buildCookCountyAdmin({ THREE, origin = COOK_COUNTY_ADMIN_CENTRE, court = true, trees = true, flags = true } = {}) {
   const root = new THREE.Group(); root.name = "cook-county-admin-69-w-washington";
   const [ox, oz] = shift(origin); root.position.set(ox, 0, oz);
   const rnd = seeded(691965), vary = (a, b) => a + (b - a) * rnd();
@@ -466,6 +471,10 @@ export function buildCookCountyAdmin({ THREE, origin = COOK_COUNTY_ADMIN_CENTRE,
     const lamps = [[-14, -30.7], [6.2, -30.7], [27.3, -30.7], [44, -30.7]].map(([u, n]) => ({ u, n, y: SY })).concat([-22, -9, 14, 25].map((n) => ({ u: 55.2, n, y: SY, turn: Math.PI / 2 })));
     instances("lamp-posts", post.geometry(THREE), mats.dark, lamps); instances("lamp-globes", globe.geometry(THREE), mats.globe, lamps);
   }
+
+  /* ---- the four flags on Washington St, x from their OSM nodes ---- */
+  if (flags) root.add(angledFlags({ THREE, name: "county-admin-flags", length: 2.8, angle: 50, hoist: 1.2, fly: 1.9,
+    poles: [["chicago", 23.4], ["us", 27.4], ["cook", 31.9], ["chicago", 37.0]].map(([flag, x]) => ({ at: [x, 8.5, B.z0], n: [0, -1], flag })) }));
 
   /* ---- put it together: the instanced grid, then one mesh per material ---- */
   instances("tower-columns", column(Y0, YC, true), mats.concrete, cols);

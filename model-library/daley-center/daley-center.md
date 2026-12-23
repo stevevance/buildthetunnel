@@ -7,7 +7,8 @@
   +1,960 triangles (10,744 in all), no new materials; footprints, site and other exports unchanged. No Chrome on the
   droplet: built and exported in Node (`model-library/daley-center/refs/node-build.mjs`, paving untextured in that GLB), stills from
   a PIL renderer (`render.py`), and **scene-lint didn't run** (it stalled without Chrome), so lint it on the Mac. OSM puts
-  the Eternal Flame at local [48.6, 43.9], not the model's assumed [-2, 52]; left as it was.
+  the Eternal Flame at local [48.6, 43.9], not the model's assumed [-2, 52]; moved there on 2026-12-23, with its square
+  fence, after the County's 2025 aerial (CookOrtho2025, looked at only) showed it at [49.5, 43.9].
 - **Daley Center: Picasso and plaza revised** (2026-12-13, Mac, Steven's review of the droplet stills). From 18 more
   Commons photos (`model-library/daley-center/refs/more/`): the shoulders plate is also the slide, its low edge on the granite base
   3.3 m in front of the spine, rising north at 38 degrees, its top edge two tall rounded lobes 4.95 m high, with

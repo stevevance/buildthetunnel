@@ -63,8 +63,8 @@
  * its plates stand in different planes (the face 0.45 m before the neck) and only cross one another.
  * Flagpoles (option `flagpoles`, 2026-12-13): the three east of the Picasso, from OSM (U.S., Cook County, Chicago, north to
  * south). Their 24.4 m height and the flags' 1.75 x 2.9 m size are ASSUMED (the LiDAR misses thin poles); the Cook
- * County flag is simplified from Steven's photo. A fourth group by Clark St (with the Illinois flag) and the row south
- * of Washington St are not drawn.
+ * County flag is simplified from Steven's photo. The groups on Clark St and south of Washington St belong to city-hall and
+ * cook-county-admin-69-w-washington, which draw them.
  * Sources: model-library/daley-center/daley-center.md. Counts are on the group as userData.counts (and in the daley-center.json
  * sidecar): 11,932 triangles (268 instances: 60 tower and 96 lobby mullions, 25 jets, 22 trees, 6 planters, 6 shrubs,
  * 5 benches, 26 Picasso rods), 21 materials in the GLB (2026-12-13, exported in Chrome), canvas textures for the
@@ -103,7 +103,8 @@ const TREES = [ // [x, z, height]
   // LiDAR canopy with no OSM node
   [-27.5, 33.5, 12], [-27.0, 41.0, 11.5], [-37.5, 62.5, 12], [57.5, 54.0, 10.5]];
 const STAIRS = [[-22.2, 70.4, -30.5, 70.5], [40.8, 70.1, 49.2, 70.1], [-41.4, 23.9, -41.2, 34.3], [57.1, 22.1, 57.3, 33.7]];
-const FLAME = [-2.0, 52.0];                           // assumed position
+const FLAME = [48.6, 43.9];                           // OSM way 1175466045; the County's 2025 aerial agrees within 1 m
+const FLAME_FENCE = 4.6;                              // its square fence, side in metres (2025 aerial)
 const PLANTER_ROW_Z = 67.5, PLANTER_X = [-13, -1, 11, 23, 35, 47], BENCH_X = [-7, 5, 17, 29, 41];
 
 // ---- The Chicago Picasso (Pablo Picasso, 1967) ----
@@ -480,6 +481,14 @@ export function buildDaleyCenter({ THREE, origin = DALEY_CENTER_CENTRE, plaza = 
     B.add(M.granite, new THREE.CylinderGeometry(0.4, 0.45, 0.85, 12), new THREE.Matrix4().makeTranslation(eu, PLAZA + 0.375, ew));
     B.add(M.bronze, new THREE.CylinderGeometry(0.65, 0.3, 0.4, 16), new THREE.Matrix4().makeTranslation(eu, PLAZA + 0.95, ew));
     B.add(M.flame, new THREE.ConeGeometry(0.28, 0.7, 8), new THREE.Matrix4().makeTranslation(eu, PLAZA + 1.45, ew));
+
+    // its square fence: corner and middle posts with two rails (height assumed)
+    const fh = FLAME_FENCE / 2, FY = PLAZA + 0.9;
+    for (const a of [-1, 0, 1]) for (const b of [-1, 0, 1]) if (a || b) box(M.bronze, eu + a * fh - 0.04, eu + a * fh + 0.04, PLAZA - 0.1, FY + 0.05, ew + b * fh - 0.04, ew + b * fh + 0.04);
+    for (const y of [PLAZA + 0.4, FY]) for (const q of [-1, 1]) {
+      box(M.bronze, eu - fh, eu + fh, y - 0.025, y + 0.025, ew + q * fh - 0.025, ew + q * fh + 0.025);
+      box(M.bronze, eu + q * fh - 0.02, eu + q * fh + 0.02, y - 0.02, y + 0.02, ew - fh, ew + fh);
+    }
 
     // Trees (InstancedMesh): a trunk and a two-lobed canopy, sized from the LiDAR, varied by a seed
     const r = rng(11), n = TREES.length;

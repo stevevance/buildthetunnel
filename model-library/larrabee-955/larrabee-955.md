@@ -6,8 +6,9 @@
   24.1 m (permit), cornice to 25.0 m; one-storey garage wing (assumed 14 x 36 m) behind it on Oak with the 2nd-floor
   terrace. Ground 180.45 m NAVD88 (2022 DTM). The rest of the CHA L stays empty.
 - 6,244 triangles, 11 materials; scene-lint clean. Stills, GLB and sidecar in model-library/larrabee-955/stills/.
-- To check: the rezoning's site plan (O2026-0028726, "Final Narrative and Plans") for the bar's exact size and the
-  garage wing; it could not be opened on the droplet.
+- v2 (2026-12-23): rebuilt from the rezoning's final site plan and elevations (O2026-0028726, 8/28/26). The seven-storey part
+  is an L (58.7 m on Larrabee, 26.5 m deep at Oak, 21.2 m elsewhere), with a three-storey part on Oak and a one-storey podium
+  along the whole alley. The garage door is on the alley, not Oak. The sizes above this line are v1's.
 
 # 955 N. Larrabee (547 W Oak) — sources
 
@@ -32,9 +33,9 @@ Notes:
 - The renderings were viewed through WebFetch, which kept them in the session's tool-results cache; this sandbox
   refused copying them into `model-library/larrabee-955/private/` (and refused `curl`), so `private/` was not created. They were
   used only for shape, facade pattern and colours.
-- Not read: the rezoning's site plan (`O2026-0028726 Final Narrative and Plans.pdf`,
+- Read for v2: the rezoning's site plan and elevations, City Clerk public record, not copied here (`O2026-0028726 Final Narrative and Plans.pdf`,
   https://occprodstoragev1.blob.core.usgovcloudapi.net/matterattachmentspublic/70fd7b0c-71f5-4102-a58e-1db0f1fea03a.pdf).
-  It should settle the bar's exact size and the garage wing; the wing here is assumed.
+  Sizes were scaled off the plan by its lot lines, 198'-6" by 127'-2 1/4".
 - Block Club Chicago (2025-02-11) returned HTTP 429; Hoodline could not be fetched; Crain's not tried (paywall).
 - OpenStreetMap not queried: `sudo /usr/local/bin/overspan` was refused in this sandbox.
 

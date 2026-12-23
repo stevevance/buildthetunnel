@@ -31,12 +31,17 @@
  *     roof deck at 61.7 and parapet to 62.6. Window per bay per floor: four in the base, five behind the columns, two
  *     in the attic. Three bronze entrance bays at the centre of the LaSalle and Clark faces.
  *   - Green roof (City Hall half only, 2001): planted beds 0.5-1.2 m deep in a grid with gravel paths between.
+ *   - Flags (option `flags`, 2026-12-23): the U.S., Illinois and Cook County, south to north, on angled poles over the
+ *     County Building's three Clark St doors (order from OSM nodes 9337890806, 9337890805 and 9337890807; look from
+ *     wm-1.jpg). Their height (7.3 m at the wall), length (4.2 m) and angle (35 degrees) are assumed from that photo.
  *   - Sidewalks 0.15 m high with granite curbs; eight lamp posts per long face, six per short face.
  *
  * Sources: model-library/city-hall/city-hall.md. Counts are on the group as userData.counts (and in the city-hall.json
  * sidecar): 30,530 triangles (2,241 instances: 58 columns as shafts and capitals, 1,653 windows, 6 entrance bays,
  * 410 modillions, 28 lamp posts and globes), 14 materials, seven canvas textures of at most 512 px.
  */
+import { angledFlags } from "../_lib/flags.js";
+
 export const CITY_HALL_CENTRE = [-87.631668, 41.883847];
 
 // The block frame: u east along Randolph, w south along LaSalle, metres from CITY_HALL_CENTRE; turned THETA about y.
@@ -108,7 +113,7 @@ function clipU(poly, side) {
   return out;
 }
 
-export function buildCityHall({ THREE, origin = CITY_HALL_CENTRE, greenRoof = true, sidewalks = true, lamps = true } = {}) {
+export function buildCityHall({ THREE, origin = CITY_HALL_CENTRE, greenRoof = true, sidewalks = true, lamps = true, flags = true } = {}) {
   const R = rng(1911);
 
   // Canvas textures (at most 512 px), painted from the seed
@@ -373,6 +378,13 @@ export function buildCityHall({ THREE, origin = CITY_HALL_CENTRE, greenRoof = tr
     instanced("city-hall-lamp-posts", post, mat.metal, lampsAt, colSetup);
     const globe = new THREE.SphereGeometry(0.28, 10, 6); globe.translate(0, 4.45, 0);
     instanced("city-hall-lamp-globes", globe, mat.globe, lampsAt, colSetup);
+  }
+
+  // ---- The County Building's flags, over its three doors on Clark St (w grows southward) ----
+  if (flags) {
+    const mid = (FACE.w0 + FACE.w1) / 2, bay = (FACE.w1 - FACE.w0 - 2 * PAV) / Math.round((FACE.w1 - FACE.w0 - 2 * PAV) / 6.3);
+    inner.add(angledFlags({ THREE, name: "city-hall-flags", length: 4.2, angle: 35,
+      poles: [["us", 1], ["illinois", 0], ["cook", -1]].map(([flag, k]) => ({ at: [FACE.u1, 7.3, mid + k * bay], n: [1, 0], flag })) }));
   }
 
   // ---- The group, placed for origin, with counts ----
