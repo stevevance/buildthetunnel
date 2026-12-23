@@ -432,7 +432,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const ctx = out.getContext("2d");
 
   const scene = new THREE.Scene();
-  const HAZE = new THREE.Color(0xc4d3e0), DARK = new THREE.Color(0x030506), HAZE_DENSITY = 0.00026;
+  // opts.light (index.html, unless ?nolight or ?hq): sun shadows round whichever camera is in use, falling on lit ground, a stronger sun against
+  // cooler shade, clearer air and a deeper sky (Steven approved it 2026-12-22). (hq is the older, slower way; not both)
+  const LIGHT = !!opts.light && !HQ, SHADOWS = LIGHT || !!HQ;
+  const HAZE = new THREE.Color(LIGHT ? 0xbdd0e2 : 0xc4d3e0), DARK = new THREE.Color(0x030506), HAZE_DENSITY = LIGHT ? 0.00017 : 0.00026;
+  const SUN_LIGHT = LIGHT ? 2.75 : 2.2, SKY_TOP = LIGHT ? 0x3c7dcb : 0x4f8fd6, SKY_MID = LIGHT ? 0x9cc1e6 : 0xa9c8e6;
+  // the ground's materials: lit in LIGHT, so shadows fall on them (the sun and the sky together come to about the flat colour)
+  const flatMat = (o) => (LIGHT ? new THREE.MeshStandardMaterial({ roughness: 1, ...o }) : new THREE.MeshBasicMaterial(o));
+  const asGround = (mesh) => { mesh.userData.ground = true; if (LIGHT && !mesh.geometry.attributes.normal) mesh.geometry.computeVertexNormals(); return mesh; };
   scene.background = HAZE.clone();
   scene.fog = new THREE.FogExp2(HAZE.getHex(), HAZE_DENSITY);
 
@@ -929,7 +936,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   {
     const g = new THREE.SphereGeometry(7000, 24, 12);
     const c = new Float32Array(g.attributes.position.count * 3);
-    const top = new THREE.Color(0x4f8fd6), midc = new THREE.Color(0xa9c8e6), col = new THREE.Color();
+    const top = new THREE.Color(SKY_TOP), midc = new THREE.Color(SKY_MID), col = new THREE.Color();
     for (let i = 0; i < g.attributes.position.count; i++) {
       const h = Math.max(0, g.attributes.position.getY(i) / 7000);
       col.copy(HAZE).lerp(midc, smooth(h * 6)).lerp(top, smooth(h * 1.4));
@@ -955,7 +962,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // (in hq the ground is lit, so the shadows of the buildings and the viaducts fall on it: about half the colour,
     // since the sun and the sky together light it about twice as bright as the flat colour)
     if (HQ) { const m = new THREE.Mesh(g, grain(new THREE.MeshStandardMaterial({ color: new THREE.Color(color).multiplyScalar(0.5), roughness: 1, ...extra }), kind)); m.receiveShadow = true; scene.add(m); return; }
-    scene.add(new THREE.Mesh(g, grain(new THREE.MeshBasicMaterial({ color, ...extra }), kind)));
+    scene.add(asGround(new THREE.Mesh(g, grain(flatMat({ color, ...extra }), kind))));
   };
   const trenchOutline = (d0, d1) => {
     const c = [];
@@ -993,10 +1000,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    const m = new THREE.Mesh(g, material || new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide }));
+    const m = asGround(new THREE.Mesh(g, material || new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })));
     scene.add(m); return m;
   };
-  flatPolys(city.parks, 0.02, 0, grain(new THREE.MeshBasicMaterial({ color: 0x7fa56a, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass"));
+  flatPolys(city.parks, 0.02, 0, grain(flatMat({ color: 0x7fa56a, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass"));
   // The water, 8 ft (2.44 m) below the street, with a wall down to it along every bank
   const RIVER_DOWN = 2.44;
   flatPolys(city.water, -RIVER_DOWN, 0x5d8fc0, null, offRailway);
@@ -1128,7 +1135,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    scene.add(new THREE.Mesh(g, grain(new THREE.MeshBasicMaterial({ color: 0x5c6063, side: THREE.DoubleSide }), "asphalt")));
+    scene.add(asGround(new THREE.Mesh(g, grain(flatMat({ color: 0x5c6063, side: THREE.DoubleSide }), "asphalt"))));
     const gs = new THREE.BufferGeometry();
     gs.setAttribute("position", new THREE.Float32BufferAttribute(sides, 3));
     scene.add(new THREE.Mesh(gs, new THREE.MeshBasicMaterial({ color: 0x3e4245, side: THREE.DoubleSide })));
@@ -2208,7 +2215,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     if (!LOOK) plantTrees(spots);
     else {                                                         // leafy ones, on grass out to the last row
       scene.add(...LOOK.leafyTrees(spots));
-      const grassMat = grain(new THREE.MeshBasicMaterial({ color: 0x7c9a5f, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass");
+      const grassMat = grain(flatMat({ color: 0x7c9a5f, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass");
       const a = K47.d + 50, n = Math.ceil((K27.d - 50 - a) / 6), P = (i, lat) => at(a + i * 6, lat).p.setY(0.015);
       for (const sg of [-1, 1]) ribbon((i) => [P(i, sg * 20), P(i, sg * 36)], n, grassMat);
     }
@@ -4563,8 +4570,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // (in hq the sky's environment map lights the shade, so the hemisphere light drops to a third and the ambient light goes:
   // otherwise the shade is lit twice and the shadows wash out)
   const HEMI = HQ ? 0.5 : 1.5;
-  const hemi = new THREE.HemisphereLight(0xdfeaf5, 0x2a2a28, HEMI);
-  const sun = new THREE.DirectionalLight(0xfff3e0, 2.2);
+  const hemi = new THREE.HemisphereLight(LIGHT ? 0xdbe7f4 : 0xdfeaf5, LIGHT ? 0x55524a : 0x2a2a28, HEMI);   // (LIGHT: bluer from the sky, and some back up off the ground)
+  const sun = new THREE.DirectionalLight(LIGHT ? 0xfff0dc : 0xfff3e0, SUN_LIGHT);
   sun.position.set(0.42, 0.78, 0.46);
   const ambient = new THREE.AmbientLight(0x8fa3b0, 0.16);
   scene.add(hemi, sun);
@@ -4579,7 +4586,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
      haze's colour. The dome follows the camera, so they're as far away as the sky, and they don't move. ---- */
   if (CLOUDS && !HQ) {
     const W = 4096, H = 2048, tx = SUN_DIR.x / Math.hypot(SUN_DIR.x, SUN_DIR.z), tz = SUN_DIR.z / Math.hypot(SUN_DIR.x, SUN_DIR.z);
-    const top = new THREE.Color(0x4f8fd6), midc = new THREE.Color(0xa9c8e6), col = new THREE.Color(), lit = new THREE.Color(CLOUD_LIT), shade = new THREE.Color(CLOUD_SHADE);
+    const top = new THREE.Color(SKY_TOP), midc = new THREE.Color(SKY_MID), col = new THREE.Color(), lit = new THREE.Color(CLOUD_LIT), shade = new THREE.Color(CLOUD_SHADE);
     const cvs = document.createElement("canvas"); cvs.width = W; cvs.height = H;
     const cx = cvs.getContext("2d"), img = cx.createImageData(W, H), px = img.data, tmp = new THREE.Color();
     for (let r = 0; r < H; r++) {
@@ -4611,7 +4618,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
      on glass, steel and the train's stainless. The haze takes the colour of the sky's horizon, so the far city fades
      into the sky instead of a band of a different blue. The shadow box is 240 m square round the view (not the train), at
      4096 texels (about 6 cm each), and every mesh within 300 m of the line casts and receives (markShadows, below). */
-  const SHADOW_HALF = 120;                                        // hq: half the shadow box's width, in metres
+  let SHADOW_HALF = 120;                                          // half the shadow box's width, in metres (hq and LIGHT; in LIGHT wider for high cameras)
+  if (LIGHT) { sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 2.5; sun.shadow.bias = -0.0003; }
   const SUN_R = new THREE.Vector3().crossVectors(new THREE.Vector3(0, 1, 0), SUN_DIR).normalize(), SUN_U = new THREE.Vector3().crossVectors(SUN_DIR, SUN_R);
   if (HQ) {
     sun.shadow.mapSize.set(4096, 4096); sun.shadow.radius = 2.5; sun.shadow.bias = -0.0002; sun.shadow.normalBias = 0.04;
@@ -4659,13 +4667,21 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     if (key === shadowFrame) return;                              // (NaN never matches: the previews always redraw)
     shadowFrame = key;
     cam.getWorldPosition(camAt); cam.getWorldDirection(camDir);
+    let away = 500;
+    if (LIGHT) {
+      SHADOW_HALF = Math.min(1000, Math.max(120, camAt.y * 4)); away = 500 + SHADOW_HALF * 1.5;
+      sun.shadow.normalBias = 0.05 * SHADOW_HALF / 120;
+      Object.assign(sun.shadow.camera, { left: -SHADOW_HALF, right: SHADOW_HALF, top: SHADOW_HALF, bottom: -SHADOW_HALF, near: 1, far: away * 2 });
+      sun.shadow.camera.updateProjectionMatrix();
+    }
     const flat = Math.hypot(camDir.x, camDir.z) || 1;
     // how far ahead, along the ground: to where the view meets it when looking down (the shots from outside), else most of a box
-    const ahead = camDir.y < -0.02 ? Math.min((Math.max(camAt.y, 0) / -camDir.y) * flat, SHADOW_HALF * 1.6) : SHADOW_HALF * 0.7;
+    let ahead = camDir.y < -0.02 ? Math.min((Math.max(camAt.y, 0) / -camDir.y) * flat, SHADOW_HALF * 1.6) : SHADOW_HALF * 0.7;
+    if (LIGHT) ahead = Math.min(ahead, SHADOW_HALF * 0.75);        // (so the box reaches back to what's just below the camera)
     shadowAt.set(camAt.x + (camDir.x / flat) * ahead, 0, camAt.z + (camDir.z / flat) * ahead);
     const tx = (2 * SHADOW_HALF) / 4096, a = shadowAt.dot(SUN_R), b = shadowAt.dot(SUN_U);
     shadowAt.addScaledVector(SUN_R, Math.round(a / tx) * tx - a).addScaledVector(SUN_U, Math.round(b / tx) * tx - b);
-    sun.target.position.copy(shadowAt); sun.position.copy(shadowAt).addScaledVector(SUN_DIR, 500); sun.target.updateMatrixWorld();
+    sun.target.position.copy(shadowAt); sun.position.copy(shadowAt).addScaledVector(SUN_DIR, away); sun.target.updateMatrixWorld();
     renderer.shadowMap.needsUpdate = true;
   };
   const head = new THREE.SpotLight(0xfff4e0, 260, 170, 0.55, 0.8, 1.5);
@@ -5213,7 +5229,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     if (!air && COVER[0] < COVER[1]) under = Math.max(under, 0.7 * smooth((dist - (COVER[0] - 12)) / 25) * (1 - smooth((dist - (COVER[1] - 10)) / 25)));   // under McCormick Place
     scene.fog.color.copy(HAZE).lerp(DARK, under);
     scene.fog.density = HAZE_DENSITY + (0.0105 - HAZE_DENSITY) * under;
-    hemi.intensity = HEMI * (1 - under); sun.intensity = 2.2 * (1 - under);
+    hemi.intensity = HEMI * (1 - under); sun.intensity = SUN_LIGHT * (1 - under);
     scene.environmentIntensity = 1 - under;                       // (hq: the sky's light, which doesn't reach underground either)
     head.intensity = 30 + 230 * under;
     camera.visible = !air; train.visible = air && !dark && !river;   // the cab interior and the train's outside never share a frame (in the river shot the ghost stands in)
@@ -5275,7 +5291,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (!dark) {
         placeTrain(train, Math.min(dist + NOSE, LENGTH - 2), sideAt, 1);
         const frame = Math.round(t * FPS);
-        if (HQ) aimShadow(airCam, frame * 2 + 1);                 // hq: the box round the view (keyed apart from the cab's, for the dissolves)
+        if (SHADOWS) aimShadow(airCam, frame * 2 + 1);                 // hq: the box round the view (keyed apart from the cab's, for the dissolves)
         else {
           const md = Math.min(dist + NOSE, LENGTH - 2) - TRAIN_LONG / 2, mid = at(md, sideAt(md)).p;   // the shadow box, centred on the train
           sun.target.position.copy(mid); sun.position.copy(mid).addScaledVector(SUN_DIR, 200); sun.target.updateMatrixWorld();
@@ -5283,7 +5299,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         }
       }
       if (river) placeTrain(ghost, Math.min(dist + NOSE, LENGTH - 2), sideAt, 1);
-      shadowCatcher.visible = !HQ && !dark && !river;             // (in hq the ground and the ballast take the shadows themselves)
+      shadowCatcher.visible = !SHADOWS && !dark && !river;             // (in hq the ground and the ballast take the shadows themselves)
       if (cubeShot) cubeShot(); else { draw(airCam); if (river) drawGhost(); }   // (or the web page's 360 view: see cube)
       shadowCatcher.visible = false;
       return;
@@ -5296,7 +5312,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     camera.lookAt(at(dist + 30, sideAt(dist + 30) - 0.2, 1.75).p);
     camera.rotateOnWorldAxis(eye.tan, -bankAt(dist));             // the cab leans with the track
     sky.position.set(eye.p.x, 0, eye.p.z);
-    if (HQ && under < 1) aimShadow(camera, Math.round(t * FPS) * 2);   // hq: shadows round the cab's view too (before, only the shots from outside had any)
+    if (SHADOWS && under < 1) aimShadow(camera, Math.round(t * FPS) * 2);   // hq: shadows round the cab's view too (before, only the shots from outside had any)
     draw(camera);
   }
 
@@ -5842,8 +5858,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // buildings near the track), set here once the whole scene is built, so no module needs to know. Points every 25 m
   // along the line go into 300 m grid cells; a mesh counts if its bounding sphere comes within 300 m of one of them.
   // Left out: unlit (MeshBasicMaterial) and see-through meshes, the sky, and the cab's interior (camera's children),
-  // whose roof would otherwise put the whole dashboard in shadow.
-  if (HQ) {
+  // whose roof would otherwise put the whole dashboard in shadow. In LIGHT the unlit ones (the city's buildings) cast too, the
+  // ground takes shadows but casts none, and leaves cast but take none (on a crown of cards they'd only be noise).
+  if (SHADOWS) {
     const NEAR = 300, cells = new Map(), key = (x, z) => Math.floor(x / NEAR) + "," + Math.floor(z / NEAR);
     for (let d = 0; d <= LENGTH; d += 25) { const p = at(d, 0).p, k = key(p.x, p.z); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(p); }
     const near = (c, r) => {                                       // within NEAR + r of the line?
@@ -5858,14 +5875,19 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.traverse((o) => {
       if (!o.isMesh || o === sky || cab.has(o)) return;
       const m = Array.isArray(o.material) ? o.material[0] : o.material;
-      if (!m || m.isMeshBasicMaterial || m.isShadowMaterial || m.transparent || !m.depthWrite) return;
+      if (!m || m.isShadowMaterial || m.transparent || !m.depthWrite) return;
+      if (LIGHT) {
+        if (o.userData.ground) { o.receiveShadow = true; return; }
+        if (!m.colorWrite) return;
+        if (m.isMeshBasicMaterial) { if (o.geometry.attributes.position && !o.isInstancedMesh) { o.geometry.computeBoundingBox(); const h = o.geometry.boundingBox; o.castShadow = h.max.y - h.min.y > 1; } return; }
+      } else if (m.isMeshBasicMaterial) return;
       if (o.isInstancedMesh) { if (!o.boundingSphere) o.computeBoundingSphere(); sph.copy(o.boundingSphere); }
       else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sph.copy(o.geometry.boundingSphere); }
       sph.applyMatrix4(o.matrixWorld);
       if (sph.radius > 5000 || !near(sph.center, sph.radius)) return;
-      o.castShadow = true; o.receiveShadow = true; marked++;
+      o.castShadow = true; o.receiveShadow = !o.userData.leaves; marked++;
     });
-    console.log(`[direct] hq: ${marked} meshes cast and take shadows`);
+    console.log(`[direct] ${HQ ? "hq" : "light"}: ${marked} meshes cast and take shadows`);
   }
 
   // One output frame = SUBFRAMES renders spread over the shutter time, averaged.
@@ -6017,7 +6039,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   scene.add(previewCam);
   function preview(i, station = 0) {
     const S = ALL[station], spots = peopleSpots.filter((o) => o.station === station);
-    if (S.outdoor) { scene.fog.color.copy(HAZE); scene.fog.density = HAZE_DENSITY; scene.background.copy(HAZE); hemi.intensity = HEMI; sun.intensity = 2.2; scene.environmentIntensity = 1; }
+    if (S.outdoor) { scene.fog.color.copy(HAZE); scene.fog.density = HAZE_DENSITY; scene.background.copy(HAZE); hemi.intensity = HEMI; sun.intensity = SUN_LIGHT; scene.environmentIntensity = 1; }
     else { scene.fog.color.copy(DARK); scene.fog.density = 0.0105; scene.background.copy(DARK); hemi.intensity = 0; sun.intensity = 0; scene.environmentIntensity = 0; }
     camera.visible = false; train.visible = false; oncoming.visible = false; meetTrain.visible = false;
     const close = (kind, n = 0) => {
@@ -6043,7 +6065,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       ...[0, 1, 2, 3].map((n) => () => close("standing", n))][i % 19]();
     previewCam.updateProjectionMatrix();
     sky.position.set(previewCam.position.x, 0, previewCam.position.z);   // (the dome round this camera too, as drawScene does)
-    if (HQ) aimShadow(previewCam, NaN);                            // (hq: the shadow box round this view)
+    if (SHADOWS) aimShadow(previewCam, NaN);                       // (hq: the shadow box round this view)
     draw(previewCam);
     ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
   }
@@ -6055,7 +6077,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // the sky dome centred on this camera: it was left wherever the last shot put it, kilometres off, so the camera saw the
     // far side of the 7 km dome from outside it, a pale streak down the sky (Steven, 2026-12-08: "a break or seam in the sky")
     sky.position.set(previewCam.position.x, 0, previewCam.position.z);
-    previewCam.updateProjectionMatrix(); if (HQ) aimShadow(previewCam, NaN); draw(previewCam); ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
+    previewCam.updateProjectionMatrix(); if (SHADOWS) aimShadow(previewCam, NaN); draw(previewCam); ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
   }
   const KXo = 111320 * Math.cos(city.origin[1] * Math.PI / 180), KYo = 111070;
   const toLonLat = (p) => [+(city.origin[0] + p.x / KXo).toFixed(6), +(city.origin[1] - p.z / KYo).toFixed(6)];

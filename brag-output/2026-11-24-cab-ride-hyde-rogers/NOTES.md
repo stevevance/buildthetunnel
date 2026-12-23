@@ -1949,6 +1949,12 @@ A trial on the whole scene, outside the repo (2026-12-22; not in the film):
   strip of grass runs under the trees from 47th to 27th (assumed, after the aerials). It costs about 15% of the speed in both
   places. `--no-look` (stills: `PARAMS=nolook`) goes back. The library models' own trees and the 360 views aren't changed; the
   GLB export (`sceneGlb()`) hasn't been tried with it.
+- Since 2026-12-22 (Steven: "it looks good") the sun casts shadows round whichever camera is in use (`LIGHT` in
+  `assets/cab-ride.js`): the ground is lit so they fall on it, the map is drawn once a frame, and its box grows with the
+  camera's height (240 m across in the cab, up to 2 km). The sun is stronger, the haze a third thinner, the sky deeper. Frames
+  take 20-35% longer. The city layer's buildings cast shadows but take none (they're unlit), nor does the water. `--no-light`
+  (stills: `PARAMS=nolight`) goes back. Before remaking a 360 view, check it: the box sits ahead of the camera, so what's
+  behind may have no shadows.
 - `direct-render.mjs --draft`: 2 motion-blur samples instead of 8 or more; 2.8 to 3.8 times as fast a frame at t = 44-47.
 - `direct-render.mjs --workers N` / `--parts N`: the film in parts, joined without re-encoding. Checked at 44-48 s: same frame
   count and sound as one render. Two workers on the 16 GB Mac were slower than one; not yet timed on a server.

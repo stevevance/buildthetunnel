@@ -165,6 +165,7 @@
       // towers instead of its mezzanine and station house (the mezzanine is the default since 2026-12-08)
       // ?noclouds: a clear sky, without assets/clouds.js's clouds
       // ?nobattery: the overhead line all the way and the four-car train, not the battery train (assets/cab-ride.js BATTERY)
+      // ?nolight: without the sun's shadows, stronger light and clearer air, as before 2026-12-22 (LIGHT in assets/cab-ride.js)
       // ?nolook: flat ground, ballast and concrete and the old faceted trees, as before 2026-12-22 (assets/surfaces.js)
       // Motion blur: from 3 pictures a frame, each spread along the motion (assets/motion-blur.js), the default since 2026-12-22;
       // ?blur=N: from N; ?blur=old: 8 or more plain ones averaged, as before (hq always does this); ?draft: 2 plain ones
@@ -197,7 +198,7 @@
         city.buildings = city.buildings.filter((b) => { const xs = b.p.filter((_, i) => i % 2 === 0), zs = b.p.filter((_, i) => i % 2 === 1); const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2; return !rings.some((r) => inRingD(cx, cz, r)); });
       }
       const ride = createCabRide(THREE, city, document.getElementById("cab"), W, H, { img, geo }, logos, captions, USE_HUMANS ? humans : null, artwork,
-        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), draft: params.has("draft"), blur, look: !params.has("nolook"), hq });
+        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), draft: params.has("draft"), blur, look: !params.has("nolook"), light: !params.has("nolight"), hq });
       for (const { slug, m } of devmapMods) {
         const build = Object.keys(m).find((k) => k.startsWith("build"));
         if (!build) { devmapFailed.push(`${slug}: no build* export`); continue; }

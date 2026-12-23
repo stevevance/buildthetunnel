@@ -170,6 +170,7 @@ export function createSurfaces({ THREE, anisotropy = 8 }) {
         const a = h(t.c * 71), b = h(t.c * 113);
         tint.set(shape.tint); tint.r *= 0.85 + 0.35 * a; tint.g *= 0.88 + 0.24 * b; tint.b *= 0.85 + 0.3 * a; leaves.setColorAt(i, tint);
       });
+      leaves.userData.leaves = true;                               // (cab-ride.js LIGHT: they cast shadows and take none)
       out.push(leaves, wood);
     });
     return out;
