@@ -145,7 +145,9 @@ profile; `GAPS` puts a plate-girder bridge wherever a street (not a service road
 | Oakwood, 27th | at grade (even a shallow cut) | 0 |
 | UP North, Chicago/Halsted | at grade, under the Chicago Ave and Halsted St viaducts (the LiDAR's ~6 m there is the viaducts, not the track) | 0 |
 | Division/Elston, North Ave | Division 4.4 m, North 4.2 m | rises to 4.4 m |
-| Clybourn to Rogers Park | Ashland 5.5 m; Sunnyside-Winnemac 4.4-5.7 m; fill +3.3 to +4.1 m | 5.0 m |
+| Clybourn to Fullerton | Ashland 5.5 m | 5.0 m, but for the sag below |
+| Fullerton to about Bryn Mawr | fill +3.4 m Fullerton to Cornelia, +4.2 m at Addison, +3.5 to +3.6 m to Lawrence, +3.7 to +4.0 m on to Bryn Mawr | the measured fill (`FILL`, `lowered(d)`, since 2026-12-23); 24 streets dip under it (`DIPS`) |
+| Hollywood to Howard | fill +4.7 to +5.0 m | 5.0 m |
 | Armitage to Webster (within the above) | 2017 LiDAR: fill +3.9 m just past Armitage, +3.2 to +3.5 m to Elston, +2.4 to +3.0 m from Elston to 100 m short of Webster, +3.1 to +3.2 m near Webster; rail to street: Armitage 4.65 m, Elston 5.2 m, Webster 4.5 m | sags to 3.0 m midway (`EMB_SAG`); Armitage and Webster 4.7 m; Elston dips 2.0 m (`DIPS`) |
 
 North of Clybourn (Armitage to Webster, about 500 m) the 2022 LiDAR's bare-earth model reads 2-4 m below the track, as
@@ -1228,7 +1230,8 @@ removed. Howard/Clark's trip card (326.38-332.38), "Plan your own trip" (332.58-
 left as in v10. Rumble remade, `tools/place-audio.mjs` re-run. Chapters (dry run): Rogers Park 5:06, Howard/Clark 5:20,
 Credits 5:37.
 
-**Evanston to Salt Shed.** Steven: "right after division/halsted, add a card that says 'evanston to salt shed, tk minutes
+**Evanston to Salt Shed.** (Numbers updated 2026-12-23: 48 vs 38, since the planner's walking limit changed on 2026-11-29;
+it calls that 9 minutes faster. The text below is the first version.) Steven: "right after division/halsted, add a card that says 'evanston to salt shed, tk minutes
 faster'". A trip card, "EVANSTON TO SALT SHED", Evanston (Davis St) to Salt Shed, 56 today vs 38 with CrossTowner (18
 minutes faster), from `HERO_END + 7.5` to `arrive(CLY) - 1.2` (231.66-239.13: 1.7 s after the train leaves Division/
 Elston, once "TODAY'S TRACKS" is done). Numbers from the planner's own code run in Node on its local data (planner/app.js's
@@ -1968,3 +1971,26 @@ A trial on the whole scene, outside the repo (2026-12-22; not in the film):
 - `direct-render.mjs --workers N` / `--parts N`: the film in parts, joined without re-encoding. Checked at 44-48 s: same frame
   count and sound as one render. Two workers on the 16 GB Mac were slower than one; not yet timed on a server.
 - `stills.mjs --serve`: keeps the film loaded between calls, and reloads when a file it uses changes.
+
+## The to-do round of 2026-12-23
+
+Steven: "work on all of thoes except for platform heights and ensure the latest model revisions are in tehre."
+
+- **Chicago/Halsted: the island platform.** One island 7.5 m wide in place of two side platforms. The tracks spread from 2.15 to
+  5.45 m each side of the line between the tunnel ramp's end and the platform (`CH_SPREAD`, `spread(d)`) and close within 130 m
+  north of it; doors open on the right, and next13 says so. One stair and one glazed elevator stand in the middle, up to the
+  mezzanine; its columns moved outside the tracks (7.97 m out), the art wall west of the elevator, the planters to the
+  edges. All assumed. The standalone model in `model-library/chicago-halsted-station/` has the same design; the gallery's stills
+  and GLB don't yet.
+- **Flicker.** Fixed: McCormick Place's ceiling panels, the rail fixings, the viaduct's soffits, the stairs' stringers and treads,
+  Union Station's headhouse cornice, Clybourn's elevator tower, 8 buildings listed twice in the city file (`TWICE`), and the parts of towers in the
+  city layer that share a wall (224 pairs, Trump Tower's among them): `extrude` now draws such a wall once (`WALLS`). The checker
+  confirms by looking straight at the overlap, from inside a building if need be, so walls between touching buildings and undersides
+  still count: look at a still before fixing one.
+- **Models.** The film reads `model-library/` as it stands, so models it uses are at their latest. Added: the Griffin MSI with its south
+  entrance (in place of `assets/msi.js`, now unused), the south portal, and 24 more in `DISTANT`. Left out because they'd be specks from the
+  line: 111-s-halsted, thompson-center, chicago-temple, inspire-west-town, westhaven-park-iid, northwest-tower-erie, casa-nayarit,
+  chicago-theatre, 1628-w-division, state-lake-station, fulton-651-665-w, city-hall, 227-w-chicago, cook-county-hospital,
+  lake-shore-drive-bridge, 105-n-halsted, larrabee-955, randolph-lake-east, dusable-park. Not tried: north-branch-lincoln-yards (its water
+  would clash with the film's), lake-park-4160.
+- `tools/place-audio.mjs` needs `node --preserve-symlinks --preserve-symlinks-main`, as `model-library` is a link (`build.py` passes them).

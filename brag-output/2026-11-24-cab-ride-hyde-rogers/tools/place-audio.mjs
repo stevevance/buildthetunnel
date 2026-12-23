@@ -3,7 +3,7 @@
  * Time the announcements and chimes in index.html to the ride, and set the
  * composition's length to the ride's.
  *
- *   node tools/place-audio.mjs
+ *   node --preserve-symlinks --preserve-symlinks-main tools/place-audio.mjs     (model-library is a link: without them its imports fail)
  *
  * The ride's timing (when the train stops at each station, how long it dwells)
  * is computed inside assets/cab-ride.js, so this builds the ride without a

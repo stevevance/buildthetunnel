@@ -156,17 +156,15 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 - Done: a second train, the CrossTowner double-decker (`assets/kiss-train/`, from `assets/Caltrain-KISS-project.zip`),
   four cars, redesigned; it is the train seen on the UP North, the Metra Electric and in the tunnel (see NOTES).
 - Done: Bally's Chicago replaced with the model in `assets/Ballys-Chicago-Project.zip` (`assets/ballys-resort/`).
-- Fix the flicker (z-fighting) that `tools/scene-lint.mjs --only flicker --confirm-flicker` confirms (2026-12-08: 146 of
-  371 overlapping pairs showed it in pictures, about 9 minutes to run). Biggest first: two textured surfaces over about
-  1,800 m² at Randolph/Clinton and Rogers Park; McCormick Place's lit ceiling panels against the ceiling (about 560 m²);
-  a 100 m² overlap at Chicago/Halsted; stair treads against their concrete frames at several stations. Re-run the check
-  after each fix. Caveat: hiding an object for the comparison pictures also hides its shadow, so a few may be false
-  alarms; check each in a still before changing it.
-- The scene checker's smaller leftovers (2026-12-08): the Division/Elston name signs flagged as flush (11, not seen in
-  stills) and edge contacts on the Taylor/Clinton and Division/Elston hung signs (3).
-- Redraw Chicago/Halsted with an island platform instead of the two side platforms (Steven, 2026-12-10). A big job: the
-  station house, the mezzanine, the elevators and the stairs all need redesigning around it, in the film
-  (`openStation`'s `stair.mezz` in `assets/cab-ride.js`) and in the standalone `assets/chicago-halsted-station.js`.
+- Done 2026-12-23: the flicker (z-fighting) that `tools/scene-lint.mjs --only flicker --confirm-flicker` confirmed and that can be
+  seen: see NOTES, "Flicker". What the check still confirms was looked at in stills: undersides, and the walls between
+  touching buildings, which no camera sees.
+- Done 2026-12-23: the Division/Elston name signs stand clear of their posts, and the hung signs' rods stop at the boards' tops.
+- Done 2026-12-23: Chicago/Halsted has an island platform, in the film and in `model-library/chicago-halsted-station/` (see NOTES,
+  "Chicago/Halsted: the island platform"). Still to do: the gallery's stills and GLB show the old two-platform station.
+- Done 2026-12-23: the trip cards match the Trip Planner (8 AM). Evanston to the Salt Shed is 48 vs 38 (was 56 vs 38), and Foundry
+  Park to Soldier Field 51 vs 22, station to station (was 51 vs the film's ride). Unchanged: 59th to Rogers Park 79 vs 49, Howard/Clark
+  to the conservatory 64 vs 49. The cab ride page's transcript keeps the old numbers until a new video goes up.
 
 ## Modeling wishlist
 
@@ -277,9 +275,6 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 - The embankment north of Clybourn: between Armitage and Webster the track bed stands only 2.3-3.7 m above the ground
   24-60 m out (2017 LiDAR, which keeps the fill the 2022 classifier dropped), but the film raises "Clybourn to Rogers
   Park" 5.0 m. The streets dip under it (about 5.1 m clear at Elston, 4.6 m at Webster). Lower that stretch? Not changed.
-- Lower the rail bed from the North Branch to Rogers Park (Steven, 2026-11-27: to do). The fill there is +3.3 to +4.1 m
-  above the ground beside it, but the film raises the whole stretch 5.0 m (that's the streets' depth under the rail,
-  as the LiDAR shows the streets dipping). Do it as from Clybourn to Webster: a gentle sag in `EMB` (under 1%) to the
-  measured fill, and dip each street that passes under (`DIPS`, `streetDip`) to its measured depth. The 2022 bare earth
-  drops the fill from the river to Fullerton too; use the 2017 LiDAR (`IL_Cook_DEM_2018`).
+- Done 2026-12-23: the rail bed is lowered to the measured fill from Fullerton to about Bryn Mawr, and 24 streets dip under it
+  (NOTES, "Embankments"). From Hollywood to Howard the fill measures 4.7-5.0 m, so that stretch keeps its 5.0 m.
 

@@ -71,7 +71,7 @@ const T0 = Date.now(), log = (...a) => console.error(...a);
 
 /* ---- one headless Chrome at a time: wait for another job's to finish ---- */
 const otherChrome = () => { try { return execFileSync("pgrep", ["-f", "Google Chrome.*--headless"]).toString().trim(); } catch { return ""; } };
-for (let waited = 0; otherChrome(); waited += 30) {
+for (let waited = 0; !process.argv.includes("--no-wait") && otherChrome(); waited += 30) {   // (--no-wait: go ahead beside an idle one left by another project)
   if (waited >= 1200) { console.error("scene-lint: another headless Chrome has been running for 20 min; giving up"); process.exit(2); }
   log(`scene-lint: another headless Chrome is running; waiting (${waited} s so far)`);
   await new Promise((r) => setTimeout(r, 30000));

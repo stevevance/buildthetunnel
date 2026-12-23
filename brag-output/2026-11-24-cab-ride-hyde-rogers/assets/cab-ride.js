@@ -43,7 +43,9 @@ import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.j
 import { buildBallysResort, ballysPlan } from "../model-library/ballys-resort/ballys-resort.js";
 import { peopleKit } from "../model-library/_lib/people.js";
 import { buildObamaCenter, obamaSite } from "../model-library/obama-center/obama-center.js";
-import { buildMSI, msiSite } from "./msi.js";
+import { buildGriffinMsi, griffinMsiBuildingFootprints } from "../model-library/griffin-msi/griffin-msi.js";
+import { buildGriffinMsiSouthEntrance } from "../model-library/griffin-msi-south-entrance/griffin-msi-south-entrance.js";
+import { buildSouthPortal, southPortalSite } from "../model-library/south-portal/south-portal.js";
 import { LAKE_SHORE } from "./lake.js";
 import { buildMuseumPark, museumParkSite } from "../model-library/museum-park/museum-park.js";
 import { buildHalstedPointe, halstedPointeSite } from "../model-library/halsted-pointe/halsted-pointe.js";
@@ -122,6 +124,30 @@ import { buildSheridan2800, sheridan2800Site, sheridan2800BuildingFootprints } f
 import { buildLegacy60EMonroe, legacy60EMonroeSite, legacy60EMonroeBuildingFootprints } from "../model-library/legacy-60-e-monroe/legacy-60-e-monroe.js";
 import { buildStCharlesAirLine, stCharlesAirLineSite } from "../model-library/st-charles-air-line/st-charles-air-line.js";
 import { buildHeritage130NGarland, heritage130NGarlandSite, heritage130NGarlandBuildingFootprints } from "../model-library/heritage-130-n-garland/heritage-130-n-garland.js";
+import { buildDesplaines135, desplaines135Site, desplaines135BuildingFootprints } from "../model-library/135-n-desplaines/135-n-desplaines.js";
+import { buildHuron310, huron310Site, huron310BuildingFootprints } from "../model-library/310-w-huron/310-w-huron.js";
+import { buildMorgan370, morgan370Site, morgan370BuildingFootprints } from "../model-library/370-n-morgan/370-n-morgan.js";
+import { buildVanBuren566, vanBuren566Site, vanBuren566BuildingFootprints } from "../model-library/566-w-van-buren/566-w-van-buren.js";
+import { buildWMadison727, wMadison727Site, wMadison727BuildingFootprints } from "../model-library/727-w-madison/727-w-madison.js";
+import { buildArkadiaTower, arkadiaTowerSite, arkadiaTowerBuildingFootprints } from "../model-library/arkadia-tower/arkadia-tower.js";
+import { buildClementeHighSchool, clementeHighSchoolSite, clementeHighSchoolBuildingFootprints } from "../model-library/clemente-high-school/clemente-high-school.js";
+import { buildCrownePlazaWestLoop, crownePlazaWestLoopSite, crownePlazaWestLoopBuildingFootprints } from "../model-library/crowne-plaza-west-loop/crowne-plaza-west-loop.js";
+import { buildEastBankStorage, eastBankSite, eastBankBuildingFootprints } from "../model-library/east-bank-storage/east-bank-storage.js";
+import { buildGreektownMuseumAndLofts, greektownMuseumAndLoftsSite, greektownMuseumAndLoftsBuildingFootprints } from "../model-library/greektown-museum-and-lofts/greektown-museum-and-lofts.js";
+import { buildHaberdasherAndEdge, haberdasherAndEdgeSite, haberdasherAndEdgeBuildingFootprints } from "../model-library/haberdasher-and-edge/haberdasher-and-edge.js";
+import { buildLakeFultonEast, lakeFultonEastSite, lakeFultonEastBuildingFootprints } from "../model-library/lake-fulton-east/lake-fulton-east.js";
+import { buildLakeStreetLKennedy, lakeStreetLKennedySite, lakeStreetLKennedyBuildingFootprints } from "../model-library/lake-street-l-kennedy/lake-street-l-kennedy.js";
+import { buildLurieChildrensHospital, lurieChildrensHospitalSite, lurieChildrensHospitalBuildingFootprints } from "../model-library/lurie-childrens-hospital/lurie-childrens-hospital.js";
+import { buildMadisonWashingtonEast, madisonWashingtonEastSite, madisonWashingtonEastBuildingFootprints } from "../model-library/madison-washington-east/madison-washington-east.js";
+import { buildOldStPatricks, oldStPatricksSite, oldStPatricksBuildingFootprints } from "../model-library/old-st-patricks/old-st-patricks.js";
+import { buildRandolphLakeWest, randolphLakeWestSite, randolphLakeWestBuildingFootprints } from "../model-library/randolph-lake-west/randolph-lake-west.js";
+import { buildRd659WRandolph, rd659WRandolphSite, rd659WRandolphBuildingFootprints } from "../model-library/rd659-w-randolph/rd659-w-randolph.js";
+import { buildSkybridge, skybridgeSite, skybridgeBuildingFootprints } from "../model-library/skybridge/skybridge.js";
+import { buildStMarysDivision, stMarysDivisionSite, stMarysDivisionBuildingFootprints } from "../model-library/st-marys-division/st-marys-division.js";
+import { buildUnionParkEastSouth, unionParkEastSouthSite, unionParkEastSouthBuildingFootprints } from "../model-library/union-park-east-south/union-park-east-south.js";
+import { buildUnionParkNorth, unionParkNorthSite, unionParkNorthBuildingFootprints } from "../model-library/union-park-north/union-park-north.js";
+import { buildUnionParkWest, unionParkWestSite, unionParkWestBuildingFootprints } from "../model-library/union-park-west/union-park-west.js";
+import { buildVanBurenJacksonEast, vanBurenJacksonEastSite, vanBurenJacksonEastBuildingFootprints } from "../model-library/van-buren-jackson-east/van-buren-jackson-east.js";
 import { buildBullsTrainingCenter, bullsTrainingCenterSite, bullsTrainingCenterBuildingFootprints } from "../model-library/bulls-training-center/bulls-training-center.js";
 /*
  * Buildings from the model library that stand in the film's distance, seen only from its aerials. Each row: slug, builder,
@@ -158,6 +184,30 @@ const DISTANT = [
   ["st-charles-air-line", buildStCharlesAirLine, stCharlesAirLineSite, stCharlesAirLineSite],
   ["heritage-130-n-garland", buildHeritage130NGarland, heritage130NGarlandSite, heritage130NGarlandBuildingFootprints],
   ["bulls-training-center", buildBullsTrainingCenter, bullsTrainingCenterSite, bullsTrainingCenterBuildingFootprints],
+  ["135-n-desplaines", buildDesplaines135, desplaines135Site, desplaines135BuildingFootprints],
+  ["310-w-huron", buildHuron310, huron310Site, huron310BuildingFootprints],
+  ["370-n-morgan", buildMorgan370, morgan370Site, morgan370BuildingFootprints],
+  ["566-w-van-buren", buildVanBuren566, vanBuren566Site, vanBuren566BuildingFootprints],
+  ["727-w-madison", buildWMadison727, wMadison727Site, wMadison727BuildingFootprints],
+  ["arkadia-tower", buildArkadiaTower, arkadiaTowerSite, arkadiaTowerBuildingFootprints],
+  ["clemente-high-school", buildClementeHighSchool, clementeHighSchoolSite, clementeHighSchoolBuildingFootprints],
+  ["crowne-plaza-west-loop", buildCrownePlazaWestLoop, crownePlazaWestLoopSite, crownePlazaWestLoopBuildingFootprints],
+  ["east-bank-storage", buildEastBankStorage, eastBankSite, eastBankBuildingFootprints],
+  ["greektown-museum-and-lofts", buildGreektownMuseumAndLofts, greektownMuseumAndLoftsSite, greektownMuseumAndLoftsBuildingFootprints],
+  ["haberdasher-and-edge", buildHaberdasherAndEdge, haberdasherAndEdgeSite, haberdasherAndEdgeBuildingFootprints],
+  ["lake-fulton-east", buildLakeFultonEast, lakeFultonEastSite, lakeFultonEastBuildingFootprints],
+  ["lake-street-l-kennedy", buildLakeStreetLKennedy, lakeStreetLKennedySite, lakeStreetLKennedyBuildingFootprints],
+  ["lurie-childrens-hospital", buildLurieChildrensHospital, lurieChildrensHospitalSite, lurieChildrensHospitalBuildingFootprints],
+  ["madison-washington-east", buildMadisonWashingtonEast, madisonWashingtonEastSite, madisonWashingtonEastBuildingFootprints],
+  ["old-st-patricks", buildOldStPatricks, oldStPatricksSite, oldStPatricksBuildingFootprints],
+  ["randolph-lake-west", buildRandolphLakeWest, randolphLakeWestSite, randolphLakeWestBuildingFootprints],
+  ["rd659-w-randolph", buildRd659WRandolph, rd659WRandolphSite, rd659WRandolphBuildingFootprints],
+  ["skybridge", buildSkybridge, skybridgeSite, skybridgeBuildingFootprints],
+  ["st-marys-division", buildStMarysDivision, stMarysDivisionSite, stMarysDivisionBuildingFootprints],
+  ["union-park-east-south", buildUnionParkEastSouth, unionParkEastSouthSite, unionParkEastSouthBuildingFootprints],
+  ["union-park-north", buildUnionParkNorth, unionParkNorthSite, unionParkNorthBuildingFootprints],
+  ["union-park-west", buildUnionParkWest, unionParkWestSite, unionParkWestBuildingFootprints],
+  ["van-buren-jackson-east", buildVanBurenJacksonEast, vanBurenJacksonEastSite, vanBurenJacksonEastBuildingFootprints],
 ];
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
@@ -480,10 +530,20 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const ESAG0 = ECLY + 30, ESAG1 = ECLY + 580, ESAGM = (ESAG0 + ESAG1) / 2, EMB_SAG = 2.0;   // (the platforms end 24 m past ECLY; the Deering Bridge starts 591 m past)
   // 0 to 1 at a steady grade, easing in and out over the first and last quarter (its steepest: 4/3 of the average)
   const graded = (x) => { x = Math.min(Math.max(x, 0), 1); return x < 0.25 ? 8 / 3 * x * x : x > 0.75 ? 1 - 8 / 3 * (1 - x) ** 2 : 4 / 3 * (x - 0.125); };
+  // From the river on (Steven, 2026-12-23): the fill itself, not the streets' depth under the rail, from the 2022 LiDAR (the
+  // bed less the bare earth 32-70 m to each side, every 90 m): 3.4 m from Fullerton to Cornelia, 4.2 m at Addison, 3.5-3.6 m
+  // on to Lawrence, 3.7-4.0 m to about Bryn Mawr, and 5.0 m (as before) from Hollywood to Howard. [lon, lat, height] where each
+  // grade starts and ends, none steeper than 1%; the streets under it dip the rest of the way (DIPS).
+  const FILL = [[-87.671062, 41.9237, 5.0], [-87.672044, 41.926, 3.4], [-87.673740, 41.944, 3.4], [-87.673800, 41.9462, 4.2], [-87.673855, 41.948, 4.2], [-87.673972, 41.95, 3.6], [-87.674409, 41.966, 3.5], [-87.674467, 41.9682, 3.7], [-87.674607, 41.9735, 3.7], [-87.674672, 41.976, 4.0], [-87.674799, 41.9808, 4.0], [-87.674897, 41.9845, 5.0]].map(([lon, lat, h]) => [pdLL(lon, lat), h]);
+  const lowered = (d) => {
+    if (d <= FILL[0][0] || d >= FILL[FILL.length - 1][0]) return 0;
+    const i = FILL.findIndex(([e]) => e > d), [a, ha] = FILL[i - 1], [b, hb] = FILL[i];
+    return EMB_NORTH - ha - (hb - ha) * smooth((d - a) / (b - a));
+  };
   const EMB = (d) => d < (E47 + ECH) / 2
     ? EMB_ME * (1 - smooth((d - (E47 + 150)) / 750))
     : EMB_OGE * graded((d - (ECH + 130)) / (OGE - (ECH + 130))) + (EMB_DIV - EMB_OGE) * smooth((d - OGE) / (EDIV - 120 - OGE)) + (EMB_NORTH - EMB_DIV) * smooth((d - (EDIV + 300)) / (ECLY - 150 - (EDIV + 300)))
-      - EMB_SAG * (graded((d - ESAG0) / (ESAGM - ESAG0)) - graded((d - ESAGM) / (ESAG1 - ESAGM)));
+      - EMB_SAG * (graded((d - ESAG0) / (ESAGM - ESAG0)) - graded((d - ESAGM) / (ESAG1 - ESAGM))) - lowered(d);
   const profile = (d) => -DEPTH * smooth((d - RAMP1) / RAMP_LEN) * (1 - smooth((d - RAMP2) / RAMP_LEN))
     - DEEP * smooth((d - DEEP0 + DEEP_RUN) / DEEP_RUN) * (1 - smooth((d - DEEP1) / DEEP_RUN)) + EMB(d);
   const path = new THREE.CatmullRomCurve3(plan.map((p, i) => new THREE.Vector3(p.x, profile(pd[i]), p.y)), false, "centripetal");
@@ -734,7 +794,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // tracks stay parallel, both under the wires, the whole way: railAt(0) the west one, the X1's (on the Metra Electric
   // the inner west track, meSide(1), until it closes in to -OFF by the join), and railAt(1) the east one, at +OFF, for
   // the trains the other way, on their own left.
-  const railAt = (k, d) => (k ? OFF : d < D_JOIN ? meSide(1, d) : -OFF);
+  // Round Chicago/Halsted they spread, CH_SPREAD each, for the island platform between them (Steven's to-do list, 2026-12-22:
+  // an island instead of two side platforms; assumed), over the 127 m from the foot of the ramp and the 130 m past the platform.
+  const CH_SPREAD = 3.3, quint = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (6 * x - 15) + 10); };
+  const spread = (d) => (d < RAMP_END || d > CH.platTo + 130 ? 0 : CH_SPREAD * quint((d - RAMP_END) / (CH.platFrom - RAMP_END)) * (1 - quint((d - CH.platTo) / 130)));
+  const railAt = (k, d) => (k ? OFF + spread(d) : d < D_JOIN ? meSide(1, d) : -OFF - spread(d));
+  // the wires' frames (every 30 m): how far out their posts stand (between our tracks and the freight tracks where ours spread),
+  // and one moved off Chicago/Halsted's elevator
+  const framePost = (d) => TRENCH + 0.25 + spread(d) / CH_SPREAD * 2.07, frameD = (d) => (Math.abs(d - (CH.d - 6)) < 3.5 ? CH.d - 2.2 : d);
   const sideAt = (d) => railAt(0, d), otherAt = (d) => railAt(1, d);   // the X1's path, and the trains' the other way
   for (const S of CALLS) S.our = Math.sign(sideAt(S.stop));       // the side of the line the train stands on at each stop (the left, at every one)
   // The Metra Electric's island platforms (OpenStreetMap's; Oakwood Blvd's assumed): at 59th, 55th-56th-57th and
@@ -745,7 +812,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     ? (d) => { const hi = near(d) - 1.7; return [Math.max(far(d) + 1.7, hi - 7.5), hi]; }
     : (d) => { const lo = near(d) + 1.7; return [lo, Math.min(far(d) - 1.7, lo + 7.5)]; };
   const ISLANDS = [[SOUTH_STOPS[0], -1], [SOUTH_STOPS[1], -1], [SOUTH_STOPS[2], -1], [SOUTH_STOPS[3], 1], [SOUTH_STOPS[4], 1],
-    [SOUTH_STOPS[5], 1], [SOUTH_STOPS[6], 1], [M18, 1]];
+    [SOUTH_STOPS[5], 1], [SOUTH_STOPS[6], 1], [M18, 1], [CH, 1]];
   for (const [S, side] of ISLANDS) {
     // its far edge's track: at the Hyde Park stops the outer west one, whose trains run north like ours (farDir 1); from
     // 47th, the trains' the other way (assumed: the western pair northbound, the eastern southbound)
@@ -845,7 +912,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // DIP_RUN, with a sidewalk each side and a low wall beyond; the ground and the railway's floor are cut away above it (the
   // stencil, as for the river: see the streets). Armitage (4.65 m) and Webster (4.5 m) need none: the bed is 4.7 m there.
   const DIP_FLAT = 33, DIP_RUN = 45, DIP_WALK = 2.5;
-  const DIPS = [[-87.668469, 41.91794, 4.65], [-87.669036, 41.919225, 5.21], [-87.670075, 41.92154, 4.52]].map(([lon, lat, under]) => {
+  // North of the river each street's depth is the 2022 LiDAR's (tools: the cook-county-lidar skill, along the UP North).
+  const DIPS = [[-87.668469, 41.91794, 4.65], [-87.669036, 41.919225, 5.21], [-87.670075, 41.92154, 4.52],
+    [-87.67169, 41.92516, 4.6], [-87.67269, 41.92753, 4.4], [-87.67305, 41.92874, 4.0], [-87.67339, 41.93229, 4.4], [-87.67351, 41.93601, 4.3], [-87.67357, 41.93780, 4.2], [-87.67362, 41.93969, 4.8], [-87.67365, 41.94060, 3.7], [-87.67367, 41.94147, 4.1], [-87.67372, 41.94336, 4.3], [-87.67377, 41.94503, 4.5], [-87.67382, 41.94698, 5.6], [-87.67400, 41.95059, 3.9], [-87.67410, 41.95432, 5.4], [-87.67420, 41.95788, 4.8], [-87.67429, 41.96156, 5.5], [-87.67434, 41.96339, 4.7], [-87.67439, 41.96512, 4.8], [-87.67444, 41.96701, 4.4], [-87.67448, 41.96885, 5.7], [-87.67460, 41.97339, 4.9], [-87.67468, 41.97614, 5.7], [-87.67477, 41.97970, 4.9], [-87.67487, 41.98332, 4.6]].map(([lon, lat, under]) => {
     const q = lonLat(lon, lat), u = lineAt(q.x, q.z, 40), g = u && GAPS.find(([a, b]) => u.d > a - 20 && u.d < b + 20);
     if (!g) return null;
     const d = (g[0] + g[1]) / 2, c = at(d).p;
@@ -979,7 +1048,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
   flatShape(SOUTH.outline(), -0.16, 0x6b6660, [trenchOutline(...TRENCH1)]);
   flatShape(NORTH_A.outline(), -0.16, 0x6b6660, [trenchOutline(...TRENCH2)], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });   // (not over a street's dip)
-  flatShape(NORTH_B.outline(), -0.16, 0x6b6660);
+  flatShape(NORTH_B.outline(), -0.16, 0x6b6660, [], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });
 
   /* ---- water and parks: flat polygons, kept clear of the railway ---- */
   // (the water is kept off the railway too, except under the Webster Ave bridge, where it runs on beneath the line:
@@ -1368,24 +1437,36 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const k of Object.keys(FACADES)) groups[k] = { pos: [], col: [], uvs: [] };
     // Extrude one closed ring from y0 to y1 into facade group f. `windows` maps
     // the facade texture on; `apex` (a height) closes the top as a pyramid instead of flat.
-    const extrude = (f, p, y0, y1, c, windows, apex = 0) => {
+    // walls already drawn, by their edge (to 0.2 m) and the way they face: the parts of a tower share walls, and two in one
+    // place flicker, so each keeps only what stands above those before it
+    const WALLS = new Map();
+    const bare = (x0, z0, x1, z1, y0, y1) => {               // the height of the wall still to draw: [from, to]
+      const q = (v) => Math.round(v * 5), k = `${q(x0)},${q(z0)},${q(x1)},${q(z1)}`, was = WALLS.get(k);
+      let lo = y0, hi = y1;
+      if (was) for (const [a, b] of was) { if (a <= lo + 0.01 && b > lo) lo = b; else if (b >= hi - 0.01 && a < hi && a > lo) hi = a; }
+      if (was) was.push([y0, y1]); else WALLS.set(k, [[y0, y1]]);
+      return [lo, hi];
+    };
+    const extrude = (f, p, y0b, y1, c, windows, apex = 0) => {
       const G = groups[f];
       const push = (v, k, u = 0.02, w = 0.02) => { G.pos.push(v[0], v[1], v[2]); G.col.push(c[0] * k, c[1] * k, c[2] * k); G.uvs.push(u, w); };
       const n = p.length / 2 - 1;                         // ring is closed: last point repeats the first
       const glassy = f === "c" || f === "d" || f === "r" || f === "v" || f === "g" || f === "m";
-      let cx = 0, cz = 0;
-      for (let i = 0; i < n; i++) { cx += p[i * 2] / n; cz += p[i * 2 + 1] / n; }
+      let cx = 0, cz = 0, turn = 0;
+      for (let i = 0; i < n; i++) { cx += p[i * 2] / n; cz += p[i * 2 + 1] / n; turn += p[i * 2] * p[i * 2 + 3] - p[i * 2 + 2] * p[i * 2 + 1]; }
       for (let i = 0; i < n; i++) {
         const x0 = p[i * 2], z0 = p[i * 2 + 1], x1 = p[i * 2 + 2], z1 = p[i * 2 + 3];
         const len = Math.hypot(x1 - x0, z1 - z0);
         if (len < 0.05) continue;
+        const [y0, top] = turn < 0 ? bare(x1, z1, x0, z0, y0b, y1) : bare(x0, z0, x1, z1, y0b, y1);
+        if (top - y0 < 0.02 && !apex) continue;
         const nx = (z1 - z0) / len, nz = -(x1 - x0) / len;
         const lit = 0.58 + 0.42 * Math.max(0, nx * SUN.x + nz * SUN.z);
         // darker toward the street; tall glass also picks up more sky toward the top
-        const lo = lit * (glassy && y1 - y0 > 40 ? 0.74 : 0.82), hi = lit * (glassy && y1 - y0 > 40 ? 1.05 : 1);
-        const A = [x0, y0, z0], B = [x1, y0, z1], C = [x1, y1, z1], D = [x0, y1, z0];
+        const lo = lit * (glassy && y1 - y0b > 40 ? 0.74 : 0.82), hi = lit * (glassy && y1 - y0b > 40 ? 1.05 : 1);
+        const A = [x0, y0, z0], B = [x1, y0, z1], C = [x1, top, z1], D = [x0, top, z0];
         if (windows) {
-          const pane = f === "x", u1 = Math.max(1, Math.round(len / (pane ? 16 : BAY))), v0 = pane ? 0 : Math.round(y0 / FLOOR), v1 = pane ? 1 : Math.max(v0 + 1, Math.round(y1 / FLOOR));
+          const pane = f === "x", u1 = Math.max(1, Math.round(len / (pane ? 16 : BAY))), v0 = pane ? 0 : Math.round(y0 / FLOOR), v1 = pane ? 1 : Math.max(v0 + 1, Math.round(top / FLOOR));
           push(A, lo, 0, v0); push(B, lo, u1, v0); push(C, hi, u1, v1);
           push(A, lo, 0, v0); push(C, hi, u1, v1); push(D, hi, 0, v1);
         } else {
@@ -1424,7 +1505,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const ELSTON_WAREHOUSE = lonLat(-87.65866, 41.90236);
     // the Obama Presidential Center: the campus is assets/obama-center.js; OpenStreetMap's buildings on its site (the
     // Museum 32 m tall from its "9 levels", the Forum, the Library and Home Court as 6 m boxes) give way to it
-    const OPC = obamaSite(city.origin), MSI = msiSite(city.origin);   // (and the Museum of Science and Industry: assets/msi.js)
+    const OPC = obamaSite(city.origin), MSI = griffinMsiBuildingFootprints(city.origin).map((r) => (Array.isArray(r[0]) ? r.flat() : r));   // (and the Museum of Science and Industry: griffin-msi, whose detailed model replaced assets/msi.js on 2026-12-23)
+    const SOUTH_PORTAL = southPortalSite(city.origin);                // (and the south portal's ramp: south-portal)
     const MUSEUM_PARK = museumParkSite(city.origin);                  // (and the Museum Park towers: assets/museum-park.js)
     const HALSTED_POINTE = halstedPointeSite(city.origin);            // (and Halsted Pointe on Goose Island: assets/halsted-pointe.js)
     const FOUNDRY = foundryParkSite(city.origin);                     // (and Foundry Park on the Finkl site: assets/foundry-park.js)
@@ -1475,7 +1557,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const boxed = (rings) => rings.map(flatRing).map((r) => { const xs = r.filter((_, i) => i % 2 === 0), zs = r.filter((_, i) => i % 2); return { r, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }; });
     const inBoxed = (x, z, list) => list.some((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1 && inside(x, z, q.r));
     const DISTANT_FOOT = boxed(DISTANT.flatMap(([, , , foot]) => foot(city.origin)));
+    const TWICE = new Set([167, 36184, 38364, 38365, 38366, 38367, 38368, 38369]);   // the same building listed twice in the city file (the walls of the two flicker): the poorer copy left out
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
+      if (TWICE.has(k)) return;
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
       if (n < 3) return;
@@ -1537,7 +1621,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (inBoxed(cx, cz, DISTANT_FOOT)) return;                       // (and every building DISTANT draws)
       // Bally's Chicago and its car park (built from the site plan, below) replace whatever OpenStreetMap still has there
       if (inSite(cx, cz) || inside(cx, cz, RESORT_SITE)) return;
-      if (inside(cx, cz, OPC) || inside(cx, cz, MSI) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
+      if (inside(cx, cz, OPC) || MSI.some((r) => inside(cx, cz, r)) || SOUTH_PORTAL.some((r) => inside(cx, cz, r)) || MUSEUM_PARK.some((r) => inside(cx, cz, r)) || HALSTED_POINTE.some((r) => inside(cx, cz, r)) || FOUNDRY.some((r) => inside(cx, cz, r))) return;
       // the multi-storey delivery warehouse at 1116 N Elston Ave, beside the line south of Division St: OpenStreetMap's
       // "2 levels" makes it 7.2 m, but warehouse storeys are tall and it carries parking on its roof (14 m assumed)
       if (Math.hypot(cx - ELSTON_WAREHOUSE.x, cz - ELSTON_WAREHOUSE.z) < 45 && b.h < 10) b = { ...b, h: 14 };
@@ -1588,7 +1672,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     });
     scene.add(RESORT);                                                       // (assets/ballys-resort/)
     scene.add(buildObamaCenter({ THREE, origin: city.origin, res: RES }));   // (assets/obama-center.js)
-    scene.add(buildMSI({ THREE, origin: city.origin }));                    // (assets/msi.js)
+    scene.add(buildGriffinMsi({ THREE, origin: city.origin }));             // (the whole museum but its south portico...)
+    scene.add(buildGriffinMsiSouthEntrance({ THREE, origin: city.origin }));   // (...as RAMSA's rebuilt entrance will be, 2027)
+    scene.add(buildSouthPortal({ THREE, origin: city.origin }));            // (the south ramp's walls, headwall and portal)
     scene.add(buildMuseumPark({ THREE, origin: city.origin }));             // (assets/museum-park.js)
     scene.add(buildHalstedPointe({ THREE, origin: city.origin }));          // (assets/halsted-pointe.js)
     scene.add(buildFoundryPark({ THREE, origin: city.origin }));            // (assets/foundry-park.js)
@@ -1745,7 +1831,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         along(d0, d1, cs - 0.3, 0.02, cs + 0.3, 0.02, plinthMat);                 // plinth top...
         for (const e of [-0.3, 0.3]) along(d0, d1, cs + e, -0.1, cs + e, 0.02, plinthMat);   // ...and its sides
       }
-      fixAt.forEach((d, i) => place(fixings, (k * 2 + j) * fixAt.length + i, d, cs, 0.045));
+      fixAt.forEach((d, i) => place(fixings, (k * 2 + j) * fixAt.length + i, d, cs, 0.037));   // (their feet 8 mm into the plinth, not in its plane)
     });
     tieAt.forEach((d, i) => place(ties, k * tieAt.length + i, d, c, -0.04));
   });
@@ -2391,17 +2477,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // on posts beside the ramp walls until the ramp is deep enough to span wall to wall
     const frames = [];
     for (let d = RAMP_START + 30; d < PORTAL - 6; d += 30) frames.push(d);
-    for (let d = PORTAL2 + 12; d < LENGTH && d <= WIRE_END + 1; d += 30) if (d < BRIDGE.d0 - 3 || d > BRIDGE.d1 + 3) frames.push(d);   // (none on the bridge; none past the wire's end)
+    for (let d = PORTAL2 + 12; d < LENGTH && d <= WIRE_END + 1; d += 30) if (d < BRIDGE.d0 - 3 || d > BRIDGE.d1 + 3) frames.push(frameD(d));   // (none on the bridge; none past the wire's end)
     const LIFT = 1.0, POST = TRENCH + 0.25;                       // beam above the wire; posts just outside the walls
     const fBeams = new THREE.InstancedMesh(new THREE.BoxGeometry(POST * 2 + 0.3, 0.26, 0.26), steel, frames.length);
     const fPosts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 1, 0.28), steel, frames.length * 2);
     const fDrops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1, 0.07), steel, frames.length * 2);
     frames.forEach((d, i) => {
       const h = wireAt(d), ground = -at(d).p.y + EMB(d);          // ground level (or the top of an embankment), measured from the rail
-      place(fBeams, i, d, 0, h + LIFT);
+      dummy.scale.set(framePost(d) / POST, 1, 1); place(fBeams, i, d, 0, h + LIFT); dummy.scale.set(1, 1, 1);
       [-1, 1].forEach((sg, k) => {
-        upright(fPosts, i * 2 + k, d, sg * POST, Math.min(ground, h + LIFT - 0.01), h + LIFT);
-        { const q = at(d, sg * POST).p; COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }   // (for the signs and the crowd)
+        upright(fPosts, i * 2 + k, d, sg * framePost(d), Math.min(ground, h + LIFT - 0.01), h + LIFT);
+        { const q = at(d, sg * framePost(d)).p; COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }   // (for the signs and the crowd)
         upright(fDrops, i * 2 + k, d, railAt(k, d), h + 0.02, h + LIFT);
       });
     });
@@ -2664,16 +2750,16 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
 
     /* the structure over the railway: girders and cross frames under a slab, abutments with bearings, open piers */
-    const TRACKS = (d) => d < JOIN_D ? [-10.5, -OFF, OFF, 10.5] : [-14.5, -10.5, -OFF, OFF];   // ours, and the UP's others (see surfaceTracks)
+    const TRACKS = (d) => d < JOIN_D ? [-10.5, sideAt(d), otherAt(d), 10.5] : [-14.5, -10.5, sideAt(d), otherAt(d)];   // ours, and the UP's others (see surfaceTracks)
     const posts = [];                                             // the overhead's frames' posts (see the overhead: every 30 m, TRENCH + 0.25 m out)
-    for (let d = PORTAL2 + 12; d < LENGTH; d += 30) for (const sg of [-1, 1]) { const p = at(d, sg * (TRENCH + 0.25)).p; if (Math.hypot(p.x - HX, p.z - CZ) < 250) posts.push(p); }
+    for (let d = PORTAL2 + 12; d < LENGTH; d += 30) for (const sg of [-1, 1]) { const p = at(frameD(d), sg * framePost(frameD(d))).p; if (Math.hypot(p.x - HX, p.z - CZ) < 250) posts.push(p); }
     const COL_R = 0.45;
     const colFree = (x, z) => {                                   // may a column stand here? Not on a track, a platform or its stair, or by a post
       if (posts.some((p) => Math.hypot(p.x - x, p.z - z) < 1.6)) return false;
       const q = NORTH.has(x, z, 0);
       if (!q) return true;
       if (TRACKS(q.d).some((t) => Math.abs(q.lat - t) < 3.2)) return false;                  // its face 2.75 m or more from a track's center
-      return !(q.d > CH.platFrom - 3 && q.d < CH.platTo + 3 && Math.abs(q.lat) > PLAT_IN - 0.5 - COL_R && Math.abs(q.lat) < PLAT_OUT + 0.6 + COL_R);
+      return !(q.d > CH.platFrom - 3 && q.d < CH.platTo + 3 && Math.abs(q.lat) < CH_SPREAD + OFF - 1.7 + 0.6 + COL_R);   // (the island)
     };
     // a pier across street st at s: two or three columns as far apart as the railway lets them be (or one, with the cap
     // cantilevered both ways), and how good a pier that is
@@ -2750,8 +2836,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         strip(outer ? paint : paintDark, st, r, e - 0.225, -DEPTH, e + 0.225, -DEPTH);          // the bottom flange
       }
       // the slab's underside, and the drip groove along each edge where it is open to the sky; the fascia's stiffeners
-      strip(soffit, st, [st.lo - 0.9, st.hi + 0.9], -HALF, -SLAB, HALF, -SLAB);
-      if (st.bank) strip(soffit, st, [st.bank[0] + 0.9, st.bank[1] + 0.9], -HALF, -SLAB, HALF, -SLAB);
+      strip(soffit, st, [st.lo - 0.9, st.hi + 0.9], -HALF, -SLAB - 0.008, HALF, -SLAB - 0.008);
+      if (st.bank) strip(soffit, st, [st.bank[0] + 0.9, st.bank[1] + 0.9], -HALF, -SLAB - 0.008, HALF, -SLAB - 0.008);
       for (const sg of [-1, 1]) for (const r of minus(st.bank ? [[st.lo, st.hi], [st.bank[0] + 0.9, st.bank[1]]] : [[st.lo, st.hi]], edgeCut)) {
         strip(drip, st, r, sg * (HALF - 0.12), -SLAB - 0.005, sg * (HALF - 0.08), -SLAB - 0.005);
         for (let s = Math.ceil((r[0] - 1) / 2) * 2 + 1; s < r[1] - 0.3; s += 2) {             // (on the texture's lines)
@@ -2949,13 +3035,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
 
   /* ---- the ramps' retaining walls and the two portals ---- */
   const concrete = grain(new THREE.MeshStandardMaterial({ color: 0xa3a69f, roughness: 0.95, side: THREE.DoubleSide }), "concrete");
-  for (const [d0, d1] of [TRENCH1]) for (const side of [-TRENCH, TRENCH]) {   // (TRENCH2's walls: assets/north-portal.js)
-    const n = Math.ceil((d1 - d0) / 3);
-    ribbon((i) => {
-      const lo = at(d0 + (i / n) * (d1 - d0), side, -0.15).p, hi = lo.clone(); hi.y = 1.0;   // rises to a parapet above the ground
-      return [lo, hi];
-    }, n, concrete);
-  }
+  // (both ramps' walls, headwalls and rings: the south-portal and north-portal models)
   // A wall across the line with the bore cut out of it, facing along the track.
   const boreWall = (d, halfW, bottom, top, mat, clipWorldY = null) => {
     const s = new THREE.Shape([V2(-halfW, bottom), V2(halfW, bottom), V2(halfW, top), V2(-halfW, top)]);
@@ -2969,13 +3049,6 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const m = new THREE.Mesh(g, mat);
     m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m);
   };
-  for (const [d, out1] of [[PORTAL, -0.1]]) {                     // (PORTAL2's headwall and ring: assets/north-portal.js)
-    boreWall(d, TRENCH, -1.3, 40, concrete, 1.0);
-    const lip = new THREE.Mesh(new THREE.TorusGeometry(R + 0.12, 0.26, 8, 56),
-      new THREE.MeshStandardMaterial({ color: 0x4b4f4d, roughness: 0.9 }));
-    const c = at(d + out1, 0, CY); lip.position.copy(c.p); lip.lookAt(c.p.clone().add(c.tan)); scene.add(lip);
-  }
-
   /* ---- the bore, in lengths between the portals and the station boxes ---- */
   const bore = (d0, d1) => {
     const span = d1 - d0, TUB = Math.ceil(span / 1.3), RAD = 36;
@@ -3196,7 +3269,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       along(F, T, sg * PLAT_IN, PLAT_UP, sg * PLAT_OUT, PLAT_UP, floorMat);                   // platform
       along(F, T, sg * PLAT_IN, -0.12, sg * PLAT_IN, PLAT_UP, darkMat);                       // platform face
       along(F, T, sg * (PLAT_IN + 0.08), PLAT_UP + 0.012, sg * (PLAT_IN + 0.68), PLAT_UP + 0.012, yellow);   // tactile edge
-      along(F, T, sg * (PLAT_OUT - 0.03), 2.25, sg * (PLAT_OUT - 0.03), 2.75, teal);          // CrossTowner-teal band
+      along(F, T, sg * (PLAT_OUT - 0.018), 2.25, sg * (PLAT_OUT - 0.018), 2.75, teal);          // CrossTowner-teal band
     }
     // The platforms are hollow: close them at each end, or a train in the tunnel sees under them.
     for (const d of [F + 0.04, T - 0.04]) {
@@ -3245,8 +3318,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const [d, sg] of [[S.platFrom + 20, S.our], [S.platFrom + 35, -S.our]]) {   // (the far one clear of the painting seen while stopped)
       board(nameTex, 3.0, 0.75, d, sg * 7.0, 4.6, "train");
       // (in a hall: from an arm off the wall below the gallery)
-      const top = S.hall ? 5.6 : CEIL;
-      for (const lat of [5.8, 8.2]) { const q = at(d, sg * lat, (4.975 + top) / 2), m = new THREE.Mesh(new THREE.BoxGeometry(0.04, top - 4.975, 0.04), handrail); m.position.copy(q.p); scene.add(m); }   // (from its top edge, not into it)
+      const top = S.hall ? 5.6 : CEIL, foot = 4.975 + Math.abs(Math.tan(bankAt(d))) * 1.4 + 0.005;   // (the board hangs level: on a canted track its top edge is off the rods' line)
+      for (const lat of [5.8, 8.2]) { const q = at(d, sg * lat, (foot + top) / 2), m = new THREE.Mesh(new THREE.BoxGeometry(0.04, top - foot, 0.04), handrail); m.position.copy(q.p); scene.add(m); }   // (from its top edge, not into it)
       if (S.hall) along(d - 0.03, d + 0.03, sg * 5.75, top, sg * PLAT_OUT, top, handrail, 1);
     }
 
@@ -3387,13 +3460,16 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // with a mezzanine, the stairs stop 4 m short of the viaduct's edge, so you come up onto the mezzanine and walk out to
     // Halsted from there, not straight onto the sidewalk (Steven, 2026-12-08: "they are encroaching on the sidewalk")
     const SPUSH = stair.mezz ? 4 : 0;
-    const MW = OUT + 0.5, mzTop = (sg) => Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH, mzEx0 = (sg) => mzTop(sg) - RUN;
-    const MK = stair.mezz ? Math.max(...[1, -1].flatMap((sg) => [IN, MW].map((l) => reach(sg * l) - mzEx0(sg) + 1.5))) : 0;
+    // (S.island, Chicago/Halsted since 2026-12-23: one stair up the middle of the island, SH either side of the line)
+    const SH = 1.25, MW = OUT + 0.5, mzTop = (sg) => (S.island ? Math.min(reach(-SH), reach(SH)) : Math.min(reach(sg * IN), reach(sg * OUT))) - 0.6 - SPUSH, mzEx0 = (sg) => mzTop(sg) - RUN;
+    const MK = stair.mezz && S.island ? Math.max(reach(-SH), reach(SH)) - mzEx0(1) + 2 : stair.mezz ? Math.max(...[1, -1].flatMap((sg) => [IN, MW].map((l) => reach(sg * l) - mzEx0(sg) + 1.5))) : 0;
     const HLEN = 12.5, H1f = (lat) => reach(lat) - MK, M0f = (lat) => H1f(lat) - HLEN - 0.8;
     const M0 = stair.mezz ? Math.min(M0f(MW), M0f(-MW)) : 0;       // (its nearest point, for the canopies)
     const CAN0 = S.d - 36, CAN1 = Math.min(S.stop + 13, stairFoot - 1.5 - (stair.lift ? 7.5 : 0), stair.mezz ? M0 - 0.5 : Infinity), ROOF = 4.45;   // (short of the elevators' towers, or of the mezzanine)
     S.exits = {}; S.stairRun = RUN; S.exitTop = TOP;
-    for (const sg of [1, -1]) {
+    if (S.island) islandStation(S, S.island.edges, { top: stair.top, run: RUN, steps: STEPS, width: 2 * SH, nose: true, reach: () => mzTop(1) + 0.6,
+      canopy: [S.d - 72, Math.min(M0f(-3.4), M0f(3.4)) - 0.5] });
+    for (const sg of S.island ? [] : [1, -1]) {
       if (!stair.down) along(F, T, sg * PLAT_IN, PLAT_UP, sg * OUT, PLAT_UP, paving);           // platform
       else {                                                       // the platform, round the stair's opening
         const e0 = Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH - RUN, e1 = e0 + RUN;
@@ -3434,13 +3510,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         const hit = cols.find((c) => Math.abs(c - d0) < 1.75), d = hit === undefined ? d0 : hit + (d0 > hit ? 4.25 : -4.25);
         if (d >= Math.min(T - 6, stairFoot - 3, stair.mezz ? M0 - 2 : Infinity) || d < F + 2) continue;
         sign(nameTex, 2.9, 0.72, d, sg * (OUT - 0.12), 2.75, "track");
-        for (const e of [-1.2, 1.2]) post(d + e, sg * (OUT - 0.06), PLAT_UP + 1.1, 2.75, 0.08);
+        for (const e of [-1.2, 1.2]) post(d + e, sg * (OUT - 0.045), PLAT_UP + 1.1, 2.75, 0.07);   // (4 cm behind the board: at 2 it touched them on Division/Elston's curve)
       }
       {                                                           // one hung across the platform for arriving trains: under the canopy, over its back half, on rods from the roof
         let d = sg > 0 ? CAN0 + 4 : CAN1 - 4;
         for (let k = 0; k < 8 && columnAt(d, sg * 5.4, sg * 8.6); k++) d += sg > 0 ? 1 : -1;   // (clear of the wires' portal posts: one ran through it at Division/Elston)
         sign(nameTex, 3.0, 0.75, d, sg * 7.0, 3.75, "train");
-        for (const lat of [5.8, 8.2]) post(d, sg * lat, 3.75 + 0.375, ROOF - 0.05 - 0.3 * (lat - 4.2) / (OUT + 0.3 - 4.2), 0.04);   // (from its top edge)
+        const up = Math.abs(Math.tan(bankAt(d))) * 1.4 + 0.005;     // (the board hangs level, so on a canted track its top edge is off the rods' line)
+        for (const lat of [5.8, 8.2]) post(d, sg * lat, 3.75 + 0.375 + up, ROOF - 0.05 - 0.3 * (lat - 4.2) / (OUT + 0.3 - 4.2), 0.04);   // (from its top edge)
       }
       // the stair: up beside the back of the platform to a landing level with the street above
       const top = Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH, land = stair.mezz ? top + 0.05 : Math.max(reach(sg * IN), reach(sg * OUT)) + 1.0;   // (the mezzanine's floor is the landing)
@@ -3495,28 +3572,29 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         sign(liftSign, 1.7, 0.53, L0 - 0.02, mid, PLAT_UP + 3.0, "train");
         S.liftAt = [L0, L1];
       }
-      const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN, Math.abs(rise), going), stepConc, STEPS);
+      // (1.5 cm clear of the stringers either side, or their ends flicker against them; the outer stringer 2 cm in from the back wall)
+      const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN - 0.07, Math.abs(rise), going), stepConc, STEPS), SO = OUT - 0.02;
       for (let i = 0; i < STEPS; i++) place(steps, i, EX0 + (i + 0.5) * going, sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise);
       scene.add(steps);
       // a contrasting strip along each step's nosing, 5 cm on the tread and down its face (Steven, 2026-12-08: "make a little
       // contrasting strip on the edge of the stairs")
-      const nose = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN - 0.04, 0.035, 0.055), noseMat, STEPS);
+      const nose = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN - 0.08, 0.035, 0.055), noseMat, STEPS);
       for (let i = 0; i < STEPS; i++) place(nose, i, EX0 + (rise > 0 ? i : i + 1) * going + (rise > 0 ? 0.0215 : -0.0215), sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise + Math.abs(rise) / 2 - 0.0115);   // (6 mm proud of the tread and the riser, or they flicker)
       scene.add(nose);
       ribbon((i) => { const d = EX0 + 0.8 + i * (top - EX0 - 0.8); return [at(d, sg * IN, yAt(d) - 0.4).p, at(d, sg * OUT, yAt(d) - 0.4).p]; }, 1, conc);   // soffit
       ribbon((i) => { const d = top + i * (land - top); return [at(d, sg * IN, TOP).p, at(d, sg * OUT, TOP).p]; }, 1, paving);                              // landing
       ribbon((i) => { const d = top + i * (land - top); return [at(d, sg * IN, TOP - 0.4).p, at(d, sg * OUT, TOP - 0.4).p]; }, 1, conc);
-      for (const lat of [IN, OUT]) {
+      for (const lat of [IN, SO]) {
         ribbon((i) => { const d = EX0 + i * (land - EX0) / 8; return [at(d, sg * lat, yAt(d) - 0.4).p, at(d, sg * lat, yAt(d) + 0.05).p]; }, 8, conc);       // stringer
         ribbon((i) => { const d = EX0 + i * (land - EX0) / 8; return [at(d, sg * lat, yAt(d) + 0.05).p, at(d, sg * lat, yAt(d) + 1.0).p]; }, 8, glass);     // balustrade
         ribbon((i) => { const d = EX0 + i * (land - EX0) / 8; return [at(d, sg * lat, yAt(d) + 1.0).p, at(d, sg * lat, yAt(d) + 1.08).p]; }, 8, handrail);
-        if (!stair.down) for (const d of [EX0 + RUN * 0.5, top - 0.3, land - 0.4]) post(d, sg * (lat + (lat === IN ? 0.18 : -0.18)), lat === OUT ? PLAT_UP : -0.1, yAt(d) - 0.4, 0.3, conc);
+        if (!stair.down) for (const d of [EX0 + RUN * 0.5, top - 0.3, land - 0.4]) post(d, sg * (lat + (lat === IN ? 0.18 : -0.18)), lat === SO ? PLAT_UP : -0.1, yAt(d) - 0.4, 0.3, conc);
       }
       if (stair.down) {
         // the opening's walls, and the dark mouth of the tunnel where the stair passes under the platform; below the
         // ground the stair is lost in a dark floor, as if it went on down
         const dz = EX0 + RUN * PLAT_UP / (PLAT_UP - TOP), dim = std(0x16191b);
-        along(EX0, top, sg * IN, -0.12, sg * IN, PLAT_UP, face);
+        along(EX0, top, sg * (IN - 0.02), -0.12, sg * (IN - 0.02), PLAT_UP, face);
         along(EX0, top + 0.3, sg * (IN - 0.05), PLAT_UP, sg * (IN - 0.05), PLAT_UP + 1.05, glass);     // a glass guard on its track side
         along(EX0, top + 0.3, sg * (IN - 0.05), PLAT_UP + 1.05, sg * (IN - 0.05), PLAT_UP + 1.12, handrail);
         for (let d = EX0; d <= top + 0.31; d += (top + 0.3 - EX0) / 3) post(d, sg * (IN - 0.05), PLAT_UP, PLAT_UP + 1.1, 0.06);
@@ -3545,7 +3623,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const topOf = mzTop, ex0Of = mzEx0;
       const hd0f = (lat) => H1f(lat) - HLEN;                           // the house's far end, also parallel to Halsted
       S.mezzPlan = { Y: +Y.toFixed(2), house: [-6, -3, 0, 3, 6].map((l) => [l, +hd0f(l).toFixed(2), +H1f(l).toFixed(2), +(reach(l) - 0.4).toFixed(2)]),
-        stairs: [1, -1].map((sg) => [sg, +ex0Of(sg).toFixed(2), +topOf(sg).toFixed(2)]), M0: [-W, 0, W].map((l) => [l, +M0f(l).toFixed(2)]) };   // (for tools)
+        stairs: [0].map((sg) => [sg, +ex0Of(sg).toFixed(2), +topOf(sg).toFixed(2)]), M0: [-W, 0, W].map((l) => [l, +M0f(l).toFixed(2)]) };   // (for tools)
       const E = (lat) => reach(lat) + 0.6;                             // into the viaduct's edge
       const mzSteel = std(0x3f4547, 0.6), doorsMat = std(0xb8bcbe, 0.4), carMat = std(0x2b3134, 0.9), floorMat = std(0xb9bcb6, 0.9);
       const roofMat2 = std(0xd2d5d2, 0.8), bench = std(0x6e5a44, 0.8);
@@ -3587,18 +3665,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // the floor and its underside: whole between the stairs, and round each stair's opening
       for (const [y, mat] of [[Y, paverMat], [Y - SLAB, conc]]) {
         const pv = mat === paverMat ? pave : () => {};
-        pv(piece(-IN, IN, M0f, E, y, mat));
-        for (const sg of [1, -1]) {
-          pv(piece(sg * IN, sg * W, M0f, C(ex0Of(sg)), y, mat));                    // before the opening
-          pv(piece(sg * OUT, sg * W, C(ex0Of(sg)), C(topOf(sg)), y, mat));           // beside it
-          pv(piece(sg * IN, sg * W, C(topOf(sg)), E, y, mat));                       // after it, to the viaduct
-        }
+        pv(piece(-SH, SH, M0f, C(ex0Of(1)), y, mat)); pv(piece(-SH, SH, C(topOf(1)), E, y, mat));   // before the opening, and after it
+        for (const sg of [1, -1]) pv(piece(sg * SH, sg * W, M0f, E, y, mat));                      // beside it
       }
       across(M0f, -W, W, Y - GIRD, Y + 0.05, mzSteel);                                                       // its end girder
       for (const sg of [1, -1]) {
         ribbon((i) => { const d = M0f(sg * W) + i * (E(sg * W) - M0f(sg * W)); return [at(d, sg * W, Y - GIRD).p, at(d, sg * W, Y + 0.05).p]; }, 1, mzSteel);   // edge girder
-        // the opening's guard: glass on three sides, a handrail
-        for (const [d0, d1, l0, l1] of [[ex0Of(sg), topOf(sg), IN, IN], [ex0Of(sg), topOf(sg), OUT, OUT], [ex0Of(sg), ex0Of(sg), IN, OUT]]) {
+        // the opening's guard: glass on three sides, a handrail (its half on this side)
+        for (const [d0, d1, l0, l1] of [[ex0Of(sg), topOf(sg), SH + 0.06, SH + 0.06], [ex0Of(sg), ex0Of(sg), 0, SH + 0.06]]) {
           ribbon((i) => [at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y).p, at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.05).p], 1, glass);
           ribbon((i) => [at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.05).p, at(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.12).p], 1, handrail);
         }
@@ -3606,26 +3680,31 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         const r0 = H1f(sg * W), r1 = reach(sg * W);
         ribbon((i) => { const d = r0 + i * (r1 - r0); return [at(d, sg * W, Y).p, at(d, sg * W, Y + 1.1).p]; }, 1, glass);
         ribbon((i) => { const d = r0 + i * (r1 - r0); return [at(d, sg * W, Y + 1.1).p, at(d, sg * W, Y + 1.17).p]; }, 1, handrail);
-        // columns on the platform's back lane, clear of the stair and the elevator
-        const cl = sg * (OUT - 0.35);
-        for (const d of [M0f(cl) + 0.5, M0f(cl) + 8.5, topOf(sg) + 1.5]) post(d, cl, PLAT_UP, Y - GIRD, 0.45, mzSteel);
-        // the elevator: a glazed shaft on the platform's back lane, from the platform into the house, near its far end
-        const L0 = Math.max(hd0f(sg * IN), hd0f(sg * OUT)) + 0.7, L1 = L0 + 2.4, mid = sg * (IN + OUT) / 2, hw = (OUT - IN) / 2 - 0.15;
+        // columns between our tracks and the freight tracks, every 9 m or so (clear of the wires' frames, which stand on the same line)
+        const cl = sg * 7.97, c0 = M0f(cl) + 0.5, nC = Math.round((reach(cl) - 1 - c0) / 9);
+        for (let k = 0; k <= nC; k++) {
+          let d = c0 + (reach(cl) - 1 - c0) * k / nC;
+          for (let j = 0; j < 8 && COLUMNS.some((c) => { const p = at(d, cl).p; return Math.hypot(c.x - p.x, c.z - p.z) < 1.4; }); j++) d += k ? -0.4 : 0.4;
+          post(d, cl, -0.1, Y - GIRD, 0.45, mzSteel);
+        }
+        if (sg < 0) continue;
+        // the elevator: a glazed shaft in the middle of the island, short of the stair, from the platform into the house near its far end
+        const LI = -1.25, LO = 1.25, L0 = Math.max(hd0f(LI), hd0f(LO)) + 0.7, L1 = L0 + 2.4, mid = 0, hw = LO - 0.15;
         block(L0, L1, mid, 2 * hw, PLAT_UP, Y + 2.7, glass);
-        for (const d of [L0, L1]) for (const lat of [sg * (IN + 0.15), sg * (OUT - 0.15)]) block(d - 0.08, d + 0.08, lat, 0.16, PLAT_UP, Y + 2.7, mzSteel);
+        for (const d of [L0, L1]) for (const lat of [LI + 0.15, LO - 0.15]) block(d - 0.08, d + 0.08, lat, 0.16, PLAT_UP, Y + 2.7, mzSteel);
         for (let y = PLAT_UP + 1.4; y < Y + 2.7; y += 1.4) for (const d of [L0, L1]) block(d - 0.05, d + 0.05, mid, 2 * hw, y - 0.05, y + 0.05, mzSteel);
         block(L0 + 0.3, L1 - 0.3, mid, 2 * hw - 0.6, PLAT_UP, PLAT_UP + 2.3, carMat);
         for (const y of [PLAT_UP, Y]) {
-          block(L0 + 0.45, L1 - 0.45, sg * (IN + 0.12), 0.08, y, y + 2.2, doorsMat);                       // doors toward the track, and into the house
-          block(L0 + 0.3, L1 - 0.3, sg * (IN + 0.1), 0.14, y + 2.2, y + 2.45, mzSteel);
+          block(L0 + 0.45, L1 - 0.45, LO - 0.12, 0.08, y, y + 2.2, doorsMat);                              // doors toward the other track, and into the house
+          block(L0 + 0.3, L1 - 0.3, LO - 0.1, 0.14, y + 2.2, y + 2.45, mzSteel);
         }
         const liftSign = textTexture(512, 160, (c) => {
           c.fillStyle = "#0a7d3b"; c.fillRect(0, 0, 512, 160); c.fillStyle = "#fff"; c.textBaseline = "middle"; c.textAlign = "center";
           c.font = "700 76px Helvetica, Arial, sans-serif"; c.fillText("Elevator", 256, 66);
           fitFont(c, "to the station and street", 470, 34, "500 %px Helvetica, Arial, sans-serif"); c.fillText("to the station and street", 256, 128);
         });
-        sign(liftSign, 1.7, 0.53, L0 - 0.3, sg * (IN - 0.4), PLAT_UP + 2.75, "train");
-        (S.mezzLifts ||= {})[sg] = [+L0.toFixed(2), +L1.toFixed(2), +mid.toFixed(2)];   // (for tools: where each elevator stands)
+        sign(liftSign, 1.7, 0.53, L0 - 0.1, mid, PLAT_UP + 2.75, "train");
+        (S.mezzLifts ||= {})[mid] = [+L0.toFixed(2), +L1.toFixed(2), +mid.toFixed(2)];   // (for tools: where each elevator stands)
       }
       // The station house ("make it the nicest station house metra has ever seen"): one roof that rises toward Halsted, from
       // a low eave at the back to a tall glass front facing the street, and runs on past it as a canopy over the stairs'
@@ -3763,7 +3842,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         }
       }
       // the core between the elevators, with the art wall facing the waiting room
-      const coreA = -2.8, coreB = 2.8, c0 = (l) => hd0f(l) + 0.3, c1 = (l) => hd0f(l) + 3.2;
+      // (beside the island's elevator since 2026-12-23, which rises through the middle of the house)
+      const coreA = -6.6, coreB = -1.7, c0 = (l) => hd0f(l) + 0.3, c1 = (l) => hd0f(l) + 3.2;
       piece(coreA, coreB, c0, c1, Y + CORE_H, wood);
       for (const [l, mat] of [[coreA, wood], [coreB, wood]]) ribbon((i) => { const d = c0(l) + i * (c1(l) - c0(l)); return [at(d, l, Y).p, at(d, l, Y + CORE_H).p]; }, 1, mat);
       const mural = textTexture(1024, 512, (c) => {                                                               // an abstract mural (assumed art)
@@ -3788,7 +3868,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       {
         const K0 = H1f(0) - 6.2, K1 = H1f(0) - 4.4, stone = std(0xe4e0d6, 0.4), steel = new THREE.MeshStandardMaterial({ color: 0xcfd3d6, roughness: 0.3, metalness: 0.7 });
         const cup = std(0xf4f1ea, 0.5), pastry = std(0xc98d4a, 0.8);
-        block(K0, K1, 0, 2.6, Y, Y + 1.0, wood);
+        block(K0, K1, 0, 2.6, Y, Y + 0.98, wood);
         block(K0 - 0.02, K1 + 0.02, 0, 2.64, Y + 0.85, Y + 1.0, teal);
         block(K0 - 0.08, K1 + 0.08, 0, 2.8, Y + 1.0, Y + 1.06, stone);
         block(K0 + 0.35, K0 + 0.95, -0.7, 0.75, Y + 1.06, Y + 1.5, steel);                       // the espresso machine, its back to the art wall
@@ -3827,10 +3907,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       }
       // and outside, under the canopy, a stanchion with the next trains, square to the tracks, one face toward Halsted and one
       // toward the doors (Steven, 2026-12-08: "turn the pid to face the same direction as the tracks")
-      // (on the centre line, between the two door pairs' paths, Steven 2026-12-08; the times are the scenario GTFS's next
+      // (between the two door pairs' paths, Steven 2026-12-08; beside them since 2026-12-23, the stair coming up on the centre line; the times are the scenario GTFS's next
       // four departures here after 8:01 AM: X1, X1, X3, X4, a train every 3 to 5 minutes)
       {
-        const l = 0, d = H1f(l) + 5.5, n = at(d, l).tan.clone().setY(0).normalize(), q = at(d, l, Y + 2.05).p;
+        const l = -4.4, d = H1f(l) + 5.5, n = at(d, l).tan.clone().setY(0).normalize(), q = at(d, l, Y + 2.05).p;
         const pyl = textTexture(512, 400, (c) => {
           c.fillStyle = "#101418"; c.fillRect(0, 0, 512, 400); c.fillStyle = "#15a3bb"; c.fillRect(0, 0, 512, 72);
           c.fillStyle = "#fff"; c.font = "700 40px Helvetica, Arial, sans-serif"; c.textBaseline = "middle"; c.fillText("Trains", 28, 38);
@@ -3862,7 +3942,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           block(d0 - 0.03, d1 + 0.03, lat + e * (w / 2 - 0.035), 0.13, Y + H - 0.05, Y + H, capStone);
           block(e < 0 ? d0 - 0.03 : d1 - 0.07, e < 0 ? d0 + 0.07 : d1 + 0.03, lat, w + 0.06, Y + H - 0.05, Y + H, capStone);
         }
-        block(d0 + 0.07, d1 - 0.07, lat, w - 0.14, Y + H - 0.045, Y + H - 0.04, mulch);          // the mulch, just below the rim
+        block(d0 + 0.07, d1 - 0.07, lat, w - 0.14, Y + H - 0.06, Y + H - 0.03, mulch);          // the mulch, just below the rim
         const R = (k) => { const x = Math.sin(k * 12.9898 + d0 * 78.233 + lat * 3.7) * 43758.5; return x - Math.floor(x); };
         let k = 0;
         for (let d = d0 + 0.35; d < d1 - 0.3; d += 0.42, k++) {
@@ -3896,7 +3976,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         planter(d - 0.9, d + 0.9, lat, 0.8);
       }
       for (const sg of [1, -1]) {
-        planter(Math.max(ex0Of(sg), H1f(sg * (IN - 0.6)) + 0.8) + 0.4, topOf(sg) - 0.4, sg * (IN - 0.6), 0.9);   // along the opening
+        planter(H1f(sg * (OUT - 1.4)) + 2, Math.min(H1f(sg * (OUT - 1.4)) + 14, reach(sg * (OUT - 1.4)) - 5), sg * (OUT - 1.4), 0.9);   // along the mezzanine's edge
         planter(H1f(sg * 4.6) + 0.8, H1f(sg * 4.6) + 2.4, sg * 4.6, 1.6);                                     // flanking the doors
       }
       // the name in big letters along the canopy's front edge, facing Halsted, standing just proud of its sloping metal edge
@@ -3931,7 +4011,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const q = at(d, side, up), m = twoSided(tex, w, h, back);
       m.position.copy(q.p); m.lookAt(toward === "train" ? q.p.clone().sub(q.tan) : at(d, toward, up).p); scene.add(m);
     };
-    const SW = 1.8, RUN = stair?.run || 15, STEPS = stair?.steps || 40, sL = off(mid, -SW / 2), sR = off(mid, SW / 2);   // (narrow, to leave the platform its width)
+    const SW = stair?.width || 1.8, RUN = stair?.run || 15, STEPS = stair?.steps || 40, sL = off(mid, -SW / 2), sR = off(mid, SW / 2);   // (narrow, to leave the platform its width)
     const TOP = stair ? stair.top + 0.02 : 0;
     const EX0 = !stair ? T : stair.reach ? stair.reach(mid(T)) - 0.6 - RUN : S.stop + 8;
     // the platform (round the stair's opening, if it goes down), its faces to the tracks, its ends, the tactile edges
@@ -3985,9 +4065,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     S.exits = { [-1]: EX0, 1: EX0 }; S.stairRun = RUN; S.exitTop = TOP; S.stairLat = mid;
     const rise = (TOP - PLAT_UP) / STEPS, going = RUN / STEPS, yAt = (d) => PLAT_UP + Math.min(Math.max((d - EX0) / RUN, 0), 1) * (TOP - PLAT_UP);
     const mcc = stair.style === "mcc";
-    const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(SW, Math.abs(rise), going), mcc ? std(0x3d8a82, 0.7) : stepConc, STEPS);
+    const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(SW - 0.03, Math.abs(rise), going), mcc ? std(0x3d8a82, 0.7) : stepConc, STEPS);
     for (let i = 0; i < STEPS; i++) { const d = EX0 + (i + 0.5) * going; place(steps, i, d, mid(d), PLAT_UP + (i + 0.5) * rise); }
     scene.add(steps);
+    if (stair.nose) {                                              // (as openStation's: a dark strip on each step's edge)
+      const nose = new THREE.InstancedMesh(new THREE.BoxGeometry(SW - 0.04, 0.035, 0.055), std(0x2a2d2f, 0.7), STEPS);
+      for (let i = 0; i < STEPS; i++) { const d = EX0 + i * going + 0.0215; place(nose, i, d, mid(d), PLAT_UP + (i + 0.5) * rise + rise / 2 - 0.0115); }
+      scene.add(nose);
+    }
     const n8 = (d0, d1, a, ya, yb, mat) => ribbon((i) => { const d = d0 + i * (d1 - d0) / 8; return [at(d, a(d), ya(d)).p, at(d, a(d), yb(d)).p]; }, 8, mat);
     for (const e of [sL, sR]) {
       if (mcc) {                                                   // McCormick Place's: a wall to the ceiling toward our track, a handrail on the other side
@@ -4039,7 +4124,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const e of [-0.95, 0.95]) post(EX0 - 1.12, mid(EX0 - 1.12) + e, PLAT_UP, 4.0, 0.08);
   };
   for (const [S, side] of ISLANDS) {
-    if (S === M18) continue;
+    if (S === M18 || S === CH) continue;                           // (built by their own calls)
     islandStation(S, S.island.edges, ISLAND_UP.get(S) || { top: -3.6 });
     // at the Hyde Park stations, the eastern pair's island too, across the tracks
     if (side < 0) islandStation(S, islandEdges(1, otherAt, (d) => meSide(2, d)));
@@ -4091,7 +4176,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const coolGlow = new THREE.InstancedMesh(flat(2.6, MCC_BAY - 0.7), glow(0x86b8ff, 0.42), bays.length * 4);
     const coolWash = new THREE.InstancedMesh(flat(3.2, MCC_BAY + 0.6), glow(0x6f9fe0, 0.1), bays.length * 4);
     bays.forEach((d, i) => TRACKS.forEach((tr, k) => {
-      up(troughs, i * 4 + k, d, tr(d), C - 0.05); up(coolGlow, i * 4 + k, d, tr(d), C - 0.09); place(coolWash, i * 4 + k, d, tr(d), 0.02);
+      up(troughs, i * 4 + k, d, tr(d), C - 0.057); up(coolGlow, i * 4 + k, d, tr(d), C - 0.09); place(coolWash, i * 4 + k, d, tr(d), 0.02);
     }));
     scene.add(troughs, coolGlow, coolWash);
     // over the platforms (the island and the two side platforms, along their length): the warm panels, glow and pools
@@ -4102,7 +4187,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const pools = new THREE.InstancedMesh(flat(4.4, MCC_BAY + 0.8), glow(0xffd29a, 0.2), spots.length);
     spots.forEach(([d, e], i) => {
       const [lo, hi] = e(d), mid = (lo + hi) / 2, half = Math.min(1.4, (hi - lo) / 2 - 1.0);
-      up(panels, i * 2, d, mid - half, C - 0.05); up(panels, i * 2 + 1, d, mid + half, C - 0.05);
+      up(panels, i * 2, d, mid - half, C - 0.057); up(panels, i * 2 + 1, d, mid + half, C - 0.057);   // (their tops 7 mm below the ceiling, not in its plane)
       up(warmGlow, i, d, mid, C - 0.09); place(pools, i, d, mid, PLAT_UP + 0.02);
     });
     scene.add(panels, warmGlow, pools);
@@ -4307,7 +4392,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const sw = pi % 2 ? -1 : 1, K = pi * 100;              // alternate which platform each of the fixed ones is on
       // An island's stair is down its middle (from SPAN[0] to SPAN[1]): nobody on wheels waits beside it (they wait
       // behind it), and anyone else there keeps to the strip between its opening and the platform edge.
-      const SPAN = S.island && S.stairLat ? [S.exits[1] - 1.5, S.exits[1] + S.stairRun + 1] : null, WHEELS = ["wheelchair", "stroller", "bike"];
+      const SPAN = S.island && S.stairLat ? [(S.mezzLifts?.[0]?.[0] ?? S.exits[1] - 0.5) - 1, S.exits[1] + S.stairRun + 1] : null, WHEELS = ["wheelchair", "stroller", "bike"];
       const besideStair = (d) => SPAN && d > SPAN[0] && d < SPAN[1];
       const strip = (d) => { const [lo, hi] = S.island.edges(d); return (Math.abs(hi - lo) - 2.6) / 2 - 0.35; };
       // the room each kind of waiting passenger takes (a radius, m): nobody stands closer than the sum of two
@@ -5611,18 +5696,20 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       text: "North of Chicago/Halsted, the X1 would join Metra's Union Pacific North tracks, as they run today." },
     // Out of Division/Elston, by the Salt Shed (Steven, 2026-11-28: "evanston to salt shed, tk minutes faster"): the Trip
     // Planner's 8 AM data, run in Node with its own walking and matrix code (planner/app.js bestTotal), from Evanston's
-    // Davis St station to the Salt Shed's front on Elston Ave (41.9063, -87.6597). Today 56: UP North to Clybourn, the #9
-    // bus to Division (Blue Line), a 14-minute walk. With CrossTowner 38: the X4 to Division/Elston, a 7-minute walk
+    // Davis St station to the Salt Shed's front on Elston Ave (41.9063, -87.6597). Today 48: UP North to Clybourn, a
+    // 20-minute walk (it was 56, with the #9 bus, until the planner began to count a walk under 21 minutes as within its
+    // limit, 2026-11-29). With CrossTowner 38: the X4 to Division/Elston. The planner rounds the time saved to 9 minutes
     { from: HERO_END + 7.5, to: arrive(CLY) - 1.2, kicker: "EVANSTON TO SALT SHED", color: GOLD,
-      trip: { from: "Evanston (Davis St)", to: "Salt Shed", today: 56, with: 38 },
+      trip: { from: "Evanston (Davis St)", to: "Salt Shed", today: 48, with: 38, saved: 9 },
       note: "CrossTowner Trip Planner, 8 AM" },
     { from: arrive(NORTH_STOPS[1]) - 2.0, to: arrive(NORTH_STOPS[1]) + 4.5, kicker: "ON THE LEFT", color: TEAL,
       text: "Trains on the UP North keep to the left-hand track, a holdover from the Chicago & North Western, which built the line." },
-    // 18th (by Soldier Field) to Clybourn (by Foundry Park), on the film's own clock, against today's fastest trip in the
-    // CrossTowner Trip Planner (8 AM, two transfers)
-    { from: arrive(CLY) + 0.4, to: Math.min(arrive(CLY) + DWELL + 3.4, SHOTS[3].from - 0.2), kicker: WHOLE_RIDE < 20 ? "UNDER 20 MINUTES" : "THE WHOLE RIDE", color: GOLD,
-      trip: { from: "Foundry Park", to: "Soldier Field", today: 51, with: WHOLE_RIDE },
-      note: "Today: Trip Planner, 2 transfers \u00b7 CrossTowner: this ride" },
+    // Clybourn (by Foundry Park) to 18th (by Soldier Field), both sides the Trip Planner's whole trip, station to station
+    // (2026-12-23; before that the CrossTowner side was only the film's own ride, under 20 minutes, against a whole trip today).
+    // Not door to door: that swings from 56 vs 43 to 76 vs 49 with the point chosen at the stadium
+    { from: arrive(CLY) + 0.4, to: Math.min(arrive(CLY) + DWELL + 3.4, SHOTS[3].from - 0.2), kicker: "FOUNDRY PARK TO SOLDIER FIELD", color: GOLD,
+      trip: { from: "Foundry Park", to: "Soldier Field", today: 51, with: 22 },
+      note: "CrossTowner Trip Planner, 8 AM, station to station" },
     // The ending, from Rogers Park to the stop at Howard/Clark: the whole trip (the Trip Planner's 8 AM figures, station to
     // station), one seat, and campus to campus. Since the run out of Rogers Park stays at 8x (Steven, 2026-11-28) it is
     // about 8 s, so Rogers Park's three are keyed back from the arrival at Howard/Clark (h): the last ends 2.4 s before the
@@ -5658,7 +5745,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // The whole card drawn at 90% about its top-left corner, its background 10% more transparent than the other cards'
       // (Steven, 2026-12-13, watching v16: "about 10% smaller and 10% more transparent")
       ctx.translate(x, y); ctx.scale(0.9, 0.9); ctx.translate(-x, -y);
-      const { from, to, today, with: withCT } = card.trip, saved = today - withCT, BAR = 250 * K, w = 470 * K, h = 192 * K;
+      const { from, to, today, with: withCT } = card.trip, saved = card.trip.saved ?? today - withCT, BAR = 250 * K, w = 470 * K, h = 192 * K;
       const grow = smooth((t - card.from - 0.3) / 0.9);            // the bars draw out from the left
       ctx.fillStyle = "rgba(8,14,18,0.79)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14 * K); ctx.fill();
       ctx.fillStyle = card.color; ctx.beginPath(); ctx.roundRect(x, y, 6 * K, h, [14 * K, 0, 0, 14 * K]); ctx.fill();

@@ -177,13 +177,13 @@ export default [
  },
  {
   "start": 213.45,
-  "end": 215.44,
+  "end": 215.41,
   "text": "Next stop, Chicago and Halsted."
  },
  {
-  "start": 215.49,
+  "start": 215.46,
   "end": 217.7,
-  "text": "Doors open on the left."
+  "text": "Doors open on the right."
  },
  {
   "start": 219.35,

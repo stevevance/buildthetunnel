@@ -71,7 +71,7 @@ STOPS = [
     ("Taylor and Clinton", "", "left"),
     ("Union Station", "Transfer to Blue Line, X5, and X6 trains, the G, J, K, M, and P lines, Amtrak, and the O'Hare Flyer.", "left"),
     ("Randolph and Clinton", "Transfer to Green and Pink Line trains, and the A, C, and E lines.", "left"),
-    ("Chicago and Halsted", "", "left"),
+    ("Chicago and Halsted", "", "right"),
     ("Division and Elston", "", "left"),
     ("Clybourn", "Transfer to X2 and X3 trains, and the A and C lines.", "left"),
     ("Addison and Lincoln", "Transfer to Brown Line trains.", "left"),
@@ -122,6 +122,10 @@ def run(cmd, **kw):
     return subprocess.run(cmd, cwd=HERE, check=True, **kw)
 
 
+# (model-library is a link to the shared folder; without these Node looks for its files' imports beside the real folder)
+LINKS = ["--preserve-symlinks", "--preserve-symlinks-main"]
+
+
 def make_announcements():
     os.makedirs(AUDIO, exist_ok=True)
     for name, text in ANNOUNCEMENTS.items():
@@ -162,7 +166,7 @@ def make_rumble():
     rumble at RIVER_RUMBLE of its level, the roar and the whine nearly gone, as heard from the street (Steven,
     2026-12-04: "the rumbling noise of the train should be more muted in this scene")."""
     import math, random, struct, wave
-    ride = json.loads(subprocess.run(["node", "tools/place-audio.mjs", "--ride"], cwd=HERE, check=True,
+    ride = json.loads(subprocess.run(["node", *LINKS, "tools/place-audio.mjs", "--ride"], cwd=HERE, check=True,
                                      capture_output=True, text=True).stdout)
     mph, (t_in, t_out), length = ride["mph"], ride["tunnel"], ride["duration"]
     r_in, r_out = ride.get("river") or (0, 0)
@@ -257,7 +261,7 @@ def main():
     with open(os.path.join(AUDIO, "announcements.json"), "w") as f:      # for the open captions
         json.dump(ANNOUNCEMENTS, f, indent=1)
     print("2. Timing")
-    run(["node", "tools/place-audio.mjs"])
+    run(["node", *LINKS, "tools/place-audio.mjs"])
     print("3. Check")
     check()
     if args.frames:

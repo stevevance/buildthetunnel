@@ -126,7 +126,7 @@ export function buildUnionStationChicago({ THREE, origin = FILM_ORIGIN, towers =
   /* ---- the headhouse ---- */
   const EAST = HW - CANAL_DEPTH + 2.2;               // the wall behind the colonnade
   // the base: the solid block, its plinth, cornice and parapet; the corners raised
-  box(stone, -HW, EAST, 0, BASE, -HL, HL);
+  box(stone, -HW, EAST, 0, BASE - 0.05, -HL, HL);                                    // (its top just under the cornice's, not in its plane)
   box(stoneDark, -HW - 0.3, EAST + 0.3, 0, 1.6, -HL - 0.3, HL + 0.3);                // the granite plinth
   box(stoneDark, -HW - 0.6, HW + 0.6, BASE - 1.0, BASE, -HL - 0.6, HL + 0.6);         // the cornice (over the colonnade too)
   box(stone, -HW - 0.6, HW + 0.6, BASE - 3.6, BASE - 1.0, -HL - 0.2, HL + 0.2);       // the entablature (UNION STATION)

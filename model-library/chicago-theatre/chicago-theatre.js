@@ -47,7 +47,7 @@ export const CHICAGO_THEATRE_BBOX = [-87.627801, 41.885182, -87.626889, 41.88564
 
 const K_LON = 111320 * Math.cos(CHICAGO_THEATRE_CENTRE[1] * Math.PI / 180), K_LAT = 111070;
 const toLocal = ([lon, lat], [lon0, lat0] = CHICAGO_THEATRE_CENTRE) => [(lon - lon0) * K_LON, (lat0 - lat) * K_LAT];
-const shift = (origin) => toLocal(CHICAGO_THEATRE_CENTRE, origin).map((v) => -v);
+const shift = (origin) => toLocal(CHICAGO_THEATRE_CENTRE, origin);   // (its sign was flipped until 2026-12-23: right only at its own centre)
 
 // ---- OSM way 124873919 (closed, clockwise from the north-east corner) ----
 const OSM_WAY = [

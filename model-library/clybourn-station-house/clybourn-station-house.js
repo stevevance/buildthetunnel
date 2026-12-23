@@ -304,8 +304,8 @@ export function buildClybournStationHouse({ THREE, origin = CLYBOURN_STATION_HOU
     const NST = Math.ceil(PLAT_Y / 0.17);
     for (let i = 0; i < NST; i++) { const u = U1 - 1.2 - i * 0.29, p = L(u, W0 + 1.0); place(STEPS, p[0], (i + 0.5) * PLAT_Y / NST, p[1], ry + Math.PI / 2, 1.5, 1, 1); }
     // the tower: brick, with the elevator; its top above the platform
-    box("brick", -3.6, 1.6, W0, 13.8, 0, PLAT_Y + 4.6);
-    box("glass", -2.6, 0.6, 13.8, 14.0, 1.0, PLAT_Y + 3.4, false);
+    box("brick", -3.6, 1.6, W0 - 0.05, 13.8, 0, PLAT_Y + 4.6);        // (5 cm proud of the roof's back edge: in one plane they flickered)
+    box("glass", -2.6, 0.6, 13.84, 14.0, 1.0, PLAT_Y + 3.4, false);
     // the bridge onto the east platform through its parapet (the film's PLAT_OUT, 8.6): a glazed vestibule
     box("paving", -1.1, 1.1, 8.3, W0, PLAT_Y - 0.25, PLAT_Y);
     box("glass", -1.1, 1.1, 8.3, W0, PLAT_Y, PLAT_Y + 2.6, false);

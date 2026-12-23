@@ -1,8 +1,9 @@
 /*
  * Chicago/Halsted, the CrossTowner's proposed stop on the rail spur under the Halsted St viaduct, just south of Chicago
- * Ave (800 N / 800 W): two side platforms with canopies, and at their north end a mezzanine built out from the viaduct
- * at street level over the platforms and tracks, with the station house on it. Stairs come up from each platform through
- * railed openings in the mezzanine's floor; an elevator rises from each platform into the house. The house: a brick base,
+ * Ave (800 N / 800 W): an island platform between the two tracks, with a canopy, and at its north end a mezzanine built out from the viaduct
+ * at street level over the platform and tracks, with the station house on it. A stair comes up from the platform through
+ * a railed opening in the mezzanine's floor; an elevator rises from the platform into the house. (Until 2026-12-23: two side
+ * platforms, each with its own stair and elevator.) The house: a brick base,
  * glass between steel fins, a flat mass-timber roof after Ede-Wageningen's (a lattice of glulam beams at 60 degrees, a
  * sloping standing-seam edge) that runs on past the house as a canopy to the viaduct's edge; inside, a waiting room with
  * benches, planters, an art wall and a coffee counter. Pulled out of the cab-ride film's inline scene (assets/cab-ride.js,
@@ -21,11 +22,9 @@
  *   - Halsted's east edge: the film's (OSM's centreline, 8 m each side), its sidewalk 8.55 m up (the film's deck, 8.4 m,
  *     ASSUMED: the 2022 LiDAR reads about 6.2 m), and the mezzanine level with it.
  * ASSUMED (all as in the film unless said)
- *   - Tracks 4.3 m apart (2.15 m each side of the line), standard gauge, ties every 0.65 m, the rail line 0.15 m above the
+ *   - Tracks 10.9 m apart (5.45 m each side of the line: they spread from 4.3 m for the island), standard gauge, ties every 0.65 m, the rail line 0.15 m above the
  *     ground on its ballast (the film's is at its ground). Platforms 1.1 m above the rail (high platforms, for level
- *     boarding), from 3.65 to 8.6 m out, 176.5 m long, a board-formed parapet 1.15 m tall behind each (or, parapet: false,
- *     a glass railing); canopies 4.45 m up.
- *   - The mezzanine's girders 1.2 m deep, about 7.2 m clear over the rail; stairs of 40 steps over 15 m; the house 12.5 m
+ *     boarding), one island 7.5 m wide, 176.5 m long; its canopy 4.45 m up. *   - The mezzanine's girders 1.2 m deep, about 7.2 m clear over the rail; stairs of 40 steps over 15 m; the house 12.5 m
  *     long, 17.6 m wide, its roof 5.4 m up.
  *   - Signs: the station's name along the platforms, hung for arriving trains and along the canopy's front; exit signs
  *     over the stairs' feet; elevator signs. Plain text, no live departures (the boards inside are drawn blank).
@@ -59,7 +58,7 @@ const LINE = [[-87.6466975, 41.8947861], [-87.6467233, 41.8948166], [-87.646749,
 const D_START = -120.5;
 // along the line from the station's point: the platforms, where the cab stops, the canopies' south end
 const F = -114.5, T = 62, STOP = -6, CAN0 = -36;
-const PLAT_IN = 3.65, PLAT_OUT = 8.6, PLAT_UP = 1.1, OFF = 2.15, RAIL = 0.15, GIRD = 1.2;
+const PLAT_OUT = 8.6, PLAT_UP = 1.1, OFF = 5.45, EDGE = 3.75, SH = 1.25, RAIL = 0.15, GIRD = 1.2;
 // Halsted as the film (and assets/chicago-halsted-viaducts.js) draws it: its real centreline, [z, x] in the film's frame
 // (origin FILM_ORIGIN), 8 m each side of it, the deck 8.4 m up and the sidewalk 0.15 m above that
 const FILM_ORIGIN = [-87.620063, 41.863968], FKX = 111320 * Math.cos(FILM_ORIGIN[1] * Math.PI / 180);
@@ -94,16 +93,16 @@ const reach = (side) => {
 
 // the mezzanine and the house, as the film lays them out (openStation's stair.mezz), at the real viaduct's height
 const P = (() => {
-  const OUT = PLAT_OUT, IN = 6.1;
+  const OUT = PLAT_OUT;                                                                   // (EDGE: the island's edges; SH: half the stair's width)
   const Y_ABS = VIA_DECK + 0.135 + 0.02, TOP = Y_ABS - RAIL;                                  // the floor, above the datum and above the rail: the film's
   const STEPS = 40, RUN = 15, GOING = RUN / STEPS;
-  const SPUSH = 4, MW = OUT + 0.5;                                                        // the stairs stop 4 m short of the viaduct
-  const mzTop = (sg) => Math.min(reach(sg * IN), reach(sg * OUT)) - 0.6 - SPUSH, mzEx0 = (sg) => mzTop(sg) - RUN;
-  const MK = Math.max(...[1, -1].flatMap((sg) => [IN, MW].map((l) => reach(sg * l) - mzEx0(sg) + 1.5)));
+  const SPUSH = 4, MW = OUT + 0.5;                                                        // the stair stops 4 m short of the viaduct
+  const mzTop = Math.min(reach(-SH), reach(SH)) - 0.6 - SPUSH, mzEx0 = mzTop - RUN;
+  const MK = Math.max(reach(-SH), reach(SH)) - mzEx0 + 2;                                   // the house's front stands 2 m short of the opening
   const HLEN = 12.5, H1f = (lat) => reach(lat) - MK, hd0f = (lat) => H1f(lat) - HLEN, M0f = (lat) => hd0f(lat) - 0.8;
   const M0 = Math.min(M0f(MW), M0f(-MW)), CANT = (l) => reach(l) - 0.4;
   const R0 = (l) => hd0f(l) - 0.9, R1 = (l) => Math.max(CANT(l), H1f(l) + 2), RW = MW + 0.15;
-  return { OUT, IN, Y_ABS, TOP, STEPS, GOING, RUN, SPUSH, MW, mzTop, mzEx0, MK, HLEN, H1f, hd0f, M0f, M0, CANT, R0, R1, RW };
+  return { OUT, Y_ABS, TOP, STEPS, GOING, RUN, SPUSH, MW, mzTop, mzEx0, MK, HLEN, H1f, hd0f, M0f, M0, CANT, R0, R1, RW };
 })();
 
 // ---------- exports for the map ----------
@@ -134,13 +133,13 @@ export const CHICAGO_HALSTED_STATION_HALSTED_OPENING = (() => {
 })();
 
 // ---------- the model ----------
-// parapet: the board-formed wall behind each platform, 1.15 m above it (false: a glass railing instead); train: a CrossTowner
+// train: a CrossTowner
 // X1 standing at the northbound platform (assets/crosstowner-train.js)
-export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STATION_CENTRE, tracks = true, interior = true, signs = true, parapet = true, train = false } = {}) {
+export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STATION_CENTRE, tracks = true, interior = true, signs = true, train = false } = {}) {
   const scene = new THREE.Group();
   const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
   const atV = (d, side = 0, up = 0) => { const q = at(d, side, up); return { p: new THREE.Vector3(q.x, q.y, q.z), tan: V3(q.tan), right: V3(q.right) }; };
-  const { OUT, IN, TOP, STEPS, RUN, SPUSH, MW, MK, HLEN, H1f, hd0f, M0f, M0, CANT, R0, R1, RW } = P;
+  const { OUT, TOP, STEPS, RUN, SPUSH, MW, MK, HLEN, H1f, hd0f, M0f, M0, CANT, R0, R1, RW } = P;
   const S = { name: "Chicago/Halsted", exitTo: "Chicago Ave & Halsted St" };
 
   /* the look: one material per look, shared (matte: roughness >= 0.5, metalness <= 0.2) */
@@ -219,8 +218,10 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
   /* the tracks, along the platforms: ballast, ties, rails */
   if (tracks) {
     const bed = std(0x4a4744, 1), tieMat = face, railMat = std(0xb9c0c4, 0.5, { metalness: 0.2 });
-    along(F, T, -PLAT_IN, -0.12, PLAT_IN, -0.12, bed);
-    for (const d of [F, T]) ribbon((i) => [atV(d, i ? PLAT_IN : -PLAT_IN, G).p, atV(d, i ? PLAT_IN : -PLAT_IN, -0.12).p], 1, bed);
+    for (const sg of [-1, 1]) {
+      along(F, T, sg * EDGE, -0.12, sg * (OFF + 1.8), -0.12, bed); along(F, T, sg * (OFF + 1.8), -0.12, sg * (OFF + 2.1), G, bed);
+      for (const d of [F, T]) ribbon((i) => [atV(d, sg * (i ? OFF + 1.8 : EDGE), G).p, atV(d, sg * (i ? OFF + 1.8 : EDGE), -0.12).p], 1, bed);
+    }
     const n = Math.floor((T - F) / 0.65), ties = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.14, 0.24), tieMat, n * 2);
     for (const [k, c] of [[0, -OFF], [1, OFF]]) {
       for (let i = 0; i < n; i++) place(ties, k * n + i, F + 0.3 + i * 0.65, c, -0.04);
@@ -232,105 +233,44 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
     ties.name = "ties"; scene.add(ties);
   }
 
-  /* the platforms, their parapets, canopies, signs and stairs (openStation, with a mezzanine) */
-  const nameTex = stationName(), exitRight = exitSign(false), exitLeft = exitSign(true);
-  const rise = (TOP - PLAT_UP) / STEPS, going = RUN / STEPS;
-  const stairFoot = Math.min(...[IN, OUT].map((lat) => reach(lat)), ...[IN, OUT].map((lat) => reach(-lat))) - 0.6 - RUN;
-  // board-formed concrete: 0.3 m boards, each its own tone, their seams, and rows of form-tie holes; 2.4 m to a tile
-  const formTex = textTexture(512, 512, (c) => {
-    const R = (k) => { const x = Math.sin(k * 57.3 + 1.7) * 43758.5; return x - Math.floor(x); };
-    for (let k = 0; k < 8; k++) {
-      const t = 0.8 + R(k) * 0.24;
-      c.fillStyle = `rgb(${Math.round(150 * t)},${Math.round(142 * t)},${Math.round(130 * t)})`; c.fillRect(0, k * 64, 512, 64);
-      for (let g = 0; g < 60; g++) { c.fillStyle = `rgba(${R(k * 50 + g) < 0.5 ? "60,56,50" : "220,214,200"},0.14)`; c.fillRect(R(k * 70 + g) * 512, k * 64 + R(k * 90 + g) * 60, 20 + R(g + k) * 90, 2 + R(g * 3 + k) * 3); }
-      c.fillStyle = "rgba(40,36,32,0.75)"; c.fillRect(0, k * 64, 512, 3);
-      c.fillStyle = "rgba(235,230,218,0.35)"; c.fillRect(0, k * 64 + 3, 512, 1);
-    }
-    c.fillStyle = "rgba(30,28,25,0.8)";
-    for (const y of [96, 352]) for (let x = 32; x < 512; x += 128) { c.beginPath(); c.arc(x, y, 5, 0, Math.PI * 2); c.fill(); }
-    c.fillStyle = "rgba(40,36,32,0.6)"; for (let x = 0; x < 512; x += 256) c.fillRect(x, 0, 2, 512);
-  });
-  formTex.wrapS = formTex.wrapT = THREE.RepeatWrapping;
-  const boardConc = new THREE.MeshStandardMaterial({ map: formTex, roughness: 0.95, side: THREE.DoubleSide }), coping = std(0xe4e0d6, 0.5);
-  const mzTop = P.mzTop, mzEx0 = P.mzEx0;
+  /* the island platform, its canopy, signs and stair (the film's islandStation) */
+  const nameTex = stationName();
+  const rise = (TOP - PLAT_UP) / STEPS, going = RUN / STEPS, EX0 = P.mzEx0, top = P.mzTop;
+  along(F, T, -EDGE, PLAT_UP, EDGE, PLAT_UP, paving);
   for (const sg of [1, -1]) {
-    // the platform, round the stair's opening
-    const e0 = mzEx0(sg), e1 = e0 + RUN;
-    along(F, T, sg * PLAT_IN, PLAT_UP, sg * IN, PLAT_UP, paving);
-    along(F, e0, sg * IN, PLAT_UP, sg * OUT, PLAT_UP, paving); along(e1, T, sg * IN, PLAT_UP, sg * OUT, PLAT_UP, paving);
-    along(F, T, sg * PLAT_IN, -0.12, sg * PLAT_IN, PLAT_UP, face);                                // its face to the track
-    {                                                             // its back, and a parapet: board-formed concrete
-      const pos = [], uv = [], N = Math.ceil((T - F) / 3), y0 = G, y1 = parapet ? PLAT_UP + 1.15 : PLAT_UP;
-      for (let i = 0; i < N; i++) {
-        const da = F + (T - F) * i / N, db = F + (T - F) * (i + 1) / N, q = [atV(da, sg * OUT, y0).p, atV(db, sg * OUT, y0).p, atV(db, sg * OUT, y1).p, atV(da, sg * OUT, y1).p];
-        const u = [[da, y0], [db, y0], [db, y1], [da, y1]];
-        for (const k of [0, 1, 2, 0, 2, 3]) { pos.push(q[k].x, q[k].y, q[k].z); uv.push(u[k][0] / 2.4, u[k][1] / 2.4); }
-      }
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); g.computeVertexNormals();
-      scene.add(new THREE.Mesh(g, boardConc));
-      if (parapet) {
-        along(F, T, sg * (OUT - 0.12), y1, sg * (OUT + 0.18), y1, coping);
-        along(F, T, sg * (OUT - 0.12), y1 - 0.08, sg * (OUT - 0.12), y1, coping);
-      } else {                                                    // a glass railing on the platform's back edge, a teal handrail
-        along(F, T, sg * (OUT - 0.05), PLAT_UP, sg * (OUT - 0.05), PLAT_UP + 1.0, glass, 6);
-        along(F, T, sg * (OUT - 0.05), PLAT_UP + 1.0, sg * (OUT - 0.05), PLAT_UP + 1.07, teal, 6);
-      }
+    along(F, T, sg * EDGE, G, sg * EDGE, PLAT_UP, face);                                            // its faces to the tracks
+    along(F, T, sg * (EDGE - 0.08), PLAT_UP + 0.012, sg * (EDGE - 0.68), PLAT_UP + 0.012, yellow);   // tactile edges
+  }
+  for (const d of [F, T]) ribbon((i) => [atV(d, i ? EDGE : -EDGE, G).p, atV(d, i ? EDGE : -EDGE, PLAT_UP).p], 1, conc);
+  {                                                               // the canopy: flat, on a row of posts down the middle, edged in teal
+    const ROOF = 4.45, L = EDGE - 0.4, CAN1 = Math.min(M0f(-L), M0f(L)) - 0.5, POSTS = 8.5;
+    along(CAN0, CAN1, -L, ROOF, L, ROOF, roofMat);
+    for (const sg of [1, -1]) along(CAN0, CAN1, sg * L, ROOF - 0.22, sg * L, ROOF + 0.02, teal);
+    for (let d = CAN0 + 1; d <= CAN1 - 0.5; d += POSTS) post(d, 0, PLAT_UP, ROOF - 0.02);
+    // the name, hung under it back to back, one facing each track, in every other gap between the posts
+    for (let d = CAN0 + 1 + POSTS / 2; d < CAN1 - 2; d += 2 * POSTS) sign(nameTex, 2.9, 0.72, d, 0.001, 3.55, "track");
+  }
+  {                                                               // the stair, up the middle, through the mezzanine's floor
+    const yAt = (d) => PLAT_UP + Math.min(Math.max((d - EX0) / RUN, 0), 1) * (TOP - PLAT_UP);
+    const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(2 * SH - 0.03, rise, going), stepConc, STEPS), nose = new THREE.InstancedMesh(new THREE.BoxGeometry(2 * SH - 0.04, 0.035, 0.055), noseMat, STEPS);
+    for (let i = 0; i < STEPS; i++) {
+      place(steps, i, EX0 + (i + 0.5) * going, 0, PLAT_UP + (i + 0.5) * rise);
+      place(nose, i, EX0 + i * going + 0.0215, 0, PLAT_UP + (i + 0.5) * rise + rise / 2 - 0.0115);   // a contrasting strip along each step's edge
     }
-    along(F, T, sg * (PLAT_IN + 0.08), PLAT_UP + 0.012, sg * (PLAT_IN + 0.68), PLAT_UP + 0.012, yellow);   // tactile edge
-    if (parapet) along(F, T, sg * (OUT - 0.03), PLAT_UP + 0.85, sg * (OUT - 0.03), PLAT_UP + 1.1, teal);               // CrossTowner-teal band
-    for (const d of [F, T]) ribbon((i) => [atV(d, sg * (i ? OUT : PLAT_IN), i ? G : -0.12).p, atV(d, sg * (i ? OUT : PLAT_IN), PLAT_UP).p], 1, conc);
-    // canopy: a roof sloping to the back, a teal fascia, and a row of posts; it runs on 0.5 m under the mezzanine, its end
-    // parallel to the mezzanine's edge
-    const ROOF = 4.45, CE = (lat) => M0f(lat) + 0.5, n = Math.ceil((CE(sg * 4.2) - CAN0) / 3);
-    const canAt = (lat, y) => (i) => atV(CAN0 + (i / n) * (CE(lat) - CAN0), lat, y).p;
-    ribbon((i) => [canAt(sg * 4.2, ROOF)(i), canAt(sg * (OUT + 0.3), ROOF - 0.3)(i)], n, roofMat);
-    ribbon((i) => [canAt(sg * 4.2, ROOF - 0.22)(i), canAt(sg * 4.2, ROOF + 0.02)(i)], n, teal);
-    for (const f of [() => CAN0, CE]) ribbon((i) => [atV(f(sg * (i ? OUT + 0.3 : 4.2)), sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0) - 0.2).p, atV(f(sg * (i ? OUT + 0.3 : 4.2)), sg * (i ? OUT + 0.3 : 4.2), ROOF - (i ? 0.3 : 0)).p], 1, roofMat);
-    const cols = [];
-    for (let d = CAN0 + 1; d <= CE(sg * (OUT - 0.45)) - 1.5; d += 8.5) { post(d, sg * (OUT - 0.45), PLAT_UP, ROOF - 0.28); cols.push(d); }
-    // station names along the back of each platform (clear of the canopy's columns, none under the mezzanine)
-    const lastName = Math.min(T - 6, stairFoot - 3, M0 - 2);
-    for (let d0 = F + 8; d0 < lastName; d0 += 15) {
-      const hit = cols.find((c) => Math.abs(c - d0) < 1.75), d = hit === undefined ? d0 : hit + (d0 > hit ? 4.25 : -4.25);
-      if (d >= lastName || d < F + 2) continue;
-      sign(nameTex, 2.9, 0.72, d, sg * (OUT - 0.12), 2.75, "track");
-      if (signs) for (const e of [-1.2, 1.2]) post(d + e, sg * (OUT - 0.06), PLAT_UP + 1.1, 2.75, 0.08);
-    }
-    {                                                             // and one hung across the platform for arriving trains, on rods from the roof
-      let d = sg > 0 ? CAN0 + 4 : M0 - 4;
-      for (let k = 0; k < 8 && columnAt(d, sg * 5.4, sg * 8.6); k++) d += sg > 0 ? 1 : -1;
-      sign(nameTex, 3.0, 0.75, d, sg * 7.0, 3.75, "train");
-      if (signs) for (const lat of [5.8, 8.2]) post(d, sg * lat, 3.75 + 0.375, ROOF - 0.05 - 0.3 * (lat - 4.2) / (OUT + 0.3 - 4.2), 0.04);
-    }
-    // the stair: up beside the back of the platform, through the mezzanine's floor
-    const top = mzTop(sg), land = top + 0.05, EX0 = top - RUN, yAt = (d) => PLAT_UP + Math.min(Math.max((d - EX0) / RUN, 0), 1) * (TOP - PLAT_UP);
-    const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN, Math.abs(rise), going), stepConc, STEPS);
-    for (let i = 0; i < STEPS; i++) place(steps, i, EX0 + (i + 0.5) * going, sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise);
-    steps.name = "steps"; scene.add(steps);
-    // a contrasting strip along each step's nosing
-    const nose = new THREE.InstancedMesh(new THREE.BoxGeometry(OUT - IN - 0.04, 0.035, 0.055), noseMat, STEPS);
-    for (let i = 0; i < STEPS; i++) place(nose, i, EX0 + i * going + 0.0215, sg * (IN + OUT) / 2, PLAT_UP + (i + 0.5) * rise + Math.abs(rise) / 2 - 0.0115);
-    nose.name = "nosings"; scene.add(nose);
-    ribbon((i) => { const d = EX0 + 0.8 + i * (top - EX0 - 0.8); return [atV(d, sg * IN, yAt(d) - 0.4).p, atV(d, sg * OUT, yAt(d) - 0.4).p]; }, 1, conc);   // soffit
-    for (const lat of [IN, OUT]) {
-      ribbon((i) => { const d = EX0 + i * (land - EX0) / 8; return [atV(d, sg * lat, yAt(d) - 0.4).p, atV(d, sg * lat, yAt(d) + 0.05).p]; }, 8, conc);       // stringer
-      ribbon((i) => { const d = EX0 + i * (land - EX0) / 8; return [atV(d, sg * lat, yAt(d) + 0.05).p, atV(d, sg * lat, yAt(d) + 1.0).p]; }, 8, glass);     // balustrade
-      ribbon((i) => { const d = EX0 + i * (land - EX0) / 8; return [atV(d, sg * lat, yAt(d) + 1.0).p, atV(d, sg * lat, yAt(d) + 1.08).p]; }, 8, handrail);
-      for (const d of [EX0 + RUN * 0.5, top - 0.3]) post(d, sg * (lat + (lat === IN ? 0.18 : -0.18)), lat === OUT ? PLAT_UP : -0.1, yAt(d) - 0.4, 0.3, conc);
-    }
-    // the way out, on a frame over the foot of the stair (its back, seen coming down, is the station's name)
-    let xd = EX0 - 1.2;
-    for (let k = 0; k < 3 && columnAt(xd - 0.07, sg * (IN - 0.75), sg * (OUT - 0.12), 0.1, 0.6); k++) xd += 0.25;
-    sign(sg > 0 ? exitRight : exitLeft, 3.0, 0.75, xd - 0.07, sg * ((IN - 0.75 + OUT - 0.12) / 2), 3.55, "train", nameTex);
-    if (signs) for (const lat of [IN - 0.75, OUT - 0.12]) post(xd, sg * lat, PLAT_UP, 4.15, 0.1);
+    steps.name = "steps"; nose.name = "nosings"; scene.add(steps, nose);
+    ribbon((i) => { const d = EX0 + 0.8 + i * (top - EX0 - 0.8); return [atV(d, -SH, yAt(d) - 0.4).p, atV(d, SH, yAt(d) - 0.4).p]; }, 1, conc);   // soffit
+    for (const lat of [-SH, SH]) for (const [y0, y1, mat] of [[-0.4, 0.05, conc], [0.05, 1.0, glass], [1.0, 1.08, handrail]])                    // stringers, balustrades, handrails
+      ribbon((i) => { const d = EX0 + i * (top + 0.05 - EX0) / 8; return [atV(d, lat, yAt(d) + y0).p, atV(d, lat, yAt(d) + y1).p]; }, 8, mat);
+    // the way out, on a frame over its foot (its back, seen coming down, is the station's name)
+    sign(exitSign(false), 2.2, 0.55, EX0 - 1.2, 0, 3.75, "train", nameTex);
+    if (signs) for (const lat of [-0.95, 0.95]) post(EX0 - 1.12, lat, PLAT_UP, 4.0, 0.08);
   }
 
   /* the mezzanine at street level, built out from the viaduct over the platforms and tracks, with the station house on it.
      The house and the mezzanine's far end are square to Halsted, not to the line: a parallelogram whose street end runs
-     along both stairs' openings */
+     along the stair's opening */
   {
-    const W = MW, Y = TOP, SLAB = 0.35, topOf = mzTop, ex0Of = mzEx0;
+    const W = MW, Y = TOP, SLAB = 0.35, topOf = () => P.mzTop, ex0Of = () => P.mzEx0;
     const E = (lat) => reach(lat) + 0.6;                             // into the viaduct's edge
     const mzSteel = std(0x3f4547, 0.6), doorsMat = std(0xb8bcbe, 0.5), carMat = std(0x14181b, 0.6);
     const lamp = new THREE.MeshStandardMaterial({ color: 0xfff1d6, emissive: 0xffe3b0, emissiveIntensity: 0.9, side: THREE.DoubleSide });
@@ -360,21 +300,17 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       for (let i = 0; i < pos.count; i++) { const dx = pos.getX(i) - o.p.x, dz = pos.getZ(i) - o.p.z; uv.push((dx * t.x + dz * t.z) / 2.4, (dx * t.z - dz * t.x) / 2.4); }
       m.geometry.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
     };
-    // the floor and its underside: whole between the stairs, and round each stair's opening
+    // the floor and its underside, round the stair's opening
     for (const [y, mat] of [[Y, paverMat], [Y - SLAB, conc]]) {
       const pv = mat === paverMat ? pave : () => {};
-      pv(piece(-IN, IN, M0f, E, y, mat));
-      for (const sg of [1, -1]) {
-        pv(piece(sg * IN, sg * W, M0f, C(ex0Of(sg)), y, mat));
-        pv(piece(sg * OUT, sg * W, C(ex0Of(sg)), C(topOf(sg)), y, mat));
-        pv(piece(sg * IN, sg * W, C(topOf(sg)), E, y, mat));
-      }
+      pv(piece(-SH, SH, M0f, C(EX0), y, mat)); pv(piece(-SH, SH, C(top), E, y, mat));
+      for (const sg of [1, -1]) pv(piece(sg * SH, sg * W, M0f, E, y, mat));
     }
     across(M0f, -W, W, Y - GIRD, Y + 0.05, mzSteel);                                                       // its end girder
     for (const sg of [1, -1]) {
       ribbon((i) => { const d = M0f(sg * W) + i * (E(sg * W) - M0f(sg * W)); return [atV(d, sg * W, Y - GIRD).p, atV(d, sg * W, Y + 0.05).p]; }, 1, mzSteel);   // edge girder
       // the opening's guard: glass on three sides, a handrail
-      for (const [d0, d1, l0, l1] of [[ex0Of(sg), topOf(sg), IN, IN], [ex0Of(sg), topOf(sg), OUT, OUT], [ex0Of(sg), ex0Of(sg), IN, OUT]]) {
+      for (const [d0, d1, l0, l1] of [[ex0Of(sg), topOf(sg), SH + 0.06, SH + 0.06], [ex0Of(sg), ex0Of(sg), 0, SH + 0.06]]) {
         ribbon((i) => [atV(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y).p, atV(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.05).p], 1, glass);
         ribbon((i) => [atV(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.05).p, atV(d0 + i * (d1 - d0), sg * (l0 + i * (l1 - l0)), Y + 1.12).p], 1, handrail);
       }
@@ -382,25 +318,26 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       const r0 = H1f(sg * W), r1 = reach(sg * W);
       ribbon((i) => { const d = r0 + i * (r1 - r0); return [atV(d, sg * W, Y).p, atV(d, sg * W, Y + 1.1).p]; }, 1, glass);
       ribbon((i) => { const d = r0 + i * (r1 - r0); return [atV(d, sg * W, Y + 1.1).p, atV(d, sg * W, Y + 1.17).p]; }, 1, handrail);
-      // columns on the platform's back lane, clear of the stair and the elevator
-      const cl = sg * (OUT - 0.35);
-      for (const d of [M0f(cl) + 0.5, M0f(cl) + 8.5, topOf(sg) + 1.5]) post(d, cl, PLAT_UP, Y - GIRD, 0.45, mzSteel);
-      // the elevator: a glazed shaft on the platform's back lane, from the platform into the house, near its far end
-      const L0 = Math.max(hd0f(sg * IN), hd0f(sg * OUT)) + 0.7, L1 = L0 + 2.4, mid = sg * (IN + OUT) / 2, hw = (OUT - IN) / 2 - 0.15;
+      // columns outside the tracks (between them and the freight tracks), every 9 m or so
+      const cl = sg * 7.97, c0 = M0f(cl) + 0.5, nC = Math.round((reach(cl) - 1 - c0) / 9);
+      for (let k = 0; k <= nC; k++) post(c0 + (reach(cl) - 1 - c0) * k / nC, cl, G, Y - GIRD, 0.45, mzSteel);
+      if (sg < 0) continue;
+      // the elevator: a glazed shaft in the middle of the island, short of the stair, from the platform into the house near its far end
+      const LI = -1.25, LO = 1.25, L0 = Math.max(hd0f(LI), hd0f(LO)) + 0.7, L1 = L0 + 2.4, mid = 0, hw = LO - 0.15;
       block(L0, L1, mid, 2 * hw, PLAT_UP, Y + 2.7, glass);
-      for (const d of [L0, L1]) for (const lat of [sg * (IN + 0.15), sg * (OUT - 0.15)]) block(d - 0.08, d + 0.08, lat, 0.16, PLAT_UP, Y + 2.7, mzSteel);
+      for (const d of [L0, L1]) for (const lat of [LI + 0.15, LO - 0.15]) block(d - 0.08, d + 0.08, lat, 0.16, PLAT_UP, Y + 2.7, mzSteel);
       for (let y = PLAT_UP + 1.4; y < Y + 2.7; y += 1.4) for (const d of [L0, L1]) block(d - 0.05, d + 0.05, mid, 2 * hw, y - 0.05, y + 0.05, mzSteel);
       block(L0 + 0.3, L1 - 0.3, mid, 2 * hw - 0.6, PLAT_UP, PLAT_UP + 2.3, carMat);
       for (const y of [PLAT_UP, Y]) {
-        block(L0 + 0.45, L1 - 0.45, sg * (IN + 0.12), 0.08, y, y + 2.2, doorsMat);                       // doors toward the track, and into the house
-        block(L0 + 0.3, L1 - 0.3, sg * (IN + 0.1), 0.14, y + 2.2, y + 2.45, mzSteel);
+        block(L0 + 0.45, L1 - 0.45, LO - 0.12, 0.08, y, y + 2.2, doorsMat);                       // doors toward the southbound track, and into the house
+        block(L0 + 0.3, L1 - 0.3, LO - 0.1, 0.14, y + 2.2, y + 2.45, mzSteel);
       }
       if (sg > 0 && signs) var liftSign = textTexture(512, 160, (c) => {
         c.fillStyle = "#0a7d3b"; c.fillRect(0, 0, 512, 160); c.fillStyle = "#fff"; c.textBaseline = "middle"; c.textAlign = "center";
         c.font = "700 76px Helvetica, Arial, sans-serif"; c.fillText("Elevator", 256, 66);
         fitFont(c, "to the station and street", 470, 34, "500 %px Helvetica, Arial, sans-serif"); c.fillText("to the station and street", 256, 128);
       });
-      sign(liftSign, 1.7, 0.53, L0 - 0.3, sg * (IN - 0.4), PLAT_UP + 2.75, "train");
+      sign(liftSign, 1.7, 0.53, L0 - 0.1, mid, PLAT_UP + 2.75, "train");
     }
     // The station house: one flat roof over the house and on past it as a canopy to the viaduct's edge; a ceiling of warm
     // wood; walls of a brick base and glass between slim steel fins
@@ -515,7 +452,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       }
     }
     // the core between the elevators
-    const coreA = -2.8, coreB = 2.8, c0 = (l) => hd0f(l) + 0.3, c1 = (l) => hd0f(l) + 3.2;
+    const coreA = -6.6, coreB = -1.7, c0 = (l) => hd0f(l) + 0.3, c1 = (l) => hd0f(l) + 3.2;
     piece(coreA, coreB, c0, c1, Y + CORE_H, wood);
     for (const l of [coreA, coreB]) ribbon((i) => { const d = c0(l) + i * (c1(l) - c0(l)); return [atV(d, l, Y).p, atV(d, l, Y + CORE_H).p]; }, 1, wood);
     if (interior) {
@@ -542,7 +479,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       {
         const K0 = H1f(0) - 6.2, K1 = H1f(0) - 4.4, stone = std(0xe4e0d6, 0.5), chrome = doorsMat;
         const pastry = wood;
-        block(K0, K1, 0, 2.6, Y, Y + 1.0, wood);
+        block(K0, K1, 0, 2.6, Y, Y + 0.98, wood);
         block(K0 - 0.02, K1 + 0.02, 0, 2.64, Y + 0.85, Y + 1.0, teal);
         block(K0 - 0.08, K1 + 0.08, 0, 2.8, Y + 1.0, Y + 1.06, stone);
         block(K0 + 0.35, K0 + 0.95, -0.7, 0.75, Y + 1.06, Y + 1.5, chrome);
@@ -571,9 +508,9 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
         for (const e of [-1.0, 1.0]) { const r = q.clone().addScaledVector(new THREE.Vector3().crossVectors(n, new THREE.Vector3(0, 1, 0)), e); const t = new THREE.Mesh(new THREE.BoxGeometry(0.03, CORE_H + 0.3 - 3.72, 0.03), fin); t.position.set(r.x, RAIL + Y + (3.72 + CORE_H + 0.3) / 2, r.z); scene.add(t); }
       }
       {                                                           // and outside, under the canopy, a stanchion for the next trains, blank
-        const d = H1f(0) + 5.5, n = atV(d, 0).tan.clone().setY(0).normalize(), q = atV(d, 0, Y + 2.05).p;
+        const l = -4.4, d = H1f(l) + 5.5, n = atV(d, l).tan.clone().setY(0).normalize(), q = atV(d, l, Y + 2.05).p;
         const box = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.96, 0.11), board); box.position.copy(q); box.lookAt(q.clone().add(n)); scene.add(box);
-        post(d, 0, Y, Y + 1.6, 0.14, fin);
+        post(d, l, Y, Y + 1.6, 0.14, fin);
       }
       for (const lat of [-6.2, -3.6, 3.6, 6.2]) for (const k of [0, 1]) {                                  // benches in rows
         const d0 = hd0f(lat) + 4.4 + k * 3.4;
@@ -594,7 +531,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
         block(d0 - 0.03, d1 + 0.03, lat + e * (w / 2 - 0.035), 0.13, Y + H - 0.05, Y + H, capStone);
         block(e < 0 ? d0 - 0.03 : d1 - 0.07, e < 0 ? d0 + 0.07 : d1 + 0.03, lat, w + 0.06, Y + H - 0.05, Y + H, capStone);
       }
-      block(d0 + 0.07, d1 - 0.07, lat, w - 0.14, Y + H - 0.045, Y + H - 0.04, mulch);
+      block(d0 + 0.07, d1 - 0.07, lat, w - 0.14, Y + H - 0.06, Y + H - 0.03, mulch);
       const R = (k) => { const x = Math.sin(k * 12.9898 + d0 * 78.233 + lat * 3.7) * 43758.5; return x - Math.floor(x); };
       let k = 0;
       for (let d = d0 + 0.35; d < d1 - 0.3; d += 0.42, k++) {
@@ -621,7 +558,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
     };
     if (interior) for (const lat of [-(hW - 0.6), hW - 0.6]) for (const k of [0.25, 0.55]) { const d = hd0f(lat) + k * HLEN; planter(d - 0.9, d + 0.9, lat, 0.8); }   // in the waiting room
     for (const sg of [1, -1]) {
-      planter(Math.max(ex0Of(sg), H1f(sg * (IN - 0.6)) + 0.8) + 0.4, topOf(sg) - 0.4, sg * (IN - 0.6), 0.9);   // along the stair's opening
+      planter(H1f(sg * (OUT - 1.4)) + 2, Math.min(H1f(sg * (OUT - 1.4)) + 14, reach(sg * (OUT - 1.4)) - 5), sg * (OUT - 1.4), 0.9);   // along the mezzanine's edges
       planter(H1f(sg * 4.6) + 0.8, H1f(sg * 4.6) + 2.4, sg * 4.6, 1.6);                                     // flanking the doors
     }
     if (signs) {                                                  // the name in big letters along the canopy's front edge, facing Halsted
