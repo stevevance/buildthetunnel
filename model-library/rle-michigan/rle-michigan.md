@@ -115,3 +115,9 @@ canopy, towers, stairs and stationhouse stand where version 8 had them. Side by 
 - **Assumed:** the plants, the roof units, the utility building's doors and louvres, the lobby's inside, the windbreaks.
 - **Not drawn:** the market tents (VIS02), the second station sign and window on the March 2026 board.
 - Limit for this version: 210,000 triangles, 75 materials (the user's), so the check's tier L triangle line fails.
+
+## Version 10 (December 23, 2026): two auxiliary stairs
+
+- CTA's April 2025 aerial and January 2026 plan show two auxiliary stairs east of Michigan Avenue, one per platform. The model had only the near one.
+- Both now stand where those show them, with their tops at the canopy's southeast end (about 22 m nearer the street than before), feet away from the street, and an enclosed bottom landing 13.4 m long (it was 5 m). The landing is scaled from the flight, whose 20 m run is assumed.
+- The paving east of the street runs 4.5 m past both feet.

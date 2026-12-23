@@ -95,9 +95,38 @@
 // with wing walls); round seats, crossovers, stall paint and paving shared planes and flickered; the floating pieces. New option:
 // parkingLot: false leaves out the park-and-ride (the Development Map draws no parking lots).
 // 202,870 triangles, 55 materials.
+//
+// Version 9 (December 23, 2026): laid out again from CTA's January 2026 site plan and its renderings of June 18, 2026 (VIS01 to
+// VIS03), read element by element. TP(x) and SP(y) below turn a pixel of the plan (private/130th-site-plan-20260116.png, 1954
+// px wide) into this frame. What was wrong, and is now as CTA shows it:
+//   - Where it stands. The plan's own inset names its streets: fitted to S Greenwood Ave's junctions with E 130th Pl and E 132nd
+//     St, the entrance's north face is at t -200, not -95.5: about 104 m nearer 130th St, across from the middle of the park.
+//     Where versions 4 to 8 stood, the plan's bus yard covers E 132nd St and its walk misses the park. The City's zoning map agrees: the T district made for the station
+//     (SO2024-0013088) ends at the bus yard's south edge and reaches Greenwood Ave at the walk and the new street. (The frame and
+//     RLE_130TH_CENTRE don't move; RLE_130TH_STATION is the entrance.)
+//   - The tracks stop about 37 m short of the building, and an enclosed walk between the platforms leads on to it (columns
+//     either side); the red screen is that enclosure's, 49 m long. The platforms are 520 ft still, now t -360.5 to -202.
+//   - Heights, read off people beside the walls: the stationhouse 6.1 m (it was 8.2 and 6.0), its canopy 4.0 to 4.6 m, the
+//     platform wall 3.0 m, the red screen to 4.9 m. So the platforms stand about 1.9 m over the plaza. The 2022 profile has
+//     the rails 2 m over today's ground, so the plaza must be filled about a metre: G() takes the ground as 9.4 ft at the
+//     station, easing to today's 5.9 ft north of the platforms.
+//   - The entrance block: 10.7 m along the tracks and 19 m deep (it was 18 by 14), its doors on the north face by the plaza's
+//     corner, five tall windows between piers on the west face and no doors there; the roundel nearest the corner on both.
+//     A red link runs from it across the track ends. The stationhouse steps back twice, 77 m in all; the grey, low-gabled
+//     annex east of it (VIS01) replaces a brick penthouse.
+//   - The drop-off loop with its planted middle and trees, between two arms of the plaza (it was missing); the parking lot
+//     north of the loop, not on it; the new street in front (10.7 m wide), the walk across it to S Greenwood Ave.
+//   - The bus bays: five straight fingers parallel to the tracks, open at both ends, under the north part of a 43 m canopy,
+//     with a crosswalk along the canopy between round islands, and a planted island at the west end (it had sawtooth bays).
+//   - The low brick seat steps in front of the white panel, the planted bed along the wall north of it.
+// No published drawing shows a stair, elevator or ramp here: riders reach the platforms from inside the building, and how
+// isn't drawn. Assumed: that, the crossovers' places (squeezed between the overpass and the platforms, which the 2022 sheets
+// had farther south), what the grey annex holds, the staff lot's shape, plants, lights, people, buses, cars.
+// New option: surroundings: false leaves out the lawn, the woods and the 130th St overpass, for a scene that draws its own.
 import { rleKit } from "../rle-kit/rle-kit.js";
 
 export const RLE_130TH_BBOX = [-87.59712, 41.65528, -87.59262, 41.66034];   // [west, south, east, north], round everything drawn
+export const RLE_130TH_STATION = [-87.594422, 41.657585];        // v9: the entrance (s -20, t -200): the middle of what there is to see
 export const RLE_130TH_CENTRE = [-87.593221, 41.656015];         // the frame's origin: v3's island centre line at 293+40
 const FILM_ORIGIN = [-87.620063, 41.863968];
 
@@ -113,33 +142,41 @@ const T_OF = (sta) => (sta - 29340) * FT;                        // stationing (
 const S_T1 = -10.71 / 2, S_YL = S_T1 - 3.96, S_T2N = S_T1 + 3.96;
 const S_MID = (S_T1 + S_T2N) / 2;
 const sT2 = () => S_T2N;
-// top of rail over the model's ground, from the FEIS profile (TOR on Track 2, every 100 ft; the ground taken as 6.95 ft)
-const G0 = 6.95;
+// top of rail over the model's ground, from the FEIS profile (TOR on Track 2, every 100 ft; the ground from G())
+// v9: the ground's height (ft): 9.4 at the station (its plaza, filled about a metre), today's 5.9 north of the crossovers
+const G = (t) => t > -365 ? 9.4 : t < -455 ? 5.9 : 5.9 + 3.5 * (t + 455) / 90;
 const PROFILE = [[26700, 12.17], [28600, 12.17], [28700, 12.32], [28800, 12.62], [28900, 12.92], [29000, 13.11], [29100, 12.86],
   [29200, 12.56], [29300, 12.26], [29340, 12.20]];
 const torY = (t) => {
   const sta = t / FT + 29340;
-  if (sta <= PROFILE[0][0]) return (PROFILE[0][1] - G0) * FT;
+  if (sta <= PROFILE[0][0]) return (PROFILE[0][1] - G(t)) * FT;
   for (let i = 1; i < PROFILE.length; i++) if (sta <= PROFILE[i][0]) {
     const [a, ya] = PROFILE[i - 1], [b, yb] = PROFILE[i];
-    return (ya + (yb - ya) * (sta - a) / (b - a) - G0) * FT;
+    return (ya + (yb - ya) * (sta - a) / (b - a) - G(t)) * FT;
   }
-  return (PROFILE[PROFILE.length - 1][1] - G0) * FT;
+  return (PROFILE[PROFILE.length - 1][1] - G(t)) * FT;
 };
-const OVERPASS = { t: (T_OF(27780) + T_OF(27840)) / 2, w: 18.3, road: (31.35 - G0) * FT };
-// The stub end (version 4, Steven 2026-11-28, from CTA's 2026 renderings and site plan): Tracks 1 and 2 end in bumpers under
-// the closed section, at the entrance block's north face, not at 293+40 beside the stationhouse as the 2022 sheets have them
-const EN_T0 = T_OF(29020) + 2;                                   // the entrance block's north face (where version 3 put it): -95.5
-const T_RAIL = EN_T0 - 5.7;                                      // the running tracks' rail ends (the bumpers' heads 2.6 m north)
-const T_BUMP = T_RAIL - 2.6;                                     // the bumper heads: a train stops just north of here
+const OVERPASS = { t: (T_OF(27780) + T_OF(27840)) / 2, w: 18.3, road: (31.35 - 5.9) * FT };
+// ---- version 9: a pixel (x, y) of CTA's January 2026 site plan in this frame: x runs south along the tracks, y west across them.
+// Its north face of the building (x 880) is at t -200, its track centre line (y 153) at the running tracks'; 0.102 m a pixel
+// along and 0.097 across, from the plan's fit to S Greenwood Ave
+const TP = (x) => -200 + (x - 880) * 0.102, SP = (y) => -3.7 + (153 - y) * 0.097;
+const EN_T0 = TP(880);                                           // the entrance block's north face
+const T_RAIL = TP(517);                                          // the running tracks' rail ends: -237.0
 // two side platforms, 520 ft (158.5 m) long, 4.4 m wide, edges 1.55 m from the track centres (as in 103rd, 111th, Michigan),
-// running from the stub-end concourse north; joined across the track ends by the concourse (T_RAIL + 0.2 to EN_T0)
-const PLAT = { t0: T_RAIL + 0.2 - 158.5, t1: T_RAIL + 0.2, w: 4.4, h: 1.07, eW: S_T1 - 1.55, eE: S_T2N + 1.55 };
-const P3_T0 = T_OF(28600);                                       // version 3's platform north end: the lot and the plaza keep it
+// their south ends where the plan's building outline ends beside the red link
+const PLAT = { t0: TP(860) - 158.5, t1: TP(860), w: 4.4, h: 1.07, eW: S_T1 - 1.55, eE: S_T2N + 1.55 };
 const YL_END = PLAT.t0 - 6;                                      // the yard lead's rail end, north of the west platform
-const SHED_T = -140;                                             // where the closed section (white roof, red screen) begins
-const WALL_S = S_YL - 2.8;                                       // the west wall along the tracks
+const SHED_T = TP(402);                                          // where the closed section (white roof, red screen) begins: -248.8
+const WALL_S = PLAT.eW - PLAT.w - 0.35;                          // the west wall along the west platform's back: -11.65
+const ROAD = [SP(1035), SP(925)];                                // the new street in front, across: -89.3 to -78.6
+const LOOP = { t0: TP(552), t1: TP(748), top: SP(450), mouth: ROAD[1] };   // the drop-off loop
+const PZ = { t0: TP(470), t1: TP(985) };                         // the plaza, along
+const APRON_T1 = TP(1780);                                       // the bus yard's south edge: -108.2
 const NORTH = -505;                                              // the model's north edge
+const LAWN_T1 = APRON_T1 + 14;                                   // the lawn's south edge: short of E 132nd St
+// a small building that stands on the plaza's site today (OpenStreetMap way 978925553), for maps to hide with the footprints
+const GONE = [[-87.594603, 41.657817], [-87.594528, 41.657846], [-87.59446, 41.657749], [-87.594534, 41.65772], [-87.594603, 41.657817]];
 
 function local(origin) {
   const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
@@ -153,20 +190,21 @@ export function rle130thSite(origin = FILM_ORIGIN) {
   const P = (s, t) => [cx + s * EX[0] + t * AX[0], cz + s * EX[1] + t * AX[1]];
   const ring = (pts) => { const r = pts.flatMap(([s, t]) => P(s, t)); return [...r, r[0], r[1]]; };
   return [
-    ring([[-108, -240], [12, -240], [12, 6], [-108, 6]]),
-    ring([[-20, NORTH], [14, NORTH], [14, -240], [-20, -240]]),
+    ring([[-92.5, -345], [12, -345], [12, -102], [-92.5, -102]]),
+    ring([[-20, NORTH], [14, NORTH], [14, -345], [-20, -345]]),
   ];
 }
 
 // the station's buildings, for the Development Map's `replaces`, as closed rings of local meters: the entrance block, the
 // stationhouse's two parts, and the closed section over the platforms' south end
 export function rle130thBuildingFootprints(origin = RLE_130TH_CENTRE) {
-  const [cx, cz] = local(origin)(...RLE_130TH_CENTRE), t1 = EN_T0 + 18, e = WALL_S + 0.2;
-  return [[-26, e, EN_T0, t1], [-25, e, t1, -43], [-22, e, -43, -12], [WALL_S - 0.45, PLAT.eE + PLAT.w + 0.3, SHED_T, EN_T0]]
-    .map(([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d], [a, c]].flatMap(([s, t]) => [cx + s * EX[0] + t * AX[0], cz + s * EX[1] + t * AX[1]]));
+  const [cx, cz] = local(origin)(...RLE_130TH_CENTRE), e = WALL_S + 0.2;
+  return [[SP(428), e, EN_T0, PZ.t1], [SP(412), e, PZ.t1, TP(1355)], [SP(380), e, TP(1355), TP(1640)], [WALL_S - 0.45, PLAT.eE + PLAT.w + 0.3, SHED_T, EN_T0]]
+    .map(([a, b, c, d]) => [[a, c], [b, c], [b, d], [a, d], [a, c]].flatMap(([s, t]) => [cx + s * EX[0] + t * AX[0], cz + s * EX[1] + t * AX[1]]))
+    .concat([GONE.flatMap(([lon, lat]) => local(origin)(lon, lat))]);
 }
 
-export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }) {
+export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true, surroundings = true, train = false, makeTrain = null }) {
   const [cx, cz] = local(origin)(...RLE_130TH_CENTRE);
   const K = rleKit({ THREE, finish: "fine" });
   const g = new THREE.Group();
@@ -212,18 +250,19 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }
     c.fillStyle = "#ffffff"; c.font = `italic bold ${r * 0.9}px Helvetica, Arial, sans-serif`;
     c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("cta", x, y + r * 0.04);
   };
-  const signTex = (() => {                                       // on the red brick: "130th Station" and the roundel, 9 m x 1.8 m
+  // on the red brick: "130th Station" and the roundel, 6.5 m x 1.3 m, the roundel toward the plaza's corner on both faces (VIS02, VIS03)
+  const signTex = (left) => {
     const [cv, c] = canvas(1024, 205);
-    c.clearRect(0, 0, 1024, 205);                                // (v8: on the brick itself)
-    c.fillStyle = "#ffffff"; c.font = "500 70px Helvetica, Arial, sans-serif"; c.textAlign = "right"; c.textBaseline = "middle";
-    c.fillText("130th Station", 820, 106);
-    roundel(c, 920, 102, 80);
+    c.clearRect(0, 0, 1024, 205);
+    c.fillStyle = "#ffffff"; c.font = "500 78px Helvetica, Arial, sans-serif"; c.textAlign = left ? "left" : "right"; c.textBaseline = "middle";
+    c.fillText("130th Station", left ? 215 : 809, 106);
+    roundel(c, left ? 102 : 922, 102, 96);
     return texOf(cv, false);
-  })();
+  };
   const muralTex = (() => {                                      // the white panel on the wall by the terraces
     const [cv, c] = canvas(1024, 160);
     c.fillStyle = "#efeeea"; c.fillRect(0, 0, 1024, 160);
-    c.fillStyle = "#56565a"; c.font = "bold 96px Helvetica, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = "#8c8a86"; c.font = "bold 74px Helvetica, Arial, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
     c.fillText("ALTGELD GARDENS", 512, 84);
     return texOf(cv, false);
   })();
@@ -234,20 +273,41 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }
   })();
   const gravelTex = (() => { const [cv, c] = canvas(128, 128); c.fillStyle = "#a9a7a2"; c.fillRect(0, 0, 128, 128);
     for (let i = 0; i < 2600; i++) { c.fillStyle = ["rgba(60,58,55,0.35)", "rgba(255,255,255,0.35)", "rgba(120,115,108,0.4)"][Math.floor(hash(i * 1.7) * 3)]; c.fillRect(hash(i + 3) * 128, hash(i + 11) * 128, 2.5, 2.5); } return texOf(cv); })();
+  /*
+   * The white roofs after about a year outdoors: grayed by soot, blotchy, darker along the seams, with rings where water
+   * stood and faint streaks. ROOF_M metres a repeat; everything wraps round the edges, so the repeats don't show.
+   */
+  const ROOF_M = 32;
+  const roofTex = (() => {
+    const N = 1024, [cv, c] = canvas(N, N); c.fillStyle = "#b1aea6"; c.fillRect(0, 0, N, N);   // (the scene's sun lifts it to a light gray)
+    const wrap = (x, y, r, paint) => { for (const dx of [-N, 0, N]) for (const dy of [-N, 0, N]) if (x + dx > -r && x + dx < N + r && y + dy > -r && y + dy < N + r) paint(x + dx, y + dy); };
+    for (let i = 0; i < 90; i++) {                                // broad soot and paler patches
+      const r = 45 + hash(i + 0.3) * 120, dark = hash(i + 0.7) < 0.62, a = 0.07 + 0.11 * hash(i + 0.9);
+      wrap(hash(i + 0.1) * N, hash(i + 0.2) * N, r, (x, y) => { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, dark ? `rgba(92,87,78,${a})` : `rgba(240,239,234,${a})`); g.addColorStop(1, dark ? "rgba(92,87,78,0)" : "rgba(240,239,234,0)"); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); });
+    }
+    for (let i = 0; i < 16; i++) {                                // dried puddles: a faint rim round a dusty middle
+      const r = 14 + hash(i + 40.3) * 34, q = 0.6 + 0.4 * hash(i + 40.6);
+      wrap(hash(i + 40.1) * N, hash(i + 40.2) * N, r + 4, (x, y) => { c.beginPath(); c.ellipse(x, y, r, r * q, hash(i + 40.9) * 3, 0, 7); c.fillStyle = "rgba(82,74,58,0.12)"; c.fill(); c.strokeStyle = "rgba(70,62,48,0.2)"; c.lineWidth = 3; c.stroke(); });
+    }
+    for (let i = 0; i < 130; i++) { const y = hash(i + 60.1) * N, x = hash(i + 60.2) * N, l = 50 + hash(i + 60.3) * 170; c.fillStyle = `rgba(84,79,70,${0.06 + 0.09 * hash(i + 60.4)})`; for (const dx of [-N, 0]) c.fillRect(x + dx, y, l, 1.5 + hash(i + 60.5) * 4); }   // streaks
+    for (let i = 0; i < 10; i++) { const y = (i + 0.5) * N / 10; c.fillStyle = "rgba(74,68,58,0.2)"; c.fillRect(0, y - 4, N, 9); c.fillStyle = "rgba(58,54,46,0.38)"; c.fillRect(0, y, N, 1.5); }   // the sheets' seams, 3.2 m apart, holding dirt
+    return texOf(cv);
+  })();
   const M = {};
-  const mat = (k, o, map, scale) => { M[k] = { m: new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...o, map: map || null }), scale: scale || null }; };
+  const mat = (k, o, map, scale) => { M[k] = { m: new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, ...o, map: map || null }), scale: scale || null }; M[k].m.name = `rle-130th-${k}`; };
   // the kit's materials where it has the look; [the kit's, metres a repeat]
   const use = (k, m, t = 1) => { M[k] = { m, scale: [t, t] }; };
   use("brickDark", K.brick("#61585c"), 2); use("brickRed", K.brick("#b22c2b"), 2); use("brickWarm", K.brick("#ad6a54"), 2);
   use("coping", K.M.white); use("white", K.M.white); use("steel", K.M.darkSteel); use("concrete", K.M.formed, 3); use("walk", K.M.walk, 6);
   use("asphalt", K.M.asphalt, 8); use("bridge", K.M.formed, 3); use("glass", K.M.windscreen); use("disc", K.M.under); use("bed", K.M.bed, 3);
-  mat("roof", { color: 0xe8e8e5, roughness: 0.75 });
+  mat("roof", { roughness: 0.9 }, roofTex, [ROOF_M, ROOF_M]);
+  mat("paleMetal", { color: 0xd9d8d3, roughness: 0.75 });          // the annex's walls
   mat("pavers", {}, grid("#c4c3be", "#adaca7", 6, 2), [3.6, 3.6]);
   mat("paversWarm", {}, grid("#cbab92", "#b39078", 8, 2), [2.4, 2.4]);
   mat("grass", {}, grassTex, [8, 8]);
   mat("fill", { color: 0xe6e2c4 }, M.grass.m.map, [8, 8]);                              // the grassed slopes of the track fill
   mat("subgrade", { color: 0x7d776d });
-  mat("sign", { roughness: 0.6, transparent: true, alphaTest: 0.4 }, signTex);
+  mat("signN", { roughness: 0.6, transparent: true, alphaTest: 0.4 }, signTex(false)); mat("signW", { roughness: 0.6, transparent: true, alphaTest: 0.4 }, signTex(true));
   mat("mural", {}, muralTex);
   mat("gravel", {}, gravelTex, [1.5, 1.5]);
   mat("yellow", { color: 0xd9ab2c });
@@ -311,8 +371,26 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }
     }
   };
 
+  // v9: a flat outline [[s, t], ...] of any shape at height y, with holes; and a kerb along a path, w wide, its top at y
+  const sheet = (k, pts, y, holes = []) => {
+    const V = (r) => r.map(([a, b]) => new THREE.Vector2(a, b)), q = bin(k), sc = M[k].scale || [1, 1], c = V(pts), h = holes.map(V);
+    if (THREE.ShapeUtils.isClockWise(c)) c.reverse(); for (const r of h) if (!THREE.ShapeUtils.isClockWise(r)) r.reverse();
+    const all = [c, ...h].flat();
+    for (const f of THREE.ShapeUtils.triangulateShape(c, h)) for (const i of [f[0], f[2], f[1]]) { q.p.push(all[i].x, y, all[i].y); q.n.push(0, 1, 0); q.u.push(all[i].x / sc[0], all[i].y / sc[1]); }
+  };
+  const kerb = (path, y = 0.15, w = 0.15) => {
+    const off = path.map((p, i) => { const a = path[Math.max(0, i - 1)], b = path[Math.min(path.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return [p[0] - (b[1] - a[1]) / l * w, p[1] + (b[0] - a[0]) / l * w]; });
+    for (let i = 1; i < path.length; i++) {
+      const [a, b, c, d] = [path[i - 1], path[i], off[i], off[i - 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, n = [(b[1] - a[1]) / l, 0, -(b[0] - a[0]) / l], uv = [[0, 0], [l / 3, 0], [l / 3, 0.05], [0, 0.05]];
+      face("concrete", [a[0], y, a[1]], [d[0], y, d[1]], [c[0], y, c[1]], [b[0], y, b[1]], [0, 1, 0], uv);
+      face("concrete", [a[0], 0, a[1]], [a[0], y, a[1]], [b[0], y, b[1]], [b[0], 0, b[1]], n, uv); face("concrete", [d[0], 0, d[1]], [c[0], 0, c[1]], [c[0], y, c[1]], [d[0], y, d[1]], [-n[0], 0, -n[2]], uv);
+    }
+  };
+  const arc = (s, t, r, a0, a1, n = 14) => Array.from({ length: n + 1 }, (_, i) => { const a = a0 + (a1 - a0) * i / n; return [s + r * Math.cos(a), t + r * Math.sin(a)]; });
+  for (const k of ["concrete"]) M[k].m.side = THREE.DoubleSide;
+
   // ======== the ground: lawn under the whole site ========
-  flat("grass", -112, 40, NORTH, 30, 0);
+  if (surroundings) flat("grass", -112, 40, NORTH, LAWN_T1, 0);
 
   // ======== the track fill: a low embankment, its top 0.5 m under the rails, 2:1 grassed slopes ========
   {
@@ -346,18 +424,20 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }
         const s0 = sa + (sb - sa) * j / n, t0 = ta + (tb - ta) * j / n, s1 = sa + (sb - sa) * (j + 1) / n, t1 = ta + (tb - ta) * (j + 1) / n;
         const l = Math.hypot(s1 - s0, t1 - t0), tm = (t0 + t1) / 2;
         const p = K.ballastedTrack({ length: l + 0.02, tracks: [0], railTop: 0.5, thirdRail: side });
-        put(p, (s0 + s1) / 2, torY(tm) - 0.5 + dy, tm, [s0 - s1, t0 - t1]);
+        put(p, (s0 + s1) / 2, (torY(t0) + torY(t1)) / 2 - 0.5 + dy, tm, [s0 - s1, t0 - t1]).rotation.z = Math.atan2(torY(t0) - torY(t1), l);   // (v9: pitched)
       }
     }
   };
-  trackPath([[S_YL, NORTH], [S_YL, YL_END]], "inside", 40);                       // the yard lead (third rail to the west), a stub
-  trackPath([[S_T1, NORTH], [S_T1, T_RAIL]], "inside", 40);                       // Track 1, to the stub end
-  trackPath([[S_T2N, NORTH], [S_T2N, T_RAIL]], "outside", 40);                    // Track 2, the same
+  trackPath([[S_YL, NORTH], [S_YL, -455], [S_YL, YL_END]], "inside", 15);                       // the yard lead (third rail to the west), a stub
+  trackPath([[S_T1, NORTH], [S_T1, -460]], "inside", 15); trackPath([[S_T1, -460], [S_T1, -455], [S_T1, -370]], "none", 15); trackPath([[S_T1, -370], [S_T1, -365], [S_T1, T_RAIL]], "inside", 15);   // (v9: no third rail through the crossovers)
+                                          // Track 1, to the stub end
+  trackPath([[S_T2N, NORTH], [S_T2N, -455], [S_T2N, -365], [S_T2N, T_RAIL]], "outside", 15);                    // Track 2, the same
   // crossovers: a double crossover between Tracks 1 and 2 (279+00 to 280+80), and Track 1 to the yard lead (282+60 to 284+00)
-  const XA = [T_OF(27900), T_OF(28080)], XB = [T_OF(28260), T_OF(28400)];
-  trackPath([[S_T1, XA[0]], [S_T2N, XA[1]]], "none", 60, -0.004);   // (v8: 4 and 8 mm lower, so rails that cross don't share a plane)
-  trackPath([[S_T2N, XA[0]], [S_T1, XA[1]]], "none", 60, -0.008);
-  trackPath([[S_T1, XB[0]], [S_YL, XB[1]]], "none", 60, -0.004);
+  // (v9: between the overpass and the platforms' new north end, a little closer together than the 2022 sheets had them)
+  const XA = [-454, -406], XB = [-401, -376];
+  trackPath([[S_T1, XA[0]], [S_T2N, XA[1]]], "none", 60, -0.012);   // (v8: 4 and 8 mm lower, so rails that cross don't share a plane)
+  trackPath([[S_T2N, XA[0]], [S_T1, XA[1]]], "none", 60, -0.018);
+  trackPath([[S_T1, XB[0]], [S_YL, XB[1]]], "none", 60, -0.012);
   // bumpers at the ends: their heads face north, their frames run back to the end of the rails
   for (const [s, t] of [[S_T1, T_RAIL], [S_T2N, T_RAIL], [S_YL, YL_END]]) put(K.bumper({ tor: 0.5 }), s, torY(t) - 0.478, t - 2.6, [0, 1]);
 
@@ -368,8 +448,9 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }
   const pmid = (PLAT.t0 + PLAT.t1) / 2, plen = PLAT.t1 - PLAT.t0;
   const yN = torY(PLAT.t0), yS = torY(PLAT.t1), ymid = (yN + yS) / 2, grade = Math.atan2(yS - yN, plen);
   const platTop = (t) => yN + (yS - yN) * (t - PLAT.t0) / plen + PLAT.h;  // the walking surface at t
-  const whiteRoof = M.roof.m;   // the renderings' roofs are white
-  const tc0 = P3_T0 + 4, tc1 = SHED_T;                            // the open canopies: over version 3's stretch; the north 30 m open
+  // the renderings' roofs are white; these are the same aged white, at the scale of the kit's canopies (4 m a repeat)
+  const whiteRoof = M.roof.m.clone(); whiteRoof.name = "rle-130th-roof-canopy"; whiteRoof.map = roofTex.clone(); whiteRoof.map.repeat.set(4 / ROOF_M, 4 / ROOF_M); whiteRoof.map.needsUpdate = true;
+  const tc0 = SHED_T - 91, tc1 = SHED_T;                          // the open canopies: 91 m, as the site plan draws them; the north end open
   for (const [se, dir, rz] of [[PLAT.eW, [0, 1], grade], [PLAT.eE, [0, -1], -grade]]) {   // west (facing -s), east (+s)
     const p = K.platform({ kind: "side", length: plen, width: PLAT.w, tor: 0.5, height: PLAT.h, base: -(ymid - 0.5), name: "130th",
       railing: false, screens: [[-plen / 2 + 50, -plen / 2 + 62], [-plen / 2 + 80, -plen / 2 + 92]], signHeight: 2.4,
@@ -387,171 +468,186 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }
     for (const [a, b] of [[BACK_W + 0.1, PLAT.eW - 0.1], [PLAT.eE + 0.1, BACK_E - 0.1]]) K.picketRail(kb, at(a, PLAT.t0 + 0.06), at(b, PLAT.t0 + 0.06)); }
   // the strip between the west platform's back and the wall, just under the platform's surface
   span("concrete", WALL_S - 0.05, BACK_W, 0, Math.min(platTop(PLAT.t0), platTop(PLAT.t1)) - 0.03, PLAT.t0 + 0.05, PLAT.t1);
-  // the concourse across the track ends, at platform level, its north face over the rail ends (a glass guard along it)
-  const yC = platTop(PLAT.t1);
-  span("concrete", BACK_W, BACK_E, 0, yC, PLAT.t1, EN_T0);
-  span("glass", PLAT.eW, PLAT.eE, yC, yC + 1.1, PLAT.t1, PLAT.t1 + 0.06);
-  for (let k = 0; k <= 4; k++) { const s = PLAT.eW + 0.05 + k * (PLAT.eE - PLAT.eW - 0.1) / 4; ib("darkSteel", s - 0.03, s + 0.03, yC - 0.05, yC + 1.1, PLAT.t1 - 0.02, PLAT.t1 + 0.08); }
-  span("steel", PLAT.eW, PLAT.eE, yC + 1.1, yC + 1.16, PLAT.t1 - 0.01, PLAT.t1 + 0.07);
+  // v9: past the track ends a floor at platform level joins the two platforms and leads on to the building (the plan's walk
+  // between two rows of columns); a guard along its north edge, over the rail ends
+  const yC = platTop(PLAT.t1), TC0 = T_RAIL + 0.4;
+  span("concrete", PLAT.eW, PLAT.eE, 0, yC, TC0, PLAT.t1);
+  span("glass", PLAT.eW, PLAT.eE, yC, yC + 1.1, TC0, TC0 + 0.06);
+  for (let k = 0; k <= 4; k++) { const s = PLAT.eW + 0.05 + k * (PLAT.eE - PLAT.eW - 0.1) / 4; ib("darkSteel", s - 0.03, s + 0.03, yC - 0.05, yC + 1.1, TC0 - 0.02, TC0 + 0.08); }
+  span("steel", PLAT.eW, PLAT.eE, yC + 1.1, yC + 1.16, TC0 - 0.01, TC0 + 0.07);
+  span("brickDark", SP(130) - 0.05, BACK_E + 0.32, 0, platTop(SHED_T) + 3.02, (PLAT.t1 - 0.01) - 0.22, (PLAT.t1 - 0.01));   // its south end, beside the red link
+  for (let x = 535; x < 850; x += 65) for (const y of [135, 173]) ib("steel", SP(y) - 0.15, SP(y) + 0.15, yC, platTop(SHED_T) + 3.02, TP(x) - 0.15, TP(x) + 0.15);
+  const SHED_E = PLAT.t1 - 0.02;                                 // v9: the closed section stops at the red link's face
   const shedY = platTop(SHED_T) + 3.0;                            // the closed section's roof (underside), level with the canopies
-  span("roof", WALL_S - 0.3, BACK_E + 0.4, shedY, shedY + 0.45, SHED_T, EN_T0);
+  span("roof", WALL_S - 0.3, BACK_E + 0.4, shedY, shedY + 0.45, SHED_T, SHED_E);
   span("white", WALL_S - 0.42, BACK_E + 0.52, shedY + 0.2, shedY + 0.72, SHED_T - 0.05, SHED_T + 0.3);
-  for (let t = SHED_T + 0.9; t < EN_T0 - 0.2; t += 0.62) ib(M.roof.m, WALL_S + 0.12, BACK_E + 0.28, shedY + 0.43, shedY + 0.52, t - 0.015, t + 0.015);   // standing seams
-  span("white", BACK_E + 0.3, BACK_E + 0.5, shedY - 0.2, shedY + 0.7, SHED_T, EN_T0);
-  span("brickRed", WALL_S - 0.45, WALL_S + 0.1, shedY + 0.2, shedY + 0.75, SHED_T, EN_T0);   // the red parapet over the screen
+  for (let t = SHED_T + 0.9; t < SHED_E - 0.2; t += 0.62) ib(M.roof.m, WALL_S + 0.12, BACK_E + 0.28, shedY + 0.43, shedY + 0.52, t - 0.015, t + 0.015);   // standing seams
+  span("white", BACK_E + 0.3, BACK_E + 0.5, shedY - 0.2, shedY + 0.7, SHED_T, SHED_E);
+  span("brickRed", WALL_S - 0.45, WALL_S + 0.1, shedY + 0.2, shedY + 0.75, SHED_T, SHED_E);   // the red parapet over the screen
   for (let t = SHED_T + 4; t < PLAT.t1; t += 9) box("white", BACK_E - 0.3, platTop(t), t, 0.35, shedY - platTop(t) + 0.05, 0.35);   // columns on the east platform
-  span("brickDark", BACK_E, BACK_E + 0.3, 0, platTop(SHED_T) + 1.1, SHED_T, EN_T0);          // the closed section's east wall
-  for (let t = SHED_T; t <= EN_T0; t += 2.25) ib("darkSteel", BACK_E + 0.2, BACK_E + 0.34, platTop(SHED_T) + 1.05, shedY + 0.02, Math.min(t, EN_T0 - 0.05) - 0.035, Math.min(t, EN_T0 - 0.05) + 0.035);
-  span("glass", BACK_E + 0.25, BACK_E + 0.28, platTop(SHED_T) + 1.1, shedY, SHED_T, EN_T0);    // and its glass above
+  span("brickDark", BACK_E, BACK_E + 0.3, 0, platTop(SHED_T) + 1.1, SHED_T, SHED_E);          // the closed section's east wall
+  for (let t = SHED_T; t <= SHED_E; t += 2.25) ib("darkSteel", BACK_E + 0.2, BACK_E + 0.34, platTop(SHED_T) + 1.05, shedY + 0.02, Math.min(t, SHED_E - 0.05) - 0.035, Math.min(t, SHED_E - 0.05) + 0.035);
+  span("glass", BACK_E + 0.25, BACK_E + 0.28, platTop(SHED_T) + 1.1, shedY, SHED_T, SHED_E);    // and its glass above
 
   // ======== the west wall: dark brick to above the platform, the red screen over it to the roofs ========
-  const WALL_H = 3.4;
+  const WALL_H = 3.0;                                             // v9 (VIS02, VIS03: 1.7 people high)
   span("brickDark", WALL_S - 0.45, WALL_S, 0, WALL_H, PLAT.t0, EN_T0);
-  span("coping", WALL_S - 0.5, WALL_S + 0.05, WALL_H, WALL_H + 0.12, PLAT.t0, EN_T0);
+  span("coping", WALL_S - 0.5, WALL_S + 0.05, WALL_H - 0.02, WALL_H + 0.12, PLAT.t0 - 0.03, EN_T0 - 0.02);
   span("concrete", WALL_S - 0.5, WALL_S - 0.4, 0, 0.3, PLAT.t0, EN_T0);                       // its base course
   // v8: perforated panels, see-through, in frames 1.5 m apart, heavier every third, a rail at mid height (VIS03)
-  { const y0 = WALL_H + 0.12, y1 = shedY + 0.2, sc = WALL_S - 0.38, n = Math.round((EN_T0 - SHED_T) / 1.5), st = (EN_T0 - SHED_T) / n, u = (EN_T0 - SHED_T) / 0.45, v = (y1 - y0) / 0.45;
-    kb.quad("redMesh", [-SHED_T, y0, sc], [-EN_T0, y0, sc], [-EN_T0, y1, sc], [-SHED_T, y1, sc], 1, [[0, 0], [u, 0], [u, v], [0, v]]);
-    for (let i = 0; i <= n; i++) { const t = Math.max(SHED_T + 0.05, Math.min(EN_T0 - 0.05, SHED_T + i * st)), w = i % 3 ? 0.03 : 0.055; ib("redSolid", sc - 0.05, sc + 0.06, y0 - 0.02, y1 + 0.02, t - w, t + w); if (i % 3 === 0) ib("darkSteel", sc + 0.06, sc + 0.2, y0 - 0.02, y1 + 0.02, t - 0.06, t + 0.06); }
-    for (const y of [y0, (y0 + y1) / 2, y1 - 0.1]) ib("redSolid", sc - 0.03, sc + 0.04, y, y + 0.08, SHED_T, EN_T0); }
+  { const y0 = WALL_H + 0.12, y1 = shedY + 0.2, sc = WALL_S - 0.38, n = Math.round((SHED_E - SHED_T) / 1.5), st = (SHED_E - SHED_T) / n, u = (SHED_E - SHED_T) / 0.45, v = (y1 - y0) / 0.45;
+    kb.quad("redMesh", [-SHED_T, y0, sc], [-SHED_E, y0, sc], [-SHED_E, y1, sc], [-SHED_T, y1, sc], 1, [[0, 0], [u, 0], [u, v], [0, v]]);
+    for (let i = 0; i <= n; i++) { const t = Math.max(SHED_T + 0.05, Math.min(SHED_E - 0.05, SHED_T + i * st)), w = i % 3 ? 0.03 : 0.055; ib("redSolid", sc - 0.05, sc + 0.06, y0 - 0.02, y1 + 0.02, t - w, t + w); if (i % 3 === 0) ib("darkSteel", sc + 0.06, sc + 0.2, y0 - 0.02, y1 + 0.02, t - 0.06, t + 0.06); }
+    for (const y of [y0, (y0 + y1) / 2, y1 - 0.1]) ib("redSolid", sc - 0.03, sc + 0.04, y, y + 0.08, SHED_T, SHED_E); }
   for (let t = PLAT.t0; t <= SHED_T; t += 3) ib("steel", WALL_S - 0.3, WALL_S - 0.18, WALL_H + 0.1, platTop(PLAT.t0) + 2.66, t - 0.035 + 0.04, t + 0.035 + 0.04);
   ib("steel", WALL_S - 0.31, WALL_S - 0.17, platTop(PLAT.t0) + 2.6, platTop(PLAT.t0) + 2.68, PLAT.t0, SHED_T);
   span("glass", WALL_S - 0.26, WALL_S - 0.23, WALL_H + 0.1, platTop(PLAT.t0) + 2.6, PLAT.t0, SHED_T);     // a glass screen above the wall
-  panel("mural", "w", WALL_S - 0.45, 2.0, EN_T0 - 14, 17, 2.6);
+  panel("mural", "w", WALL_S - 0.45, 1.68, EN_T0 - 13.5, 18, 2.5);   // v9: nearly to the building (VIS02)
 
-  // ======== the entrance block and the stationhouse ========
-  const EN = { s0: -26, s1: WALL_S + 0.2, t0: EN_T0, t1: EN_T0 + 18, h: 8.2 };
-  // v8: red brick with two openings, one each side of the plaza corner, each a recessed glass front onto its own lit lobby
-  const GH = 4.7, ENW = [EN.t0 + 4, EN.t0 + 17], ENN = [EN.s0 + 0.9, EN.s0 + 8.1];
+  // ======== the entrance block, the red link and the stationhouse (v9: the plan's outline, the renderings' heights) ========
+  const EN = { s0: SP(428), s1: WALL_S + 0.2, t0: EN_T0, t1: PZ.t1, h: 6.1 }, GH = 4.0;   // GH: the glass's height, up to the canopy
+  // red brick; the doors in the north face by the plaza's corner (VIS03), five tall windows between piers in the west one (VIS02)
+  const ENW = [EN.t0 + 1.0, EN.t0 + 9.6], ENN = [EN.s0 + 1.7, EN.s0 + 7.7];
   span("brickRed", EN.s0, EN.s1, 0, EN.h, EN.t0, EN.t1, { faces: "es" });
   for (const [a, b, y0, y1] of [[EN.t0, ENW[0], 0, EN.h], [ENW[1], EN.t1, 0, EN.h], [ENW[0], ENW[1], GH, EN.h]]) span("brickRed", EN.s0, EN.s1, y0, y1, a, b, { faces: "w" });
   for (const [a, b, y0, y1] of [[EN.s0, ENN[0], 0, EN.h], [ENN[1], EN.s1, 0, EN.h], [ENN[0], ENN[1], GH, EN.h]]) span("brickRed", a, b, y0, y1, EN.t0, EN.t1, { faces: "n" });
-  put(K.glassFront({ width: 13, height: GH, brick: "#b22c2b", recess: 0.9, lobby: 6, canopy: false }), EN.s0, 0, (ENW[0] + ENW[1]) / 2, [0, 1]);
-  put(K.glassFront({ width: 7.2, height: GH, brick: "#b22c2b", recess: 0.7, lobby: 3.7, canopy: false }), (ENN[0] + ENN[1]) / 2, 0, EN.t0, [-1, 0]);
-  for (let i = 1; i < 5; i++) span("brickRed", EN.s0 + 0.02, EN.s0 + 0.8, 0.02, GH, ENW[0] + i * 2.6 - 0.4, ENW[0] + i * 2.6 + 0.4);   // the piers between its panes (VIS02)
-  span("coping", EN.s0 - 0.1, EN.s1 + 0.1, EN.h, EN.h + 0.25, EN.t0 - 0.1, EN.t1 + 0.1);
-  span("roof", EN.s0 + 0.3, EN.s1 - 0.3, EN.h + 0.05, EN.h + 0.29, EN.t0 + 0.3, EN.t1 - 0.3, { faces: "t" });
-  span("steel", EN.s0 - 2.2, EN.s0, 4.9, 5.25, EN.t0, EN.t0 + 17.5);     // the dark canopy over the doors
-  span("steel", EN.s0 - 2.2, EN.s0 + 9, 4.9, 5.25, EN.t0 - 2.2, EN.t0);
-  panel("sign", "w", EN.s0, 6.9, EN.t0 + 9, 8.5, 1.7);
-  panel("sign", "n", EN.s0 + 6.5, 6.9, EN.t0, 8.5, 1.7);
-  // the long stationhouse beside the tail tracks: dark brick, punched windows, a white roof and coping, a penthouse
-  const SH = [{ s0: -25, t0: EN.t1, t1: -43 }, { s0: -22, t0: -43, t1: -12 }], SH_H = 6.0;
+  put(K.glassFront({ width: 8.6, height: GH, brick: "#b22c2b", recess: 0.5, lobby: 4.5, canopy: false }), EN.s0, 0, (ENW[0] + ENW[1]) / 2, [0, 1]);
+  put(K.glassFront({ width: 6, height: GH, brick: "#b22c2b", recess: 0.6, lobby: 3.2, canopy: false }), (ENN[0] + ENN[1]) / 2, 0, EN.t0, [-1, 0]);
+  for (let i = 1; i < 5; i++) span("brickRed", EN.s0 + 0.02, EN.s0 + 0.62, 0.02, GH, ENW[0] + i * 1.72 - 0.38, ENW[0] + i * 1.72 + 0.38);
+  // the link across the track ends, as tall (VIS01)
+  span("brickRed", WALL_S + 0.15, SP(130), 0, EN.h - 0.02, TP(860) + 0.05, TP(935), { faces: "nesw" });
+  // roofs: white, behind a dark metal coping (the June 2026 renderings; it was white in April 2025)
+  const lid = (s0, s1, t0, t1, h) => {
+    for (const [a, b, c, d] of [[s0 - 0.08, s1 + 0.08, t0 - 0.08, t0 + 0.24], [s0 - 0.08, s1 + 0.08, t1 - 0.24, t1 + 0.08], [s0 - 0.08, s0 + 0.24, t0 + 0.24, t1 - 0.24], [s1 - 0.24, s1 + 0.08, t0 + 0.24, t1 - 0.24]]) span("steel", a, b, h - 0.08, h + 0.12, c, d);
+    span("roof", s0 + 0.1, s1 - 0.1, h - 0.07, h - 0.03, t0 + 0.1, t1 - 0.1, { faces: "t" });
+  };
+  lid(EN.s0, EN.s1, EN.t0, EN.t1, EN.h); lid(WALL_S + 0.35, SP(130), TP(860) + 0.05, TP(935), EN.h - 0.02);
+  span("steel", EN.s0 - 2.2, EN.s0, GH, GH + 0.58, EN.t0 - 2.2, EN.t1 - 0.3);       // the canopy round the corner
+  span("steel", EN.s0, EN.s0 + 9.4, GH, GH + 0.58, EN.t0 - 2.2, EN.t0);
+  panel("signW", "w", EN.s0, 5.32, EN.t0 + 4.0, 6.4, 1.28);
+  panel("signN", "n", EN.s0 + 4.0, 5.32, EN.t0, 6.4, 1.28);
+  // the stationhouse: two lengths of dark brick, stepping back; tall narrow windows, mostly in pairs (VIS02)
+  const SH = [{ s0: SP(412), t0: EN.t1, t1: TP(1355) }, { s0: SP(380), t0: TP(1355), t1: TP(1640) }], SH_H = 5.95;
   for (const p of SH) {
-    span("brickDark", p.s0, WALL_S + 0.2, 0, SH_H, p.t0, p.t1);
-    span("coping", p.s0 - 0.1, WALL_S + 0.3, SH_H, SH_H + 0.25, p.t0, p.t1 + 0.1);
-    span("roof", p.s0 + 0.2, WALL_S, SH_H + 0.05, SH_H + 0.29, p.t0, p.t1, { faces: "t" });
+    span("brickDark", p.s0, WALL_S + 0.2, 0, SH_H, p.t0, p.t1, { faces: "sew" });
+    lid(p.s0, WALL_S + 0.2, p.t0 + 0.02, p.t1, SH_H);
     span("concrete", p.s0 - 0.05, p.s0 + 0.05, 0, 0.3, p.t0 + 0.05, p.t1 + 0.05);
-    // v8: windows in pairs with a plain bay between (VIS02), a light frame proud of the brick, glass, a mullion and a sill
-    const n = Math.floor((p.t1 - p.t0 - 3) / 2.6); for (let i = 0; i < n; i++) { if (i % 3 === 2) continue; const t = p.t0 + 2.4 + i * 2.6;
-      ib("steel", p.s0 - 0.05, p.s0 + 0.05, 1.05, 3.45, t - 0.8, t + 0.8); ib("busGlass", p.s0 - 0.075, p.s0 + 0.03, 1.15, 3.35, t - 0.7, t + 0.7); ib("steel", p.s0 - 0.1, p.s0, 1.15, 3.35, t - 0.03, t + 0.03); ib("steel", p.s0 - 0.1, p.s0, 2.6, 2.66, t - 0.7, t + 0.7); ib("steel", p.s0 - 0.13, p.s0, 0.98, 1.06, t - 0.86, t + 0.86); }
+    const n = Math.floor((p.t1 - p.t0 - 6) / 1.75); for (let i = 0; i < n; i++) { if (i % 3 === 2) continue; const t = p.t0 + 5 + i * 1.75;
+      ib("steel", p.s0 - 0.05, p.s0 + 0.05, 0.65, 2.95, t - 0.5, t + 0.5); ib("busGlass", p.s0 - 0.075, p.s0 + 0.03, 0.75, 2.85, t - 0.4, t + 0.4); ib("steel", p.s0 - 0.1, p.s0, 2.1, 2.16, t - 0.4, t + 0.4); ib("steel", p.s0 - 0.13, p.s0, 0.58, 0.66, t - 0.56, t + 0.56); }
   }
-  for (let i = 0; i < 3; i++) { const s = SH[1].s0 + 2.2 + i * 2.7, t = SH[1].t1; ib("steel", s - 0.8, s + 0.8, 1.05, 3.45, t - 0.05, t + 0.05); ib("busGlass", s - 0.7, s + 0.7, 1.15, 3.35, t - 0.03, t + 0.075); ib("steel", s - 0.03, s + 0.03, 1.15, 3.35, t, t + 0.1); }
-  ib("stainless", -25.06, -24.9, 0, 2.3, -45.6, -44.4);           // a staff door
-  span("brickDark", -21, -15, SH_H, SH_H + 2.2, EN.t1 + 2, EN.t1 + 26);   // the penthouse over the north end
-  span("coping", -21.1, -14.9, SH_H + 2.2, SH_H + 2.4, EN.t1 + 1.9, EN.t1 + 26.1);
-  for (let i = 0; i < 5; i++) { const s = -18 + (i % 2) * 2.6, t = -36 + i * 5, y = SH_H + 0.25;   // rooftop units: a curb, a cabinet with louvres, a fan
-    ib("darkSteel", s - 0.7, s + 0.7, y, y + 0.2, t - 1, t + 1); ib("steel", s - 0.8, s + 0.8, y + 0.18, y + 1.15, t - 1.1, t + 1.1); ib("darkSteel", s - 0.45, s + 0.45, y + 1.14, y + 1.24, t - 0.45, t + 0.45);
-    for (let k = 0; k < 5; k++) ib("darkSteel", s - 0.84, s - 0.78, y + 0.32 + k * 0.16, y + 0.38 + k * 0.16, t - 0.9, t + 0.9); if (i < 4) ib("steel", -17.2, -16.7, y, y + 0.45, t + 1.05, t + 3.95); }
-  for (const [s, t] of [[-20, -88], [-16, -82], [-18.5, -84]]) { ib("steel", s - 0.6, s + 0.6, EN.h + 0.25, EN.h + 0.9, t - 0.6, t + 0.6); ib("darkSteel", s - 0.35, s + 0.35, EN.h + 0.88, EN.h + 0.98, t - 0.35, t + 0.35); }
+  ib("darkSteel", SH[0].s0 - 0.06, SH[0].s0 + 0.1, 0, 2.3, EN.t1 + 1.2, EN.t1 + 2.3);   // a staff door beside the entrance block (VIS02)
+  for (const [q, n] of [[SH[0], 4], [SH[1], 3]]) for (let i = 0; i < n; i++) { const t = q.t0 + (i + 0.5) * (q.t1 - q.t0) / n; ib("darkSteel", -21.4, -20.4, SH_H - 0.26, SH_H + 0.1, t - 0.5, t + 0.5); }   // roof vents (VIS01)
+  ib("darkSteel", -22.5, -21.5, EN.h - 0.26, EN.h + 0.1, -195.3, -194.3);
+  // the grey annex between the stationhouse and the woods (VIS01): pale metal walls, a low white gable. What it holds isn't said
+  { const a = WALL_S + 0.35, b = -4.8, c = TP(935) + 1.2, d = c + 21, m = (a + b) / 2;
+    span("paleMetal", a, b, 0, 4.7, c, d, { faces: "nsew" }); span("concrete", a - 0.02, b + 0.06, 0, 0.25, c - 0.05, d + 0.05);
+    for (const [x, y, nx] of [[a - 0.15, m, -1], [b + 0.25, m, 1]]) { const q = [[x, 4.72, c - 0.2], [x, 4.72, d + 0.2], [y, 5.7, d + 0.2], [y, 5.7, c - 0.2]]; if (nx < 0) q.splice(0, 4, q[1], q[2], q[3], q[0]); else q.reverse(); face("roof", ...q, [nx * 0.26, 0.966, 0], [[0, 0], [1, 0], [1, 1], [0, 1]]); }
+    for (const [t, n] of [[c, -1], [d, 1]]) { const q = bin("paleMetal"); for (const p of n < 0 ? [[b, 4.7], [a, 4.7], [m, 5.68]] : [[a, 4.7], [b, 4.7], [m, 5.68]]) { q.p.push(p[0], p[1], t); q.n.push(0, 0, n); q.u.push(0, 0); } }
+    for (let t = c + 1.5; t < d; t += 1.5) ib("steel", b - 0.02, b + 0.04, 0.25, 4.65, t - 0.03, t + 0.03); }
 
-  // ======== the plaza, the seat terraces, the walk to the road ========
-  const PZ = { s0: -62, t0: SHED_T + 2, t1: EN.t1 };
-  flat("pavers", PZ.s0, WALL_S - 0.45, PZ.t0, EN.t0 - 2.2, 0.06);
-  flat("pavers", PZ.s0, EN.s0, EN.t0 - 2.2, PZ.t1, 0.06); flat("pavers", EN.s0, WALL_S - 0.45, EN.t0 - 2.2, EN.t0, 0.06);   // (v8: up to the doors; grass showed there)
-  flat("pavers", -96, PZ.s0, -126, -104, 0.06);                   // the walk west to the road's crosswalk
-  flat("paversWarm", -30, WALL_S - 0.45, PZ.t0 + 4, EN.t0 - 3, 0.085);   // the terraces' warm paving
-  // brick seat terraces, stepping down from the wall to the plaza, with planting between
-  for (let i = 0; i < 4; i++) span("brickWarm", WALL_S - 0.45 - 4 - i * 2.2, WALL_S - 0.45 - 4 - i * 2.2 + 2.2, 0, 0.3 * (4 - i), PZ.t0 + 10 + i * 1.5, EN.t0 - 6 - i * 0.8);
-  for (let i = 0; i < 3; i++) span("brickWarm", -27 + i * 0.9, -25.5 + i * 0.9, 0, 0.45 * (i + 1), PZ.t0 + 6, PZ.t0 + 20);
-  // the bed behind the terraces, along the wall as far as the white panel, tall grasses in it (VIS03)
-  span("brickWarm", WALL_S - 4.44, WALL_S - 0.5, 0, 0.5, PZ.t0 + 2, EN_T0 - 23.5); span("bed", WALL_S - 4.2, WALL_S - 0.52, 0.4, 0.53, PZ.t0 + 2.24, EN_T0 - 23.74, { faces: "t" });
-  plants(WALL_S - 4.1, WALL_S - 0.8, PZ.t0 + 2.4, EN_T0 - 23.9, 0.52, 4, 1.5, 1.15);
-  for (const [s, t] of [[-36, -112], [-33, -108], [-38, -104], [-44, -110], [-41, -100]]) {     // round concrete seats
-    kb.cyl("formed", -t, s, 0.8, 0, 0.47, 24);        // v8: true cylinders
-  }
-  // v8 (VIS02): gravel tree pits instead of strips; grey discs and a winding band set in the paving
-  const PITS = []; for (let s = -58; s <= -34; s += 8) for (let t = PZ.t0 + 9; t <= -96; t += 8) PITS.push([s, t]);
-  for (const [s, t] of PITS) flat("gravel", s - 1.25, s + 1.25, t - 1.5, t + 1.5, 0.085);
-  const disc = (s, t, rr) => { const q = bin("disc"); for (let k = 0; k < 28; k++) { const a = k * Math.PI / 14, b = a + Math.PI / 14; for (const p of [[s, t], [s + rr * Math.cos(b), t + rr * Math.sin(b)], [s + rr * Math.cos(a), t + rr * Math.sin(a)]]) { q.p.push(p[0], 0.085, p[1]); q.n.push(0, 1, 0); q.u.push(0, 0); } } };
-  for (const [s, t, rr] of [[-90, -109, 1.5], [-82, -121.5, 1.1], [-72, -108.5, 1.7], [-66.5, -122, 1], [-54, -109, 1.6], [-46, -125.4, 1.4], [-46, -108.6, 1.1], [-38, -125, 1.6], [-54, -101.4, 1.2], [-54, -125, 1]]) disc(s, t, rr);
-  { const bt = (s) => -117 + 1.55 * Math.sin((s + 95) / 7.2), N = 72, at = (i) => -95.5 + i * 60 / N; for (let i = 0; i < N; i++) { const a = at(i), b = at(i + 1); face("disc", [a, 0.085, bt(a) + 0.38], [b, 0.085, bt(b) + 0.38], [b, 0.085, bt(b) - 0.38], [a, 0.085, bt(a) - 0.38], [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]]); } }
-  // planted bed between the plaza and the parking (VIS01)
-  span("bed", PZ.s0 + 1, -19, 0, 0.05, PZ.t0 - 2.7, PZ.t0 - 0.2, { faces: "t" }); plants(PZ.s0 + 1.3, -19.3, PZ.t0 - 2.5, PZ.t0 - 0.4, 0.04, 9, 1.1, 1);
+  // ======== the plaza, the drop-off loop, the new street ========
+  // the plaza's two arms round the loop, its south-west corner rounded; the loop, a half circle at the station's end
+  const PV = 0.09, LC = (LOOP.t0 + LOOP.t1) / 2, LR = (LOOP.t1 - LOOP.t0) / 2, LS = LOOP.top - LR;
+  const half = arc(LS, LC, LR, -Math.PI / 2, Math.PI / 2, 24);                       // round the loop's head, north side to south
+  const loopEdge = [[ROAD[1], LOOP.t0], ...half, [ROAD[1], LOOP.t1]];
+  sheet("pavers", [[WALL_S - 0.45, PZ.t0], [ROAD[1], PZ.t0], ...loopEdge, ...arc(ROAD[1] + 8, PZ.t1 - 8, 8, Math.PI, Math.PI / 2, 12), [EN.s0, PZ.t1], [EN.s0, EN.t0], [WALL_S - 0.45, EN.t0]], PV);
+  sheet("asphalt", loopEdge, 0.03);
+  kerb(loopEdge.slice().reverse(), 0.13); kerb([[ROAD[1], PZ.t0], [ROAD[1], LOOP.t0]], 0.13);
+  kerb([[ROAD[1], LOOP.t1], [ROAD[1], TP(797)]], 0.13); kerb([...arc(ROAD[1] + 8, PZ.t1 - 8, 8, Math.PI, Math.PI / 2, 12), [SP(540), PZ.t1]], 0.13);
+  // the loop's planted middle
+  const MD = [SP(900), SP(535), TP(640), TP(662)];
+  { const r = (MD[3] - MD[2]) / 2, c = (MD[2] + MD[3]) / 2, o = [...arc(MD[1] - r, c, r, -Math.PI / 2, Math.PI / 2, 8), ...arc(MD[0] + r, c, r, Math.PI / 2, Math.PI * 1.5, 8)]; kerb([...o, o[0]].reverse(), 0.17); sheet("bed", o, 0.14); plants(MD[0] + 1, MD[1] - 1, MD[2] + 0.3, MD[3] - 0.3, 0.13, 21, 1.3, 0.9); }
+  // the new street, from E 130th Pl's old loop road to the bus yard, a white line down it, its crosswalks (VIS01)
+  flat("asphalt", ROAD[0], ROAD[1], -345, APRON_T1, 0.03);
+  const RM = (ROAD[0] + ROAD[1]) / 2, XW = [TP(800), TP(882)];
+  for (const [a, b] of [[-338, TP(530)], [TP(965), TP(1130)]]) flat("white", RM - 0.07, RM + 0.07, a, b, 0.055);
+  for (let t = XW[0]; t < XW[1] - 0.4; t += 1.36) flat("white", ROAD[0] + 0.5, ROAD[1] - 0.5, t, t + 0.68, 0.055);
+  for (let t = LOOP.t0 + 0.8; t < LOOP.t1 - 0.8; t += 1.1) flat("white", ROAD[1] - 0.2, ROAD[1] + 2.0, t, t + 0.55, 0.055);
+  flat("white", RM + 0.2, ROAD[1] - 0.6, TP(930), TP(935), 0.055); flat("white", ROAD[0] + 0.6, RM - 0.2, TP(513), TP(519), 0.055);
+  // its far side: a kerb, a strip of grass, a sidewalk; and the walk on to S Greenwood Ave
+  kerb([[ROAD[0], APRON_T1], [ROAD[0], -340]], 0.13); flat("grass", ROAD[0] - 1.0, ROAD[0] - 0.15, -340, APRON_T1, 0.1); flat("walk", ROAD[0] - 3.2, ROAD[0] - 1.0, -340, APRON_T1 + 3, 0.1);
+  flat("pavers", ROAD[0] - 1.05, ROAD[0] - 0.15, TP(775), TP(908), 0.115); flat("pavers", -110.6, ROAD[0] - 1.0, TP(775), TP(908), 0.115);
 
-  // ======== the park road, the bus apron and its canopy, the parking ========
-  flat("asphalt", -105, -96, NORTH + 60, 30, 0.03);              // the park road
-  flat("walk", -110, -105.16, NORTH + 60, 30, 0.07); span("concrete", -105.16, -105, 0, 0.11, NORTH + 60, 30);
-  for (let t = NORTH + 63; t < 26; t += 9) if (t < -132 || t > -104) flat("white", -100.56, -100.44, t, t + 3, 0.055);   // lane dashes            // its sidewalk
-  // the crosswalk over the road (S Greenwood Ave) to the walk. Version 6: the second one, at t -60 to -40, ended in the bus
-  // apron's open asphalt (no sidewalk on the road's east side there) and is gone
-  for (let t = -126; t < -106; t += 1.4) flat("white", -105, -96, t, t + 0.7, 0.055);
-  // the bus apron, from the road to the stationhouse
-  flat("asphalt", -96, -22, EN.t1 - 6, -6, 0.03);
-  flat("asphalt", -96, PZ.s0, EN.t0 - 4, EN.t1 - 6, 0.03);
-  // the bus canopy: a flat white roof on two rows of columns, across the apron; the island under it, sawtooth bays to the south
-  const BC = { s0: -84, s1: -34, t0: -66, t1: -53, y: 5.0 };
-  span("concrete", BC.s0, BC.s1, 0, 0.18, BC.t0, BC.t1);
-  // A tooth: the curb runs out 2.8 m over each 9.6 m bay, deepest at its east (+s) end. Version 5 (Steven, 2026-11-28:
-  // "buses pull in and are parallel to the long side of the sawtooth"): the teeth face the other way from v4, so that a bus
-  // pulls in westbound (-s) along a tooth's long side with its doors (on its right) at the curb and its nose at the step of
-  // the tooth to its west; a block at the island's west end gives the first bay its step.
-  const BAY = { pitch: 9.6, deep: 3.2, shallow: 0.4 };
-  const BAY_U = [8.8 / Math.hypot(8.8, 2.8), 2.8 / Math.hypot(8.8, 2.8)];   // along a tooth's long side, to the east (+s, +t)
-  const BAY_N = [-BAY_U[1], BAY_U[0]];                                       // out from that curb, into the apron
-  const bayCurb = (i) => [BC.s0 + 1 + i * BAY.pitch, BC.t1 + BAY.shallow];  // the west end of bay i's long curb
-  span("concrete", BC.s0, BC.s0 + 1, 0, 0.18, BC.t1, BC.t1 + BAY.deep);
-  for (let i = 0; i < 5; i++) {
-    const s0 = BC.s0 + 1 + i * BAY.pitch;
-    prism("concrete", [[s0, BC.t1], [s0 + 9.6, BC.t1], [s0 + 9.6, BC.t1 + BAY.deep], [s0 + 8.8, BC.t1 + BAY.deep], [s0, BC.t1 + BAY.shallow]], 0, 0.18);
-  }
-  for (let s = BC.s0 + 2; s <= BC.s1 - 1; s += 8) for (const t of [BC.t0 + 2.5, BC.t1 - 2.5]) box("white", s, 0.18, t, 0.35, BC.y - 0.18, 0.35);
-  span("white", BC.s0 - 2, BC.s1 + 1.5, BC.y, BC.y + 0.5, BC.t0 - 1.5, BC.t1 + 1.5);
-  span("roof", BC.s0 - 1.9, BC.s1 + 1.4, BC.y + 0.5, BC.y + 0.55, BC.t0 - 1.4, BC.t1 + 1.4, { faces: "t" });
-  // v8: the canopy's ribbed roof, beams on each pair of columns, base plates, lights (VIS01)
-  for (let s = BC.s0 - 1.3; s < BC.s1 + 1; s += 0.62) ib("steel", s - 0.015, s + 0.015, BC.y + 0.53, BC.y + 0.61, BC.t0 - 1.38, BC.t1 + 1.38);
-  for (let s = BC.s0 + 2; s <= BC.s1 - 1; s += 8) { ib("steel", s - 0.13, s + 0.13, BC.y - 0.32, BC.y + 0.02, BC.t0 - 0.9, BC.t1 + 0.9); for (const t of [BC.t0 + 2.5, BC.t1 - 2.5]) ib("darkSteel", s - 0.28, s + 0.28, 0.16, 0.22, t - 0.28, t + 0.28); for (const t of [BC.t0 + 4.2, BC.t1 - 4.2]) ib("lamp", s + 2.4, s + 4.8, BC.y - 0.06, BC.y + 0.01, t - 0.08, t + 0.08); }
-  for (let s = BC.s0 + 4; s < BC.s1; s += 9.6) for (const t of [BC.t0 + 4.5, BC.t1 - 4.5]) put(K.bench({ length: 2.2 }), s, 0.18, t, [1, 0]);
-  // bus bay markings
-  // bus bay markings (v5): each bay's outer edge, a line parallel to its curb 3.3 m out, the length of a bus
-  for (let i = 0; i < 5; i++) {
-    const [ps, pt] = bayCurb(i), a = 0.5 + 6.25, o = 3.3;
-    box("white", ps + a * BAY_U[0] + o * BAY_N[0], 0.03, pt + a * BAY_U[1] + o * BAY_N[1], 0.15, 0.025, 12.5, { yaw: Math.atan2(BAY_U[0], BAY_U[1]) });
-  }
-  // Version 6 (Steven, 2026-11-28: "we cant have trees growing out of asphalt or a crosswalk to nowhere"): curbed planted
-  // strips under the trees that stood on the apron's asphalt: one along the plaza's south edge, broken for a crosswalk to the
-  // bus island (paved where it breaks; the plaza is flush, so no ramp there, and a curb ramp up onto the island's north
-  // curb), and one along the apron's west edge by the road, south of the buses' way in
-  const plantedStrip = (s0, s1, t0, t1) => { span("concrete", s0, s1, 0, 0.15, t0, t1); span("bed", s0 + 0.15, s1 - 0.15, 0, 0.175, t0 + 0.15, t1 - 0.15, { faces: "t" }); plants(s0 + 0.35, s1 - 0.35, t0 + 0.35, t1 - 0.35, 0.16, Math.round(-s0), 0.9, 1); };
-  plantedStrip(-66, -49, EN.t1, EN.t1 + 3); plantedStrip(-44, -36, EN.t1, EN.t1 + 3);
-  plantedStrip(-96, -89, -46, -6);
-  flat("pavers", -49, -44, EN.t1, EN.t1 + 3, 0.06);
-  for (let s = -49; s < -44; s += 1.4) flat("white", s, s + 0.7, EN.t1 + 3.2, BC.t0 - 1.6, 0.055);
-  face("concrete", [-49, 0.03, BC.t0 - 1.4], [-44, 0.03, BC.t0 - 1.4], [-44, 0.18, BC.t0], [-49, 0.18, BC.t0], [0, 0.994, -0.107], [[0, 0], [1, 0], [1, 1], [0, 1]]);
-  // the park-and-ride, north of the plaza: rows of 2.7 m stalls, a planted strip along the wall
-  const LOT = { t0: P3_T0 - 10, t1: PZ.t0 - 3 };
-  if (parkingLot) flat("asphalt", -96, WALL_S - 6, LOT.t0, LOT.t1, 0.03);
-  span("grass", WALL_S - 6, WALL_S - 0.5, 0, 0.15, P3_T0 + 2, PZ.t0);
-  const STALL = [[-24.5, -19], [-37, -31.5], [-42.5, -37], [-55, -49.5], [-60.5, -55], [-73, -67.5], [-78.5, -73]];
+  // ======== the seat steps and the planting along the wall (VIS01, VIS03) ========
+  { const w = WALL_S - 0.45, ta = -231, tb = EN_T0 - 3.5;
+    sheet("paversWarm", [[w - 4.2, ta - 9], [w - 15, ta - 9], [w - 15, ta + 5], [w - 12.6, ta + 5], [w - 12.6, tb], [w - 4.2, tb]], PV + 0.022);
+    for (let i = 0; i < 3; i++) span("brickWarm", w - 4.2 - 1.5 * (i + 1), w - 4.2 - 1.5 * i, 0, 0.32 * (3 - i), ta + 5 + i * 2.2, tb - 3 - i * 1.6);   // three low steps before the white panel
+    for (const [a, b, c, d, h] of [[-10.5, -8.8, 6.5, 14, 0.46], [-14.6, -13, -8, -1.5, 0.46], [-13, -11.6, -7, -0.6, 0.85], [-12.2, -10.6, 17.5, 22.5, 0.46], [-8.6, -7, -6, 1.2, 0.5]]) span("brickWarm", w + a, w + b, 0, h, ta + c, ta + d);
+    span("brickWarm", w - 4.2, w - 0.05, 0, 0.5, PZ.t0 + 0.2, ta + 4.6); span("bed", w - 3.95, w - 0.07, 0.4, 0.53, PZ.t0 + 0.45, ta + 4.35, { faces: "t" }); plants(w - 3.8, w - 0.3, PZ.t0 + 0.7, ta + 4.1, 0.52, 4, 1.6, 1.15);
+    flat("bed", w - 5, w - 0.05, SHED_T - 22, PZ.t0 - 0.1, 0.09); plants(w - 4.6, w - 0.4, SHED_T - 21.5, PZ.t0 - 0.4, 0.08, 31, 1.2, 1.1);
+    flat("bed", w - 12.4, w - 7.4, PZ.t0 + 0.4, ta - 2.6, 0.13); plants(w - 12, w - 7.8, PZ.t0 + 0.8, ta - 3, 0.12, 33, 1.4, 1); }
+  // round concrete seats, gravel tree pits, discs and a winding band in the paving (VIS02)
+  for (const [s, t] of [[-57, -206.4], [-59.2, -204.2], [-61.5, -206.2], [-45.4, -207.4], [-46.6, -205.2]]) kb.cyl("formed", -t, s, 0.8, 0, 0.5, 24);
+  const PITS = []; for (let i = 0; i < 5; i++) PITS.push([-39.5 - i * 8, TP(792)], [-43.5 - i * 7.6, TP(905)]); for (let i = 0; i < 5; i++) PITS.push([-40 - i * 8, TP(510)]);
+  for (const [s, t] of PITS) flat("gravel", s - 1.4, s + 1.4, t - 1.4, t + 1.4, PV + 0.022);
+  const disc = (s, t, rr) => sheet("disc", arc(s, t, rr, 0, Math.PI * 2 * 27 / 28, 27), PV + 0.03);
+  for (const [s, t, rr] of [[-104, -201.4, 1.5], [-97, -207.6, 1.1], [-73, -201.8, 1.6], [-68, -207.6, 1], [-52, -201.5, 1.5], [-41, -203.6, 1.1], [-36, -207, 1.4], [-64.5, -199.8, 1]]) disc(s, t, rr);
+  { const bt = (s) => -203.6 + 1.5 * Math.sin((s + 95) / 7.2), N = 48, at = (i) => -77.5 + i * 43 / N; for (let i = 0; i < N; i++) { const a = at(i), b = at(i + 1); face("disc", [a, PV + 0.026, bt(a) + 0.36], [b, PV + 0.026, bt(b) + 0.36], [b, PV + 0.026, bt(b) - 0.36], [a, PV + 0.026, bt(a) - 0.36], [0, 1, 0], [[0, 0], [1, 0], [1, 1], [0, 1]]); } }
+  // a raised planter: a concrete kerb 0.45 m high round grasses (along the plaza's edge to the bus yard, and round its corner)
+  const planter = (s0, s1, t0, t1, seed) => { for (const [a, b, c, d] of [[s0, s1, t0, t0 + 0.2], [s0, s1, t1 - 0.2, t1], [s0, s0 + 0.2, t0 + 0.2, t1 - 0.2], [s1 - 0.2, s1, t0 + 0.2, t1 - 0.2]]) span("concrete", a, b, 0, 0.5, c, d); span("bed", s0 + 0.2, s1 - 0.2, 0.3, 0.4, t0 + 0.2, t1 - 0.2, { faces: "t" }); plants(s0 + 0.35, s1 - 0.35, t0 + 0.35, t1 - 0.35, 0.39, seed, 1.7, 0.85); };
+  planter(SP(795), SP(540), TP(966), TP(985), 41); planter(SP(492), SP(474), TP(1005), TP(1135), 43);
+
+  // ======== the bus yard: the apron, five straight fingers under a canopy, the planted island (the plan, VIS01) ========
+  const CB = [SP(490), SP(462)];                                   // its kerb by the stationhouse: north part, south part
+  const apron = [[ROAD[1], PZ.t1 + 0.1], [SP(540), PZ.t1 + 0.1], ...arc(CB[0] - 5, PZ.t1 + 5.1, 5, -Math.PI / 2, 0, 8), [CB[0], TP(1412)], [CB[1], TP(1440)], ...arc(CB[1] - 2, APRON_T1 - 2, 2, 0, Math.PI / 2, 6), [ROAD[1], APRON_T1]];
+  flat("asphalt", ROAD[1] - 0.02, ROAD[1] + 8.5, PZ.t1 - 8.5, PZ.t1 + 0.12, 0.026);   // (and round the plaza's corner)
+  sheet("asphalt", apron, 0.03); kerb(apron.slice(1, -1).reverse(), 0.13);
+  // the sidewalk between it and the stationhouse, with trees in square beds along the south part
+  sheet("pavers", [[EN.s0, PZ.t1], [SP(540), PZ.t1], ...apron.slice(2, -7), [CB[1], TP(1700)], [SH[1].s0, TP(1700)], [SH[1].s0, SH[1].t0], [SH[0].s0, SH[0].t0]], PV);
+  const WALKTREES = [1420, 1490, 1560, 1630].map((x) => [SH[1].s0 - 3.1, TP(x)]); for (const [s, t] of WALKTREES) flat("grass", s - 1.1, s + 1.1, t - 1.1, t + 1.1, PV + 0.022);
+  const FING = [547, 613, 679, 745, 807].map(SP), FW = 1.25, FT0 = TP(1200), FT1 = [TP(1485), ...Array(4).fill(TP(1420))], IT = TP(1163);
+  const raised = (o, y = 0.16) => { sheet("concrete", o, y); kerb([...o, o[0]].reverse(), y); };
+  FING.forEach((f, i) => {
+    raised([[f - FW, FT0], ...arc(f, FT1[i] - FW, FW, Math.PI, 0, 8), [f + FW, FT0]]);           // the finger, round at its south end
+    raised(arc(f, IT, 1.35, 0, Math.PI * 2 * 19 / 20, 19));                                      // the round island north of the crosswalk
+    // a windbreak at the finger's head: a frame with dark glass (VIS01)
+    const a = TP(1262), b = a + 3; for (const t of [a, b]) ib("steel", f - 0.9, f + 0.9, 0.16, 2.5, t - 0.05, t + 0.05); ib("steel", f - 0.95, f + 0.95, 2.45, 2.58, a - 0.1, b + 0.1); ib("windscreen", f - 0.02, f + 0.02, 0.35, 2.4, a + 0.05, b - 0.05);
+  });
+  // the crosswalk along the canopy's north side, across each lane
+  { const e = [CB[0], ...FING, SP(870)]; for (let i = 0; i + 1 < e.length; i++) { const a = e[i + 1] + (i + 2 < e.length ? FW : 0) + 0.3, b = e[i] - (i ? FW : 0) - 0.3; for (let s = a; s < b - 0.4; s += 1.1) flat("white", s, s + 0.55, TP(1172), TP(1196), 0.055); } }
+  // the canopy: white, 43 m long, its valley near the north edge (VIS01); columns on every other island and at both ends
+  const BC = { s0: SP(902), s1: SP(455), t0: TP(1155), t1: TP(1270) };
+  { const sec = [[BC.t0, 5.35], [BC.t0 + 1.9, 4.95], [BC.t1, 5.75]], uv = [[0, 0], [1, 0], [1, 1], [0, 1]];
+    for (let i = 0; i < 2; i++) { const [ta, ya] = sec[i], [tb, yb] = sec[i + 1], l = Math.hypot(tb - ta, yb - ya), n = [0, (tb - ta) / l, -(yb - ya) / l], rv = [[0, ta], [0, tb], [BC.s1 - BC.s0, tb], [BC.s1 - BC.s0, ta]].map((q) => q.map((v) => v / ROOF_M));
+      face("roof", [BC.s0, ya + 0.3, ta], [BC.s0, yb + 0.3, tb], [BC.s1, yb + 0.3, tb], [BC.s1, ya + 0.3, ta], n, rv); face("white", [BC.s0, ya, ta], [BC.s1, ya, ta], [BC.s1, yb, tb], [BC.s0, yb, tb], n.map((q) => -q), uv);
+      for (const [s, nx] of [[BC.s0, -1], [BC.s1, 1]]) face("white", ...(nx < 0 ? [[s, ya, ta], [s, yb, tb], [s, yb + 0.3, tb], [s, ya + 0.3, ta]] : [[s, yb, tb], [s, ya, ta], [s, ya + 0.3, ta], [s, yb + 0.3, tb]]), [nx, 0, 0], uv); }
+    span("white", BC.s0 - 0.05, BC.s1 + 0.05, 5.0, 5.72, BC.t0 - 0.12, BC.t0 + 0.02); span("white", BC.s0 - 0.05, BC.s1 + 0.05, 5.5, 6.1, BC.t1 - 0.02, BC.t1 + 0.12);
+    const pitch = Math.atan2(0.8, BC.t1 - BC.t0 - 1.9), L = Math.hypot(0.8, BC.t1 - BC.t0 - 1.9), O = [(BC.t0 + 1.9 + BC.t1) / 2, 5.65];
+    for (let s = BC.s0 + 0.6; s < BC.s1; s += 0.9) K.strut(kb, "steel", [-(BC.t0 + 1.95), 5.27, s], [-(BC.t1 - 0.05), 6.07, s], 0.03, 0.05);   // its standing seams
+    for (const f of [CB[0] + 1.1, FING[1], FING[3], SP(885)]) for (const [t, h] of [[IT + 0.1, 5.1], [TP(1250), 5.6]]) { box("white", f, 0.1, t, 0.42, h - 0.1, 0.42); ib("steel", f - 0.16, f + 0.16, h - 0.35, h + 0.02, Math.min(t, O[0]) - 0.6, Math.min(t, O[0]) + 0.6); }
+    for (const f of [FING[0], FING[2], FING[4]]) { kb.cyl("darkSteel", -IT, f, 0.07, 0.16, 5.1, 8); ib("darkSteel", f - 0.35, f + 0.35, 2.9, 3.3, IT - 0.05, IT + 0.05); } }
+  // the island at its west end
+  { const a = SP(960), b = SP(870), c = TP(1156), d = TP(1487), o = [[b, c], [b, d - 1.5], ...arc(b - 1.5, d - 1.5, 1.5, 0, Math.PI / 2, 5), ...arc(a + 2, d - 2, 2, Math.PI / 2, Math.PI, 5), [a, c + 9], [b - 5.5, c]]; sheet("grass", o, 0.14); kerb([...o, o[0]], 0.16); }
+  // the drive round the south end to the staff lot by the woods, two transformers, the sidewalk along the yard's south edge
+  flat("asphalt", CB[1], -10, APRON_T1 - 4.2, APRON_T1 + 3, 0.03); flat("asphalt", -10, 3, TP(1290), APRON_T1 + 3, 0.03);
+  for (const [x0, x1, y0, y1, h] of [[1668, 1698, 243, 278, 1.7], [1702, 1745, 238, 284, 2.1]]) { ib("formed", SP(y1) - 0.3, SP(y0) + 0.3, 0.015, 0.14, TP(x0) - 0.3, TP(x1) + 0.3); ib("steel", SP(y1), SP(y0), 0.13, h, TP(x0), TP(x1)); }
+  flat("walk", ROAD[0] - 3.2, CB[1], APRON_T1 + 0.3, APRON_T1 + 2.6, 0.1);
+
+  // ======== the park-and-ride, north of the plaza (VIS01), and the staff's stalls by the woods ========
+  const LOT = { t0: -322, t1: PZ.t0, s0: ROAD[1] + 3.6, s1: -21 }, STALL = [];
+  span("bed", ROAD[1] + 0.2, LOT.s0 - 0.6, 0, 0.12, LOT.t0 + 9, PZ.t0 - 0.4, { faces: "t" }); plants(ROAD[1] + 0.5, LOT.s0 - 0.8, LOT.t0 + 9.4, PZ.t0 - 0.8, 0.11, 51, 1.0, 1.1); kerb([[ROAD[1], PZ.t0], [ROAD[1], LOT.t0 + 9]].reverse(), 0.13);
   if (parkingLot) {
-    for (const [s0, s1] of STALL) for (let t = LOT.t0 + 4; t <= LOT.t1 - 3.9; t += 2.7) flat("white", s0, s1, t - 0.05, t + 0.05, 0.052);
-    for (const s of [-39.75, -57.75, -75.75]) { span("concrete", s - 0.75, s + 0.75, 0, 0.17, LOT.t0 + 6, LOT.t1 - 6); span("grass", s - 0.6, s + 0.6, 0, 0.2, LOT.t0 + 6.15, LOT.t1 - 6.15, { faces: "t" }); }
-    // the cars, about two thirds full, the same every build: a body, a tapered glass cabin, a roof, two axles of wheels
+    flat("asphalt", LOT.s0, LOT.s1, LOT.t0, LOT.t1, 0.03); flat("asphalt", ROAD[1], LOT.s0, LOT.t0, LOT.t0 + 8.5, 0.03);
+    for (const [a, b] of [[-247.4, -242], [-265, -259.6], [-259.6, -254.2], [-282.6, -277.2], [-277.2, -271.8], [-300.2, -294.8], [-294.8, -289.4], [-321.6, -316.2]]) STALL.push([a, b, LOT.s0 + 6, LOT.s1 - 6]);
+    STALL.push([TP(1300), TP(1300) + 5.4, -9.4, -4], [TP(1300) + 11, TP(1300) + 16.4, -9.4, 2.4], [TP(1300) + 16.4, TP(1300) + 21.8, -9.4, 2.4]);
+    for (const [a, b, c, d] of STALL) for (let q = c; q <= d + 0.01; q += 2.7) flat("white", q - 0.05, q + 0.05, a, b, 0.052);
+    for (const t of [-259.6, -277.2, -294.8]) for (const [a, b] of [[LOT.s0 + 2.4, LOT.s0 + 5.6], [-49, -46], [LOT.s1 - 5.6, LOT.s1 - 2.4]]) { const o = [[a, t - 5], [b, t - 5], [b, t + 5], [a, t + 5]]; sheet("grass", o, 0.15); kerb([...o, o[0]], 0.17); }
+    // the cars, about half full, the same every build: a body, a tapered glass cabin, a roof, two axles of wheels
     const UB = new THREE.BoxGeometry(1, 1, 1), cab = new THREE.BoxGeometry(1, 1, 1), axle = new THREE.CylinderGeometry(0.33, 0.33, 1, 8); axle.rotateX(Math.PI / 2);
     { const a = cab.attributes.position; for (let i = 0; i < a.count; i++) if (a.getY(i) > 0) { a.setX(i, a.getX(i) * 0.7); a.setZ(i, a.getZ(i) * 0.84); } cab.computeVertexNormals(); }
     const cars = K.builder("cars"), paints = ["#9aa1a8", "#3e4653", "#a83a32", "#eeeeea", "#70777d", "#e6e6e2", "#2e3134"].map((c) => new THREE.Color(c)), O = new THREE.Object3D();
     const at = (k, geo, x, y, z, l, h, w, tint) => { O.position.set(x, y, z); O.scale.set(l, h, w); O.updateMatrix(); cars.inst(k, geo, O.matrix.clone(), tint); };   // x along the car
     let car = 0;
-    STALL.forEach(([s0, s1], row) => { for (let t = LOT.t0 + 5.35; t < LOT.t1 - 5; t += 2.7) {
-      car++; if (hash(car * 1.7) < 0.35) continue;
-      const sc = (s0 + s1) / 2, d = row % 2 ? 0.2 : -0.2, c = paints[Math.floor(hash(car + 9) * paints.length)], suv = hash(car + 4) > 0.5 ? 0.18 : 0;
-      at("white", UB, sc, 0.62, t, 4.5, 0.62, 1.8, c); at("busGlass", cab, sc + d, 1.17 + suv / 2, t, suv ? 3.3 : 2.7, 0.52 + suv, 1.66); at("white", UB, sc + d, 1.435 + suv, t, (suv ? 3.3 : 2.7) * 0.72, 0.07, 1.42, c);
-      for (const e of [-1.4, 1.4]) at("black", axle, sc + e, 0.36, t, 1, 1, 1.84);
+    STALL.forEach(([a, b, c0, d0], row) => { for (let q = c0 + 1.35; q < d0; q += 2.7) {
+      car++; if (hash(car * 1.7) < 0.5 || Math.abs(q + 47.5) < 3) continue;
+      const tc = (a + b) / 2, d = row % 2 ? 0.2 : -0.2, c = paints[Math.floor(hash(car + 9) * paints.length)], suv = hash(car + 4) > 0.5 ? 0.18 : 0;
+      at("white", UB, tc, 0.62, -q, 4.5, 0.62, 1.8, c); at("busGlass", cab, tc + d, 1.17 + suv / 2, -q, suv ? 3.3 : 2.7, 0.52 + suv, 1.66); at("white", UB, tc + d, 1.435 + suv, -q, (suv ? 3.3 : 2.7) * 0.72, 0.07, 1.42, c);
+      for (const e of [-1.4, 1.4]) at("black", axle, tc + e, 0.36, -q, 1, 1, 1.84);
     } });
-    const cg = cars.done(); put(cg, 0, 0, 0, [1, 0]); }             // (its x is s, its z is t)
+    put(cars.done(), 0, 0, 0, [0, 1]); }                            // (its x is t, its z is -s)
 
   // ======== the 130th St overpass: a deck over the three tracks, the road on fill either side ========
-  {
+  if (surroundings) {
     const t0 = OVERPASS.t - OVERPASS.w / 2, t1 = OVERPASS.t + OVERPASS.w / 2, yr = OVERPASS.road;
     const a0 = S_YL - 7, a1 = S_T2N + 9;                          // the abutments
     span("bridge", a0, a1, yr - 1.6, yr, t0, t1);                  // the deck and its girders
@@ -573,61 +669,53 @@ export function buildRle130th({ THREE, origin = FILM_ORIGIN, parkingLot = true }
     }
   }
 
-  // ======== kit furniture: lights, bollards, bikes, the pylon, buses ========
-  // Version 7 (Steven, 2026-11-28: "there's a light pole in the middle of the asphalt"): the park road's poles stood 1.5 m
-  // inside the lot's and the apron's asphalt, which runs on from the road's with no curb. They stay at s -94.5 only on the
-  // walk's pavers, the bare ground south of the lot and the apron's planted strip; of the three on the apron, the north one
-  // moves onto the walk's pavers and the other two across the road to its west sidewalk; the five in the lot's west aisle
-  // give way to four on the lot's west grass median, midway between its trees
-  for (let t = LOT.t0 + 4; t <= -10; t += 19) {
-    if (t < LOT.t1) continue;
-    let s = -94.5, tt = t;
-    if (t > -104 && t < -46) { if (t < -95) tt = -105; else s = -107.5; }
-    put(K.lightPole({ height: 8 }), s, 0, tt, [1, 0]);
-  }
-  if (parkingLot) for (let t = LOT.t0 + 12; t <= LOT.t1 - 6; t += 24) put(K.lightPole({ height: 8 }), -75.75, 0.2, t, [1, 0]);
-  for (const [s, t] of [[-56, -132], [-46, -120], [-36, -126], [-56, -110], [-46, -98], [-30, -100], [-66, -122], [-80, -122], [-66, -108], [-80, -108]]) put(K.lightPole({ height: 7 }), s, 0.04, t, [1, 0]);
-  for (let s = -93; s <= -63; s += 3) for (const t of [-125.6, -104.4]) put(K.bollard(), s, 0.06, t);
-  for (let t = PZ.t0 + 1; t <= -100; t += 2.6) put(K.bollard(), PZ.s0 - 0.5, 0.06, t);
-  for (let s = -60; s <= -30; s += 2.6) put(K.bollard(), s, 0.06, EN.t1 - 6.5);
-  put(K.bikeRack({ n: 8, spacing: 0.9 }), EN.s0 - 5, 0.06, EN.t1 - 9, [0, 1]);
-  put(K.bikeRack({ n: 6, spacing: 0.9 }), EN.s0 - 8, 0.06, EN.t1 - 9, [0, 1]);
-  flat("pavers", -84, -72, -103.9, -99.3, 0.06); put(K.divvyDock({ n: 9 }), -78, 0.085, -101, [1, 0]);
-  put(K.pylon({ height: 4.6, name: "130th" }), -93, 0.06, -114, [0, 1]);
-  for (const [s, t] of [[-48, -12], [-26, -12]]) put(K.trashCan(), s, 0.06, t);
-  // CTA buses: three in the sawtooth bays, one on the apron, one on the road. Version 5: each bus lies along its bay's long
-  // curb (heading west, -s, and 17.7 degrees toward the island), its right side 0.3 m off the curb with the front door at it,
-  // its nose 1 m short of the next tooth's step (v4 had them square to the canopy, noses to the curb)
-  for (const [i, route, num] of [[0, "34", "8858"], [2, "N5", "7820"], [3, "111A", "8211"]]) {
-    const [ps, pt] = bayCurb(i), a = 1.0 + 6.1, o = 0.3 + 2.59 / 2;
-    put(K.bus({ route, dest: "130th / ALTGELD", number: num }), ps + a * BAY_U[0] + o * BAY_N[0], 0.03, pt + a * BAY_U[1] + o * BAY_N[1], [-BAY_U[0], -BAY_U[1]]);
-  }
-  put(K.bus({ route: "34", dest: "SOUTH MICHIGAN", number: "7964" }), -78, 0.03, -30, [0, -1]);
-  put(K.bus({ route: "N5", dest: "130th / ALTGELD", number: "1102" }), -98.5, 0.03, -150, [0, 1]);
+
+  // ======== kit furniture: lights, bollards, bikes, buses, a train ========
+  for (const [s, t, d] of [[-90.0, -318, 1], [-90.0, -290, 1], [-90.0, -262, 1], [-90.0, -234, 1], [-90.0, -192, 1], [-90.0, -164, 1], [-90.0, -136, 1], [-31.5, -183.5, -1], [-78, -166, 1], [-77, -146, 1], [-93.5, APRON_T1 + 1.4, 1]]) put(K.lightPole({ height: 8 }), s, 0.05, t, [d, 0]);
+  if (parkingLot) for (const t of [-259.6, -277.2, -294.8]) for (const s of [LOT.s0 + 4, -47.5, LOT.s1 - 4]) put(K.lightPole({ height: 8 }), s, 0.15, t + 3.6, [1, 0]);
+  for (const [s, t] of [[-36, -211.8], [-52, -211.8], [-68, -211.8], [-48, -193.2], [-64, -193.2], [-47, -235.6], [-66, -235.6], [-28.5, -222], [-28.5, -236]]) put(K.lightPole({ height: 6 }), s, 0.08, t, [1, 0]);
+  { const B0 = [], along = (a, b, st) => { const l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / st)); for (let i = 0; i <= n; i++) B0.push([a[0] + (b[0] - a[0]) * i / n, a[1] + (b[1] - a[1]) * i / n]); };
+    along([ROAD[1] + 1.5, LOOP.t1 + 0.8], [LS, LOOP.t1 + 0.8], 2.6); along([ROAD[1] + 1.5, LOOP.t0 - 0.8], [LS, LOOP.t0 - 0.8], 2.6); B0.push(...arc(LS, LC, LR + 0.8, -Math.PI / 2 + 0.24, Math.PI / 2 - 0.24, 11));   // round the loop
+    along([ROAD[1] + 0.9, LOOP.t1 + 2.2], [ROAD[1] + 0.9, XW[0] - 0.6], 1.8); along([ROAD[1] + 0.9, XW[1] + 0.8], [ROAD[1] + 0.9, PZ.t1 - 8], 1.8); B0.push(...arc(ROAD[1] + 8, PZ.t1 - 8, 7.1, Math.PI - 0.2, Math.PI / 2 + 0.1, 5));
+    along([ROAD[1] + 0.9, PZ.t0 + 1], [ROAD[1] + 0.9, LOOP.t0 - 1.6], 2.2); along([CB[1] + 0.7, TP(1445)], [CB[1] + 0.7, TP(1690)], 2.4);
+    for (const [s, t] of B0) put(K.bollard(), s, 0.08, t); }
+  for (const s of [-57.5, -62]) put(K.bikeRack({ n: 5, spacing: 0.85 }), s, 0.09, TP(954), [-1, 0]);     // on the plaza's south edge (VIS02)
+  for (const s of [-64, -69.5]) put(K.bikeRack({ n: 5, spacing: 0.9 }), s, 0.09, PZ.t0 + 1.4, [-1, 0]);     // and the north arm's (VIS01)
+  for (const [s, t] of [[EN.s0 + 9.6, EN.t0 - 1.2], [EN.s0 + 10.6, EN.t0 - 1.2], [-50, IT]]) put(K.trashCan(), s, 0.09, t);
+  // CTA buses: three in the bays heading north, their doors (on their right) at a finger; one leaving across the yard to the street,
+  // one on the street
+  for (const [i, route, num] of [[0, "34", "8858"], [2, "N5", "6020"], [3, "111A", "8211"]]) put(K.bus({ route, dest: "130th / ALTGELD", number: num }), FING[i] - FW - 0.3 - 1.3, 0.03, TP(1262) + 7.5, [0, -1]);
+  put(K.bus({ route: "34", dest: "SOUTH MICHIGAN", number: "6058" }), -62, 0.03, TP(1075), [-1, 0]);
+  put(K.bus({ route: "N5", dest: "130th / ALTGELD", number: "7820" }), RM - 2.7, 0.03, TP(420), [0, 1]);
+  // a stopped train on Track 1, its front 2 m short of the bumper (for a scene; the library's default has none)
+  if (train) { const o = (makeTrain || K.train)({ cars: 8, number: 7101, dest: "95th/Dan Ryan" }), bb = new THREE.Box3().setFromObject(o), len = bb.max.x - bb.min.x; put(o, S_T1, torY(T_RAIL - 60), T_RAIL - 4.6 - len / 2, [0, 1]); }
 
   // ======== trees (kit) ========
   const spots = [];
   let ti = 0;
   const tr = (s, t, h = 9, c = 3, detail = 1) => spots.push({ x: -t, z: s, height: h * (0.9 + 0.2 * hash(ti * 3.1)), crown: c * (0.9 + 0.2 * hash(ti * 5.3)), seed: ++ti, detail });
-  for (const [s, t] of PITS) tr(s + (hash(t) - 0.5) * 0.8, t, 13, 3.6, 2);   // the plaza's tree grid
-  for (let s = -92; s <= -64; s += 7) for (const t of [-129, -100]) tr(s, t, 15, 3.4);                            // the walk to the road (detail 1, v3)
-  if (parkingLot) for (let t = LOT.t0 + 8; t <= LOT.t1 - 8; t += 12) for (const s of [-39.75, -57.75, -75.75]) tr(s, t, 8, 2.8);    // the lot's islands
-  for (let t = P3_T0 + 6; t <= PZ.t0; t += 11) tr(WALL_S - 3.2, t, 8, 2.4);                                    // along the wall
-  for (let t = -44; t <= 0; t += 12) tr(-92, t, 9, 3);                                                           // the apron's road edge, on its strip (v6)
-  for (let s = -86; s <= -40; s += 11) if (s < -66) ti++; else tr(s, -76, 8, 2.6);   // between the plaza and the bus apron, on its strip (v6: the two west of the plaza, on the apron's lane, dropped)
-  for (let i = 0; i < 18; i++) tr(-114 - 8 * hash(i * 1.3), NORTH + 70 + i * 24 + 6 * hash(i * 2.9), 11, 3.6);       // across the road
-  for (let i = 0; i < 20; i++) tr(16 + 18 * hash(i * 4.1), NORTH + 20 + i * 26 + 5 * hash(i * 1.9), 12, 4);         // east of the tracks (woods)
+  for (const [s, t] of PITS) tr(s, t, 7.6, 2.1, 2);                                          // the plaza's trees, in their gravel
+  for (let i = 0; i < 6; i++) tr(MD[0] + 3 + i * 5.9, (MD[2] + MD[3]) / 2, 8.5, 2.4);        // the loop's
+  for (const t of [TP(757), TP(927)]) for (const s of [-94.8, -100.8, -106.8]) tr(s, t, 9, 2.7);   // beside the walk to Greenwood
+  for (const [s, t] of WALKTREES) tr(s, t, 7.5, 2.1);
+  for (const [s, t] of [[-76.5, -166], [-76, -157], [-78.5, -149], [-77, -142]]) tr(s, t, 9, 2.7);   // the bus yard's island
+  for (let i = 0; i < 6; i++) tr(WALL_S - 3.4 - (i % 2) * 5.5, SHED_T - 16 + i * 6.4, 9, 2.6);   // along the wall
+  if (parkingLot) { for (const t of [-259.6, -277.2, -294.8]) for (const s of [LOT.s0 + 4, -47.5, LOT.s1 - 4]) tr(s, t - 2, 8, 2.5); }
+  for (let t = -306; t < -246; t += 12) tr(ROAD[1] + 1.8, t, 8, 2.4);                       // the hedge by the street
+  if (surroundings) for (let i = 0; NORTH + 30 + i * 26 < LAWN_T1; i++) tr(16 + 18 * hash(i * 4.1), NORTH + 20 + i * 26 + 5 * hash(i * 1.9), 12, 4);         // east of the tracks (woods)
   loose.add(K.trees(spots));
 
   // ======== people (kit, from people.js) ========
   const crowds = new THREE.Group(); crowds.name = "people"; loose.add(crowds);
-  const people = (n, s, t, ws, wt, seed, y = 0.07, walkers = 0.5) => { const c = K.crowd({ n, width: wt, depth: ws, seed, walkers }); put(c, s, y, t, [0, -1], crowds); };
-  people(11, -42, -112, 30, 36, 3);                              // the plaza
-  people(3, -26, PZ.t0 + 29, 3, 12, 5, 0.09);                    // on the terraces
-  people(4, -79, -115, 26, 18, 7, 0.07, 0.8);                   // the walk
-  people(4, -60, -59, 40, 3, 9, 0.19, 0.2);                     // waiting for buses
-  people(4, PLAT.eE + 2.4, PLAT.t1 - 40, 2.4, 60, 11, platTop(PLAT.t1 - 40) + 0.012, 0.3);   // on the platforms
-  people(3, PLAT.eW - 2.4, PLAT.t1 - 50, 2.4, 50, 13, platTop(PLAT.t1 - 50) + 0.012, 0.3);
+  const people = (n, s, t, ws, wt, seed, y = 0.095, walkers = 0.5) => { const c = K.crowd({ n, width: wt, depth: ws, seed, walkers }); put(c, s, y, t, [0, -1], crowds); };
+  people(10, -52, -204, 38, 9, 3);                               // the plaza
+  people(4, -29, -211, 4, 14, 5, 0.115);                         // by the seat steps
+  people(3, -36.5, -237.6, 6, 5, 6);                             // the north arm
+  people(4, -101, -204, 14, 9, 7, 0.12, 0.8);                    // the walk
+  people(3, FING[1], -155, 1.4, 8, 9, 0.17, 0.2); people(2, FING[3], -157, 1.4, 6, 10, 0.17, 0.2);   // waiting for buses
+  people(3, -32.5, -168, 2.4, 20, 12);                           // on the stationhouse's sidewalk
+  people(5, PLAT.eE + 2.4, PLAT.t1 - 70, 2.4, 60, 11, platTop(PLAT.t1 - 70) + 0.012, 0.3);   // on the platforms
+  people(4, PLAT.eW - 2.4, PLAT.t1 - 75, 2.4, 60, 13, platTop(PLAT.t1 - 75) + 0.012, 0.3);
   loose.remove(crowds); loose.add(K.bake(crowds, "people"));   // one mesh and one material for all the people (v3)
 
   // ======== one mesh per material for our own geometry; the kit parts baked by material ========

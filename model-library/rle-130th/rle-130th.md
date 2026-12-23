@@ -93,3 +93,13 @@ and heights are version 7's. Side by sides are in `private/compare-2026-12-22/` 
 - **Assumed:** the plants, roof units, cars, road markings on the overpass, the lobbies' insides.
 - `parkingLot: false` leaves out the park-and-ride, for the Development Map.
 - Limit for this version: 210,000 triangles, 75 materials (the user's), so the check's tier L triangle line fails.
+
+## Version 9 (December 23, 2026): laid out again from CTA's 2026 plan
+
+This replaces the positions above. The full list of changes is in the header of `rle-130th.js`.
+
+- **Position:** the station moved about 104 m toward E 130th St, to fit the January 2026 plan's own street names. The old place, accepted on November 28, put the plan's bus yard over E 132nd St. The user chose the new one on December 23. `RLE_130TH_CENTRE` (the frame's origin) doesn't move, so a scene that places anything against the station must use `RLE_130TH_STATION`.
+- **Layout:** the tracks stop about 37 m short of the building, with an enclosed walk on to it; one entrance, facing north by the plaza; a lower stationhouse, about 77 m long, that steps back twice; a drop-off loop; five straight bus bays under one canopy; no pylon or Divvy dock.
+- **Roofs:** white, about a year old: grayed, with dirty seams, puddle marks and soot.
+- **Surroundings:** the lawn stops 14 m past the bus yard, short of E 132nd St. `rle130thBuildingFootprints()` also covers a small building on the plaza's site today (OpenStreetMap way 978925553).
+- **Options:** `surroundings: false` leaves out the lawn, the woods and the E 130th St overpass.

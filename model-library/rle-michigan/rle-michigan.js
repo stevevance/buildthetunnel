@@ -11,8 +11,8 @@
 //     the 85 ft span centred on Michigan Avenue.
 //   - Two side platforms, 158.5 m (520 ft) long and 4.2 m wide, and one double canopy over both platforms and both tracks (102 m).
 //   - The red elevator towers (one per platform) and red stair enclosures: the main stair beside the near tower rising to
-//     the northwest, the auxiliary stair east of Michigan Avenue rising to the platforms' southeast end, and the far
-//     side's stair (assumed).
+//     the northwest, two auxiliary stairs east of Michigan Avenue (one per platform) rising from the southeast to the
+//     canopy's southeast end, and the far side's stair (assumed).
 //   - The stationhouse under the guideway, west of Michigan Avenue: 21 m long (v3), grey-brown brick, glass front facing the
 //     plaza with "Michigan Avenue Station" and the roundel.
 //   - Own: the plaza between the station and the new street on its north side (pale concrete with diagonal red-brick bands),
@@ -42,8 +42,8 @@
 //
 // Assumed, not from any drawing: the platform's height (1.1 m above top of rail) and its ends (no drawing shows
 // them; 520 ft (158.5 m), the FEIS length, from 161+28 to 166+48: inside the 2022 sheets' spread track centres, which hold
-// from 160+70, and north of the centre pocket track's stub at about 167+65; the auxiliary stair lands at its southeast
-// end, by the drawings' auxiliary entrance at 166+59); the
+// from 160+70, and north of the centre pocket track's stub at about 167+65; until v10 the auxiliary stair landed at
+// its southeast end, by the drawings' auxiliary entrance at 166+59); the
 // canopy's clear height (4.2 m, read from VIS02); the stairs' runs; the far side's stair; the stationhouse's depth and
 // height (15 x 5 m) and its place along the line (from the 2025 aerial; the 2022 drawing puts it nearer Michigan Avenue);
 // the towers' size; the pier caps; the bus shelters' places and sizes; the utility building.
@@ -102,6 +102,13 @@
 // auxiliary stair's foot stood past the end of its paving; the planter by the pier moved 2.6 m for the walk. New options
 // (as at 103rd): train: false leaves out the stopped train; makeTrain(opts) builds it instead of the kit.
 // 192,846 triangles, 54 materials.
+//
+// Version 10 (December 23, 2026): two auxiliary stairs east of Michigan Avenue, one per platform, as CTA's April 2025 aerial and
+// January 2026 plan show (there was only the near one). Each has a long enclosed landing at its foot, away from the street:
+// 0.67 of the flight's length in the aerial (145 to 217 px along the enclosure's top edge), so 13.4 m for the 20 m flight; the
+// plan's boxes scale to about 14 m. Both sources put the feet's outer ends 46 m southeast of Michigan Avenue's centre line and
+// the top landings at the canopy's southeast end, so the near stair moved 22 m toward the street with its landing. The paving
+// runs 4.5 m past both feet. Mirrored about the tracks: the plan's spacing between the two is a little less (about 16 m, not 19.4). 196,704 triangles, 54 materials.
 
 import { rleKit } from "../rle-kit/rle-kit.js";
 
@@ -139,6 +146,7 @@ const DM = [Math.cos(MB), Math.sin(MB)], NM = [DM[1], -DM[0]];   // along Michig
 const AX1 = 11.4, AX0 = AX1 - 7.1, AZ0 = -(DECK_HALF + 0.1 + TD), BZ0 = AZ0 + TD, AZ1 = BZ0 + 9.2;   // A: X 4.3 to 11.4, Z -11.65 to 1.15; BZ0: the tower's back face
 const TOWER_X = AX1 + TW / 2, BW = [AX1 + TW, BZ0], WLEN = (AZ1 - BZ0) / DM[1];   // the tower at A's east corner; the door wall's north end and length (11.35 m)
 const wallX = (Z, o = 0) => BW[0] + o * NM[0] + (Z - BZ0 - o * NM[1]) * DM[0] / DM[1];   // the door wall's line, o m out from it, as X at Z (the tip: X 22.05)
+const AUX_L = 13.4, AUX_X = 83.5;                                 // v10: the auxiliary stairs' bottom landings: length, outer ends' X (46 m from Michigan Avenue's centre line)
 const SW = 3.2, RUN = 20;                                         // the stairs: width, horizontal run of the flight
 
 function local(origin) {
@@ -312,8 +320,9 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = 
   put(stair(2, RUN_MAIN), STAIR_FOOT, 0, -SZ, Math.PI);
   // the far side's stair (assumed), the same way
   put(stair(), TOWER_FAR_X - TW / 2 - 3.5, 0, SZ, Math.PI);
-  // the auxiliary stair east of Michigan Avenue: its foot to the southeast, landing at the platforms' southeast end
-  put(stair(5), P1 - 2.5 + RUN, 0, -SZ, Math.PI);
+  // v10: the auxiliary stairs east of Michigan Avenue, one per platform: their feet to the southeast, in enclosed landings
+  // AUX_L long that end at AUX_X (the plan), their top landings at the canopy's southeast end
+  for (const sg of [-1, 1]) put(stair(AUX_L), AUX_X - AUX_L, 0, sg * SZ, Math.PI);
 
   // ======== the stationhouse (kit) and the utility building (own) ========
   // v7 (Steven's plan sketch): one brick mass in two parts, A on the tracks and B the wedge whose east wall faces Michigan
@@ -398,7 +407,7 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = 
   { const at = (s, o) => [BW[0] + s * DM[0] + o * NM[0], BW[1] + s * DM[1] + o * NM[1]];
     const toRow = (s) => { const [X, Z] = at(s, 0); return -MROW - (X - MICH_X - Z * kz) * DM[1]; };   // metres out to Michigan's right-of-way
     flat("sidewalk", [at(2.3, 0), at(8.6, 0), at(8.6, toRow(8.6)), at(2.3, toRow(2.3))], 0.092); }
-  flat("plaza", [[mX(MROW, -18), -18], [101, -18], [101, -7.05], [86, -7.05], [86, 12], [mX(MROW, 12), 12]], 0.07);   // v9: on to the auxiliary stair's foot (X 97)
+  flat("plaza", [[mX(MROW, -18), -18], [AUX_X + 4.5, -18], [AUX_X + 4.5, 13], [mX(MROW, 13), 13]], 0.07);   // v10: on past both auxiliary stairs' feet
   flat("grass", [[mX(MROW, -60), -60], [130, -60], [130, -18], [mX(MROW, -18), -18]], 0.02);
   flat("gravel", [[END0, -7], [-70, -7], [-70, 7], [END0, 7]], 0.02);
   flat("gravel", [[86, -7], [END1, -7], [END1, 7], [86, 7]], 0.02);
@@ -470,7 +479,7 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = 
     for (const t of TT) if ((t.z > -18 && t.z < 12 && t.x > mX(MROW, t.z) && t.x < 86) || inside(PLAZA_W, t.x, t.z)) put(new THREE.Mesh(gg, gm), t.x, 0.05, t.z); }
   put(K.trees(TT), 0, 0, 0);   // detail 1: a lighter glTF
   put(K.crowd({ n: 26, width: 60, depth: 12, seed: 4, walkers: 0.6 }), -22, PY, -22);
-  put(K.crowd({ n: 8, width: 18, depth: 6, seed: 8, walkers: 0.6 }), 60, PY, -14);
+  put(K.crowd({ n: 8, width: 18, depth: 5, seed: 8, walkers: 0.6 }), 60, PY, -14.8);
   put(K.crowd({ n: 6, width: 7, depth: 3, seed: 9, walkers: 0.6 }), BW[0] + 5.5 * DM[0] + 3.2 * NM[0], 0.095, BW[1] + 5.5 * DM[1] + 3.2 * NM[1], Math.atan2(NM[0], NM[1]));   // v7: at the doors
   put(K.crowd({ n: 9, width: 90, depth: 1.6, seed: 5 }), -8, PLAT + 0.01, -EDGE - 2.4);
   put(K.crowd({ n: 6, width: 70, depth: 1.6, seed: 6 }), -8, PLAT + 0.01, EDGE + 2.4);
