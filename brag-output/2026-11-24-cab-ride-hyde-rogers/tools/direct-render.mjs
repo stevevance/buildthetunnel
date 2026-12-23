@@ -125,7 +125,7 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 720 });
 page.on("console", (m) => { const t = m.text(); if (t.startsWith("[direct]")) console.log(t.slice(9)); });
 page.on("pageerror", (e) => console.error("page error:", e.message));
-const overlays = (process.argv.includes("--blur") ? "&blur=" + arg("blur") : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft", "nolook", "nolight", "nowater"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
+const overlays = (process.argv.includes("--blur") ? "&blur=" + arg("blur") : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft", "nolook", "nolight", "nowater", "nomotion"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
 await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load", timeout: 180000 });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 
@@ -171,10 +171,10 @@ const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw, 
     await Promise.all(flight);
     return { W, H, endT, codec: "jpeg", frames: n };
   }
-  const sends = [];
+  let sends = Promise.resolve();                                   // one after another: the muxer goes back to fill in the header, which must land after the piece it's in
   const muxer = new Muxer({
     target: new StreamTarget({ chunked: true, chunkSize: 8 * 2 ** 20,
-      onData: (data, pos) => sends.push(fetch(`/__out?pos=${pos}`, { method: "POST", body: data.slice() })) }),
+      onData: (data, pos) => { const body = data.slice(); sends = sends.then(() => fetch(`/__out?pos=${pos}`, { method: "POST", body })); } }),
     video: { codec: "avc", width: W, height: H, frameRate: FPS }, fastStart: false, firstTimestampBehavior: "offset",
   });
   let failed = null;
@@ -191,7 +191,7 @@ const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw, 
   }
   await enc.flush();
   muxer.finalize();
-  await Promise.all(sends);
+  await sends;
   return { W, H, endT, codec: config.codec, frames: n };
 }, startT, endArg, FPS, bitrate, forceRaw, part);
 await browser.close();

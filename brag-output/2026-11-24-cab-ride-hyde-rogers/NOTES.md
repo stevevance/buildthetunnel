@@ -1958,6 +1958,12 @@ A trial on the whole scene, outside the repo (2026-12-22; not in the film):
 - Since 2026-12-22 (Steven: "water yes") the river and the lake have moving ripples, mirror the sky's colours (not the clouds or
   what stands on the banks) and take shadows (`water` in `assets/surfaces.js`), at no measurable cost. The colour (0x477085 in
   `assets/cab-ride.js`) is a choice, not matched to a photo. `--no-water` (stills: `PARAMS=nowater`) goes back.
+- Since 2026-12-22 (Steven approved these two) the riders who get off at the four full stops walk (`strollers` in
+  `assets/cab-ride.js`; `walking` in `model-library/_lib/people.js`: one mesh, eight poses as morph targets), at normal speed on
+  screen whatever the film's speed, and the aerial moves start and stop gently (`drift`). `--no-motion` (stills:
+  `PARAMS=nomotion`) goes back. Steven rejected a cab that tips forward as it brakes: don't add it again.
+- `direct-render.mjs`: until 2026-12-22 a clip whose file ended just past 8 MB could come out unreadable ("moov atom not
+  found"): its pieces were sent all at once and could land out of order. They now go one after another.
 - `direct-render.mjs --draft`: 2 motion-blur samples instead of 8 or more; 2.8 to 3.8 times as fast a frame at t = 44-47.
 - `direct-render.mjs --workers N` / `--parts N`: the film in parts, joined without re-encoding. Checked at 44-48 s: same frame
   count and sound as one render. Two workers on the 16 GB Mac were slower than one; not yet timed on a server.

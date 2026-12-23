@@ -340,7 +340,9 @@ export function peopleKit({ THREE }) {
     }
   };
   // the legs, from the hip joints down; stride (1 or -1) sets one forward and the other back, mid-step
-  const legs = (g, D, stride = 0) => {
+  // gait (0 to 1) instead: a moment of a walking cycle (see walking, below)
+  const legs = (g, D, stride = 0, gait = null) => {
+    if (gait !== null) return gaitLegs(g, D, gait);
     const b = D.build, skirt = D.top === "dress", shin = skirt ? (D.bare ? D.skin : D.legsC) : D.legsC;
     for (const sg of [-1, 1]) {
       const f = sg * stride, x = sg * 0.088 * b;
@@ -353,6 +355,25 @@ export function peopleKit({ THREE }) {
       else add(g, NUB(), D.shoeC, x, 0.042, fz, 0.048, 0.04, 0.125);
     }
   };
+  // Walking: each foot is on the ground for half the cycle, going back at an even pace under the body (so it doesn't
+  // slide when the figure moves GAIT times its scale a cycle), then swings forward, lifted; the knee bends to suit. The
+  // body rises a little as one foot passes the other.
+  const REACH = 0.3, GAIT = 4 * REACH, dip = (gait) => -0.035 * Math.sin(gait * 2 * Math.PI) ** 2;
+  const gaitLegs = (g, D, gait) => {
+    const b = D.build, skin = D.top === "dress" && D.bare ? D.skin : D.legsC, UL = 0.415, LL = 0.41;
+    for (const sg of [-1, 1]) {
+      const p = (gait + (sg > 0 ? 0 : 0.5)) % 1, s = Math.max(0, p * 2 - 1), up = Math.sin(Math.PI * s);
+      const z = p < 0.5 ? REACH * (1 - 4 * p) : REACH * (2 * s * s * (3 - 2 * s) - 1), lift = 0.1 * up * (1 - 0.4 * s), tip = 0.75 * up * (1 - 1.5 * s);
+      const x = sg * 0.088 * b, hy = HIP - dip(gait), ay = 0.09 + lift, dy = ay - hy, d = Math.min(Math.hypot(dy, z), UL + LL - 0.002);
+      const along = (UL * UL - LL * LL + d * d) / (2 * d), out = Math.sqrt(Math.max(0, UL * UL - along * along)), uy = dy / d, uz = z / d;
+      const hip = [x, hy, 0], knee = [x, hy + uy * along + uz * out, uz * along - uy * out], ankle = [x * 0.95, ay, z], fz = z + 0.045;
+      taper(g, knee, hip, 0.058 * b, 0.082 * b, skin); joint(g, knee, 0.057 * b, skin); taper(g, ankle, knee, 0.04 * b, 0.056 * b, skin);
+      if (D.shoes === "sneakers") { add(g, RBOX(), 0xf0eee8, x, 0.02 + lift, fz, 0.1, 0.035, 0.27, tip); add(g, NUB(), D.shoeC, x, 0.055 + lift, fz - 0.005, 0.05, 0.042, 0.12, tip); }
+      else if (D.shoes === "boots") { taper(g, [x * 0.95, 0.03 + lift, z], [x * 0.95, 0.17 + lift, z], 0.052, 0.047, D.shoeC); add(g, NUB(), D.shoeC, x, 0.045 + lift, fz, 0.052, 0.045, 0.13, tip); }
+      else if (D.shoes === "flats") add(g, NUB(), D.shoeC, x, 0.03 + lift, fz, 0.044, 0.03, 0.118, tip);
+      else add(g, NUB(), D.shoeC, x, 0.042 + lift, fz, 0.048, 0.04, 0.125, tip);
+    }
+  };
   // how much each is scaled from the modelled figure (1.75 m or so): children are 4 to 10 or so
   const tallOf = (kind, k) => { const D = describe(kind, k); return D.kid ? 0.56 + 0.18 * hash(k + 1.7) : (D.fem ? 0.9 : 0.96) + 0.09 * hash(k + 1.7); };
   // a point given in a group's own metres, as a target for a hand of the person at `at` in it (turned by `turn`, scaled
@@ -363,12 +384,14 @@ export function peopleKit({ THREE }) {
   };
   // a whole person of a kind, standing (or, with stride, mid-step, arms swinging). hands: [right, left] targets
   // ([x, y above the hips, z]) for holding things; otherwise their pose places them
-  const person = (kind, k, { stride = 0, hands } = {}) => {
+  const person = (kind, k, { stride = 0, gait = null, hands } = {}) => {
     const D = describe(kind, k), g = new THREE.Group(), tall = tallOf(kind, k);
-    if (stride) D.pose = "walk";
-    const h = hands || (stride ? [[-0.22, -0.1, 0.04 + 0.16 * stride], [0.22, -0.1, 0.04 - 0.16 * stride]] : [null, null]);
-    legs(g, D, stride);
-    upper(g, D, HIP, { hands: h });
+    if (gait !== null) stride = -Math.cos(gait * 2 * Math.PI);        // (the arms swing against the legs)
+    if (stride || gait !== null) D.pose = "walk";
+    if (gait !== null && hands) hands = hands.map((q) => q && [q[0], q[1] + dip(gait), q[2]]);   // (what they hold doesn't bob)
+    const h = hands || (stride || gait !== null ? [[-0.22, -0.1, 0.04 + 0.16 * stride], [0.22, -0.1, 0.04 - 0.16 * stride]] : [null, null]);
+    legs(g, D, stride, gait);
+    upper(g, D, HIP - (gait === null ? 0 : dip(gait)), { hands: h });
     g.scale.setScalar(tall);
     g.userData.tall = tall;
     return g;
@@ -398,8 +421,8 @@ export function peopleKit({ THREE }) {
     upper(g, D, 0.6, { hands: [[-0.33, -0.135, 0.15], [0.33, -0.135, 0.15]], seated: true });     // hands on the rims, toward their tops
     return g;
   };
-  const withStroller = (k) => {
-    const t = tallOf("parent", k), g = person("parent", k, { hands: [-0.2, 0.2].map((x) => handFor([x, 0.98, 0.48], t)) }), s = new THREE.Group(), SHELL = 0x38546e;
+  const withStroller = (k, gait = null) => {
+    const t = tallOf("parent", k), g = person("parent", k, { gait, hands: [-0.2, 0.2].map((x) => handFor([x, 0.98, 0.48], t)) }), s = new THREE.Group(), SHELL = 0x38546e;
     for (const sg of [-1, 1]) {
       wheel(s, sg * 0.24, 0.11, 0.3, 0.11); wheel(s, sg * 0.24, 0.11, -0.3, 0.11);
       tube(s, [sg * 0.24, 0.11, 0.3], [sg * 0.22, 0.98, -0.5], 0.014, 0x9aa0a4);                   // frame up to the handle
@@ -415,10 +438,10 @@ export function peopleKit({ THREE }) {
     g.add(s);
     return g;
   };
-  const withBike = (k) => {
+  const withBike = (k, gait = null) => {
     const g = new THREE.Group(), FRAME = pick([0xc8432b, 0x2a4d8f, 0x2f5d50, 0x1c1e20, 0xd0a030], k + 5.1), DARK = 0x1c1e20, b = new THREE.Group();
     // the rider stands to the bike's right, the near end of its handlebar (leaning with the bike) in their left hand
-    const rider = person("cyclist", k, { hands: [null, handFor([-0.19, 1.016, 0.34], tallOf("cyclist", k), [-0.42, 0])] }); rider.position.x = -0.42; g.add(rider);
+    const rider = person("cyclist", k, { gait, hands: [null, handFor([-0.19, 1.016, 0.34], tallOf("cyclist", k), [-0.42, 0])] }); rider.position.x = -0.42; g.add(rider);
     wheel(b, 0, 0.34, 0.54, 0.33); wheel(b, 0, 0.34, -0.5, 0.33);
     for (const z of [0.54, -0.5]) for (let i = 0; i < 6; i++) { const a = i * Math.PI / 6; tube(b, [0, 0.34 - 0.32 * Math.cos(a), z - 0.32 * Math.sin(a)], [0, 0.34 + 0.32 * Math.cos(a), z + 0.32 * Math.sin(a)], 0.004, 0x9aa0a4); }
     const BB = [0, 0.3, -0.02], SEAT = [0, 0.84, -0.2], HEAD = [0, 0.88, 0.36], REAR = [0, 0.34, -0.5], FRONT = [0, 0.34, 0.54];
@@ -458,15 +481,15 @@ export function peopleKit({ THREE }) {
     return g;
   };
   // a parent with one or two children, hand in hand: the children reach up to where the parent's hands hang
-  const family = (k) => {
+  const family = (k, gait = null) => {
     const g = new THREE.Group(), n = hash(k + 0.9) < 0.4 ? 2 : 1, HAND = [0.3, -0.13, 0.06];
-    const adult = person("parent", k, { hands: [n === 2 ? [-HAND[0], HAND[1], HAND[2]] : null, HAND] });
+    const adult = person("parent", k, { gait, hands: [n === 2 ? [-HAND[0], HAND[1], HAND[2]] : null, HAND] });
     g.add(adult);
     const ps = adult.userData.tall;
     for (let i = 0; i < n; i++) {
       const sg = i ? -1 : 1, kx = sg * 0.42, kk = k + 3 + i * 5;
       const target = handFor([sg * HAND[0] * ps, (HIP + HAND[1]) * ps, HAND[2] * ps], tallOf("child", kk), [kx, 0.04]);
-      const kid = person("child", kk, { hands: sg > 0 ? [target, null] : [null, target] });
+      const kid = person("child", kk, { gait, hands: sg > 0 ? [target, null] : [null, target] });
       kid.position.set(kx, 0, 0.04); g.add(kid);
     }
     return g;
@@ -474,7 +497,7 @@ export function peopleKit({ THREE }) {
   // the crowd: someone of one of the first six kinds, standing about
   const crowdKind = (k) => wpick([["commuter", 3], ["student", 2.5], ["nurse", 1.5], ["trades", 1.5], ["elder", 1.2], ["dress", 2]], hash(k + 6.1));
   const crowd = (k) => person(crowdKind(k), k);
-  const walker = (k) => person(crowdKind(k), k, { stride: hash(k + 0.3) < 0.5 ? 1 : -1 });
+  const walker = (k, gait = null) => person(crowdKind(k), k, gait === null ? { stride: hash(k + 0.3) < 0.5 ? 1 : -1 } : { gait });
 
   // Once a group is stood in its place: turn every head in it toward a point (in the world), part of the way (share)
   // and no more than `most` radians from where the body faces; anyone looking at a phone glances up from it.
@@ -520,5 +543,20 @@ export function peopleKit({ THREE }) {
     return new THREE.Mesh(geom, merged);
   };
 
-  return { hash, pick, describe, tallOf, person, crowd, walker, wheelchairUser, withStroller, withBike, suitcase, traveller, couple, family, turnHeads, bake };
+  // Someone who walks: make(gait) builds them at a moment of the cycle (walker, family, withStroller, withBike). One mesh
+  // holding POSES moments of it as morph targets; mesh.userData.walk(metres) sets the pose for having walked that far.
+  const walking = (make, scale = 1) => {
+    const POSES = 8, all = Array.from({ length: POSES }, (_, i) => bake([make(i / POSES)])), mesh = all[0], g = mesh.geometry;
+    if (all.some((m) => m.geometry.attributes.position.count !== g.attributes.position.count)) throw new Error("walking: the poses differ in vertices");
+    g.morphAttributes.position = all.slice(1).map((m) => m.geometry.attributes.position);
+    g.morphAttributes.normal = all.slice(1).map((m) => m.geometry.attributes.normal);
+    g.computeBoundingSphere(); mesh.updateMorphTargets();
+    mesh.userData.walk = (metres) => {
+      const c = metres / (GAIT * scale), p = (c - Math.floor(c)) * POSES, i = Math.floor(p) % POSES, f = p - Math.floor(p), w = mesh.morphTargetInfluences;
+      w.fill(0); if (i > 0) w[i - 1] += 1 - f; if ((i + 1) % POSES > 0) w[i] += f;
+    };
+    return mesh;
+  };
+
+  return { walking, hash, pick, describe, tallOf, person, crowd, walker, wheelchairUser, withStroller, withBike, suitcase, traveller, couple, family, turnHeads, bake };
 }

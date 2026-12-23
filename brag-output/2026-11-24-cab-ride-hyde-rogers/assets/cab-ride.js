@@ -4272,6 +4272,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
 
   // Who is on the train's own platform before and after its doors have been open: `boarders` get on
   // (and vanish), `leavers` have got off. The dissolve halfway through each dwell swaps one for the other.
+  // strollers: with opts.motion (index.html, unless ?nomotion; Steven approved it 2026-12-22), at the stops shown in full, those who got off really walk: { mesh, si, place(metres), v }
+  const strollers = [], MOTION = !!opts.motion;
   const boarders = ALL.map(() => []), leavers = ALL.map(() => []), farBoarders = ALL.map(() => []);
 
   /* ---- people waiting on the platforms: ten kinds of rider (assets/people.js), each varied in skin tone, hair and
@@ -4281,7 +4283,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           +z, then stood on a platform and turned. They don't move. ---- */
   const peopleSpots = [];                                 // { kind, station, pos, d, side } for the preview views
   {
-    const { hash, wheelchairUser, withStroller, withBike, family, traveller, couple, crowd, walker, turnHeads, bake } = peopleKit({ THREE });   // (assets/people.js)
+    const { hash, wheelchairUser, withStroller, withBike, family, traveller, couple, crowd, walker, walking, tallOf, turnHeads, bake } = peopleKit({ THREE });   // (assets/people.js)
     // sg: the platform (see platAt); those on our train's (sg === S.our) board it, and "track" faces the track they wait for
     const stand = (g, kind, si, d, side, yaw, face = "track", up = PLAT_UP, waiting = true, sg = Math.sign(side)) => {
       const S = ALL[si], q = at(d, side, up);
@@ -4352,16 +4354,46 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const leave = (g, d, x, face, yaw = 0) => leaveAt(g, d, platAt(S, S.our, x, d), face, yaw, PLAT_UP);
       // on the stair: an island's is down its middle; a side platform's at its back
       const stairLat = (d, u) => (S.stairLat ? S.stairLat(d) + (u - 0.5) * 1.2 : S.our * (6.7 + u * 1.2));
-      for (let i = 0; i < 7; i++) {                          // along the platform, drifting over to the foot of the stair
+      const moving = MOTION && FULL_STOPS.includes(S);
+      // Someone walking up (dir 1) or down the platform from d, x metres back from its edge. Up it, they make for the foot
+      // of the stair and climb it, slower, and are gone at its top; f0: already that far up it.
+      // lane: where across the stair they climb it (0 to 1).
+      const stroll = (make, k, d0, x, dir, v, f0 = 0, lane = 0.5) => {
+        const mesh = make ? walking(make, 1) : bake([wheelchairUser(k)]), u = lane;
+        mesh.visible = false; scene.add(mesh);
+        const place = (m) => {
+          const foot = Math.max(0, EXL - d0), climbed = f0 * RUNL + Math.max(0, m - foot) * 0.7, up = dir > 0 && m >= foot, f = up ? climbed / RUNL : 0;
+          const d = up ? EXL + climbed : d0 + dir * m, near = dir > 0 ? smooth(1 - (EXL - d) / 4) : 0;
+          const lat = up ? stairLat(d, u) : (platAt(S, S.our, x, d) * (1 - near) + stairLat(EXL, u) * near), h = up ? PLAT_UP + f * (TOPL - PLAT_UP) + 0.1 : PLAT_UP;
+          const q = at(d, lat, h); mesh.position.copy(q.p); mesh.lookAt(q.p.clone().addScaledVector(q.tan, dir).setY(q.p.y));
+          if (mesh.userData.walk) mesh.userData.walk(m + hash(k + 0.7) * 3);
+          return f < 0.97;                                        // still in sight
+        };
+        strollers.push({ mesh, si, place, v });
+      };
+      // up to seven making for the stair, one behind another at least GAP apart, by turns on its left and right; a family last
+      if (moving) for (let i = 0, GAP = Math.max(1.2, (EXL - S.stop - 6.5) / 7); i < 7; i++) {
+        const k = K + 200 + 6 - i, d = EXL - 1 - i * GAP, last = i === 6 || d - GAP < S.stop + 3;
+        if (d < S.stop + 3) break;
+        stroll(last ? (p) => family(k, p) : (p) => walker(k, p), k, d - (last ? 0.4 : 0), last ? 3 : i % 2 ? 2.5 : 3.4, 1, 1.3 - 0.01 * i, 0, last ? 0.5 : i % 2 ? 0.1 : 0.9);
+      }
+      for (let i = 0; i < 7 && !moving; i++) {               // along the platform, drifting over to the foot of the stair
         const k = K + 200 + i, u = (i + 0.25 + 0.5 * hash(k + 0.1)) / 7;
         leave(i === 4 ? family(k) : walker(k), S.stop + 5.5 + u * (EXL - S.stop - 6.5), 2.3 + hash(k + 0.2) * 1.2 + u * 0.7, "ahead", (hash(k + 0.5) - 0.5) * 0.3);
       }
       [0.1, 0.26, 0.43, 0.6].forEach((f, i) => {             // on the stair
         const k = K + 220 + i, d = EXL + f * RUNL;
+        if (moving) return stroll((p) => walker(k, p), k, EXL, 2, 1, 1.35, f, i % 2 ? 0.9 : 0.1);
         leaveAt(walker(k), d, stairLat(d, hash(k + 0.2)), "ahead", 0, PLAT_UP + f * (TOPL - PLAT_UP) + 0.1);
       });
       // (on an island, behind its stair: they're off to a lift, not down the stair)
       const offStair = (d, k) => (SPAN && d > SPAN[0] - 1 ? SPAN[0] - 1.5 - 2.5 * k : d);
+      if (moving) {
+        stroll((p) => withBike(K + 231, p), K + 231, offStair(S.stop + 6, 0), 1.6, -1, 1.15);
+        stroll(null, K + 232, offStair(S.stop + 9.5, 1), 1.5, -1, 1.15);
+        stroll((p) => withStroller(K + 233, p), K + 233, offStair(S.stop + 13.5, 2), 1.7, -1, 1.15);
+        return;
+      }
       leave(withBike(K + 231), offStair(S.stop + 6, 0), 1.6, "behind");
       leave(wheelchairUser(K + 232), offStair(S.stop + 9.5, 1), 1.5, "behind", 0.1);
       leave(withStroller(K + 233), offStair(S.stop + 13.5, 2), 1.7, "behind");
@@ -4848,6 +4880,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const m = dwellMid.get(S), after = peopleForce !== null && Math.abs(t - m) <= xfadeOf(S) ? peopleForce : t >= m;
     for (const g of boarders[si]) g.visible = !after;
     for (const g of leavers[si]) g.visible = after;
+    for (const w of strollers) if (w.si === si) w.mesh.visible = after && t - m < 40 && w.place(Math.max(0, t - m + xfadeOf(S) / 2) * w.v);
     if (S === STN[2] || BOARD_FAR.includes(S)) for (const g of farBoarders[si]) g.visible = !after;   // the oncoming train's riders board it too
   });
 
@@ -5204,11 +5237,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const K = CHASE, n = K.length - 1;
     t = Math.min(Math.max(t, K[0][0]), K[n][0]);
     let i = 0; while (i < n - 1 && t > K[i + 1][0]) i++;
-    const slope = (j) => (j === n ? K[j].map(() => 0) : K[j].map((_, c) => (K[j + 1][c] - K[Math.max(j - 1, 0)][c]) / (K[j + 1][0] - K[Math.max(j - 1, 0)][0])));
+    const slope = (j) => (j === n || (MOTION && j === 0) ? K[j].map(() => 0) : K[j].map((_, c) => (K[j + 1][c] - K[Math.max(j - 1, 0)][c]) / (K[j + 1][0] - K[Math.max(j - 1, 0)][0])));
     const h = K[i + 1][0] - K[i][0], s = (t - K[i][0]) / h, m0 = slope(i), m1 = slope(i + 1);
     const h00 = 2 * s ** 3 - 3 * s * s + 1, h10 = s ** 3 - 2 * s * s + s, h01 = 3 * s * s - 2 * s ** 3, h11 = s ** 3 - s * s;
     return K[i].map((v, c) => h00 * v + h10 * h * m0[c] + h01 * K[i + 1][c] + h11 * h * m1[c]).slice(1);
   };
+
+  const drift = MOTION ? smooth : (u) => u;                        // a shot's slow move: from rest to rest, or at one speed
 
   function drawScene(t, shot = -1) {
     if (waterMat) waterMat.userData.time.value = t;
@@ -5249,7 +5284,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       oncoming.visible = dark;
       airCam.fov = 40;
       if (shot === 0) {
-        const u = (t - S.from) / (S.to - S.from);                 // a slow push in over the shot
+        const u = drift((t - S.from) / (S.to - S.from));          // a slow push in over the shot
         const q = at(PORTAL + 30 - 10 * u, -27 + 4 * u);
         airCam.position.set(q.p.x, 40 - 6 * u, q.p.z);
         const look = PORTAL - 34 + 10 * u;
@@ -5257,7 +5292,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       } else if (dark) {
         // a few metres ahead of the nose and a little to one side (its right, over the middle of the bore), drawing slowly
         // closer; the lit train stands in for ours
-        const u = (t - S.from) / (S.to - S.from), front = dist + NOSE, s = sideAt(front);
+        const u = drift((t - S.from) / (S.to - S.from)), front = dist + NOSE, s = sideAt(front);
         airCam.fov = 46;
         airCam.position.copy(at(front + 10 - 3 * u, s + 2.4 - 0.6 * u, 2.9).p);
         airCam.lookAt(at(front - 1.5, s, 2.5).p);
@@ -5276,7 +5311,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         scene.fog.density = HAZE_DENSITY * 0.6;                   // a clearer day from up here
       } else if (shot === 3) {
         // high over the east bank, a little south of the bridge, drifting toward it as the train crosses
-        const u = (t - S.from) / (S.to - S.from), mid = (BRIDGE.d0 + BRIDGE.d1) / 2;
+        const u = drift((t - S.from) / (S.to - S.from)), mid = (BRIDGE.d0 + BRIDGE.d1) / 2;
         airCam.fov = 42;
         airCam.position.copy(at(mid - 70 + 25 * u, 62 - 8 * u).p).setY(58 - 6 * u);
         airCam.lookAt(at(mid + 10, 0, 2).p);
