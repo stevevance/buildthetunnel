@@ -1,6 +1,6 @@
 # Garfield Park Conservatory and its gardens
 
-Built 2026-12-23 for Chicago Cityscape's Development Map. 130,710 triangles, 42 materials. 300 N Central Park Ave, Chicago; Jens Jensen, with Hitchings & Co., opened 1908. y = 0 is the street, 183.07 m NAVD88; the building stands about 0.8 m above it.
+Built 2026-12-23 for Chicago Cityscape's Development Map; second pass the same day against the user's own photos. 134,980 triangles, 58 materials. 300 N Central Park Ave, Chicago; Jens Jensen, with Hitchings & Co., opened 1908. y = 0 is the street, 183.07 m NAVD88; the building stands about 0.8 m above it.
 
 ## Measured
 
@@ -25,9 +25,10 @@ Heights are above the ground at the building, from the 2022 Cook County LiDAR (I
 
 ## Which sides are seen
 
-- **Seen in photos:** the east front and doorway; the roofs from the east and the west; the west end with its brick garden door, pavilions and window rows; the bluestone terrace; Horticulture Hall's roof and east windows from a distance; the inside of the Palm House, Fern Room, Show House and Desert House.
-- **Assumed:** the walls of the growing houses, head house and service buildings; the north wall by the growing houses; the Palm House's north and south foot (drawn like its east side); bar spacing under 1 m; window counts; kinds and places of all plants, the labyrinth's pattern (its place and size are seen), bed layouts in the demonstration garden, benches, planters, the boulders in the fountain, flower colors; light variation from pane to pane.
-- **Left out:** the name over the doors, banners, the two bull statues on the north lawn, the parking lots, the 'L' and its station, and OSM way 163779335 (a 270 m row of sheds against the railroad, along the Park District yard; nothing ties it to the conservatory). Included behind: the service building and its link, the small white building, the shed (way 163781600), cold frames, the yard wall.
+- **Seen in photos:** the east front and doorway; every roof from the east, north-east and west; the west end with its brick garden door; the vaults' row of small windows over the inner gutters; Horticulture Hall's east wall (windows and white doors, then yellow brick with a garage door and a dormer over it) and its seamed-metal roof with glass eaves and a clear patch; the building by the drive (half dark roof, half white with solar panels, green awnings); the service building's south and east sides (yellow brick, ivy, sloped skylights); the head house roofs; the labyrinth, Sensory Garden, terrace, footbridge (boards, mesh rails), iron fence, hedges and grasses of the front oval; the inside of the Palm House, Fern Room, Show House and Desert House.
+- **Assumed:** the service building's west and north sides, the growing houses' side walls below the eaves, Horticulture Hall's west wall; bar spacing under 1 m and window counts; plants' kinds and exact places; the planters, benches and boulders in the fountain; the raised beds' exact layout; flower colors. The shade house, frames and crop rows in the nursery yard are placed from the 2025 aerial, but the 2022 LiDAR has no shade house there, so its 3 m height is assumed.
+- **Where photos of different years disagree**, the newest wins: the Demonstration Garden has timber beds (2025 aerial), not the round terracotta terrace of 2018, and the front has pale planters and grasses (2021 to 2023), not red pots.
+- **Left out:** the name over the doors, banners, statues and the pole sculpture on the footbridge, the parking lots, the 'L' and its station, and OSM way 163779335: a 270 m row of yellow brick garages with a white roof, along the railroad. Its east half faces the same walled yard, but its gate is labeled as a market and its west half goes with the Park District's shops, so nothing shows that it's part of the conservatory. The brick buildings with gables and round windows farther west are those shops, not the conservatory.
 
 ## Sources
 
@@ -40,4 +41,4 @@ Heights are above the ground at the building, from the 2022 Cook County LiDAR (I
 | osm.json | OpenStreetMap contributors, ODbL | Plan and grounds |
 | lidar.py, fetch_rasters.py, site_data.py | Scripts: the ISGS and Cook County services they read are named inside | Heights, ground, trees |
 
-In `private/`: Cook County's 2025 aerial, the LiDAR rasters, and Eric Allix Rogers's Flickr photos (used with permission; looked at for the front and the planting, not copied). A Commons photo named "Garfield Park Conservatory exterior" (2022) shows Indianapolis's conservatory and wasn't used. No Google, Street View or Nearmap image was used.
+In `private/`: Cook County's 2025 aerial, the LiDAR rasters, Eric Allix Rogers's Flickr photos (used with permission; looked at for the front and the planting, not copied), and the user's own photos of 2012 to 2024 (looked at only: roofs, walls, gardens, glass color). A Commons photo named "Garfield Park Conservatory exterior" (2022) shows Indianapolis's conservatory and wasn't used. No Google, Street View or Nearmap image was used.
