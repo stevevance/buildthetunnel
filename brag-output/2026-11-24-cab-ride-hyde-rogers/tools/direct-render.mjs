@@ -125,7 +125,7 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 720 });
 page.on("console", (m) => { const t = m.text(); if (t.startsWith("[direct]")) console.log(t.slice(9)); });
 page.on("pageerror", (e) => console.error("page error:", e.message));
-const overlays = (process.argv.includes("--blur") ? "&blur=" + arg("blur") : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft", "nolook", "nolight"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
+const overlays = (process.argv.includes("--blur") ? "&blur=" + arg("blur") : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft", "nolook", "nolight", "nowater"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
 await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load", timeout: 180000 });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 

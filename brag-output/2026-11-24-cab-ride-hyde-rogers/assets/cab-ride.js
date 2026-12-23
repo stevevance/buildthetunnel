@@ -1006,7 +1006,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   flatPolys(city.parks, 0.02, 0, grain(flatMat({ color: 0x7fa56a, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass"));
   // The water, 8 ft (2.44 m) below the street, with a wall down to it along every bank
   const RIVER_DOWN = 2.44;
-  flatPolys(city.water, -RIVER_DOWN, 0x5d8fc0, null, offRailway);
+  // opts.water (index.html, unless ?nowater): rippled water that mirrors the sky and takes shadows (assets/surfaces.js;
+  // Steven approved it 2026-12-22). It needs LOOK and LIGHT; without either the water is flat blue.
+  const waterMat = opts.water && LOOK && LIGHT ? LOOK.water({ color: 0x477085, sun: new THREE.Vector3(0.42, 0.78, 0.46).normalize(),
+    sky: { haze: HAZE.clone(), mid: new THREE.Color(SKY_MID), top: new THREE.Color(SKY_TOP) } }) : null;
+  flatPolys(city.water, -RIVER_DOWN, 0x5d8fc0, waterMat, offRailway);
   flatPolys(city.water, 0, 0, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, colorWrite: false, depthWrite: false,
     stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }), offRailway).renderOrder = -1;
   {
@@ -5207,6 +5211,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   };
 
   function drawScene(t, shot = -1) {
+    if (waterMat) waterMat.userData.time.value = t;
     const dist = distAt(t), air = shot >= 0, dark = air && !!SHOTS[shot].dark, river = air && !!SHOTS[shot].river;
     setPeople(t);
     if (BATTERY) {                                                // our pantograph folds down short of the wire's end (WIRE_END)
