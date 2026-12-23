@@ -1,5 +1,6 @@
 /*
- * Motion blur from a few pictures instead of many (index.html?blur=3, tools/direct-render.mjs --blur; off by default).
+ * Motion blur from a few pictures instead of many (the default since 2026-12-22; index.html?blur=old or
+ * tools/direct-render.mjs --blur old for the way before).
  *
  * The film's usual blur averages 8 or more pictures spread over the shutter, each a full drawing of the scene; fast things
  * show as separate copies. Here the shutter is cut into a few intervals. Each is drawn once, at its middle, with its depth.

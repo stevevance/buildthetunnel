@@ -4,7 +4,7 @@
  *
  *   node tools/direct-render.mjs [--size 720|1080|2k|4k] [--output file.mp4] [--start 0] [--end 157] [--bitrate 30]
  *                                [--web | --no-cards --no-minimap --no-captions]
- *                                [--hq | --draft | --blur [N]] [--workers N] [--parts N]
+ *                                [--hq | --draft | --blur N|old] [--workers N] [--parts N]
  *
  * Every frame of the film is a pure function of time (assets/cab-ride.js: render(t)), so this opens
  * index.html in Google Chrome (new headless mode, which draws on the GPU), steps t through the film a
@@ -27,8 +27,9 @@
  * --draft renders with 2 motion-blur samples a frame instead of 8 or more (index.html?draft): for checking timing, cards and
  * shots, not the look. Fast-moving things show as double images.
  *
- * --blur [N] makes the motion blur from N pictures a frame (3), each spread along the motion (index.html?blur,
- * assets/motion-blur.js), instead of 8 or more averaged: about twice as fast, and smoother.
+ * The motion blur is made from 3 pictures a frame, each spread along the motion (assets/motion-blur.js; the default since
+ * 2026-12-22): about twice as fast as averaging 8 or more, as before. --blur N takes N pictures; --blur old averages (--hq
+ * always does).
  *
  * --workers N renders the film in N parts at once, each in its own Chrome, and joins them. One Chrome keeps only one CPU
  * core busy (three.js's work per object, not the GPU, sets the pace), so this helps on a server with cores to spare. Each
@@ -62,6 +63,7 @@ const [frameW, frameH, defaultMbps] = SIZES[sizeArg];
 const startT = +arg("start", 0), endArg = arg("end", null), bitrate = +arg("bitrate", defaultMbps) * 1e6;
 const videoOnly = output.replace(/\.mp4$/, "") + ".video.mp4";
 if (["hq", "draft", "blur"].filter((k) => process.argv.includes("--" + k)).length > 1) { console.error("--hq, --draft and --blur don't go together"); process.exit(1); }
+if (process.argv.includes("--blur") && !/^([1-9]\d*|old)$/.test(arg("blur", ""))) { console.error("--blur takes a number of pictures, or old"); process.exit(1); }
 const count = (name, fallback) => { const v = arg(name, fallback); if (!/^[1-9]\d*$/.test(String(v))) { console.error(`--${name} must be a whole number, 1 or more`); process.exit(1); } return +v; };
 const workers = count("workers", 1), parts = Math.max(count("parts", workers), workers);
 const part = arg("part", null)?.split("/").map(Number) ?? null;    // (internal: [k, n], this process renders only part k of n, without sound)
@@ -123,8 +125,7 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 720 });
 page.on("console", (m) => { const t = m.text(); if (t.startsWith("[direct]")) console.log(t.slice(9)); });
 page.on("pageerror", (e) => console.error("page error:", e.message));
-const blurN = /^[1-9]\d*$/.test(arg("blur", "")) ? "=" + arg("blur") : "";
-const overlays = (process.argv.includes("--blur") ? "&blur" + blurN : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
+const overlays = (process.argv.includes("--blur") ? "&blur=" + arg("blur") : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
 await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load", timeout: 180000 });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 

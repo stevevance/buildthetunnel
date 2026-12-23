@@ -5,7 +5,7 @@
  *
  *   node tools/stills.mjs <out-dir> 12.5 150 186 ...
  *   node tools/stills.mjs <out-dir> p8@7          preview view 8 (see preview() in assets/cab-ride.js) of stop 7
- *   PARAMS="nocards&nominimap" node tools/stills.mjs ...   with index.html's options (web, nocards, nominimap, nocaptions, hq, draft, blur=3)
+ *   PARAMS="nocards&nominimap" node tools/stills.mjs ...   with index.html's options (web, nocards, nominimap, nocaptions, hq, draft, blur=old)
  *
  * Loading the film takes 35-40 s. To pay that once, keep it loaded in another terminal or a background task:
  *

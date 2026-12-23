@@ -1940,6 +1940,10 @@ A trial on the whole scene, outside the repo (2026-12-22; not in the film):
 | Also cut the big city meshes and the trees into 800 m blocks, so those out of view are skipped, and merge static meshes by material | about 25% less (10-30% by place), pictures the same to the eye |
 | 2 blur passes instead of 8 | about 60% less |
 
+- Since 2026-12-22 the motion blur is made from 3 pictures a frame, or more where the train is fastest, each spread along the
+  motion (`assets/motion-blur.js`), not 8 or more averaged: 1.2 min against 2.3 for the frames of 70-80 s at 720p on the M1.
+  Steven couldn't tell which looked better in motion. Known flaw: at 8x beside 31st St's trees, poles and tree edges step
+  when a frame is enlarged. `--blur old` (stills: `PARAMS=blur=old`) goes back; `--hq` and the river shot still average.
 - `direct-render.mjs --draft`: 2 motion-blur samples instead of 8 or more; 2.8 to 3.8 times as fast a frame at t = 44-47.
 - `direct-render.mjs --workers N` / `--parts N`: the film in parts, joined without re-encoding. Checked at 44-48 s: same frame
   count and sound as one render. Two workers on the 16 GB Mac were slower than one; not yet timed on a server.

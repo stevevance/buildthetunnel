@@ -165,9 +165,11 @@
       // towers instead of its mezzanine and station house (the mezzanine is the default since 2026-12-08)
       // ?noclouds: a clear sky, without assets/clouds.js's clouds
       // ?nobattery: the overhead line all the way and the four-car train, not the battery train (assets/cab-ride.js BATTERY)
-      // ?blur or ?blur=N: motion blur from N pictures a frame (3) instead of 8 or more (assets/motion-blur.js); ?draft: 2 plain ones
+      // Motion blur: from 3 pictures a frame, each spread along the motion (assets/motion-blur.js), the default since 2026-12-22;
+      // ?blur=N: from N; ?blur=old: 8 or more plain ones averaged, as before (hq always does this); ?draft: 2 plain ones
       const params = new URLSearchParams(location.search);
       const [W, H] = (params.get("size") || "3840x2160").split("x").map(Number);
+      const blur = params.has("draft") || params.has("hq") || params.get("blur") === "old" ? 0 : Math.max(1, Math.round(+params.get("blur")) || 3);
       const off = (k) => (params.has("no" + k) ? false : undefined);
       // ?hq (tools/direct-render.mjs --hq, PARAMS=hq for tools/stills.mjs): the sky's light, shadows from everything near the
       // camera and ambient occlusion (see HQ in assets/cab-ride.js); its three.js addons load only then
@@ -194,7 +196,7 @@
         city.buildings = city.buildings.filter((b) => { const xs = b.p.filter((_, i) => i % 2 === 0), zs = b.p.filter((_, i) => i % 2 === 1); const cx = (Math.min(...xs) + Math.max(...xs)) / 2, cz = (Math.min(...zs) + Math.max(...zs)) / 2; return !rings.some((r) => inRingD(cx, cz, r)); });
       }
       const ride = createCabRide(THREE, city, document.getElementById("cab"), W, H, { img, geo }, logos, captions, USE_HUMANS ? humans : null, artwork,
-        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), draft: params.has("draft"), blur: params.has("blur") ? Math.max(1, Math.round(+params.get("blur")) || 3) : 0, hq });
+        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), mezz: !params.has("nomezz"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), draft: params.has("draft"), blur, hq });
       for (const { slug, m } of devmapMods) {
         const build = Object.keys(m).find((k) => k.startsWith("build"));
         if (!build) { devmapFailed.push(`${slug}: no build* export`); continue; }

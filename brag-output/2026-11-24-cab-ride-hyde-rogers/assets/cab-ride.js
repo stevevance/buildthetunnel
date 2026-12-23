@@ -5084,7 +5084,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
      getViewPosition() in the GTAO and denoise shaders with one that decodes the log depth (depth = log2(1 + distance) /
      log2(far + 1), from three's logdepthbuf chunks) into a distance along the pixel's ray. Both read only that function
      and the depth's order, which the log depth keeps. */
-  // opts.blur (index.html?blur=3): motion blur from that many pictures a frame, or more where the train is fastest, each
+  // opts.blur (index.html passes 3 unless ?blur=old, ?draft or ?hq): motion blur from that many pictures a frame, or more where the train is fastest, each
   // spread over its share of the shutter (assets/motion-blur.js), instead of SUBFRAMES of them averaged. Not in hq.
   const BLUR_MOVE = 0.7;                                           // film metres the train may go in one picture's share
   const blur = opts.blur && !HQ ? createMotionBlur({ THREE, renderer, scene, camera, movers: [train, oncoming, meetTrain, southbound, brownTrain, metra, ...OTHERS.map((m) => m.train)] }) : null;
