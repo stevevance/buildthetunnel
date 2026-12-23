@@ -131,9 +131,9 @@ function bays(THREE, wall, joint, gloss) {
       // the glass: sky in the upper lights, the darker room below, a blind part of the way down
       const [tone, blindL, blindR] = [r(), r(), r()];
       const sky = g.createLinearGradient(0, Y, 0, Y + H), d = Math.round(tone * 16);
-      sky.addColorStop(0, `rgb(${84 + d},${95 + d},${106 + d})`); sky.addColorStop(0.6, `rgb(${58 + d},${66 + d},${75 + d})`); sky.addColorStop(1, `rgb(${40 + d},${45 + d},${52 + d})`);
+      sky.addColorStop(0, `rgb(${112 + d},${117 + d},${120 + d})`); sky.addColorStop(0.6, `rgb(${88 + d},${91 + d},${93 + d})`); sky.addColorStop(1, `rgb(${70 + d},${72 + d},${74 + d})`);
       g.fillStyle = sky; g.fillRect(X, Y, W, H);
-      const blind = (bx, v) => { if (v < 0.45) return; const h = v > 0.8 ? 96 : v > 0.62 ? 60 : 30; g.fillStyle = `rgba(${150 + d},${148 + d},${140 + d},0.62)`; g.fillRect(bx, Y + 6, W / 2 - 6, h - 6); };
+      const blind = (bx, v) => { if (v < 0.45) return; const h = v > 0.8 ? 96 : v > 0.62 ? 60 : 30; g.fillStyle = `rgba(${186 + d},${180 + d},${166 + d},0.62)`; g.fillRect(bx, Y + 6, W / 2 - 6, h - 6); };
       blind(X + 4, blindL); blind(X + W / 2 + 2, blindR);
       // the shadow the wall throws on the glass, then the frames
       g.fillStyle = "rgba(14,16,20,0.5)"; g.fillRect(X, Y, W, 8); g.fillRect(X, Y, 5, H);
@@ -168,19 +168,19 @@ export function buildPresidentialTowers({ THREE, origin = PRESIDENTIAL_TOWERS_CE
   const tint = (a, f) => a.map((x) => x * f), mix = (a, b, t) => a.map((x, i) => x + (b[i] - x) * t);
 
   /* ---- colours ---- */
-  const BODYC = tan ? "#b7a38a" : "#dcdad3";
+  const BODYC = tan ? "#b7a38a" : "#f3e8d4";   // today: a warm off-white, beige in the sun
   const C = {
-    body: col(BODYC), crown: col(tan ? "#b9a58c" : "#54575a"), base: col(tan ? "#b09b81" : "#55585b"), garage: col(tan ? "#b39f86" : "#5e6164"),
-    lobby: col(tan ? "#b7a38a" : "#dcdcd9"), show: col(tan ? "#a8947b" : "#2b2d30"), soffit: col(tan ? "#c9b193" : "#8d8b87"),
+    body: col(BODYC), crown: col(tan ? "#b9a58c" : "#625e59"), foot: col(tan ? "#b09b81" : "#a39b8f"), base: col(tan ? "#b09b81" : "#6b6761"), garage: col(tan ? "#b39f86" : "#5e6164"),
+    lobby: col(tan ? "#b7a38a" : "#ece2d0"), show: col(tan ? "#a8947b" : "#2b2d30"), soffit: col(tan ? "#c9b193" : "#8d8b87"),
     roof: col("#a7a49c"), podium: col("#b3aea3"), deck: col("#6f7883"), stripe: col("#c9c4a0"), dark: col("#24262a"), glass: col("#5d6974"), shop: col("#6b7780"),
     green: col("#7d7c47"), lawn: col("#74895a"), metal: col("#9da1a3"), walk: col("#c3bfb6"), pave: col("#b9b2a5"), asphalt: col("#77787a"), soil: col("#5b4a38"), ivy: col("#5f7048"), white: col("#e8e8e4"),
   };
 
   /* ---- materials: one per look; shades within a look are vertex colours ---- */
   const std = (o) => new THREE.MeshStandardMaterial({ color: "#ffffff", vertexColors: true, roughness: 0.85, metalness: 0, ...o });
-  const wallMap = bays(THREE, BODYC, tan ? "#8d7b66" : "#aeaca6", false), wallGloss = bays(THREE, "", "", true);
+  const wallMap = bays(THREE, BODYC, tan ? "#8d7b66" : "#c9b698", false), wallGloss = bays(THREE, "", "", true);
   const MAT = {
-    facade: std({ map: wallMap, roughnessMap: wallGloss, roughness: wallGloss ? 1 : 0.85, color: wallMap ? "#ffffff" : BODYC }),
+    facade: std({ map: wallMap, roughnessMap: wallGloss, roughness: wallGloss ? 1 : 0.85, color: wallMap ? "#ffffff" : BODYC, ...(tan || !wallMap ? {} : { emissive: "#4a443b", emissiveMap: wallMap }) }),   // the glow stands in for light off the pale walls
     panel: std({ map: precast(THREE), roughness: 0.9 }),
     glass: std({ map: light(THREE), roughness: 0.5, metalness: 0.1 }),
     skylight: std({ map: bars(THREE), roughness: 0.5, metalness: 0.1 }),
@@ -283,7 +283,7 @@ export function buildPresidentialTowers({ THREE, origin = PRESIDENTIAL_TOWERS_CE
       }
       // the base: shops and a taller second floor; the crown: louvres to the machine rooms
       const w = n === 2 ? 7.6 : 9;
-      wall(a, b, 0, BODY, "panel", C.base, [...row(L, n, w, 0.8, 9.6, { n: 3, c: C.shop }), ...row(L, n, w - 1, 18.6, 26, { n: 2 })]);
+      wall(a, b, 0, BODY, "panel", C.foot, [...row(L, n, w, 0.8, 9.6, { n: 3, c: C.shop }), ...row(L, n, w - 1, 18.6, 26, { n: 2 })]);
       const vents = i === 2 ? [{ s0: 2.6, s1: 11, h0: 436.4, h1: 442.6, kind: "dark" }] : i === 6 ? [{ s0: L / 2 - 7, s1: L / 2 + 7, h0: 436.4, h1: 442.6, kind: "dark" }] : i === 4 ? [{ s0: L - 22, s1: L - 19, h0: 436.4, h1: 443, kind: "dark" }, { s0: L - 17, s1: L - 14, h0: 436.4, h1: 443, kind: "dark" }] : [];
       wall(a, b, CROWN, PARAPET, "panel", C.crown, vents);
     });

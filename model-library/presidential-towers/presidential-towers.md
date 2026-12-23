@@ -8,7 +8,7 @@ Two full blocks: Madison, Desplaines, Monroe, Jefferson (towers 605 and 625, gar
 
 ## Two finishes
 
-The towers were built in tan-brown precast concrete. They were painted light gray with a charcoal crown and base, starting in late 2021 (Chicago YIMBY, November 2021) and finished by January 2025 at the latest (photos). `finish: "today"` is the default; `finish: "tan"` is the original.
+The towers were built in tan-brown precast concrete. They were painted a warm off-white with charcoal crowns and garages and a warm gray foot (colors checked against street-level imagery, look-only, December 23, 2026, and leaned toward beige), starting in late 2021 (Chicago YIMBY, November 2021) and finished by January 2025 at the latest (photos). `finish: "today"` is the default; `finish: "tan"` is the original.
 
 ## Measured
 
