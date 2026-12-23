@@ -916,11 +916,20 @@ export function buildHub32Kedzie({ THREE, origin = FILM_ORIGIN, only = null } = 
     for (let s = 0; s < l - 0.05; s += on + off) { const e = Math.min(l, s + on), c = (t, k) => [a[0] + dx * t - dy * k * w / 2, PT, -(a[1] + dy * t + dx * k * w / 2)]; quad(P(m), c(s, -1), c(e, -1), c(e, 1), c(s, 1), [0, 1, 0]); }
   };
   const kx = (x, y) => [x - (y + 60) * 0.018, y];                                    // Kedzie's markings lean with the street
-  for (const x of [3.65, 5.4, 11.3, 12.85]) stripe("paint", kx(x, -75.5), kx(x, -45), 0.12, [1.1, 2.4]);
-  stripe("paint", [5.25, -42], [4.95, -13.5], 0.12); stripe("paint", [10.95, -44], [10.6, -13.5], 0.12, [1.1, 2.4]);
+  // Kedzie has one travel lane each way, with a bike lane and a strip along the curb on each side. The street's bike lane
+  // lines are dashed here; they're drawn solid, with bike symbols, because five rows of dashes read as six lanes.
+  for (const x of [3.65, 5.4, 11.3, 12.85]) stripe("paint", kx(x, -75.5), kx(x, -45), 0.12);
+  stripe("paint", kx(5.4, -45), [5.25, -42], 0.12); stripe("paint", [5.25, -42], [4.95, -13.5], 0.12); stripe("paint", kx(11.3, -45), [10.6, -13.5], 0.12);
+  const bikeMark = (x, y, up) => {                                                   // a bike and an arrow, up = 1 northbound, -1 southbound
+    const q = (a, b) => [x + a * up, y + b * up], line = (a, b, w = 0.07) => stripe("paint", q(...a), q(...b), w);
+    for (const cx of [-0.3, 0.3]) for (let i = 0; i < 10; i++) { const w = (k) => [cx + Math.cos(k * Math.PI / 5) * 0.2, Math.sin(k * Math.PI / 5) * 0.4]; line(w(i), w(i + 1)); }
+    for (const [a, b] of [[[-0.3, 0], [-0.14, 0.75]], [[-0.14, 0.75], [0.2, 0.75]], [[0.2, 0.9], [0.3, 0]], [[-0.14, 0.75], [0, 0]], [[0, 0], [0.2, 0.75]], [[-0.3, 0], [0, 0]]]) line(a, b);
+    line([0, 1.7], [0, 2.9], 0.12); line([-0.3, 2.45], [0, 2.95], 0.12); line([0.3, 2.45], [0, 2.95], 0.12);
+  };
+  for (const y of [-71, -51]) { bikeMark(kx(4.52, y)[0], y, -1); bikeMark(kx(12.07, y)[0], y, 1); }
   stripe("greenLane", [4.45, -34], [4.15, -17], 1.15);
   for (const o of [-0.12, 0.12]) { stripe("paintYellow", kx(8.35 + o, -75.5), [7.75 + o, -14], 0.1); stripe("paintYellow", [6.75 + o, 17], [6.5 + o, 32], 0.1); }
-  stripe("greenLane", [3.55, 16.6], [3.3, 32], 1.2); stripe("greenLane", [2.95, 14.4], [6.5, 14.4], 3); stripe("paint", [4.45, 16.6], [4.2, 32], 0.12); stripe("paint", [9.9, 16], [9.65, 32], 0.12, [1.1, 2.4]);
+  stripe("greenLane", [3.55, 16.6], [3.3, 32], 1.2); stripe("greenLane", [2.95, 14.4], [6.5, 14.4], 3); stripe("paint", [4.45, 16.6], [4.2, 32], 0.12); stripe("paint", [9.9, 16], [9.65, 32], 0.12);
   stripe("paint", [7.95, -13.7], [12.5, -13.95], 0.5); stripe("paint", [2.95, 12.6], [6.5, 12.35], 0.4);
   // crosswalks: ladder bars across Maypole Ave (both sides) and Kedzie Ave, as in the aerial; two lines at Lake St
   for (let y = -78.4; y > -86.8; y -= 1.22) stripe("paint", [-1.1, y], [0.9, y], 0.6);
