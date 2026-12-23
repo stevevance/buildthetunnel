@@ -1,0 +1,1177 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-23T07:24:15Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 258020713,
+  "lat": 41.8844246,
+  "lon": -87.6441836,
+  "tags": {
+    "highway": "traffic_signals"
+  }
+},
+{
+  "type": "node",
+  "id": 7520846970,
+  "lat": 41.8842536,
+  "lon": -87.6441782,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7520846971,
+  "lat": 41.8845030,
+  "lon": -87.6443417,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 7520846972,
+  "lat": 41.8844220,
+  "lon": -87.6443413,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7520846973,
+  "lat": 41.8843498,
+  "lon": -87.6443410,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 7520846979,
+  "lat": 41.8844254,
+  "lon": -87.6440817,
+  "tags": {
+    "crossing": "traffic_signals",
+    "highway": "crossing",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "node",
+  "id": 9309566054,
+  "lat": 41.8843386,
+  "lon": -87.6434659,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9309566064,
+  "lat": 41.8845298,
+  "lon": -87.6433494,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 9309566065,
+  "lat": 41.8845298,
+  "lon": -87.6434714,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "node",
+  "id": 10237537603,
+  "lat": 41.8844926,
+  "lon": -87.6444827,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 10237537605,
+  "lat": 41.8843585,
+  "lon": -87.6444800,
+  "tags": {
+    "natural": "tree"
+  }
+},
+{
+  "type": "node",
+  "id": 12481069482,
+  "lat": 41.8845298,
+  "lon": -87.6436242,
+  "tags": {
+    "highway": "crossing"
+  }
+},
+{
+  "type": "way",
+  "id": 145846249,
+  "bounds": {
+    "minlat": 41.8844246,
+    "minlon": -87.6441836,
+    "maxlat": 41.8844401,
+    "maxlon": -87.6427529
+  },
+  "geometry": [
+    { "lat": 41.8844384, "lon": -87.6427529 },
+    { "lat": 41.8844401, "lon": -87.6428785 },
+    { "lat": 41.8844323, "lon": -87.6433585 },
+    { "lat": 41.8844294, "lon": -87.6434685 },
+    { "lat": 41.8844284, "lon": -87.6436223 },
+    { "lat": 41.8844254, "lon": -87.6440817 },
+    { "lat": 41.8844246, "lon": -87.6441836 }
+  ],
+  "tags": {
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "old_ref": "US 20 Business",
+    "oneway": "yes",
+    "source:hgv": "https://gis-idot.opendata.arcgis.com/datasets/IDOT::designated-truck-routes-state-jurisdiction-truck-route/explore?location=40.542466%2C-88.991188%2C14.60;https://www.gettingaroundillinois.com/MapViewer/?config=DTRconfig.json",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 204718505,
+  "bounds": {
+    "minlat": 41.8835048,
+    "minlon": -87.6434353,
+    "maxlat": 41.8839895,
+    "maxlon": -87.6429508
+  },
+  "geometry": [
+    { "lat": 41.8839838, "lon": -87.6434353 },
+    { "lat": 41.8839895, "lon": -87.6429613 },
+    { "lat": 41.8839509, "lon": -87.6429604 },
+    { "lat": 41.8839157, "lon": -87.6429597 },
+    { "lat": 41.8839058, "lon": -87.6429595 },
+    { "lat": 41.8838539, "lon": -87.6429582 },
+    { "lat": 41.8838235, "lon": -87.6429568 },
+    { "lat": 41.8835614, "lon": -87.6429518 },
+    { "lat": 41.8835105, "lon": -87.6429508 },
+    { "lat": 41.8835048, "lon": -87.6434248 },
+    { "lat": 41.8839838, "lon": -87.6434353 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "116-118",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "North Jefferson Street",
+    "building": "hotel",
+    "building:levels": "23",
+    "parking": "surface",
+    "polling_station": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 204718820,
+  "bounds": {
+    "minlat": 41.8831890,
+    "minlon": -87.6434800,
+    "maxlat": 41.8848102,
+    "maxlon": -87.6434347
+  },
+  "geometry": [
+    { "lat": 41.8848102, "lon": -87.6434800 },
+    { "lat": 41.8845818, "lon": -87.6434730 },
+    { "lat": 41.8845298, "lon": -87.6434714 },
+    { "lat": 41.8844294, "lon": -87.6434685 },
+    { "lat": 41.8843386, "lon": -87.6434659 },
+    { "lat": 41.8841171, "lon": -87.6434605 },
+    { "lat": 41.8839924, "lon": -87.6434556 },
+    { "lat": 41.8839043, "lon": -87.6434539 },
+    { "lat": 41.8832754, "lon": -87.6434351 },
+    { "lat": 41.8832503, "lon": -87.6434347 },
+    { "lat": 41.8831890, "lon": -87.6434348 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 210268946,
+  "bounds": {
+    "minlat": 41.8840273,
+    "minlon": -87.6440494,
+    "maxlat": 41.8841112,
+    "maxlon": -87.6437491
+  },
+  "geometry": [
+    { "lat": 41.8841112, "lon": -87.6437512 },
+    { "lat": 41.8840315, "lon": -87.6437491 },
+    { "lat": 41.8840273, "lon": -87.6440474 },
+    { "lat": 41.8840407, "lon": -87.6440477 },
+    { "lat": 41.8840676, "lon": -87.6440484 },
+    { "lat": 41.8841070, "lon": -87.6440494 },
+    { "lat": 41.8841112, "lon": -87.6437512 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "127",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "North Desplaines Street",
+    "addr:street:name": "Desplaines",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "power_substation",
+    "building:levels": "1",
+    "building:material": "brick",
+    "source": "http://www.chicagorailfan.com/ctasscta.html"
+  }
+},
+{
+  "type": "way",
+  "id": 210269859,
+  "bounds": {
+    "minlat": 41.8838980,
+    "minlon": -87.6440469,
+    "maxlat": 41.8840217,
+    "maxlon": -87.6436671
+  },
+  "geometry": [
+    { "lat": 41.8839020, "lon": -87.6436671 },
+    { "lat": 41.8838980, "lon": -87.6440438 },
+    { "lat": 41.8839383, "lon": -87.6440448 },
+    { "lat": 41.8840181, "lon": -87.6440469 },
+    { "lat": 41.8840215, "lon": -87.6436895 },
+    { "lat": 41.8840217, "lon": -87.6436700 },
+    { "lat": 41.8839020, "lon": -87.6436671 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "125",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "North Desplaines Street",
+    "addr:street:name": "Desplaines",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "industrial",
+    "building:levels": "2",
+    "building:material": "brick",
+    "chicago:building_id": "354798",
+    "description": "Old Heymarket CTA Substation https://www.ctarealestate.com/pdf/hotsheets/land/125_n_desplaines.pdf",
+    "old_name": "CTA Haymarket Substation"
+  }
+},
+{
+  "type": "way",
+  "id": 210269887,
+  "bounds": {
+    "minlat": 41.8840023,
+    "minlon": -87.6434291,
+    "maxlat": 41.8841234,
+    "maxlon": -87.6428775
+  },
+  "geometry": [
+    { "lat": 41.8841197, "lon": -87.6428781 },
+    { "lat": 41.8840058, "lon": -87.6428775 },
+    { "lat": 41.8840023, "lon": -87.6434284 },
+    { "lat": 41.8841107, "lon": -87.6434291 },
+    { "lat": 41.8841102, "lon": -87.6433520 },
+    { "lat": 41.8841124, "lon": -87.6430306 },
+    { "lat": 41.8841234, "lon": -87.6430305 },
+    { "lat": 41.8841215, "lon": -87.6429405 },
+    { "lat": 41.8841197, "lon": -87.6428781 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "130",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "North Jefferson Street",
+    "addr:street:name": "Jefferson",
+    "addr:street:prefix": "North",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "4",
+    "chicago:building_id": "815553"
+  }
+},
+{
+  "type": "way",
+  "id": 210270512,
+  "bounds": {
+    "minlat": 41.8841102,
+    "minlon": -87.6434323,
+    "maxlat": 41.8843202,
+    "maxlon": -87.6433520
+  },
+  "geometry": [
+    { "lat": 41.8841107, "lon": -87.6434291 },
+    { "lat": 41.8843193, "lon": -87.6434323 },
+    { "lat": 41.8843202, "lon": -87.6433534 },
+    { "lat": 41.8841102, "lon": -87.6433520 },
+    { "lat": 41.8841107, "lon": -87.6434291 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "615",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "4",
+    "chicago:building_id": "354567"
+  }
+},
+{
+  "type": "way",
+  "id": 210270515,
+  "bounds": {
+    "minlat": 41.8841143,
+    "minlon": -87.6435966,
+    "maxlat": 41.8843246,
+    "maxlon": -87.6434987
+  },
+  "geometry": [
+    { "lat": 41.8843239, "lon": -87.6435966 },
+    { "lat": 41.8843246, "lon": -87.6435064 },
+    { "lat": 41.8841169, "lon": -87.6434987 },
+    { "lat": 41.8841156, "lon": -87.6435168 },
+    { "lat": 41.8841143, "lon": -87.6435879 },
+    { "lat": 41.8843239, "lon": -87.6435966 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "619",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "354573"
+  }
+},
+{
+  "type": "way",
+  "id": 210270516,
+  "bounds": {
+    "minlat": 41.8841126,
+    "minlon": -87.6436688,
+    "maxlat": 41.8843239,
+    "maxlon": -87.6435879
+  },
+  "geometry": [
+    { "lat": 41.8843239, "lon": -87.6435966 },
+    { "lat": 41.8841143, "lon": -87.6435879 },
+    { "lat": 41.8841126, "lon": -87.6436596 },
+    { "lat": 41.8843235, "lon": -87.6436688 },
+    { "lat": 41.8843239, "lon": -87.6435966 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "621",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "4",
+    "chicago:building_id": "815554"
+  }
+},
+{
+  "type": "way",
+  "id": 210270517,
+  "bounds": {
+    "minlat": 41.8845394,
+    "minlon": -87.6437957,
+    "maxlat": 41.8847581,
+    "maxlon": -87.6435107
+  },
+  "geometry": [
+    { "lat": 41.8847551, "lon": -87.6437957 },
+    { "lat": 41.8847559, "lon": -87.6437236 },
+    { "lat": 41.8847581, "lon": -87.6435150 },
+    { "lat": 41.8845434, "lon": -87.6435107 },
+    { "lat": 41.8845417, "lon": -87.6436244 },
+    { "lat": 41.8845403, "lon": -87.6437213 },
+    { "lat": 41.8845399, "lon": -87.6437535 },
+    { "lat": 41.8845394, "lon": -87.6437894 },
+    { "lat": 41.8847551, "lon": -87.6437957 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "622",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "office",
+    "building:levels": "1",
+    "chicago:building_id": "814444"
+  }
+},
+{
+  "type": "way",
+  "id": 210270518,
+  "bounds": {
+    "minlat": 41.8845361,
+    "minlon": -87.6440289,
+    "maxlat": 41.8847838,
+    "maxlon": -87.6437894
+  },
+  "geometry": [
+    { "lat": 41.8847551, "lon": -87.6437957 },
+    { "lat": 41.8845394, "lon": -87.6437894 },
+    { "lat": 41.8845361, "lon": -87.6439909 },
+    { "lat": 41.8846853, "lon": -87.6439953 },
+    { "lat": 41.8846848, "lon": -87.6440273 },
+    { "lat": 41.8847391, "lon": -87.6440289 },
+    { "lat": 41.8847397, "lon": -87.6439931 },
+    { "lat": 41.8847519, "lon": -87.6439934 },
+    { "lat": 41.8847806, "lon": -87.6439943 },
+    { "lat": 41.8847838, "lon": -87.6437965 },
+    { "lat": 41.8847551, "lon": -87.6437957 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "624-626",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "apartments",
+    "building:levels": "6",
+    "building:material": "brick",
+    "chicago:building_id": "814442"
+  }
+},
+{
+  "type": "way",
+  "id": 210270709,
+  "bounds": {
+    "minlat": 41.8838031,
+    "minlon": -87.6450740,
+    "maxlat": 41.8842289,
+    "maxlon": -87.6443455
+  },
+  "geometry": [
+    { "lat": 41.8838107, "lon": -87.6443455 },
+    { "lat": 41.8838031, "lon": -87.6450660 },
+    { "lat": 41.8838372, "lon": -87.6450667 },
+    { "lat": 41.8842213, "lon": -87.6450740 },
+    { "lat": 41.8842219, "lon": -87.6450176 },
+    { "lat": 41.8842242, "lon": -87.6447961 },
+    { "lat": 41.8842267, "lon": -87.6445658 },
+    { "lat": 41.8842289, "lon": -87.6443535 },
+    { "lat": 41.8840416, "lon": -87.6443499 },
+    { "lat": 41.8838107, "lon": -87.6443455 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "659",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "apartments",
+    "building:flats": "237",
+    "building:levels": "3",
+    "building:material": "concrete",
+    "chicago:building_id": "886020",
+    "name": "R+D659",
+    "roof:material": "grass",
+    "start_date": "2009"
+  }
+},
+{
+  "type": "way",
+  "id": 234055046,
+  "bounds": {
+    "minlat": 41.8832817,
+    "minlon": -87.6440455,
+    "maxlat": 41.8839031,
+    "maxlon": -87.6434768
+  },
+  "geometry": [
+    { "lat": 41.8838980, "lon": -87.6440438 },
+    { "lat": 41.8837068, "lon": -87.6440455 },
+    { "lat": 41.8832817, "lon": -87.6440292 },
+    { "lat": 41.8832821, "lon": -87.6439999 },
+    { "lat": 41.8832861, "lon": -87.6437247 },
+    { "lat": 41.8832906, "lon": -87.6434768 },
+    { "lat": 41.8835108, "lon": -87.6434792 },
+    { "lat": 41.8835118, "lon": -87.6435545 },
+    { "lat": 41.8839031, "lon": -87.6435632 },
+    { "lat": 41.8839020, "lon": -87.6436671 },
+    { "lat": 41.8838980, "lon": -87.6440438 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "123",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "North Desplaines Street",
+    "building": "apartments",
+    "building:flats": "223",
+    "building:levels": "2",
+    "building:material": "wood",
+    "name": "Catalyst",
+    "start_date": "2014"
+  }
+},
+{
+  "type": "way",
+  "id": 315088588,
+  "bounds": {
+    "minlat": 41.8831867,
+    "minlon": -87.6441836,
+    "maxlat": 41.8844246,
+    "maxlon": -87.6441445
+  },
+  "geometry": [
+    { "lat": 41.8844246, "lon": -87.6441836 },
+    { "lat": 41.8842536, "lon": -87.6441782 },
+    { "lat": 41.8840646, "lon": -87.6441722 },
+    { "lat": 41.8837570, "lon": -87.6441625 },
+    { "lat": 41.8833885, "lon": -87.6441509 },
+    { "lat": 41.8832726, "lon": -87.6441472 },
+    { "lat": 41.8831867, "lon": -87.6441445 }
+  ],
+  "tags": {
+    "cycleway:right": "separate",
+    "highway": "secondary",
+    "lanes": "2",
+    "name": "North Desplaines Street",
+    "name:etymology:wikidata": "Q445479",
+    "name:etymology:wikipedia": "en:Plaine",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 433780223,
+  "bounds": {
+    "minlat": 41.8844246,
+    "minlon": -87.6442068,
+    "maxlat": 41.8849150,
+    "maxlon": -87.6441836
+  },
+  "geometry": [
+    { "lat": 41.8849150, "lon": -87.6442068 },
+    { "lat": 41.8848044, "lon": -87.6442016 },
+    { "lat": 41.8846110, "lon": -87.6441924 },
+    { "lat": 41.8844246, "lon": -87.6441836 }
+  ],
+  "tags": {
+    "cycleway:right": "shared_lane",
+    "highway": "secondary",
+    "lanes": "3",
+    "name": "North Desplaines Street",
+    "name:etymology:wikidata": "Q445479",
+    "name:etymology:wikipedia": "en:Plaine",
+    "oneway": "yes",
+    "sidewalk:both": "separate",
+    "surface": "asphalt",
+    "turn:lanes": "||right"
+  }
+},
+{
+  "type": "way",
+  "id": 438733284,
+  "bounds": {
+    "minlat": 41.8843088,
+    "minlon": -87.6452410,
+    "maxlat": 41.8844246,
+    "maxlon": -87.6441836
+  },
+  "geometry": [
+    { "lat": 41.8844246, "lon": -87.6441836 },
+    { "lat": 41.8843498, "lon": -87.6443410 },
+    { "lat": 41.8843163, "lon": -87.6444174 },
+    { "lat": 41.8843088, "lon": -87.6451207 },
+    { "lat": 41.8844066, "lon": -87.6452410 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lane_markings": "no",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 438733288,
+  "bounds": {
+    "minlat": 41.8844066,
+    "minlon": -87.6452410,
+    "maxlat": 41.8845386,
+    "maxlon": -87.6441836
+  },
+  "geometry": [
+    { "lat": 41.8844246, "lon": -87.6441836 },
+    { "lat": 41.8845030, "lon": -87.6443417 },
+    { "lat": 41.8845386, "lon": -87.6444177 },
+    { "lat": 41.8845294, "lon": -87.6451451 },
+    { "lat": 41.8844066, "lon": -87.6452410 }
+  ],
+  "tags": {
+    "highway": "residential",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "oneway": "yes",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 591854355,
+  "bounds": {
+    "minlat": 41.8841102,
+    "minlon": -87.6433534,
+    "maxlat": 41.8843246,
+    "maxlon": -87.6430305
+  },
+  "geometry": [
+    { "lat": 41.8843202, "lon": -87.6433534 },
+    { "lat": 41.8843208, "lon": -87.6433109 },
+    { "lat": 41.8843222, "lon": -87.6432083 },
+    { "lat": 41.8843246, "lon": -87.6430356 },
+    { "lat": 41.8841234, "lon": -87.6430305 },
+    { "lat": 41.8841124, "lon": -87.6430306 },
+    { "lat": 41.8841102, "lon": -87.6433520 },
+    { "lat": 41.8843202, "lon": -87.6433534 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "609",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "building": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 628761687,
+  "bounds": {
+    "minlat": 41.8844066,
+    "minlon": -87.6453321,
+    "maxlat": 41.8844246,
+    "maxlon": -87.6441836
+  },
+  "geometry": [
+    { "lat": 41.8844246, "lon": -87.6441836 },
+    { "lat": 41.8844220, "lon": -87.6443413 },
+    { "lat": 41.8844066, "lon": -87.6452410 },
+    { "lat": 41.8844077, "lon": -87.6453321 }
+  ],
+  "tags": {
+    "hgv": "designated",
+    "highway": "secondary",
+    "lanes": "3",
+    "lit": "yes",
+    "loc_ref": "150 N",
+    "name": "West Randolph Street",
+    "name:etymology:wikidata": "Q486499",
+    "old_ref": "US 20 Business",
+    "oneway": "yes",
+    "source:hgv": "https://gis-idot.opendata.arcgis.com/datasets/IDOT::designated-truck-routes-state-jurisdiction-truck-route/explore?location=40.542466%2C-88.991188%2C14.60;https://www.gettingaroundillinois.com/MapViewer/?config=DTRconfig.json",
+    "surface": "asphalt",
+    "wikidata": "Q7291867",
+    "wikipedia": "en:Randolph Street"
+  }
+},
+{
+  "type": "way",
+  "id": 803449611,
+  "bounds": {
+    "minlat": 41.8842331,
+    "minlon": -87.6450743,
+    "maxlat": 41.8842466,
+    "maxlon": -87.6443038
+  },
+  "geometry": [
+    { "lat": 41.8842331, "lon": -87.6450743 },
+    { "lat": 41.8842460, "lon": -87.6443396 },
+    { "lat": 41.8842466, "lon": -87.6443038 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 804077687,
+  "bounds": {
+    "minlat": 41.8842644,
+    "minlon": -87.6443422,
+    "maxlat": 41.8845984,
+    "maxlon": -87.6443405
+  },
+  "geometry": [
+    { "lat": 41.8845984, "lon": -87.6443422 },
+    { "lat": 41.8845030, "lon": -87.6443417 },
+    { "lat": 41.8844220, "lon": -87.6443413 },
+    { "lat": 41.8843498, "lon": -87.6443410 },
+    { "lat": 41.8842644, "lon": -87.6443405 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "yes",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 804077689,
+  "bounds": {
+    "minlat": 41.8843603,
+    "minlon": -87.6440862,
+    "maxlat": 41.8845007,
+    "maxlon": -87.6440778
+  },
+  "geometry": [
+    { "lat": 41.8845007, "lon": -87.6440862 },
+    { "lat": 41.8844254, "lon": -87.6440817 },
+    { "lat": 41.8843671, "lon": -87.6440782 },
+    { "lat": 41.8843603, "lon": -87.6440778 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:island": "no",
+    "crossing:markings": "zebra",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt",
+    "tactile_paving": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 930486777,
+  "bounds": {
+    "minlat": 41.8844323,
+    "minlon": -87.6433585,
+    "maxlat": 41.8846072,
+    "maxlon": -87.6433494
+  },
+  "geometry": [
+    { "lat": 41.8844323, "lon": -87.6433585 },
+    { "lat": 41.8845298, "lon": -87.6433494 },
+    { "lat": 41.8845823, "lon": -87.6433508 },
+    { "lat": 41.8846072, "lon": -87.6433515 }
+  ],
+  "tags": {
+    "highway": "service"
+  }
+},
+{
+  "type": "way",
+  "id": 973203490,
+  "bounds": {
+    "minlat": 41.8832572,
+    "minlon": -87.6440778,
+    "maxlat": 41.8843603,
+    "maxlon": -87.6440388
+  },
+  "geometry": [
+    { "lat": 41.8843603, "lon": -87.6440778 },
+    { "lat": 41.8843330, "lon": -87.6440772 },
+    { "lat": 41.8842584, "lon": -87.6440754 },
+    { "lat": 41.8840671, "lon": -87.6440684 },
+    { "lat": 41.8832740, "lon": -87.6440394 },
+    { "lat": 41.8832572, "lon": -87.6440388 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "smoothness": "good",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1008979771,
+  "bounds": {
+    "minlat": 41.8843330,
+    "minlon": -87.6440772,
+    "maxlat": 41.8843448,
+    "maxlon": -87.6428312
+  },
+  "geometry": [
+    { "lat": 41.8843330, "lon": -87.6440772 },
+    { "lat": 41.8843386, "lon": -87.6434659 },
+    { "lat": 41.8843444, "lon": -87.6428726 },
+    { "lat": 41.8843448, "lon": -87.6428312 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1008979791,
+  "bounds": {
+    "minlat": 41.8845298,
+    "minlon": -87.6440878,
+    "maxlat": 41.8845369,
+    "maxlon": -87.6428330
+  },
+  "geometry": [
+    { "lat": 41.8845369, "lon": -87.6428330 },
+    { "lat": 41.8845363, "lon": -87.6428774 },
+    { "lat": 41.8845298, "lon": -87.6433494 },
+    { "lat": 41.8845298, "lon": -87.6434714 },
+    { "lat": 41.8845298, "lon": -87.6436242 },
+    { "lat": 41.8845301, "lon": -87.6440878 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1063412032,
+  "bounds": {
+    "minlat": 41.8845007,
+    "minlon": -87.6441226,
+    "maxlat": 41.8856428,
+    "maxlon": -87.6440862
+  },
+  "geometry": [
+    { "lat": 41.8856428, "lon": -87.6441226 },
+    { "lat": 41.8856319, "lon": -87.6441224 },
+    { "lat": 41.8851989, "lon": -87.6441125 },
+    { "lat": 41.8848048, "lon": -87.6441035 },
+    { "lat": 41.8846055, "lon": -87.6440921 },
+    { "lat": 41.8845301, "lon": -87.6440878 },
+    { "lat": 41.8845007, "lon": -87.6440862 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1200947956,
+  "bounds": {
+    "minlat": 41.8837943,
+    "minlon": -87.6443405,
+    "maxlat": 41.8842644,
+    "maxlon": -87.6443168
+  },
+  "geometry": [
+    { "lat": 41.8842644, "lon": -87.6443405 },
+    { "lat": 41.8842460, "lon": -87.6443396 },
+    { "lat": 41.8837943, "lon": -87.6443168 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1200947957,
+  "bounds": {
+    "minlat": 41.8842466,
+    "minlon": -87.6443038,
+    "maxlat": 41.8842575,
+    "maxlon": -87.6441076
+  },
+  "geometry": [
+    { "lat": 41.8842466, "lon": -87.6443038 },
+    { "lat": 41.8842481, "lon": -87.6442799 },
+    { "lat": 41.8842536, "lon": -87.6441782 },
+    { "lat": 41.8842575, "lon": -87.6441076 }
+  ],
+  "tags": {
+    "crossing": "traffic_signals",
+    "crossing:markings": "yes",
+    "footway": "crossing",
+    "highway": "footway",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1349285289,
+  "bounds": {
+    "minlat": 41.8844284,
+    "minlon": -87.6436244,
+    "maxlat": 41.8845417,
+    "maxlon": -87.6436223
+  },
+  "geometry": [
+    { "lat": 41.8845417, "lon": -87.6436244 },
+    { "lat": 41.8845298, "lon": -87.6436242 },
+    { "lat": 41.8844284, "lon": -87.6436223 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 1415195010,
+  "bounds": {
+    "minlat": 41.8842481,
+    "minlon": -87.6442799,
+    "maxlat": 41.8844246,
+    "maxlon": -87.6441836
+  },
+  "geometry": [
+    { "lat": 41.8844246, "lon": -87.6441836 },
+    { "lat": 41.8842481, "lon": -87.6442799 }
+  ],
+  "tags": {
+    "crossing": "unmarked",
+    "crossing:markings": "no",
+    "cycleway": "crossing",
+    "highway": "cycleway",
+    "name": "Desplaines Street Bikeway",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1415195011,
+  "bounds": {
+    "minlat": 41.8837895,
+    "minlon": -87.6442799,
+    "maxlat": 41.8842481,
+    "maxlon": -87.6442671
+  },
+  "geometry": [
+    { "lat": 41.8842481, "lon": -87.6442799 },
+    { "lat": 41.8837895, "lon": -87.6442671 }
+  ],
+  "tags": {
+    "foot": "no",
+    "highway": "cycleway",
+    "name": "Desplaines Street Bikeway",
+    "oneway": "yes",
+    "surface": "asphalt"
+  }
+},
+{
+  "type": "way",
+  "id": 1469230224,
+  "bounds": {
+    "minlat": 41.8845984,
+    "minlon": -87.6443554,
+    "maxlat": 41.8850757,
+    "maxlon": -87.6443422
+  },
+  "geometry": [
+    { "lat": 41.8845984, "lon": -87.6443422 },
+    { "lat": 41.8846151, "lon": -87.6443426 },
+    { "lat": 41.8850757, "lon": -87.6443554 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway",
+    "surface": "concrete"
+  }
+},
+{
+  "type": "way",
+  "id": 1469230225,
+  "bounds": {
+    "minlat": 41.8842575,
+    "minlon": -87.6441076,
+    "maxlat": 41.8842584,
+    "maxlon": -87.6440754
+  },
+  "geometry": [
+    { "lat": 41.8842584, "lon": -87.6440754 },
+    { "lat": 41.8842575, "lon": -87.6441076 }
+  ],
+  "tags": {
+    "footway": "sidewalk",
+    "highway": "footway"
+  }
+},
+{
+  "type": "way",
+  "id": 1471691114,
+  "bounds": {
+    "minlat": 41.8841113,
+    "minlon": -87.6437461,
+    "maxlat": 41.8843235,
+    "maxlon": -87.6436598
+  },
+  "geometry": [
+    { "lat": 41.8843235, "lon": -87.6436688 },
+    { "lat": 41.8843232, "lon": -87.6437461 },
+    { "lat": 41.8841113, "lon": -87.6437415 },
+    { "lat": 41.8841124, "lon": -87.6436598 },
+    { "lat": 41.8843235, "lon": -87.6436688 }
+  ],
+  "tags": {
+    "addr:city": "Chicago",
+    "addr:housenumber": "623",
+    "addr:postcode": "60661",
+    "addr:state": "IL",
+    "addr:street": "West Randolph Street",
+    "addr:street:name": "Randolph",
+    "addr:street:prefix": "West",
+    "addr:street:type": "Street",
+    "building": "yes",
+    "building:levels": "2",
+    "chicago:building_id": "815554"
+  }
+},
+{
+  "type": "way",
+  "id": 1471691115,
+  "bounds": {
+    "minlat": 41.8841070,
+    "minlon": -87.6440550,
+    "maxlat": 41.8843232,
+    "maxlon": -87.6437415
+  },
+  "geometry": [
+    { "lat": 41.8843188, "lon": -87.6440550 },
+    { "lat": 41.8843232, "lon": -87.6437461 },
+    { "lat": 41.8841113, "lon": -87.6437415 },
+    { "lat": 41.8841112, "lon": -87.6437512 },
+    { "lat": 41.8841070, "lon": -87.6440494 },
+    { "lat": 41.8843188, "lon": -87.6440550 }
+  ],
+  "tags": {
+    "addr:housenumber": "135",
+    "addr:street": "North Desplaines Street",
+    "building": "construction",
+    "check_date": "2026-01-27",
+    "construction": "apartments"
+  }
+},
+{
+  "type": "way",
+  "id": 1514064699,
+  "bounds": {
+    "minlat": 41.8839924,
+    "minlon": -87.6434556,
+    "maxlat": 41.8839987,
+    "maxlon": -87.6429787
+  },
+  "geometry": [
+    { "lat": 41.8839987, "lon": -87.6429787 },
+    { "lat": 41.8839924, "lon": -87.6434556 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "alley"
+  }
+},
+{
+  "type": "way",
+  "id": 1514064702,
+  "bounds": {
+    "minlat": 41.8840646,
+    "minlon": -87.6441722,
+    "maxlat": 41.8840676,
+    "maxlon": -87.6440484
+  },
+  "geometry": [
+    { "lat": 41.8840676, "lon": -87.6440484 },
+    { "lat": 41.8840671, "lon": -87.6440684 },
+    { "lat": 41.8840646, "lon": -87.6441722 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "driveway"
+  }
+},
+{
+  "type": "way",
+  "id": 1514064703,
+  "bounds": {
+    "minlat": 41.8839918,
+    "minlon": -87.6435522,
+    "maxlat": 41.8840472,
+    "maxlon": -87.6434556
+  },
+  "geometry": [
+    { "lat": 41.8840472, "lon": -87.6435522 },
+    { "lat": 41.8839918, "lon": -87.6435508 },
+    { "lat": 41.8839924, "lon": -87.6434556 }
+  ],
+  "tags": {
+    "highway": "service",
+    "service": "parking_aisle"
+  }
+}
+
+  ]
+}
+
