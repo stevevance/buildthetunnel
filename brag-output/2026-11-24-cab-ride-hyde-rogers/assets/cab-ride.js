@@ -37,6 +37,7 @@ import { buildRiverBridge } from "./webster-bridge.js";
 import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "../model-library/crosstowner-train/crosstowner-train.js";
 import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.js";
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
+import { createMotionBlur } from "./motion-blur.js";
 import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.js";
 import { buildBallysResort, ballysPlan } from "../model-library/ballys-resort/ballys-resort.js";
 import { peopleKit } from "../model-library/_lib/people.js";
@@ -5083,6 +5084,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
      getViewPosition() in the GTAO and denoise shaders with one that decodes the log depth (depth = log2(1 + distance) /
      log2(far + 1), from three's logdepthbuf chunks) into a distance along the pixel's ray. Both read only that function
      and the depth's order, which the log depth keeps. */
+  // opts.blur (index.html?blur=3): motion blur from that many pictures a frame, or more where the train is fastest, each
+  // spread over its share of the shutter (assets/motion-blur.js), instead of SUBFRAMES of them averaged. Not in hq.
+  const BLUR_MOVE = 0.7;                                           // film metres the train may go in one picture's share
+  const blur = opts.blur && !HQ ? createMotionBlur({ THREE, renderer, scene, camera, movers: [train, oncoming, meetTrain, southbound, brownTrain, metra, ...OTHERS.map((m) => m.train)] }) : null;
   let composer = null, gtao = null, scenePass = null, noAO = [];
   const fb = new THREE.Vector2(), fbAt = new THREE.Vector2();
   const LOG_VIEW_POS = `vec3 getViewPosition( const in vec2 screenPosition, const in float depth ) {
@@ -5097,6 +5102,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     m.fragmentShader = (declare ? "uniform float cameraFar;\n" : "") + fs; m.needsUpdate = true;
   };
   const draw = (cam) => {
+    if (blur?.intercept(cam)) return;
     if (!HQ) return renderer.render(scene, cam);
     renderer.getDrawingBufferSize(fb);
     if (!composer) {
@@ -5859,6 +5865,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // (a draft, index.html?draft, takes DRAFT_SAMPLES and no more: about 2.5 times as fast, its blur a double image)
     const samples = opts.draft ? DRAFT_SAMPLES : Math.max(SUBFRAMES, Math.ceil(speedAt(t) * shutter / FPS / 0.3));
     const accumulate = (c, sh) => {
+      if (blur && !(sh >= 0 && SHOTS[sh].river)) {                  // (the river shot's ghost train is drawn over the picture, so it keeps the usual blur)
+        const moves = speedAt(t) * shutter / FPS;
+        return blur.accumulate(c, (at) => drawScene(at, sh), t, shutter / FPS, Math.max(opts.blur, Math.ceil(moves / BLUR_MOVE)));
+      }
       for (let k = 0; k < samples; k++) {
         drawScene(t + ((k + 0.5) / samples - 0.5) * shutter / FPS, sh);
         c.globalAlpha = 1 / (k + 1);
