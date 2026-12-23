@@ -1,0 +1,8 @@
+727-w-madison.jpg | Warren LeMay | 2024-06-14 | CC BY-SA 4.0 | https://www.flickr.com/photos/59081381@N03/54931100733/
+view-south-from-washington-2021-12.jpg | AlphaBeta135 | 2021-12-26 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Washington_Blvd_south_view_at_I-90_%26_I-94_EB_-_JBI_project_-_26_Dec_2021.jpg
+view-north-from-van-buren-2022-11.jpg | AlphaBeta135 | 2022-11-22 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:I-90_I-94_west_at_Van_Buren_St_-_JBI_project_-_22_November_2022.jpg
+view-south-from-randolph-2021-12.jpg | AlphaBeta135 | 2021-12-26 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Randolph_St_south_view_at_I-90_%26_I-94_-_JBI_project_-_26_Dec_2021.jpg
+view-north-from-monroe-2025-08.jpg | Dough4872 | 2025-08-23 | CC BY-SA 4.0 | https://commons.wikimedia.org/wiki/File:I-90-I-94_WB_from_Monroe_Street_Chicago_overpass.jpeg
+view-south-from-madison-west-side-2021-09.jpg | AlphaBeta135 | 2021-09-25 | CC BY 4.0 | https://commons.wikimedia.org/wiki/File:Madison_St_south_view_at_I-90_%26_I-94_WB_-_JBI_project_-_25_Sep_2021.jpg
+aerial-2025.jpg | Cook County, CookOrtho2025, 100 by 100 m round 41.8814, -87.6469, north up, 20 px to the metre
+osm.json | OpenStreetMap contributors, ODbL, 2026-12-23
