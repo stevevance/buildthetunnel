@@ -39,6 +39,7 @@ import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.j
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { createMotionBlur } from "./motion-blur.js";
 import { createSurfaces } from "./surfaces.js";
+import { buildCasinoLot, CASINO_LOT_SITE } from "./casino-lot.js";
 import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.js";
 import { buildBallysResort, ballysPlan } from "../model-library/ballys-resort/ballys-resort.js";
 import { peopleKit } from "../model-library/_lib/people.js";
@@ -889,6 +890,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // the street's width at its angle to the line plus a sidewalk each side, on the line's centre; k is the skew, how many
   // metres further along the street crosses for each metre to the right, so that the bridge is cut square to the street.
   const EMB_GAP = 2.5;                                            // lower than this the streets are taken to cross at grade
+  let casinoLot = null;                                           // its outline and its trees, planted with the city's (assets/casino-lot.js)
   const lineAt = (x, z, m) => SOUTH.has(x, z, m) || NORTH_A.has(x, z, m) || NORTH_B.has(x, z, m);
   const GAPS = (() => {
     const g = [];
@@ -1744,15 +1746,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     // (assets/prairie-material.js; its yard stops at our line's ballast, and its fence and trucks keep off the track)
     scene.add(buildPrairieMaterial({ THREE, origin: city.origin, railway: { line: plan.map((p) => [p.x, p.y]), half: 15 } }));
-    // and from that plan, Phase 1's employee car park in the wedge between Halsted St and the tracks (the resort's own
-    // landscape has the riverwalk, the drop-off and the trees): the plan's triangle, its east side now along the line
-    // (19 m west of its centre, just outside the corridor cleared beside it) where the line keeps to the railroad's strip
+    // (assets/casino-lot.js: the casino's interim employee lot in the wedge between Halsted St and the tracks, from the
+    // City's February 2024 approval; the January 2025 one leaves it out, and in December 2026 it was a construction yard.
+    // Its track side runs along the line, 19 m west of its centre, where the line keeps to the railroad's strip)
     {
-      const [N, SW, SE] = [[905, 24], [532, 24], [532, 290]].map(([px, py]) => V2(...PLAN(px, py)));
-      const inTri = (q) => { const c = (a, b) => (b.x - a.x) * (q.y - a.y) - (b.y - a.y) * (q.x - a.x), s1 = c(N, SW), s2 = c(SW, SE), s3 = c(SE, N); return (s1 >= 0 && s2 >= 0 && s3 >= 0) || (s1 <= 0 && s2 <= 0 && s3 <= 0); };
-      const edge = [];
-      for (let d = CH.d - 500; d < CH.d + 150; d += 4) { const q = at(d, -19).p; if (inTri(V2(q.x, q.z))) edge.push(q.x, q.z); }
-      flatPolys([[SW.x, SW.y, ...edge, SW.x, SW.y]], 0.025, 0x5d6062);
+      const sw = V2(...PLAN(532, 24)), hash = (n) => { const x = Math.sin(n * 63.1 + 29.9) * 43758.5453; return x - Math.floor(x); };
+      const clip = (x, z) => { const u = lineAt(x, z, 60); if (!u || u.lat < -19) return [x, z]; const q = at(u.d, -19).p; return [q.x, q.z]; };
+      const free = (x, z) => { const u = lineAt(x, z, 60); return !u || u.lat < -20.5; };
+      const lot = buildCasinoLot({ THREE, sw, clip, free, grain, ground: asGround, hash });
+      scene.add(lot.group); casinoLot = { site: CASINO_LOT_SITE(sw), trees: lot.trees };
     }
     for (const [k, G] of Object.entries(groups)) {
       if (!G.pos.length) continue;
@@ -2346,6 +2348,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...woodlawnCentralSite(city.origin));                 // (assets/woodlawn-central.js: its ten sub areas)
     MODEL_SITES.push(...chicago700wSite(city.origin));                     // (assets/chicago-700w.js: Freedom Center North and its truck court)
     MODEL_SITES.push(fireStadium78Site(city.origin).flat());               // (assets/fire-stadium-78.js: the Fire stadium's construction site)
+    if (casinoLot) MODEL_SITES.push(casinoLot.site);
     MODEL_SITES.push(...wells1010Site(city.origin));                       // (assets/wells-1010.js: 1010 S. Wells at Riverline)
     MODEL_SITES.push(...rooseveltCollectionSite(city.origin));             // (assets/roosevelt-collection.js: it plants its own trees)
     MODEL_SITES.push(riverCitySite(city.origin).flat());                   // (assets/river-city.js: its plinth's park and gardens)
@@ -2394,6 +2397,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     };
     (city.trees || []).forEach(([x, z], i) => { if (clear(x, z, 0.5)) tree(x, z, 10 + i); });
     (introEmb?.trees || []).forEach(([x, z, k]) => { if (clear(x, z, 0.5)) tree(x, z, k); });   // (ringing the Metra Electric's embankment)
+    if (casinoLot) {                                               // (young ones; a group of their own, so they cast shadows: a group as long as the line doesn't)
+      casinoLot.trees.forEach(([x, z], i) => tree(x, z, 8e6 + i, 0.75));
+      if (LOOK) scene.add(...LOOK.leafyTrees(spots.splice(spots.length - casinoLot.trees.length)));
+    }
     (city.woods || []).forEach((p, i) => fill(p, 9, 0.85, 1.5, 1e5 + i * 1e4, 1.1));
     city.parks.filter((p) => inArea(p[0], p[1])).forEach((p, i) => fill(p, 26, 0.4, 3, 2e6 + i * 1e4, 1));
     // along the residential streets, both sides, every 11 m or so, in the parkway between the curb and the sidewalk
