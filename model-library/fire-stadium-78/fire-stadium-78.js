@@ -74,9 +74,10 @@ export function fireStadium78Site(origin = FIRE_STADIUM_78_CENTRE) {
   const [ox, oz] = offset(origin);
   return SITE.map(([x, z]) => [x + ox, z + oz]);
 }
-// The basemap (OSM) has no buildings on the site (only the construction area), so there is nothing to hide
+// The basemap buildings to hide: OSM now has the stadium itself as a building, so everything inside the fence. One flat closed ring [x, z, ...]
 export function fireStadium78BuildingFootprints(origin = FIRE_STADIUM_78_CENTRE) {
-  return [];
+  const ring = fireStadium78Site(origin);
+  return [[...ring, ring[0]].flatMap(([x, z]) => [+x.toFixed(2), +z.toFixed(2)])];
 }
 
 // ---------- geometry helpers ----------
