@@ -103,7 +103,7 @@ export function buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground, hash
     grass.push(...flat(P.map(([x, z], i) => { const a = nrm[(i + n - 1) % n], b = nrm[i], k = 0.18 / Math.max(0.35, 1 + a[0] * b[0] + a[1] * b[1]); return [x + (a[0] + b[0]) * k, z + (a[1] + b[1]) * k]; }), y0 + 0.17));
     P.forEach(([x, z], i) => { const [u, v] = P[(i + 1) % n], h = y0 + 0.14; sides.push(x, y0, z, u, y0, v, u, h, v, x, y0, z, u, h, v, x, h, z); });
   };
-  BEDS.forEach(bed);
+  BEDS.forEach((p) => bed(p));   // (not forEach(bed): the index would pass as `world`)
   const pill = (x, y, w, h, turn = 0) => {                          // a w x h island with round ends
     const r = Math.min(w, h) / 2, P = [], c = Math.cos(turn), s = Math.sin(turn);
     for (const [cx, cy, a] of [[1, 1, 0], [-1, 1, 1], [-1, -1, 2], [1, -1, 3]]) for (let k = 0; k <= 3; k++) {
@@ -116,7 +116,7 @@ export function buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground, hash
   };
   for (const i of ISLANDS) bed(pill(...i));
   for (const [x, y] of STEPPED) bed(STEP.map(([u, v]) => [x + u, y + v]));
-  ODD.forEach(bed);
+  ODD.forEach((p) => bed(p));
   for (const [x, y, i] of STUBS) bed(pill(x, y, 14, 36, Math.atan2(FENCE[i + 1][1] - FENCE[i][1], FENCE[i + 1][0] - FENCE[i][0])));
 
   // the stalls: stripes, and a car in some of them

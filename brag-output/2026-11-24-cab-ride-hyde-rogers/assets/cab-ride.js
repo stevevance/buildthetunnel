@@ -3357,7 +3357,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // which from the track is to the left on the right-hand wall and to the right on the left-hand one
       ribbon((i) => [at(EX0 + RUN + 1.5, sg * (i ? OUT : IN), PLAT_UP).p, at(EX0 + RUN + 1.5, sg * (i ? OUT : IN), WALL).p], 1, tile);
       if (S.hall) ribbon((i) => [at(EX0 + RUN + 1.5, sg * (i ? PLAT_OUT : IN), TOP).p, at(EX0 + RUN + 1.5, sg * (i ? PLAT_OUT : IN), TOP + 1.1).p], 1, glass);
-      board(sg > 0 ? exitRight : exitLeft, 3.0, 0.75, EX0 - 1.2, sg * ((IN + OUT) / 2 - 0.2), 3.75, "train", sg > 0 ? exitLeft : exitRight);
+      board(sg > 0 ? exitRight : exitLeft, 2.4, 0.6, EX0 - 1.2, sg * ((IN + OUT) / 2 - 0.2), 4.05, "train", sg > 0 ? exitLeft : exitRight);
       board(sg > 0 ? exitLeft : exitRight, 2.4, 0.6, EX0 - 9, sg * (PLAT_OUT - 0.07), 2.5, "track", sg > 0 ? exitRight : exitLeft);
     }
 
@@ -3620,8 +3620,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // post hid part of it at Chicago/Halsted, tools/scene-lint.mjs 2026-12-08)
       let xd = EX0 - 1.2;
       for (let k = 0; k < 3 && columnAt(xd - 0.07, sg * (IN - 0.75), sg * (OUT - 0.12), 0.1, 0.6); k++) xd += 0.25;
-      sign(sg > 0 ? exitRight : exitLeft, 3.0, 0.75, xd - 0.07, sg * ((IN - 0.75 + OUT - 0.12) / 2), 3.55, "train", nameTex);   // (low enough to clear the canopy's end)
-      for (const lat of [IN - 0.75, OUT - 0.12]) post(xd, sg * lat, PLAT_UP, 4.15, 0.1);
+      // (smaller and higher since 2026-12-23, over the riders' heads: it was 3 x 0.75 m at 3.55. Hung from a beam between the posts)
+      sign(sg > 0 ? exitRight : exitLeft, 2.4, 0.6, xd, sg * ((IN - 0.75 + OUT - 0.12) / 2), 3.82, "train", nameTex);   // (low enough to clear the canopy's end)
+      for (const lat of [IN - 0.75, OUT - 0.12]) post(xd, sg * lat, PLAT_UP, 4.24, 0.1);
+      { const w = OUT - 0.12 - (IN - 0.75) - 0.1, m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.08, 0.08), steel), q = at(xd, sg * ((IN - 0.75 + OUT - 0.12) / 2), 4.18); m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m); }
     }
     // stair.mezz (Steven, 2026-12-08, for review): a mezzanine at street level, built out from the viaduct over the
     // platforms and tracks, with the station house and an indoor waiting room on it. Both elevators rise from the
@@ -4130,8 +4132,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       strip(EX0 + RUN * PLAT_UP / (PLAT_UP - TOP), EX0 + RUN, off(sL, 0.02), off(sR, -0.02), -0.06, -0.06, dim);
     }
     // the way out, on two posts just behind it (as an arriving train sees it)
-    sign(exitSign(S, false, !stair.reach), 2.2, 0.55, EX0 - 1.2, mid(EX0 - 1.2), 3.75, "train", exitSign(S, true, !stair.reach));
-    for (const e of [-0.95, 0.95]) post(EX0 - 1.12, mid(EX0 - 1.12) + e, PLAT_UP, 4.0, 0.08);
+    sign(exitSign(S, false, !stair.reach), 1.8, 0.45, EX0 - 1.2, mid(EX0 - 1.2), 3.92, "train", exitSign(S, true, !stair.reach));
+    for (const e of [-0.94, 0.94]) post(EX0 - 1.2, mid(EX0 - 1.2) + e, PLAT_UP, 4.14, 0.08);   // (at the sign's two ends, not across its back)
   };
   for (const [S, side] of ISLANDS) {
     if (S === M18 || S === CH) continue;                           // (built by their own calls)
@@ -4367,7 +4369,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
 
   // Who is on the train's own platform before and after its doors have been open: `boarders` get on
   // (and vanish), `leavers` have got off. The dissolve halfway through each dwell swaps one for the other.
-  // strollers: with opts.motion (index.html, unless ?nomotion; Steven approved it 2026-12-22), at the stops shown in full, those who got off really walk: { mesh, si, place(metres), v }
+  // strollers: with opts.motion (index.html, unless ?nomotion; Steven approved it 2026-12-22), those who got off really walk, at every stop: { mesh, si, place(metres), v }
   const strollers = [], MOTION = !!opts.motion;
   const boarders = ALL.map(() => []), leavers = ALL.map(() => []), farBoarders = ALL.map(() => []);
 
@@ -4378,7 +4380,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           +z, then stood on a platform and turned. They don't move. ---- */
   const peopleSpots = [];                                 // { kind, station, pos, d, side } for the preview views
   {
-    const { hash, wheelchairUser, withStroller, withBike, family, traveller, couple, crowd, walker, walking, tallOf, turnHeads, bake } = peopleKit({ THREE });   // (assets/people.js)
+    const { hash, wheelchairUser, withStroller, withBike, family, traveller, couple, crowd, walker, walking, tallOf, turnHeads, bake, contact } = peopleKit({ THREE, fine: true });   // (assets/people.js)
     // sg: the platform (see platAt); those on our train's (sg === S.our) board it, and "track" faces the track they wait for
     const stand = (g, kind, si, d, side, yaw, face = "track", up = PLAT_UP, waiting = true, sg = Math.sign(side)) => {
       const S = ALL[si], q = at(d, side, up);
@@ -4449,18 +4451,24 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const leave = (g, d, x, face, yaw = 0) => leaveAt(g, d, platAt(S, S.our, x, d), face, yaw, PLAT_UP);
       // on the stair: an island's is down its middle; a side platform's at its back
       const stairLat = (d, u) => (S.stairLat ? S.stairLat(d) + (u - 0.5) * 1.2 : S.our * (6.7 + u * 1.2));
-      const moving = MOTION && FULL_STOPS.includes(S);
+      const moving = MOTION;                                       // (at every stop since 2026-12-23: Steven saw them move only at 59th)
       // Someone walking up (dir 1) or down the platform from d, x metres back from its edge. Up it, they make for the foot
       // of the stair and climb it, slower, and are gone at its top; f0: already that far up it.
       // lane: where across the stair they climb it (0 to 1).
       const stroll = (make, k, d0, x, dir, v, f0 = 0, lane = 0.5) => {
         const mesh = make ? walking(make, 1) : bake([wheelchairUser(k)]), u = lane;
-        mesh.visible = false; scene.add(mesh);
+        mesh.visible = false; mesh.castShadow = true; scene.add(mesh);
+        const under = contact([mesh]); mesh.add(under); mesh.matrixAutoUpdate = false;
+        // the ground they walk on: the platform, then the line along the steps' edges, so a leading foot lands on its step
+        // and not in it (Steven, 2026-12-23, at 18th)
+        const groundAt = (d) => PLAT_UP + (dir > 0 && d > EXL - 0.3 ? (TOPL - PLAT_UP) * Math.max(0, d - EXL) / RUNL + 0.15 * Math.min(1, (d - EXL + 0.3) / 0.3) : 0), shear = new THREE.Matrix4();
         const place = (m) => {
           const foot = Math.max(0, EXL - d0), climbed = f0 * RUNL + Math.max(0, m - foot) * 0.7, up = dir > 0 && m >= foot, f = up ? climbed / RUNL : 0;
           const d = up ? EXL + climbed : d0 + dir * m, near = dir > 0 ? smooth(1 - (EXL - d) / 4) : 0;
-          const lat = up ? stairLat(d, u) : (platAt(S, S.our, x, d) * (1 - near) + stairLat(EXL, u) * near), h = up ? PLAT_UP + f * (TOPL - PLAT_UP) + 0.1 : PLAT_UP;
+          const lat = up ? stairLat(d, u) : (platAt(S, S.our, x, d) * (1 - near) + stairLat(EXL, u) * near), ga = groundAt(d - 0.32), gb = groundAt(d + 0.32), h = Math.max((ga + gb) / 2, groundAt(d) - 0.02);
           const q = at(d, lat, h); mesh.position.copy(q.p); mesh.lookAt(q.p.clone().addScaledVector(q.tan, dir).setY(q.p.y));
+          shear.identity().elements[9] = dir * (gb - ga) / 0.64;   // (y up by the ground's slope with every metre ahead: the feet follow the stair)
+          mesh.updateMatrix(); mesh.matrix.multiply(shear); mesh.matrixWorldNeedsUpdate = true; under.visible = Math.abs(gb - ga) < 0.01;
           if (mesh.userData.walk) mesh.userData.walk(m + hash(k + 0.7) * 3);
           return f < 0.97;                                        // still in sight
         };
@@ -4482,7 +4490,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         leaveAt(walker(k), d, stairLat(d, hash(k + 0.2)), "ahead", 0, PLAT_UP + f * (TOPL - PLAT_UP) + 0.1);
       });
       // (on an island, behind its stair: they're off to a lift, not down the stair)
-      const offStair = (d, k) => (SPAN && d > SPAN[0] - 1 ? SPAN[0] - 1.5 - 2.5 * k : d);
+      // Nobody is shown beyond the stair's foot (Steven, 2026-12-23): those on wheels keep behind it, the stroller the
+      // nearest to it, then the wheelchair, then the bike
+      const offStair = (d, k) => (SPAN ? (d > SPAN[0] - 1 ? SPAN[0] - 1.5 - 2.5 * k : d) : Math.min(d, EXL - 2.2 - 2.4 * (2 - k)));
       if (moving) {
         stroll((p) => withBike(K + 231, p), K + 231, offStair(S.stop + 6, 0), 1.6, -1, 1.15);
         stroll(null, K + 232, offStair(S.stop + 9.5, 1), 1.5, -1, 1.15);
@@ -4514,15 +4524,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         put(withStroller(K + 5), MP.stop - 34 + n * 3, 2.0, -0.1);
         for (let i = 0; i < 6; i++) { const k = K + 10 + i; put(crowd(k), MP.stop - 48 + i * 7.5 + hash(k + 0.21) * 4, 1.2 + hash(k + 0.31) * 1.4, (hash(k + 0.51) - 0.5) * 1.1); }
       });
-      const m = bake(lot); scene.add(m); lot.forEach((g) => scene.remove(g));
+      const m = bake(lot); scene.add(m, contact(lot)); lot.forEach((g) => scene.remove(g));
     }
     // Each station's people, merged into one mesh for each lot that comes and goes together (those waiting for our
     // train, those waiting for the other, those who got off), coloured by vertex: a few draws instead of thousands.
     ALL.forEach((S, si) => {
       for (const lot of [boarders, farBoarders, leavers]) {
         if (!lot[si].length) continue;
-        const m = bake(lot[si]); m.visible = lot[si][0].visible; scene.add(m);
-        lot[si].forEach((g) => scene.remove(g)); lot[si] = [m];
+        const m = bake(lot[si]), under = contact(lot[si]); m.visible = under.visible = lot[si][0].visible; scene.add(m, under);
+        lot[si].forEach((g) => scene.remove(g)); lot[si] = [m, under];
       }
     });
   }
@@ -5700,8 +5710,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       text: "X1 to X4 would share this new tunnel; X5 and X6 would run through Union Station. All six would use mostly existing Metra tracks." },
     { from: arrive(STN[3]) + DWELL + 4.0, to: arrive(STN[3]) + DWELL + 12.0, kicker: "ONE TRIP, COMPARED", color: GOLD,
       trip: { from: "Rogers Park", to: "McCormick Place", today: 63, with: 39 }, note: "CrossTowner Trip Planner" },
-    { from: PULL_FROM + 0.6, to: PULL_FROM + 6.6, kicker: "O'HARE JOBS", color: GOLD,
-      text: "About 48,500 more workers could reach O'Hare within an hour by transit.", note: "Analysis of U.S. Census LODES 2023 jobs data" },
+    // (Steven, 2026-12-23: instead of the O'Hare jobs card. Homes: Halsted Pointe alone is 2,650, 2,186 in the November 2026
+    // Plan Commission deck and 464 in its first tower. Jobs: analysis/r5r_casino_access.R, within 45 minutes 993,131 today,
+    // 1,003,228 with CrossTowner but not this stop, 1,236,421 with it: +233,193, without workers who live outside Illinois)
+    { from: PULL_FROM + 0.6, to: PULL_FROM + 7.6, kicker: "CHICAGO/HALSTED", color: GOLD,
+      text: "Over 2,500 homes are on the way here. This stop would put over 230,000 more jobs within 45 minutes of them by transit.", note: "Analysis of U.S. Census LODES 2023 jobs data" },
     { from: HERO_END + 0.3, to: HERO_END + 7.3, kicker: "TODAY'S TRACKS", color: TEAL,
       text: "North of Chicago/Halsted, the X1 would join Metra's Union Pacific North tracks, as they run today." },
     // Out of Division/Elston, by the Salt Shed (Steven, 2026-11-28: "evanston to salt shed, tk minutes faster"): the Trip

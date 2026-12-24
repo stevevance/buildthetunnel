@@ -1,0 +1,7 @@
+id,opportunity,percentile,cutoff,accessibility,net
+Chicago/Halsted,jobs,50,45,993131,today
+Chicago/Halsted,jobs,50,60,1232226,today
+Chicago/Halsted,jobs,50,45,1003228,without_stop
+Chicago/Halsted,jobs,50,60,1294045,without_stop
+Chicago/Halsted,jobs,50,45,1236421,with_stop
+Chicago/Halsted,jobs,50,60,1566033,with_stop

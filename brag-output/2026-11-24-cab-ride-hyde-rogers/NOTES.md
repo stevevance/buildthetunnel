@@ -1980,10 +1980,13 @@ A trial on the whole scene, outside the repo (2026-12-22; not in the film):
 - Since 2026-12-22 (Steven: "water yes") the river and the lake have moving ripples, mirror the sky's colours (not the clouds or
   what stands on the banks) and take shadows (`water` in `assets/surfaces.js`), at no measurable cost. The colour (0x477085 in
   `assets/cab-ride.js`) is a choice, not matched to a photo. `--no-water` (stills: `PARAMS=nowater`) goes back.
-- Since 2026-12-22 (Steven approved these two) the riders who get off at the four full stops walk (`strollers` in
+- Since 2026-12-22 (Steven approved these two) the riders who get off walk, at every stop since 2026-12-23 (`strollers` in The riders are the finer kind of `model-library/_lib/people.js` (`fine: true`: sloping shoulders, trousers with hems, fingers, lips, folds in cloth, soft shadows underfoot); other models keep the plain kind. On stairs their stride follows the slope, so feet land on the steps.
   `assets/cab-ride.js`; `walking` in `model-library/_lib/people.js`: one mesh, eight poses as morph targets), at normal speed on
   screen whatever the film's speed, and the aerial moves start and stop gently (`drift`). `--no-motion` (stills:
   `PARAMS=nomotion`) goes back. Steven rejected a cab that tips forward as it brakes: don't add it again.
+- Since 2026-12-23 (Steven) nobody getting off is shown beyond the stair's foot, the exit signs over the stairs are a fifth smaller and
+  hang higher (over riders' heads) at every station, and the card over Chicago/Halsted is about that stop (homes and jobs; not the casino, whose workers travel to it: Steven, 2026-12-24;
+  within 45 minutes with and without the stop: `analysis/r5r_casino_access.R`) instead of O'Hare's jobs.
 - `direct-render.mjs`: until 2026-12-22 a clip whose file ended just past 8 MB could come out unreadable ("moov atom not
   found"): its pieces were sent all at once and could land out of order. They now go one after another.
 - `direct-render.mjs --draft`: 2 motion-blur samples instead of 8 or more; 2.8 to 3.8 times as fast a frame at t = 44-47.

@@ -23,9 +23,14 @@
 //   scene.add(P.bake([P.family(4), P.crowd(9)]));   // placed groups merged into one mesh (one draw)
 //
 // It needs a browser (or another DOM with <canvas>): the matcap is painted on one.
+//
+// peopleKit({ THREE, fine: true }) (the film, since 2026-12-23: Steven asked for people "a little more realistic"): sloping
+// shoulders, straight trousers with hems, hands with fingers and a thumb, lips and eyelids, hair in locks; and in baked
+// meshes a shader with folds and weave in cloth, strands in hair, and light from above. contact() gives soft shadows
+// under their feet. Without it, everyone is as before (the other models and their GLBs).
 export const KINDS = ["commuter", "student", "nurse", "trades", "elder", "dress", "parent", "cyclist", "child", "wheelchair"];
 
-export function peopleKit({ THREE }) {
+export function peopleKit({ THREE, fine = false }) {
   const hash = (n) => { const x = Math.sin(n * 91.7 + 47.3) * 43758.5453; return x - Math.floor(x); };
   const pick = (list, k) => list[Math.floor(hash(k) * list.length)];
   const wpick = (opts, u) => {                             // one of [value, weight] pairs, by weight
@@ -45,6 +50,10 @@ export function peopleKit({ THREE }) {
     c.fillStyle = g; c.fillRect(0, 0, 256, 256);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; return t;
   })();
+  // what a part is made of, for the fine shader: 0 hard, 1 cloth, 2 skin, 3 hair (skin is known by its colour)
+  let made = 0; const skins = new Set(SKIN);
+  const as = (what, f) => { const was = made; made = what; const r = f(); made = was; return r; };
+  const mark = (m, color) => { m.userData.made = skins.has(color) ? 2 : made; return m; };
   const mats = new Map(), geos = new Map();
   const tone = (color) => { if (!mats.has(color)) mats.set(color, new THREE.MeshMatcapMaterial({ color, matcap })); return mats.get(color); };
   const geo = (key, make) => { if (!geos.has(key)) geos.set(key, make()); return geos.get(key); };
@@ -63,13 +72,13 @@ export function peopleKit({ THREE }) {
     g.translate(-c.x, -c.y, -c.z); g.scale(1 / sz.x, 1 / sz.y, 1 / sz.z); g.computeVertexNormals(); return g;
   });
   const add = (g, geometry, color, x, y, z, sx, sy, sz, rx = 0, ry = 0, rz = 0) => {
-    const m = new THREE.Mesh(geometry, tone(color)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz); g.add(m); return m;
+    const m = new THREE.Mesh(geometry, tone(color)); m.position.set(x, y, z); m.scale.set(sx, sy, sz); m.rotation.set(rx, ry, rz); g.add(m); return mark(m, color);
   };
   const Y = new THREE.Vector3(0, 1, 0);
   const between = (g, geometry, a, b, color, sx, sz, lenScale = true) => {
     const A = new THREE.Vector3(...a), d = new THREE.Vector3(...b).sub(A), len = d.length();
     const m = new THREE.Mesh(geometry, tone(color)); m.scale.set(sx, lenScale ? len : 1, sz);
-    m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(Y, d.normalize()); g.add(m); return m;
+    m.position.copy(A).addScaledVector(d, 0.5); m.quaternion.setFromUnitVectors(Y, d.normalize()); g.add(m); return mark(m, color);
   };
   const tube = (g, a, b, r, color) => between(g, CYL(), a, b, color, r, r);              // a thin rod from a to b
   const limb = (g, a, b, r, color, flat = 1) => {                                          // a capsule from a to b
@@ -86,9 +95,10 @@ export function peopleKit({ THREE }) {
   // an ellipsoid centred at c, its long semi-axis rl along dir, rx and rz across it (a hand, along its forearm)
   const blob = (g, c, dir, rx, rl, rz, color) => {
     const m = new THREE.Mesh(NUB(), tone(color)); m.position.set(...c); m.scale.set(rx, rl, rz);
-    m.quaternion.setFromUnitVectors(Y, dir); g.add(m); return m;
+    m.quaternion.setFromUnitVectors(Y, dir); g.add(m); return mark(m, color);
   };
   const shade = (hex, f) => new THREE.Color(hex).multiplyScalar(f).getHex();
+  const mixed = (a, b, f) => new THREE.Color(a).lerp(new THREE.Color(b), f).getHex();
 
   /* ---- who each kind of person is, and what they wear: a description from the kind and the seed ---- */
   const hairFor = (k, styles) => wpick(styles, hash(k + 0.85));
@@ -173,20 +183,26 @@ export function peopleKit({ THREE }) {
   const SKULL = [0, 0.165, -0.004, 0.091, 0.112, 0.101];  // its centre and semi-axes
   const onSkull = (x, y) => SKULL[2] + SKULL[5] * Math.sqrt(Math.max(0, 1 - ((x - SKULL[0]) / SKULL[3]) ** 2 - ((y - SKULL[1]) / SKULL[4]) ** 2));
   const head = (g, D, y, pitch = 0) => {
-    const h = new THREE.Group(); h.position.y = y; h.rotation.set(pitch, 0, 0, "YXZ"); h.scale.setScalar(D.kid ? 1.22 : 1); g.add(h);
+    const h = new THREE.Group(); h.position.y = y; h.rotation.set(pitch, 0, 0, "YXZ"); h.scale.setScalar(D.kid ? 1.22 : 1); if (fine) h.scale.x *= 0.91; g.add(h);
     h.userData.head = true;                              // (turnHeads finds it)
     const S = D.skin, H = D.hair;
-    taper(h, [0, -0.04, 0], [0, 0.08, 0.004], 0.052, 0.045, S);                                   // neck
+    taper(h, [0, -0.04, 0], [0, 0.08, 0.004], fine ? 0.054 : 0.052, 0.045, S);                                   // neck
     add(h, BALL(), S, ...SKULL);
     add(h, NUB(), S, 0, 0.112, 0.024, 0.068, 0.062, 0.072);                                       // jaw and chin
     for (const sg of [-1, 1]) add(h, NUB(), S, sg * 0.089, 0.155, -0.006, 0.015, 0.03, 0.022);    // ears
-    add(h, NUB(), shade(S, 0.96), 0, 0.146, onSkull(0, 0.146) + 0.008, 0.015, 0.028, 0.021, 0.28, 0, 0);   // nose
+    skins.add(shade(S, 0.96)); if (fine) { skins.add(shade(S, 0.88)); add(h, NUB(), S, 0, 0.176, onSkull(0, 0.176) - 0.0062, 0.0082, 0.027, 0.0105, 0.1); }   // (fine: the bridge of the nose)
+    add(h, NUB(), shade(S, 0.96), 0, 0.146, onSkull(0, 0.146) + (fine ? 0.005 : 0.008), fine ? 0.0132 : 0.015, fine ? 0.021 : 0.028, fine ? 0.0185 : 0.021, 0.28, 0, 0);   // nose
     for (const sg of [-1, 1]) {
       const ex = sg * 0.033, ey = 0.168, ez = onSkull(ex, ey);
-      add(h, NUB(), 0xf2efe8, ex, ey, ez - 0.002, 0.016, 0.0105, 0.008);                         // the white of the eye
-      add(h, NUB(), D.eyes, ex, ey - 0.0005, ez + 0.0045, 0.0078, 0.0088, 0.0035);               // iris
+      add(h, NUB(), fine ? 0xe4ded4 : 0xf2efe8, ex, ey, ez - 0.002, fine ? 0.0142 : 0.016, fine ? 0.0082 : 0.0105, 0.008);   // the white of the eye
+      add(h, NUB(), D.eyes, ex, ey - 0.0005, ez + 0.0045, fine ? 0.0066 : 0.0078, fine ? 0.0072 : 0.0088, 0.0035);               // iris
+      if (fine) add(h, NUB(), shade(S, 0.88), ex, ey + 0.0088, ez - 0.0005, 0.0158, 0.0036, 0.0085, 0.2, 0, -sg * 0.08);       // the upper lid, over it
       const bx = sg * 0.034, by = 0.19;
       add(h, RBOX(), D.brows, bx, by, onSkull(bx, by) + 0.0015, 0.031, 0.0075, 0.009, 0, 0, -sg * 0.1);   // eyebrow
+    }
+    if (fine) {                                            // the lips, closed, the lower one fuller; a little dimple of shade under them
+      const lip = mixed(S, 0x8a2f2c, D.fem ? 0.42 : 0.26), z = 0.024 + 0.072 * 0.955;
+      add(h, NUB(), shade(lip, 0.86), 0, 0.1165, z + 0.0015, 0.021, 0.0042, 0.0062); add(h, NUB(), lip, 0, 0.1105, z + 0.0012, 0.0185, 0.005, 0.0066);
     }
     if (D.hat === "headscarf") {                          // framing the face, over the head and down round the neck
       add(h, BALL(), D.hatC, 0, 0.172, -0.02, 0.108, 0.124, 0.11);
@@ -194,7 +210,13 @@ export function peopleKit({ THREE }) {
       return;
     }
     const cap = (sx, sy, sz, cy, cz) => add(h, BALL(), H, 0, cy, cz, sx, sy, sz);
-    const st = D.style;
+    const st = D.style, was = made; made = 3;
+    if (fine && !D.hat && st !== "bald") {               // locks breaking up the cap's edge: over the forehead and temples, or curls all over
+      const R = (i) => hash(D.k * 1.3 + i * 0.37 + 9.1);
+      if (st === "curls") for (let i = 0; i < 16; i++) { const a = i * 2.4, e = 0.12 + 0.8 * (i / 16), r = Math.sqrt(1 - e * e) * 0.108, s = 0.028 + 0.01 * R(i); add(h, NUB(), shade(H, 0.86 + 0.24 * R(i + 40)), Math.sin(a) * r, 0.213 + e * 0.1, -0.03 + Math.cos(a) * r, s, s * 0.9, s); }
+      else if (st !== "buzz") for (let i = 0; i < 7; i++) { const u = (i - 3) / 3, x = u * 0.08; add(h, NUB(), shade(H, 0.88 + 0.2 * R(i)), x, 0.232 - 0.022 * Math.abs(u) + 0.006 * R(i + 9), -0.012 + 0.094 * Math.sqrt(Math.max(0, 1 - (x / 0.1) ** 2)), 0.02, 0.026, 0.016, 0.5, u * 0.8, (R(i + 20) - 0.5) * 0.9); }
+      if (st === "short" || st === "buzz") for (const sg of [-1, 1]) add(h, NUB(), H, sg * 0.086, 0.178, 0.022, 0.0085, 0.026, 0.018);   // sideburns
+    }
     if (st === "buzz") cap(0.095, 0.104, 0.105, 0.18, -0.012);
     else if (st === "short" || st === "long" || st === "ponytail") cap(0.098, 0.096, 0.104, 0.195, -0.016);
     else if (st === "bob") { cap(0.104, 0.1, 0.108, 0.19, -0.02); for (const sg of [-1, 1]) add(h, BALL(), H, sg * 0.082, 0.14, -0.02, 0.03, 0.075, 0.075); }
@@ -207,6 +229,7 @@ export function peopleKit({ THREE }) {
       add(h, NUB(), shade(H, 0.7), 0, 0.2, -0.104, 0.022, 0.022, 0.016);                          // its band
       taper(h, [0, 0.2, -0.11], [0, 0.04, -0.155], 0.03, 0.016, H); joint(h, [0, 0.04, -0.155], 0.016, H);
     }
+    made = was;
     if (D.hat === "beanie") {
       add(h, BALL(), D.hatC, 0, 0.225, -0.012, 0.101, 0.085, 0.108);
       add(h, CYL(), shade(D.hatC, 0.82), 0, 0.215, -0.012, 0.102, 0.036, 0.109);                  // its turned-up cuff, above the eyebrows
@@ -281,6 +304,20 @@ export function peopleKit({ THREE }) {
       for (const sg of [-1, 1]) tube(g, [sg * 0.05, y + 0.59, 0.02], [sg * 0.008, y + 0.36, front(D, 0.36) + 0.012], 0.004, 0x2a5d9a);
       add(g, RBOX(), 0xf2f2f2, 0, y + 0.33, front(D, 0.33) + 0.015, 0.055, 0.08, 0.01);
     }
+    if (fine) {                                            // the shoulders' slope, from the neck out over the tops of the arms
+      const yoke = (u0, u1, color, grow) => add(g, geo(`yoke${D.fem}${b}${shw.toFixed(3)}${u0}${u1}${grow}`, () => {
+        const pos = [], idx = [], N = 14, M = 16;
+        for (let i = 0; i <= N; i++) {
+          const u = u0 + (u1 - u0) * i / N, a = Math.abs(u), up = 0.528 + 0.072 * Math.pow(1 - a, 1.5), low = 0.42 - 0.05 * (1 - a), rz = (0.055 + 0.006 * (1 - a)) * b * grow;
+          for (let j = 0; j <= M; j++) { const t = j / M * Math.PI * 2; pos.push(u * shw, (up + low) / 2 + (up - low) / 2 * grow * Math.cos(t), -0.004 + rz * Math.sin(t)); }
+        }
+        for (let i = 0; i < N; i++) for (let j = 0; j < M; j++) { const p = i * (M + 1) + j, q = p + M + 1; idx.push(p, p + 1, q, q, p + 1, q + 1); }
+        const ge = new THREE.BufferGeometry(); ge.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); ge.setIndex(idx); ge.computeVertexNormals();
+        const nn = ge.attributes.normal; for (let i = 0; i <= N; i++) { const p = i * (M + 1), q = p + M, n = new THREE.Vector3().fromBufferAttribute(nn, p).add(new THREE.Vector3().fromBufferAttribute(nn, q)).normalize(); nn.setXYZ(p, n.x, n.y, n.z); nn.setXYZ(q, n.x, n.y, n.z); }
+        return ge;
+      }), color, 0, y, 0, 1, 1, 1);
+      yoke(-1, 1, sleeve, 1); if (D.top === "vest" || D.top === "quilted") yoke(-0.8, 0.8, D.topC, 1.05);
+    }
     // the arms
     const UA = 0.285, FA = 0.255, sh = (sg) => new THREE.Vector3(sg * shw, y + 0.475, -0.005);
     const at = (sg, dx, dy, dz) => new THREE.Vector3(sg * dx, y + dy, dz);
@@ -302,10 +339,19 @@ export function peopleKit({ THREE }) {
       const E = S.clone().addScaledVector(dir, x).addScaledVector(pole, hgt), W = S.clone().addScaledVector(dir, d), fd = W.clone().sub(E).normalize();
       const r = (v) => v * b * (D.top === "quilted" || D.top === "raincoat" || D.top === "coat" ? 1.1 : 1), cover = long ? sleeve : D.skin;
       const a = S.toArray(), e = E.toArray(), w = W.toArray();
-      joint(g, a, r(0.05), sleeve); taper(g, a, e, r(0.048), r(0.042), cover);
+      if (fine) blob(g, S.clone().addScaledVector(E.clone().sub(S).normalize(), 0.03).toArray(), E.clone().sub(S).normalize(), r(0.054), r(0.085), r(0.056), sleeve);   // the deltoid
+      joint(g, a, r(0.05), sleeve); taper(g, a, e, r(fine ? 0.052 : 0.048), r(0.042), cover);
       if (!long) taper(g, a, S.clone().lerp(E, 0.5).toArray(), r(0.056), r(0.052), sleeve);   // a short sleeve
       joint(g, e, r(0.042), cover); taper(g, e, w, r(0.041), r(0.032), cover);
       if (long) joint(g, w, r(0.036), cover);
+      if (fine) {                                          // a cuff; the palm, the fingers curling a little past it, and the thumb in front
+        if (long) taper(g, W.clone().addScaledVector(fd, -0.03).toArray(), W.clone().addScaledVector(fd, 0.012).toArray(), r(0.0365), r(0.037), shade(cover, 0.84));
+        const c = (u, dx, dz) => { const v = W.clone().addScaledVector(fd, u); v.x += dx; v.z += dz; return v.toArray(); };
+        const curl = fd.clone().add(new THREE.Vector3(-sg * 0.35, 0, 0.12)).normalize(), thumb = fd.clone().add(new THREE.Vector3(-sg * 0.25, 0, 0.75)).normalize();
+        blob(g, c(0.042, 0, 0), fd, 0.021, 0.046, 0.038, D.skin);
+        for (let q = 0; q < 4; q++) blob(g, c(0.09 - 0.006 * Math.abs(q - 1.4), -sg * 0.008, 0.024 - q * 0.0165), curl, 0.0088, 0.034, 0.0088, D.skin);
+        blob(g, c(0.045, -sg * 0.01, 0.036), thumb, 0.0098, 0.031, 0.0105, D.skin);
+      } else
       blob(g, W.clone().addScaledVector(fd, 0.05).toArray(), fd, 0.033, 0.055, 0.042, D.skin);   // hand
       return W.clone().addScaledVector(fd, 0.07);
     });
@@ -341,15 +387,27 @@ export function peopleKit({ THREE }) {
   };
   // the legs, from the hip joints down; stride (1 or -1) sets one forward and the other back, mid-step
   // gait (0 to 1) instead: a moment of a walking cycle (see walking, below)
+  // (fine) one leg from the hip through the knee to the ankle: trousers hanging straight to a hem over the shoe, or a bare leg with its calf
+  const legParts = (g, D, b, hip, knee, ankle, color) => {
+    if (color === D.skin || D.top === "dress") {
+      taper(g, knee, hip, 0.052 * b, 0.078 * b, color); joint(g, knee, 0.0525 * b, color); taper(g, ankle, knee, 0.034 * b, 0.05 * b, color);
+      const u = (i) => knee[i] + (ankle[i] - knee[i]) * 0.3; blob(g, [u(0), u(1), u(2) - 0.012], new THREE.Vector3(knee[0] - ankle[0], knee[1] - ankle[1], knee[2] - ankle[2]).normalize(), 0.05 * b, 0.12, 0.053 * b, color);
+      return;
+    }
+    taper(g, knee, hip, 0.063 * b, 0.086 * b, color); joint(g, knee, 0.0625 * b, color);
+    const L = [0, 1, 2].map((i) => ankle[i] + (knee[i] - ankle[i]) * 0.02), hem = [0, 1, 2].map((i) => ankle[i] + (knee[i] - ankle[i]) * 0.1);
+    taper(g, L, knee, 0.055 * b, 0.062 * b, color); taper(g, L, hem, 0.0565 * b, 0.0565 * b, shade(color, 0.82));
+  };
   const legs = (g, D, stride = 0, gait = null) => {
     if (gait !== null) return gaitLegs(g, D, gait);
     const b = D.build, skirt = D.top === "dress", shin = skirt ? (D.bare ? D.skin : D.legsC) : D.legsC;
     for (const sg of [-1, 1]) {
       const f = sg * stride, x = sg * 0.088 * b;
       const hip = [x, HIP, 0], knee = [x, 0.47, 0.008 + f * 0.11], ankle = [x * 0.95, 0.09, f * 0.24];
-      taper(g, knee, hip, 0.058 * b, 0.082 * b, shin); joint(g, knee, 0.057 * b, shin); taper(g, ankle, knee, 0.04 * b, 0.056 * b, shin);
+      if (fine) legParts(g, D, b, hip, knee, ankle, shin); else {
+      taper(g, knee, hip, 0.058 * b, 0.082 * b, shin); joint(g, knee, 0.057 * b, shin); taper(g, ankle, knee, 0.04 * b, 0.056 * b, shin); }
       const fz = 0.045 + f * 0.24;
-      if (D.shoes === "sneakers") { add(g, RBOX(), 0xf0eee8, x, 0.02, fz, 0.1, 0.035, 0.27); add(g, NUB(), D.shoeC, x, 0.055, fz - 0.005, 0.05, 0.042, 0.12); }
+      if (D.shoes === "sneakers") { add(g, RBOX(), 0xf0eee8, x, 0.02, fz, fine ? 0.09 : 0.1, fine ? 0.03 : 0.035, fine ? 0.25 : 0.27); add(g, NUB(), D.shoeC, x, 0.055, fz - 0.005, 0.05, 0.042, 0.12); }
       else if (D.shoes === "boots") { taper(g, [x * 0.95, 0.03, f * 0.24], [x * 0.95, 0.17, f * 0.24], 0.052, 0.047, D.shoeC); add(g, NUB(), D.shoeC, x, 0.045, fz, 0.052, 0.045, 0.13); }
       else if (D.shoes === "flats") add(g, NUB(), D.shoeC, x, 0.03, fz, 0.044, 0.03, 0.118);
       else add(g, NUB(), D.shoeC, x, 0.042, fz, 0.048, 0.04, 0.125);
@@ -367,8 +425,9 @@ export function peopleKit({ THREE }) {
       const x = sg * 0.088 * b, hy = HIP - dip(gait), ay = 0.09 + lift, dy = ay - hy, d = Math.min(Math.hypot(dy, z), UL + LL - 0.002);
       const along = (UL * UL - LL * LL + d * d) / (2 * d), out = Math.sqrt(Math.max(0, UL * UL - along * along)), uy = dy / d, uz = z / d;
       const hip = [x, hy, 0], knee = [x, hy + uy * along + uz * out, uz * along - uy * out], ankle = [x * 0.95, ay, z], fz = z + 0.045;
-      taper(g, knee, hip, 0.058 * b, 0.082 * b, skin); joint(g, knee, 0.057 * b, skin); taper(g, ankle, knee, 0.04 * b, 0.056 * b, skin);
-      if (D.shoes === "sneakers") { add(g, RBOX(), 0xf0eee8, x, 0.02 + lift, fz, 0.1, 0.035, 0.27, tip); add(g, NUB(), D.shoeC, x, 0.055 + lift, fz - 0.005, 0.05, 0.042, 0.12, tip); }
+      if (fine) legParts(g, D, b, hip, knee, ankle, skin); else {
+      taper(g, knee, hip, 0.058 * b, 0.082 * b, skin); joint(g, knee, 0.057 * b, skin); taper(g, ankle, knee, 0.04 * b, 0.056 * b, skin); }
+      if (D.shoes === "sneakers") { add(g, RBOX(), 0xf0eee8, x, 0.02 + lift, fz, fine ? 0.09 : 0.1, fine ? 0.03 : 0.035, fine ? 0.25 : 0.27, tip); add(g, NUB(), D.shoeC, x, 0.055 + lift, fz - 0.005, 0.05, 0.042, 0.12, tip); }
       else if (D.shoes === "boots") { taper(g, [x * 0.95, 0.03 + lift, z], [x * 0.95, 0.17 + lift, z], 0.052, 0.047, D.shoeC); add(g, NUB(), D.shoeC, x, 0.045 + lift, fz, 0.052, 0.045, 0.13, tip); }
       else if (D.shoes === "flats") add(g, NUB(), D.shoeC, x, 0.03 + lift, fz, 0.044, 0.03, 0.118, tip);
       else add(g, NUB(), D.shoeC, x, 0.042 + lift, fz, 0.048, 0.04, 0.125, tip);
@@ -390,8 +449,7 @@ export function peopleKit({ THREE }) {
     if (stride || gait !== null) D.pose = "walk";
     if (gait !== null && hands) hands = hands.map((q) => q && [q[0], q[1] + dip(gait), q[2]]);   // (what they hold doesn't bob)
     const h = hands || (stride || gait !== null ? [[-0.22, -0.1, 0.04 + 0.16 * stride], [0.22, -0.1, 0.04 - 0.16 * stride]] : [null, null]);
-    legs(g, D, stride, gait);
-    upper(g, D, HIP - (gait === null ? 0 : dip(gait)), { hands: h });
+    as(1, () => { legs(g, D, stride, gait); upper(g, D, HIP - (gait === null ? 0 : dip(gait)), { hands: h }); });
     g.scale.setScalar(tall);
     g.userData.tall = tall;
     return g;
@@ -418,7 +476,7 @@ export function peopleKit({ THREE }) {
     add(g, RBOX(), 0x1c1e20, 0, 0.49, 0.03, 0.46, 0.07, 0.46);                                     // seat, backrest, footplate
     add(g, RBOX(), 0x1c1e20, 0, 0.76, -0.235, 0.46, 0.42, 0.05);
     add(g, RBOX(), 0x4a4f54, 0, 0.1, 0.52, 0.34, 0.03, 0.16);
-    upper(g, D, 0.6, { hands: [[-0.33, -0.135, 0.15], [0.33, -0.135, 0.15]], seated: true });     // hands on the rims, toward their tops
+    as(1, () => upper(g, D, 0.6, { hands: [[-0.33, -0.135, 0.15], [0.33, -0.135, 0.15]], seated: true }));     // hands on the rims, toward their tops
     return g;
   };
   const withStroller = (k, gait = null) => {
@@ -513,6 +571,55 @@ export function peopleKit({ THREE }) {
 
   /* ---- placed groups, merged: one mesh, coloured by vertex, instead of a draw for every part of every person ---- */
   const merged = new THREE.MeshMatcapMaterial({ vertexColors: true, matcap, side: THREE.DoubleSide });
+  // fine: aRest is each point's place on its person as first posed (so folds go along when they walk), aMade what it's made of
+  if (fine) {
+    merged.customProgramCacheKey = () => "people-fine";
+    merged.onBeforeCompile = (s) => {
+      s.vertexShader = "attribute vec3 aRest; attribute float aMade; varying vec3 vRest; varying float vMade;\n" + s.vertexShader.replace("#include <begin_vertex>", "#include <begin_vertex>\n vRest = aRest; vMade = aMade;");
+      s.fragmentShader = `varying vec3 vRest; varying float vMade;
+        float pH(vec3 p) { p = fract(p * vec3(0.1031, 0.1030, 0.0973)); p += dot(p, p.yxz + 33.33); return fract((p.x + p.y) * p.z); }
+        float pN(vec3 p) { vec3 i = floor(p), f = fract(p); f = f * f * (3.0 - 2.0 * f);
+          return mix(mix(mix(pH(i), pH(i + vec3(1,0,0)), f.x), mix(pH(i + vec3(0,1,0)), pH(i + vec3(1,1,0)), f.x), f.y),
+            mix(mix(pH(i + vec3(0,0,1)), pH(i + vec3(1,0,1)), f.x), mix(pH(i + vec3(0,1,1)), pH(i + vec3(1,1,1)), f.x), f.y), f.z); }
+        ` + s.fragmentShader
+        .replace("#include <color_fragment>", `#include <color_fragment>
+          vec3 pq = vRest + 40.0; bool cloth = vMade > 0.5 && vMade < 1.5, skin = vMade > 1.5 && vMade < 2.5, hair = vMade > 2.5;
+          float folds = 0.0;
+          if (cloth) {                                    // worn unevenly, creased across, and its weave
+            vec3 w = pq + 0.05 * vec3(pN(pq * 7.0), pN(pq * 7.0 + 9.0), pN(pq * 7.0 + 21.0));
+            folds = pN(w * vec3(11.0, 24.0, 11.0)) - 0.5;
+            diffuseColor.rgb *= 1.0 + 0.17 * folds + 0.06 * (pN(pq * 5.0) - 0.5) + 0.1 * (pN(pq * vec3(210.0, 260.0, 210.0)) - 0.5);
+          } else if (hair) diffuseColor.rgb *= 0.72 + 0.62 * pN(pq * vec3(120.0, 16.0, 120.0));
+          else if (skin) diffuseColor.rgb *= 1.0 + 0.09 * (pN(pq * 26.0) - 0.5);`)
+        .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>
+          if (cloth) normal = normalize(normal + 0.3 * (vec3(pN(pq * vec3(11.0, 24.0, 11.0) + 3.0), pN(pq * vec3(11.0, 24.0, 11.0) + 57.0), 0.5) - 0.5));
+          vec3 upN = inverseTransformDirection(normal, viewMatrix);`)
+        .replace("#include <opaque_fragment>", `outgoingLight *= mix(0.6, 1.1, smoothstep(-0.9, 0.9, upN.y));      // lit from above, shaded beneath
+          if (skin) outgoingLight *= mix(vec3(1.0, 0.93, 0.9), vec3(1.0), smoothstep(0.05, 0.4, abs(dot(normal, normalize(vViewPosition)))));
+          #include <opaque_fragment>`);
+    };
+  }
+  // soft shadows on the ground under placed groups, one mesh for them all; up: how far over the ground they stand on
+  let softTex = null;
+  const contact = (groups, up = 0.018) => {
+    if (!softTex) {
+      const cv = document.createElement("canvas"); cv.width = cv.height = 64;
+      const c = cv.getContext("2d"), gr = c.createRadialGradient(32, 32, 2, 32, 32, 32);
+      gr.addColorStop(0, "rgba(0,0,0,0.5)"); gr.addColorStop(0.45, "rgba(0,0,0,0.25)"); gr.addColorStop(1, "rgba(0,0,0,0)");
+      c.fillStyle = gr; c.fillRect(0, 0, 64, 64); softTex = new THREE.CanvasTexture(cv);
+    }
+    const pos = [], uv = [], idx = [], v = new THREE.Vector3(), m = new THREE.Matrix4(), box = new THREE.Box3();
+    for (const g of groups) {
+      g.updateMatrixWorld(true); box.makeEmpty(); const inv = g.matrixWorld.clone().invert();
+      g.traverse((o) => { if (!o.isMesh) return; m.multiplyMatrices(inv, o.matrixWorld); if (!o.geometry.boundingBox) o.geometry.computeBoundingBox(); const b = o.geometry.boundingBox.clone().applyMatrix4(m); if (b.min.y < 0.5) box.union(b); });   // (what's near the ground: feet, wheels, a case)
+      if (box.isEmpty()) continue;
+      const n = pos.length / 3, [x0, x1, z0, z1] = [box.min.x - 0.16, box.max.x + 0.16, box.min.z - 0.12, box.max.z + 0.12];
+      for (const [x, z, a, b] of [[x0, z0, 0, 0], [x1, z0, 1, 0], [x1, z1, 1, 1], [x0, z1, 0, 1]]) { v.set(x, up, z).applyMatrix4(g.matrixWorld); pos.push(v.x, v.y, v.z); uv.push(a, b); }
+      idx.push(n, n + 2, n + 1, n, n + 3, n + 2);
+    }
+    const ge = new THREE.BufferGeometry(); ge.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); ge.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2)); ge.setIndex(idx);
+    return new THREE.Mesh(ge, new THREE.MeshBasicMaterial({ map: softTex, transparent: true, depthWrite: false, toneMapped: false }));
+  };
   const bake = (groups) => {
     const parts = []; let nv = 0, ni = 0;
     for (const g of groups) {
@@ -520,12 +627,17 @@ export function peopleKit({ THREE }) {
       g.traverse((o) => { if (o.isMesh) { parts.push(o); const n = o.geometry.attributes.position.count; nv += n; ni += o.geometry.index ? o.geometry.index.count : n; } });
     }
     const pos = new Float32Array(nv * 3), nor = new Float32Array(nv * 3), col = new Uint8Array(nv * 3), idx = new Uint32Array(ni);
-    const v = new THREE.Vector3(), nm = new THREE.Matrix3();
+    const v = new THREE.Vector3(), nm = new THREE.Matrix3(), rest = fine && new Float32Array(nv * 3), what = fine && new Uint8Array(nv), inv = new THREE.Matrix4();
     let ov = 0, oi = 0;
     for (const o of parts) {
       const gm = o.geometry, P = gm.attributes.position, N = gm.attributes.normal, n = P.count, c = o.material.color;
       const cr = Math.round(c.r * 255), cg = Math.round(c.g * 255), cb = Math.round(c.b * 255);
       nm.getNormalMatrix(o.matrixWorld);
+      if (fine) {
+        let top = o; while (top.parent && !groups.includes(top)) top = top.parent;
+        inv.copy(top.matrixWorld).invert().multiply(o.matrixWorld);
+        for (let i = 0; i < n; i++) { v.fromBufferAttribute(P, i).applyMatrix4(inv); v.toArray(rest, (ov + i) * 3); what[ov + i] = o.userData.made || 0; }
+      }
       for (let i = 0; i < n; i++) {
         const j = (ov + i) * 3;
         v.fromBufferAttribute(P, i).applyMatrix4(o.matrixWorld); pos[j] = v.x; pos[j + 1] = v.y; pos[j + 2] = v.z;
@@ -539,6 +651,7 @@ export function peopleKit({ THREE }) {
     const geom = new THREE.BufferGeometry();
     geom.setAttribute("position", new THREE.BufferAttribute(pos, 3)); geom.setAttribute("normal", new THREE.BufferAttribute(nor, 3));
     geom.setAttribute("color", new THREE.BufferAttribute(col, 3, true)); geom.setIndex(new THREE.BufferAttribute(idx, 1));
+    if (fine) { geom.setAttribute("aRest", new THREE.BufferAttribute(rest, 3)); geom.setAttribute("aMade", new THREE.BufferAttribute(what, 1)); }
     geom.computeBoundingSphere();
     return new THREE.Mesh(geom, merged);
   };
@@ -558,5 +671,5 @@ export function peopleKit({ THREE }) {
     return mesh;
   };
 
-  return { walking, hash, pick, describe, tallOf, person, crowd, walker, wheelchairUser, withStroller, withBike, suitcase, traveller, couple, family, turnHeads, bake };
+  return { walking, hash, pick, describe, tallOf, person, crowd, walker, wheelchairUser, withStroller, withBike, suitcase, traveller, couple, family, turnHeads, bake, contact };
 }
