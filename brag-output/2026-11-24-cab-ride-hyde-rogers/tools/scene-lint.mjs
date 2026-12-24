@@ -15,8 +15,8 @@
  *
  * It opens index.html in Google Chrome (CHROME=..., CHROME_ARGS adds flags, as for tools/direct-render.mjs), waits for
  * window.__cabRide, and reads window.__cabRide.debug ({ THREE, scene, peopleSpots, at, stations }, assets/cab-ride.js).
- * Only one headless Chrome at a time on a 16 GB Mac: if one is running already (another job), it waits for it, up to
- * 20 min. The scene is as view() leaves it (daylight, the train hidden); the people are the merged meshes of those
+ * Only one headless Chrome at a time on a 16 GB Mac: if another one is busy, it waits for it, up to 20 min (--no-wait
+ * goes ahead; an idle one is ignored). The scene is as view() leaves it (daylight, the train hidden); the people are the merged meshes of those
  * waiting (their matcap material), which the floor and sign checks leave out. Rays are cast against the scene's own
  * triangles, gathered into a grid near the stations and the signs (three.js's Raycaster would test every triangle of
  * the city's merged meshes on every ray).
@@ -70,11 +70,18 @@ const opts = { only: ONLY, station: arg("station", null), step: +arg("step", 0.2
 const T0 = Date.now(), log = (...a) => console.error(...a);
 
 /* ---- one headless Chrome at a time: wait for another job's to finish ---- */
-const otherChrome = () => { try { return execFileSync("pgrep", ["-f", "Google Chrome.*--headless"]).toString().trim(); } catch { return ""; } };
-for (let waited = 0; !process.argv.includes("--no-wait") && otherChrome(); waited += 30) {   // (--no-wait: go ahead beside an idle one left by another project)
-  if (waited >= 1200) { console.error("scene-lint: another headless Chrome has been running for 20 min; giving up"); process.exit(2); }
-  log(`scene-lint: another headless Chrome is running; waiting (${waited} s so far)`);
-  await new Promise((r) => setTimeout(r, 30000));
+// (one that's busy: 10% of a core or more with its child processes; one left open and idle isn't worth waiting for)
+const otherChrome = () => {
+  try {
+    const all = execFileSync("ps", ["-axo", "pid=,ppid=,%cpu=,command="], { maxBuffer: 1 << 26 }).toString().trim().split("\n").map((l) => l.trim().match(/^(\d+)\s+(\d+)\s+([\d.,]+)\s+(.*)$/)).filter(Boolean);
+    const heads = new Set(all.filter((p) => /chrom/i.test(p[4]) && p[4].includes("--headless")).map((p) => p[1]));
+    return all.reduce((s, p) => s + (heads.has(p[1]) || heads.has(p[2]) ? parseFloat(p[3].replace(",", ".")) : 0), 0) >= 10;
+  } catch { return false; }
+};
+for (let waited = 0; !process.argv.includes("--no-wait") && otherChrome(); waited += 10) {   // (--no-wait: go ahead beside an idle one left by another project)
+  if (waited >= 1200) { console.error("scene-lint: another headless Chrome has been busy for 20 min; giving up"); process.exit(2); }
+  if (waited % 30 === 0) log(`scene-lint: another headless Chrome is busy; waiting (${waited} s so far)`);
+  await new Promise((r) => setTimeout(r, 10000));
 }
 
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json",
@@ -93,7 +100,7 @@ try {
   const page = await browser.newPage();
   page.on("pageerror", (e) => console.error("page error:", e.message));
   const size = SHOTS ? "1280x720" : "640x360";
-  await page.goto(`http://127.0.0.1:${server.address().port}/index.html?size=${size}&web${QUERY ? "&" + QUERY : ""}`, { waitUntil: "load" });
+  await page.goto(`http://127.0.0.1:${server.address().port}/index.html?size=${size}&web${QUERY ? "&" + QUERY : ""}`, { waitUntil: "load", timeout: 180000 });
   log("scene-lint: building the scene ...");
   await page.waitForFunction(() => !!window.__cabRide, { timeout: 300000, polling: 1000 });
   log(`scene-lint: built in ${((Date.now() - T0) / 1000).toFixed(0)} s; checking ...`);
@@ -217,6 +224,8 @@ function lint(opts) {
   const owners = [], ownerOf = new Map();
   const signOf = new Map(); signs.forEach((g, i) => g.traverse((o) => signOf.set(o, i)));
   let T = new Float64Array(9 * 65536), TO = new Int32Array(65536), nT = 0;
+  const rim = new Map(), RIM = new Set();   // (and the big ones in the cells just outside, for the small triangles that stick out of the edge)
+  for (const k of interest) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) { const q = k + a * 8192 + b; if (!interest.has(q)) RIM.add(q); }
   const fine = new Map(), big = new Map(), fk = (fx, fz) => (fx + 65536) * 131072 + (fz + 65536);
   const push = (m, k, i) => { const a = m.get(k); if (a) a.push(i); else m.set(k, [i]); };
   const skipMat = (mt) => !mt || mt.visible === false || mt.isShadowMaterial || mt.colorWrite === false || mt.blending === THREE.AdditiveBlending
@@ -242,9 +251,9 @@ function lint(opts) {
       if (!hit) continue;
       if (nT >= TO.length) { const T2 = new Float64Array(T.length * 2); T2.set(T); T = T2; const O2 = new Int32Array(TO.length * 2); O2.set(TO); TO = O2; }
       const j = nT * 9;
-      for (const [k, vi] of [[0, a], [3, b], [6, c]]) { T[j + k] = W[vi * 3]; T[j + k + 1] = W[vi * 3 + 1]; T[j + k + 2] = W[vi * 3 + 2]; }
+      for (let k = 0; k < 3; k++) { const vi = k === 0 ? a : k === 1 ? b : c; T[j + k * 3] = W[vi * 3]; T[j + k * 3 + 1] = W[vi * 3 + 1]; T[j + k * 3 + 2] = W[vi * 3 + 2]; }
       TO[nT] = owner;
-      if (x1 - x0 > 16 || z1 - z0 > 16) { for (let cx = cx0; cx <= cx1; cx++) for (let cz = cz0; cz <= cz1; cz++) { const k = ck(cx, cz); if (interest.has(k)) push(big, k, nT); } }
+      if (x1 - x0 > 16 || z1 - z0 > 16) { for (let cx = cx0; cx <= cx1; cx++) for (let cz = cz0; cz <= cz1; cz++) { const k = ck(cx, cz); if (interest.has(k)) push(big, k, nT); else if (RIM.has(k)) push(rim, k, nT); } }
       else for (let fx = Math.floor(x0); fx <= Math.floor(x1); fx++) for (let fz = Math.floor(z0); fz <= Math.floor(z1); fz++) push(fine, fk(fx, fz), nT);
       nT++;
     }
@@ -282,14 +291,54 @@ function lint(opts) {
     const tex = mt.map?.image?.src ? " " + mt.map.image.src.split("/").pop().slice(0, 40) : mt.map ? " textured" : "";
     return `${name ? `"${name}" ` : ""}${mt.type.replace("Material", "")} ${col}${tex}${inst ? " (instanced)" : ""}${glass ? " (see-through)" : ""}`;
   };
+  const NONE = [];
   // the triangles whose cells touch a box (x0..x1, z0..z1), each once
   let stamp = new Int32Array(nT), stampN = 0;
   const near = (x0, z0, x1, z1) => {
     stampN++; const out = [];
     const add = (a) => { if (a) for (const i of a) if (stamp[i] !== stampN) { stamp[i] = stampN; out.push(i); } };
     for (let fx = Math.floor(x0); fx <= Math.floor(x1); fx++) for (let fz = Math.floor(z0); fz <= Math.floor(z1); fz++) add(fine.get(fk(fx, fz)));
-    for (let cx = Math.floor(x0 / CC); cx <= Math.floor(x1 / CC); cx++) for (let cz = Math.floor(z0 / CC); cz <= Math.floor(z1 / CC); cz++) add(big.get(ck(cx, cz)));
+    // (of the big ones in those cells, only those whose own bounds come within 4 m of the box)
+    const X0 = x0 - 4, X1 = x1 + 4, Z0 = z0 - 4, Z1 = z1 + 4;
+    for (let cx = Math.floor(x0 / CC); cx <= Math.floor(x1 / CC); cx++) for (let cz = Math.floor(z0 / CC); cz <= Math.floor(z1 / CC); cz++) for (const i of big.get(ck(cx, cz)) || NONE) {
+      if (stamp[i] === stampN) continue; stamp[i] = stampN;
+      const j = i * 9;
+      if (Math.max(T[j], T[j + 3], T[j + 6]) >= X0 && Math.min(T[j], T[j + 3], T[j + 6]) <= X1 && Math.max(T[j + 2], T[j + 5], T[j + 8]) >= Z0 && Math.min(T[j + 2], T[j + 5], T[j + 8]) <= Z1) out.push(i);
+    }
     return out;
+  };
+  // the big triangles over one 1 m cell: each 32 m cell's are sorted into its 1 m cells the first time one is asked for,
+  // by the triangle's own outline (not its bounds) with a little to spare, so a floor point or a small triangle isn't
+  // tested against every big triangle within 32 m
+  const bigIn = new Map(), SPARE = Math.max(0.02, 4 * opts.flickerGap);
+  const bigAt = (fx, fz) => {
+    const cx = Math.floor(fx / CC), cz = Math.floor(fz / CC), k = ck(cx, cz), list = big.get(k) || rim.get(k); if (!list) return NONE;
+    let cells = bigIn.get(k);
+    if (!cells) {
+      cells = new Array(CC * CC); bigIn.set(k, cells);
+      for (const i of list) {
+        const j = i * 9, X = [T[j], T[j + 3], T[j + 6]], Z = [T[j + 2], T[j + 5], T[j + 8]], h = 0.5 + SPARE;
+        const x0 = Math.max(0, Math.floor(Math.min(...X) - SPARE) - cx * CC), x1 = Math.min(CC - 1, Math.floor(Math.max(...X) + SPARE) - cx * CC);
+        const z0 = Math.max(0, Math.floor(Math.min(...Z) - SPARE) - cz * CC), z1 = Math.min(CC - 1, Math.floor(Math.max(...Z) + SPARE) - cz * CC);
+        for (let a = x0; a <= x1; a++) for (let b = z0; b <= z1; b++) {
+          const mx = cx * CC + a + 0.5, mz = cz * CC + b + 0.5; let apart = false;
+          for (let e = 0; e < 3 && !apart; e++) {             // is one of its edges a line with the whole cell on the far side?
+            const f = (e + 1) % 3, g = (e + 2) % 3, nx = Z[f] - Z[e], nz = X[e] - X[f], s = (X[g] - X[e]) * nx + (Z[g] - Z[e]) * nz;
+            const at = (mx - X[e]) * nx + (mz - Z[e]) * nz, r = h * (Math.abs(nx) + Math.abs(nz));
+            apart = Math.min(0, s) > at + r || Math.max(0, s) < at - r;
+          }
+          if (!apart) (cells[a * CC + b] ||= []).push(i);
+        }
+      }
+    }
+    return cells[(fx - cx * CC) * CC + (fz - cz * CC)] || NONE;
+  };
+  // every triangle over the 1 m cell that a point is in
+  let overKey = NaN, overList = NONE;
+  const over = (x, z) => {
+    const fx = Math.floor(x), fz = Math.floor(z), k = fk(fx, fz);
+    if (k !== overKey) { overKey = k; overList = (fine.get(k) || NONE).concat(bigAt(fx, fz)); }
+    return overList;
   };
   // Moller-Trumbore, both faces: distance along the ray (o, unit dir) to triangle i, or Infinity
   const rayTri = (ox, oy, oz, dx, dy, dz, i) => {
@@ -309,6 +358,10 @@ function lint(opts) {
     const n = [e1[1] * e2[2] - e1[2] * e2[1], e1[2] * e2[0] - e1[0] * e2[2], e1[0] * e2[1] - e1[1] * e2[0]], l = Math.hypot(...n) || 1;
     return n.map((c) => c / l);
   };
+  const N = new Float64Array(want("floors") || want("flicker") ? nT * 3 : 0);   // every triangle's normal, for the checks that keep asking
+  for (let i = 0; i < N.length / 3; i++) { const n = triNormal(i); N[i * 3] = n[0]; N[i * 3 + 1] = n[1]; N[i * 3 + 2] = n[2]; }
+  let lapAt = performance.now();
+  const lap = (k) => { const t = performance.now(); stats[k + "Seconds"] = +((t - lapAt) / 1000).toFixed(1); lapAt = t; };
   // first hit along a ray among `cands`, leaving out triangles for which skip(i) is true
   const cast = (o, dir, len, cands, skip) => {
     let best = Infinity, bi = -1;
@@ -400,6 +453,8 @@ function lint(opts) {
     stats.signs = checked; stats.signsOnWalls = wallSigns;
   }
 
+  lap("signs");
+
   /* ======== 2. people ======== */
   if (want("people")) {
     const RAD = { standing: 0.3, traveller: 0.5, couple: 0.7, family: 0.8, wheelchair: 0.6, stroller: 0.7, bike: 0.9 };
@@ -409,12 +464,15 @@ function lint(opts) {
     const loc = (o) => o.label ?? `d ${o.d.toFixed(1)}, lat ${o.side.toFixed(2)}`;
     // each person's own vertices (from the merged meshes): those nearest their spot
     const verts = spots.map(() => []);
+    // (the spots by 1.6 m cell, each in its own and the eight around it: a vertex looks only at the spots near it)
+    const spotsAt = new Map(), sk = (a, b) => a * 1048576 + b;
+    spots.forEach((o, s) => { const a = Math.floor(o.pos.x / 1.6), b = Math.floor(o.pos.z / 1.6); for (let i = -1; i <= 1; i++) for (let k = -1; k <= 1; k++) push(spotsAt, sk(a + i, b + k), s); });
     for (const m of peopleMeshes) {
       const P = m.geometry.attributes.position, mw = m.matrixWorld;
       for (let i = 0; i < P.count; i++) {
         v.fromBufferAttribute(P, i).applyMatrix4(mw);
         let bi = -1, bd = 1.6 ** 2;
-        for (let s = 0; s < spots.length; s++) { const q = spots[s].pos, dd = (q.x - v.x) ** 2 + (q.z - v.z) ** 2; if (dd < bd && v.y > q.y - 0.2 && v.y < q.y + 2.3) { bd = dd; bi = s; } }
+        for (const s of spotsAt.get(sk(Math.floor(v.x / 1.6), Math.floor(v.z / 1.6))) || NONE) { const q = spots[s].pos, dd = (q.x - v.x) ** 2 + (q.z - v.z) ** 2; if (dd < bd && v.y > q.y - 0.2 && v.y < q.y + 2.3) { bd = dd; bi = s; } }
         if (bi >= 0) verts[bi].push(v.x, v.y, v.z);
       }
     }
@@ -442,18 +500,21 @@ function lint(opts) {
         cam: cam(mid.clone().add(new THREE.Vector3(2.5, 1.4, 2.5)), mid.clone().setY(mid.y + 0.9)) });
     }
     // in a structure, off the floor
-    const BANDS = [[0.25, 0.6], [0.6, 1.2], [1.2, 1.9]];
+    const BANDS = [[0.25, 0.6], [0.6, 1.2], [1.2, 1.9]], COS15 = Math.cos(Math.PI / 12);
     spots.forEach((A, s) => {
       const p = A.pos, cands = near(p.x - 1.7, p.z - 1.7, p.x + 1.7, p.z + 1.7), V = verts[s];
       let worst = null;
-      for (const [y0, y1] of BANDS) for (let k = 0; k < 12; k++) {
+      // how far the body reaches in each band and each 30-degree sector, in one pass over its vertices
+      const REACH = new Float64Array(BANDS.length * 12).fill(0);
+      for (let i = 0; i < V.length; i += 3) {
+        const ry = V[i + 1] - p.y, rx = V[i] - p.x, rz = V[i + 2] - p.z, l = Math.sqrt(rx * rx + rz * rz); if (!(l > 0)) continue;
+        const k = (Math.round(Math.atan2(rz, rx) / (Math.PI / 6)) + 12) % 12, ang = k * Math.PI / 6;
+        if ((rx * Math.cos(ang) + rz * Math.sin(ang)) / l <= COS15) continue;
+        for (let b = 0; b < BANDS.length; b++) if (ry >= BANDS[b][0] && ry <= BANDS[b][1] && l > REACH[b * 12 + k]) REACH[b * 12 + k] = l;
+      }
+      for (const [bi, [y0, y1]] of BANDS.entries()) for (let k = 0; k < 12; k++) {
         const ang = k * Math.PI / 6, dx = Math.cos(ang), dz = Math.sin(ang);
-        let reach = 0;                                       // how far the body reaches this way, in this band (30-degree sector)
-        for (let i = 0; i < V.length; i += 3) {
-          const ry = V[i + 1] - p.y; if (ry < y0 || ry > y1) continue;
-          const rx = V[i] - p.x, rz = V[i + 2] - p.z, along = rx * dx + rz * dz, l = Math.hypot(rx, rz);
-          if (l > 0 && along / l > Math.cos(Math.PI / 12)) reach = Math.max(reach, l);
-        }
+        const reach = REACH[bi * 12 + k];
         if (reach < 0.05) continue;
         const o = new THREE.Vector3(p.x, p.y + (y0 + y1) / 2, p.z), hit = cast(o, new THREE.Vector3(dx, 0, dz), reach, cands);
         if (hit && reach - hit.t >= 0.03 && (!worst || reach - hit.t > worst.depth)) worst = { depth: reach - hit.t, hit, o, dir: [dx, dz] };
@@ -476,6 +537,8 @@ function lint(opts) {
     stats.people = spots.length;
   }
 
+  lap("people");
+
   /* ======== 3. floors: small steps between walking surfaces ======== */
   if (want("floors")) {
     const STEP = opts.step, LAT = 25, CLEAR = 1.9, MAXSTEP = 0.30, MINSTEP = opts.minStep, CURBS = [0.13, 0.15];
@@ -497,7 +560,7 @@ function lint(opts) {
           const [x, z] = xzAt(G.v0 + b * STEP + 0.0137), id = a * NL + b;
           pos[id * 2] = x; pos[id * 2 + 1] = z;
           const hits = [];
-          for (const i of near(x, z, x, z)) {
+          for (const i of over(x, z)) {
             const j = i * 9;                                  // a vertical ray: the point in the triangle's xz shadow
             const ax = T[j], az = T[j + 2], bx = T[j + 3], bz = T[j + 5], cx = T[j + 6], cz = T[j + 8];
             const den = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(den) < 1e-12) continue;
@@ -508,7 +571,7 @@ function lint(opts) {
           hits.sort((p, q) => q.y - p.y);                     // top down
           const surf = [];
           for (let k = 0; k < hits.length; k++) {
-            const ny = Math.abs(triNormal(hits[k].i)[1]); if (ny < 0.7) continue;
+            const ny = Math.abs(N[hits[k].i * 3 + 1]); if (ny < 0.7) continue;
             const above = k ? hits[k - 1].y - hits[k].y : Infinity;
             if (k && above < 0.005) continue;                 // the same surface twice (two triangles' shared edge, or a double face)
             let room = Infinity; for (let m = k - 1; m >= 0; m--) if (hits[m].y - hits[k].y > 0.005) { room = hits[m].y - hits[k].y; break; }
@@ -519,7 +582,7 @@ function lint(opts) {
       }
       cols += ND * NL;
       // the plane of triangle i, at (x, z)
-      const planeY = (i, x, z) => { const j = i * 9, n = triNormal(i); return T[j + 1] - (n[0] * (x - T[j]) + n[2] * (z - T[j + 2])) / n[1]; };
+      const planeY = (i, x, z) => { const j = i * 9; return T[j + 1] - (N[i * 3] * (x - T[j]) + N[i * 3 + 2] * (z - T[j + 2])) / N[i * 3 + 1]; };
       // walkable: reached from where people stand (and the mezzanine), across neighbours no more than 30 cm apart
       const seeds = [];
       if (S) {
@@ -606,6 +669,7 @@ function lint(opts) {
     }
     stats.floorColumns = cols; stats.curbsSkipped = curbs; stats.walkableSamples = walkable;
   }
+  lap("floors");
   /* ======== 5. flicker: overlapping surfaces of two objects in the same plane (z-fighting) ======== */
   // Two triangles from different objects, parallel, all three corners of one within
   // flickerGap of the other's plane, overlapping by at least flickerMinArea. The depth buffer can't tell which is in
@@ -618,8 +682,8 @@ function lint(opts) {
     // the pictures for opts.confirmFlicker: view() (daylight, the train hidden), read back small
     const rc = document.createElement("canvas"); rc.width = 320; rc.height = 180; const rx = rc.getContext("2d", { willReadFrequently: true });
     const render = (from, to) => { const c = cam(new THREE.Vector3(...from), new THREE.Vector3(...to)); if (Array.isArray(c)) R.view(...c); else shoot(c.from, c.to); rx.drawImage(document.getElementById("cab"), 0, 0, 320, 180); return rx.getImageData(0, 0, 320, 180); };
-    const N = new Float64Array(nT * 3), D = new Float64Array(nT);
-    for (let i = 0; i < nT; i++) { const n = triNormal(i), j = i * 9; N[i * 3] = n[0]; N[i * 3 + 1] = n[1]; N[i * 3 + 2] = n[2]; D[i] = n[0] * T[j] + n[1] * T[j + 1] + n[2] * T[j + 2]; }
+    const D = new Float64Array(nT), LO = new Float32Array(nT), HI = new Float32Array(nT), PAD = 2 * opts.flickerGap + 0.001;   // each one's plane, and its lowest and highest point
+    for (let i = 0; i < nT; i++) { const j = i * 9; D[i] = N[i * 3] * T[j] + N[i * 3 + 1] * T[j + 1] + N[i * 3 + 2] * T[j + 2]; LO[i] = Math.min(T[j + 1], T[j + 4], T[j + 7]); HI[i] = Math.max(T[j + 1], T[j + 4], T[j + 7]) + PAD; }
     // the area where triangles i and k overlap, both projected onto i's plane (convex clipping)
     const overlap = (i, k) => {
       const nx = N[i * 3], ny = N[i * 3 + 1], nz = N[i * 3 + 2], ax = Math.abs(nx), ay = Math.abs(ny), az = Math.abs(nz);
@@ -693,25 +757,37 @@ function lint(opts) {
     };
     const pairs = new Map(), seen = new Set();
     const test = (i, k) => {
-      if (TO[i] === TO[k] || owners[TO[i]].sign >= 0 || owners[TO[k]].sign >= 0 || !fights(TO[i], TO[k])) return;
       const dot = N[i * 3] * N[k * 3] + N[i * 3 + 1] * N[k * 3 + 1] + N[i * 3 + 2] * N[k * 3 + 2];
       if (Math.abs(dot) < 0.999) return;
+      const q = i * 9, r = k * 9;                             // (their bounds, apart in x or in z?)
+      for (let c = 0; c < 3; c += 2) if (Math.min(T[q + c], T[q + c + 3], T[q + c + 6]) > Math.max(T[r + c], T[r + c + 3], T[r + c + 6]) + PAD || Math.min(T[r + c], T[r + c + 3], T[r + c + 6]) > Math.max(T[q + c], T[q + c + 3], T[q + c + 6]) + PAD) return;
       // a one-sided face is seen only from the side it faces: two that are never seen from the same side can't fight
       const seenFrom = (w, sgn) => { const m = matOf(w); return m.side === THREE.DoubleSide ? 3 : (m.side === THREE.BackSide ? -sgn : sgn) > 0 ? 1 : 2; };
       if (!(seenFrom(TO[i], 1) & seenFrom(TO[k], Math.sign(dot)))) return;
       const j = k * 9;
       for (let c = 0; c < 9; c += 3) if (Math.abs(N[i * 3] * T[j + c] + N[i * 3 + 1] * T[j + c + 1] + N[i * 3 + 2] * T[j + c + 2] - D[i]) > opts.flickerGap) return;
+      if (!fights(TO[i], TO[k])) return;
       const key = i < k ? i * nT + k : k * nT + i; if (seen.has(key)) return; seen.add(key);
       const a = overlap(i, k); if (a < 1e-6 || hidden(i, k)) return;
       const pk = TO[i] < TO[k] ? `${TO[i]}/${TO[k]}` : `${TO[k]}/${TO[i]}`, cur = pairs.get(pk) || { area: 0, best: 0, i, k };
       cur.area += a; if (a > cur.best) { cur.best = a; cur.i = i; cur.k = k; } pairs.set(pk, cur);
     };
-    for (const [key, list] of fine) {
-      const fx = Math.floor(key / 131072) - 65536, fz = key % 131072 - 65536, bigs = big.get(ck(Math.floor(fx / CC), Math.floor(fz / CC))) || [];
-      const all = list.concat(bigs);
-      for (let a = 0; a < list.length; a++) for (let b = a + 1; b < all.length; b++) test(list[a], all[b]);
-    }
-    for (const list of big.values()) for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) test(list[a], list[b]);
+    // the pairs worth testing in a list: sorted by height, each against those that start below its top. The first `small`
+    // of the list are the cell's own triangles, the rest big ones (two big ones are left to their 32 m cell)
+    const sweep = (list, small) => {
+      const S = []; for (let a = 0; a < list.length; a++) if (owners[TO[list[a]]].sign < 0) S.push(a);
+      S.sort((a, b) => LO[list[a]] - LO[list[b]] || a - b);
+      for (let a = 0; a < S.length; a++) {
+        const p = S[a], i = list[p], top = HI[i], own = TO[i];
+        for (let b = a + 1; b < S.length; b++) {
+          const q = S[b], k = list[q]; if (LO[k] > top) break;
+          if (TO[k] === own || (p >= small && q >= small)) continue;
+          if (p < q) test(i, k); else test(k, i);
+        }
+      }
+    };
+    for (const [key, list] of fine) sweep(list.concat(bigAt(Math.floor(key / 131072) - 65536, key % 131072 - 65536)), list.length);
+    for (const list of big.values()) sweep(list, list.length);
     let tried = 0, kept = 0;
     for (const { area, i, k } of pairs.values()) {
       if (area < opts.flickerMinArea) continue;
@@ -733,6 +809,8 @@ function lint(opts) {
     if (render && opts.confirmFlicker) { stats.flickerTried = tried; stats.flickerConfirmed = kept; }
     stats.flickerPairs = pairs.size;
   }
+
+  lap("flicker");
 
   /* ======== 4. sky: the cameras near the middle of the sky dome ======== */
   // (the dome follows the camera; left behind, the camera sees its far side from near its edge or outside it, a pale band
