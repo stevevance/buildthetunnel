@@ -90,3 +90,22 @@ The City's decks and their slides, the developer's and architects' renderings an
 - OpenStreetMap (Overpass through the Chicago Cityscape CLI, November 2026): ways 1187740901 and 1561094811. Map data © OpenStreetMap contributors, ODbL.
 - CTBUH Skyscraper Center: Phase 1, 46 floors, 154.2 m (506 ft), 464 homes.
 - Urbanize Chicago, "Full building permit issued for Halsted Pointe Phase 1" (July 23, 2026), https://chicago.urbanize.city/post/full-building-permit-issued-halsted-pointe-phase-1.
+
+## Notes
+
+**2026-12-23 update.** Rebuilt above and around the same site outline, tower positions and heights; the detail list is
+`refs/DETAILS-2026-12-23.md`. Taken from the City's 2026 deck: renderings (`private/cpc-2026-slide-09` to `-15.jpg`), site and landscape plans
+(17, 27), level 3-8 plans (18), hotel plans (20), elevations (21-24), materials (26); and from `private/urbanize-2023-hpa-phase-1-rendering-1.jpg`
+and `-2.jpg` for Phase 1. No new sources.
+
+- Corrected: B2 and C2 are glass and balconies down to level 3 (they had five floors of brick); every garage wall has fins.
+- B2's and C2's rings are the traced floors with notches of up to 2 m squared off, since the glass runs straight behind the balconies.
+- New site features are placed by plan pixels (`PX`), a fit to 16 tower corners: about 1-2 m off at most of them, 4.7 m at the worst.
+- Assumed: balcony depths and wave rhythm, rib, pier and fin spacing, colors (the renderings are at sunset), Pointe Park 1.5 m up, tree
+  sizes, shrubs, furniture, people, cars, roof units and pergolas.
+- The sidecar's `groundElevationNAVD88_m` (179.82) is the site's 2022 LiDAR grade; the planned terrace is higher (+26 ft CCD).
+- Not modeled: the terraces' real fall to the river, the kayak dock, the water taxi stop and the public art sculpture.
+
+## Approved (Steven, 2026-12-23)
+
+Version 2 was approved from its before-and-after pictures. Ready for the models gallery update.

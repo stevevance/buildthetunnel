@@ -169,13 +169,13 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 ## Modeling wishlist
 
 - Halsted Pointe: modeled 2026-11-26 (`assets/halsted-pointe.js`), in the film; refined the same day from the City's Plan
-  Commission deck (November 19, 2026); awaiting Steven's review.
+  Commission deck (November 19, 2026); version 2 approved by Steven 2026-12-23.
 - Foundry Park: modeled 2026-11-26 (`assets/foundry-park.js`), in the film; refined the same day from the City's full Plan
-  Commission deck (January 15, 2026); awaiting Steven's review.
-- Soldier Field: modeled 2026-11-26 (`assets/soldier-field.js`), replacing the `SF` block in `cab-ride.js`; awaiting Steven's review.
+  Commission deck (January 15, 2026); version 2 (December 2026 renderings) approved by Steven 2026-12-23.
+- Soldier Field: modeled 2026-11-26 (`assets/soldier-field.js`), replacing the `SF` block in `cab-ride.js`; version 2 approved by Steven 2026-12-23.
 - Improve the high-rises south of Grant Park by the south portal (One Museum Park, The Grant, NEMA and their
   neighbours; now OSM extrusions).
-  - Modeled 2026-11-26, awaiting Steven's review of `previews/museum-park/`: `assets/museum-park.js`, integrated in
+  - Modeled 2026-11-26; version 2 approved by Steven 2026-12-23: `assets/museum-park.js`, integrated in
     `cab-ride.js`, in `tools/export-models.html`. See NOTES.md, "Shareable modules".
   - Towers: NEMA (way 509032412; parts 1333503937-46, podium 1581043622-24), One Museum Park (parts
     1267940234-44, podium 151479984), The Grant (151371817; parts 1554322545-47), Museum Tower (151477490),
@@ -194,7 +194,7 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
   source are plain and marked assumed. v3 (2026-12-23): both street fronts from 2018 Mapillary views, the roof from the
   County's 2025 aerial; NBC's 2013 photo dropped as too old (Steven). v3 approved by Steven 2026-12-23.
 - Solstice on the Park, 1616 E 56th St: modeled 2026-11-27 (`assets/solstice-on-the-park.js`, references in
-  `refs/solstice-on-the-park/`); in the film since 2026-11-27; awaiting Steven's review.
+  `refs/solstice-on-the-park/`); in the film since 2026-11-27; version 2 approved by Steven 2026-12-23.
 - 875 N Michigan Ave (the old John Hancock Center): modeled and in the film 2026-11-27 (`assets/875-north-michigan.js`,
   references in `refs/875-north-michigan/`), a 20-minute model; v2 approved by Steven 2026-12-23. Replaces OSM's dark box and
   its two orange masts. The X-brace levels and the west antenna's height (424 m) were measured from two photos in v2.
@@ -232,7 +232,7 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
   Roosevelt Collection (`roosevelt-collection.js`), River City (`river-city.js`), the Target at Clark and Roosevelt
   (`target-clark.js`), the Union Station Power House (`union-station-power-plant.js`), the Amtrak and Metra yards
   (`roosevelt-yards.js`), the Roosevelt Rd bridge and viaduct (`roosevelt-road-bridge.js`), and the Rock Island tracks with a
-  Metra train (`rock-island-line.js`). River City's version 3 approved 2026-12-23; the others await Steven's review.
+  Metra train (`rock-island-line.js`). Approved 2026-12-23: River City (version 3), Roosevelt Collection (version 2), the Roosevelt Rd bridge (version 5), the Fire stadium (version 3, December 7 state) and the yards' ground (better trains are model-library to-do #24). The others await Steven's review.
 - Standalone models in the models gallery since 2026-12-04, made for Chicago Cityscape's Development Map (not in the film):
   the CREATE rail projects (Forest Hill Flyover `forest-hill-flyover.js`, 71st St GS19 `gs19-71st-street.js`, Rock Island
   Connection `rock-island-connection.js`, Archer Ave GS9 `archer-gs9.js`), 400 Lake Shore (`lake-shore-400.js`), DuSable

@@ -6152,7 +6152,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           "Trip times: CrossTowner Trip Planner (Conveyal R5)"],
          ["Station art: Art Institute of Chicago (public domain)",
           "Jobs: U.S. Census LODES 2023; stations: Metra GTFS",
-          "Music: \u201cThis Time With Soul!\u201d by laerlooper, CC BY 2.5"]]
+          "Music: \u201cThis Time With Soul!\u201d by laerlooper, CC BY 2.5",
+          "Fire stadium videos: Omni, Devodare_Chicago (YouTube)"]]
           .forEach((lines, c) => lines.forEach((l, i) => text(l, (c ? 810 : COL / K) * K + dx, (580 + i * 24) * K, font, dim)));
       }
       ctx.textAlign = "center";

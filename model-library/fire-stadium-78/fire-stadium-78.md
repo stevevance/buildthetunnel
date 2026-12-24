@@ -1,7 +1,7 @@
 # fire-stadium-78: sources
 
 The Chicago Fire FC stadium (McDonald's Park) at The 78, 1331 S. Wells St. Module: `model-library/fire-stadium-78/fire-stadium-78.js`.
-Counts: construction state (default) 111,108 triangles, 254 instances, 29 materials; designed state 10,318 triangles, 16
+Counts: construction state (default, December 7, 2026) 101,646 triangles, 133 instances, 33 materials; designed state 10,318 triangles, 16
 materials. Build time about 50 ms and 15 ms.
 
 Everything in `private/` is gitignored (news photos, renderings, the PD PDF).
@@ -13,6 +13,7 @@ Everything in `private/` is gitignored (news photos, renderings, the PD PDF).
 | private/render-1.img .. render-6.img | chicago.urbanize.city 2026-05 article images ("McDonald's Park - 1..8 - Chicago Fire FC and Gensler") | Chicago Fire FC / Gensler | News rendering (private) | 2026-05 | West facade over the riverfront lawn, aerial from the west, interior views, north gate | Facade look (glazed and brick bays, red display panels), north gate, roof underside, seat colour; stills 06-08 |
 | private/render-7.img | chicago.urbanize.city 2025-06 ("Chicago Fire at The 78 Chicago - 4 - Related Midwest & Gensler") | Related Midwest / Gensler | News rendering (private) | 2025-06 | "Opening Day 2028" site aerial | Stadium position next to Wells and the river; what Phase 1 includes |
 | private/schell-oct-01..08.jpg | https://chicagoyimby.com/2026/10/the-west-tower-crane-is-already-gone-from-mcdonalds-park.html | Daniel Schell / Chicago YIMBY | Daniel Schell's photos (allowed) | 2026-10-09 | Two-level concrete frame, deck with yellow rails, shoring towers, boom pumps, east tower crane, west crawler crane, red fence | The construction state, October to November 2026 (refs/DETAILS-2026-12-23.md) |
+| private/video-2026-12-07/ | https://www.youtube.com/watch?v=8AmHh4o79ik | Omni (@omni-time), "Chicago Fire FC Stadium (2026) \| The 78 \| Construction Progress" | All rights reserved; private copy, for facts only | 2026-12-07 | Drone circuit of the site, 4:06 | The construction state as it stands: steel, decking, southeast corner, cranes, rows, block walls, climbers, yards (refs/DETAILS-2026-12-07-state.md). No texture, frame, name or logo is used |
 
 Facts without images: Chicago YIMBY's McDonald's Park category (Aug-Oct 2026: bowl forming on the west, south end and
 northwest corner; east crane up in September; west crane down by October 9); the club's update via footballgroundguide.com
@@ -45,9 +46,12 @@ flat at the PD's 12'-0" CCD).
 ## The site on December 7, 2026 (for the next version)
 
 Watched on YouTube on 2026-12-23, facts only: "Chicago Fire FC Stadium (2026) | The 78 | Construction Progress" by Omni (@omni-time),
-https://www.youtube.com/watch?v=8AmHh4o79ik, filmed December 7, 2026, 4:06, all rights reserved. No copy
-was saved: watch it there (0m50 below means the video's time). Nothing from it is used as a texture or published. It replaces Devodare_Chicago's
-December 1 video (https://www.youtube.com/watch?v=_lbkK5IEt50) as the newest found.
+https://www.youtube.com/watch?v=8AmHh4o79ik, filmed December 7, 2026, 4:06, all rights reserved. A reference
+copy is in `private/video-2026-12-07/` (0m50 below means the video's time). Nothing from it is used as a texture or published. It replaces
+Devodare_Chicago's December 1 video (https://www.youtube.com/watch?v=_lbkK5IEt50) as the newest found.
+
+**Credit both creators wherever the model is shown** (Steven, 2026-12-23): Omni (@omni-time) and Devodare_Chicago, on YouTube. In the film's
+end credits, and in the gallery's sources line.
 
 - **Structural steel** stands on the concourse deck along the whole west side, wrapping a bay or two round both corners: brown columns about
   two storeys tall, one level of beams, blue-gray metal decking on the southern half of that level, sloping raker beams at the
@@ -62,3 +66,22 @@ December 1 video (https://www.youtube.com/watch?v=_lbkK5IEt50) as the newest fou
   east (1m40, 2m04, 2m29). No blue wraps.
 - **Ground:** wet gray mud with puddles; a white fence on the north, red printed screens on Wells St, navy on the east; stacked pipe, precast
   and steel at the south; bare trees on Wells St.
+
+## Notes (version 3, the December 7 state, built 2026-12-23)
+
+- **The default state now shows December 7, 2026.** Position, size, field, deck height, bowl, yards, exports, options and site outline are as in
+  version 2; the designed state wasn't touched.
+- **Read from the video:** the 2:28, 3:19 and 3:43 views on YouTube, then the contact sheet and the frames at 26, 50, 100, 124 and 161 s of the private copy.
+- **Corrections to the list above:** the south side has no raker beams either, only the deck. The rough-terrain crane stands about 6 m east of the
+  middle of the south face. The north line's screens are red outside and white inside. The southeast corner is notched by one bay, and one bay
+  of the south face stands out about 4.5 m.
+- **North corners stepped (version 3b, same day):** read from the frames at 87, 100, 112, 149, 161 and 174 s in half column bays. Northwest: the
+  north edge's west end is set back half a bay from j 2 to j 1, and the west edge starts one bay in down to i 2.5. Northeast: the east face is set
+  back half a bay down to i 1.5. Columns, rails, steel, block walls and climbers follow. The designed state keeps square corners.
+- **Assumed:** boom lengths (56 m and 39 m), the northwest raker beams' slope, the step depths to about a quarter of a bay, the columns respaced beside the steps, the notch's exact depth, the east
+  climbers' reach, stock, crews, vehicles and most of the south yard (offices, parking and toilets are from version 2), navy screens on the south.
+- **Not modeled:** the bare trees on Wells Street, the crawler cranes' jibs, the ramp through the north face.
+
+## Approved (Steven, 2026-12-23)
+
+Version 3, the December 7, 2026 state with the stepped north corners, was approved from its before-and-after pictures. Ready for the models gallery update.

@@ -278,11 +278,12 @@ draws a train alone from set viewpoints (front, side, aerial, PowerPack...), for
 - **Soldier Field** (`assets/soldier-field.js`, `buildSoldierField`): replaces the OSM boxes and the instanced columns that
   stood in for it. The 1924 Doric colonnades on both sides (22 columns in a double row, 9.4 m, on a 14 m base; four end
   pavilions with pediments), the old horseshoe wall round the south end, the north plaza and lawn on the garage (13.5 m),
-  and the 2003 bowl: the west grandstand's "saucer" cantilevered over the west colonnade (fascia 34.5-39.7 m, rim frames to
+  and the 2003 bowl: the west grandstand's "saucer" cantilevered over the west colonnade (rim 37.6-43 m, frames to
   44.8 m), the east glass suite building behind the east colonnade (40.5 m), the field and stands. Heights from the 2022
   LiDAR; shapes from OSM's parts and nine Commons photographs (credited in the header). Assumed: the field at street level
-  (it is about 2 m below), column and window details, the soffit and struts. `soldierFieldSite` clears OSM's buildings and
-  keeps the film's trees off the decks. Previews: `previews/soldier-field/`.
+  (it is about 2 m below), column details, the soffit. Updated 2026-12-23: the rim 3 m higher, single struts, the old
+  wall's windows and south entrance, stepped seats, the grounds, light aging. `soldierFieldSite` clears OSM's buildings
+  and keeps the film's trees off, now also from the promenade and the beds west of the north lawn.
 - **Halsted Pointe** (`assets/halsted-pointe.js`, `buildHalstedPointe`, `phases`): Onni's project at the southern tip of
   Goose Island (901 N Halsted), about 280 m east of the line north of the Chicago/Halsted stop. Phase 1 (Hartshorne
   Plunkard, 46 floors, 497 ft, under construction) inside OSM's construction outline (way 1187740901), 7.1 m south of
@@ -1361,6 +1362,10 @@ shows it.
 - Construction now shows October-November 2026: flat deck, bowl poured in sections, open southeast corner (bare columns, shoring,
   plywood, rebar), blue wraps, stock and crews, lower tower crane (jib 30 m), pump and mixers north, yards with tracks.
 - 111,108 tris / 29 mats / 254 instances (designed 10,318 / 16). Details: model-library/fire-stadium-78/refs/DETAILS-2026-12-23.md.
+- **Version 3, 2026-12-23: the site on December 7, 2026** (Omni's drone video, facts only; replaces the October-November state). Steel in
+  two rows down the west deck and round both corners with blue-gray decking, southeast deck complete on shoring, two red crawler cranes and
+  a yellow telescopic crane, bare rakers on the east, block walls and mast climbers northeast, wetter ground. Same place, exports and
+  hook. North corners stepped in as built (v3b). 101,646 tris / 33 mats / 133 instances. Details: model-library/fire-stadium-78/refs/DETAILS-2026-12-07-state.md.
 
 ## DuSable Park (dusable-park.js; dev map, standalone; built 2026-12-03 on the models droplet, trees v2 2026-12-03, tier S)
 
@@ -1519,6 +1524,11 @@ station power plant, the roosevelt road bridge, and the amtrak and metra yards n
   the proposed towers were never built. 3,203 triangles, 15 materials. Its site removes city boxes 1082, 10351, 10700,
   7979, 7980 and 10352-10374. Facades assumed from 2008 renderings (no aerial: the Cook County orthos failed). In the
   film the deck's podium shows as a wall along Roosevelt Rd, because the film's Roosevelt Rd is flat, not a viaduct.
+  - **v2, 2026-12-23** (model-library/roosevelt-collection/): walls, roofs and avenue rebuilt from 2017 and 2026 photos and the 2025
+    aerial; the lines above on facades and counts are v1's. The outer walls are gray corrugated metal, not terracotta and precast;
+    the lofts have recessed balcony bays under dark red canopies, glass south ends and glass middle bays; the roofs have their sedum
+    fields, lawns and air handlers. The outline and city boxes are unchanged. 39,914 triangles, 37 materials. The podium's south
+    wall is now behind the Roosevelt Rd viaduct model. Details: its refs/DETAILS-2026-12-23.md.
 
 - **Target, Clark and Roosevelt** (`assets/target-clark.js`, refs/target-clark/): 1154 S Clark St is the north-WEST corner of
   Clark and Roosevelt (centre -87.63113, 41.86800), east of the Rock Island tracks, not the south-east corner. Outline from
@@ -2006,4 +2016,12 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
   piers, bands, arches, balconies, roofs and streets in place of painted walls. The hotel is limestone now, F.2 (the tower beside the
   line at 246 s) a black frame over a white podium; C.3 and E.4 had been drawn the wrong way round. Same site outline and hook;
   143,300 triangles, 27 materials.
+- **Halsted Pointe v2** (`model-library/halsted-pointe/`, 2026-12-23): rebuilt to the City's November 2026 renderings and elevations. The two
+  wavy towers now run in glass and balconies down to V columns (they had five floors of brick), the garages have bronze fins, B1 and C1 a
+  modeled dark frame, and the beach, Pointe Park, riverwalk, courts and roof decks are laid out from the landscape plan. Same site
+  outline, heights and hook; 124,455 triangles, 43 materials. At 219 s the brick warehouse across the river hides most of the grounds.
+- **Solstice on the Park v2** (`model-library/solstice-on-the-park/`, 2026-12-23): rebuilt from photographs. The bays' glass now slopes back
+  to balconies (it leaned out over the street), in 11 rows (three of three storeys, eight of two) with the stagger the right way round;
+  the ends are cream and tan panels in a warm grey grid, cut back at the corner bays (the west one off Steven's 2020 photo). New roof, garage deck, drive and planting off the aerial.
+  Same site outline, heights and hook; 37,093 triangles, 30 materials. In the film the trees by the tracks hide its street level.
 - `tools/place-audio.mjs` needs `node --preserve-symlinks --preserve-symlinks-main`, as `model-library` is a link (`build.py` passes them).

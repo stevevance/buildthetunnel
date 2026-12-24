@@ -1,8 +1,8 @@
 # Soldier Field: reference images and sources
 
-`model-library/soldier-field/soldier-field.js` draws Holabird & Roche's 1924 colonnades, pavilions and old outer walls with the 2003 seating bowl set inside them, in the stadium's own frame (the field turned 4.2 degrees). The footprints come from OpenStreetMap's stadium outline and its parts (the colonnades and pavilions, the old south wall, the north extensions, the bowl and the pitch), which agree with the LiDAR to a meter or two. The heights and the bowl's shape come from Cook County's 2022 LiDAR (the surface model less the bare-earth model, street grade 181.0 m NAVD88), sampled on a 0.4-0.55 m grid in the stadium's frame and cut into sections across and along the field: the colonnades' 28.0 m cornice, the pavilions' 30.2 m ridges, the east glass building's 40.2-40.5 m roof, the west grandstand's rim and the slope of every stand. The architecture (22 Doric columns a row, the pediments and tile roofs, the saucer's silver rim, dark soffit, inclined glass wall and struts, the white frames on top) was drawn from openly licensed photographs on Wikimedia Commons and from the National Park Service's and Blair Kamin's descriptions.
+`model-library/soldier-field/soldier-field.js` draws Holabird & Roche's 1924 colonnades, pavilions and old outer walls with the 2003 seating bowl set inside them, in the stadium's own frame (the field turned 4.2 degrees). The footprints come from OpenStreetMap's stadium outline and its parts (the colonnades and pavilions, the old south wall, the north extensions, the bowl and the pitch), which agree with the LiDAR to a meter or two. The heights and the bowl's shape come from Cook County's 2022 LiDAR (the surface model less the bare-earth model, street grade 181.0 m NAVD88), sampled on a 0.4-0.55 m grid in the stadium's frame and cut into sections across and along the field: the colonnades' 28.0 m cornice, the pavilions' 30.2 m ridges, the east glass building's 40.2-40.5 m roof, the west grandstand's rim (crest 43.0 m, corrected 2026-12-23) and the slope of every stand. The architecture (22 Doric columns a row, the pediments and tile roofs, the saucer's silver rim, ribbed soffit, inclined glass wall and struts, the white frames on top, the old wall's windows, piers and south entrance) was drawn from openly licensed photographs on Wikimedia Commons and from the National Park Service's and Blair Kamin's descriptions.
 
-Everything here is openly licensed (Creative Commons, public domain) or our own analysis, so all of it is committed to the public repository; this model has no `private/` files.
+Everything here is openly licensed (Creative Commons, public domain) or our own analysis, so all of it is committed to the public repository; the model's `private/pack/` holds only the site pack described below.
 
 ## Openly licensed photographs
 
@@ -38,9 +38,22 @@ LiDAR height maps, sections and OpenStreetMap plots made while building the modu
 | `lidar-zoom-north-end.png` | Our analysis of Cook County's 2022 LiDAR (ISGS, IL_Cook_DSM_2022 and IL_Cook_DTM_2022 image services) | BuildTheTunnel (our analysis) | Our work | 2026-11-26 | The north end in the stadium's frame. | The north stand, the concourse building behind it and the plaza's edge. |
 | `lidar-zoom-south-end.png` | Our analysis of Cook County's 2022 LiDAR (ISGS, IL_Cook_DSM_2022 and IL_Cook_DTM_2022 image services) | BuildTheTunnel (our analysis) | Our work | 2026-11-26 | The south end in the stadium's frame. | The glass building round the south end (7-9 m deep, 124 m south of midfield) and the grandstand's south tip. |
 
+## Update of 2026-12-23
+
+Detail list: `refs/DETAILS-2026-12-23.md`. Fixed: the rim's height, the struts, a glass wall that closed the gap at the south-west, the north lawn's false bank, the building behind the north stand, flicker, and the triangle count (219,140 to under 150,000). Added: the grounds, stepped seating with aisles and vomitories, the old wall's windows, piers and entrance block, the ledge under the colonnades, the sunken walk and the suite building's struts, its roof plant and light aging.
+
+- New source: Cook County orthophoto `CookOrtho2025` (Cook County GIS), 1 ft per pixel, in the site pack `private/pack/` (not in the repository). It gave the grounds, tree positions, aisles, vomitories and roofs. It shows a bare field with an event stage; the model keeps a green football field.
+- The site pack's height map measures from the bare-earth model, which counts the north plaza as ground and has a step across the stadium, so heights north of midfield come from the absolute height map in `refs/` instead.
+- `soldierFieldSite` now returns four rings: OpenStreetMap's outline, the podium (its north end moved from v -200 to -268), the promenade and the planting beds. None reaches DuSable Lake Shore Drive or the railroad.
+- Assumed: aging, roof units' places, tree shapes, the beds' exact levels, planters along the sunken drive's middle, the bank at the north end of the lawn.
+
 ## Other sources the module cites (not saved as files)
 
 - OpenStreetMap (Overpass through the Chicago Cityscape CLI, November 2026): way 24587933 and the parts listed in the module's header. Map data © OpenStreetMap contributors, ODbL.
 - Cook County 2022 LiDAR, Illinois State Geological Survey: https://data.isgs.illinois.edu/arcgis/rest/services/Elevation/IL_Cook_DSM_2022/ImageServer and .../IL_Cook_DTM_2022/ImageServer.
 - National Park Service, "Grant Park Stadium (Soldier Field)": the colonnades "formed by a double row of 32 columns"; the bowl "cantilevered and asymmetrical", its skyboxes rising "four stories beyond the original colonnades on the east side", its "curving steel and glass skin".
 - Blair Kamin (quoted on Northwestern's Atlas blog, 2015): "the bulbous west grandstand that weighs down brutally on Soldier Field's once-proud columns" and the east "wall of 133 glass-clad luxury suites".
+
+## Approved (Steven, 2026-12-23)
+
+Version 2, with the wider site outline, was approved from its before-and-after pictures. Ready for the models gallery update.

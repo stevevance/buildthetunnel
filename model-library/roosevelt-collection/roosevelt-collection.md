@@ -1,11 +1,13 @@
-- **Roosevelt Collection** (`model-library/roosevelt-collection/roosevelt-collection.js`, model-library/roosevelt-collection/refs/): 150 W Roosevelt Rd, for the
-  planned aerial over Roosevelt Rd (t about 136-150 s). Footprints from OSM, heights from a 6 m grid of the 2022 LiDAR
-  (y = 0 at 180.66 m NAVD88): parking podium to the deck at 8.4 m (level with the Roosevelt Rd viaduct), the two shop
-  wings (outer ranges 20 m), the north block 25 m with the AMC cinema's box 28 m, Lofts West and East 40 m with a 45.5 m
-  section each, Delano Court's loop, the lawn, gardens, playground, two pavilions and about 64 trees. Only Phase 1 exists;
-  the proposed towers were never built. 3,203 triangles, 15 materials. Its site removes city boxes 1082, 10351, 10700,
-  7979, 7980 and 10352-10374. Facades assumed from 2008 renderings (no aerial: the Cook County orthos failed). In the
-  film the deck's podium shows as a wall along Roosevelt Rd, because the film's Roosevelt Rd is flat, not a viaduct.
+# Roosevelt Collection: notes
+
+150 W Roosevelt Rd, for the film's aerial over Roosevelt Rd (about 134-150 s). v2, 2026-12-23: walls, roofs and avenue rebuilt from photos and
+the 2025 aerial; what each detail rests on is in `refs/DETAILS-2026-12-23.md`, and measured and assumed dimensions are in the module's header.
+
+- y = 0 is 180.66 m NAVD88. The site outline (`BASE`) and the 28 city boxes it clears are unchanged.
+- v1's terracotta and buff precast came from 2008 renderings; the 2017 and 2026 photos show gray corrugated metal instead.
+- The upper boxes moved west and shrank, the cinema's south edge moved to z = -74, and the north block's south-east edge now slants.
+- Not modeled: the enclosed bridge over 11th St to the garage north of the site (it's outside the outline).
+- Assumed: tree, planter, lamp, car, vent and patio positions, awnings, fins' exact places, the light masts' shape, aging.
 
 # Roosevelt Collection: sources
 
@@ -19,6 +21,15 @@ Everything here is from the allowed list in MODELING.md. Nothing from Google Map
 | `commons-chicago-20080406-19-artists-rendering-...jpg` | https://commons.wikimedia.org/wiki/File:Chicago_20080406_19_Artists_Rendering_of_Roosevelt_Collection_development_(31167605381).jpg | David Wilson | CC BY 2.0 | 2008-04-06 | rendering, north from Roosevelt Rd over the drop-off loop | brick lofts, storefronts, trees along the loop |
 | `commons-chicago-20080406-21-artists-rendering-...jpg` | https://commons.wikimedia.org/wiki/File:Chicago_20080406_21_Artists_Rendering_of_Roosevelt_Collection_Development_(31282599215).jpg | David Wilson | CC BY 2.0 | 2008-04-06 | rendering, the lawn and the red north end | terracotta-red north block with vertical slots |
 | `commons-chicago-20080406-20-roosevelt-collection-development-3.jpg` | https://commons.wikimedia.org/wiki/File:Chicago_20080406_20_Roosevelt_Collection_Development_(31138091232).jpg | David Wilson | CC BY 2.0 | 2008-04-06 | construction: the concrete frame, the deck on columns | parking podium under the deck |
+| `flickr-32413459570-roosevelt-collection-1.jpg` | https://www.flickr.com/photos/26329029@N06/32413459570/ | artistmac | CC BY-SA 2.0 | 2017-02-05 | the avenue, north | east lofts' brick, balconies and shop piers; white-framed glass bay; banners; cinema end's colors |
+| `flickr-32753457516-roosevelt-collection-2.jpg` | https://www.flickr.com/photos/26329029@N06/32753457516/ | artistmac | CC BY-SA 2.0 | 2017-02-05 | from Roosevelt Rd | west lofts' bays, seven floors, canopies, glass ends, limestone shop base, upper box |
+| `flickr-32640527632-rock-island-tracks.jpg` | https://www.flickr.com/photos/26329029@N06/32640527632/ | artistmac | CC BY-SA 2.0 | 2017-02-05 | the track side | corrugated metal, louver strips, concrete podium |
+| `commons-chicago-illinois-2026-205.jpg` | https://commons.wikimedia.org/wiki/File:Chicago,_Illinois_(2026)_-_205.jpg | Another Believer | CC BY-SA 4.0 | 2026-09-25 | the Wells St side (right edge) | gray panels, white band, fins, podium bays |
+| `../private/pack/ortho.jpg` | Cook County orthophoto, 2025 | Cook County | public | 2025 | the whole site from above | every roof, the avenue's layout |
 
-Tried and failed: Cook County orthophotos (`CookOrtho2025` exportImage returned HTTP 500; `CookOrtho2024` timed out). No
+Earlier (v1) failure, since solved by the site pack: Cook County orthophotos (`CookOrtho2025` exportImage returned HTTP 500; `CookOrtho2024` timed out). No
 roof colours or deck layout from an aerial, so those are assumed.
+
+## Version 2 approved (Steven, 2026-12-23)
+
+Approved from its before-and-after pictures. Ready for the models gallery update.

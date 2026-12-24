@@ -238,6 +238,11 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-12-23 | Build Roosevelt yards update (second with the faster method) | 30 min / 300k | 9.7 | 110 | 220k ($2.38) | no |
 | 2026-12-23 | Fire stadium update, research and build in one run from the site pack (first with that method) | 30 min / 300k | 11.1 | 167 | 221k ($2.83) | calls |
 | 2026-12-23 | Foundry Park update, research and build in one run (second) | 30 min / 300k | 12.0 | 147 | 257k ($3.44) | calls |
+| 2026-12-23 | Soldier Field update, research and build in one run (third) | 30 min / 300k | 14.4 | 140 | 251k ($3.09) | calls |
+| 2026-12-23 | Halsted Pointe update, research and build in one run (fourth) | 30 min / 300k | 15.5 | 159 | 257k ($3.40) | calls |
+| 2026-12-23 | Fire stadium, December 7 state (an update of a finished model, from a downloaded video) | 30 min / 300k | 9.4 | 128 | 208k ($2.57) | calls |
+| 2026-12-23 | Solstice on the Park update, research and build in one run (fifth) | 20 min / 200k | 10.0 | 173 | 235k ($2.62) | calls, tokens |
+| 2026-12-23 | Roosevelt Collection update, research and build in one run (sixth) | 20 min / 200k | 9.3 | 185 | 215k | calls, tokens |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.
