@@ -22,3 +22,18 @@ Tried and not used: Cook County imagery (gis.cookcountyil.gov/imagery) returned 
 droplet (`sudo overspan`) was refused by the session's permissions; Wikimedia Commons search found no photo of the
 building; Openverse (Flickr) found only CC BY-NC-SA photos of the area, outside the allowed licences. Nearmap was not tried
 (time). No Google source was used.
+
+## The Halsted lofts in detail (December 23, 2026)
+
+`parts/halsted-lofts.js` replaces nine of the plain buildings (city layer i 4795, 4804, 4817, 4843, 4845, 4853, 4859, 4864, 4877) with six modeled ones:
+734 and 700-702 N Halsted, 825 W Chicago, 810-824 and 811-823 W Superior, 681-695 N Green. 23,380 triangles.
+
+| Source | Used for |
+|---|---|
+| Steven Vance's photos: drone, June 27, 2021 (DJI_0449, DJI_0450); August 20, 2025 (IMG_4577); November 27, 2026 (IMG_4549 to IMG_4553, IMG_4561) | 825 W Chicago's east and north faces, tower and painted name; 734's east and south faces; 700's east and north faces; the hall's boarded wall |
+| 2022 Cook County LiDAR (ISGS) | heights, the monitor and tower, the barrel roof |
+| Cook County 2025 aerial | roof plant, decks, skylights, the townhouses' divisions, the bridge between 734 and 825 |
+| OpenStreetMap (ODbL) | outlines, addresses |
+
+Assumed: every wall of 810-824 and 811-823 W Superior (no photo), the west and rear faces, the number of bays. Not drawn: the advertisement on 700's
+south wall and the murals on the hall's Halsted wall. The GLB (December 8) and the counts at the top of the module predate this.

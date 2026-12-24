@@ -2031,6 +2031,9 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
   show a construction yard. He chose the lots because the film shows the casino finished. The north lot stands 7.5 m east of the plan's
   place, up to Jefferson St as the 2025 plan has it, and loses up to about 10 m to the film's corridor on its track side.
   Assumed: the stripes, the parked cars, the light poles, the fence's height, the north lot's way out to Jefferson and the grass beside it.
+- **Halsted lofts** (`model-library/chicago-halsted-area/parts/halsted-lofts.js`, 2026-12-23): the six buildings on Halsted's west side between
+  Ancona St and Chicago Ave are modeled from Steven's photos, the LiDAR and the 2025 aerial, in place of plain boxes. The walls of the two on
+  Superior St that no photo shows are assumed (sources in `chicago-halsted-area.md`).
 - **Jefferson St** at the casino had no pavement in the film: the model's lies 5 cm below grade, under the film's flat ground. It's raised now,
   with the drop-offs' and the garage driveway's (`RESORT.traverse` in `assets/cab-ride.js`; the model is unchanged).
 - `tools/place-audio.mjs` needs `node --preserve-symlinks --preserve-symlinks-main`, as `model-library` is a link (`build.py` passes them).

@@ -48,6 +48,7 @@
 // 111320 cos(lat0), z = (lat0 - lat) 111070. Static parts are merged into one mesh per material; windows, panel joints,
 // spandrels and rooftop units are InstancedMeshes. One canvas texture (the sign, 512 px). No Math.random.
 import { BUILDINGS, WATERSAVER } from "./parts/footprints.js";
+import { buildHalstedLofts, HALSTED_LOFTS } from "./parts/halsted-lofts.js";
 
 export const CHICAGO_HALSTED_AREA_CENTRE = [-87.647364, 41.895754];   // the Chicago/Halsted stop (CrossTowner GTFS)
 const FILM_ORIGIN = [-87.620063, 41.863968];
@@ -135,6 +136,7 @@ export function buildChicagoHalstedArea({ THREE, origin = FILM_ORIGIN, film = fa
   const nearStreet = (x, z) => Math.abs(z - lz + 72) < 16 || Math.abs(x - lx + 30) < 16;   // Chicago Ave, Halsted St
 
   BUILDINGS.forEach((b, k) => {
+    if (HALSTED_LOFTS.includes(b[4])) return;                      // (drawn in detail: parts/halsted-lofts.js)
     const [type, h, g] = b, R = rng(b[4] * 7919 + 17);
     const pts = ccw(ring(b[3]).map(([x, z]) => P(x, z)));
     const within = (x, z) => skip.some((r) => { let hit = false; for (let i = 0, j = r.length - 2; i < r.length; j = i, i += 2) if ((r[i + 1] > z) !== (r[j + 1] > z) && x < (r[j] - r[i]) * (z - r[i + 1]) / (r[j + 1] - r[i + 1]) + r[i]) hit = !hit; return hit; });
@@ -216,6 +218,7 @@ export function buildChicagoHalstedArea({ THREE, origin = FILM_ORIGIN, film = fa
 
   const group = new THREE.Group();
   group.name = "chicago-halsted-area";
+  group.add(buildHalstedLofts({ THREE, P }));
   for (const [m, v] of geo) {
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(v, 3));
