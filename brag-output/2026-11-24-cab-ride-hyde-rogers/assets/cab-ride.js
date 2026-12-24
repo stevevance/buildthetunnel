@@ -69,7 +69,7 @@ import { buildHowardClark, howardClarkSite, HOWARD_CLARK_CENTRE } from "../model
 import { buildStation63rd, station63rdSite } from "../model-library/station-63rd/station-63rd.js";
 import { buildWoodlawnCentral, woodlawnCentralSite, WOODLAWN_CENTRAL_CENTRE } from "../model-library/woodlawn-central/woodlawn-central.js";
 import { buildLowLine, lowLineSite } from "../model-library/low-line/low-line.js";
-import { buildOhioFeeder, ohioFeederSite } from "../model-library/ohio-feeder/ohio-feeder.js";
+import { buildOhioFeeder, ohioFeederMilwaukeeSite, ohioFeederSite } from "../model-library/ohio-feeder/ohio-feeder.js";
 import { buildNorthPortal, northPortalSite } from "../model-library/north-portal/north-portal.js";
 import { buildProject1901, project1901Site } from "../model-library/project-1901/project-1901.js";
 import { buildDamenGreenLine, damenGreenLineSite } from "../model-library/damen-green-line/damen-green-line.js";
@@ -1144,7 +1144,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // Roosevelt Rd from Canal St to State St, with Clark St's upper level and the Lumber St ramp, is up on its viaduct
     // (assets/roosevelt-road-bridge.js): its footprint's rings cut the flat streets here. Wells St and Clark's lower level
     // pass under the deck, out of sight.
-    const RR_BRIDGE = rooseveltRoadBridgeSite(city.origin);
+    const RR_BRIDGE = [...rooseveltRoadBridgeSite(city.origin), ...ohioFeederMilwaukeeSite(city.origin)];   // (and Milwaukee Ave's arched bridge over the Ohio St feeder)
     const onViaduct = (x, z) => RR_BRIDGE.some((p) => {
       let hit = false;
       for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) hit = !hit;

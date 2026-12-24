@@ -15,8 +15,11 @@
 //     bottom (6.1 m under Halsted's deck, 6.4 m under Milwaukee's, 6.7 m at the lowest, between them), shoulders out to
 //     vertical concrete walls 15 m south and 18 m north of the middle (the real north side is a slope), a parapet and rail
 //     along the top of each; the cut's outline goes into the stencil, as the river's does, so the film's ground and parks
-//     aren't drawn over it. Halsted and Milwaukee cross on slab bridges (1.3 m deep, girders under, sidewalks, parapets
-//     with a rail), their decks at street level under the film's own street. West of -87.6503 the road is brought up to
+//     aren't drawn over it. Halsted crosses on a slab bridge (1.3 m deep, girders under, sidewalks, parapets with a
+//     rail), its deck at street level under the film's own street. Milwaukee's bridge (rebuilt 2026-12-24) arcs 2 m over the
+//     street's level, its ends skewed 56 degrees along the cut's walls: a concrete deck with two lanes, a flush median,
+//     buffered bike lanes, sidewalks and fenced parapets, on seven steel girders and two piers, with a sloped approach at
+//     each end; the cut is wider there (to 24 m north, 21 m south), with the ramp to the Kennedy eastbound behind its wall. West of -87.6503 the road is brought up to
 //     the film's ground by the Kennedy (the real one carries on down into the Kennedy's own trench, not drawn).
 //   - The west ramp: from grade just east of the UP North's bridge up a retained fill (vertical concrete walls) at 4.4%
 //     to the west abutment, 6.4 m up.
@@ -53,6 +56,11 @@
 //     the west abutment, 188.3 at -87.6440, 189.6 at -87.6435, 190.75 at the west bank, 191.0 at the crest, 190.35 at
 //     -87.6410, 188.1 at -87.6400, 185.8 at the east abutment, 181.2 at Orleans. Width over the parapets: 27.5 m on the
 //     bridge west of the river, 24.4 m east of it, 25.5 m on the west fill; 26 m used throughout.
+//   - Milwaukee's bridge: its place, skew, 22.2 m width and lane lines measured on Cook County's 2025 aerial (CookOrtho2025);
+//     its arc from the 2022 LiDAR along the street (refs/lidar-mil.csv); steel continuous girders, a concrete deck, three
+//     main spans, 56 degrees of skew, built 1959 and rebuilt 1998 from the National Bridge Inventory (016109400000000);
+//     the concrete parapet with a mesh fence from a 2025 photo (ohio-feeder.md). Assumed: the girders' number, depth and
+//     colour, that the piers stand on the walls between the roads, the fence on both sides, and the side ramp's level.
 //   Assumed (not seen in any source used): where the bents stand (spaced about 30 m, kept off the tracks, the
 //   CrossTowner's trench, the streets and the river; the real piers are hidden under the deck in the aerials and the
 //   LiDAR), the columns' number and size, the cap beams, the girders' depth (2 m) and colour, the parapet and rail
@@ -89,7 +97,12 @@ const deckY = (lon) => lon < CUT_E ? cutY(lon) : Math.max(0, interp(DECK, lon) -
 // the cut's retaining walls, metres south and north of the middle line (LiDAR: the south wall ~15 m out, the north side a
 // slope whose foot is ~18 m out), narrowing to the fill's width where the cut ends
 const ease = (lon, w) => lon <= -87.6470 ? w : lon >= CUT_E ? HALF : w + (HALF - w) * (lon + 87.6470) / 0.0005;
-const SOUTH_WALL = (lon) => ease(lon, 15), NORTH_WALL = (lon) => ease(lon, 18);
+// Round the Milwaukee Ave bridge the cut is wider, for the Kennedy's two side ramps: OpenStreetMap's walls (992397454 and
+// 992397455 north, 1491644994 and the bridge outline's ends south), metres from the middle line
+const WIDE_N = [[-87.6511, 18], [-87.6504, 23.9], [-87.6500, 24.4], [-87.64986, 24], [-87.6488, 22.8], [-87.6484, 20.8], [-87.6479, 19], [-87.6476, 18]];
+const WIDE_S = [[-87.6511, 15], [-87.6504, 21], [-87.6500, 21], [-87.64964, 19.2], [-87.64915, 19], [-87.64906, 18.2], [-87.6487, 15]];
+const SOUTH_WALL = (lon) => ease(lon, interp(WIDE_S, lon)), NORTH_WALL = (lon) => ease(lon, interp(WIDE_N, lon));
+const RAMP_WALL = 14.2, RAMP_WALL_E = -87.64863;         // the wall between the westbound road and the ramp north of it (OSM 952531427), and its east end
 
 const ABUT_W = -87.64477, ABUT_E = -87.63928;           // the bridge's ends (where the DTM steps)
 const SPLIT = -87.6390;                                  // east of here the two roadways part
@@ -133,6 +146,16 @@ const midLat = (lon) => (latOn(EB, lon) + latOn(WB, lon)) / 2 + MID_SHIFT;
 const HALSTED = [[-87.64766, 41.8921], [-87.64768, 41.8929]];
 const MILWAUKEE = [[-87.650136 - 0.3 * 0.000751, 41.892832 + 0.3 * 0.000482], [-87.649385 + 0.3 * 0.000751, 41.89235 - 0.3 * 0.000482]];
 const STREET_HALF = 11;
+// Milwaukee's bridge, measured on Cook County's 2025 aerial: the deck's middle, its direction (north-west to south-east,
+// 40.7 degrees south of east) and half its width; across it, metres each side of the middle: the flush median's edge,
+// the bike lane's buffer (two lines), the bike lane's middle dashes and the curb
+const MILW = { at: [-87.64976, 41.89259], shift: 0.65, turn: 40.7 * Math.PI / 180, half: 11.1, median: 0.85, buffer: [4.15, 5.2], bike: 6.45, curb: 7.85 };
+// Its arc: metres above the street beside it, by distance along it from the middle (2022 LiDAR's surface along Milwaukee,
+// refs/lidar-mil.csv, less a straight line between the street's level at the two ends): the crest is north-west of the middle
+const ARC = [[-94, 0], [-82, 0.34], [-72, 0.74], [-62, 1.12], [-52, 1.5], [-42, 1.75], [-36, 1.88], [-28, 1.98], [-22, 1.98], [-12, 1.93],
+  [-2, 1.77], [8, 1.47], [18, 1.15], [28, 0.77], [38, 0.43], [48, 0.2], [58, 0]];
+const arc = (u) => { let s = 0; for (let k = -2; k <= 2; k++) s += interp(ARC, u + 2.5 * k); return s / 5 * Math.min(1, Math.max(0, (u + 97) / 3), Math.max(0, (61 - u) / 3)); };
+const MILW_ENDS = [-97, 61];                             // where its approaches meet the flat street
 
 function local(origin) {
   const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
@@ -165,8 +188,18 @@ export function ohioFeederSite(origin = FILM_ORIGIN) {
     const f = frame(L, line, 8), left = f.map((p) => [p.x + p.nx * half, p.z + p.nz * half]), right = f.map((p) => [p.x - p.nx * half, p.z - p.nz * half]).reverse();
     const r = [...left, ...right].flat(); return [...r, r[0], r[1]];
   };
-  return [ring(MID.filter(([lon]) => lon <= CUT_E + 0.0001), 20), ring(MID.filter(([lon]) => lon >= CUT_E), HALF + 1),
+  const cut = frame(L, MID.filter(([lon]) => lon <= CUT_E + 0.0001), 8);
+  const cutRing = [...cut.map((p) => { const w = Math.max(20, NORTH_WALL(p.lon) + 1); return [p.x + p.nx * w, p.z + p.nz * w]; }),
+    ...cut.map((p) => { const w = Math.max(20, SOUTH_WALL(p.lon) + 1); return [p.x - p.nx * w, p.z - p.nz * w]; }).reverse()].flat();
+  return [[...cutRing, cutRing[0], cutRing[1]], ring(MID.filter(([lon]) => lon >= CUT_E), HALF + 1),
     ring(EB_EAST, ROAD_HALF + 1), ring(WB_EAST, ROAD_HALF + 1)];
+}
+
+// Milwaukee Ave's bridge and its two approaches, as one closed ring: they rise over the flat street, so the film leaves
+// its own street out here.
+export function ohioFeederMilwaukeeSite(origin = FILM_ORIGIN) {
+  const [cx, cz] = local(origin)(...MILW.at), ca = Math.cos(MILW.turn), sa = Math.sin(MILW.turn), [a, z] = MILW_ENDS, H = MILW.half;
+  return [[[a, -H], [a, H], [z, H], [z, -H], [a, -H]].flatMap(([u, v]) => [cx + u * ca + (v + MILW.shift) * sa, cz + u * sa - (v + MILW.shift) * ca])];
 }
 
 export function buildOhioFeeder({ THREE, origin = FILM_ORIGIN }) {
@@ -213,7 +246,7 @@ export function buildOhioFeeder({ THREE, origin = FILM_ORIGIN }) {
   const nearest = (F, lon) => F.reduce((b, p) => Math.abs(p.lon - lon) < Math.abs(b.lon - lon) ? p : b, F[0]);
 
   const mid = frame(L, MID), ebE = frame(L, EB_EAST), wbE = frame(L, WB_EAST);
-  const posts = [];                                       // the rail's posts: [x, y, z]
+  const posts = [], fence = [];                           // the rail's posts, and Milwaukee's fence's: [x, y, z]
   // where a street crosses over the cut (to break the walls' parapets there): within its bridge's half-width
   const streetSegs = [HALSTED, MILWAUKEE].map((ln) => [...L(...ln[0]), ...L(...ln[1])]);
   const onStreet = (x, z) => streetSegs.some(([ax, az, bx, bz]) => {
@@ -274,9 +307,9 @@ export function buildOhioFeeder({ THREE, origin = FILM_ORIGIN }) {
     // the hole in the film's ground: the cut's outline at street level, into the stencil (as the river's and the streets'
     // dips under the UP North are), so the ground and the parks aren't drawn over it; the streets still are
     strip("hole", mid, sw, nw, 0, -Infinity, CUT_E, ground);
-    // Halsted St and Milwaukee Ave over it: deck slabs at street level, sidewalks, parapets with a rail; the film's own
+    // Halsted St over it: a deck slab at street level, sidewalks, parapets with a rail; the film's own
     // street runs over the middle 12 m
-    for (const line of [HALSTED, MILWAUKEE]) {
+    for (const line of [HALSTED]) {
       const pts = []; for (let f = 0; f <= 1.0001; f += 0.01) pts.push([line[0][0] + (line[1][0] - line[0][0]) * f, line[0][1] + (line[1][1] - line[0][1]) * f]);
       const over = pts.filter(([lon, lat]) => { const s = (lat - midLat(lon)) * 111070; return s > -SOUTH_WALL(lon) - 2.5 && s < NORTH_WALL(lon) + 2.5; });
       const F = frame(L, over, 1); F.forEach((p) => { p.y = 0; });
@@ -288,6 +321,81 @@ export function buildOhioFeeder({ THREE, origin = FILM_ORIGIN }) {
       strip("concrete", F, -H, H, -D);
       for (const s of [-8, -2.7, 2.7, 8]) face("girder", F, s, () => -D - 0.6, () => -D);   // the girders' webs under the slab
       for (const p of [F[0], F[F.length - 1]]) box("concrete", p, -H, H, -0.6, 0.6, -6.5, -D);   // the abutments' seats
+    }
+    // the ramp to the Kennedy eastbound, north of the westbound road, behind its own wall
+    const rampW = CUT_TAPER, solid = (s, h) => { face("concrete", mid, s - 0.25, (p) => p.y, (p) => p.y + h, rampW, RAMP_WALL_E); face("concrete", mid, s + 0.25, (p) => p.y, (p) => p.y + h, rampW, RAMP_WALL_E); strip("concrete", mid, s - 0.25, s + 0.25, h, rampW, RAMP_WALL_E); };
+    solid(RAMP_WALL, 0.85);
+    strip("yellow", mid, RAMP_WALL + 0.9, RAMP_WALL + 1.05, 0.02, rampW, RAMP_WALL_E); strip("white", mid, RAMP_WALL + 5.4, RAMP_WALL + 5.55, 0.02, rampW, RAMP_WALL_E);
+    milwaukee(sw, nw);
+  }
+  // Milwaukee Ave's bridge: a concrete deck on steel girders, its ends skewed 56 degrees so they lie along the cut's
+  // walls, on two piers that stand on the walls between the roads. u runs along it (south-east), v across (north-east).
+  function milwaukee(sw, nw) {
+    const [cx, cz] = L(...MILW.at), ca = Math.cos(MILW.turn), sa = Math.sin(MILW.turn), H = MILW.half;
+    const P0 = (u, v, y) => [cx + u * ca + (v + MILW.shift) * sa, y, cz + u * sa - (v + MILW.shift) * ca];
+    const P = (u, v, y) => P0(u, v, y + arc(u));                       // (y from the deck's own surface)
+    const uv = ([x, , z]) => [(x - cx) * ca + (z - cz) * sa, (x - cx) * sa - (z - cz) * ca - MILW.shift];
+    // where a line along the cut (at offset s from its middle) passes under the bridge: u for each v
+    const under = (s) => {
+      const pts = mid.filter((p) => p.lon < -87.6485).map((p) => uv(at(p, S(s, p), 0)));
+      return (v) => { for (let i = 1; i < pts.length; i++) { const [a, b] = [pts[i - 1], pts[i]]; if ((a[1] - v) * (b[1] - v) <= 0 && a[1] !== b[1]) return a[0] + (b[0] - a[0]) * (v - a[1]) / (b[1] - a[1]); } return 0; };
+    };
+    const n0 = under(nw), s0 = under(sw), W0 = () => MILW_ENDS[0], E0 = () => MILW_ENDS[1];     // the deck's ends lie over the walls
+    // surfaces between two such ends, in pieces small enough to follow the arc: flat across, or upright at v
+    const flat = (k, v0, v1, y, a = n0, z = s0) => {
+      const m = Math.max(1, Math.ceil(Math.abs(v1 - v0) / 1.6)), n = Math.max(1, Math.ceil(Math.max(z(v0) - a(v0), z(v1) - a(v1)) / 4));
+      const at2 = (i, j) => { const v = v0 + (v1 - v0) * j / m; return P(a(v) + (z(v) - a(v)) * i / n, v, y); };
+      for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) quad(k, at2(i, j), at2(i, j + 1), at2(i + 1, j + 1), at2(i + 1, j));
+    };
+    const wall = (k, v, y0, y1, a = n0, z = s0, toGround = false) => {
+      const ua = a(v), len = z(v) - ua, n = Math.max(1, Math.ceil(len / 4));
+      for (let i = 0; i < n; i++) { const p = ua + len * i / n, q = ua + len * (i + 1) / n; quad(k, toGround ? P0(p, v, 0) : P(p, v, y0), toGround ? P0(q, v, 0) : P(q, v, y0), P(q, v, y1), P(p, v, y1)); }
+    };
+    // an upright face across the bridge along a line u(v), from y0 (above the ground if fixed, else from the deck) to y1
+    const across = (k, u, d, v0, v1, y0, y1, fixed) => {
+      const m = Math.ceil((v1 - v0) / 1.6);
+      for (let j = 0; j < m; j++) { const a = v0 + (v1 - v0) * j / m, b = v0 + (v1 - v0) * (j + 1) / m; quad(k, (fixed ? P0 : P)(u(a) + d, a, y0), (fixed ? P0 : P)(u(b) + d, b, y0), P(u(b) + d, b, y1), P(u(a) + d, a, y1)); }
+    };
+    const SL = 0.3, GD = 1.1, M = MILW, low = -SL - GD;                // the slab's and the girders' depth
+    // on top: the roadway, the sidewalks behind their curbs; on the approaches too, on a low fill
+    for (const [k, a, z] of [["deck", n0, s0], ["road", W0, n0], ["road", s0, E0]]) {
+      flat("road", -M.curb, M.curb, 0.004, a, z);                      // (the real deck is bare concrete; drawn like the rest of Milwaukee: Steven, 2026-12-24)
+      for (const q of [-1, 1]) { flat("walk", q * M.curb, q * (k === "deck" ? H - 0.3 : H), 0.15, a, z); wall("concrete", q * M.curb, 0, 0.15, a, z); if (k === "road") wall("concrete", q * H, 0, 0.15, a, z, true); }
+    }
+    const quadAt = (k, u, v, u2, v2, w) => quad(k, P(u - w, v, 0.03), P(u + w, v, 0.03), P(u2 + w, v2, 0.03), P(u2 - w, v2, 0.03));
+    for (const q of [-1, 1]) {
+      // the parapet, and the fence on it: posts, two rails and mesh, to 2.4 m over the sidewalk
+      const edge = q * H, inner = q * (H - 0.3), f = q * (H - 0.15), a = n0(f), z = s0(f), n = Math.round((z - a) / 2.5);
+      wall("concrete", edge, -SL, 0.9); wall("concrete", inner, 0.15, 0.9); flat("concrete", inner, edge, 0.9);
+      for (const e of [n0, s0]) quad("concrete", P(e(inner), inner, -SL), P(e(edge), edge, -SL), P(e(edge), edge, 0.9), P(e(inner), inner, 0.9));
+      for (let i = 0; i <= n; i++) fence.push(P(a + 0.1 + (z - a - 0.2) * i / n, f, 0.9));
+      for (const y of [1.0, 2.35]) { wall("steel", f - 0.03, y, y + 0.06); wall("steel", f + 0.03, y, y + 0.06); flat("steel", f - 0.03, f + 0.03, y + 0.06); }
+      wall("mesh", f, 1.06, 2.35);
+      // paint: the median's edge, the bike lane's buffer and its hatching, the dashes down the bike lane
+      flat("yellow", q * M.median - 0.06, q * M.median + 0.06, 0.03, W0, E0);
+      const [b0, b1] = M.buffer, lo = Math.max(n0(q * b0), n0(q * M.curb)) + 1, hi = Math.min(s0(q * b0), s0(q * M.curb)) - 1;
+      for (const b of M.buffer) flat("white", q * b - 0.06, q * b + 0.06, 0.03, W0, E0);
+      for (let u = lo; u < hi - 1; u += 6.2) quadAt("white", u, q * b0, u + q * 0.7, q * b1, 0.09);
+      for (let u = lo; u < hi - 1.1; u += 4.9) quadAt("white", u + 0.55, q * M.bike - 0.06, u + 0.55, q * M.bike + 0.06, 0.55);
+    }
+    for (let u = n0(0) + 3; u < s0(0) - 3; u += 6.2) quadAt("yellow", u - 0.45, M.median, u + 0.45, -M.median, 0.12);
+    // the expansion joints, over the walls
+    for (const j of [n0, s0]) flat("joint", -M.curb, M.curb, 0.02, (v) => j(v) - 0.12, (v) => j(v) + 0.12);
+    // under it: the slab's soffit and seven girders, each with its bottom flange
+    flat("concrete", -H, H, -SL);
+    for (let i = 0; i < 7; i++) { const v = -9.6 + 3.2 * i; wall("girder", v, low, -SL); flat("girder", v - 0.2, v + 0.2, low); }
+    // the two piers, up from the walls between the roads
+    for (const s of [0, RAMP_WALL]) {
+      const m = under(s), y0 = -6.9, e = H - 0.6;
+      for (const o of [-0.8, 0.8]) across("concrete", m, o, -e, e, y0, low + 0.02, true);
+      flat("concrete", -e, e, low + 0.02, (v) => m(v) - 0.8, (v) => m(v) + 0.8);
+      for (const v of [-e, e]) quad("concrete", P0(m(v) - 0.8, v, y0), P0(m(v) + 0.8, v, y0), P(m(v) + 0.8, v, low + 0.02), P(m(v) - 0.8, v, low + 0.02));
+    }
+    // the abutments: the cut's walls carried up to the slab, and a seat out from each under the girders' ends
+    for (const [j, d] of [[n0, 0.7], [s0, -0.7]]) {
+      across("concrete", j, 0, -H, H, -1.6, -0.02, true);
+      across("concrete", j, d, -H, H, low - 0.8, low - 0.01, false);
+      for (const y of [low - 0.01, low - 0.8]) flat("concrete", -H, H, y, (v) => Math.min(j(v), j(v) + d), (v) => Math.max(j(v), j(v) + d));
     }
   }
   face("concrete", mid, 0.3, (p) => p.y, (p) => p.y + 0.85); face("concrete", mid, -0.3, (p) => p.y, (p) => p.y + 0.85);   // the barrier between
@@ -333,6 +441,8 @@ export function buildOhioFeeder({ THREE, origin = FILM_ORIGIN }) {
     girder: new THREE.MeshStandardMaterial({ color: 0x5d6863, roughness: 0.75, metalness: 0.2, side: THREE.DoubleSide }),
     white: new THREE.MeshBasicMaterial({ color: 0xd8d8d2, side: THREE.DoubleSide }),
     yellow: new THREE.MeshBasicMaterial({ color: 0xd6b23a, side: THREE.DoubleSide }),
+    joint: new THREE.MeshStandardMaterial({ color: 0x2e2f30, roughness: 0.9, side: THREE.DoubleSide }),
+    mesh: new THREE.MeshStandardMaterial({ color: 0x8b908d, roughness: 0.8, transparent: true, opacity: 0.28, depthWrite: false, side: THREE.DoubleSide }),
     walk: new THREE.MeshStandardMaterial({ color: 0xa9aaa3, roughness: 0.95, side: THREE.DoubleSide }),
     hole: new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, colorWrite: false, depthWrite: false,
       stencilWrite: true, stencilRef: 2, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }),
@@ -344,7 +454,7 @@ export function buildOhioFeeder({ THREE, origin = FILM_ORIGIN }) {
     geo.computeVertexNormals();
     const mesh = new THREE.Mesh(geo, MAT[k]);
     mesh.name = `ohio-feeder-${k}`;
-    mesh.castShadow = k !== "white" && k !== "yellow" && k !== "hole"; mesh.receiveShadow = k !== "hole";
+    mesh.castShadow = k !== "white" && k !== "yellow" && k !== "hole" && k !== "mesh"; mesh.receiveShadow = k !== "hole";
     if (k === "hole") mesh.renderOrder = -1;
     g.add(mesh);
     triangles += p.length / 9;
@@ -359,6 +469,11 @@ export function buildOhioFeeder({ THREE, origin = FILM_ORIGIN }) {
     const pm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.08, 0.48, 0.08), MAT.steel, posts.length), m = new THREE.Matrix4();
     posts.forEach(([x, y, z], i) => { m.makeTranslation(x, y + 0.24, z); pm.setMatrixAt(i, m); });
     pm.name = "ohio-feeder-posts"; g.add(pm);
+  }
+  if (fence.length) {
+    const fm = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1.5, 0.07), MAT.steel, fence.length), m = new THREE.Matrix4();
+    fence.forEach(([x, y, z], i) => { m.makeTranslation(x, y + 0.75, z); fm.setMatrixAt(i, m); });
+    fm.name = "ohio-feeder-fence-posts"; g.add(fm);
   }
   g.userData = { triangles, drawCalls: g.children.length };
   return g;

@@ -44,7 +44,7 @@ const browser = await puppeteer.launch({ executablePath: CHROME, headless: true,
 const page = await browser.newPage();
 page.on("pageerror", (e) => console.error("page error:", e.message));
 page.on("console", (m) => { if (m.type() === "error") console.error("console:", m.text()); });
-await page.goto(`http://127.0.0.1:${server.address().port}/index.html?web&size=${spec.size}`, { waitUntil: "load" });
+await page.goto(`http://127.0.0.1:${server.address().port}/index.html?web&size=${spec.size}`, { waitUntil: "load", timeout: 180000 });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
 const out = await page.evaluate(async (spec, raw) => {
   const ride = window.__cabRide, { THREE, scene, renderer, at, sky, stations } = ride.debug;
