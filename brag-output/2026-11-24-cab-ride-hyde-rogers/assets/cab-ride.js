@@ -39,7 +39,7 @@ import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.j
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { createMotionBlur } from "./motion-blur.js";
 import { createSurfaces } from "./surfaces.js";
-import { buildCasinoLot, CASINO_LOT_SITE } from "./casino-lot.js";
+import { buildCasinoLot, CASINO_LOT_SITES } from "./casino-lot.js";
 import { buildKiss, KISS_LENGTH } from "../model-library/kiss-train/kiss-train.js";
 import { buildBallysResort, ballysPlan } from "../model-library/ballys-resort/ballys-resort.js";
 import { peopleKit } from "../model-library/_lib/people.js";
@@ -1492,6 +1492,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // (assets/ballys-chicago.js: its pixels in local metres, PLAN) still gives the employee car park north of the tracks
     const PLAN = ballysPlan(city.origin);
     const RESORT = buildBallysResort({ THREE, origin: city.origin }), RESORT_SITE = RESORT.userData.site;
+    // (its pavements lie just below grade, under the film's flat ground: raised to show, still below their curbs)
+    RESORT.traverse((o) => { if (/^(Jefferson Street and porte|Street centerline|Jefferson Street crossings|Casino arrival forecourt|Hotel arrival forecourt|Garage driveway)/.test(o.name)) o.position.y += 0.085; });
     const ring = (pts) => { const q = pts.flatMap(([px, py]) => PLAN(px, py)); return [...q, q[0], q[1]]; };
     // where OpenStreetMap's buildings give way to the plan: the casino site, and north of the tracks the blocks
     // the plan's Phase 1 turns into a temporary employee car park
@@ -1746,15 +1748,16 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     // (assets/prairie-material.js; its yard stops at our line's ballast, and its fence and trucks keep off the track)
     scene.add(buildPrairieMaterial({ THREE, origin: city.origin, railway: { line: plan.map((p) => [p.x, p.y]), half: 15 } }));
-    // (assets/casino-lot.js: the casino's interim employee lot in the wedge between Halsted St and the tracks, from the
-    // City's February 2024 approval; the January 2025 one leaves it out, and in December 2026 it was a construction yard.
-    // Its track side runs along the line, 19 m west of its centre, where the line keeps to the railroad's strip)
+    // (assets/casino-lot.js: the casino's interim lots, employees' west of the tracks and visitors' east of them, from the
+    // City's February 2024 approval; the January 2025 one leaves them out, and in December 2026 they were a construction yard.
+    // Their track sides run along the line, 19 m from its centre, where the line keeps to the railroad's strip)
     {
       const sw = V2(...PLAN(532, 24)), hash = (n) => { const x = Math.sin(n * 63.1 + 29.9) * 43758.5453; return x - Math.floor(x); };
       const clip = (x, z) => { const u = lineAt(x, z, 60); if (!u || u.lat < -19) return [x, z]; const q = at(u.d, -19).p; return [q.x, q.z]; };
-      const free = (x, z) => { const u = lineAt(x, z, 60); return !u || u.lat < -20.5; };
-      const lot = buildCasinoLot({ THREE, sw, clip, free, grain, ground: asGround, hash });
-      scene.add(lot.group); casinoLot = { site: CASINO_LOT_SITE(sw), trees: lot.trees };
+      const lat = (x, z) => lineAt(x, z, 60)?.lat ?? null;
+      const rail = (l) => { const P = []; for (let d = CH.d - 500; d < CH.d + 250; d += 5) { const q = at(d, l).p; P.push([q.x, q.z]); } return P; };
+      const lot = buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground: asGround, hash });
+      scene.add(lot.group); casinoLot = { sites: CASINO_LOT_SITES(sw), trees: lot.trees };
     }
     for (const [k, G] of Object.entries(groups)) {
       if (!G.pos.length) continue;
@@ -2348,7 +2351,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...woodlawnCentralSite(city.origin));                 // (assets/woodlawn-central.js: its ten sub areas)
     MODEL_SITES.push(...chicago700wSite(city.origin));                     // (assets/chicago-700w.js: Freedom Center North and its truck court)
     MODEL_SITES.push(fireStadium78Site(city.origin).flat());               // (assets/fire-stadium-78.js: the Fire stadium's construction site)
-    if (casinoLot) MODEL_SITES.push(casinoLot.site);
+    if (casinoLot) MODEL_SITES.push(...casinoLot.sites);
     MODEL_SITES.push(...wells1010Site(city.origin));                       // (assets/wells-1010.js: 1010 S. Wells at Riverline)
     MODEL_SITES.push(...rooseveltCollectionSite(city.origin));             // (assets/roosevelt-collection.js: it plants its own trees)
     MODEL_SITES.push(riverCitySite(city.origin).flat());                   // (assets/river-city.js: its plinth's park and gardens)

@@ -2024,9 +2024,13 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
   to balconies (it leaned out over the street), in 11 rows (three of three storeys, eight of two) with the stagger the right way round;
   the ends are cream and tan panels in a warm grey grid, cut back at the corner bays (the west one off Steven's 2020 photo). New roof, garage deck, drive and planting off the aerial.
   Same site outline, heights and hook; 37,093 triangles, 30 materials. In the film the trees by the tracks hide its street level.
-- **Casino lot** (`assets/casino-lot.js`, 2026-12-23): the flat gray triangle between Halsted St and the tracks is now the casino's interim
-  employee lot, traced from "Phase 1: Employee Parking Lot - South" (updated January 17, 2024) in the City's February 7, 2024 approval for
-  PD 1426: tree islands, planted edges, the driveway, the shuttle loop. **It may never be built:** the January 23, 2025 approval leaves the
-  sheet out, and Steven's photos of November 27, 2026 show a construction yard. He chose the lot because the film shows the casino finished.
-  Assumed: the stripes, 177 parked cars at most, the light poles, the fence's height.
+- **Casino lots** (`assets/casino-lot.js`, 2026-12-23): the bare ground either side of the tracks between Halsted St and Jefferson St is now the
+  casino's two interim lots, traced from "Phase 1: Employee Parking Lot - South" and "- North" (the visitors' lot; updated January 17, 2024) in
+  the City's February 7, 2024 approval for PD 1426: tree islands, planted edges, the driveway from Halsted, the shuttle loop. **They may never
+  be built:** the January 23, 2025 approval leaves the sheets out ("to be developed in future phases"), and Steven's photos of November 27, 2026
+  show a construction yard. He chose the lots because the film shows the casino finished. The north lot stands 7.5 m east of the plan's
+  place, up to Jefferson St as the 2025 plan has it, and loses up to about 10 m to the film's corridor on its track side.
+  Assumed: the stripes, the parked cars, the light poles, the fence's height, the north lot's way out to Jefferson and the grass beside it.
+- **Jefferson St** at the casino had no pavement in the film: the model's lies 5 cm below grade, under the film's flat ground. It's raised now,
+  with the drop-offs' and the garage driveway's (`RESORT.traverse` in `assets/cab-ride.js`; the model is unchanged).
 - `tools/place-audio.mjs` needs `node --preserve-symlinks --preserve-symlinks-main`, as `model-library` is a link (`build.py` passes them).
