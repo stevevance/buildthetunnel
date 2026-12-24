@@ -117,8 +117,8 @@ and the alders' cut.
 |---|---|---|
 | 1 | "when the crosstowner is in the tunnel going from roosevelt to taylor/clinton and under the river, pull the camera to above ground to show the fire stadium, roosevelt collection, 1010 S Wells St, River City, and show the train, semi-transparently, going under the river" (Steven, 2026-12-04); slowed to "between 1.5x and 2x"; name tags on the places. Then: "we also need to render the target at 1154 S Clark St, the former union station power plant, the roosevelt road bridge, and the amtrak and metra yards north and south of roosevelt road." | In the scene (2026-12-04), stills only, not rendered: the river shot, 136.6-150.1 s at 1.75x, the camera swinging from south-east to south-west of the crossing, the train and tunnel drawn through the ground, five name tags: the stadium, Roosevelt Collection, 1010 S Wells, River City and the yards ("don't label the target in the river shot"; "don't label the river, the power plant, or the bridge"). The film is 358 s. See NOTES, "The river shot". Open: Steven's review of the shot and of each model; a 720p clip to check the motion. |
 | 2 | "the lower level of roosevelt collectino should be hidden by the roosevelt road viaduct" (Steven, 2026-12-04) | Done: the viaduct's deck and north sidewalk run at the collection's deck level up to its south face (no gap). |
-| 3 | "river city's wells street elevation doesn't look like this - refine it" (Steven, 2026-12-04) | Done (2026-12-04, v2): the base on Wells is a rock-faced stone wall with wide glazed round arches and narrow round-headed windows, a ledge with planters, a glass strip, a coved overhang and a railed fascia, from David Wilson's 2004 photos (Commons) and Goldberg's east elevation; its north 18 m is a lower terrace (LiDAR). Mapillary wasn't reached (no token, no browser), so today's condition isn't checked. Awaiting Steven's review. |
-| 4 | "the roosevelt/clark intersection needs to be improved" (Steven, 2026-12-04) | Done (the bridge's v2): one slab, crosswalks, stop bars, curb radii, signal masts; Clark's ramps; its lower level's portals. Then (2026-12-05, Steven: "try one more time to refine the roosevelt and clark intersection, as well as roosevelt road, because the model shows green bike lanes, which roosevelt does not have"): v3, checked against NAIP: Roosevelt in concrete with no bike lanes, three lanes each way, a 1 m median; concrete junctions; Clark south of Roosevelt with its own asphalt and a raised planted median. Awaiting Steven's review. |
+| 3 | "river city's wells street elevation doesn't look like this - refine it" (Steven, 2026-12-04) | Done (2026-12-04, v2): the base on Wells is a rock-faced stone wall with wide glazed round arches and narrow round-headed windows, a ledge with planters, a glass strip, a coved overhang and a railed fascia, from David Wilson's 2004 photos (Commons) and Goldberg's east elevation; its north 18 m is a lower terrace (LiDAR). Mapillary wasn't reached (no token, no browser), so today's condition isn't checked. Awaiting Steven's review. Version 3 (2026-12-23), rebuilt on the corrected plan: approved by Steven. |
+| 4 | "the roosevelt/clark intersection needs to be improved" (Steven, 2026-12-04) | Done (the bridge's v2): one slab, crosswalks, stop bars, curb radii, signal masts; Clark's ramps; its lower level's portals. Then (2026-12-05, Steven: "try one more time to refine the roosevelt and clark intersection, as well as roosevelt road, because the model shows green bike lanes, which roosevelt does not have"): v3, checked against NAIP: Roosevelt in concrete with no bike lanes, three lanes each way, a 1 m median; concrete junctions; Clark south of Roosevelt with its own asphalt and a raised planted median. Awaiting Steven's review. Version 5 (2026-12-23), matched to the 2025 aerial, with white-striped bike lanes: approved by Steven. |
 | 5 | "render a metra train on the rock island line, going south." (Steven, 2026-12-04, pointing at the river shot between Roosevelt Collection and the Target) | Done (2026-12-04), seen in stills and a 720p clip: `assets/rock-island-line.js` draws the Rock Island's tracks from Polk St to 18th St, under the viaduct between Roosevelt Collection and the Target, and a Metra train (an MP36PH-3S and six gallery cars) runs south on the west track through the shot at 30 mph (assumed), from 42 m north of Roosevelt Rd's middle to 275 m south of it (`placeMetra`, `METRA_FROM`). The tracks are nudged 2.5-3.9 m west of OSM's line to clear the viaduct model's pier and Clark St ramp. Awaiting Steven's review. |
 | 6 | "the rumbling noise of the train should be more muted in this scene" (Steven, 2026-12-04, the river shot) | Done: in the river shot the train sound drops to 30% for the rumble and 8% for the roar and the motor whine, easing over 0.6 s at each end (`build.py` `make_rumble`, from the film's `info.river`). Measured about 11 dB down. Not heard in a full render; a 720p clip with the train sound alone is on the Desktop. |
 
@@ -190,18 +190,17 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 - Target, Division St and Larrabee St: modeled 2026-11-27 (`assets/target-division.js`, references in
   `refs/target-division/`); in the film since 2026-11-27 (replaces city-wide.js building 33096, OSM way 243831261);
   reworked the same day without Google Maps or YoChicago (Steven: "google maps is not an allowed source"): now from
-  PD 1183, the 2019 NAIP aerial (the green roof's beds), the LiDAR, OSM and NBC's 2013 photo; details with no allowed
-  source are plain and marked assumed. Awaiting Steven's review.
+  PD 1183, the 2019 NAIP aerial (the green roof's beds), the LiDAR and OSM; details with no allowed
+  source are plain and marked assumed. v3 (2026-12-23): both street fronts from 2018 Mapillary views, the roof from the
+  County's 2025 aerial; NBC's 2013 photo dropped as too old (Steven). v3 approved by Steven 2026-12-23.
 - Solstice on the Park, 1616 E 56th St: modeled 2026-11-27 (`assets/solstice-on-the-park.js`, references in
   `refs/solstice-on-the-park/`); in the film since 2026-11-27; awaiting Steven's review.
 - 875 N Michigan Ave (the old John Hancock Center): modeled and in the film 2026-11-27 (`assets/875-north-michigan.js`,
-  references in `refs/875-north-michigan/`), a 20-minute model; awaiting Steven's review. Replaces OSM's dark box and
-  its two orange masts. Not settled: the X-brace levels (from photo proportions) and the west antenna's height (424 m,
-  from Wikipedia's "reduced to 285 ft" and a scaled photo).
+  references in `refs/875-north-michigan/`), a 20-minute model; v2 approved by Steven 2026-12-23. Replaces OSM's dark box and
+  its two orange masts. The X-brace levels and the west antenna's height (424 m) were measured from two photos in v2.
 - 410 N Elizabeth (PD 1528's first tower): modeled and in the film 2026-11-27 (`assets/elizabeth-410.js`), shown at
-  level 7 with a crane, as Steven asked; awaiting his review. The crane's jib is at 60 m in the film (assumed).
-- The Salt Shed, 1357 N Elston Ave: modeled and in the film 2026-11-27 (`assets/salt-shed.js`); awaiting Steven's
-  review. If the building he pointed at was the low tan one with a curved west side between Elston and the tracks,
+  level 7 with a crane, as Steven asked; v2 approved by Steven 2026-12-23. The crane's jib is at 60 m in the film (assumed).
+- The Salt Shed, 1357 N Elston Ave: modeled and in the film 2026-11-27 (`assets/salt-shed.js`); version 4 approved by Steven 2026-12-23. If the building he pointed at was the low tan one with a curved west side between Elston and the tracks,
   that's United Container, 1350 N Elston (city-wide.js i 27467), not the shed.
 - 1840 N Marcey (Sterling Bay, PD 1605, approved 2025): modeled and in the film 2026-11-27 (`assets/marcey-1840.js`);
   awaiting Steven's review. It's beyond Foundry Park from the line, so it shows from the air more than from the train.
@@ -213,25 +212,27 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
   Done in v2 (2026-11-28; see NOTES.md, Salt Shed); the stage's place and design and the sign's letters were assumed. A
   refinement searched again on the models droplet (2026-12-05) and found no open photos; unchanged.
 - Queued on the models droplet (Steven, 2026-12-05): Union Station's headhouse (`union-station-chicago`; done 2026-12-05, in the film and the gallery, awaiting Steven's review), the Old Post
-  Office (`old-post-office`; done 2026-12-05, in the film and the gallery, awaiting Steven's review), McCormick Place's halls with Lakeside Center done properly (`mccormick-place`; v2 done 2026-12-05: v1's LiDAR grid was misread, now fixed, with Commons photos; in the film and the gallery, awaiting Steven's review), Wintrust
+  Office (`old-post-office`; done 2026-12-05, in the film and the gallery, awaiting Steven's review), McCormick Place's halls with Lakeside Center done properly (`mccormick-place`; v2 done 2026-12-05: v1's LiDAR grid was misread, now fixed, with Commons photos; in the film and the gallery; v3 approved by Steven 2026-12-23), Wintrust
   Arena and the McCormick Square hotels (`mccormick-square`; done 2026-12-05, in the film and the gallery, awaiting Steven's review), Ogilvie Transportation Center and the tower above it, 500 W Madison
-  (`ogilvie-500-west-madison`; done 2026-12-05, in the film (only the 360 view sees it) and the gallery, awaiting Steven's review), the Howard/Clark station's surroundings (`howard-clark-area`; done 2026-12-05 from OSM outlines and LiDAR heights, facades invented; in the film, not the gallery; awaiting Steven's review). Not the Michael Reese site
+  (`ogilvie-500-west-madison`; done 2026-12-05, in the film (only the 360 view sees it) and the gallery, awaiting Steven's review), the Howard/Clark station's surroundings (`howard-clark-area`; done 2026-12-05 from OSM outlines and LiDAR heights, facades invented; in the film, not the gallery; v2 with researched facades approved by Steven 2026-12-23). Not the Michael Reese site
   (Steven: "that is in flux").
 - The 1901 Project (United Center, 1901 W Madison St, PD 522): the United Center, the Music Hall and the West Garage
-  modeled and in the film 2026-11-28 (`assets/project-1901.js`, references in `refs/project-1901/`); awaiting Steven's
-  review. Steven's to-do of 2026-11-28, done the same day: the sidewalks and walkways between the buildings (in the
+  modeled and in the film 2026-11-28 (`assets/project-1901.js`, references in `refs/project-1901/`); v3 approved by Steven
+  2026-12-23. Steven's to-do of 2026-11-28, done the same day: the sidewalks and walkways between the buildings (in the
   same module), Malcolm X College (`assets/malcolm-x-college.js`) and the Damen Green Line station
   (`assets/damen-green-line.js`), all three as shareable modules that export to glTF (`tools/export-models.html`).
   They show only in the hero 360 view, to the south-west, so `tools/web-panos.sh` must be re-run for the page to
-  have them. Not drawn: the South Garage and hotel, phases B to F, trees. Not settled: the gap between the garage and
-  the arena (the landscape plan shows about 21 m, the model 9 to 13 m); the Damen station's heights above the rail
+  have them. Not drawn: the South Garage and hotel, phases B to F, trees. The garage moved to the City's
+  September 2026 plan in v3 (13.6 to 18.4 m from the arena). Not settled: the Damen station's heights above the rail
   (from photographs, no drawing read).
 
+- How big the models still awaiting review get in the ride (2026-12-23; counted pixels, cards off, one frame a second over the
+  358 s; largest share of the picture, when, and seconds at 0.05% or more): Amtrak and Metra yards 17.98% at 150s (21 s); Museum Park 17.74% at 114s (27 s); Fire stadium 8.59% at 140s (14 s); Foundry Park 7.14% at 246s (32 s); Halsted Pointe 6.89% at 219s (22 s); Soldier Field 6.38% at 110s (19 s); Solstice on the Park 5.78% at 26s (19 s); Roosevelt Collection 1.88% at 137s (14 s); Target at Clark 0.76% at 137s (14 s); 1010 S Wells 0.63% at 150s (14 s); Rock Island tracks and train 0.58% at 141s (14 s); Willis Tower 0.53% at 137s (23 s); Old Post Office 0.53% at 150s (14 s); Ogilvie/500 W Madison 0.45% at 225s (14 s); McCormick Square 0.44% at 84s (11 s); Union Station headhouse 0.43% at 150s (14 s); 1840 N Marcey 0.30% at 243s (16 s); Union Station Power House 0.20% at 149s (14 s). The RLE 103rd St station isn't in this film.
 - The river shot's models (2026-12-04, all in the film and the gallery): the Chicago Fire stadium (`fire-stadium-78.js`, under construction), 1010 S Wells at Riverline (`wells-1010.js`),
   Roosevelt Collection (`roosevelt-collection.js`), River City (`river-city.js`), the Target at Clark and Roosevelt
   (`target-clark.js`), the Union Station Power House (`union-station-power-plant.js`), the Amtrak and Metra yards
   (`roosevelt-yards.js`), the Roosevelt Rd bridge and viaduct (`roosevelt-road-bridge.js`), and the Rock Island tracks with a
-  Metra train (`rock-island-line.js`). Awaiting Steven's review.
+  Metra train (`rock-island-line.js`). River City's version 3 approved 2026-12-23; the others await Steven's review.
 - Standalone models in the models gallery since 2026-12-04, made for Chicago Cityscape's Development Map (not in the film):
   the CREATE rail projects (Forest Hill Flyover `forest-hill-flyover.js`, 71st St GS19 `gs19-71st-street.js`, Rock Island
   Connection `rock-island-connection.js`, Archer Ave GS9 `archer-gs9.js`), 400 Lake Shore (`lake-shore-400.js`), DuSable

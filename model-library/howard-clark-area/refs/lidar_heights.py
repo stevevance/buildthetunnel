@@ -74,7 +74,7 @@ for b, s in zip(blds, per):
     r, g = sorted(s["r"]), sorted(s["g"])
     gr = g[0] if g else None
     rm = r[len(r) // 2] if r else None
-    res.append({"p": [round(v * KF / KS, 2) if i % 2 == 0 else v for i, v in enumerate(b["p"])], "osmH": b["h"],
+    res.append({"p": [round(v * KS / KF, 2) if i % 2 == 0 else v for i, v in enumerate(b["p"])], "osmH": b["h"],
                 "area": b["area"], "c": [b["cx"], b["cz"]], "roof": rm, "roofMax": r[-1] if r else None,
                 "ground": gr, "h": round(rm - gr, 1) if rm and gr else None})
 json.dump(res, open(D + "/heights.json", "w"))

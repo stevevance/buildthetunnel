@@ -80,3 +80,90 @@ library pages (blocked by a bot check, not pursued); LoopNet and Crexi listings 
 New data: the 1 m LiDAR profiles along the Wells St edge (terrace 8.5-9.0 m from z = -54 to -37, the ledge at 8.5 m at
 x = 64.5, park 14 m south of it; the plinth's real south edge is about z = 32, 4 m north of OSM's, left as OSM has it).
 `export-glb.mjs` exports the GLB (adapted from model-library/lake-shore-drive-bridge/refs/export-glb.mjs).
+
+## Research for v3 (2026-12-23)
+
+(Corrected by "Version 3" at the end: this research was measured on the squeezed grid, so its "86 m" wall and the plinth's south face "at z = 31" are wrong.)
+
+New references, for the detail list (nothing built yet). Nothing from Google Maps, YoChicago, Nearmap or Mapillary.
+
+| File | Source | Author, license, date | What it shows |
+|---|---|---|---|
+| aerial-2009-from-sears.jpg | https://commons.wikimedia.org/wiki/File:River_City.jpg | Daniel Schwen, CC BY-SA 4.0, 16 Apr 2009 | The roofs from the north: white-topped round-ended pods standing above the bays between them, the ribbed one-way sloping skylight, the south deck, the walled yard south of the plinth |
+| river-2014-north-end-wall.jpg | https://commons.wikimedia.org/wiki/File:Chicago_-_River_City_-_02.jpg | HaSt, CC BY-SA 4.0, 11 Sep 2014 | The north tip's end from the river: two blank panelled walls, the dark glazed strip between them, the arched base |
+| bays-2014-from-below.jpg | https://commons.wikimedia.org/wiki/File:River_City_02.jpg | Smerdis, CC BY-SA 3.0, 27 Dec 2014 | Narrow bays with trapezoid windows, recessed balcony bays between, the curved soffit |
+| bays-2026-south-curve.jpg | https://commons.wikimedia.org/wiki/File:River_City_Building_and_Crane,_Chicago,_Illinois.jpg | Julian Lupyan, public domain, Aug 2026 | The bays now: the wide and narrow alternation, stained concrete |
+| naip-river-city.jpg | USDA NAIP through https://imagery.nationalmap.gov/arcgis/rest/services/USGSNAIPPlus/ImageServer | USDA, public domain, 2 Aug 2019 (m_4108711_ne_16_060_20190802, 0.6 m) | The site from above: pods, skylight, deck beds, park paths, terrace without the 2014 star |
+| lidar_profiles.py | own script, reads private/*.npy (2022 LiDAR) | | Wells St at y = 1.6; the plinth's south face at about z = 31; the ground along it from 1.7 (Wells St) down to -3.5 |
+
+Findings that correct v2 (the module is unchanged):
+- The bays start at about y = 13.7, not 7.7, and floors are about 2.7 m, not 2.9: 9, 10 and 11 window rows (north-end-2014.jpg)
+  against LiDAR roofs of 38, 40 and 42-43 m. Goldberg's level +3 (EL 52.0', about y = 13.7) agrees.
+- The bays alternate narrow (about 6 m) and wide (about 8.5 m); v2 makes them all 6.4 m.
+- Goldberg's south elevation is in private/goldberg-river-city-ii-elevations.jpg and gives the south wall v2 assumed: plain
+  vertical panels, a concrete beam at level +2, truck and parking doors under the sloping ground.
+- The east elevation draws a wall about 118 m long, but the built one is about 86 m, so its arch positions can't be copied. The 2004 photo
+  has one narrow arch between the two southern wide ones, where v2 has four.
+
+## Mapillary, the Wells St side (2026-12-23)
+
+Steven approved Mapillary for this model on 2026-12-23. Looked at in the public viewer, not saved: one run south along Wells St,
+"Image by mly_ord01 for Mapillary", July 3, 2018 (https://www.mapillary.com/app/?lat=41.8715&lng=-87.6337&z=18; click the run on
+Wells St and step south from Polk St). Check each image's license before use, and see the film's `refs/MAPILLARY.md`: facts only, no
+photo textures, no unblurring, any saved copy in `private/`. Credit: Street-level reference: Mapillary contributors (CC BY-SA).
+
+Seen (positions not measured; count the arches in the viewer before building):
+
+- Rough, rock-faced buff stone the whole length, with wide round arches and groups of narrow ones between them (at least one
+  group of three), each with a ring of rough voussoirs. Glass is set well back, with pale green curtains or tinted panes and dark
+  mullions; a plain pale concrete sill course runs under the openings. Dark downpipes on the wall.
+- Above: a deep pale coping, a planted ledge (trailing shrubs, orange lilies), globe-topped lamp posts on the ledge, a coved
+  overhang, a smooth white fascia and a dark metal picket railing, with large trees in the park above. Young street trees.
+- South end: the stone wall ends in a plain pier with no arch. Then a gap with dark steel stairs in it, and then a separate wall of
+  smooth tan concrete, about as tall, with five tall narrow blind arches (score lines only), a cornice line and a railing on top:
+  the east side of the walled yard south of the plinth.
+- Not seen: the plinth's own south face.
+
+## The S is squeezed north to south (found 2026-12-23): fix first
+
+`refs/lidar_grid.py` asked the LiDAR service for a box in degrees whose shape didn't match its pixel size. The service returned
+latitudes 41.868238 to 41.874262 instead of 41.8690 to 41.8735, and the script read it as the box it asked for, so everything
+taken from that grid (the spine, the hillshade it was traced on, bay positions, trees, the terrace) is squeezed to 0.747 of its
+north-south length about latitude 41.87125. Placed by the extent the service returns, the LiDAR matches OpenStreetMap's outline of the S
+(`refs/lidar-squeeze-2026-12-23.png`: left as the model read it, right corrected; the red line is the model's spine). Heights are
+right. Redo the spine, bays and roof pieces from the corrected grid and OSM's outline; the plinth and docks came from OSM.
+
+## Approved for the build (Steven, 2026-12-23)
+
+Approved: all 12 details, after undoing the north-south squeeze (last section above) and fixing the flicker the check found. Use the Mapillary notes above for the Wells St arches. If the budget runs short, drop 12, then 11. The full list is `refs/DETAILS-2026-12-23.md`.
+
+## Version 3: built (2026-12-23, tier M)
+
+34,361 triangles, 26 materials; the check passes. Exports and options are unchanged; `riverCitySite` now reaches z = -78 and x = 69,
+because the real S and terrace go farther north and the Wells St wall stands farther east.
+
+**The squeeze is undone.** `refs/lidar_grid.py` asks for square pixels and places the grid by the extent the server returns.
+`refs/spine.py` takes the S's middle from OSM's outline (148788175), carries each curve's arc to its tip, and reads every bay's roof
+from the LiDAR. Proof: `refs/plan-v3-overlay.png` (LiDAR; OSM white; the model's plan red, its narrow bays orange). The S is 141 m
+north to south, not about 105. `lidar_profiles.py` and `lidar_zoom.py` still read the old, squeezed grid: don't use them.
+
+What the true scale settled:
+- The Wells St wall is about 114 m long, which fits Goldberg's drawn 118 m. So his east elevation's arch positions can be used after all.
+- The plinth's south face is at z = 37-38, where OSM has it. It was not moved to z = 31.
+- The terrace reaches z = -77. The ledge on Wells St is 4 m wide, not 2.
+- Roofs stand at 35.0, 37.6, 40.3, 42.8, 48.1, 50.9 and 53.6 m: whole floors of 2.66 m over 13.7 m.
+- The skylight rises from 35.3 m on one side to 39.9 m on the other along the whole S; it is 8 m wide.
+
+**The Wells St arches:** 4 wide and 18 narrow, placed from the east elevation (south to north: 2 narrow, wide, 4, wide, 4, wide, 6, wide, 2).
+Its northernmost narrow arch is left out: it would fall past the end of the built wall. In the Mapillary run (mly_ord01, July 3, 2018; viewed, nothing saved)
+the parts that show agree in kind: wide arches with groups of at least three narrow ones between, and narrow arches, then a plain pier, at
+the south end. Trees, shade and cars hide the rest, so a full count was not possible and the total is the drawing's. The 2004 photo's "one narrow arch between
+the two southern wide ones" was not confirmed.
+
+Assumed: listed in the module's header. The north tip's two bays have 11 and 15 floors, from clean LiDAR cells beside the edge and the 2014 photo.
+The truck doors and louvers are from the south elevation as designed; the car park's door is below y = 0, so flat ground hides it.
+Left out: the walled yard south of the plinth, the Polk St stairs.
+
+## Version 3 approved (Steven, 2026-12-23)
+
+Steven looked at the before-and-after sheet and the Wells St close-up and approved it. Ready for the models gallery update (`model-library/TODO.md` item 23).

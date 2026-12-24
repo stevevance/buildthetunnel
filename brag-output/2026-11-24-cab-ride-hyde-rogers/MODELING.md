@@ -139,6 +139,9 @@ that source out and names it in its report.
 | Ask the user first | Local news sites' own photos (WTTW, Block Club, Chicago YIMBY and the like; reading an article for facts is fine), Nearmap, Mapillary (license notes: `refs/MAPILLARY.md`), anything else not listed. An approval covers that one task only |
 | Never | Google Maps in any form (Street View, satellite, 3D), YoChicago |
 
+- **Check the box a map or LiDAR image comes back with.** ArcGIS `exportImage` widens a box in degrees whose shape doesn't match
+  the pixel size, and that squeezes the model north to south by about 25% (River City, the Salt Shed). Ask in EPSG:3435 with a matching
+  shape, or place the image by the extent in the `f=json` reply, then lay OpenStreetMap's outline over it before measuring.
 - Run Overpass only through `php ~/Sites/"Chicago Cityscape"/cli/overpass.php --json`, with the query on stdin and stderr
   kept out of the JSON.
 - Every model lives in the repo's `model-library/<slug>/` (reachable from this folder as `model-library/<slug>/`,

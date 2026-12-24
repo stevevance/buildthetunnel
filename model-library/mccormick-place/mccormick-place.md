@@ -55,11 +55,64 @@ mast A1 48.1, wing 19.3, strip 11.3).
 
 Full URLs and metadata: `commons.json`. Contact sheets (`private/sheet-*.jpg`) are not shared.
 
+## v3 research (2026-12-23): sources only, nothing built yet
+
+- `refs/survey_v3.py` fetches the 2025 Cook County orthophoto (`CookOrtho2025`) and the 2022 LiDAR, places both by the
+  extent the server returned, and lays the module's outlines over them: `refs/cook2025-outlines.jpg`,
+  `refs/lidar2022-outlines.png`; crops in `refs/cook2025-details.jpg`, heights in `refs/survey_v3_sections.txt`
+  (metres over 181.1 m NAVD88). The main halls' outlines and roof heights hold.
+- **v2 errors found:** the Sky Bridge's roof is 21 m, not 9.6 m; `south-1.jpg` shows the Grand Concourse (stone fins, curved
+  roof), which v2 put on the South Building; the Concourse roof is a curve and about 13 m longer at each end; Lakeside's and the
+  North's roofs are tan-grey, not black and white.
+
+Photos added to `refs/photos/` (1280 px, Wikimedia Commons). They were taken as evidence for the proposed detail list.
+
+| File | Commons page | Author | Licence | Date | Shows |
+|---|---|---|---|---|---|
+| lakeside-terrace-2007.jpg | [McCormick Place (1324468107).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_%281324468107%29.jpg) | David B. Gleason from Chicago, IL | CC BY-SA 2.0 | 2007-08-26 11:18 | open black roof trusses, columns, concrete terrace, planters |
+| lakeside-from-west-2014.jpg | [McCormick Place (14594083963).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_%2814594083963%29.jpg) | Jessica Sheridan from NYC, USA | CC BY 2.0 | 2014-06-27 15:12 | west side: open truss edge, pale penthouse, terrace wall |
+| lakeside-lakefront-stairs-2024.jpg | [McCormick Place Lakeside Center East Building, Lake Shore Drive, Near South Side, Chicago, IL (54215493827).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_Lakeside_Center_East_Building,_Lake_Shore_Drive,_Near_South_Side,_Chicago,_IL_%2854215493827%29.jpg) | Warren LeMay from Chicago, IL, United States | CC BY-SA 2.0 | 2024-02-20 12:45 | lake side: glass, white stairs and two white pylons |
+| lakeside-lakefront-south-2024.jpg | [McCormick Place Lakeside Center East Building, Lake Shore Drive, Near South Side, Chicago, IL (54216626109).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_Lakeside_Center_East_Building,_Lake_Shore_Drive,_Near_South_Side,_Chicago,_IL_%2854216626109%29.jpg) | Warren LeMay from Chicago, IL, United States | CC BY-SA 2.0 | 2024-02-20 12:48 | lake side, south end of the overhang |
+| lakeside-roof-aerial-1974.jpg | [1974-GM050-884 (4158368268).jpg](https://commons.wikimedia.org/wiki/File:1974-GM050-884_%284158368268%29.jpg) | Joe+Jeanette Archie | CC BY 2.0 | 2009-12-04 11:02 | pale roof with a grid, from the air (date is the title's) |
+| west-king-dr-2007.jpg | [20070110 McCormick Place (4).JPG](https://commons.wikimedia.org/wiki/File:20070110_McCormick_Place_%284%29.JPG) | User:TonyTheTiger | CC BY-SA 3.0 | 2007-01-10 | a long glass wall, stone panels, clerestory and eave |
+| concourse-pylons-2023.jpg | [McCormick Place North and South Buildings, Martin Luther King Drive, Near South Side, Chicago, IL (54202818457).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_North_and_South_Buildings,_Martin_Luther_King_Drive,_Near_South_Side,_Chicago,_IL_%2854202818457%29.jpg) | Warren LeMay from Chicago, IL, United States | CC BY-SA 2.0 | 2023-11-04 12:04 | Concourse north wall with stone fins, curved roof, five pylons |
+| mccormick-place-sign-2023.jpg | [McCormick Place North and South Buildings, Martin Luther King Drive, Near South Side, Chicago, IL; November 2023 (; November 2023 (54204005794).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_North_and_South_Buildings,_Martin_Luther_King_Drive,_Near_South_Side,_Chicago,_IL;_November_2023_%28;_November_2023_%2854204005794%29.jpg) | Warren LeMay | CC BY-SA 2.0 | 2023-11-04 | McCORMICK PLACE sign on a viaduct, clerestory and eave brackets (corner not settled) |
+| king-dr-bridge-2023.jpg | [McCormick Place North and South Buildings, Martin Luther King Drive, Near South Side, Chicago, IL; November 2023 (; November 2023 (54202825027).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_North_and_South_Buildings,_Martin_Luther_King_Drive,_Near_South_Side,_Chicago,_IL;_November_2023_%28;_November_2023_%2854202825027%29.jpg) | Warren LeMay | CC BY-SA 2.0 | 2023-11-04 | curved glass bridge over King Dr, stone pier |
+| concourse-south-entrance-2023.jpg | [McCormick Place North and South Buildings, Martin Luther King Drive, Near South Side, Chicago, IL; November 2023 (; November 2023 (54203997183).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_North_and_South_Buildings,_Martin_Luther_King_Drive,_Near_South_Side,_Chicago,_IL;_November_2023_%28;_November_2023_%2854203997183%29.jpg) | Warren LeMay | CC BY-SA 2.0 | 2023-11-04 | Concourse end, glass link, the South's concave glass and stone podium |
+| pylons-2023.jpg | [McCormick Place North and South Buildings, Martin Luther King Drive, Near South Side, Chicago, IL; November 2023 (; November 2023 (54203717666).jpg](https://commons.wikimedia.org/wiki/File:McCormick_Place_North_and_South_Buildings,_Martin_Luther_King_Drive,_Near_South_Side,_Chicago,_IL;_November_2023_%28;_November_2023_%2854203717666%29.jpg) | Warren LeMay | CC BY-SA 2.0 | 2023-11-04 | stone and glass pylons, Concourse, South frontage |
+
 ## Not used
 
-- No exterior photo of Lakeside Center turned up in the categories fetched; its look is still v1's (dark glass, black
+- (v2; exterior photos were found for v3, above.) No exterior photo of Lakeside Center turned up in the categories fetched; its look is still v1's (dark glass, black
   roof and trusses). Flickr was not searched.
 - Steven Vance's undercroft photos (`refs/mccormick-place-station/private/`) were not in this checkout; the corridor
   rule comes from the film's code (`COVER_UP`, `OVER_TRACKS`).
 
 Nothing outside MODELING.md's allowed list was used.
+
+## Approved for the build (Steven, 2026-12-23)
+
+Approved: all 12 details, including the five gateway pylons and the King Drive bridge, and the flicker fixes. Check first that the film's own footbridges (cab-ride.js) don't double items 1 and 12. If the budget runs short, drop 11's trailers, then 8's planting. The full list is `refs/DETAILS-2026-12-23.md`.
+
+## v3 (2026-12-23): the 12 approved details, built
+
+- **Result:** 57,311 triangles, 21 materials (v2: 17,157 and 13); `--check --tier M` passes. Exports and options are unchanged, plus
+  `king` (pylons, footbridge, sign) and `trailers`. `mccormickPlaceSite()` now also returns the five bays, the Concourse's west
+  canopy, the Sky Bridge's deck and pavilion, and the pylons, so the city layer's boxes there go without a change to the film.
+- **No doubled bridges:** the film's own footbridge code (`skybridge(b)`, floor at 8 m) draws nothing here: both OSM Sky Bridge
+  boxes are inside this model's site, and the city files have no box for the King Drive bridge.
+- **South Building:** the photos (south-1, king-dr-bridge-2023) show the near-black banded glass only on the concave north-west
+  corner. Along King Drive it's pale panels under a dark clerestory, so it's built that way.
+- **The McCORMICK PLACE sign** hangs on the south side of the Stevenson Expressway's overpass over King Drive at 25th St, facing
+  south, on a tube between two pylons. Settled on Mapillary (image by glendachagas, 2019-12-14; facts only, nothing saved) with
+  mccormick-place-sign-2023.jpg. Its size, height and exact place are by eye. The overpass itself isn't drawn.
+- **Lakeside's truss** is 5.5 m deep, scaled roughly from two photos (v2 assumed 3.2 m).
+- **A v2 bug fixed:** `bar()` wound its faces inside out, so masts, mullions and bands showed their far sides.
+- **Simplified:** the North roof's white end is flat at 29.6 m (LiDAR: a dip to 28.6 m, then up to 29.7 m).
+- **Assumed:** fin, mullion, column, bracket and truss spacings; the Sky Bridge's side glazing; the footbridge's floor (11.6 m); the
+  thickness and columns of every deck; the podium's openings; the cooling plant's height (39 m; the LiDAR there reads 39-45 m);
+  planting, planters, small rooftop units; skylight counts; which docks have trailers; light grime on walls and roofs.
+
+## Version 3 approved (Steven, 2026-12-23)
+
+Steven looked at the before-and-after sheets and approved it. Ready for the models gallery update (`model-library/TODO.md` item 23).

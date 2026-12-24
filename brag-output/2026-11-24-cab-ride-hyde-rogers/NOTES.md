@@ -982,6 +982,10 @@ ends move with the ends. 130th is left alone: our model is an island between Tra
 west of Track 1, as on CT-1030, so there's no room for a west side platform without moving the yard lead, and a 520 ft
 platform would run into the entrance block. Waiting for Steven's call.
 
+> **2026-12-23: the 130th St positions below are out of date.** Version 9 (`model-library/rle-130th/`, commit 7933173) moves the station about
+> 104 m nearer E 130th St; `RLE_130TH_CENTRE` stays and `RLE_130TH_STATION` is the entrance. Recheck the flyover's site-130th.js (cameras,
+> track ends, trains, people, labels) against `rle-130th.md` before using it again.
+
 ## RLE 130th: side platforms and a stub end (assets/rle-130th.js v4, 2026-11-28)
 
 Steven: "it looks like 130th has side platforms and a stub end track whereas our flyover shows the track continuing

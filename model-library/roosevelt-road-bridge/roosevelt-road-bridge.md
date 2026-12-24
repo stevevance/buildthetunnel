@@ -15,7 +15,17 @@
   clearance over the film's tracks now matches the real one within 0.05 m at bents 2-11 (bent 1 0.3 m short, bent 12 0.6 m).
   Canal St, the bascule, Lumber St ramp and everything east are unchanged. Keep `yardY` 0 with this deck. `rooseveltRoadBents`
   now gives each line's `top` and `soffit`. Yard trains can now stand under the deck (roosevelt-yards.js's 20 m rule can go).
-- 12,835 triangles, 21 materials, builds in about 15 ms. GLB `model-library/roosevelt-road-bridge/stills/roosevelt-road-bridge-v4.glb`.
+- v5 (2026-12-23): the 12 approved details, plus white-striped bike lanes with bike symbols both ways on Roosevelt Rd (no green).
+  - The plan (edges, curbs, lanes, medians, islands, crosswalks, masts, lamps, obelisks) is traced by eye from `refs/cook2025-*.jpg` to about 0.5 m,
+    as [x, z] tables at the top of the module. It replaces what v2 and v3 say about lanes, medians, bike lanes, corners and signals.
+  - Width, measured first: the deck is 34-35.5 m wide east of the river (v4 had 33) and 32-33 m over the yards (v4 had 30). Its north edge
+    stops at z -24.1, 5 cm short of the Target model's plaza (z -24.15). Clark's west ramp starts at the plaza's edge (x 338.95), then follows the store's wall.
+  - Unchanged: v4's deck heights (within 1 cm), every bent and soffit, the exports, options and bounding box. The site rings are up to 1.5 m wider.
+  - Assumed: the heights of obelisks, posts, lamps, signals, planters and curbs; the short posts' spots; the signals' positions at Canal St; the tire paths; the
+    plants' shapes; the ribbed walls and lights at both underpass mouths; the mild weathering.
+  - Not drawn: the bascule span's open steel grating (the aerial shows its east end; the deck there is still plain concrete).
+  - 57,665 triangles, 31 materials. GLB `roosevelt-road-bridge.glb`. The next line's counts are v4's.
+- v4: 12,835 triangles, 21 materials, builds in about 15 ms. GLB `model-library/roosevelt-road-bridge/stills/roosevelt-road-bridge-v4.glb`.
   Sources: `model-library/roosevelt-road-bridge/roosevelt-road-bridge.md`.
 
 # Roosevelt Road bridge and viaduct: sources
@@ -37,6 +47,37 @@ and gap. Nearmap and the Cook County ArcGIS imagery (allowed for this task) were
 | commons-05-power-plant-2013.jpg | [Power plant on west bank of Chicago River-South Branch (9430910577).jpg](https://commons.wikimedia.org/wiki/File:Power_plant_on_west_bank_of_Chicago_River-South_Branch_(9430910577).jpg) | Roy Luck | CC BY 2.0 | 2013-07-28 | The span and the Union Station power house | Context only |
 | commons-06-chicago-bridge-c-2014.jpg | [Chicago bridge -c.jpg](https://commons.wikimedia.org/wiki/File:Chicago_bridge_-c.jpg) | https://pixabay.com/en/users/joejensen888-1527480/ | CC0 | 2014-04-28 | Both leaves raised, from the south: stone piers, a house, fenders, the leaves' underside | Pier masonry, the leaves' three-truss framing (assumed from this view) |
 
+## 2026-12-23 research (no change to the model)
+
+Cook County orthophotos, CookOrtho2025, https://gis.cookcountyil.gov/imagery/rest/services/CookOrtho2025/ImageServer
+(exportImage in EPSG:3857, north up, fetched 2026-12-23; Cook County; the service states no license here). Bounds are the model's local
+metres, so a pixel converts straight to x and z. The service labels the imagery 2025; the exact flight date was not checked.
+
+| File (refs/) | Bounds | Shows |
+|---|---|---|
+| cook2025-clark-junction.jpg | x 320 to 390, z -45 to 30 | Clark St junction: lanes, arrows, crosswalks, corners, mast arms |
+| cook2025-clark-south.jpg | x 325 to 395, z 20 to 260 | Clark St south: two planted islands, mid-block crossing, portal, ramps |
+| cook2025-clark-north.jpg | x 315 to 385, z -225 to -15 | Clark St north: three carriageways and two openings |
+| cook2025-rr-20-180.jpg | x 20 to 180, z -32 to 28 | Brick sidewalks, lamps, parapet posts, Delano Ct junction |
+| cook2025-rr-180-340.jpg | x 180 to 340, z -35 to 25 | Hatched median and left-turn lane, posts, lamps |
+| cook2025-rr-360-590.jpg | x 360 to 590, z -32 to 28 | Brick median with seven planters |
+| cook2025-yards-w.jpg | x -410 to -220, z -28 to 32 | Canal St junction, five median planters, deck joints |
+| cook2025-yards-e.jpg | x -220 to -30, z -28 to 32 | Seven median planters, deck joints |
+| lidar-sections-2026-12-23.txt, lidar_sections_2026-12-23.mjs | 15 cross-sections at 1 m, ISGS IL_Cook_DSM_2022, metres above y = 0 | Deck widths, Clark St's carriageways and openings |
+
+Photos (Wikimedia Commons, 1600 px, fetched 2026-12-23):
+
+| File | Title and URL | Author | License | Date | Shows | For |
+|---|---|---|---|---|---|---|
+| commons-07-clark-south-2024.jpg | [Clark St south at Roosevelt Rd overpass - Chicago, IL - August 2024.jpg](https://commons.wikimedia.org/wiki/File:Clark_St_south_at_Roosevelt_Rd_overpass_-_Chicago,_IL_-_August_2024.jpg) | AlphaBeta135 | CC BY 4.0 | 15 August 2024 (acco | Clark St's lower level entering the tunnel under Roosevelt Rd: ribbed concrete wall, metal rail, two rows of warm lights | Proposed portal and trench finish |
+| commons-12-roosevelt-near-state-2008.jpg | [Chicago 20080406 22 Roosevelt Rd. near State St. (30474821363).jpg](https://commons.wikimedia.org/wiki/File:Chicago_20080406_22_Roosevelt_Rd._near_State_St._(30474821363).jpg) | David Wilson from Oak Park, Illinois, USA | CC BY 2.0 | 2008-04-06 15:25 | Roosevelt Rd near State St from the sidewalk: limestone obelisks and globe-topped posts on the parapet, black gooseneck lamps with fluted bases, red sidewalk | Proposed obelisk, post and lamp shapes |
+| commons-13-roosevelt-west-from-state-2004.jpg | [Chicago 20041004 07 west on Roosevelt Rd. from State St. (8596981472).jpg](https://commons.wikimedia.org/wiki/File:Chicago_20041004_07_west_on_Roosevelt_Rd._from_State_St._(8596981472).jpg) | David Wilson from Oak Park, Illinois, USA | CC BY 2.0 | 2004-10-04 00:00 | West along Roosevelt Rd from the L: obelisks down both parapets, lamps at the curbs | Proposed rhythm of posts and lamps |
+
+- The aerial shows white-striped bike lanes with bike symbols on Roosevelt Rd, both directions, not green; OSM tags them too. The
+  "no bike lanes (NAIP)" note above is not supported by it. Steven decided on 2026-12-23: add them, white stripes and bike symbols, no green.
+- The deck does meet a street between the river and Clark St: Delano Ct (Roosevelt Collection), signalized, x 157 to 200. Wells St is below.
+- Deck joints at about x -203, -156 and -97 fall within 3 m of three modeled bents. The columns can't be seen from above.
+
 ## Measurements and data
 
 | File | Source | What the model took from it |
@@ -53,3 +94,11 @@ and gap. Nearmap and the Cook County ArcGIS imagery (allowed for this task) were
 Roosevelt Collection's south face and deck height come from model-library/roosevelt-collection/roosevelt-collection.js (its site ring, 8.4 m); Target's south edge from model-library/target-clark/target-clark.js (its site ring).
 
 Not used: a Cook County orthophoto chip (CookOrtho2025 exportImage) did not download in one try, so the lane layout, the bike lanes and the bent positions were not checked against an aerial. v3 (2026-12-05) checked the lane layout against NAIP (above): there are no bike lanes. The bent positions are still unchecked.
+
+## Approved for the build (Steven, 2026-12-23)
+
+Approved: all 12 details, plus white-striped bike lanes with bike symbols in both directions on Roosevelt Rd (no green), and the flicker fixes. Keep version 4's heights. If the budget runs short, drop 12, then the short posts in 10. The full list is `refs/DETAILS-2026-12-23.md`.
+
+## Version 5 approved (Steven, 2026-12-23)
+
+Steven looked at the before-and-after sheets and approved it. Ready for the models gallery update (`model-library/TODO.md` item 23).

@@ -1,8 +1,8 @@
 # 410 N Elizabeth: reference images and sources
 
-`model-library/elizabeth-410/elizabeth-410.js` draws the first (east) tower of Residential-Business Planned Development 1528, 400/410 N Elizabeth St, on the corner of Kinzie St and Elizabeth St, under construction: levels 1-4 finished outside in the PD's design, levels 5-7 bare concrete, the core with its climbing forms, the tower crane, a material hoist, and the fenced yard. The plan, heights and facade come from the PD's exhibits (Archeo Design Studio, November 17, 2023) and the Plan Commission slides; the crane, site and construction state come from Chicago YIMBY's photographs; the site from OpenStreetMap.
+`model-library/elizabeth-410/elizabeth-410.js` draws the first (east) tower of Residential-Business Planned Development 1528, 400/410 N Elizabeth St, on the corner of Kinzie St and Elizabeth St, under construction: levels 1-4 finished outside in the PD's design, levels 5-7 bare concrete, the core with its climbing forms, the tower crane, a two-car hoist, the fenced yard and the streets' edges. Level 7 is a future stage: on November 10, 2026 the core was at level 2 and the rest at level 1. The plan, heights and facade come from the PD's exhibits (Archeo Design Studio, November 17, 2023) and the Plan Commission slides; the crane, site and construction state come from Chicago YIMBY's photographs; the site from OpenStreetMap.
 
-Files in this folder are committed to the public repository. Files in `private/` stay on Steven's machine only (`private/` is gitignored), because they are news photos, the developer's and architect's drawings and renderings, Plan Commission slides, or City documents whose image license is unclear. No openly licensed images were found or used for this model, so this folder holds only this file.
+Files in this folder are committed to the public repository. Files in `private/` stay on Steven's machine only (`private/` is gitignored), because they are news photos, the developer's and architect's drawings and renderings, Plan Commission slides, or City documents whose image license is unclear. No openly licensed photographs were found; `refs/` holds only our own plot over the Cook County aerial.
 
 ## Data (not images)
 
@@ -14,7 +14,23 @@ Files in this folder are committed to the public repository. Files in `private/`
 | Chicago Sun-Times, July 28, 2026; WhatNow Chicago, July 29, 2026 | | Copyright | 2026-07 | Groundbreaking July 28, 2026; Tree Street Group, Magellan, geothermal |
 | CTBUH Skyscraper Center, complex 5923 | CTBUH | Copyright | 2026 | East tower 114 m / 374 ft, 33 floors (not used for the model's height; the PD's 348'-5" main roof was) |
 
+| City of Chicago building permits (Chicago Data Portal, `ydr8-5enu`), 400-410 N Elizabeth | City of Chicago | Public data | Read 2026-12-23 | Tower crane: Potain MD485B, freestanding (B101060292, 2024-12-12; B101078866, 2026-02-19), phase 2 (B101089082, 2026-10-23). Structure through level 7 (101051449, 2026-06-22). Hoist: Tornborgs dual-car FC8000, 8,000 lb a car (B101085854, 2026-09-02); one dual personnel hoist, 34 floors (101090949, 2026-11-19). Full building permit (101077422, 2026-11-18). None gives a crane height, jib length or position |
+| Chicago YIMBY, November 10, 2026 (article text only) | Chicago YIMBY | Copyright | 2026-11-10 | The core at the second level, everything else at the first floor: the latest floor level found |
+| Developer's press release, https://www.taylorjohnson.com/tj-news/geothermal-boring-completed-tower-crane-erected-as-chicagos-first-geothermal-all-electric-multifamily-high-rise-goes-vertical/ | Taylor Johnson, for Tree Street Group | Copyright | 2026-12-04 | Crane up, geothermal borings done, the tower "begins to rise"; no level given |
+
+## Open images (`refs/`)
+
+| File | Source | Author or publisher | License | Date | What it shows | What the model took from it |
+|---|---|---|---|---|---|---|
+| `refs/cook2025-site-overlay.jpg` | https://gis.cookcountyil.gov/imagery/rest/services/CookOrtho2025/ImageServer (exportImage in EPSG:3857, square, placed by the returned extent) | Cook County; outlines from OpenStreetMap contributors (ODbL) | County public imagery | 2025 imagery; plotted 2026-12-23 | The cleared site before construction, with OSM's site (yellow), streets, tracks and buildings, and the model's plate and mast (magenta) | Confirms the site ring, the plate's place and its turn. The concrete strip south of the site is about 8 m wide, to a retaining wall (scaled from the image) |
+
 ## Private (not committed)
+
+### The crane's data sheet
+
+| File | Source | Author or publisher | License | Date | What it shows | What the model took from it |
+|---|---|---|---|---|---|---|
+| `private/potain-md485b-m20-datasheet-p1.jpg` | https://www.maximcrane.com/wp-content/uploads/2023/06/MD-485BM20-Data-Sheet-Imperial.pdf, page 1 | Manitowoc (Potain), published by Maxim Crane | Copyright | 2023 upload | The MD 485 B M20 (the permits say only "MD485B") | In the model since version 2 (the slabs' width and depth are assumed): mast 8.0 ft (2.45 m) square; jib options 115 to 262 ft (197 ft = 60 m is one), 6.5 ft (2.0 m) deep; counter-jib 79.6 ft (24.3 m) or 68.1 ft (20.8 m); slewing base to apex 45.1 ft (13.7 m); hook height on a fixed base up to 286 ft (87.2 m). For a 197 ft jib, four ballast slabs with the 100 LVF or 150 LCC winch, three with the 150 LVF GH, 20 in (0.51 m) thick |
 
 ### The PD ordinance
 
@@ -56,3 +72,41 @@ Author: Daniel Schell, Chicago YIMBY (the lead images carry no separate credit).
 ## Not fetched
 
 The City's Plan Commission deck for the May 16, 2024 hearing (chicago.gov `cpc_materials`) was not looked for, because chicago.gov refuses automated downloads. The PD's exhibits and Urbanize's copies of the slides covered what the model needed.
+
+## Decisions (Steven, 2026-12-23)
+
+- Keep level 7. It is ahead of the real building (November 10, 2026: core at level 2, the rest at level 1), so call it a future stage.
+- The next build may use the saved Chicago YIMBY photos in `private/` as private reference. Never publish them.
+- Mapillary is allowed for this review round, facts only (the film's `refs/MAPILLARY.md`).
+
+## Approved for the build (Steven, 2026-12-23)
+
+Approved: all 12 details, at level 7, and the crane's jib stays at 60 m in the film. If the budget runs short, drop 12, then 10. The full list is `refs/DETAILS-2026-12-23.md`.
+
+## Version 2 (2026-12-23)
+
+All 12 approved details are in; none was dropped. 30,724 triangles, 33 materials; the check passes at tier M with no flicker.
+
+| # | Detail | Built |
+|---|---|---|
+| 1 | Crane proportions | Mast 2.45 m, jib 60 m and 2.0 m deep, counter-jib radius 24.3 m, apex 9.6 m over the jib, real lattice instead of a painted one |
+| 2 | Counterweights | Four slabs 0.51 m thick, hung under the counter-jib. The blank banner on the counter-jib is gone |
+| 3 | Hoist | One mast, a car on each side, landing gates at levels 5-7, wall ties |
+| 4 | Deck at level 7 | Fresh concrete on the north, plywood and a rebar mat on the east, bars out of all 14 columns, two columns in forms |
+| 5 | Core top | Open: shaft walls, bars, a platform, ladders, blue forms with timber walers and orange steel, top still 28.2 m |
+| 6 | Facade depth | Each champagne fin modelled, 0.22 m proud; charcoal fins on the fritted glass; open corner recesses |
+| 7 | Unfinished edge | Some bays under level 5 open: weather wrap, studs, brackets |
+| 8 | Slab edges | Posts, rails, toe boards and orange netting on 5 and 6; plywood edge forms on 7; shoring posts under 7 |
+| 9 | Crane foot | Footing, ladders and rest platforms, climbing frame from 4.2 to 11.2 m |
+| 10 | Yard | Haul road, rebar, form panels, shoring, a mixer and a pump truck; the containers, trailer and dumpster stay |
+| 11 | Fence and gate | Panels with posts and feet on Jersey barriers, a gate near the Kinzie corner; plain screen, no banners |
+| 12 | Street edges | Elizabeth St's sidewalk and covered walkway; the south strip, its wall, and the higher ground behind. The film's city layer draws only Elizabeth St's roadway here, its curb about 7 m from the fence |
+
+- **LiDAR:** one north-south section at longitude -87.6598 through the 2022 Cook County LiDAR (bare earth). Site 181.0-181.7 m, strip 180.9-181.0 m, the ground behind the wall about 184.2 m (NAVD88).
+- **Assumed:** the crane's height, slew, exact place, footing and climbing frame; the hoist's place and its cars' size; the core's inner walls; which bays are open; everything on the deck and in the yard; the netting's color; the gate's size; the covered walkway; the slope behind the south wall, which falls to the film's flat ground (the real ground stays high to the tracks).
+- **Photos:** ten of the saved Chicago YIMBY photos were looked at again, as private reference only.
+- **In the film:** the hook is unchanged (`jibHeight: 60`). A check of each whole second of the ride found the building in no clear view: it is out of frame in the aerial shot over Chicago/Halsted, and 3.3 km or more away, or behind the tunnel's walls, elsewhere. It shows in the web page's 360 view from that shot.
+
+## Version 2 approved (Steven, 2026-12-23)
+
+Approved with one change, made the same day: the raised grass behind the south retaining wall is out, since on the film's flat ground it ended abruptly. The wall stays.

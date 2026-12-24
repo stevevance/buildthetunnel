@@ -1,72 +1,50 @@
 // 875 N Michigan Ave (the John Hancock Center until 2018): SOM's X-braced tube (Bruce Graham, architect; Fazlur Khan,
-// structural engineer; completed 1969), the tapered black tower with the two white antennas at the north end of the
-// downtown skyline. For the cab-ride film (brag-output/2026-11-24-cab-ride-hyde-rogers), as a shareable module like
-// willis-tower.js and museum-park.js. It is seen from far away, so the silhouette comes first.
+// structural engineer; completed 1969), the tapered dark tower with the two white antennas at the north end of the
+// downtown skyline. For the cab-ride film (brag-output/2026-11-24-cab-ride-hyde-rogers), as a shareable module.
+// Version 2, 2026-12-23: the 11 details Steven approved (refs/DETAILS-2026-12-23.md).
+// 17,401 triangles and 16 materials with the sunken plaza, 16,117 and 15 with the flat one; one mesh a material.
 //
 // What it draws, in the tower's own frame (its grid turned 1.0 degree counterclockwise from true north):
-//   - The tapered tube: 80.77 x 50.29 m (265 x 165 ft) at grade, the long faces north and south, narrowing in straight
-//     lines to 48.77 x 30.48 m (160 x 100 ft) at the parapet, 337.4 m. A curtain wall of black aluminum and bronze glass
-//     painted on one canvas a face, floor by floor: the glass storefront of the two lobby floors, the commercial floors
-//     (3-5), the parking floors (6-12) behind dark panels, the offices (13-41) with larger windows, a mechanical band
-//     (42-43), the residences (44-92), the observatory and former restaurant floors (93-96), the top mechanical floors
-//     (97-99), the pale band of the 100th (where the white lights are) and the black parapet over it.
-//   - The X-braces as raised strips on all four faces: five X's stacked from the second floor to the 93rd, each
-//     diagonal running corner to corner, a horizontal tie at every node, so they wrap round the corners.
-//   - The roof: the deck inside the parapet, the black mechanical penthouse to 343.7 m, a few small masts.
-//   - The two antennas as they stood in 2024: a white cylindrical base 3.3 m across, then a white lattice mast; the
-//     east one (taller) ends in a thin whip at 457.2 m, the west one at 424.3 m, with an equipment cage round its base.
-//   - The base: the plaza on Michigan Ave with its elliptical sunken court (a railing, the paving and the pool), the
-//     entrance canopies on the north, south and west and the curved canopy at the court's south end.
+//   - The tapered tube, 80.77 x 50.29 m at grade to 48.77 x 30.48 m at the flat roof, 337.4 m, the long faces north and
+//     south. The floors are painted on canvases in true meters: parking (to the 12th) with louvers under the windows,
+//     offices (13-41), dark mechanical floors (42-43), the tall 44th, homes (45-92), the observatory floors, and the
+//     crown: dark panels, a pale band, a thin black cap.
+//   - The frame as raised bars, in one dark gray but the X's, lighter to show from far off: five X's and a half X on top on each face, a tie at every node, five
+//     vertical columns a face, the outer two running into the corners at the roof, and the sloping corner columns.
+//   - The roof: the black penthouse, its gear, and the long rig overhanging the southwest corner.
+//   - The antennas: white tapering drums, lattices round a gray core, dishes and platforms; the east tip at 459.0 m.
+//   - The base: a gray granite ground floor, a tall glass second floor set back behind the columns, slim canopies.
+//   - The plaza on Michigan Ave with its D-shaped sunken court. The option "plaza":
+//       "flat" (the default)  the court paved at grade, its steps only as tones. It's the default because the film
+//                             passes no option, and its ground is flat at y = 0, which would hide a pit.
+//       "sunken"              the court 4.4 m down, with steps, storefronts and the copper canopy. The scene's ground
+//                             must be lower than that, or have a hole there.
 //
-// Where the numbers come from:
-//   - Footprint, center and turn: OpenStreetMap, November 27, 2026, through the Chicago Cityscape CLI: the building way
-//     31064573 and its five parts (ways 232905278, 232905280, 232905283, 232906397, 232914185, the four sloping faces
-//     and the top), whose top face is 49.0 x 30.8 m and base 82.3 x 52.5 m, both on the same center and turned 0.95-1.0
-//     degrees. The dimensions drawn are the published ones: 80.77 x 50.29 m at the base (SkyscraperPage, buildingID 17,
-//     which labels the axes the other way round; OpenStreetMap and every photograph put the long faces north and
-//     south) and 160 x 100 ft at the top (OpenStreetMap's top face agrees to 0.3 m).
-//   - Heights: the parapet at 337.4 m (1,107 ft, SkyscraperPage's "lower roof", from the blueprint in the lobby) and the
-//     penthouse at 343.7 m (1,128 ft, CTBUH's architectural height and Wikipedia's roof). One LiDAR check (Cook County
-//     2022, ISGS DSM less the DTM, an east-west line through the antennas at 1 m steps) agrees: the parapet's returns
-//     at 517.6-517.7 m NAVD88 are 337.3-337.4 m over Michigan Ave's grade (180.3 m), the penthouse's 523.9-526.8 m are
-//     343.6-346.5 m (its rooftop gear above the 343.7), the deck between them 332-334 m. The dark glass gave few
-//     returns: inside the walls the DSM falls to the ground in places, so the faces were not measured from it. The DTM
-//     shows the sunken court 4.3 m below Michigan Ave, from about 9 to 27 m west of the tower's west face.
-//   - Floors: 100 (CTBUH, Wikipedia); their uses from Wikipedia (offices below the 44th-floor sky lobby, residences
-//     44-92, the observatory on the 94th, the restaurant and lounge on the 95th and 96th, closed in 2023, parking on
-//     the lower floors).
-//   - Antennas: their positions from OpenStreetMap's mast nodes 9332348649 and 9332348650 (31.0 m apart on the long
-//     axis) and the antenna ways 279951771 and 279951772 (3.3 m across, for the white bases). The east tip at 457.2 m
-//     (1,500 ft, FCC registration 1009012 as SkyscraperPage cites it; CTBUH and Wikipedia 1,499 ft). The west tip at
-//     424.3 m: Wikipedia says the west antenna "was reduced to a height of 285 feet" and the east "extended to 378
-//     feet"; 285 ft over the 1,107 ft roof is 1,392 ft, 424.3 m, and a photograph from December 2024 (Ames, below),
-//     scaled from the east tip and the penthouse, puts the west top at 423.5 m (+-4 m). (SkyscraperPage's 1,476 ft for
-//     the lower antenna is older than the cut, so it is not used.) The sections (the bases to about 367 m, the east
-//     lattice to 429.6 m and then the whip; the west's cage at 352-360 m) are read off the same photograph.
-//   - The X-braces, the bays and the colors, from photographs on Wikimedia Commons: "Chicago in 2022 John Hancock
-//     Center (52054925135).jpg" (Chris Rycroft, March 21, 2022, CC BY 2.0: the south face, five X's on the broad face,
-//     the top tie about half an X under the parapet, four bays between column covers, the braces lighter and browner
-//     than the glass, the pale top band), "John Hancock Center in Chicago seen above fog, December 2024
-//     (54349201865).jpg" (Cole Ames, public domain: the roof, the penthouse and both antennas, white), and "Plaza, John
-//     Hancock Center, Michigan Avenue, Streeterville, Chicago, IL.jpg" (Warren LeMay, June 13, 2024, CC BY-SA 2.0: the
-//     plaza). SOM: "black anodized aluminum" and "bronze-tinted glass" (assumed from SOM's era: the same skin as the
-//     Willis Tower; the photographs agree).
-//   - The canopies and the curved canopy: OpenStreetMap's building=roof ways 1282265436, 1282265437, 1282293649 and
-//     1282293648, as the city files carry them.
-//   Assumed: the tie levels (7.3 m, then every 60.5 m to 310 m, from the photographs' proportions; an X spans about 18
-//   floors); the strips' widths (1.7 m) and how proud they stand; the floor heights (4.88 m for floors 1-5, then even
-//   to 334.3 m at the top of the 100th); the uses painted on each band (the parking panels and the mechanical louvers
-//   in particular); three bays on the narrow faces and five windows a bay; the deck's level (334 m); the penthouse's
-//   outline (OpenStreetMap's) and its plain black walls; the small rooftop masts; the antennas' widths and section
-//   breaks (+-1-2 m), the lattice's pattern, the beacons left out; the sunken court drawn at grade (the film's ground
-//   is flat at y = 0), its north-south length (40 m), the pool; the canopies' height (5.5 m) and columns; all colors.
-//   Reference images: model-library/875-north-michigan/875-north-michigan.md
+// Where the numbers come from (more in 875-north-michigan.md):
+//   Measured or published
+//   - Footprint, center, turn, penthouse outline, canopies, antenna positions: OpenStreetMap, November 27, 2026. Sizes:
+//     80.77 x 50.29 m at the base (SkyscraperPage), 160 x 100 ft at the top.
+//   - Roof 337.4 m, flat to its edge; penthouse 343.6 m, gear to 346 m; the court's outline (56 x 18 m) and depth
+//     (4.4 m): Cook County LiDAR, 2022.
+//   - East antenna's tip: 459.0 m (FCC, ASR 1009012). West: 424.3 m (its published 285 ft over the roof; no FCC record).
+//   - Read off photographs, by solving for the camera (two photos, about 3 px off on 1125 x 1500; they agree within
+//     about 4 m): the ties at 142, 203.5, 257.5 and 306 m, the half X's peak at 328 m, the crown's bands, the 42nd-44th
+//     floors, the antennas' sections, the rig's length (21 m) and place. The tie at 73 m and the braces' foot at 6 m
+//     are inferred from the slope of the braces above.
+//   - Columns: lines 12.19 m apart on the broad faces, 7.62 m on the narrow. Six bays at the base, the corner bays wider
+//     (16.0 and 9.9 m) and closing to nothing at the roof: counted on the west face (hancock-base-2022-lemay.jpg); the
+//     other faces assumed alike.
+//   Assumed: the bars' widths and how proud they stand; floor levels between the ones above; panes a bay (6 and 4); the
+//   blinds; light grime; the ground and second floors' heights (5 and 6 m); doors, mullions and outriggers; the rooftop
+//   units and masts; the dishes and platforms; the steps' count (12) and curve; the storefronts in the court's wall; the
+//   copper canopy's place and curve; the umbrellas, tables, railings, planters and trees; all colors, by eye from
+//   photographs. No signs, names or artwork are drawn, though the real base and umbrellas have them.
 //
 //   import * as THREE from "three";
 //   import { buildNorthMichigan875, northMichigan875Site } from "./875-north-michigan.js";
-//   scene.add(buildNorthMichigan875({ THREE }));
+//   scene.add(buildNorthMichigan875({ THREE }));                       // or { THREE, origin, plaza: "sunken" }
 //
-// Coordinates are local meters, x east, z south, y up, from `origin` ([lon, lat]; by default the film's, Roosevelt Rd at
+// Coordinates are local meters, x east, z south, y up, from "origin" ([lon, lat]; by default the film's, Roosevelt Rd at
 // the lakefront). Pass { origin: NORTH_MICHIGAN_875_CENTRE } to have the tower's center at (0, 0, 0). It needs a browser
 // (or another DOM with <canvas>): the facades are painted on canvas textures.
 export const NORTH_MICHIGAN_875_CENTRE = [-87.623098, 41.898821];   // the center of the tube, +-1 m
@@ -75,16 +53,23 @@ const TURN = 1.0 * Math.PI / 180;                                     // the gri
 
 // ---- the tube, in the tower's frame: u east, n north (z = -n), meters from the center ----
 const BASE_W = 80.77, BASE_D = 50.29, TOP_W = 48.77, TOP_D = 30.48;
-const PARAPET = 337.4, DECK = 334.0, PENT = 343.7, BAND100 = 334.3;
-const halfW = (y) => (BASE_W + (TOP_W - BASE_W) * (y / PARAPET)) / 2;
-const halfD = (y) => (BASE_D + (TOP_D - BASE_D) * (y / PARAPET)) / 2;
-// floor n's level: 4.88 m floors to the 6th, then even to the top of the 100th
-const level = (n) => (n <= 6 ? (n - 1) * 4.88 : 24.4 + ((n - 6) * (BAND100 - 24.4)) / 95);
-// the X-braces' nodes: five X's
-const TIES = [7.3, 67.8, 128.4, 188.9, 249.5, 310.0];
+const ROOF = 337.4, PENT = 343.6;
+const halfW = (y) => (BASE_W + (TOP_W - BASE_W) * (y / ROOF)) / 2;
+const halfD = (y) => (BASE_D + (TOP_D - BASE_D) * (y / ROOF)) / 2;
+// the X-braces' nodes at the corners; over the last, a half X that meets at mid-face at APEX
+const TIES = [6, 73, 142, 203.5, 257.5, 306], APEX = 328;
+const GRANITE = 5, SECOND = 11;                                       // tops of the granite ground floor and the glass second floor
+const DARK0 = 327.4, BAND0 = 333.4, CAP0 = 336.4;                     // the crown: dark panels, the pale band, the black cap
+// a floor's level: straight lines between the levels that photographs fix [floor, m]
+const LEVELS = [[1, 0], [2, GRANITE], [3, SECOND], [21, 73], [38, 142], [42, 158], [44, 166], [45, 172], [56, 203.5], [75, 257.5], [93, 306], [98, DARK0]];
+const level = (n) => {
+  const i = Math.max(1, LEVELS.findIndex(([f]) => f >= n)), [a, ya] = LEVELS[i - 1], [b, yb] = LEVELS[i];
+  return ya + ((yb - ya) * (n - a)) / (b - a);
+};
+const SPLIT = 172;                                                    // the facade's two canvases meet here, the 45th floor's level
 // the antennas: OpenStreetMap's mast nodes [lon, lat]
 const ANT_W = [-87.6232861, 41.8988133], ANT_E = [-87.6229116, 41.8988192];
-const TIP_E = 457.2, TIP_W = 424.3;
+const TIP_E = 459.0, TIP_W = 424.3;
 // city-file outlines (film frame, meters east and south of the center): the penthouse and the canopies
 const PENTHOUSE = [[-22.3, -6.5], [-18.9, -8.5], [15, -8.8], [15.3, 7.9], [-12.6, 8.2], [-12.6, 10.6], [-15.8, 10.6], [-22.3, 7.4]];
 const CANOPIES = [
@@ -94,7 +79,8 @@ const CANOPIES = [
   [[-62.3, 28.3], [-62.7, 27.5], [-59.1, 25.6], [-54.3, 19.8], [-52.1, 13.2], [-51, 10], [-49.3, 10.5], [-50, 13.4],
     [-51.9, 17.9], [-54.3, 21.9], [-56.9, 25.1], [-60.2, 27.4]],                                  // the curved one (1282293648)
 ];
-const COURT = { x: -54, z: 0, a: 9, b: 20 };                          // the sunken court (film frame), semi-axes
+// the sunken court (film frame): a D, its straight side along Michigan Ave at x, w wide, h half its length, deep
+const COURT = { x: -66, w: 18, h: 28, deep: 4.4, steps: 12, tread: 0.5 };
 // The site (film frame offsets from the center): the tower, its plaza to Michigan Ave's sidewalk and the canopies; not
 // the parking helix to the east
 const SITE = [[-67, -33], [46, -33], [46, 33], [-67, 33]];
@@ -109,7 +95,10 @@ export function northMichigan875Site(origin = FILM_ORIGIN) {
   return [[...r, r[0], r[1]]];
 }
 
-export function buildNorthMichigan875({ THREE, origin = FILM_ORIGIN }) {
+// plaza: "flat" (the default: the court is paved at grade, for a scene whose ground is flat at y = 0, like the film's) or
+// "sunken" (the court at its real depth, 4.4 m, with its steps; the ground under it must be lower or have a hole)
+export function buildNorthMichigan875({ THREE, origin = FILM_ORIGIN, plaza = "flat" }) {
+  const sunken = plaza === "sunken";
   const L = local(origin), [cx, cz] = L(...NORTH_MICHIGAN_875_CENTRE), g = new THREE.Group();
   g.name = "875-north-michigan";
   g.position.set(cx, 0, cz); g.rotation.y = TURN;                     // everything below is in the tower's frame (x = u, z = -n)
@@ -120,85 +109,96 @@ export function buildNorthMichigan875({ THREE, origin = FILM_ORIGIN }) {
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };   // (the same every build)
   const rgb = (c, s = 1) => `rgb(${c.map((v) => Math.max(0, Math.min(255, Math.round(v * s)))).join(",")})`;
 
-  // ======== the facade: one canvas pair (color, and the sky the glass reflects), the broad faces on the left half,
-  // the narrow on the right; v runs from grade (0) to the parapet (1) ========
-  const CW = 1024, CH = 2048, HALF = CW / 2;
-  const cvD = document.createElement("canvas"), cvE = document.createElement("canvas");
-  cvD.width = cvE.width = CW; cvD.height = cvE.height = CH;
-  const cD = cvD.getContext("2d"), cE = cvE.getContext("2d");
-  const row = (y) => (1 - y / PARAPET) * CH;
-  const ALUM = [46, 43, 41], ALUM_E = [34, 36, 40];
-  cD.fillStyle = rgb(ALUM); cD.fillRect(0, 0, CW, CH);
-  cE.fillStyle = rgb(ALUM_E); cE.fillRect(0, 0, CW, CH);
-  // floor bands: [first, last, kind]
-  const KINDS = [[1, 2, "lobby"], [3, 5, "shop"], [6, 12, "park"], [13, 41, "office"], [42, 43, "mech"], [44, 92, "home"],
-    [93, 96, "obs"], [97, 99, "mech"], [100, 100, "band"]];
-  const kindOf = (n) => KINDS.find(([a, b]) => n >= a && n <= b)[2];
-  const paintFace = (x0, bays) => {
-    const EDGE = 9, COVER = 6, BW = HALF / bays, WPB = 5;
-    for (let n = 1; n <= 100; n++) {
-      const k = kindOf(n), top = Math.round(row(level(n + 1))), bot = Math.round(row(level(n))), h = bot - top;
-      const glassH = { lobby: 0.92, shop: 0.7, park: 0.62, office: 0.7, mech: 0.75, home: 0.6, obs: 0.8, band: 0.8 }[k];
-      const gy = top + 1, gh = Math.max(2, Math.round(h * glassH));
-      for (let b = 0; b < bays; b++) {
-        const l = x0 + b * BW + (b ? COVER / 2 : EDGE), r = x0 + (b + 1) * BW - (b < bays - 1 ? COVER / 2 : EDGE);
-        const per = k === "lobby" ? 3 : WPB, w = (r - l) / per;
-        for (let i = 0; i < per; i++) {
-          const wx = Math.round(l + i * w + 1), ww = Math.max(1, Math.round(w - 2)), s = 0.82 + rnd() * 0.36;
-          if (k === "park" || k === "mech") {                        // dark panels, louvered
-            cD.fillStyle = rgb([30, 29, 28], s); cD.fillRect(wx, gy, ww, gh);
-            cE.fillStyle = rgb([26, 28, 31], s); cE.fillRect(wx, gy, ww, gh);
-            cD.fillStyle = "rgba(90,86,80,0.35)"; for (let y = gy + 1; y < gy + gh; y += 2) cD.fillRect(wx, y, ww, 1);
-          } else if (k === "band") {                                  // the pale top band
-            cD.fillStyle = rgb([150, 160, 150], s); cD.fillRect(wx, gy, ww, gh);
-            cE.fillStyle = rgb([150, 166, 172], s); cE.fillRect(wx, gy, ww, gh);
-          } else {                                                    // bronze glass
-            const lift = k === "office" || k === "obs" || k === "lobby" ? 1.15 : 1;
-            cD.fillStyle = rgb([62, 50, 38], s * lift); cD.fillRect(wx, gy, ww, gh);
-            const gr = cE.createLinearGradient(0, gy, 0, gy + gh);
-            gr.addColorStop(0, rgb([92, 98, 106], s * lift)); gr.addColorStop(1, rgb([50, 52, 56], s * lift));
-            cE.fillStyle = gr; cE.fillRect(wx, gy, ww, gh);
-            if (k === "home" && rnd() < 0.35) {                       // curtains and blinds
-              cD.fillStyle = rgb([92, 84, 72], 0.8 + rnd() * 0.4); cD.fillRect(wx, gy, ww, Math.round(gh * (0.3 + rnd() * 0.7)));
+  // ======== the facade: two canvas pairs (color, and the sky the glass reflects), below and above SPLIT. Each holds the
+  // broad face at its full base width on the left and the narrow face on the right, in true meters, so the columns and
+  // panes stay vertical and the sloping corners cut them off ========
+  const CS = 1024, BROAD = Math.round(CS * 0.6);
+  const ALUM = [70, 68, 66], ALUM_E = [48, 51, 56];
+  const canvas = (w, h) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; return cv; };
+  const tex = (cv) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
+  // [first floor, last floor, kind]
+  const KINDS = [[1, 12, "park"], [13, 41, "office"], [42, 43, "mech"], [44, 44, "sky"], [45, 92, "home"], [93, 97, "obs"]];
+  const paint = (y0, y1) => {
+    const cvD = canvas(CS, CS), cvE = canvas(CS, CS), cD = cvD.getContext("2d"), cE = cvE.getContext("2d");
+    const row = (y) => ((y1 - y) / (y1 - y0)) * CS;
+    cD.fillStyle = rgb(ALUM); cD.fillRect(0, 0, CS, CS); cE.fillStyle = rgb(ALUM_E); cE.fillRect(0, 0, CS, CS);
+    const both = (d, e, x, y, w, h) => { cD.fillStyle = d; cD.fillRect(x, y, w, h); cE.fillStyle = e; cE.fillRect(x, y, w, h); };
+    for (const [x0, wpx, base, bay, panes] of [[0, BROAD, BASE_W, 12.1925, 6], [BROAD, CS - BROAD, BASE_D, 7.62, 4]]) {
+      const pane = bay / panes, half = Math.ceil(base / 2 / pane), px = (m) => x0 + (m / base + 0.5) * wpx;
+      const span = (m0, m1) => { const a = Math.max(x0, px(m0)), b = Math.min(x0 + wpx, px(m1)); return [a, b - a]; };
+      for (let n = 3; n < 98; n++) {
+        const lo = level(n), hi = level(n + 1); if (hi <= y0 || lo >= y1) continue;
+        const kind = KINDS.find(([a, b]) => n >= a && n <= b)[2], h = hi - lo;
+        const [sill, head] = { park: [0.36, 0.86], office: [0.3, 0.86], mech: [0.08, 0.9], sky: [0.1, 0.9], home: [0.34, 0.86], obs: [0.26, 0.86] }[kind];
+        const top = row(lo + h * head), gh = row(lo + h * sill) - top;
+        const tone = 0.92 + rnd() * 0.16;                             // floors differ a little
+        // a shadow line under each spandrel, and light grime on the panels (assumed)
+        both("rgba(20,20,22,0.35)", "rgba(10,10,12,0.35)", x0, row(lo + h) - 0.5, wpx, 1);
+        let blind = false;
+        for (let i = -half; i < half; i++) {
+          const [x, w] = span(i * pane + 0.12, (i + 1) * pane - 0.12); if (w <= 0) continue;
+          const s = tone * (0.84 + rnd() * 0.32);
+          if (rnd() < 0.3) { cD.fillStyle = rnd() < 0.5 ? "rgba(30,28,26,0.10)" : "rgba(170,165,155,0.08)"; const [a, b] = span(i * pane, (i + 1) * pane); cD.fillRect(a, row(hi), b, row(lo) - row(hi)); }
+          if (kind === "mech") {
+            both(rgb([27, 27, 29], s), rgb([20, 21, 24], s), x, top, w, gh);
+          } else if (kind === "park") {                               // windows, with louvers in the panel below
+            both(rgb([50, 46, 42], s), rgb([74, 80, 90], s), x, top, w, gh);
+            for (const f of [0.1, 0.19, 0.28]) both("rgb(44,43,42)", "rgb(22,23,25)", x, row(lo + h * f), w, 1);
+          } else {
+            const pale = kind === "home" ? 0.72 : kind === "office" ? 0.35 : kind === "sky" ? 0 : 0.15;
+            both(rgb([52, 47, 42], s), rgb(kind === "sky" ? [120, 126, 132] : kind === "office" ? [104, 108, 112] : [74, 78, 84], s), x, top, w, gh);
+            if (rnd() < 0.55) blind = rnd() < pale;                    // curtains and blinds, a few panes at a time
+            if (blind) {
+              const d = 0.6 + rnd() * 0.4;
+              both(rgb([172, 165, 151], s), rgb([132, 130, 125], s), x, top, w, gh * d);
             }
           }
         }
       }
+      if (y1 > DARK0) {
+        const bar = (a, b, d, e) => { both(d, e, x0, row(b), wpx, row(a) - row(b)); };
+        bar(DARK0, BAND0, rgb([58, 57, 56]), rgb([28, 29, 32]));
+        for (let i = -half; i < half; i++) {
+          const s = 0.9 + rnd() * 0.2, [x, w] = span(i * pane + 0.1, (i + 1) * pane - 0.1); if (w <= 0) continue;
+          both(rgb([38, 37, 37], s), rgb([24, 25, 28], s), x, row(BAND0 - 0.4), w, row(DARK0 + 0.5) - row(BAND0 - 0.4));
+          both(rgb([172, 184, 176], s), rgb([170, 184, 184], s), x, row(CAP0), w, row(BAND0) - row(CAP0));
+        }
+        bar(CAP0, ROOF, "#1c1c1d", "#141517");
+      }
     }
-    // the column covers and the corner columns, catching the light on one edge
-    for (let b = 1; b < bays; b++) {
-      const x = x0 + b * BW - COVER / 2;
-      cD.fillStyle = "#3e3a37"; cD.fillRect(x, 0, COVER, CH); cD.fillStyle = "#57514b"; cD.fillRect(x, 0, 1, CH);
-      cE.fillStyle = "#2f3236"; cE.fillRect(x, 0, COVER, CH);
-    }
-    for (const x of [x0, x0 + HALF - EDGE]) {
-      cD.fillStyle = "#3a3633"; cD.fillRect(x, 0, EDGE, CH); cE.fillStyle = "#2c2f33"; cE.fillRect(x, 0, EDGE, CH);
-    }
-    // the parapet over the 100th: black
-    const p = Math.round(row(BAND100));
-    cD.fillStyle = "#1d1c1b"; cD.fillRect(x0, 0, HALF, p); cE.fillStyle = "#1b1d20"; cE.fillRect(x0, 0, HALF, p);
+    return [tex(cvD), tex(cvE)];
   };
-  paintFace(0, 4);                                                    // the broad faces: four bays (Rycroft's photograph)
-  paintFace(HALF, 3);                                                 // the narrow faces: three (assumed)
-  const tex = (cv) => { const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; };
-  const facadeD = tex(cvD), facadeE = tex(cvE);
-  const one = (w, h, draw) => { const cv = document.createElement("canvas"); cv.width = w; cv.height = h; draw(cv.getContext("2d"), w, h); const t = tex(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
-  const paving = one(128, 128, (c, w, h) => {                         // granite paving in 1.5 m squares (4 a tile)
-    c.fillStyle = "#a9a49c"; c.fillRect(0, 0, w, h);
-    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { c.fillStyle = rgb([170, 165, 156], 0.92 + rnd() * 0.14); c.fillRect(i * 32 + 1, j * 32 + 1, 30, 30); }
+  const [loD, loE] = paint(0, SPLIT), [hiD, hiE] = paint(SPLIT, ROOF);
+  const one = (w, h, draw) => { const cv = canvas(w, h); draw(cv.getContext("2d"), w, h); const t = tex(cv); t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
+  const speckle = (c, w, h, base) => {                                // gray granite, black and white grains
+    c.fillStyle = base; c.fillRect(0, 0, w, h);
+    for (let i = 0; i < w * h * 0.12; i++) { const v = rnd(); c.fillStyle = v < 0.45 ? "rgba(50,50,52,0.45)" : v < 0.8 ? "rgba(225,222,216,0.45)" : "rgba(120,116,112,0.5)"; c.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 1.6, 1 + rnd() * 1.6); }
+  };
+  const granite = one(256, 256, (c, w, h) => { speckle(c, w, h, "#9c9a96"); c.fillStyle = "rgba(60,60,60,0.55)"; c.fillRect(0, 0, w, 1); c.fillRect(0, 0, 1, h); });
+  const paving = one(256, 256, (c, w, h) => {                         // granite paving in 1.5 m squares (4 a tile)
+    speckle(c, w, h, "#a5a29d");
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) { const v = rnd(); c.fillStyle = v < 0.5 ? `rgba(40,40,40,${0.12 * v})` : `rgba(255,250,240,${0.12 * (v - 0.5)})`; c.fillRect(i * 64, j * 64, 64, 64); c.fillStyle = "rgba(70,68,66,0.5)"; c.fillRect(i * 64, j * 64, 64, 1); c.fillRect(i * 64, j * 64, 1, 64); }
   });
 
   const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, vertexColors: true, side: THREE.DoubleSide, ...o });
+  const skin = (map, emissiveMap) => std({ map, emissive: 0xffffff, emissiveMap, emissiveIntensity: 0.34, roughness: 0.7, metalness: 0.05 });
   const MAT = {
-    facade: std({ map: facadeD, emissive: 0xffffff, emissiveMap: facadeE, emissiveIntensity: 0.34, roughness: 0.5, metalness: 0.2 }),
-    frame: std({ color: 0x5e564e, roughness: 0.5, metalness: 0.25 }),   // the braces, the ties, the coping, the railing
-    dark: std({ color: 0x1c1c1d, roughness: 0.6, metalness: 0.2 }),     // the penthouse, the canopies
-    roof: std({ color: 0x6f6d69, roughness: 0.9 }),                     // the deck
-    white: std({ color: 0xf0f1ee, roughness: 0.45, emissive: 0xe8eaec, emissiveIntensity: 0.16 }),   // the antennas' bases, the whip
-    lattice: std({ color: 0xe8eae9, roughness: 0.55, emissive: 0xe2e4e6, emissiveIntensity: 0.14 }),  // the lattice masts, the rooftop masts
-    core: std({ color: 0xbcc1c4, roughness: 0.7, emissive: 0xb8bdc2, emissiveIntensity: 0.12 }),   // inside the masts (see lattice())
+    facadeLo: skin(loD, loE), facadeHi: skin(hiD, hiE),
+    frame: std({ color: 0x5d5b57, emissive: 0x3c3f45, emissiveIntensity: 0.34, roughness: 0.65, metalness: 0.08 }),   // braces, ties, columns: the panels' color
+    brace: std({ color: 0x8b8882, emissive: 0x62656a, emissiveIntensity: 0.4, roughness: 0.6, metalness: 0.08 }),   // the X's alone, lighter than the panels so they show from far off (Steven, 2026-12-23)
+    dark: std({ color: 0x1f1f20, roughness: 0.6, metalness: 0.2 }),     // the penthouse, the cap, the rig, railings, umbrellas
+    roof: std({ color: 0x6f6d69, roughness: 0.9 }),
+    white: std({ color: 0xf0f1ee, roughness: 0.5, emissive: 0xe8eaec, emissiveIntensity: 0.16 }),   // the antennas' drums, the whip
+    lattice: std({ color: 0xe8eae9, roughness: 0.55, emissive: 0xe2e4e6, emissiveIntensity: 0.14 }),
+    core: std({ color: 0xaeb3b6, roughness: 0.7, emissive: 0xb8bdc2, emissiveIntensity: 0.1 }),   // the feed lines inside the masts
     pave: std({ map: paving, roughness: 0.95 }),
-    water: std({ color: 0x41545e, roughness: 0.15, metalness: 0.3 }),
+    granite: std({ map: granite, roughness: 0.75 }),
+    glass: std({ color: 0x2e3439, roughness: 0.3, metalness: 0.2, emissive: 0x596168, emissiveIntensity: 0.2 }),   // the storefronts
+    soffit: std({ color: 0xd8d6d0, roughness: 0.9 }),
+    steel: std({ color: 0xb9bcbd, roughness: 0.5, metalness: 0.2 }),    // the handrails
+    copper: std({ color: 0xb0683f, roughness: 0.5, metalness: 0.2 }),
+    leaf: std({ color: 0x5f7f3c, roughness: 0.95 }),
+    bark: std({ color: 0x5b4c3e, roughness: 0.95 }),
   };
 
   // ======== the geometry, gathered by material into one mesh each ========
@@ -246,110 +246,235 @@ export function buildNorthMichigan875({ THREE, origin = FILM_ORIGIN }) {
     flat(k, pts, y1, 6, s); flat(k, pts, y0, 6, s * 0.6);
   };
 
+  const box = (k, u, y, n, w, h, d, s = 1, ry = 0) => { const geo = new THREE.BoxGeometry(w, h, d); geo.rotateY(ry); geo.translate(u, y, -n); addGeo(k, geo, s); };
+
   // ======== the tube ========
-  // a point on face f at s (-1 left to 1 right, seen from outside) and height y, `out` meters proud of it
-  const FACES = {
-    S: (s, y, o) => [s * halfW(y), y, -halfD(y) - o], N: (s, y, o) => [-s * halfW(y), y, halfD(y) + o],
-    E: (s, y, o) => [halfW(y) + o, y, s * halfD(y)], W: (s, y, o) => [-halfW(y) - o, y, -s * halfD(y)],
+  // a point on face f, x meters right of its middle (seen from outside), at height y, o meters proud of it
+  const wide = (f) => f === "S" || f === "N";
+  const half = (f, y) => (wide(f) ? halfW(y) : halfD(y));
+  const fm = (f, x, y, o = 0) => {
+    const w = halfW(y) + o, d = halfD(y) + o;
+    return f === "S" ? P(x, y, -d) : f === "N" ? P(-x, y, d) : f === "E" ? P(w, y, x) : P(-w, y, -x);
   };
-  const fp = (f, s, y, o = 0) => { const [u, yy, n] = FACES[f](s, y, o); return P(u, yy, n); };
-  const STRIPS = 24;
-  for (const f of ["S", "N", "E", "W"]) {
-    const u0 = f === "S" || f === "N" ? 0.001 : 0.501, u1 = u0 + 0.498;
-    for (let i = 0; i < STRIPS; i++) {
-      const y0 = (PARAPET * i) / STRIPS, y1 = (PARAPET * (i + 1)) / STRIPS, v0 = y0 / PARAPET, v1 = y1 / PARAPET;
-      quad("facade", fp(f, -1, y0), fp(f, 1, y0), fp(f, 1, y1), fp(f, -1, y1), [[u0, v0], [u1, v0], [u1, v1], [u0, v1]]);
+  const SIDES = ["S", "N", "E", "W"];
+  for (const f of SIDES) {
+    const base = wide(f) ? BASE_W : BASE_D, u = (x) => (wide(f) ? (x / base + 0.5) * 0.6 : 0.6 + (x / base + 0.5) * 0.4);
+    for (const [k, y0, y1, c0, c1] of [["facadeLo", SECOND, SPLIT, 0, SPLIT], ["facadeHi", SPLIT, ROOF, SPLIT, ROOF]]) {
+      const a = half(f, y0), b = half(f, y1), v = (y) => (y - c0) / (c1 - c0);
+      quad(k, fm(f, -a, y0), fm(f, a, y0), fm(f, b, y1), fm(f, -b, y1), [[u(-a), v(y0)], [u(a), v(y0)], [u(b), v(y1)], [u(-b), v(y1)]]);
     }
   }
-  // the braces: a raised strip on face f from (s0, y0) to (s1, y1), `d` meters above and below that line, with its edges
-  const strip = (f, s0, y0, s1, y1, d, o) => {
-    const ext = (s, y) => s * (1 + o / (f === "S" || f === "N" ? halfW(y) : halfD(y)));   // close the corners
-    const a = fp(f, ext(s0, y0), y0 - d, o), b = fp(f, ext(s1, y1), y1 - d, o), c = fp(f, ext(s1, y1), y1 + d, o), e = fp(f, ext(s0, y0), y0 + d, o);
-    quad("frame", a, b, c, e);
-    quad("frame", fp(f, s0, y0 - d), fp(f, s1, y1 - d), b, a, undefined, 0.7);
-    quad("frame", e, c, fp(f, s1, y1 + d), fp(f, s0, y0 + d), undefined, 1.1);
+  // a raised bar on face f: [x, y] of its four corners, counterclockwise from the lower left, o proud, its sides going back to "back"
+  const bar = (k, f, c, o, s = 1, back = 0) => {
+    const F = c.map(([x, y]) => fm(f, x, y, o)), Bk = c.map(([x, y]) => fm(f, x, y, back));
+    quad(k, ...F, undefined, s);
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(k, Bk[i], Bk[j], F[j], F[i], undefined, s * (i === 2 ? 1.08 : 0.82)); }
   };
-  const HW = 0.85;                                                    // half the strips' width
-  for (const f of ["S", "N", "E", "W"]) {
-    const wide = f === "S" || f === "N";
-    for (const y of TIES) strip(f, -1, y, 1, y, HW, 0.3);
-    for (let i = 0; i < TIES.length - 1; i++) {
-      const y0 = TIES[i], y1 = TIES[i + 1], w = 2 * (wide ? halfW((y0 + y1) / 2) : halfD((y0 + y1) / 2));
-      const d = HW / Math.cos(Math.atan2(y1 - y0, w));
-      strip(f, -1, y0, 1, y1, d, 0.38);
-      strip(f, 1, y0, -1, y1, d, 0.46);
+  const HB = 0.7;                                                     // half the braces' width
+  const COL = 0.56, CORNER = 0.64;                                    // how proud the columns and the corners stand
+  for (const f of SIDES) {
+    const e = (y, o) => half(f, y) + o;                               // the corner, o proud: where the neighbor's strip meets it
+    // the ties at the nodes, and the edge beam over the glass second floor
+    for (const y of [SECOND + 0.9, ...TIES.slice(1)]) { const d = y < 20 ? 0.85 : HB; bar("frame", f, [[-e(y, 0), y - d], [e(y, 0), y - d], [e(y, 0), y + d], [-e(y, 0), y + d]], 0.28, 0.97); }
+    // the X's, and the half X on top
+    for (let i = 0; i < TIES.length; i++) {
+      const y0 = TIES[i], top = i === TIES.length - 1, y1 = top ? APEX : TIES[i + 1];
+      const w0 = half(f, y0), w1 = top ? 0 : half(f, y1), d = HB / Math.cos(Math.atan2(y1 - y0, w0 + w1)), back = i ? 0 : -1.4;
+      bar("brace", f, [[-w0, y0 - d], [w1, y1 - d], [w1, y1 + d], [-w0, y0 + d]], 0.38, 1, back);
+      bar("brace", f, [[-w1, y1 - d], [w0, y0 - d], [w0, y0 + d], [-w1, y1 + d]], 0.47, 1, back);
     }
+    // the vertical columns: four bays between the outer two, which run into the corners at the roof
+    const bay = wide(f) ? 12.1925 : 7.62, cw = wide(f) ? 0.62 : 0.52;
+    for (let i = -2; i <= 2; i++) {
+      const s = 0.95 + rnd() * 0.1, x = i * bay, yt = Math.abs(i) === 2 ? 325 : CAP0 + 0.1, yb = GRANITE - 0.1;
+      bar("frame", f, [[x - cw, yb], [x + cw, yb], [x + cw, yt], [x - cw, yt]], COL, s, -1.4);
+    }
+    // the corner columns
+    for (const sg of [-1, 1]) {
+      const a = (y) => sg * (half(f, y) - 1.0), b = (y) => sg * e(y, CORNER), y0 = GRANITE - 0.1, y1 = CAP0 + 0.1;
+      const c = [[a(y0), y0], [b(y0), y0], [b(y1), y1], [a(y1), y1]];
+      quad("frame", ...c.map(([x, y]) => fm(f, x, y, CORNER)), undefined, 1.02);
+      quad("frame", fm(f, a(y0), y0, -1.4), fm(f, a(y0), y0, CORNER), fm(f, a(y1), y1, CORNER), fm(f, a(y1), y1, -1.4), undefined, 0.8);
+    }
+    // the black cap
+    const c = CORNER + 0.1;
+    quad("dark", fm(f, -e(CAP0, c), CAP0, c), fm(f, e(CAP0, c), CAP0, c), fm(f, e(ROOF, c), ROOF, c), fm(f, -e(ROOF, c), ROOF, c));
+    quad("dark", fm(f, -e(CAP0, c), CAP0, c), fm(f, e(CAP0, c), CAP0, c), fm(f, e(CAP0, 0), CAP0, 0), fm(f, -e(CAP0, 0), CAP0, 0), undefined, 0.8);
   }
-  // the roof: the parapet's coping, its inner walls, the deck
+  const rect = (y, o) => { const w = halfW(y) + o, d = halfD(y) + o; return [[-w, -d], [w, -d], [w, d], [-w, d]]; };
+  const ring = (k, y, o0, o1, y1 = y, s = 1) => { const a = rect(y, o0), b = rect(y1, o1); for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(k, P(a[i][0], y, a[i][1]), P(a[j][0], y, a[j][1]), P(b[j][0], y1, b[j][1]), P(b[i][0], y1, b[i][1]), undefined, s); } };
+
+  // ======== the roof: flat to its edge ========
+  ring("dark", ROOF, CORNER + 0.1, -1.1);
+  flat("roof", rect(ROOF, -1.1), ROOF, 6);
+  prism("dark", PENTHOUSE.map(([x, z]) => toUN(x, z)), ROOF - 0.5, PENT);
+  // gear on the penthouse to 346 m, and a few small units and masts on the roof (assumed)
+  for (const [u, n, w, h, d, s] of [[-7, 2, 8, 2.4, 5, 1.9], [4.5, -2, 6, 1.8, 6, 1.6], [9.5, 3, 3, 2.2, 3, 2.2]]) box("dark", u, PENT + h / 2 - 0.05, n, w, h, d, s);
+  for (const [u, n, w, h, d] of [[19, 6, 3, 1.8, 4], [19.5, -7, 2.5, 1.4, 2.5], [4, 12, 5, 1.6, 2], [-8, 12, 3, 1.2, 2]]) box("roof", u, ROOF + h / 2 - 0.05, n, w, h, d, 0.85);
+  for (let k = 0; k < 12; k++) { const u = -18 + rnd() * 36, n = (rnd() < 0.5 ? -1 : 1) * (10 + rnd() * 3), h = 2 + rnd() * 4; rod("lattice", [u, ROOF - 0.2, n], [u, ROOF + h, n], 0.09, 4); }
+  // the long dark rig at the southwest corner, overhanging the west edge (probably for window washing)
   {
-    const o = [[-halfW(PARAPET), -halfD(PARAPET)], [halfW(PARAPET), -halfD(PARAPET)], [halfW(PARAPET), halfD(PARAPET)], [-halfW(PARAPET), halfD(PARAPET)]];
-    const i = o.map(([u, n]) => [u - Math.sign(u) * 0.6, n - Math.sign(n) * 0.6]);
-    for (let k = 0; k < 4; k++) {
-      const a = o[k], b = o[(k + 1) % 4], c = i[(k + 1) % 4], d = i[k];
-      quad("dark", P(a[0], PARAPET, a[1]), P(b[0], PARAPET, b[1]), P(c[0], PARAPET, c[1]), P(d[0], PARAPET, d[1]));
-      quad("dark", P(d[0], DECK, d[1]), P(c[0], DECK, c[1]), P(c[0], PARAPET, c[1]), P(d[0], PARAPET, d[1]), undefined, 0.8);
+    const u0 = -29.4, u1 = -8.5, nn = [-15.6, -13.8], yy = [339.2, 340.9], N = 12, du = (u1 - u0) / N;
+    for (const n of nn) for (const y of yy) rod("dark", [u0, y, n], [u1, y, n], 0.13, 4, 1.4);
+    for (let i = 0; i <= N; i++) {
+      const u = u0 + i * du;
+      for (const n of nn) { rod("dark", [u, yy[0], n], [u, yy[1], n], 0.08, 4, 1.4); if (i < N) rod("dark", [u, yy[i % 2], n], [u + du, yy[1 - (i % 2)], n], 0.07, 4, 1.4); }
+      for (const y of yy) rod("dark", [u, y, nn[0]], [u, y, nn[1]], 0.08, 4, 1.4);
     }
-    flat("roof", i, DECK, 6);
+    box("dark", (u0 + u1) / 2, yy[0] + 0.12, -14.7, u1 - u0, 0.16, 1.5, 1.6);
+    for (const u of [-20, -11.5]) { box("dark", u, ROOF + 0.95, -13.4, 1.6, 2, 2.2, 1.5); }
   }
-  // the penthouse (OpenStreetMap's outline), black, with a coping
-  const pent = PENTHOUSE.map(([x, z]) => toUN(x, z));
-  prism("dark", pent, DECK, PENT);
-  // a few small masts and dishes on the roof (assumed)
-  for (let k = 0; k < 14; k++) {
-    const u = -20 + rnd() * 34, n = (rnd() < 0.5 ? -1 : 1) * (9.5 + rnd() * 4), h = 3 + rnd() * 6;
-    rod("lattice", [u, DECK, n], [u, DECK + h, n], 0.12, 4);
-  }
-  for (let k = 0; k < 8; k++) { const u = -18 + rnd() * 30, n = -7 + rnd() * 14, h = 2 + rnd() * 5; rod("lattice", [u, PENT, n], [u, PENT + h, n], 0.1, 4); }
 
   // ======== the antennas ========
-  // a square lattice mast `w` wide from y0 to y1: four legs, a zigzag on each face every `p` meters, and (core) a solid
-  // grey prism inside: the real masts' steel is dense and full of feed lines and panel antennas, so from any distance
-  // they read as near-solid white columns with dark texture (Ames's photograph), not as empty frames
-  const lattice = (u, n, y0, y1, w, p = 2.5, core = true) => {
+  // a square lattice mast "w" wide from y0 to y1: four legs, a zigzag on each face every "p" meters, and inside it a gray
+  // bundle of feed lines: the real steel is dense, and drawn as an empty frame it looked hollow (Steven, 2026-11-27)
+  const lattice = (u, n, y0, y1, w, p = 2.4) => {
     const h = w / 2, C = [[-h, -h], [h, -h], [h, h], [-h, h]];
-    if (core) { const geo = new THREE.BoxGeometry(w * 0.84, y1 - y0, w * 0.84); geo.translate(u, (y0 + y1) / 2, -n); addGeo("core", geo); }
-    for (const [du, dn] of C) rod("lattice", [u + du, y0, n + dn], [u + du, y1, n + dn], 0.13, 4);
+    box("core", u, (y0 + y1) / 2, n, w * 0.5, y1 - y0, w * 0.5);
+    for (const [du, dn] of C) rod("lattice", [u + du, y0 - 0.2, n + dn], [u + du, y1, n + dn], 0.14, 5);
     const steps = Math.max(1, Math.round((y1 - y0) / p)), dy = (y1 - y0) / steps;
     for (let f = 0; f < 4; f++) {
       const [au, an] = C[f], [bu, bn] = C[(f + 1) % 4];
       for (let j = 0; j < steps; j++) {
         const ya = y0 + j * dy, yb = ya + dy, [pu, pn] = j % 2 ? [au, an] : [bu, bn], [qu, qn] = j % 2 ? [bu, bn] : [au, an];
-        rod("lattice", [u + pu, ya, n + pn], [u + qu, yb, n + qn], 0.07, 3);
+        rod("lattice", [u + pu, ya, n + pn], [u + qu, yb, n + qn], 0.085, 3);
+        rod("lattice", [u + au, yb, n + an], [u + bu, yb, n + bn], 0.07, 3);
       }
     }
   };
+  const dish = (u, n, y, a, r, off) => {                              // a dish on a bracket, facing outward at angle a
+    const cu = Math.cos(a), cn = Math.sin(a);
+    rod("lattice", [u, y, n], [u + cu * off, y, n + cn * off], 0.12, 4);
+    const geo = new THREE.CylinderGeometry(r, r * 0.55, 0.6, 12); geo.rotateZ(-Math.PI / 2); geo.rotateY(a); geo.translate(u + cu * off, y, -(n + cn * off)); addGeo("white", geo);
+  };
+  const deck = (u, n, y, r) => { cyl("lattice", u, n, y, y + 0.25, r, r, 12, true, 0.9); for (let i = 0; i < 12; i++) { const a = (i * Math.PI) / 6, b = a + Math.PI / 6, q = (t, h) => [u + r * 0.96 * Math.cos(t), y + h, n + r * 0.96 * Math.sin(t)]; rod("lattice", q(a, 0.1), q(a, 1.2), 0.05, 3); rod("lattice", q(a, 1.2), q(b, 1.2), 0.05, 3); } };
   const [eu, en] = lonlatUN(ANT_E), [wu, wn] = lonlatUN(ANT_W);
-  // the east antenna: the white base, a lattice, its equipment section, the whip
-  cyl("white", eu, en, DECK, 367.2, 1.65, 1.65, 16, true);
-  cyl("white", eu, en, 367.2, 368.4, 1.65, 1.2, 16, false);
-  lattice(eu, en, 368.4, 420, 2.1);
-  cyl("lattice", eu, en, 420, 429.6, 1.5, 1.5, 4, true, 0.95);        // the equipment section (a boxy lattice in the photograph)
-  cyl("white", eu, en, 429.6, TIP_E, 0.36, 0.1, 8, true);
-  // the west antenna: the white base with its cage, a lattice to the top
-  cyl("white", wu, wn, DECK, 366, 1.65, 1.65, 16, true);
-  cyl("white", wu, wn, 366, 367.2, 1.65, 1.15, 16, false);
-  lattice(wu, wn, 352, 360, 6.0, 4, false);                           // the equipment cage round the base (open: a frame of panels)
-  lattice(wu, wn, 367.2, TIP_W, 2.0);
-  cyl("lattice", wu, wn, TIP_W - 0.3, TIP_W, 1.2, 1.2, 4, true);      // its top plate
+  // east: the tapering drum, the lattice, its collar, the slim top
+  cyl("white", eu, en, ROOF - 0.7, 368.5, 2.0, 1.55, 18, false); cyl("white", eu, en, 368.5, 370.5, 1.55, 1.0, 18, true);
+  lattice(eu, en, 370.3, 429, 2.0);
+  cyl("lattice", eu, en, 429, 431, 1.45, 1.45, 12, true, 0.75);
+  cyl("white", eu, en, 431, 446, 0.5, 0.42, 10, true); cyl("white", eu, en, 446, TIP_E, 0.22, 0.06, 8, true);
+  deck(eu, en, 356, 2.9); deck(eu, en, 398, 1.9);
+  // west: the drum with its ring of panel antennas, the lattice, two slim tubes on top
+  cyl("white", wu, wn, ROOF - 0.7, 365.5, 2.0, 1.55, 18, false); cyl("white", wu, wn, 365.5, 367.5, 1.55, 1.0, 18, true);
+  lattice(wu, wn, 367.3, 408, 2.1);
+  cyl("lattice", wu, wn, 408, 408.4, 1.4, 1.4, 8, true);
+  for (const d of [-0.62, 0.62]) cyl("white", wu + d, wn, 408.3, TIP_W, 0.36, 0.36, 8, true);
+  for (let y = 411; y < TIP_W; y += 3) rod("lattice", [wu - 0.62, y, wn], [wu + 0.62, y, wn], 0.12, 4);
+  deck(wu, wn, 352, 3.1); deck(wu, wn, 360, 3.1);
+  for (let i = 0; i < 10; i++) { const a = (i * Math.PI) / 5; box("lattice", wu + 2.9 * Math.cos(a), 356, wn + 2.9 * Math.sin(a), 0.35, 8, 0.7, 1, a); }
+  for (const [u, n, y, a, r, off] of [[eu, en, 351, 2.6, 1.2, 2.5], [eu, en, 362, -0.5, 0.9, 2.3], [eu, en, 364, 4.1, 0.9, 2.3], [wu, wn, 348, 0.4, 1.3, 2.6], [wu, wn, 347, 3.5, 1.1, 2.6], [wu, wn, 364, -1.2, 0.9, 2.3], [wu, wn, 377, 0.2, 0.7, 1.9], [eu, en, 384, 3.3, 0.7, 1.9]]) dish(u, n, y, a, r, off);
+  for (const y of [391, 393.5]) { rod("lattice", [wu, y, wn], [wu + 4.6, y, wn - 0.6], 0.1, 4); for (const d of [2.6, 3.6, 4.5]) rod("lattice", [wu + d, y - 1, wn - d * 0.13], [wu + d, y + 1, wn - d * 0.13], 0.07, 4); }
 
-  // ======== the base: the plaza, the sunken court, the canopies ========
+  // ======== the base: the granite ground floor and the glass second floor, set back behind the columns ========
+  const wallQ = (k, f, x0, x1, y0, y1, w, s = 1) => {                 // an upright rectangle on a plane w outside face f's foot
+    const pt = (x, y) => (f === "S" ? P(x, y, -(BASE_D / 2 + w)) : f === "N" ? P(-x, y, BASE_D / 2 + w) : f === "E" ? P(BASE_W / 2 + w, y, x) : P(-(BASE_W / 2 + w), y, -x));
+    quad(k, pt(x0, y0), pt(x1, y0), pt(x1, y1), pt(x0, y1), [[x0 / 3, y0 / 3], [x1 / 3, y0 / 3], [x1 / 3, y1 / 3], [x0 / 3, y1 / 3]], s);
+  };
+  const OUT = 0.75;                                                   // the granite stands just outside the columns
+  for (const f of SIDES) {
+    const h = (wide(f) ? BASE_W : BASE_D) / 2 + OUT, bay = wide(f) ? 12.1925 : 7.62, xs = [-h, -2 * bay, -bay, 0, bay, 2 * bay, h];
+    for (let i = 0; i < 6; i++) {
+      const a = xs[i], b = xs[i + 1], m = Math.min(2.2, (b - a) * 0.17), door = (i === 2 || i === 3) && f !== "E", lo = door ? 0 : 0.6, hi = 3.9;
+      wallQ("granite", f, a, a + m, 0, GRANITE, OUT); wallQ("granite", f, b - m, b, 0, GRANITE, OUT);
+      wallQ("granite", f, a + m, b - m, hi, GRANITE, OUT); if (lo) wallQ("granite", f, a + m, b - m, 0, lo, OUT);
+      wallQ("glass", f, a + m - 0.6, b - m + 0.6, lo - 0.05, hi + 0.3, OUT - 0.4, 0.95 + rnd() * 0.2);
+      const n = Math.max(2, Math.round((b - a - 2 * m) / 2));
+      for (let j = 0; j <= n; j++) { const x = a + m + ((b - a - 2 * m) * j) / n; wallQ("dark", f, x - 0.06, x + 0.06, lo, hi, OUT - 0.3); }
+    }
+    const g2 = h - OUT - 1.6;                                          // the second floor's glass, 1.6 m behind the frame
+    wallQ("glass", f, -g2, g2, GRANITE, SECOND + 0.3, -1.6, 1.25);
+    for (let x = -Math.floor(g2 / 2) * 2; x <= g2; x += 2) wallQ("dark", f, x - 0.07, x + 0.07, GRANITE, SECOND, -1.5);
+    wallQ("dark", f, -g2, g2, 8.9, 9.05, -1.49);
+  }
   {
-    const site = SITE.map(([x, z]) => toUN(x, z));
-    const SEG = 28, ell = (a, b) => Array.from({ length: SEG }, (_, i) => { const t = (i / SEG) * 2 * Math.PI; return toUN(COURT.x + a * Math.cos(t), COURT.z + b * Math.sin(t)); });
-    const rim = ell(COURT.a, COURT.b), pool = ell(COURT.a * 0.55, COURT.b * 0.62);
-    flat("pave", site, 0.04, 6, 1, [rim.slice().reverse()]);
-    flat("pave", rim, 0.03, 6, 0.62);                                 // the court, darker (it is 4.3 m down)
-    flat("water", pool, 0.06, 6);
-    for (let i = 0; i < SEG; i++) {                                   // the railing round the court: a low wall
-      const [u0, n0] = rim[i], [u1, n1] = rim[(i + 1) % SEG];
-      quad("frame", P(u0, 0, n0), P(u1, 0, n1), P(u1, 1.05, n1), P(u0, 1.05, n0), undefined, 0.9);
+    const a = rect(0, OUT), b = rect(0, -1.7), c = rect(SECOND, 0);
+    for (let i = 0; i < 4; i++) {
+      const j = (i + 1) % 4;
+      quad("granite", P(a[i][0], GRANITE, a[i][1]), P(a[j][0], GRANITE, a[j][1]), P(b[j][0], GRANITE, b[j][1]), P(b[i][0], GRANITE, b[i][1]), [[0, 0], [20, 0], [20, 1], [0, 1]]);
+      quad("soffit", P(c[i][0], SECOND, c[i][1]), P(c[j][0], SECOND, c[j][1]), P(b[j][0], SECOND, b[j][1]), P(b[i][0], SECOND, b[i][1]));
     }
-    for (const c of CANOPIES) {
-      const pts = c.map(([x, z]) => toUN(x, z));
-      prism("dark", pts, 4.9, 5.5);
-      const cols = pts.length > 6 ? [pts[1], pts[4], pts[6]] : [pts[0], pts[3]];   // (assumed)
-      for (const [u, n] of cols) cyl("dark", u, n, 0, 4.9, 0.22, 0.22, 8, false);
+  }
+  // the canopies: slim dark slabs on outriggers from the wall, no posts
+  CANOPIES.forEach((c, k) => {
+    const pts = c.map(([x, z]) => toUN(x, z));
+    if (k === 3) { prism("dark", pts, 3.3, 3.5, 1.3); for (const i of [0, 3, 6, 9]) { const q = pts[i], r = pts[(i + 2) % pts.length], u = q[0] * 0.8 + r[0] * 0.2, n = q[1] * 0.8 + r[1] * 0.2; rod("dark", [u, 0, n], [u, 3.35, n], 0.11, 6, 1.3); } return; }
+    prism("dark", pts, 4.45, 4.6, 1.3);
+    const [p0, p1, p2, p3] = pts, wall = k === 2 ? [p0, p3] : [p0, p3], tip = [p1, p2], N = k === 2 ? 12 : 6;
+    for (let i = 0; i <= N; i++) {
+      const t = 0.02 + (0.96 * i) / N, mix = (a, b) => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t], w = mix(...wall), o = mix(...tip);
+      const l = Math.hypot(w[0] - o[0], w[1] - o[1]), q = [w[0] + ((w[0] - o[0]) / l) * 0.9, w[1] + ((w[1] - o[1]) / l) * 0.9];   // into the wall
+      rod("dark", [q[0], 4.72, q[1]], [o[0], 4.66, o[1]], 0.1, 4, 1.4);
     }
+  });
+
+  // ======== the plaza and its court ========
+  const site = SITE.map(([x, z]) => toUN(x, z)), SEG = 32, { x: X0, w: CWD, h: CHL, deep, steps, tread } = COURT;
+  const zs = Array.from({ length: SEG + 1 }, (_, i) => CHL * Math.sin(((i / SEG) * 2 - 1) * Math.PI / 2));
+  const east = (z) => X0 + CWD * Math.sqrt(Math.max(0, 1 - (z / CHL) ** 2));
+  // the edge of step i at z: the steps curve round the court, deeper toward its ends
+  const edge = (i, z) => Math.min(east(z), X0 + tread * i + 4.5 * (z / CHL) ** 2 * (i / steps));
+  const rise = deep / steps, at = (x, y, z) => { const [u, n] = toUN(x, z); return P(u, y, n); };
+  const courtY = (x, z) => { let i = 0; while (i < steps && x > edge(i, z)) i++; return sunken ? -rise * i : 0; };
+  const rim = zs.map((z) => toUN(east(z), z));
+  flat("pave", site, 0.04, 6, 1, [rim]);
+  const uvq = (pts) => pts.map(([x, z]) => [x / 6, z / 6]);
+  for (let j = 0; j < SEG; j++) {
+    const za = zs[j], zb = zs[j + 1];
+    for (let i = 0; i <= steps; i++) {
+      // tread i lies between edges i-1 and i; the last is the court's floor. Flat: the same pattern at grade, in tones
+      const xa0 = i ? edge(i - 1, za) : X0, xb0 = i ? edge(i - 1, zb) : X0, xa1 = i === steps ? east(za) : edge(i, za), xb1 = i === steps ? east(zb) : edge(i, zb);
+      const y = sunken ? -rise * i : 0.03, s = i === steps ? (sunken ? 0.9 : 0.78) : i % 2 ? 1.0 : sunken ? 0.95 : 0.88;
+      if (i === 0) continue;                                           // (edge 0 is the straight side itself)
+      if (sunken && xa0 < east(za) + 1e-6 && (xa1 > xa0 || xb1 > xb0 || i === 1)) quad("granite", at(xa0, y + rise, za), at(xb0, y + rise, zb), at(xb0, y, zb), at(xa0, y, za), [[za / 3, 0], [zb / 3, 0], [zb / 3, 0.12], [za / 3, 0.12]], 0.72);
+      if (xa1 - xa0 < 1e-4 && xb1 - xb0 < 1e-4) continue;
+      quad("pave", at(xa0, y, za), at(xb0, y, zb), at(xb1, y, zb), at(xa1, y, za), uvq([[xa0, za], [xb0, zb], [xb1, zb], [xa1, za]]), s);
+    }
+    if (sunken) {                                                      // the curved wall: granite, with the storefronts under it
+      const ea = east(za), eb = east(zb), v = (y) => y / 3, shop = Math.abs(za + zb) / 2 < 17;
+      const w = (k, y0, y1, d, s) => quad(k, at(ea - d, y0, za), at(eb - d, y0, zb), at(eb - d, y1, zb), at(ea - d, y1, za), [[za / 3, v(y0)], [zb / 3, v(y0)], [zb / 3, v(y1)], [za / 3, v(y1)]], s);
+      w("granite", -deep, 0.04, 0, 0.9);
+      if (shop) { w("glass", -deep + 0.1, -1.2, 0.12, 1); rod("dark", [...(([u, n]) => [u, -deep, n])(toUN(ea - 0.15, za))], [...(([u, n]) => [u, -1.2, n])(toUN(ea - 0.15, za))], 0.09, 4); }
+    }
+    // the railing round the curved side: black posts and rails, a stainless handrail
+    const a = toUN(east(za) + 0.25, za), b = toUN(east(zb) + 0.25, zb);
+    rod("dark", [a[0], 0, a[1]], [a[0], 1.05, a[1]], 0.05, 4);
+    for (const y of [0.35, 0.7]) rod("dark", [a[0], y, a[1]], [b[0], y, b[1]], 0.02, 4);
+    rod("steel", [a[0], 1.07, a[1]], [b[0], 1.07, b[1]], 0.045, 5);
+  }
+  if (sunken) {
+    // the site's edge down to the court's floor, so the pit reads as cut into it
+    for (let i = 0; i < 4; i++) { const a = site[i], b = site[(i + 1) % 4], l = Math.hypot(a[0] - b[0], a[1] - b[1]) / 3; quad("granite", P(a[0], -deep - 0.1, a[1]), P(b[0], -deep - 0.1, b[1]), P(b[0], 0.04, b[1]), P(a[0], 0.04, a[1]), [[0, 0], [l, 0], [l, 1.5], [0, 1.5]], 0.8); }
+    // two handrails down the steps
+    for (const z of [-7, 7]) {
+      const p = (i, h) => { const x = edge(i, z), [u, n] = toUN(x, z); return [u, -rise * i + h, n]; };
+      rod("steel", p(0, 1), p(steps, 1), 0.045, 5); for (const i of [0, 4, 8, 12]) rod("dark", p(i, i ? -0.05 : 0), p(i, 1), 0.04, 4);
+    }
+    // the copper canopy over the restaurant's door, at the court's south end by the wall (its place and curve assumed)
+    const N = 16, Mx = 10, path = (t) => [-51.2 - 6.2 * t ** 1.5, -deep + 4.3 * Math.sin(Math.min(1, t * 1.7) * Math.PI / 2) + 0.7 * t, 17 - 13 * t];
+    const pt = (i, j) => { const t = i / N, [x, y, z] = path(t), r = 0.35 + 1.9 * Math.sin(Math.PI * Math.min(1, t * 0.86 + 0.14)) ** 0.8, a = Math.PI * (j / Mx); return at(x - r * Math.cos(a) * 0.9, Math.max(-deep, y - r + r * Math.sin(a)), z + r * Math.cos(a) * 0.35); };
+    for (let i = 0; i < N; i++) for (let j = 0; j < Mx; j++) quad("copper", pt(i, j), pt(i + 1, j), pt(i + 1, j + 1), pt(i, j + 1), undefined, 0.9 + rnd() * 0.2);
+  }
+  // black umbrellas over the tables (plain: the real ones carry a name)
+  for (const [x, z] of [[-55.5, 13.5], [-58.6, 11], [-55, 8.8], [-58.4, 6.2], [-54.6, 4], [-58, 1.4], [-54.2, -0.8], [-57.6, -3.4]]) {
+    const y = courtY(x, z), [u, n] = toUN(x, z);
+    cyl("bark", u, n, y, y + 2.9, 0.04, 0.04, 5, false); cyl("dark", u, n, y + 2.25, y + 2.95, 1.9, 0.04, 4, false, 1.2);
+    cyl("dark", u, n, y + 0.7, y + 0.76, 0.6, 0.6, 10, true); for (let k = 0; k < 4; k++) { const a = k * Math.PI / 2 + 0.6; box("dark", u + 1.05 * Math.cos(a), y + 0.42, n + 1.05 * Math.sin(a), 0.45, 0.86, 0.45, 1.3, a); }
+  }
+  // young trees: on the court's north steps, and in low granite planters along the north and south walks (places assumed)
+  const tree = (x, z, h, y = 0) => {
+    const [u, n] = toUN(x, z); rod("bark", [u, y - 0.05, n], [u, y + h * 0.62, n], 0.09, 5);
+    for (let k = 0; k < 6; k++) {
+      const a = k * 1.05 + rnd(), r = k ? h * 0.17 : 0, R = h * (0.17 + rnd() * 0.06), geo = new THREE.IcosahedronGeometry(R, 1), q = geo.attributes.position;
+      const off = {}; for (let i = 0; i < q.count; i++) { const key = [q.getX(i), q.getY(i), q.getZ(i)].map((v) => v.toFixed(2)).join(); const f = (off[key] ||= 0.8 + rnd() * 0.4); q.setXYZ(i, q.getX(i) * f, q.getY(i) * f * 1.1, q.getZ(i) * f); }
+      const nm = geo.attributes.normal; for (let i = 0; i < q.count; i++) { const l = Math.hypot(q.getX(i), q.getY(i), q.getZ(i)); nm.setXYZ(i, q.getX(i) / l, q.getY(i) / l, q.getZ(i) / l); }
+      geo.translate(u + r * Math.cos(a), y + h * (0.6 + (k % 3) * 0.12), -(n + r * Math.sin(a))); addGeo("leaf", geo, 0.8 + rnd() * 0.45);
+    }
+  };
+  for (const [x, z] of [[-63.2, -11], [-60.8, -14.5], [-63.4, -17], [-60.5, -19.5], [-63.6, -22]]) tree(x, z, 5 + rnd() * 1.2, courtY(x, z));
+  for (const z of [-30.2, 30.2]) for (const x of [-34, -25, 24, 33]) {
+    const [u, n] = toUN(x, z); box("granite", u, 0.24, n, 5, 0.48, 1.8, 1, TURN); box("leaf", u, 0.55, n, 4.6, 0.3, 1.4, 0.9, TURN);
+    tree(x, z, 5.6 + rnd() * 1.4, 0.4);
   }
 
   // ======== one mesh a material ========

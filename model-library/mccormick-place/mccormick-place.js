@@ -3,64 +3,46 @@
 // Electric runs under the North and South buildings) and from the air, and the minimap's landmark.
 //
 // What it draws (Wintrust Arena, the Marriott Marquis, the Hyatt and its garage are mccormick-square's; the Metra station
-// under the halls is the film's own, assets/cab-ride.js, OVER_TRACKS / COVER_UP / ISLAND_UP):
-// v2 (2026-12-06): v1 read its LiDAR grid against the requested bbox, but exportImage (imageSR 4326, an aspect that
-// didn't match) had widened the extent north-south, so every grid-placed feature sat squeezed by ~0.75 about z = 72.
-// The grid is now read against the extent the server returned (model-library/mccormick-place/refs/lidar_grid.py ij()), and everything
-// v1 took from it is re-measured (measure_v2.py, maps_v2.py) and checked with direct getSamples points.
+// under the halls is the film's own, assets/cab-ride.js, OVER_TRACKS / COVER_UP / ISLAND_UP). v3 (2026-12-23) built the
+// 12 details in model-library/mccormick-place/refs/DETAILS-2026-12-23.md on v2's measured halls:
+//   - North Building (1986): the 29 m hall, 144 x 280 m, a weathered tan-grey roof hung from 12 white masts (43-48 m) by
+//     cable fans, its south end white; a 19.3 m wing; the worn concrete truck deck round them (11.5 m), with trailers.
+//   - South Building (1997): a near-black banded glass wall in a concave curve at the north-west; along King Drive pale panels
+//     under a dark clerestory and a flat eave (29 m) on sloped white brackets; the tan stone podium (11.5 m) with five bays
+//     (14.4 m); the 34.3 m clerestory band and east strip; a truck ledge on the east side (10.2 m).
+//   - The Grand Concourse: a convex metal roof (39.1 m to 32.2 m) with a pale soffit and a 13 m overhang at the west, over
+//     green-white glass with tan stone fins, two entrance towers, and a lower glass link (23.4 m) to the South.
+//   - The Sky Bridge: a silver barrel vault (21.2 m), glazed in its middle third, on a plaza deck (9 m) over Lake Shore Drive.
+//   - Lakeside Center (1971, Gene Summers for C.F. Murphy Associates): dark glass under an open black steel truss roof
+//     (28.2 m), a stained tan-grey roof with skylights, a concrete terrace, the twin white lakefront stairs and two pylons.
+//   - West Building (2007): the 28.9 m hall with its dark spine roof, the 31.6 m north block with its deep canopy (8 long
+//     skylights), planted terraces (22.4, 25.6, 23.1 m), 12 cooling fans, a truck deck along the south (10.3 m).
+//   - On King Drive: the five gateway pylons (24.1 m), the curved glass footbridge to the West Building (16.3 m), and the
+//     McCORMICK PLACE sign on the south side of the Stevenson Expressway's overpass at 25th St.
 //
-//   - North Building (1986): the main hall, 144 x 280 m, roof 29 m, its roof hung from 12 white masts (two rows of six,
-//     43-48 m, 36.5 m apart along each row, the rows 72 m apart) by fans of cables; a 19.3 m wing at its north end;
-//     11.5 m strips along both long sides (the rest of the OSM outline); a dark glazing band under the hall's fascia.
-//     Built over the tracks: everything starts at COVER_UP (7.1 m).
-//   - South Building (1997): the hall at 29 m with its 34.3 m clerestory band (diagonal, 24 m wide) and a 34.3 m strip
-//     about 40 m wide along its east side; the stepped glass frontage on Martin Luther King Drive between tan stone fins
-//     on a stone base, under a curved canopy, a slim tower at each step; metal panel walls elsewhere. Over the tracks,
-//     from 7.1 m.
-//   - West Building (2007): the 28.9 m hall with its 35-36.5 m north-south roof spine and a 43 m plant block, the 31.6 m
-//     north block with its ridge and its deep flat canopy (white soffit beams) on the north and east, the link between
-//     them (29.4 m, a 36.2 m east-west band, the 42.8 m penthouse row, a 34.4 m strip), on a 15 m base over the whole
-//     outline; glass on the north block's north and east faces.
-//   - Lakeside Center (1971, Gene Summers for C.F. Murphy Associates): the dark glass curtain wall with black steel
-//     mullions, the vast flat black roof (top 28.2 m, a 3.2 m deep edge of black trusses) overhanging the glass all round,
-//     the Arie Crown Theater's fly tower above the roof at the south end; the glass runs down to the lower level on the
-//     lake side (5 m below the street).
-//   - The Grand Concourse between North and South (a glazed hall, its glass roof one slope from 39.1 m on the north edge
-//     to 32.2 m on the south, floor at COVER_UP over the tracks) and the Sky Bridge from it over Lake Shore Drive to Lakeside Center, both at low detail.
-//
-// What spans the tracks (the Metra Electric's 4 and the Chicago Subdivision's 2, and the island platform): the North
-// and South buildings' volumes (from COVER_UP = 7.1 m up: the film's undercroft walls and slab are under them) and the
-// Grand Concourse (its floor slab's underside at 7.15 m, its walls and roof above). Nothing of this model is below 7.1 m
-// within 7 m of a track or 3 m of the platform. Options:
-//   overTracks: false  leaves out the Grand Concourse (the one part whose height over the tracks is assumed)
+// What spans the tracks: the North and South buildings (from COVER_UP = 7.1 m up: the film's undercroft is under them) and
+// the Grand Concourse (its floor's underside at 7.15 m). Nothing of this model is below 7.1 m within 7 m of a track or 3 m
+// of the platform. Options:
+//   overTracks: false  leaves out the Grand Concourse
 //   base: true (default) draws the North and South buildings' ground floor walls (0 to 7.1 m, open where the tracks pass)
 //         for a standalone view; the film passes base: false, since its own undercroft draws those walls.
-//   lakeside / north / south / west / concourse: false  leave out one building.
+//   lakeside / north / south / west / concourse / king: false  leave out one part (king: the pylons, footbridge and sign)
+//   trailers: false  empties the truck decks
 //
-// Where the numbers come from (model-library/mccormick-place/refs/; SOURCES.md lists every source):
-//   Measured, 2022 Cook County LiDAR (ISGS IL_Cook_DSM_2022 / IL_Cook_DTM_2022, 1 m grids read against the returned
-//   extent; lidar_grid.py, measure_v2.py, maps_v2.py, lidar_more.py; direct getSamples checks), over ground y = 0 =
-//   181.1 m NAVD88 (the streets' median): every roof height above; the North Building's mast tops and positions (12 peaks
-//   at 43-48 m, matching the coordinator's getSamples points to 1 m), its hall (u -214..66, v -98..46) and wing
-//   (u -318..-214) in the masts' own frame; the South's band (centre line (-185, 287) to (105, 198), 24 m wide), its east
-//   strip and its 37.4 m rooftop block; the West's spine (x -439..-413, z 212-404), ridge (x -479.5), band (z 182-199),
-//   penthouse row (x -536..-457, z 195-201, 42.8 m), 34.4 m strip and 43 m plant block; the Concourse's single slope
-//   (39.1 to 32.2 m); Lakeside's roof (28.2-28.3 m over the inner and the overhanging parts alike); its fly tower (30-32 m
-//   round (315, 77)); the lake side's lower ground (-4 to -5 m).
-//   Photos (Wikimedia Commons, CC BY / BY-SA / public domain, model-library/mccormick-place/refs/photos/): the South's King Drive glass,
-//   stone fins, stone base and curved canopy; the West north block's canopy and soffit beams; the North's light grey walls.
-//   OSM (December 2026): the outlines (North 769452749, West 769452759 and its parts 769743254/65/69, Lakeside 136340574
-//   and its glass line 1025043590, Grand Concourse 769724044, Sky Bridge 769427391 and 1286933676, the platform
-//   315945073, the railways' building passages); the South Building's outline is the film's city file's (OSM), so the
-//   film's undercroft walls meet it.
-//   Assumed: Lakeside's roof edge depth (3.2 m; the film had 2.4) and mullion spacing (4.5 m), its curtain wall reaching
-//   the roof; the masts' section (1.3 m) and their cable fans (6 per mast, to the roof at 10, 22 and 34 m either side);
-//   the South's towers (5 m square, 32 m, at the frontage's steps: the LiDAR shows only 31-32 m bumps there) and which
-//   walls are glass; the West's glass faces; the Concourse's gabled section and floor height; the Sky Bridge's deck
-//   (5.5 m) and roof (9.6 m); the South canopy's reach (7 m) and the West canopy's (8 m); the fin spacing (9 m); colours
-//   beyond what the photos show. Lakeside's look is still unchecked against an exterior photo (Commons had interiors only).
+// Where the numbers come from (every source is in mccormick-place.md):
+//   Measured, 2022 Cook County LiDAR (over ground y = 0 = 181.1 m NAVD88): every height above except those listed as assumed;
+//   the Concourse roof's curve, the Sky Bridge's section, the podium, eave, ledges and decks, the pylons, the masts.
+//   OSM (December 2026): the outlines, the five bays, the pylons' plans, the platform and railways.
+//   Cook County orthophoto (2025): roof colours, skylights, the glazed part of the vault, terraces, fans, trailers.
+//   Photos (Wikimedia Commons, refs/photos/): the walls, soffit, fins, brackets, truss, stairs, pylons, footbridge, sign.
+//   Scaled from photos, approximate: Lakeside's truss depth (5.5 m); the sign's size, height and exact place (its corner was
+//   settled on Mapillary, facts only).
+//   Assumed: fin, mullion, column, bracket and truss spacings; the Sky Bridge's side glazing; the footbridge's floor (11.6 m);
+//   every deck's thickness and columns; the podium's openings; the cooling plant's height (39 m; the LiDAR there reads 39-45 m);
+//   the glass on the West's and North's plain walls; planting, planters, small rooftop units, skylight counts, which docks have
+//   trailers; light grime on walls and roofs.
 //
-// Counts (default options): 17,157 triangles, 13 materials, one mesh per material; built in 40-160 ms in Node.
+// Counts (default options): 57,311 triangles, 21 materials, one mesh per material; built in 60-90 ms.
 // Coordinates: local metres, y up, x = (lon - lon0)·111320·cos(lat0), z = (lat0 - lat)·111070 round `origin` [lon, lat].
 
 export const MCCORMICK_PLACE_CENTRE = [-87.6155, 41.8524];
@@ -116,6 +98,18 @@ const D = {
 
 const SITE_KEYS = ["north", "south", "westNorth", "westHall", "westLink", "west", "lakeRoof", "concourse", "skyBridge", "skyBridgeEast"];
 
+// v3: what else the model now draws or stands for (the city files have a 6 m box, or a 49 m one, on most of these):
+// the South's five podium bays, the Concourse's west canopy, the Sky Bridge's plaza deck, the pylons (OSM, December 2026)
+const BAYS = [
+  [-228.2, 210.2, -221.2, 210.1, -220.7, 231.4, -221.8, 233.4, -226.7, 233.5, -227.9, 231.8],
+  [-217.9, 245.4, -210.8, 245.2, -210.4, 266.4, -211.4, 268.4, -216.3, 268.4, -217.5, 266.8],
+  [-207.5, 280.4, -200.5, 280.2, -200.1, 301.6, -201.1, 303.5, -206, 303.7, -207.2, 302],
+  [-196.9, 315.4, -190.1, 315.5, -189.8, 336.6, -190.8, 338.5, -195.7, 338.6, -196.9, 336.9],
+  [-186.8, 350.4, -179.6, 350.2, -179.4, 371.8, -180.4, 373.4, -185, 373.5, -186.2, 371.9]];
+const PYLONS = [[-270.5, 104.9], [-270.3, 118.6], [-270.1, 132.7], [-269.9, 146.5], [-269.5, 160.5]];   // each blade's west tip x, north z
+const PAVILION = [151.6, 2.2, 153.3, 9.4, 160, 7.3, 199.3, -5.4, 196.9, -12.4, 162.8, -0.8];            // the north side of the bridge's east half
+const V3_SITE = [...BAYS, [-201.4, 124.7, -188, 120.8, -187.9, 142.7, -200.9, 146.6], [77, 27, 222, -16, 232, 20, 87, 75], [-272, 103, -264, 103, -264, 164, -272, 164], PAVILION];
+
 function offsetFor(origin) {
   const [lon0, lat0] = origin || MCCORMICK_PLACE_CENTRE;
   return [(MCCORMICK_PLACE_CENTRE[0] - lon0) * 111320 * Math.cos(lat0 * Math.PI / 180), (lat0 - MCCORMICK_PLACE_CENTRE[1]) * 111070];
@@ -125,7 +119,7 @@ const shift = (r, [ox, oz]) => r.map((v, i) => (i % 2 ? v + oz : v + ox));
 // the footprints this model replaces (flat [x, z, ...] rings in the film's local metres)
 export function mccormickPlaceSite(origin) {
   const o = offsetFor(origin);
-  return SITE_KEYS.map((k) => shift(D[k], o));
+  return [...SITE_KEYS.map((k) => D[k]), ...V3_SITE].map((r) => shift(r, o));
 }
 export const mccormickPlaceFootprints = mccormickPlaceSite;
 // the railway lines and the platform under the halls, in the same local metres (for checking the corridor)
@@ -135,7 +129,8 @@ export function mccormickPlaceTracks(origin) {
 }
 export function mccormickPlaceBbox(origin) {
   let x0 = Infinity, x1 = -Infinity, z0 = Infinity, z1 = -Infinity;
-  for (const r of mccormickPlaceSite(origin)) for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); z0 = Math.min(z0, r[i + 1]); z1 = Math.max(z1, r[i + 1]); }
+  const o = offsetFor(origin), more = [[-546, -23, -254, -23, -254, 455, -546, 455], [-198, 500, -149, 500, -149, 506, -198, 506], [120, -300, 416, -300, 416, 160, 120, 160]].map((r) => shift(r, o));   // the West's dock, the sign, Lakeside's terrace
+  for (const r of [...mccormickPlaceSite(origin), ...more]) for (let i = 0; i < r.length; i += 2) { x0 = Math.min(x0, r[i]); x1 = Math.max(x1, r[i]); z0 = Math.min(z0, r[i + 1]); z1 = Math.max(z1, r[i + 1]); }
   return [x0, z0, x1, z1];
 }
 
@@ -196,7 +191,14 @@ function obb(r, u) {                        // the ring's box in the frame of ax
   return { u, v, a0, a1, b0, b1, P: (a, b) => [u[0] * a + v[0] * b, u[1] * a + v[1] * b] };
 }
 
-export function buildMccormickPlace({ THREE, origin, base = true, overTracks = true, lakeside = true, north = true, south = true, west = true, concourse = true } = {}) {
+// a smooth seeded noise, 0 to 1, for the roofs' and walls' wear
+const hash2 = (i, j) => { const s = Math.sin(i * 127.1 + j * 311.7 + 7.3) * 43758.5453; return s - Math.floor(s); };
+function noise(x, z) {
+  const i = Math.floor(x), j = Math.floor(z), f = x - i, g = z - j, a = f * f * (3 - 2 * f), b = g * g * (3 - 2 * g);
+  return (hash2(i, j) * (1 - a) + hash2(i + 1, j) * a) * (1 - b) + (hash2(i, j + 1) * (1 - a) + hash2(i + 1, j + 1) * a) * b;
+}
+
+export function buildMccormickPlace({ THREE, origin, base = true, overTracks = true, lakeside = true, north = true, south = true, west = true, concourse = true, king = true, trailers = true } = {}) {
   const group = new THREE.Group();
   group.name = "mccormick-place";
   const [ox, oz] = offsetFor(origin);
@@ -205,19 +207,29 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
   // one material per look
   const M = {};
   const mat = (name, color, rough = 0.8, metal = 0.1, extra = {}) => { M[name] = { m: new THREE.MeshStandardMaterial({ color, roughness: rough, metalness: metal, ...extra }), pos: [] }; M[name].m.name = name; };
-  mat("tentRoof", 0xeceeed, 0.75);                 // North's white roof
-  mat("mast", 0xf4f4f0, 0.6, 0.15);                // its masts
-  mat("cable", 0x50555a, 0.6, 0.2, { side: THREE.DoubleSide });
+  const both = { side: THREE.DoubleSide };
+  mat("worn", 0xffffff, 0.92, 0, { ...both, vertexColors: true });    // roofs, decks and stone or panel walls: the colour is per vertex, with its wear
+  M.worn.col = [];
+  mat("white", 0xeceeed, 0.75);                    // canopies, trailers, stairs, the West's trim
+  mat("mast", 0xf4f4f0, 0.6, 0.15);                // the North's masts
+  mat("cable", 0x50555a, 0.6, 0.2, both);
   mat("panel", 0xb9bcbd, 0.7, 0.15);               // silver-grey metal panel walls (North, South, West)
-  mat("roofGrey", 0xcdcfcc, 0.9);                  // the South's and West's flat roofs (pale membrane)
-  mat("glass", 0x5d7484, 0.5, 0.2, { side: THREE.DoubleSide });       // the newer halls' glass (matte for the dev map)
-  mat("glassLight", 0x8fa6b2, 0.5, 0.2, { side: THREE.DoubleSide });  // the Concourse's and Sky Bridge's glass
-  mat("frame", 0xdadcdc, 0.6, 0.15);               // white-grey mullions, towers' trim, the Concourse's frame
-  mat("darkGlass", 0x1a1f24, 0.5, 0.2, { side: THREE.DoubleSide });   // Lakeside's curtain wall
-  mat("blackSteel", 0x111214, 0.7, 0.2);           // Lakeside's roof, trusses and mullions
-  mat("concrete", 0x9c9a94, 0.95);                 // ground floors, slabs, towers
-  mat("towerWhite", 0xd9d6cf, 0.85);               // the South's towers
-  mat("stone", 0xc4b090, 0.85);                    // the South's tan stone fins and base on King Drive (photos)
+  mat("silver", 0xc3ccd1, 0.55, 0.2, both);        // the Concourse's, Sky Bridge's and King Drive bridge's metal roofs
+  mat("fascia", 0x7d8488, 0.65, 0.2);              // the Concourse roof's darker edge
+  mat("soffit", 0xd8d0bf, 0.9, 0, both);           // its pale panelled underside
+  mat("glass", 0x5d7484, 0.5, 0.2, both);          // the West's glass (matte for the dev map)
+  mat("glassPale", 0xb4cdc8, 0.5, 0.15, both);     // the Concourse's, the bridges' and the pylons' green-white glass
+  mat("nightGlass", 0x27323f, 0.5, 0.2, both);     // the South's near-black glass
+  mat("frame", 0xdadcdc, 0.6, 0.15);               // white-grey mullions, brackets, trusses
+  mat("darkGlass", 0x323e48, 0.5, 0.2, both);      // Lakeside's curtain wall
+  mat("blackSteel", 0x1b1c1f, 0.7, 0.2);           // Lakeside's roof edge, trusses, columns and mullions
+  mat("dark", 0x2a2b2c, 0.9, 0);                   // openings, fan wells, undersides
+  mat("concrete", 0x9c9a94, 0.95);                 // ground floors, slabs, piers
+  mat("stone", 0xc4b090, 0.85);                    // tan stone fins, pylons, bays
+  mat("leaf", 0x5a6b3a, 0.95, 0);                  // planting
+  mat("signPanel", 0xbdbab0, 0.8, 0.1, both);      // the sign's perforated screen
+  mat("signGreen", 0xb2d234, 0.7, 0, both);        // its green panel
+  mat("letter", 0xf2f3f3, 0.6, 0.1);               // its letters
 
   // ---- primitives, into a material's position list, in this model's local frame (shifted at the end) ----
   const tri = (k, a, b, c) => M[k].pos.push(...a, ...b, ...c);
@@ -256,8 +268,16 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
     const s = tmpB.crossVectors(ax, ref).normalize().clone(), t = tmpC.crossVectors(s, ax).normalize().clone();
     const ring = (O, ww, dd) => [[1, 1], [-1, 1], [-1, -1], [1, -1]].map(([a, b]) => O.clone().addScaledVector(s, a * ww / 2).addScaledVector(t, b * dd / 2).toArray());
     const A = ring(P, w, d), B = ring(Q, w2, d2);
-    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(k, A[i], A[j], B[j], B[i]); }
-    quad(k, B[0], B[1], B[2], B[3]);
+    for (let i = 0; i < 4; i++) { const j = (i + 1) % 4; quad(k, A[i], B[i], B[j], A[j]); }
+    quad(k, B[3], B[2], B[1], B[0]);   // (v2 had these wound inside out, so bars showed their far sides)
+  }
+  // a slighter three-sided bar for thin members seen from afar (6 triangles)
+  function rod(k, p, q, w) {
+    const P = new THREE.Vector3(...p), Q = new THREE.Vector3(...q), ax = new THREE.Vector3().subVectors(Q, P).normalize();
+    const s = new THREE.Vector3().crossVectors(ax, Math.abs(ax.y) > 0.9 ? new THREE.Vector3(1, 0, 0) : new THREE.Vector3(0, 1, 0)).normalize(), t = new THREE.Vector3().crossVectors(s, ax).normalize();
+    const ring = (O) => [0, 1, 2].map((i) => O.clone().addScaledVector(s, Math.cos(i * 2.0944 + 0.52) * w * 0.62).addScaledVector(t, -Math.sin(i * 2.0944 + 0.52) * w * 0.62).toArray());
+    const A = ring(P), B = ring(Q);
+    for (let i = 0; i < 3; i++) { const j = (i + 1) % 3; quad(k, A[i], A[j], B[j], B[i]); }
   }
   // boxes in a frame (u along, across v), y0..y1
   const fbox = (k, c, u, u0, u1, v0, v1, y0, y1, top = k) => prism(frameQuad(c, u, u0, u1, v0, v1), y0, y1, k, top);
@@ -269,7 +289,7 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
       const n = Math.max(1, Math.round(L / step)), nx = (bz - az) / L, nz = -(bx - ax) / L;
       for (let s = 0; s < n; s++) {
         const f = s / n, x = ax + (bx - ax) * f + nx * size * 0.4, z = az + (bz - az) * f + nz * size * 0.4;
-        bar(k, [x, y0, z], [x, y1, z], size, size);
+        (size <= 0.25 ? rod : bar)(k, [x, y0, z], [x, y1, z], size);
       }
     }
   }
@@ -279,7 +299,7 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
       const j = (i + 2) % r.length, ax = r[i], az = r[i + 1], bx = r[j], bz = r[j + 1], L = Math.hypot(bx - ax, bz - az);
       if (L < 1 || !pick(ax, az, bx, bz)) continue;
       const nx = (bz - az) / L * size * 0.4, nz = -(bx - ax) / L * size * 0.4;
-      for (const y of ys) bar(k, [ax + nx, y, az + nz], [bx + nx, y, bz + nz], size, size);
+      for (const y of ys) (size <= 0.25 ? rod : bar)(k, [ax + nx, y, az + nz], [bx + nx, y, bz + nz], size);
     }
   }
   const outwardX = (ax, az, bx, bz) => (bz - az) / Math.hypot(bx - ax, bz - az);   // the wall's outward normal's x
@@ -296,19 +316,79 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
     });
   }
 
+
+  // ---- v3's additions to them ----
+  const area = (r) => { let A = 0; for (let i = 0; i < r.length; i += 2) { const j = (i + 2) % r.length; A += r[i] * r[j + 1] - r[j] * r[i + 1]; } return A; };
+  const pos = (r) => (area(r) >= 0 ? r : flat(pts(r).reverse()));
+  // a frame from o: at(a, b) is a along u and b to its right seen from above (south, for an eastward u)
+  const frame = (o, p) => { const L = Math.hypot(p[0] - o[0], p[1] - o[1]), u = [(p[0] - o[0]) / L, (p[1] - o[1]) / L]; const at = (a, b) => [o[0] + u[0] * a - u[1] * b, o[1] + u[1] * a + u[0] * b];
+    return { L, u, at, P: (a, b, y) => { const [x, z] = at(a, b); return [x, y, z]; }, rect: (a0, a1, b0, b1) => pos([...at(a0, b0), ...at(a1, b0), ...at(a1, b1), ...at(a0, b1)]) }; };
+  const box = (k, F, a0, a1, b0, b1, y0, y1, top = k, bottom = null) => prism(F.rect(a0, a1, b0, b1), y0, y1, k, top, bottom);
+  // the worn material: a colour at each point, varied by two scales of noise
+  const tint = new THREE.Color();
+  const wear = (hex, amount, stain = 0, stainHex = 0x5f6152) => { const c = new THREE.Color(hex), s = new THREE.Color(stainHex);
+    return (x, y, z) => { const n = noise(x / 31, z / 31 + y / 9), m = noise(x / 8 + 40, z / 8 + y / 5); tint.copy(c).multiplyScalar(1 + amount * (n * 0.6 + m * 0.4 - 0.5) * 2); if (stain) tint.lerp(s, stain * Math.max(0, n * 0.55 + m * 0.45 - 0.5) * 2); return tint; }; };
+  const wtri = (a, b, c, fn) => { for (const p of [a, b, c]) { M.worn.pos.push(...p); const t = fn(...p); M.worn.col.push(t.r, t.g, t.b); } };
+  // a worn flat roof: the ring cut into cells, so the wear varies across it; y a number or a function of (x, z)
+  function wcap(r, y, F, step, fn) {
+    let a0 = Infinity, a1 = -Infinity, b0 = Infinity, b1 = -Infinity;
+    const o = F.at(0, 0);
+    for (const [x, z] of pts(r)) { const a = (x - o[0]) * F.u[0] + (z - o[1]) * F.u[1], b = -(x - o[0]) * F.u[1] + (z - o[1]) * F.u[0]; a0 = Math.min(a0, a); a1 = Math.max(a1, a); b0 = Math.min(b0, b); b1 = Math.max(b1, b); }
+    const na = Math.max(1, Math.round((a1 - a0) / step)), nb = Math.max(1, Math.round((b1 - b0) / step)), da = (a1 - a0) / na, db = (b1 - b0) / nb, Y = typeof y === "function" ? y : () => y;
+    for (let i = 0; i < na; i++) for (let j = 0; j < nb; j++) {
+      const q = pts(clip(r, F.rect(a0 + i * da, a0 + (i + 1) * da, b0 + j * db, b0 + (j + 1) * db)));
+      if (q.length < 3 || Math.abs(area(flat(q))) < 0.05) continue;
+      for (const t of THREE.ShapeUtils.triangulateShape(q.map(([x, z]) => new THREE.Vector2(x, z)), [])) { const v = t.map((k) => [q[k][0], Y(...q[k]), q[k][1]]); wtri(v[2], v[1], v[0], fn); }
+    }
+  }
+  // worn walls of a ring, in 14 m lengths and two lifts, a little darker at the foot
+  function wwalls(r, y0, y1, fn, pick = () => true) {
+    const foot = (x, y, z) => fn(x, y, z).multiplyScalar(y < y0 + 0.1 ? 0.88 : 1);
+    for (let i = 0; i < r.length; i += 2) {
+      const j = (i + 2) % r.length, ax = r[i], az = r[i + 1], bx = r[j], bz = r[j + 1], L = Math.hypot(bx - ax, bz - az);
+      if (L < 0.01 || !pick(ax, az, bx, bz)) continue;
+      const n = Math.max(1, Math.round(L / 14)), ym = y0 + Math.min(3, (y1 - y0) / 2);
+      for (let s = 0; s < n; s++) for (const [lo, hi] of [[y0, ym], [ym, y1]]) {
+        const p = [ax + (bx - ax) * s / n, az + (bz - az) * s / n], q = [ax + (bx - ax) * (s + 1) / n, az + (bz - az) * (s + 1) / n];
+        const A = [p[0], lo, p[1]], B = [p[0], hi, p[1]], Cc = [q[0], hi, q[1]], Dd = [q[0], lo, q[1]];
+        wtri(A, B, Cc, foot); wtri(A, Cc, Dd, foot);
+      }
+    }
+  }
+  // a section swept straight along a frame: prof is [[b, y], ...]
+  const sweep = (k, F, prof, a0, a1) => { for (let i = 0; i + 1 < prof.length; i++) quad(k, F.P(a0, prof[i][0], prof[i][1]), F.P(a1, prof[i][0], prof[i][1]), F.P(a1, prof[i + 1][0], prof[i + 1][1]), F.P(a0, prof[i + 1][0], prof[i + 1][1])); };
+  // a panel stood just off a wall, facing b's positive or negative side
+  const pane = (k, F, a0, a1, b, y0, y1, d = 0.15) => box(k, F, a0, a1, Math.min(b + d, b - d * 0.6), Math.max(b + d, b - d * 0.6), y0, y1);
+  const grow = (r, d) => { const p = pts(r), cx = p.reduce((s, q) => s + q[0], 0) / p.length, cz = p.reduce((s, q) => s + q[1], 0) / p.length; return flat(p.map(([x, z]) => { const L = Math.hypot(x - cx, z - cz); return [x + (x - cx) / L * d, z + (z - cz) / L * d]; })); };
+  const ico = new THREE.IcosahedronGeometry(1, 0).getAttribute("position");
+  const blob = (x, y, z, r, h = r) => { for (let i = 0; i < ico.count; i += 3) tri("leaf", ...[0, 1, 2].map((q) => [x + ico.getX(i + q) * r, y + ico.getY(i + q) * h, z + ico.getZ(i + q) * r])); };
+  const tree = (x, y, z, s) => { bar("dark", [x, y, z], [x, y + 2.6 * s, z], 0.25); blob(x, y + 3.7 * s, z, 2 * s, 1.7 * s); blob(x + 1.1 * s, y + 3 * s, z + 0.7 * s, 1.3 * s); };
+  const trailer = (F, a, b, y, along) => { const w = along ? [0, 13.4, 0, 2.6] : [0, 2.6, 0, 13.4]; box("white", F, a, a + w[1], b, b + w[3], y + 1.15, y + 4, "white", "dark"); box("dark", F, a + (along ? 9.5 : 0.2), a + (along ? 12.5 : 2.4), b + (along ? 0.2 : 9.5), b + (along ? 2.4 : 12.5), y + 0.03, y + 1.1); };
+  const skylight = (F, a, b, y, s = 1.1) => { box("frame", F, a - s, a + s, b - s, b + s, y - 0.1, y + 0.45); box("glass", F, a - s * 0.75, a + s * 0.75, b - s * 0.75, b + s * 0.75, y + 0.45, y + 0.6); };
+  const TANGREY = wear(0xaba693, 0.1, 0.25), WHITEROOF = wear(0xdededa, 0.05, 0.06, 0xa89e84), DECK = wear(0xb3ab9a, 0.12, 0.35, 0x7d6f5c), TAN = wear(0xcbbb9f, 0.05), PALE = wear(0xc9c5bb, 0.05), PLANTED = wear(0x47442f, 0.3, 0.3, 0x2c3320);
+  const YES = () => true;
+
   // ---- North Building (1986) ----
   if (north) {
     const L = Math.hypot(51, 175), u = [51 / L, 175 / L];       // the mast rows' direction (v2: LiDAR read right, getSamples)
-    const c = [0, 0];
+    const c = [0, 0], F = frame([0, 0], u);                     // (F's b is the other way from frameQuad's v: b = -v)
     const hall = clip(D.north, frameQuad(c, u, -214, 66, -98, 46));    // v2: the 29 m hall in the masts' frame
     const wing = clip(D.north, frameQuad(c, u, -318, -214, -98, 27));  // v2: the 19.3 m wing
-    prism(D.north, C, 11.5, "panel", "roofGrey", "concrete");   // the low strips, over the whole outline
-    prism(hall, 11.5, 27.6, "panel");
-    prism(hall, 27.6, 29.0, "tentRoof", "tentRoof");             // the white roof and its fascia
-    bands("frame", hall, [11.8, 19.5], 0.5);
+    // the truck deck all round, 11.5 m: worn, cracked concrete behind a parapet; its walls are tan stone panels
+    wwalls(D.north, C, 11.5, TAN); cap("concrete", D.north, C, false);
+    wcap(D.north, 11.5, F, 17, DECK);
+    walls(D.north, 11.5, 12.5, "stone"); walls(flat(pts(D.north).reverse()), 11.5, 12.5, "stone");
+    bands("dark", D.north, [9.2], 0.35);
+    wwalls(hall, 11.5, 27.6, PALE);
+    walls(hall, 27.6, 29.0, "frame"); 
+    bands("frame", hall, [19.5], 0.5);
     bands("glass", hall, [23.5], 1.6);                           // the dark glazing band under the fascia (photos)
-    prism(wing, 11.5, 19.3, "panel", "roofGrey");
-    bands("glass", wing, [14.5, 16.5], 1.2);
+    // v3: the roof is weathered tan-grey, not white; only the last 28 m at the south end is white, on a 0.6 m step (ortho, LiDAR)
+    wcap(clip(hall, F.rect(-214, 38, -46, 98)), 29.0, F, 12, TANGREY);
+    const southEnd = clip(hall, F.rect(38, 66, -46, 98));
+    wwalls(southEnd, 29.0, 29.6, WHITEROOF); wcap(southEnd, 29.6, F, 16, WHITEROOF);
+    wwalls(wing, 11.5, 19.3, PALE); wcap(wing, 19.3, F, 12, TANGREY);
+    bands("glass", wing, [16], 1.2); bands("frame", wing, [19.2], 0.4);
     if (base) groundFloor(D.north);
     // the 12 masts (v2: tops and positions from the grid read against the returned extent; they match the coordinator's
     // getSamples points to 1 m: two rows of six, 36.5 m apart along the row, the rows 72 m apart) and their cable fans
@@ -325,132 +405,334 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
         bar("cable", [x + v[0] * Math.sign(s) * 3, top - 3, z + v[1] * Math.sign(s) * 3], [ex, 29.05, ez], 0.18);
       }
     }
+    // small square skylights (ortho: about 2 m, a loose grid; their exact count is assumed)
+    for (let a = -202; a < 34; a += 22) for (let b = -36; b < 96; b += 19) {
+      const [x, z] = F.at(a, b);
+      if (inside(x, z, hall) && MASTS.every(([mx, mz]) => Math.hypot(x - mx, z - mz) > 4)) skylight(F, a, b, 29.0);
+    }
+    for (let a = -306; a < -220; a += 21) for (let b = -18; b < 94; b += 21) if (inside(...F.at(a, b), wing)) skylight(F, a, b, 19.3);
+    // trailers backed to the wing's docks and on the east strip (ortho; which bays are taken is assumed)
+    if (trailers) {
+      for (const b of [0, 3.6, 14, 22, 29, 32.6, 36.2, 39.8, 43.4, 47, 58, 62, 65.6]) if (inside(...F.at(-326, b), D.north)) trailer(F, -332.4, b, 11.5, true);
+      for (const a of [-296, -292.4, -288.8, -285.2]) if (inside(...F.at(a, -36), D.north) && inside(...F.at(a, -48), D.north)) trailer(F, a, -48, 11.5, false);
+    }
   }
 
   // ---- South Building (1997) ----
+  // v3: the King Drive front is pale panels under a dark clerestory and a flat eave on white brackets; the north-west
+  // corner is a concave wall of near-black banded glass; both stand on a tan stone podium (south-1, king-dr-bridge-2023)
+  const CURVE = [[-218.7, 187], [-204.6, 182.2], [-192, 176], [-180, 168.5], [-168, 159], [-156, 147.8], [-147, 137.5], [-139, 128.06]];
   if (south) {
-    const r = D.south;
-    // the glazed frontage: the walls facing west onto King Drive
-    const facesKing = (ax, az, bx, bz) => outwardX(ax, az, bx, bz) < -0.55 || (ax < -150 && bx < -150 && outwardZ(ax, az, bx, bz) > 0.6);
-    prism(r, C, 29, (i, ax, az, bx, bz) => (facesKing(ax, az, bx, bz) ? "glass" : "panel"), "roofGrey", "concrete");
-    // v2, from the photos: the King Drive glass hangs between tan stone fins on a stone base, under a curved canopy
-    mullions("frame", r, C + 3, 29, 3.0, 0.3, facesKing);
-    mullions("stone", r, C, 29, 9.0, 1.3, facesKing);
-    bands("stone", r, [C + 1.5], 3, facesKing);
-    bands("frame", r, [14, 21.5], 0.4, facesKing);
-    bands("frame", r, [28.4], 1.2);
-    for (let i = 0; i < r.length; i += 2) {                     // the canopy: 7 m out from the wall top, rising 2.2 m
-      const j = (i + 2) % r.length, ax = r[i], az = r[i + 1], bx = r[j], bz = r[j + 1], Ls = Math.hypot(bx - ax, bz - az);
-      if (Ls < 3 || !facesKing(ax, az, bx, bz)) continue;
-      const nx = (bz - az) / Ls, nz = -(bx - ax) / Ls, A = [ax, 29, az], B = [bx, 29, bz], A2 = [ax + nx * 7, 31.2, az + nz * 7], B2 = [bx + nx * 7, 31.2, bz + nz * 7];
-      quad("frame", A, A2, B2, B); quad("frame", A, B, B2, A2);
-      quad("frame", [A2[0], 30.6, A2[2]], A2, B2, [B2[0], 30.6, B2[2]]);
+    const r = D.south, p0 = pts(r), at = (x, z) => p0.findIndex((q) => q[0] === x && q[1] === z);
+    const main = flat([...p0.slice(0, at(-218.7, 187)), ...CURVE, ...p0.slice(at(58, 69.5))]);
+    const link = pos(flat([[-183.7, 171.6], [-183.8, 168.9], [-185.2, 169.5], [-185.7, 144.7], [-184.2, 144.4], [-184.2, 141.5], ...CURVE.slice(3).reverse()]));
+    const onCurve = (x, z) => CURVE.some((q) => q[0] === x && q[1] === z);
+    const curved = (ax, az, bx, bz) => onCurve(ax, az) && onCurve(bx, bz);
+    const facesKing = (ax, az, bx, bz) => !curved(ax, az, bx, bz) && outwardX(ax, az, bx, bz) < -0.55 && ax < -100;
+    const eaved = (ax, az, bx, bz) => facesKing(ax, az, bx, bz) || (outwardZ(ax, az, bx, bz) < -2 || (az > 435 && bz > 435 && ax < 12));   // the front and the south wall
+    const R = frame([0, 0], [290, -89.7]);
+    wwalls(main, C, 29, PALE, (...e) => !curved(...e)); cap("concrete", main, C, false);
+    wcap(main, 29, R, 24, WHITEROOF);
+    bands("frame", main, [28.5], 0.8, (...e) => !eaved(...e) && !curved(...e));
+    bands("frame", main, [11.5, 20], 0.35, (...e) => !eaved(...e) && !curved(...e));
+    // the concave corner: stone to 11.5, black glass with thin silver lines to 23.6, then the clerestory's tall panes
+    walls(main, C, 11.5, (i, ...e) => (curved(...e) ? "stone" : null));
+    walls(main, 11.5, 29, (i, ...e) => (curved(...e) ? "nightGlass" : null));
+    bands("frame", main, [13.4, 15.3, 17.2, 19.1, 21], 0.14, curved); bands("frame", main, [11.6, 23.2, 28.7], 0.5, curved);
+    mullions("frame", main, 23.4, 28.6, 2.6, 0.16, curved);
+    // the stone arcade at the curve's foot, 0.4 m in front of the ground floor walls (the film's undercroft, or base's)
+    for (const [A, B] of [[CURVE[0], CURVE[1]], [CURVE[1], CURVE[2]], [CURVE[2], CURVE[3]], [[-185.2, 169.5], [-185.7, 144.7]]]) {
+      const F = frame(A, B), q = inside(...F.at(F.L / 2, 1), D.south) ? -1 : 1, n = Math.max(1, Math.round(F.L / 6)), w = F.L / n;
+      box("stone", F, 0, F.L, Math.min(0.1 * q, 0.4 * q), Math.max(0.1 * q, 0.4 * q), 0, C + 0.3);
+      for (let k = 0; k < n; k++) { pane("dark", F, k * w + 0.9, (k + 1) * w - 0.9, 0.4 * q, 0.2, 4.4, 0.1 * q); pane("nightGlass", F, k * w + 0.9, (k + 1) * w - 0.9, 0.4 * q, 5, 6.5, 0.1 * q); }
+    }
+    // the lower glass link to the Grand Concourse (23.4 m): pale glass over a stone arcade
+    const outer = (...e) => !curved(...e);
+    walls(link, C, 8.2, (i, ...e) => (outer(...e) ? "stone" : null)); walls(link, 8.2, 23.4, (i, ...e) => (outer(...e) ? "glassPale" : null));
+    cap("white", link, 23.4); cap("concrete", link, C, false);
+    mullions("frame", link, 8.2, 23.4, 3, 0.22, outer); bands("frame", link, [8.3, 12, 15.8, 19.6, 23.2], 0.3, outer);
+    // the clerestory and the eave: flat at 29 m, solid 4 m out, slats to 7 m, on sloped white brackets every 7.5 m
+    for (let i = 0; i < main.length; i += 2) {
+      const j = (i + 2) % main.length, e = [main[i], main[i + 1], main[j], main[j + 1]], F = frame(e.slice(0, 2), e.slice(2));
+      if (F.L < 3 || !eaved(...e)) continue;                    // (the outward side is b < 0: this ring runs with its inside to the right)
+      const s = 1, n = Math.round(F.L / 7.5), w = F.L / n;
+      const q = inside(...F.at(F.L / 2, 1), main) ? -s : s;     // which side is out
+      pane("nightGlass", F, 0.5, F.L - 0.5, 0, 22.6, 27.8, 0.18 * q);
+      for (const y of [22.4, 27.9]) bar("frame", F.P(0, 0.2 * q, y), F.P(F.L, 0.2 * q, y), 0.45);
+      for (let k = 0; k < n * 3; k++) (k % 3 ? rod : bar)("frame", F.P(k * w / 3, 0.2 * q, 22.4), F.P(k * w / 3, 0.2 * q, 27.9), k % 3 ? 0.26 : 0.9);
+      box("white", F, 0, F.L, Math.min(0.05 * q, 4 * q), Math.max(0.05 * q, 4 * q), 28.45, 28.95, "white", "white");
+      for (const o of [4.6, 5.3, 6, 6.8]) bar("frame", F.P(0, o * q, 28.75), F.P(F.L, o * q, 28.75), 0.24);
+      for (let k = 0; k <= n; k++) { bar("frame", F.P(k * w, 0.3 * q, 24.2), F.P(k * w, 6.6 * q, 28.4), 0.3); bar("frame", F.P(k * w, 0.3 * q, 28.3), F.P(k * w, 6.9 * q, 28.3), 0.26); }
+      for (const y of [14.2, 17, 19.8]) bar("concrete", F.P(0, 0.05 * q, y), F.P(F.L, 0.05 * q, y), 0.16);   // panel joints
+    }
+    // the tan stone podium along King Drive (11.5 m) with its dark openings, and the five bays that stand out of it (14.4 m, OSM)
+    const K = frame([-218.7, 187], [-144.1, 441.4]);
+    for (const [a0, a1, o] of [[2, 26, 11], [26, 204, 13.5], [204, 250, 10.5]]) {
+      const q = K.rect(a0, a1, 0.05, o);
+      wwalls(q, 0, 11.5, TAN); wcap(q, 11.5, K, 14, DECK);
+      for (let a = a0 + 3.8; a < a1 - 3; a += 7.6) { if (BAYS.some((q) => inside(...K.at(a, o + 0.6), grow(q, 2.5)))) continue; pane("dark", K, a - 2.5, a + 2.5, o, 0.9, 6.6, 0.12); pane("nightGlass", K, a - 2.5, a + 2.5, o, 7.7, 9.6, 0.12); }
+      for (const y of [7.1, 10.4]) bar("stone", K.P(a0, o + 0.1, y), K.P(a1, o + 0.1, y), 0.35);
+      for (let a = a0; a <= a1 + 0.1; a += (a1 - a0) / Math.round((a1 - a0) / 7.6)) bar("stone", K.P(a, o + 0.15, 0), K.P(a, o + 0.15, 11.4), 1, 0.7);
+      box("stone", K, a0, a1, o - 0.5, o, 11.5, 12.4);
+    }
+    for (const b of BAYS) {
+      const q = pos(b), z0 = b[1], x = b[0];
+      wwalls(q, 0, 14.4, TAN); wcap(grow(q, -0.9), 14.0, K, 9, DECK);
+      walls(q, 14.4, 14.9, "stone"); walls(flat(pts(q).reverse()), 14.0, 14.9, "stone");
+      const W = frame([x, z0], [b[10], b[11]]);
+      for (const a of [3.4, 10.8, 18.2]) { pane("dark", W, a - 2.3, a + 2.3, 0, 1, 6.6, 0.14); pane("nightGlass", W, a - 2.3, a + 2.3, 0, 8.4, 12.2, 0.14); }
+      for (const y of [2.6, 4.9, 7.4, 13]) bands("concrete", q, [y], 0.14);
     }
     // the clerestory band (34.3 m), 24 m wide, along the line the LiDAR shows (v2: re-measured; centre z 244 at x -40)
     const a = [-185, 287.3], b = [105, 197.6], Lb = Math.hypot(b[0] - a[0], b[1] - a[1]), ub = [(b[0] - a[0]) / Lb, (b[1] - a[1]) / Lb];
-    const band = clip(r, frameQuad([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ub, -Lb / 2 - 40, Lb / 2 + 40, -12, 12));
-    prism(band, 29, 34.3, "glass", "roofGrey");
-    mullions("frame", band, 29, 34.3, 4.5, 0.3);
+    const band = clip(clip(r, [-300, 0, 84.6, 0, 84.6, 500, -300, 500]), frameQuad([(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], ub, -Lb / 2 - 40, Lb / 2 + 40, -12, 12));
+    walls(band, 29, 34.3, "nightGlass"); wcap(band, 34.3, R, 26, WHITEROOF);
+    mullions("frame", band, 29, 34.3, 6, 0.3);
     // v2: the 34.3 m strip, about 40 m wide, along the east side (z 85-375; v1 missed it), as two convex pieces
     for (const q of [[40, 85, 200, 85, 200, 250, 85, 250], [85, 250, 200, 250, 200, 380, 108, 380]]) {
       const s = clip(r, q);
-      prism(s, 29, 34.3, "panel", "roofGrey");
+      wwalls(s, 29, 34.3, PALE); wcap(s, 34.33, R, 22, WHITEROOF);
       bands("glass", s, [32.2], 2.4);
     }
-    fbox("panel", [65, 167], [1, 0], -4.5, 4.5, -4.5, 4.5, 34.3, 37.4, "roofGrey");   // v2: a rooftop block at 37.4 m
-    // a slim tower at each step of the frontage (outer corners on the west side)
-    const p = pts(r);
-    for (let i = 0; i < p.length; i++) {
-      const [x, z] = p[i], A = p[(i + p.length - 1) % p.length], B = p[(i + 1) % p.length];
-      if (x > -150 || z < 160 || z > 445) continue;
-      const cross = (x - A[0]) * (B[1] - z) - (z - A[1]) * (B[0] - x);
-      if (cross <= 0) continue;                           // convex corners only
-      bar("towerWhite", [x, C, z], [x, 32, z], 5, 5);
-      bar("frame", [x, 32, z], [x, 32.6, z], 5.6, 5.6);
-    }
+    fbox("panel", [65, 167], [1, 0], -4.5, 4.5, -4.5, 4.5, 34.3, 37.4, "white");   // v2: a rooftop block at 37.4 m
+    // rooftop units and skylights on the ribbed roof (ortho: a few of each; places approximate)
+    for (const [x, z] of [[-100, 160], [-60, 150], [-10, 135], [-150, 215], [-90, 205], [20, 170], [-120, 330], [-60, 310], [0, 290], [-100, 400], [-30, 385], [50, 350], [30, 410], [70, 300]]) skylight(R, x * R.u[0] + z * R.u[1], z * R.u[0] - x * R.u[1], 29, 1.5);
+    for (const [x, z, w, d] of [[-55, 215, 4, 9], [-50, 335, 5, 6], [-44, 352, 5, 6], [15, 235, 3, 3]]) box("panel", R, ...((A, B) => [A, A + w, B, B + d])(x * R.u[0] + z * R.u[1], z * R.u[0] - x * R.u[1]), 29, 32, "white");
+    // v3: the truck ledge along the east side, 10.2 m, 12 m wide (LiDAR), on columns
+    const E = [[82.5, 98.3], [90.3, 127], [117.3, 217.4], [124.6, 245.2], [127, 259.7], [128.3, 279.1], [126, 307.2]];
+    const off = E.map(([x, z], i) => { const A = E[Math.max(0, i - 1)], B = E[Math.min(E.length - 1, i + 1)], Ld = Math.hypot(B[0] - A[0], B[1] - A[1]); return [x + (B[1] - A[1]) / Ld * 12, z - (B[0] - A[0]) / Ld * 12]; });
+    const ledge = pos(flat([...E.map(([x, z], i) => [x + (off[i][0] - x) * 0.01, z + (off[i][1] - z) * 0.01]), ...off.slice().reverse()]));
+    wwalls(ledge, 9.0, 10.2, DECK); wcap(ledge, 10.2, R, 16, DECK); cap("dark", ledge, 9.0, false);
+    for (let i = 0; i + 1 < off.length; i++) { const G = frame(off[i], off[i + 1]); bar("stone", G.P(0, 0.2, 10.7), G.P(G.L, 0.2, 10.7), 0.4, 1.1); for (let g = 4; g < G.L; g += 14) bar("concrete", G.P(g, 1.5, 0), G.P(g, 1.5, 9.5), 1); }
+    if (trailers) { const G = frame(off[1], off[2]); for (const g of [20, 24, 28, 52]) trailer(G, g, 0.9, 10.2, false); }
     if (base) groundFloor(r);
   }
 
   // ---- West Building (2007) ----
   if (west) {
     // v2: every position below re-measured on the grid read against the returned extent, checked with getSamples
-    const rect = (x0, x1, z0, z1) => [x0, z0, x1, z0, x1, z1, x0, z1];
-    prism(D.west, 0, 15, "panel", "roofGrey");
-    prism(D.westHall, 15, 28.9, "panel", "roofGrey");
-    prism(D.westNorth, 0, 31.6, (i, ax, az, bx, bz) => (outwardZ(ax, az, bx, bz) < -0.6 || outwardX(ax, az, bx, bz) > 0.6 ? "glass" : "panel"), "roofGrey");
+    const rect = (x0, x1, z0, z1) => [x0, z0, x1, z0, x1, z1, x0, z1], W = frame([0, 0], [1, 0]);
+    const low = clip(D.west, rect(-560, -240, 2.8, 430));                                    // v3: open plaza under the north canopy
+    wwalls(low, 0, 15, PALE); wcap(low, 15, W, 24, WHITEROOF);
+    bands("glass", low, [10], 2.2, (ax, az, bx, bz) => Math.hypot(bx - ax, bz - az) > 12 && outwardX(ax, az, bx, bz) > 0.5);
+    wwalls(D.westHall, 15, 28.9, PALE); wcap(D.westHall, 28.9, W, 24, WHITEROOF);
+    bands("frame", D.westHall, [28.5], 0.5); bands("concrete", D.westHall, [18.5, 22, 25.5], 0.14, (ax, az, bx, bz) => Math.hypot(bx - ax, bz - az) > 10);
     const glassy = (ax, az, bx, bz) => outwardZ(ax, az, bx, bz) < -0.6 || outwardX(ax, az, bx, bz) > 0.6;
+    prism(D.westNorth, 0, 31.6, (i, ax, az, bx, bz) => (glassy(ax, az, bx, bz) ? "glass" : "panel"));
     mullions("frame", D.westNorth, 0, 31.6, 3.0, 0.35, glassy);
     bands("frame", D.westNorth, [5, 10.5, 16, 21.5, 27], 0.35, glassy);
-    // the north block's deep flat canopy (photos: Cermak Rd and King Dr), 8 m out on the north and east, white soffit beams
-    prism(rect(-525, -431, -7, 172), 31.6, 32.8, "frame", "roofGrey", "frame");
-    for (let x = -521; x <= -435; x += 6) bar("frame", [x, 31.0, -7], [x, 31.0, 1.5], 0.4, 1.2);
-    for (let z = -3; z <= 168; z += 6) bar("frame", [-439.5, 31.0, z], [-431, 31.0, z], 0.4, 1.2);
-    prism(D.westLink, 15, 29.4, "panel", "roofGrey");
-    prism(clip(D.westHall, rect(-439, -413, 212, 256)), 28.9, 36.5, "glass", "roofGrey");   // the hall's spine, north part 36.5 m
-    prism(clip(D.westHall, rect(-439, -413, 256, 404)), 28.9, 35.1, "glass", "roofGrey");   // and the rest at 35.1 m
-    prism(clip(D.westNorth, rect(-482.5, -476.5, 30, 172)), 31.6, 34, "panel", "roofGrey");  // the north block's ridge
-    prism(clip(D.west, rect(-546, -300, 182, 199)), 29, 36.2, "glass", "roofGrey");          // the east-west band
-    prism(clip(D.west, rect(-520, -385, 199, 211)), 28.9, 34.4, "panel", "roofGrey");        // the 34.4 m strip south of it
-    prism(clip(D.west, rect(-536, -457, 195, 201)), 36.2, 42.8, "panel", "roofGrey");        // the penthouse row
-    prism(clip(D.westHall, rect(-396, -366, 293, 322)), 28.9, 43, "panel", "roofGrey");      // a 43 m rooftop plant block
+    // the north block's deep flat canopy (OSM, photos: Cermak Rd and King Dr), 25 m out on the north, white soffit beams
+    const canopy = rect(-525, -438.2, -22.5, 172);
+    walls(canopy, 31.6, 32.8, "white"); cap("white", canopy, 31.6, false); wcap(canopy, 32.8, W, 20, WHITEROOF);
+    for (let x = -521; x <= -440; x += 6) bar("frame", [x, 31.0, -22], [x, 31.0, 1.2], 0.4, 1.1);
+    for (let x = -519; x <= -441; x += 15.5) bar("frame", [x, 0, -19], [x, 30.6, -19], 0.9);
+    // v3: eight long skylights in the canopy, near its north edge (ortho)
+    for (let k = 0; k < 8; k++) { box("frame", W, -516.5 + k * 10, -512.7 + k * 10, -16, 0, 32.75, 33.2); box("nightGlass", W, -516.1 + k * 10, -513.1 + k * 10, -15.5, -0.5, 33.2, 33.35); }
+    const linkRing = D.westLink;
+    wwalls(linkRing, 15, 29.4, PALE); wcap(linkRing, 29.4, W, 24, WHITEROOF);
+    // v3: the hall's spine has a dark, gridded roof (35.1 m; its north part 36.5 m)
+    for (const [z0, z1, y] of [[212, 256, 36.5], [256, 404, 35.1]]) {
+      const s = clip(D.westHall, rect(-439, -413, z0, z1));
+      walls(s, 28.9, y, "glass"); wcap(s, y, W, 9, PLANTED);
+      for (let z = z0 + 0.4; z <= z1; z += 12.3) bar("frame", [-438.6, y + 0.08, z], [-413.4, y + 0.08, z], 0.35);
+      for (const x of [-438.7, -426, -413.3]) bar("frame", [x, y + 0.08, z0 + 0.3], [x, y + 0.08, z1 - 0.3], 0.35);
+    }
+    const lifted = (k, x0, x1, z0, z1, y0, y1, cl = D.west) => { const s = clip(cl, rect(x0, x1, z0, z1)); walls(s, y0, y1, k); wcap(s, y1, W, 22, WHITEROOF); };
+    lifted("panel", -482.5, -476.5, 30, 171, 32.8, 34, D.westNorth);   // the north block's ridge
+    lifted("glass", -546, -300, 182.3, 198.7, 29.4, 36.2);             // the east-west band
+    lifted("panel", -520, -385, 198.2, 211, 28.9, 34.4);               // the 34.4 m strip south of it
+    lifted("panel", -533, -457, 190, 198.2, 36.2, 42.8);               // the penthouse row
+    // v3: the planted terraces beside the north block (LiDAR heights, ortho colour): dark planting in a pale grid
+    for (const [x0, x1, z0, z1, y] of [[-545.5, -523, 18, 170, 22.4], [-438.6, -431.8, 8, 119, 25.6], [-430.6, -411.4, 8, 144.6, 23.1]]) {
+      const s = clip(D.west, rect(x0, x1, z0, z1)); if (s.length < 6) continue;
+      wwalls(s, 15, y, PALE); wcap(s, y, W, 7, PLANTED);
+      bands("frame", s, [y + 0.15], 0.5);
+      for (let z = z0 + 16; z < z1 - 4; z += 16) { const xs = [x0 + 0.3, x1 - 0.3].map((x) => (inside(x, z, s) ? x : null)); bar("frame", [xs[0] ?? x0 + 6.5, y + 0.1, z], [xs[1] ?? x1 - 2, y + 0.1, z], 0.45); }
+      for (let z = z0 + 6; z < z1 - 3; z += 8) { const x = x0 + (x1 - x0) * (0.3 + 0.45 * hash2(z, x0)); if (inside(x, z, s)) blob(x, y + 0.4, z, 1.5, 1.1); }
+    }
+    // the cooling plant: 12 fans, three rows of four (ortho; its height is the LiDAR's low reading, 39 m: steam may hide the rest)
+    const plant = rect(-398, -364, 292, 322);
+    walls(plant, 28.9, 39, "panel"); cap("dark", plant, 38.6); walls(flat(pts(plant).reverse()), 38.6, 39.001, "panel");
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 3; j++) {
+      const cx = -393.7 + i * 8.4, cz = 297 + j * 10, N = 12, ring = (q) => [cx + Math.cos(q / N * 2 * Math.PI) * 3.4, cz + Math.sin(q / N * 2 * Math.PI) * 3.4];
+      for (let q = 0; q < N; q++) { const A = ring(q), B = ring(q + 1); quad("silver", [A[0], 38.6, A[1]], [A[0], 39.8, A[1]], [B[0], 39.8, B[1]], [B[0], 38.6, B[1]]); }
+      for (const [dx, dz] of [[3.3, 0], [0, 3.3]]) bar("frame", [cx - dx, 39.5, cz - dz], [cx + dx, 39.5, cz + dz], 0.35);
+      box("panel", W, cx - 0.7, cx + 0.7, cz - 0.7, cz + 0.7, 38.7, 39.8);
+    }
+    for (const [x, z, w, d] of [[-525, 235, 5, 5], [-490, 236, 5, 5], [-525, 300, 6, 4], [-480, 330, 4, 4], [-505, 385, 5, 5], [-340, 250, 5, 5], [-335, 330, 6, 4], [-300, 380, 5, 5], [-512, 60, 8, 12], [-452, 58, 8, 14], [-452, 110, 6, 6]]) box("panel", W, x, x + w, z, z + d, z < 180 ? 32.8 : 28.9, z < 180 ? 35 : 31.5, "white");
+    // v3: the truck deck along the south side, 10.3 m, 35 m deep (LiDAR), on columns, with trailers at the docks
+    const dock = rect(-538, -262, 420.9, 454.5);
+    wwalls(dock, 9.1, 10.3, DECK); wcap(dock, 10.3, W, 18, DECK); cap("dark", dock, 9.1, false);
+    box("stone", W, -538, -262, 454.1, 454.5, 10.3, 11.4);
+    for (let x = -532; x < -262; x += 18) for (const z of [430, 452]) bar("concrete", [x, 0, z], [x, 9.6, z], 1.1);
+    if (trailers) for (const k of [2, 3, 4, 6, 9, 10, 11, 12, 15, 17, 18, 22, 26, 27, 31]) trailer(W, -530 + k * 7.8, 421.6, 10.3, false);
   }
 
   // ---- Lakeside Center (1971) ----
   if (lakeside) {
-    const g = D.lakeGlass, roof = D.lakeRoof, TOP = 28.2, EDGE = 3.2, LOW = -5;
-    prism(g, LOW, TOP - EDGE, "darkGlass");
-    mullions("blackSteel", g, LOW, TOP - EDGE, 4.5, 0.45);
-    bands("blackSteel", g, [0, 12.5], 0.5);
-    prism(roof, TOP - EDGE, TOP, "blackSteel", "blackSteel", "blackSteel");
-    // the roof's edge: black trusses, a post every 9 m with a diagonal, standing just proud of the fascia
-    const rp = pts(roof);
-    for (let i = 0; i < rp.length; i++) {
-      const [ax, az] = rp[i], [bx, bz] = rp[(i + 1) % rp.length], Ls = Math.hypot(bx - ax, bz - az);
-      if (Ls < 4) continue;
-      const nx = (bz - az) / Ls * 0.35, nz = -(bx - ax) / Ls * 0.35, n = Math.max(1, Math.round(Ls / 9));
-      for (let s = 0; s < n; s++) {
-        const P = (f) => [ax + (bx - ax) * f + nx, az + (bz - az) * f + nz];
-        const [x0, z0] = P(s / n), [x1, z1] = P((s + 1) / n);
-        bar("blackSteel", [x0, TOP - EDGE, z0], [x0, TOP, z0], 0.4, 0.4);
-        bar("blackSteel", [x0, TOP - EDGE + 0.2, z0], [x1, TOP - 0.2, z1], 0.3, 0.3);
-      }
+    // v3: the roof is an open black steel truss you see through, over glass set back 28 m, on a concrete terrace. Its depth,
+    // 5.5 m, is scaled from two photos (lakeside-from-west-2014, lakeside-lakefront-stairs-2024), so it's approximate
+    const g = D.lakeGlass, TOP = 28.2, DEEP = 5.5, BOT = TOP - DEEP, LOW = -5, TER = 3.3;
+    const F = frame([120.8, -248.8], [237.9, 146.4]), LA = F.L, LB = -184;         // a: north to south; b: 0 (west edge) to -184 (lake edge)
+    const slab = F.rect(0, LA, LB, 0);
+    walls(slab, TOP - 0.7, TOP, "blackSteel"); cap("blackSteel", slab, TOP - 0.7, false);
+    wcap(slab, TOP, F, 9, wear(0xa09b8b, 0.14, 0.75, 0x4c4d43));                   // weathered tan-grey with dark stains
+    // the glass, up to the slab, with its mullions and heavier posts every 9 m
+    walls(g, TER, TOP - 0.7, "darkGlass");
+    mullions("blackSteel", g, TER, BOT, 4.5, 0.2); mullions("blackSteel", g, TER, TOP - 0.7, 9, 0.6);
+    bands("blackSteel", g, [TER + 0.3, 8, 13, 18, BOT], 0.35);
+    // the trusses: the edge's posts and diagonals, one truss in from each 9 m post to the glass, and the bottom chords' grid
+    const G = longestAxis(g), gA = (x, z) => [(x - 120.8) * F.u[0] + (z + 248.8) * F.u[1], -(x - 120.8) * F.u[1] + (z + 248.8) * F.u[0]];
+    const gp = pts(g).map((q) => gA(...q)), ga0 = Math.min(...gp.map((q) => q[0])), ga1 = Math.max(...gp.map((q) => q[0])), gb0 = Math.min(...gp.map((q) => q[1])), gb1 = Math.max(...gp.map((q) => q[1]));
+    const T = (a, b, y) => F.P(a, b, y), hi = TOP - 0.75, S = "blackSteel";
+    const na = Math.round(LA / 9), nb = Math.round(-LB / 9), wa = LA / na, wb = -LB / nb;
+    const edge = (P, n, w) => { for (let i = 0; i < n; i++) { rod(S, P(i * w, BOT), P(i * w, hi), 0.42); rod(S, P(i * w, BOT), P((i + 0.5) * w, hi), 0.3); rod(S, P((i + 0.5) * w, hi), P((i + 1) * w, BOT), 0.3); } rod(S, P(0, BOT), P(n * w, BOT), 0.5); };
+    const inb = 0.3;
+    edge((a, y) => T(a, -inb, y), na, wa); edge((a, y) => T(a, LB + inb, y), na, wa);
+    edge((b, y) => T(inb, -b, y), nb, wb); edge((b, y) => T(LA - inb, -b, y), nb, wb);
+    const inward = (P0, P1, len) => { const n = Math.max(2, Math.round(len / 9)); const at2 = (f, y) => { const A = P0, B = P1; return [A[0] + (B[0] - A[0]) * f, y, A[1] + (B[1] - A[1]) * f]; };
+      rod(S, at2(0, BOT), at2(1, BOT), 0.35); for (let i = 0; i < n; i++) { rod(S, at2(i / n, BOT), at2((i + 0.5) / n, hi), 0.24); rod(S, at2((i + 0.5) / n, hi), at2((i + 1) / n, BOT), 0.24); } };
+    for (let i = 2; i < na; i += 2) { const a = i * wa; if (a < ga0 || a > ga1) { inward(F.at(a, -inb), F.at(a, LB + inb), 184 / 2); continue; } inward(F.at(a, -inb), F.at(a, gb1), -gb1); inward(F.at(a, LB + inb), F.at(a, gb0), gb0 - LB); }
+    for (let i = 1; i < nb; i++) { const b = -i * wb; if (b > gb1 || b < gb0) { bar(S, T(0.3, b, BOT), T(LA - 0.3, b, BOT), 0.3); continue; } inward(F.at(inb, b), F.at(ga0, b), ga0); inward(F.at(LA - inb, b), F.at(ga1, b), LA - ga1); }
+    // the black columns under the overhang, 9 m out from the glass (spacing assumed, 36 m)
+    for (let a = ga0; a <= ga1 + 1; a += (ga1 - ga0) / 10) for (const b of [gb1 + 9, gb0 - 9]) bar(S, T(a, b, TER), T(a, b, BOT), 1.2);
+    for (let b = gb0; b <= gb1 + 1; b += (gb1 - gb0) / 4) for (const a of [ga0 - 9, ga1 + 9]) bar(S, T(a, b, TER), T(a, b, BOT), 1.2);
+    // skylights in the north two thirds, dark expansion joints, and the walled fan well at the south (ortho; LiDAR 31.5 m)
+    for (let a = 34; a < 300; a += 17) for (const f of [0.3, 0.37, 0.46, 0.53, 0.63, 0.7]) skylight(F, a, LB * f, TOP, 1);
+    for (const a of [52, 118, 184, 250, 330]) bar("dark", T(a, -1, TOP + 0.05), T(a, LB + 1, TOP + 0.05), 0.4, 0.2);
+    bar("dark", T(1, LB / 2, TOP + 0.08), T(LA - 1, LB / 2, TOP + 0.08), 0.4, 0.2);
+    const wc = gA(315, 77), well = [wc[0] - 10, wc[0] + 10, wc[1] - 28, wc[1] + 28];
+    for (const q of [[well[0], well[0] + 0.8, well[2], well[3]], [well[1] - 0.8, well[1], well[2], well[3]], [well[0] + 0.8, well[1] - 0.8, well[2], well[2] + 0.8], [well[0] + 0.8, well[1] - 0.8, well[3] - 0.8, well[3]]]) box("panel", F, ...q, TOP, 31.5);
+    box("dark", F, well[0] + 0.8, well[1] - 0.8, well[2] + 0.8, well[3] - 0.8, TOP, TOP + 0.4);
+    for (let k = 0; k < 8; k++) box("panel", F, wc[0] - 5, wc[0] + 5, wc[1] - 25 + k * 6.4, wc[1] - 20.5 + k * 6.4, TOP + 0.4, 30.8, "silver");
+    // v3: the concrete terrace (3.3 m) with its dark retaining wall down to the lake side's ground, 12 m wider at the south
+    const terrace = F.rect(0, LA + 12, LB, 0), wall = wear(0x6e6a62, 0.12, 0.3, 0x3f3d38);
+    wwalls(terrace, LOW, TER, wall); wcap(terrace, TER, F, 24, wear(0xb4ab98, 0.08, 0.3, 0x857b68));
+    const rail = (P, L2) => { bar("dark", P(0, TER + 1), P(L2, TER + 1), 0.09); for (let i = 0; i <= L2; i += 6) bar("dark", P(i, TER), P(i, TER + 1), 0.09); };
+    rail((i, y) => T(i, LB + 0.4, y), LA / 2 - 14); rail((i, y) => T(LA / 2 + 44 + i, LB + 0.4, y), LA / 2 - 34);
+    // planters with trees and shrubs (shape from lakeside-terrace-2007; number and places assumed)
+    const planter = (a0, a1, b0, b1, trees) => { box("concrete", F, a0, a1, b0, b1, TER, TER + 0.9); for (let i = 0; i < trees; i++) { const a = a0 + (a1 - a0) * (i + 0.5) / trees, b = (b0 + b1) / 2; if (i % 2) tree(...T(a, b, TER + 0.8), 0.85 + 0.3 * hash2(i, a0)); else blob(...T(a, b, TER + 1.2), 1.5, 1); } };
+    for (const b of [-22, -60, -98, -136]) planter(LA + 3, LA + 9, b - 24, b, 6);
+    for (const a of [40, 110, 180, 310]) planter(a, a + 26, -7, -3, 4);
+    for (const a of [60, 130, 300, 350]) planter(a, a + 26, LB + 3, LB + 7, 4);
+    // the twin white stairs down to the lakefront and their two tall white pylons (LiDAR: about (395, -15), top 12 m)
+    const [sa, sb] = gA(395.3, -15), land = LB - 14, G0 = -2.8;
+    box("white", F, sa - 4, sa + 4, land, LB, TER - 0.7, TER);
+    for (const d of [-1, 1]) {
+      box("white", F, ...[sa + d * 2.6, sa + d * 3.9].sort((p, q) => p - q), sb - 0.8, sb + 0.8, G0 - 2, 12.2);
+      const N = 16; for (let i = 0; i < N; i++) { const p = sa + d * (4 + i * 0.95), q = p + d * 0.95, y = TER - (i + 1) * (TER - G0) / N; box("white", F, Math.min(p, q), Math.max(p, q), land + 0.5, land + 4.5, y - 0.35, y); }
+      for (const b of [land + 0.4, land + 4.6]) { bar("white", T(sa + d * 4, b, TER + 1), T(sa + d * 19.2, b, G0 + 1), 0.14); bar("white", T(sa + d * 4, b, TER - 0.6), T(sa + d * 19.2, b, G0 - 0.4), 0.3, 0.5); }
     }
-    // the Arie Crown Theater's fly tower, barely above the roof at the south end (v2: LiDAR 30-32 m speckles round
-    // (315, 77), about 30 x 54 m; it sits near z = 72, where v1's squeeze moved nothing, so its place is unchanged)
-    const u = longestAxis(g);
-    fbox("blackSteel", [315, 77], u, -15, 15, -27, 27, TOP, 31.5);
-    // the plinth under the overhang on the lake side, where the ground drops to the lower level
-    prism(g, LOW - 0.5, LOW, "concrete", null);
+    for (const b of [land + 1, LB - 5]) bar("white", T(sa, b, G0 - 2), T(sa, b, TER - 0.7), 0.8);
+    for (const a of [sa - 4, sa + 4]) bar("white", T(a, land, TER + 1), T(a, LB, TER + 1), 0.12);
   }
 
   // ---- the Grand Concourse and the Sky Bridge ----
   if (concourse && overTracks) {
-    // v2: the roof is one slope, not a gable: 39.1 m along the north edge down to 32.2 m along the south (LiDAR sections
-    // at x = -150, -56 and 40, checked with getSamples), across the OSM outline's 20 m
-    const r = D.concourse, u = longestAxis(r), B = obb(r, u), EAVE = 32.2, RIDGE = 39.1;
-    prism(r, C + 0.05, EAVE, "glassLight", null, "concrete");
-    cap("concrete", r, C + 0.9, true);                                   // its floor
-    mullions("frame", r, C + 0.9, EAVE, 4.0, 0.35);
-    bands("frame", r, [C + 0.9, 19, EAVE], 0.5);
-    // b0 is the north side (v points south): the high edge
-    const P3 = (a, b, y) => { const [x, z] = B.P(a, b); return [x, y, z]; };
-    const n0 = [P3(B.a0, B.b0, EAVE), P3(B.a1, B.b0, EAVE)], hi = [P3(B.a0, B.b0, RIDGE), P3(B.a1, B.b0, RIDGE)], lo = [P3(B.a0, B.b1, EAVE), P3(B.a1, B.b1, EAVE)];
-    quad("glassLight", hi[0], lo[0], lo[1], hi[1]);                      // the sloping glass roof
-    quad("glassLight", n0[0], hi[0], hi[1], n0[1]);                      // the north wall's upper part
-    tri("glassLight", n0[0], lo[0], hi[0]); tri("glassLight", lo[1], n0[1], hi[1]);   // the ends
-    bar("frame", hi[0], hi[1], 0.8);
-    for (let a = B.a0; a <= B.a1 + 0.1; a += (B.a1 - B.a0) / Math.round((B.a1 - B.a0) / 9)) {
-      bar("frame", P3(a, B.b0, RIDGE), P3(a, B.b1, EAVE), 0.4); bar("frame", P3(a, B.b0, EAVE), P3(a, B.b0, RIDGE), 0.35);
+    // v3: the roof is one convex curve (LiDAR, a section every metre at five places): 39.1 m along the north edge, 38.2 m
+    // mid-span, 32.2 m along the south; it runs 13 m past the glass at the west and 10 m at the east
+    const r = D.concourse, u = longestAxis(r), F = frame([-187.4, 120.75], [69.1, 44.7]), W2 = 20.9, L = F.L + 2;
+    const Y = [39.1, 39.1, 39.05, 38.85, 38.6, 38.2, 37.75, 37.2, 36.55, 35.85, 35.0, 33.9, 32.2], N = Y.length - 1;
+    const prof = (d, b0 = -1, b1 = W2 + 1) => Y.map((y, i) => [b0 + (b1 - b0) * i / N, y - d]);
+    const yAt = (b) => { const f = Math.max(0, Math.min(N - 1e-6, (b + 1) / (W2 + 2) * N)), i = Math.floor(f); return Y[i] + (Y[i + 1] - Y[i]) * (f - i); };
+    const A0 = -13, A1 = L + 10;
+    sweep("silver", F, prof(0), A0, A1); sweep("soffit", F, prof(0.95), A0, A1);
+    for (const a of [A0, A1]) for (let i = 0; i < N; i++) { const p = prof(0), q = prof(0.95); bar("fascia", F.P(a, p[i][0], (p[i][1] + q[i][1]) / 2), F.P(a, p[i + 1][0], (p[i + 1][1] + q[i + 1][1]) / 2), 0.5, 1.2); }
+    for (const [b, y] of [[-1, 38.6], [W2 + 1, 31.7]]) bar("fascia", F.P(A0, b, y), F.P(A1, b, y), 0.5, 1.25);
+    for (let a = A0 + 9; a < A1; a += 9) for (let i = 0; i < N; i += 2) { const p = prof(-0.06); rod("fascia", F.P(a, ...p[i]), F.P(a, ...p[i + 2]), 0.2); }   // standing seams
+    // the glass hall
+    const g = F.rect(0, L, 0, W2), hN = 37.9, hS = 31.4;
+    cap("concrete", g, C + 0.05, false); cap("concrete", g, C + 0.9);
+    const wallQ = (b, y1) => quad("glassPale", F.P(0, b, C + 0.05), F.P(L, b, C + 0.05), F.P(L, b, y1), F.P(0, b, y1));
+    wallQ(0, hN); wallQ(W2, hS);
+    const nm = 12;
+    for (const a of [0, L]) for (let i = 0; i < nm; i++) { const b0 = W2 * i / nm, b1 = W2 * (i + 1) / nm; quad("glassPale", F.P(a, b0, C + 0.05), F.P(a, b1, C + 0.05), F.P(a, b1, yAt(b1) - 1), F.P(a, b0, yAt(b0) - 1)); if (i) bar("frame", F.P(a, b0, C + 0.05), F.P(a, b0, yAt(b0) - 1), 0.18); }
+    for (const [b, top, s] of [[0, hN, -1], [W2, hS, 1]]) {
+      for (let a = 0; a <= L + 0.1; a += L / 64) rod("frame", F.P(a, b + 0.1 * s, C), F.P(a, b + 0.1 * s, top), 0.24);
+      for (const y of [C + 0.9, 14, 18, 22, 26.2, 30, 34]) if (y < top) bar("frame", F.P(0, b + 0.1 * s, y), F.P(L, b + 0.1 * s, y), y === 26.2 ? 0.7 : 0.18);
     }
-    // its lower walls down to the ground, except over the tracks and the platform
-    // (only with base: in the film they stood across the CrossTowner's McCormick Place station, v13 at 1:27)
-    if (base) walls(r, 0, C, (i, ax, az, bx, bz) => (nearTracks((ax + bx) / 2, (az + bz) / 2) || inside((ax + bx) / 2, (az + bz) / 2, D.north) || inside((ax + bx) / 2, (az + bz) / 2, D.south) ? null : "concrete"));
+    for (const a of [0, L]) for (const y of [14, 18, 22, 26, 30]) bar("frame", F.P(a, 0, y), F.P(a, W2, y), 0.2);
+    // the tan stone fins on the north wall, tapering up to the 26 m band (v2 had them on the South; spacing assumed, 9 m)
+    for (let a = 13; a < 100; a += 9) {
+      const y0 = a < 22 ? 0 : 11.5, q = [[a, -0.15], [a + 1.6, -0.15]], P = (k, b, y) => F.P(q[k][0], b, y), d0 = -2.8, d1 = -0.9;
+      for (const [A, B, Cc, Dd] of [[P(0, 0, y0), P(0, d0, y0), P(0, d1, 25.8), P(0, 0, 25.8)], [P(1, d0, y0), P(1, 0, y0), P(1, 0, 25.8), P(1, d1, 25.8)], [P(0, d0, y0), P(1, d0, y0), P(1, d1, 25.8), P(0, d1, 25.8)], [P(0, d1, 25.8), P(1, d1, 25.8), P(1, 0, 25.8), P(0, 0, 25.8)]]) { quad("stone", A, B, Cc, Dd); quad("stone", A, Dd, Cc, B); }
+    }
+    // the west entrance: two glass towers on stone bases either side of the tall glazed bay (south-1; heights 25-27 m from LiDAR)
+    for (const [b0, b1, a0, top] of [[-0.5, 7.4, -5.5, 26.9], [13.6, 21.6, -7.5, 25.3]]) {
+      box("stone", F, a0 - 0.3, -0.2, b0 - 0.3, b1 + 0.3, 0, 6.2); box("glassPale", F, a0, -0.2, b0, b1, 6.2, top, "white");
+      const q = F.rect(a0, -0.2, b0, b1), out = (ax, az, bx, bz) => (ax + bx) / 2 < F.at(-0.6, 10)[0] ;
+      mullions("frame", q, 6.2, top, 2.1, 0.16, out); bands("frame", q, [6.4, 9, 11.6, 14.2, 16.8, 19.4, 22, top - 0.1], 0.2, out);
+      for (const y of [1.6, 3.2, 4.8]) bands("concrete", F.rect(a0 - 0.3, -0.2, b0 - 0.3, b1 + 0.3), [y], 0.12, out);
+    }
+    quad("glassPale", F.P(-2.5, 7.4, 0), F.P(-2.5, 13.6, 0), F.P(-2.5, 13.6, 24), F.P(-2.5, 7.4, 24)); box("white", F, -2.6, -0.2, 7.45, 13.55, 24, 24.4, "white", "white");
+    for (let b = 7.8; b < 13.6; b += 1.9) bar("frame", F.P(-2.55, b, 0), F.P(-2.55, b, 24), 0.18);
+    for (const y of [3.2, 6.2, 10, 14, 18, 22]) bar("frame", F.P(-2.55, 7.4, y), F.P(-2.55, 13.6, y), y < 4 ? 0.5 : 0.24);
+    // its lower walls down to the ground: the west 50 m always (stone, clear of the tracks); the rest, except over the tracks
+    // and the platform, only with base (in the film they stood across the CrossTowner's McCormick Place station, v13 at 1:27)
+    const lowA = (a) => a < 26;
+    for (let a = 0; a < L; a += 2) for (const b of [0.05, W2 - 0.05]) { const [x, z] = F.at(a + 1, b); if (nearTracks(x, z) || inside(x, z, D.north) || inside(x, z, D.south) || !(base || lowA(a))) continue; const A = F.P(a, b, 0), B = F.P(a + 2, b, 0), A2 = F.P(a, b, C), B2 = F.P(a + 2, b, C); quad("stone", A, A2, B2, B); quad("stone", A, B, B2, A2); }
   }
   if (concourse) {
-    for (const r of [D.skyBridge, D.skyBridgeEast]) {
-      prism(r, 5.5, 9.6, "glassLight", "frame", "concrete");
-      bands("frame", r, [5.5, 9.6], 0.5);
+    // v3: the Sky Bridge: a silver barrel vault, its middle third glazed, 21.2 m to its crown over a plaza deck at 9 m that
+    // crosses Lake Shore Drive (LiDAR sections; ortho). v2 had the bridge's roof at 9.6 m, below the real deck
+    const F = frame([70.65, 52.2], [226.05, 6.25]), a0 = 11, a1 = F.L + 1, h = 4.7;
+    const deck = DECK, slab = (x0, x1, b0, b1) => { const q = F.rect(x0, x1, b0, b1); wwalls(q, 8.1, 9, deck); wcap(q, 9, F, 14, deck); cap("dark", q, 8.1, false); };
+    slab(a0 + 5, a1 - 5, -16, 19); slab(48, 92, 19, 24.5);
+    for (const [x0, x1, b] of [[a0 + 5, 48, 19], [92, a1 - 5, 19], [48, 92, 24.5], [a0 + 5, a1 - 5, -16]]) { bar("stone", F.P(x0, b, 9.5), F.P(x1, b, 9.5), 0.4, 1.1); bar("concrete", F.P(x0, b * 0.96, 7.8), F.P(x1, b * 0.96, 7.8), 0.8, 0.8); }
+    for (const a of [18, 47, 93, a1 - 8]) for (const b of [-13, 0, 15]) if (!nearTracks(...F.at(a, b))) bar("concrete", F.P(a, b, 0), F.P(a, b, 8.6), 1.4);
+    for (const q of [D.skyBridgeEast, PAVILION]) { const s = pos(q); wwalls(s, 8.1, 11.1, TAN); wcap(s, 11.1, F, 14, deck); cap("dark", s, 8.1, false); }
+    // the tube
+    const V = []; for (let i = 0; i <= 10; i++) { const t = Math.PI * i / 10; V.push([-h * Math.cos(t), 18 + 3.2 * Math.sin(t)]); }
+    const gA0 = 50, gA1 = 88;
+    sweep("silver", F, V, a0 - 9, gA0); sweep("glass", F, V, gA0, gA1); sweep("silver", F, V, gA1, a1);
+    for (const b of [-h, h]) { quad("glassPale", F.P(a0 - 9, b, 9.9), F.P(a1, b, 9.9), F.P(a1, b, 18), F.P(a0 - 9, b, 18)); for (const [y, w] of [[9.5, 0.9], [13.8, 0.2], [18, 0.5]]) bar("frame", F.P(a0 - 9, b, y), F.P(a1, b, y), w); }
+    const nr = Math.round((a1 - a0 + 9) / 5);
+    for (let k = 0; k <= nr; k++) { const a = a0 - 9 + (a1 - a0 + 9) * k / nr; for (const b of [-h, h]) bar("frame", F.P(a, b, 9.4), F.P(a, b, 18), 0.32); for (let i = 0; i < 10; i++) bar("frame", F.P(a, V[i][0] * 1.01, V[i][1] + 0.04), F.P(a, V[i + 1][0] * 1.01, V[i + 1][1] + 0.04), a > gA0 && a < gA1 ? 0.3 : 0.14); }
+    for (let k = 0; k < 9; k++) for (const b of [-11.5, 13]) { const a = 24 + k * 14; box("concrete", F, a, a + 5, b, b + 2, 9, 9.7); blob(...F.P(a + 1.6, b + 1, 9.8), 1.1, 0.8); blob(...F.P(a + 3.6, b + 1, 9.8), 1, 0.7); }   // planters (assumed)
+  }
+
+  // ---- on King Drive: the five gateway pylons, the footbridge to the West Building, and the sign at 25th St ----
+  if (king) {
+    // v3: each pylon a tapering blade (OSM outline; 24.1 m, LiDAR), stone courses with an open green-glass west half and top
+    for (const [x, z] of PYLONS) {
+      const w = [x, z + 1.7], e0 = [x + 4.3, z], e1 = [x + 4.3, z + 1.9], mid = (p, q, f) => [p[0] + (q[0] - p[0]) * f, p[1] + (q[1] - p[1]) * f];
+      const m0 = mid(w, e0, 0.42), m1 = mid(w, e1, 0.42), full = pos(flat([w, e0, e1])), half = pos(flat([m0, e0, e1, m1])), tip = pos(flat([w, m0, m1]));
+      for (let y = 0; y < 5.9; y += 1.5) prism(grow(full, 0.1), y, y + 1.4, "stone", "stone", "stone");
+      for (let y = 6; y < 17; y += 1.6) prism(half, y, y + 1.5, "stone", "stone", "stone");
+      prism(grow(half, -0.12), 5.9, 17.4, "concrete"); prism(grow(full, -0.12), 0, 5.9, "concrete", null);
+      prism(grow(tip, -0.05), 6, 17.4, "glassPale"); prism(full, 17.5, 24, "glassPale", "frame");
+      for (let y = 6.5; y < 17.4; y += 1.55) bands("frame", tip, [y], 0.12); for (let y = 17.6; y < 24.2; y += 1.3) bands("frame", full, [y], 0.14);
+      for (const [px, pz] of [w, e0, e1, m0]) bar("frame", [px, 17.5, pz], [px, 24.1, pz], 0.16);
     }
+    // v3: the curved glass footbridge (LiDAR line and roof, 16.3 m; its floor, 11.6 m, is assumed: level with the podium)
+    const line = [[-313, 200.6], [-304, 199.3], [-295, 199.2], [-286, 199.9], [-277, 200], [-268, 199.5], [-259, 198.6], [-250, 197.8], [-241, 196.6], [-232, 195], [-223, 192.6], [-217, 190.4]];
+    const nrm = line.map((p, i) => { const A = line[Math.max(0, i - 1)], B = line[Math.min(line.length - 1, i + 1)], l = Math.hypot(B[0] - A[0], B[1] - A[1]); return [-(B[1] - A[1]) / l, (B[0] - A[0]) / l]; });
+    const Q = (i, b, y) => [line[i][0] + nrm[i][0] * b, y, line[i][1] + nrm[i][1] * b], hw = 2.4;
+    const roofP = [[-hw - 0.3, 15.4], [-1.5, 16.05], [0, 16.3], [1.5, 16.05], [hw + 0.3, 15.4]];
+    for (let i = 0; i + 1 < line.length; i++) {
+      for (let k = 0; k < 4; k++) quad("silver", Q(i, ...roofP[k]), Q(i + 1, ...roofP[k]), Q(i + 1, ...roofP[k + 1]), Q(i, ...roofP[k + 1]));
+      quad("dark", Q(i, -hw, 10.6), Q(i + 1, -hw, 10.6), Q(i + 1, hw, 10.6), Q(i, hw, 10.6)); quad("dark", Q(i, hw, 10.6), Q(i + 1, hw, 10.6), Q(i + 1, -hw, 10.6), Q(i, -hw, 10.6));
+      quad("concrete", Q(i, -hw, 11.6), Q(i, hw, 11.6), Q(i + 1, hw, 11.6), Q(i + 1, -hw, 11.6));
+      for (const b of [-hw, hw]) {
+        quad("glassPale", Q(i, b, 11.8), Q(i + 1, b, 11.8), Q(i + 1, b, 15.4), Q(i, b, 15.4));
+        bar("frame", Q(i, b, 11.15), Q(i + 1, b, 11.15), 0.3, 1.2); bar("frame", Q(i, b, 15.4), Q(i + 1, b, 15.4), 0.3);
+        bar("frame", Q(i, b, 11.6), Q(i, b, 15.4), 0.4); bar("frame", Q(i, b * 1.05, i % 2 ? 11.7 : 15.3), Q(i + 1, b * 1.05, i % 2 ? 15.3 : 11.7), 0.2);
+      }
+    }
+    for (const x of [-261, -231]) { const z = x < -250 ? 198.8 : 194.8, P = frame([x, z], [x + 1, z]); for (let y = 0; y < 9.4; y += 1.55) box("stone", P, -1.5, 1.5, -1.3, 1.3, y, y + 1.45, "stone", "stone"); box("concrete", P, -1.35, 1.35, -1.15, 1.15, 0, 10.6); }
+    // v3: the McCORMICK PLACE sign over King Drive, on the south side of the Stevenson Expressway's overpass at 25th St, facing
+    // south (mccormick-place-sign-2023; the corner settled on Mapillary, 2019-12-14, facts only). Sizes and exact place are scaled by eye
+    const S = frame([-173.5, 503], [-172.5, 503]), cy = 11.2, lens = [[-18, 0.5], [-12, 1.6], [-6, 2.4], [0, 2.7], [6, 2.4], [12, 1.6], [18, 0.5]];
+    for (let i = 0; i < 6; i++) { const [p, a] = lens[i], [q, b] = lens[i + 1]; quad("signPanel", S.P(p, 0, cy - a), S.P(q, 0, cy - b), S.P(q, 0, cy + b), S.P(p, 0, cy + a)); for (const s of [-1, 1]) bar("frame", S.P(p, 0.1, cy + a * s), S.P(q, 0.1, cy + b * s), 0.16); if (i !== 2) bar("frame", S.P(q, 0.1, cy - b), S.P(q, 0.1, cy + b), 0.12); }
+    tri("signGreen", S.P(-1.6, 0.1, cy - 2.9), S.P(1.6, 0.1, cy - 2.9), S.P(0, 0.1, cy + 1.2)); tri("signGreen", S.P(-1.6, 0.1, cy - 2.9), S.P(0, 0.1, cy + 1.2), S.P(-1.6, 0.1, cy + 2.7)); tri("signGreen", S.P(1.6, 0.1, cy - 2.9), S.P(1.6, 0.1, cy + 2.7), S.P(0, 0.1, cy + 1.2));
+    const c = [[0.7, 0.85], [0.5, 1], [0.2, 1], [0, 0.8], [0, 0.2], [0.2, 0], [0.5, 0], [0.7, 0.15]];
+    const GLYPH = { M: [[[0, 0], [0, 1], [0.4, 0.35], [0.8, 1], [0.8, 0]]], C: [c], O: [[...c.slice(1, 7), [0.7, 0.2], [0.7, 0.8], [0.5, 1]]], R: [[[0, 0], [0, 1], [0.5, 1], [0.7, 0.85], [0.7, 0.62], [0.5, 0.48], [0, 0.48]], [[0.35, 0.48], [0.7, 0]]],
+      I: [[[0.1, 0], [0.1, 1]]], K: [[[0, 0], [0, 1]], [[0.7, 1], [0, 0.4]], [[0.2, 0.55], [0.7, 0]]], P: [[[0, 0], [0, 1], [0.5, 1], [0.7, 0.85], [0.7, 0.62], [0.5, 0.48], [0, 0.48]]], L: [[[0, 1], [0, 0], [0.6, 0]]], A: [[[0, 0], [0.35, 1], [0.7, 0]], [[0.15, 0.35], [0.55, 0.35]]], E: [[[0.6, 1], [0, 1], [0, 0], [0.6, 0]], [[0, 0.5], [0.5, 0.5]]] };
+    let x = -9.6;
+    for (const ch of "McCORMICK PLACE") { if (ch === " ") { x += 0.9; continue; } const s = ch === "c" ? 0.85 : 1.25; for (const l of GLYPH[ch.toUpperCase()]) for (let i = 0; i + 1 < l.length; i++) bar("letter", S.P(x + l[i][0] * s, 0.11, cy - 0.6 + l[i][1] * s), S.P(x + l[i + 1][0] * s, 0.11, cy - 0.6 + l[i + 1][1] * s), 0.2); x += (ch === "I" ? 0.35 : ch.toUpperCase() === "M" ? 0.95 : 0.8) * s + 0.42; }
+    bar("panel", S.P(-23, -0.9, cy + 0.6), S.P(23, -0.9, cy + 0.6), 0.8);
+    for (const a of [-15, -9, -3, 3, 9, 15]) bar("frame", S.P(a, -0.9, cy + 0.6), S.P(a, -0.1, cy + 0.2), 0.2);                    // the tube it hangs from
+    for (const a of [-23, 23]) { box("stone", S, a - 1.2, a + 1.2, -2.1, 0.3, 0, 6.6); box("panel", S, a - 0.4, a + 0.4, -1.3, -0.5, 6.6, 17); box("glassPale", S, a - 1.1, a - 0.43, -1.1, -0.7, 9, 18); box("glassPale", S, a + 0.43, a + 1.1, -1.1, -0.7, 9, 18); for (let y = 9; y < 18.1; y += 1.8) bar("frame", S.P(a - 1.2, -0.6, y), S.P(a + 1.2, -0.6, y), 0.12); }
   }
 
   // ---- one mesh per material, shifted to the origin ----
@@ -460,6 +742,7 @@ export function buildMccormickPlace({ THREE, origin, base = true, overTracks = t
     for (let i = 0; i < p.length; i += 3) { p[i] += ox; p[i + 2] += oz; }
     const geo = new THREE.BufferGeometry();
     geo.setAttribute("position", new THREE.Float32BufferAttribute(p, 3));
+    if (M[k].col) geo.setAttribute("color", new THREE.Float32BufferAttribute(M[k].col, 3));
     geo.computeVertexNormals();
     const mesh = new THREE.Mesh(geo, M[k].m);
     mesh.name = `mccormick-place-${k}`;

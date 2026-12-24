@@ -12,6 +12,80 @@
 - Next sources: a newer NAIP (2023 or later) or a working CookOrtho2025 for the stage. For the sign, a photo needs
   Steven's OK (news photos go in `private/`).
 
+### Salt Shed v4 (2026-12-23): rebuilt on the corrected plan
+
+- **Built:** all 12 approved details (`refs/DETAILS-2026-12-23.md`). 26,324 triangles, 32 materials. The check passes at tier M with no
+  flicker and no floating pieces.
+- **Plan:** `refs/osm-outline-over-v4-plan.png` is the model from above with OpenStreetMap's outlines (magenta) over it. By eye they
+  agree to about 1 m. The kept East Shed frame, the conveyor and the pavilion aren't in OpenStreetMap as buildings; NAIP 2023 places them.
+- **Changed from the list:**
+  - The name is 13.4 m long, not about 15 m: worked out from the perspective of the WBEZ photo, with the four posts 4.2 m apart. Its
+    frame bends up about 1.2 m at the middle.
+  - The conveyor pier is 15 m tall, read from the 2026 PD's east elevation (the list had it assumed).
+  - The Girl was redrawn (yellow hair, the umbrella behind her, a white canister) after Chicago YIMBY's photo 9443. The slope's top edge
+    stops 6.5 m short of the south gable, and the monitor's bare bay is 5.8 m long, both estimated from the same photo and NAIP.
+  - v3's made-up murals on the west wall are gone; soft washes of color stand for the real ones.
+- **Assumed:** the stage's clear height (12.5 m), wings and equipment; the bridge's height and slope; the garage's height (6.2 m eaves,
+  8.8 m ridge); the porch's floor, ramp and steps; the exact places of windows and doors; the gallery's details; roof units' heights;
+  plants, tents, tables and crates; the letterforms.
+- **Left out:** the 2026 PD changes that may not be built, vehicles, and the flag on the tall block.
+- **Film:** `saltShedSite` is now one ring round the whole property, from Elston's planted islands to the dock. Every OpenStreetMap building
+  in `city-wide.js` and `city-additions.js` that touches it is dropped by the film's existing hook, so none cuts into the model. Best
+  seen at about t = 241.3.
+- **Private photos:** WBEZ, Chicago YIMBY and GBD Magazine photos were looked at only. The side-by-sides that contain them are in
+  `private/ref-views/`.
+
+### osm-outline-over-v4-plan.png
+- **Source / license:** my own render of the model with OpenStreetMap's outlines, (c) OpenStreetMap contributors, ODbL.
+
+## v4 research (2026-12-23): the shed is 88 m long, and the grounds from the air
+
+Research only; `salt-shed.js` is unchanged. All coordinates are meters from `SALT_SHED_CENTRE`, x east, z south.
+
+**The north-south error in v1-v2.** The ISGS image server widens a box asked for in degrees so that its pixels are square
+in degrees. A raster laid over the box that was asked for is then squeezed north-south by cos(latitude), about 0.745.
+Asked again and placed by the GeoTIFF's own extent, the 2022 LiDAR agrees with OpenStreetMap and with NAIP 2019, 2021, 2023
+and 2025. Heights are unaffected. That the earlier plot was made this way is inferred from the numbers (68.4 / 0.745 = 92 m;
+tan 10.16 degrees x 0.745 = tan 7.6 degrees), not checked in the old script. `lidar-plan-shed-frame.png`,
+`lidar-section-along.png` and `lidar-2022-north-buildings.png` shouldn't be used for north-south positions.
+
+| Part | Model v3 | Measured (NAIP 2023, OSM, LiDAR 2022) |
+|---|---|---|
+| Shed's ends (z) | -33.7 to 33.6 | about -22 to 66.5 |
+| Shed's axis, east of south | 10.16 degrees | about 7.6 degrees |
+| "MORTON SALT" (z) | from the north end, 0.8 to 54.3 m along | about -17 to 46 |
+| The motto; the Girl (z) | as above | about 15 to 48; about 51 to 60 |
+| Stage canopy | s 36, t 15-28 | x 28 to 48, z 37 to 51 (OSM "Stage": 20 x 13.5 m) |
+| Kept East Shed trusses | two, at t 31 and 35.5 | a frame over x 22 to 46, z 53 to 66, up to 12.6 m |
+| Tall block | x -22.4 to 5.4, z -62.5 to -47.8 | west bay x -22.5 to -16.7, z -62 to -42; the rest x -16.7 to 5.4, z -58 to -42 |
+| Fairgrounds | a lawn | concrete paving |
+
+Also from NAIP 2023: ductwork and units on the low roof (x -17 to 5, z -39 to -22), the dark roof deck (x 5 to 27, z -41 to -23),
+the conveyor pier (x 20 to 28, z -28 to -23) and its bridge east to x 48, the ribbed-roof pavilion (about x 46 to 60,
+z -23 to -9, turned about 25 degrees), the garage (x 42 to 63, z -93 to -72, and x 50 to 61, z -72 to -60), the dock edge
+(about x 70 at z -10 to x 61 at z 66).
+
+### naip-2023-07-10-salt-shed.jpg
+- **Source / license:** USDA NAIP, item il_m_4108703_se_16_030_20230710_20240209 (0.3 m), through Microsoft's Planetary Computer; public domain.
+- **What it shows:** the venue as rebuilt, 190 x 210 m centered on `SALT_SHED_CENTRE`, north up, 0.1 m a pixel (resampled).
+- **Taken for the list:** the positions above.
+
+### naip-2025-08-03-salt-shed.jpg
+- **Source / license:** as above, item il_m_4108703_se_16_060_20250803 (0.6 m); public domain. Same frame, 0.15 m a pixel.
+- **What it shows:** the stage in the same place two years later, and a dark enclosure or shade on the east wing's roof.
+
+### private/pd1493-2026-*.jpg and private/pd1493-2021-*.jpg
+- **Source:** City of Chicago, Planned Development 1493, https://gisapps.chicago.gov/gisimages/zoning_pds/PD1493.pdf: pages 12-14
+  (minor change of July 2, 2026: site plan revised June 26, 2026; Packaging Building elevations) and 53-54 (shed elevations, R2 and
+  Lamar Johnson Collaborative, City Council Journal, February 26, 2021). No open license stated.
+- **What they show:** the site plan with the riverwalk, the river trees and the viewing platform; the tall block's brick west bay with
+  almost no openings above a band of paired windows, its other walls marked "existing CMU"; the canopies; the shed's four sides.
+
+### Checked and not used
+- Cook County's `CookOrtho2025`: the certificate check failed, and it was not bypassed.
+- Commons "Postalservicesaltshed.jpg" and "...1.jpg" (September 2023, CC BY-SA 4.0): close-ups of a performer, nothing of the stage's structure.
+- Flickr under open licenses: only untitled event photos by number (November 5, 2025), not opened.
+
 # The Salt Shed: reference images
 
 The images behind `model-library/salt-shed/salt-shed.js`: the Morton Salt Company's West Shed Building, 1357 N Elston Ave (Graham, Anderson,
@@ -237,3 +311,16 @@ Nothing new found, so nothing was added and the model was not changed. Searched:
   all rights reserved, close-ups of performers.
 - Openverse's API now answers 401 (it needs a key), so it couldn't be searched again.
 - Cook County `CookOrtho2025` exportImage: HTTP 500, then a 90 s timeout. Not tried a third time.
+
+## Decisions (Steven, 2026-12-23)
+
+- The next build may use the saved WBEZ, Chicago YIMBY and GBD Magazine photos in `private/` as private reference. Never publish them.
+- Mapillary is allowed for this review round, facts only (the film's `refs/MAPILLARY.md`).
+
+## Approved for the build (Steven, 2026-12-23)
+
+Approved: all 12 details. Leave out the 2026 PD changes that may not be built. The sign goes on the Elston side. If the budget runs short, drop 12, then simplify 11. The full list is `refs/DETAILS-2026-12-23.md`.
+
+## Version 4 approved (Steven, 2026-12-23)
+
+Steven looked at the before-and-after sheet and approved it. Ready for the models gallery update (`model-library/TODO.md` item 23).

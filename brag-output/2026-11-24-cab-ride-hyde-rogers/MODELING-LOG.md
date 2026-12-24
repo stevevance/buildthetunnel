@@ -213,6 +213,25 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-12-15 | Field Museum (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($3.22) | no |
 | 2026-12-15 | Shedd Aquarium (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($3.03) | no; not linted (the droplet's loader looks only in assets/) |
 | 2026-12-15 | Adler Planetarium (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($2.40) | no |
+| 2026-12-23 | Research Target Division update | research only | 37.4 | 69 | 127k ($1.24) | no |
+| 2026-12-23 | Research Salt Shed update | research only | 25.7 | 90 | 129k ($1.19) | no |
+| 2026-12-23 | Research Roosevelt/Clark update | research only | 20.0 | 94 | 158k ($1.52) | no |
+| 2026-12-23 | Research River City update | research only | 21.2 | 104 | 148k ($1.32) | no |
+| 2026-12-23 | Research McCormick Place update | research only | 28.7 | 166 | 163k ($1.44) | no |
+| 2026-12-23 | Research Howard/Clark area update | research only | 39.1 | 185 | 143k ($1.61) | no |
+| 2026-12-23 | Research 875 N Michigan update | research only | 31.8 | 78 | 142k ($1.47) | no |
+| 2026-12-23 | Research 410 N Elizabeth update | research only | 31.8 | 65 | 121k ($1.06) | no |
+| 2026-12-23 | Research 1901 Project update | research only | 42.3 | 67 | 134k ($1.40) | no |
+| 2026-12-23 | Rebuild RLE flyover film | ? | 23.5 | 527 | 348k ($5.12) | no |
+| 2026-12-23 | Build Target Division update | 20 min / 200k | 43.6 | 163 | 247k ($3.72) | no |
+| 2026-12-23 | Build Salt Shed update | 20 min / 200k | 45.8 | 108 | 226k ($2.87) | no |
+| 2026-12-23 | Build Roosevelt/Clark update | 20 min / 200k | 30.6 | 129 | 255k ($3.49) | no |
+| 2026-12-23 | Build River City update | 20 min / 200k | 49.0 | 141 | 247k ($3.54) | no |
+| 2026-12-23 | Build McCormick Place update | 20 min / 200k | 29.2 | 181 | 291k ($4.00) | no |
+| 2026-12-23 | Build Howard/Clark update | 20 min / 200k | 22.6 | 226 | 234k ($2.97) | no |
+| 2026-12-23 | Build 875 N Michigan update | 20 min / 200k | 42.1 | 192 | 212k ($3.06) | no |
+| 2026-12-23 | Build 410 N Elizabeth update | 20 min / 200k | 33.2 | 146 | 238k ($3.02) | no |
+| 2026-12-23 | Build 1901 Project update | 30 min / 300k | 32.9 | 182 | 267k ($3.86) | no |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.

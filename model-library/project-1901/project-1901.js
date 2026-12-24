@@ -1,31 +1,27 @@
 // The 1901 Project: the United Center (1901 W Madison St, Near West Side) and the first two buildings of the mixed-use
 // development planned on its parking lots, for the cab-ride film (brag-output/2026-11-24-cab-ride-hyde-rogers), as a
 // shareable module like obama-center.js and salt-shed.js. The site is about 2.9 km west of the tunnel under Clinton St
-// and 3 km south-west of the Chicago/Halsted stop, so the film sees it from above (the aerial shot over Chicago/Halsted
-// and its 360 view), not from the cab.
+// and 3 km south-west of the Chicago/Halsted stop, so the film sees it from above, far off: in the ride at about
+// 138-140 s (the river shot), and in the 360 view over Chicago/Halsted; not from the cab.
 //
 // Drawn (Steven, 2026-11-28: "the only objects that need to be rendered now"):
 //   1. the United Center as it stands (HOK Sport, 1994; the east atrium and office building, 2017);
 //   2. the Music Hall at the south-west corner (Damen Ave, Monroe St to Adams St), as designed;
 //   3. the West Garage, west of the arena (Damen Ave, Madison St to Monroe St), as designed;
-//   4. the ground between them (Steven, 2026-11-28: "draw the sidewalks and walkways between buildings"; 2026-12-13:
-//      light concrete, paving only the walks and plazas, landscaping): light concrete sidewalks on Damen Ave, Madison
-//      St, Adams St and Wood St (#e6e3dc) and plazas (#dedad2): the walk between the garage and the arena, the walk in
-//      front of the garage's shops and the plaza between the garage and the Music Hall, the Monroe St corridor along
-//      the arena's south side, the atrium's forecourts, the walk east of the Music Hall, the West Park's walks. The rest
-//      of the old lots is left undrawn, so the map's own ground shows.
-//   5. the landscaping (2026-12-13): lawns with soft mowing stripes and planting beds in the West Park and the park
-//      between the garage and the Music Hall, with clusters of shade trees; street trees in grates every 9 m along all
-//      four streets; trees in grates in front of the garage's shops and down the Monroe St corridor; the grove east of
-//      the Music Hall on three beds; on the Music Hall's terrace (pale pavers, #e2ded5), rows of low planters along the
-//      guard and seven small multi-stem trees in planters. Three crown looks (round, upright, multi-stem; at most 72
-//      triangles a crown), as instances, each turned, sized and tinted from a seed; `trees: false` leaves them out.
+//   4. the ground between them: light concrete sidewalks (#e6e3dc) and plazas (#dedad2) only where the plans show paving,
+//      a warmer paving on the winding walk and the courts, and the parks of the September 2026 landscape roof plan: the
+//      West Park, the garage's park, the garden rooms north of the Music Hall, the event lawn, its paved circle and the
+//      grove east of it, and the leaf-shaped beds between the garage and the arena;
+//   5. street trees in grates every 9 m along all four streets, trees in the parks, and the Music Hall's terrace planters.
+//      Three crown looks (round, upright, multi-stem), as instances, each turned, sized and tinted from a seed;
+//      trees: false leaves them out.
+// Updated 2026-12-23 (Steven approved the 12 details in refs/DETAILS-2026-12-23.md): the arena's round roof with its real
+// lettering and the airline's globe, the Music Hall's scalloped upper walls and fan stair, the garage moved to the City's
+// September 2026 plan, planted roofs, the parks, entrances with depth, rooftop units, the garage's facade.
 // Not drawn: the rest of Phase 1 (the South Garage and its 233-room hotel, "Southeast Building (NIC)" on the September
 // 2026 site plan), every later phase, and any person, car or parking lot.
 //
-// A baked version (2026-12-13): model-library/project-1901/refs/bake.py bakes Cycles lighting (sky and sun from SUN, soft shadows, AO,
-// bevels, concrete noise, grime) into unlit textures, as model-library/project-1901/parts/project-1901-baked.glb, in the same local
-// axes and origin as this module built with { origin: PROJECT_1901_CENTRE }.
+// The baked version (parts/project-1901-baked.glb, 2026-12-13, by refs/bake.py) is of the model BEFORE this update.
 //
 // The project: United Center Joint Venture (the Reinsdorf and Wirtz families); master plan and Phase 1 architect RIOS,
 // landscape Field Operations; attorney DLA Piper. $7 billion over 55 acres of the arena's own lots. Stadium
@@ -55,7 +51,7 @@
 //     roof 52'-5", top of roof 78'-6"; a brick-clad precast base with aluminum storefronts, Harvard brick infill and a
 //     perforated metal screen; metal panel and embossed metal panel cladding above, all dark bronze-brown; a planted
 //     terrace ("elevated park & plaza") on the base's roof along the north and west, reached by the "landscape feature
-//     stair" at the north-west. The volumes' extents are scaled off the elevations (2.65 px/ft at 140 dpi): the
+//     stair" at the north-west. The volumes' set-backs are scaled off the elevations (2.65 px/ft at 140 dpi): the
 //     39 ft tier 19 to 122 m from the west end and 31 to 114 m from the north end; the hall 31.5 to 105.5 m and 37 to
 //     108 m; the east block (66 ft) 105.5 to 122.5 m.
 //     Refined 2026-12-03 to the four elevations (the east one, page 32, added) and BrickVisual's two exterior
@@ -70,51 +66,40 @@
 //     the front's top arches about 1 m and its wings sweep down to about 15.5 m at the ends (the April elevations
 //     show plain steps there: the renderings, later, are followed); a perforated black guard round the terrace; the
 //     cladding a patchwork of bronze panels, perforated and embossed.
-//   - The West Garage: the September 2026 site plan and landscape roof plan (parking on the roof), 88 x 103 m; RIOS's
+//     Reshaped 2026-12-23: the scalloped outline (99 x 82 m) traced from the September 2026 landscape roof plan. The April
+//     elevations agree with it: a tier 84 m north to south, 18-19 m in from the base's west wall. The heights are the
+//     elevations'. The plan dimensions only the outline; how the hall (72 m) and the lobby block step in from it follows
+//     the elevations' silhouettes, their curves assumed to follow the tier's. The plan stands about 5 m west of the
+//     base's outline on OpenStreetMap, which the base keeps: the upper parts and the stair are moved with it.
+//   - The West Garage: the September 2026 landscape roof plan, fitted to OpenStreetMap's arena and office building (rms
+//     0.8 m): 90.6 x 104.2 m, turned 1.5 degrees, 13.6 m from the arena at the nearest (Steven, 2026-12-23: the City's
+//     plan, not OpenStreetMap's construction outline, whose east wall is 2-3 m further east); RIOS's
 //     sections and renderings (rev. 04.21.2026): level P2 18'-10", roof 29', building height low 42', high 47' (the
 //     dark green stair and lift core on the south side); retail storefronts under a deep dark-brick band, an open
 //     parking level behind slim posts, a dark fascia; "PARKING" signs on Madison St and facing the arena.
-//   - Footprints and positions: the two City plans, registered on the PD's property lines (Damen Ave, Wood St,
-//     Madison St, Adams St: OpenStreetMap's centre lines less half the right of way), 0.424 m a pixel at 110 dpi and
-//     0.327 at 140 dpi. OpenStreetMap's own outlines of the two buildings under construction (November 2026, through
-//     the Chicago Cityscape CLI) agree with them to 1-2 m: the Music Hall is OSM's outline (relation 21789622, way
-//     1571540734); the garage's OSM outline (way 1571540732) matches on three sides but stops 21 m short of Madison
-//     St, where both City plans carry the building to a 10 ft setback, so the plans are followed.
+//   - The Music Hall's base: OpenStreetMap's outline (relation 21789622, way 1571540734), but for the fan stair's notch.
 //   - The United Center: the footprint, the atrium and the office building are OpenStreetMap's (ways 205221993,
 //     750458683, 750458682). Heights from Cook County's 2022 LiDAR (ISGS IL_Cook_DSM_2022 / DTM_2022, a 10 m grid;
-//     ground 181.0 m NAVD88): the roof's crown 42.3 m, arching north-south (42.3 - 0.00255 dz^2) and falling to the east
-//     and west ends beyond a middle part 60 m wide that stands about 1.6 m proud; the eaves 31-33 m; the four corner
-//     blocks 23.9 m; the atrium 21.5 m; the office building 25.9 m, its penthouse 31.3 m. The octagon the high roof
-//     covers (30 m chamfers) is from the same grid. The look is from Wikimedia Commons photographs (model-library/project-1901/refs/
-//     SOURCES.md): warm grey precast, tall dark window strips in threes between white pipes, small square windows
-//     over them, a pale canopy band over a dark stone base, "UNITED CENTER" in blue under the eave, a white roof.
-//   - The ground: the September 2026 landscape roof plan (1" = 150'; 0.327 m a pixel at 140 dpi) for what is paved,
-//     planted or lawn between the three buildings and where the walks run; the film's own curbs (assets/city-wide.js,
-//     from OpenStreetMap) for the sidewalks' outer edges; OpenStreetMap's lawns east and south of the office building
-//     (drawn by the film itself) for the path between them and the notch in the south forecourt. The plan shows about
-//     21 m between the garage and the arena where the model has 9 to 13 m (the garage placed from Damen Ave as on the
-//     plan, the arena as OpenStreetMap has it): not settled.
-//   Assumed: the Music Hall's north-south extents where no elevation dimensions them (the east block), which roofs are
-//   planted, the stair as ten plain steps with a stepped bed beside it; the roofs' light grey membrane (no source shows
-//   them; the colour Steven's); the rooftop equipment screens' places and sizes; the wings' flare (shape and 15.5 m ends, from the
-//   renderings' perspective); the letters' and the marquee's sizes; the panels' sizes and tones; the guard's height
-//   (1.1 m); the soffit's depth (3 m); the canopy over the entry recess (4.4 m to the terrace); the
-//   garage's bay width (8.8 m), its cores' plan sizes and the roof's stall lines; the United Center's window bays
-//   (20 m apart), its doors, and the signs' sizes; no trees, people or cars. The film's ground is flat. On the ground:
-//   the sidewalks' widths (they reach to the film's curbs, and its streets are narrower than the real ones); every
-//   planter's and lawn's size and place (the plan's are free-form: these are plain rectangles in the same parts of
-//   the site); the grove east of the Music Hall as three beds.
-//   ASSUMED (2026-12-13, the landscaping, invented where the plans show none): the West Park as three lawns between a
-//   walk along the hall and two cross walks; the park between the garage and the Music Hall as one lawn, the plaza east
-//   of it paved; the beds' places and sizes; every tree's species look, place, size and tint (clusters on a jittered
-//   7 m grid; the corridor's row 9 m apart, 27 m off the arena's south wall; the shops' row 9.5 m apart); the street
-//   trees' spacing (9 m) and their places 1.3-1.6 m in from the film's curbs, in 1.5 m grates; the terrace's planters
-//   (4 x 1.1 m, 0.55 m tall, 0.9 m in from the guard) and its seven trees' places; the paving's joints (2 m plazas,
-//   1.5 m sidewalks, 0.6 x 1.2 m terrace pavers).
+//     ground 181.0 m NAVD88): the roof's crown 42.5 m, arching north-south; eaves 31.6 m; the four
+//     corner blocks 23.9 m; the atrium 21.6 m; the office building 25.9 m, its equipment enclosure 31.5 m. The roof's
+//     plan is off Cook County's 2025 orthophoto (refs/cook2025-arena.jpg): 160 x 122 m, the middle strip 57.8 m wide, the
+//     east-west band 22 m, the words 71 m long, the globe's square 23.5 m; so are the planted roofs, the roof units, the
+//     enclosure's outline and the south plaza's planters. The fronts are from Wikimedia Commons photographs (2006, 2015);
+//     the atrium's and the office building's dark metal and blue glass, and the arena's plain corners, from Mapillary
+//     (July 20, 2023, looked at only).
+//   - The ground: the September 2026 landscape roof plan, traced (pl() below), for the parks, beds, courts and walks; the
+//     film's own curbs (assets/city-wide.js, from OpenStreetMap) for the sidewalks' outer edges.
+//   Assumed: the hall's and the lobby block's curves in plan, and the front's peak (shape from the renderings); which of
+//   the Music Hall's roofs are planted; the roof membranes' color; the equipment screens' places and sizes; the stair's 16
+//   steps, its pale concrete and its planters; the letters' and the marquee's sizes; the panels' sizes and tones; the
+//   guard's height; the garage's bays (about 9 m), its shopfronts' set-back (0.9 m) and the depth of its open level (3 m);
+//   the arena's window bays (20 m apart), its canopies' projection (1.5 to 3.9 m), its doors' number, the piers between
+//   them, the light grime; the cooling units' height (2.8 m); the planting on the brown roofs; the roof units' heights.
+//   On the ground: the plan has no legend, so what is lawn, bed or paving is read off its drawing; every tree's kind,
+//   size and exact place; the paving's joints and tints; the benches; the boulders' shapes; the street trees' spacing.
 //   Reference images: model-library/project-1901/project-1901.md
-//   Size: 19,303 triangles (the trees' instances counted each), 39 materials (one mesh per material, the trees six
-//   instanced meshes on two; canvas textures of 1024 px at most). Before the landscaping (2026-12-13): 2,483 and 35;
-//   before the Music Hall's refinement (2026-12-03): 2,136 and 27.
+//   Size: 25,762 triangles (the trees' 412 instances counted each), 36 materials (one mesh per material, all signs on one
+//   canvas, the trees six instanced meshes on two; canvas textures of 1024 px at most). Before this update: 19,303 and 39.
 //
 //   import * as THREE from "three";
 //   import { buildProject1901, project1901Site } from "./project-1901.js";
@@ -170,19 +155,31 @@ const UC_ATRIUM = [[-87.672895, 41.880445], [-87.673246, 41.880443], [-87.673247
 const UC_OFFICE = [[-87.672615, 41.880636], [-87.672583, 41.880635], [-87.672516, 41.88037], [-87.672875, 41.880364], [-87.672895, 41.880445],
   [-87.672974, 41.880747], [-87.672939, 41.881082], [-87.672926, 41.881177], [-87.672576, 41.88123], [-87.672608, 41.880707]];
 
+/*
+ * The September 2026 landscape roof plan's own frame (it stands 1.5 degrees off the compass): pl(u, v) turns a point of
+ * the registered plan, in its 0.33 m pixels, into film metres [x, z]. (52, 49) is the garage's north-west corner; the
+ * fit is to OpenStreetMap's arena and office building (rms 0.8 m). See project-1901.md, 2026-12-23.
+ */
+const pl = (u, v) => { const a = (u - 52) / 3.03, b = (v - 49) / 3.02; return [-4674.3 + 0.99952 * a + 0.0278 * b, -1909.7 - 0.0309 * a + 0.99961 * b]; };
+// The Music Hall on that plan stands 5 m west of its outline on OpenStreetMap, which the base keeps: its upper parts are moved with it
+const mh = (u, v) => pl(u + 16, v - 3);
+const STAIR = { u: 220, v: 564, r0: 64, r1: 97, a0: -90, a1: -27 };  // the fan stair (plan pixels and degrees): its centre, top and foot
+const stairAt = (r, deg) => pl(STAIR.u + r * Math.cos(deg * Math.PI / 180), STAIR.v + r * Math.sin(deg * Math.PI / 180));
+// the West Garage's corners on the plan (90.6 x 104.2 m), grown by m metres; wg(a, b) is a point a metres east and b south of the first
+const wg = (a, b) => [-4674.3 + 0.99952 * a + 0.0278 * b, -1909.7 - 0.0309 * a + 0.99961 * b], WGA = 90.6, WGB = 104.2;
+const wgRect = (a0, a1, b0, b1) => [wg(a0, b0), wg(a1, b0), wg(a1, b1), wg(a0, b1)];
 // The Music Hall's base (OpenStreetMap's outline, film metres, clockwise from the north-west corner, each point with
 // the finish of the wall that starts there; see the Music Hall below) and the West Garage's rectangle [x0, x1, z0, z1]
-const MH_BASE = [[-4632.6, -1774.7, "f"], [-4614.8, -1775.0, "b"], [-4614.6, -1766.8, "b"], [-4609.0, -1767.0, "b"], [-4604.3, -1764.7, "b"],
-  [-4601.8, -1760.8, "b"], [-4601.7, -1755.9, "f"], [-4582.5, -1756.4, "r"], [-4538.5, -1757.4, "f"], [-4499.5, -1758.3, "f"], [-4498.7, -1722.9, "b"],
+const MH_BASE = [[-4632.6, -1774.7, "f"], [...stairAt(101, STAIR.a0), "b"], ...Array.from({ length: 8 }, (_, i) => [...stairAt(STAIR.r0, STAIR.a0 + (STAIR.a1 - STAIR.a0) * i / 7), "b"]),
+  [...stairAt(STAIR.r1, STAIR.a1), "f"], [-4572.5, -1756.7, "r"], [-4538.5, -1757.4, "f"], [-4499.5, -1758.3, "f"], [-4498.7, -1722.9, "b"],
   [-4507.8, -1722.7, "e"], [-4507.2, -1697.0, "b"], [-4498.4, -1697.3, "f"], [-4497.6, -1659.3, "f"], [-4527.9, -1658.6, "r"], [-4576.4, -1657.6, "f"],
   [-4603.4, -1657.0, "d"], [-4613.4, -1656.8, "f"], [-4622.9, -1656.6, "d"], [-4629.9, -1656.4, "f"], [-4630.6, -1678.1, "b"], [-4631.6, -1726.4, "f"]];
-const WG_RECT = [-4666, -4578, -1916, -1813];
 
 // [west, south, east, north], curb to curb: Damen Ave's and Wood St's curbs, Madison St's and Adams St's (film metres
 // -4684 to -4286 and -1930 to -1645)
 export const PROJECT_1901_BBOX = (() => {
   const KX = 111320 * Math.cos(FILM_ORIGIN[1] * Math.PI / 180), r = (v) => Math.round(v * 1e6) / 1e6;
-  return [r(FILM_ORIGIN[0] - 4684 / KX), r(FILM_ORIGIN[1] + 1645 / 111070), r(FILM_ORIGIN[0] - 4286 / KX), r(FILM_ORIGIN[1] + 1930 / 111070)];
+  return [r(FILM_ORIGIN[0] - 4687 / KX), r(FILM_ORIGIN[1] + 1642 / 111070), r(FILM_ORIGIN[0] - 4283 / KX), r(FILM_ORIGIN[1] + 1933 / 111070)];
 })();
 
 // Every building the model draws (the United Center, its atrium and office building, the Music Hall's base, the West
@@ -190,14 +187,13 @@ export const PROJECT_1901_BBOX = (() => {
 // same form as lakeShore400BuildingFootprints(). x east, z south. (The Music Hall's upper volumes stand inside its base.)
 export function project1901BuildingFootprints(origin = FILM_ORIGIN) {
   const [ox, oz] = shift(origin), F = localiser(FILM_ORIGIN);
-  const [x0, x1, z0, z1] = WG_RECT;
   const rings = [...[UC_OUTLINE, UC_ATRIUM, UC_OFFICE].map((r) => r.map(([lon, lat]) => F(lon, lat))), MH_BASE.map(([x, z]) => [x, z]),
-    [[x0, z0], [x1, z0], [x1, z1], [x0, z1]]];
+    wgRect(0, WGA, 0, WGB)];
   return rings.map((r) => [...r, r[0]].flatMap(([x, z]) => [x + ox, z + oz]));
 }
 
 // Heights, metres above the street
-const UC = { corner: 23.9, crown: 42.3, parapet: 0.8, atrium: 21.5, office: 25.9, penthouse: 30.6 };
+const UC = { corner: 23.9, crown: 42.5, parapet: 0.8, eaves: 31.6, atrium: 21.6, office: 25.9, penthouse: 31.5 };
 const MH = { base: 5.8, tier: 11.9, east: 20.1, hall: 23.9 };       // 19 ft, 39 ft, 66 ft, 78 ft 6 in
 const WG = { shop: 4.4, band: 6.3, deck: 8.85, top: 9.75, coreLow: 12.8, coreHigh: 14.3 };   // P2 slab ~18'-10", roof 29', parapet 32', cores 42' and 47'
 
@@ -221,12 +217,14 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
     c.fillStyle = "rgba(90,84,74,0.32)";
     for (let y = 9.5; y < 34; y += 1.6) c.fillRect(0, y, 20, 0.07);
     for (let x = 0; x < 20; x += 5) c.fillRect(x, 9.5, 0.06, 24.5);
-    c.fillStyle = "#63666a"; c.fillRect(0, 0, 20, 7.6);             // the dark stone base
-    if (win) {                                                      // the doors' glass
-      c.fillStyle = "#31404c"; c.fillRect(1.2, 0.3, 17.6, 3.6);
-      c.fillStyle = "#c9ced2"; for (let x = 1.2; x <= 18.81; x += 1.6) c.fillRect(x - 0.05, 0.3, 0.1, 3.6);
-      c.fillRect(1.2, 2.6, 17.6, 0.1);
+    c.fillStyle = "#5d5f61"; c.fillRect(0, 0, 20, 7.6);             // the dark stone base, its joints, light grime at the foot (assumed)
+    c.fillStyle = "rgba(25,25,28,0.35)"; for (let y = 1.2; y < 7.6; y += 1.2) c.fillRect(0, y, 20, 0.05); for (let x = 0; x < 20; x += 2) c.fillRect(x, 0, 0.05, 7.6);
+    c.fillStyle = "rgba(30,28,25,0.22)"; c.fillRect(0, 0, 20, 0.5); c.fillStyle = "rgba(60,52,42,0.055)"; for (let k = 0; k < 14; k++) c.fillRect(20 * hash(k * 3.3), 24 + 6 * hash(k), 0.25 + 0.5 * hash(k * 7), 4 + 4 * hash(k * 5));
+    if (win) for (const [x0, x1] of [[1.2, 8.4], [11.6, 18.8]]) {   // two banks of doors, a window band over them
+      c.fillStyle = "#26323c"; c.fillRect(x0, 0.05, x1 - x0, 4.1); c.fillStyle = "#33434f"; c.fillRect(x0 + 0.6, 5.2, x1 - x0 - 1.2, 1.3);
+      c.fillStyle = "#cfd4d8"; for (let x = x0; x <= x1 + 0.01; x += 0.9) c.fillRect(x - 0.06, 0, 0.12, 4.15); c.fillRect(x0, 2.55, x1 - x0, 0.14); c.fillRect(x0, 4.05, x1 - x0, 0.14);
     }
+    if (!win) { c.fillStyle = "#8b857a"; c.fillRect(0, 7.6, 20, 0.35); return; }   // (the corners have no canopy: Mapillary, 2023)
     c.fillStyle = "#d8dadb"; c.fillRect(0, 7.6, 20, 1.9);           // the canopy band
     c.fillStyle = "#9fa3a6"; c.fillRect(0, 7.6, 20, 0.25);
     if (!win) return;
@@ -244,24 +242,51 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
   // Each facade or roof: one tile covers w x h metres, painted in metres with y up. fit: a whole number of tiles along
   // each wall; full: the tile's height is the wall's.
   const TILES = {
-    ucwall: { w: 20, h: 34, px: [320, 544], paint: (c) => ucWall(c, true) },
+    ucwall: { w: 20, h: 34, px: [600, 1020], paint: (c) => ucWall(c, true) },
     ucplain: { w: 20, h: 34, px: [320, 544], paint: (c) => ucWall(c, false) },
     ucflat: { w: 8, h: 8, paint: (c) => { c.fillStyle = "#9c9d9b"; c.fillRect(0, 0, 8, 8); c.fillStyle = "#909290"; c.fillRect(0, 0, 8, 0.1); c.fillRect(0, 0, 0.1, 8); } },
-    ucroof: { w: 164, h: 124, px: [512, 384], paint: (c) => {       // the white roof: seams, the raised middle part, the ridge strip
-      c.fillStyle = "#e6e5de"; c.fillRect(0, 0, 164, 124);
-      c.fillStyle = "rgba(255,255,255,0.4)"; c.fillRect(51, 0, 62, 124);
-      c.fillStyle = "rgba(120,122,118,0.26)"; for (let x = 4; x < 164; x += 6.5) c.fillRect(x, 0, 0.35, 124);
-      c.fillStyle = "rgba(110,112,108,0.5)"; c.fillRect(50.6, 0, 0.8, 124); c.fillRect(112.6, 0, 0.8, 124);
-      c.fillStyle = "#d2d3cd"; c.fillRect(0, 59, 164, 6);
+    ucroof: { w: 164, h: 124, px: [1024, 768], paint: (c) => {      // the white membrane either side of the lettered strip: raised seams, light dirt
+      c.fillStyle = "#e4e3dc"; c.fillRect(0, 0, 164, 124);
+      for (let k = 0; k < 60; k++) { c.fillStyle = "rgba(120,112,96," + (0.02 + 0.03 * hash(k * 1.7)).toFixed(3) + ")"; c.fillRect(164 * hash(k * 0.37), 124 * hash(k * 0.71), 2 + 9 * hash(k * 2.9), 1 + 5 * hash(k * 4.3)); }
+      c.fillStyle = "rgba(120,120,114,0.28)"; for (let y = 1; y < 124; y += 6.1) c.fillRect(0, y, 164, 0.28);
+      c.fillStyle = "rgba(255,255,255,0.35)"; c.fillRect(0, 51, 164, 22);
+      c.fillStyle = "rgba(92,90,84,0.55)"; c.fillRect(0, 50.7, 164, 0.5); c.fillRect(0, 72.8, 164, 0.5);
     } },
-    glass: { w: 6, h: 4.3, paint: (c) => {                          // the atrium's curtain wall
-      const g = c.createLinearGradient(0, 0, 0, 4.3); g.addColorStop(0, "#4f7189"); g.addColorStop(1, "#86a8bd");
-      c.fillStyle = g; c.fillRect(0, 0, 6, 4.3);
-      c.fillStyle = "#cfd8de"; for (let x = 0; x < 6; x += 1.5) c.fillRect(x, 0, 0.07, 4.3); c.fillRect(0, 0, 6, 0.14);
+    /*
+     * The roof's raised middle strip, x across it and y from north to south, with the roof's real lettering as the 2025
+     * orthophoto shows it: "UNITED" and "CENTER" read southward with their tops to the east, the airline's globe after them.
+     */
+    ucstrip: { w: 57.8, h: 122, px: [485, 1024], paint: (c) => {
+      c.fillStyle = "#eeede7"; c.fillRect(0, 0, 57.8, 122);
+      c.fillStyle = "rgba(120,120,114,0.2)"; for (let y = 1; y < 122; y += 6.1) c.fillRect(0, y, 57.8, 0.25);
+      for (let k = 0; k < 26; k++) { c.fillStyle = "rgba(120,112,96," + (0.02 + 0.03 * hash(k * 2.7)).toFixed(3) + ")"; c.fillRect(57 * hash(k * 0.57), 120 * hash(k * 0.91), 1 + 5 * hash(k * 2.1), 2 + 7 * hash(k * 3.3)); }
+      const word = (t, x) => {                                      // letters 10.6 m high over 71 m, from 11 m south of the roof's north edge
+        c.save(); c.transform(0, 1, -1, 0, 28.9 + x, 11); c.font = '700 14.6px "Helvetica Neue", Helvetica, Arial, sans-serif'; c.textBaseline = "alphabetic"; c.textAlign = "left";
+        const ws = [...t].map((l) => c.measureText(l).width * 1.02), gap = (71 - ws.reduce((a, b) => a + b, 0)) / 5; let s = 0;
+        [...t].forEach((l, i) => { c.save(); c.translate(s, 0); c.scale(1.02, 1); c.fillStyle = "#223f98"; c.fillText(l, 0, 0); c.restore(); s += ws[i] + gap; });
+        c.restore();
+      };
+      word("UNITED", 3.8); word("CENTER", -11.2);
+      c.save(); c.beginPath(); c.rect(28.9 - 8.6, 88.6, 23.6, 23.4); c.clip();
+      c.fillStyle = "#3563b0"; c.fillRect(0, 80, 57.8, 42);
+      c.translate(28.9 - 6, 94); c.rotate(-0.5); c.strokeStyle = "#f4f5f4"; c.lineWidth = 0.6;
+      c.beginPath(); c.arc(0, 0, 17, 0, 7); c.stroke();
+      for (const f of [0.18, 0.42, 0.64, 0.84]) { c.beginPath(); c.ellipse(0, 0, 17 * f, 17, 0, 0, 7); c.stroke(); }
+      for (const f of [-0.6, -0.36, -0.12, 0.12, 0.36, 0.6, 0.82]) { const r = 17 * Math.sqrt(1 - f * f); c.beginPath(); c.ellipse(0, 17 * f, r, r * 0.22, 0, 0, Math.PI); c.stroke(); }
+      c.restore();
     } },
-    office: { w: 6, h: 4.3, paint: (c) => {                         // the office building: precast with ribbon windows
-      c.fillStyle = "#c2b8a6"; c.fillRect(0, 0, 6, 4.3); c.fillStyle = "#3d5263"; c.fillRect(0, 1.2, 6, 2.1);
-      c.fillStyle = "#aeb6bb"; for (let x = 0; x < 6; x += 1.5) c.fillRect(x, 1.2, 0.07, 2.1);
+    // the low brown planting on the atrium's and the office building's roofs (the planting itself assumed)
+    ucplant: { w: 9, h: 9, paint: (c) => {
+      c.fillStyle = "#6a5746"; c.fillRect(0, 0, 9, 9);
+      for (let i = 0; i < 130; i++) { c.fillStyle = ["rgba(92,76,58,0.7)", "rgba(122,102,78,0.6)", "rgba(98,98,62,0.5)", "rgba(80,64,52,0.7)"][Math.floor(hash(i * 0.83) * 4)]; c.beginPath(); c.arc(9 * hash(i * 0.29), 9 * hash(i * 0.47), 0.15 + 0.4 * hash(i * 0.71), 0, 7); c.fill(); }
+    } },
+    metal: { w: 2, h: 2, px: [64, 64], paint: (c) => { c.fillStyle = "#dcdedf"; c.fillRect(0, 0, 2, 2); c.fillStyle = "rgba(110,114,118,0.3)"; c.fillRect(0, 0, 2, 0.05); } },   // the arena's canopies and pipes, posts, rails
+    // the 2017 atrium and office building (Mapillary, 2023): blue curtain wall framed in dark grey metal, over a glazed ground floor
+    glass: { w: 6, h: 25.9, px: [240, 1020], fit: true, full: true, paint: (c) => {
+      const g = c.createLinearGradient(0, 7, 0, 24); g.addColorStop(0, "#3d6c98"); g.addColorStop(1, "#6d9cc6");
+      c.fillStyle = "#454a51"; c.fillRect(0, 0, 6, 25.9); c.fillStyle = "#2c3a46"; c.fillRect(0, 0.2, 6, 5.2); c.fillStyle = g; c.fillRect(0, 7.5, 6, 16.4);
+      c.fillStyle = "rgba(40,58,78,0.75)"; for (let y = 7.5; y < 24; y += 4.1) c.fillRect(0, y, 6, 0.16); for (let x = 0; x < 6; x += 1.5) { c.fillRect(x, 7.5, 0.07, 16.4); c.fillRect(x, 0, 0.09, 5.4); }
+      c.fillStyle = "rgba(235,242,248,0.10)"; for (let k = 0; k < 9; k++) c.fillRect(1.5 * Math.floor(4 * hash(k * 1.9)), 7.5 + 4.1 * Math.floor(4 * hash(k * 3.7)), 1.5, 4.1);
     } },
     // the Music Hall
     mhframe: { w: 10, h: 5.8, fit: true, full: true, paint: (c) => {   // a brick-clad precast frame round a storefront
@@ -359,9 +384,8 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
       c.fillStyle = "#2b2624"; c.fillRect(2.4, 0, 4.0, 3.3); c.fillStyle = "rgba(0,0,0,0.3)"; for (let y = 0.3; y < 3.3; y += 0.3) c.fillRect(2.4, y, 4.0, 0.04);
     } },
     gband: { w: 4, h: 1.9, full: true, paint: (c) => { c.fillStyle = "#6a564b"; c.fillRect(0, 0, 4, 1.9); courses(c, 4, 1.9, 0.27, "rgba(20,12,8,0.3)"); } },
-    gopen: { w: 8.8, h: 2.3, fit: true, full: true, paint: (c) => {  // the open parking level: a pale post each bay, a cable rail
-      c.fillStyle = "#2c2927"; c.fillRect(0, 0, 8.8, 2.3); c.fillStyle = "#b9b4ab"; c.fillRect(0, 0, 0.32, 2.3);
-      c.fillStyle = "rgba(190,185,175,0.6)"; for (const y of [0.45, 0.75, 1.05]) c.fillRect(0, y, 8.8, 0.035);
+    gopen: { w: 8.8, h: 2.3, fit: true, full: true, paint: (c) => {  // the open parking level's dim inside, a lamp each bay
+      c.fillStyle = "#34302d"; c.fillRect(0, 0, 8.8, 2.3); c.fillStyle = "#221f1d"; c.fillRect(0, 1.7, 8.8, 0.6); c.fillStyle = "rgba(255,232,190,0.75)"; c.fillRect(3.6, 1.95, 1.6, 0.09);
     } },
     gfascia: { w: 4, h: 1.2, full: true, paint: (c) => { c.fillStyle = "#54463e"; c.fillRect(0, 0, 4, 1.2); c.fillStyle = "#66574e"; c.fillRect(0, 1.08, 4, 0.12); } },
     gcore: { w: 3, h: 3, paint: (c) => { c.fillStyle = "#2f4a3d"; c.fillRect(0, 0, 3, 3); c.fillStyle = "rgba(0,0,0,0.3)"; for (let x = 0; x < 3; x += 0.75) c.fillRect(x, 0, 0.04, 3); } },
@@ -441,73 +465,161 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
     pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / step)); for (let k = 0; k < n; k++) out.push([p[0] + (q[0] - p[0]) * k / n, p[1] + (q[1] - p[1]) * k / n]); });
     return out;
   };
-  // a sign: `text` on a panel from A to B (left to right as it is read), y0 to y1
-  const sign = (name, text, A, B, y0, y1, bg, fg, shade, spacing = 0) => {
-    const L = Math.hypot(B[0] - A[0], B[1] - A[1]), cv = document.createElement("canvas");
-    cv.height = 128; cv.width = Math.min(1024, Math.round(128 * L / (y1 - y0)));
-    const c = cv.getContext("2d");
-    c.fillStyle = bg; c.fillRect(0, 0, cv.width, 128);
-    c.fillStyle = fg; c.font = '700 92px "Helvetica Neue", Helvetica, Arial, sans-serif'; c.textBaseline = "middle"; c.textAlign = "center";
-    if (spacing && "letterSpacing" in c) c.letterSpacing = spacing + "px";
-    const tw = c.measureText(text).width, s = Math.min(1, cv.width * 0.94 / tw);
-    c.translate(cv.width / 2, 68); c.scale(s, 1); c.fillText(text, 0, 0);
-    const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
-    const g = new THREE.BufferGeometry();
-    g.setAttribute("position", new THREE.Float32BufferAttribute([A[0], y0, A[1], B[0], y0, B[1], B[0], y1, B[1], A[0], y0, A[1], B[0], y1, B[1], A[0], y1, A[1]], 3));
-    g.setAttribute("uv", new THREE.Float32BufferAttribute([0, 0, 1, 0, 1, 1, 0, 0, 1, 1, 0, 1], 2));
-    const m = new THREE.Mesh(g, new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color(shade, shade, shade), side: THREE.DoubleSide }));
-    m.name = name; group.add(m);
+  /*
+   * A sign: text on a panel from A to B (left to right as it is read), y0 to y1, its edges running back into the wall
+   * behind it. All signs share one canvas, a row each, and one mesh.
+   */
+  const SIGNS = [];
+  const sign = (text, A, B, y0, y1, bg, fg, shade, spacing = 0) => {
+    const id = [text, bg, spacing].join("|"), L = Math.hypot(B[0] - A[0], B[1] - A[1]);
+    let row = SIGNS.findIndex((s) => s.id === id);
+    if (row < 0) row = SIGNS.push({ id, text, bg, fg, spacing, w: Math.min(1024, Math.round(120 * L / (y1 - y0))), quads: [] }) - 1;
+    SIGNS[row].quads.push({ A, B, y0, y1, shade, n: [-(B[1] - A[1]) / L, (B[0] - A[0]) / L] });
+  };
+  // the same ring rounded off: a closed Catmull-Rom curve through its points, n steps to each
+  const smooth = (pts, n = 3) => pts.flatMap((p1, i) => {
+    const m = pts.length, p0 = pts[(i + m - 1) % m], p2 = pts[(i + 1) % m], p3 = pts[(i + 2) % m], out = [];
+    for (let k = 0; k < n; k++) { const t = k / n; out.push([0, 1].map((a) => 0.5 * (2 * p1[a] + (p2[a] - p0[a]) * t + (2 * p0[a] - 5 * p1[a] + 4 * p2[a] - p3[a]) * t * t + (3 * p1[a] - p0[a] - 3 * p2[a] + p3[a]) * t * t * t))); }
+    return out;
+  });
+  const slab = (ring, y0, y1, side, top, tint) => { wall(ring, y0, y1, side, tint); if (top) cap(ring, y1, top, tint); };
+  // a box w x d (metres) turned ang radians about its middle
+  const turned = (x, z, w, d, ang) => [[-w, -d], [w, -d], [w, d], [-w, d]].map(([a, b]) => [x + (a * Math.cos(ang) - b * Math.sin(ang)) / 2, z + (a * Math.sin(ang) + b * Math.cos(ang)) / 2]);
+  // a ring drawn in by d metres (mitred)
+  const inset = (ring, d) => { const r = cw(ring), n = r.length; return r.map((p, i) => {
+    const a = r[(i + n - 1) % n], b = r[(i + 1) % n], la = Math.hypot(p[0] - a[0], p[1] - a[1]), lb = Math.hypot(b[0] - p[0], b[1] - p[1]);
+    const n1 = [-(p[1] - a[1]) / la, (p[0] - a[0]) / la], n2 = [-(b[1] - p[1]) / lb, (b[0] - p[0]) / lb], k = d / Math.max(0.35, 1 + n1[0] * n2[0] + n1[1] * n2[1]);
+    return [p[0] + (n1[0] + n2[0]) * k, p[1] + (n1[1] + n2[1]) * k];
+  }); };
+  // the part of a ring between v0 and v1 of its second coordinate
+  const band = (ring, v0, v1) => [[v0, 1], [v1, -1]].reduce((r, [v, s]) => r.flatMap((p, i) => {
+    const q = r[(i + 1) % r.length], a = (p[1] - v) * s, b = (q[1] - v) * s, out = a >= 0 ? [p] : [];
+    if ((a > 0 && b < 0) || (a < 0 && b > 0)) { const t = a / (a - b); out.push([p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t]); }
+    return out;
+  }), ring);
+  /*
+   * A volume on a ring of plan points (u, v), at(u, v) giving metres: walls from y0 (or foot(v, edge)) to the top, which
+   * follows top(v) and is cut into flat strips at vs; the walls stand up metres over the roof.
+   */
+  const volume = (ring, at, y0, top, side, roof, { vs = [], foot = () => y0, up = 0 } = {}) => {
+    const T = TILES[side], R = TILES[roof], pts = []; let run = 0;
+    ring.forEach((p, i) => { const q = ring[(i + 1) % ring.length], ts = vs.map((v) => (v - p[1]) / (q[1] - p[1])).filter((t) => t > 1e-6 && t < 1 - 1e-6).sort((a, b) => a - b); pts.push(p, ...ts.map((t) => [p[0] + (q[0] - p[0]) * t, p[1] + (q[1] - p[1]) * t])); });
+    pts.forEach((p, i) => {
+      const q = pts[(i + 1) % pts.length], a = at(...p), b = at(...q), len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 0.02) return;
+      const s = lit((b[1] - a[1]) / len, -(b[0] - a[0]) / len), lo = [s * 0.92, s * 0.92, s * 0.92], hi = [s, s, s], yb = foot((p[1] + q[1]) / 2, (p[0] + q[0]) / 2), ya = top(p[1]) + up, yc = top(q[1]) + up;
+      quad(side, [a[0], yb, a[1]], [b[0], yb, b[1]], [b[0], yc, b[1]], [a[0], ya, a[1]], lo, hi, run / T.w, (run + len) / T.w, yb / T.h, yb / T.h, yc / T.h, ya / T.h);
+      run += len;
+    });
+    const all = pts.map((p) => p[1]), cuts = [Math.min(...all), ...vs.filter((v) => v > Math.min(...all) + 0.01 && v < Math.max(...all) - 0.01).sort((a, b) => a - b), Math.max(...all)];
+    for (let k = 0; k + 1 < cuts.length; k++) {
+      const r = band(pts, cuts[k], cuts[k + 1]), dy = top(cuts[k + 1]) - top(cuts[k]), dz = (cuts[k + 1] - cuts[k]) / 3.02, L = Math.hypot(dy, dz) || 1;
+      const s = 0.74 + 0.34 * Math.max(0, (SUN.y * dz - SUN.z * dy) / L), c = [s, s, s];
+      for (const t of THREE.ShapeUtils.triangulateShape(r.map((p) => new THREE.Vector2(...p)), [])) for (const i of t) { const [x, z] = at(...r[i]); put(roof, [x, top(r[i][1]), z], c, x / R.w, z / R.h); }
+    }
   };
 
   /* ---- 1. the United Center ---- */
   {
     const [UX, UZ] = F(...PROJECT_1901_CENTRE);                    // (-4486, -1856) in the film's metres
-    // the roof's height (the 2022 LiDAR): an arch north-south, falling away east and west of the raised middle
-    const roofH = (x, z) => {
-      const a = Math.abs(x - UX), dz = z - UZ;
-      const e = a < 28 ? 0 : a < 34 ? 1.76 * (a - 28) / 6 : 1.5 + 0.0032 * (a - 25) ** 2;
-      return UC.crown - 0.00255 * dz * dz - e;
-    };
-    // where the windows are: the middle of each long side and of each end; u runs with the wall so the groups are
-    // centred (the ends get two, either side of their middle)
-    const ucSide = (a, b) => {
-      const ew = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]), mx = (a[0] + b[0]) / 2 - UX, mz = (a[1] + b[1]) / 2 - UZ;
-      const win = ew ? Math.abs(mx) < 48 && Math.abs(mz) > 50 : Math.abs(mz) < 20 && Math.abs(mx) > 70, k = win ? "ucwall" : "ucplain";
-      return ew ? { k, u0: (a[0] - UX) / 20 + 0.5, u1: (b[0] - UX) / 20 + 0.5 } : { k, u0: (a[1] - UZ) / 20, u1: (b[1] - UZ) / 20 };
-    };
-    const outline = ll(UC_OUTLINE);
-    wall(outline, 0, UC.corner, ucSide, WHITE, 1);                 // the whole footprint to the corner blocks' roofs
+    // the whole footprint to the corner blocks' roofs
+    const outline = ll(UC_OUTLINE), CX = UX - 1.5, plainU = (a, b) => { const ew = Math.abs(b[0] - a[0]) > Math.abs(b[1] - a[1]), k = ew ? 0 : 1, o = ew ? UX : UZ; return { k: "ucplain", u0: (a[k] - o) / 20, u1: (b[k] - o) / 20 }; };
+    wall(outline, 0, UC.corner, plainU, WHITE, 1);
     cap(outline, UC.corner, "ucflat");
-    // the high part: an octagon on the footprint's four faces, its walls up to the roof's edge
-    const OCT = [[UX - 51, UZ - 61.5], [UX + 51, UZ - 61.5], [UX + 78.5, UZ - 20], [UX + 78.5, UZ + 20], [UX + 51, UZ + 61.5], [UX - 51, UZ + 61.5], [UX - 81.5, UZ + 28], [UX - 81.5, UZ - 28]];
-    const edge = dense(OCT, 7);
-    edge.forEach((a, i) => {
-      const b = edge[(i + 1) % edge.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]), s = ucSide(a, b), k = lit((b[1] - a[1]) / len, -(b[0] - a[0]) / len), c = [k, k, k];
-      const ya = roofH(a[0], a[1]) + UC.parapet, yb = roofH(b[0], b[1]) + UC.parapet;
-      quad(s.k, [a[0], UC.corner, a[1]], [b[0], UC.corner, b[1]], [b[0], yb, b[1]], [a[0], ya, a[1]], c, c, s.u0, s.u1, UC.corner / 34, UC.corner / 34, yb / 34, ya / 34);
-    });
-    // the roof, as rings drawn in toward the middle
-    const rv = ([x, z]) => {
-      const e = 1.5, nx = -(roofH(x + e, z) - roofH(x - e, z)) / (2 * e), nz = -(roofH(x, z + e) - roofH(x, z - e)) / (2 * e);
+    /*
+     * The four flat fronts, up to the eaves in front of the round roof: Madison St and the south side 100 m wide, five
+     * bays of windows; the ends of the roof's east-west band (the orthophoto) 25 m wide.
+     */
+    const EAVE = UC.eaves + 0.3, Z0 = UZ - 62.9, Z1 = UZ + 62.9;
+    for (const [x0, x1, z0, z1] of [[UX - 50, UX + 50, Z0, UZ - 45], [UX - 50, UX + 50, UZ + 45, Z1], [UX - 83.7, UX - 66, UZ - 11.4, UZ + 14.4], [UX + 66, UX + 82.1, UZ - 15.2, UZ + 10.2]]) {
+      const ns = x1 - x0 > 90, west = x1 < UX - 60, y1 = ns ? EAVE : UC.eaves - 1;
+      wall(rect(x0, x1, z0, z1), 0, y1, (a, b) => {
+        const ew = Math.abs(b[0] - a[0]) > 1;
+        if (ns && ew && (a[1] === Z0 || a[1] === Z1)) return { k: "ucwall", u0: (a[0] - UX) / 20 + 0.5, u1: (b[0] - UX) / 20 + 0.5 };
+        if (west && !ew && a[0] === x0) return { k: "ucwall", u0: (a[1] - UZ - 1.5) / 20 + 0.5, u1: (b[1] - UZ - 1.5) / 20 + 0.5 };
+        return plainU(a, b);
+      }, WHITE, 1);
+      cap(rect(x0, x1, z0, z1), y1, "ucflat");
+    }
+    /*
+     * The round roof (the 2025 orthophoto): 160 x 122 m, a little squarer than an ellipse, with the lettered middle strip
+     * 57.8 m wide standing 1.6 m proud and an east-west band 22 m wide; in columns, so the raised edges are sharp.
+     */
+    const RX = 80, RZ = 61, zAt = (d) => RZ * Math.pow(1 - Math.pow(Math.min(1, Math.abs(d) / RX), 2.15), 1 / 2.15);
+    const half = [9.6, 19.2, 28.5, 28.9, 34, 41, 48, 54.5, 60.5, 66, 70.5, 74, 77, 79], cols = [...half.map((d) => -d).reverse(), 0, ...half];
+    const roofY = (d, z) => { const a = Math.abs(d), dz = z - UZ; return UC.crown - 0.00255 * dz * dz - (a < 28.7 ? 0 : 1.6 + 0.0032 * Math.max(0, a - 25) ** 2) + (a > 28.7 && Math.abs(dz) < 11.1 ? 0.45 : 0); };
+    const rows = (d) => { const Z = zAt(d), n = 5, out = []; for (let k = 0; k < n; k++) out.push(-Z + (Z - 11.3) * k / n); out.push(-11.3, -11, -4, 4, 11, 11.3); for (let k = 1; k <= n; k++) out.push(11.3 + (Z - 11.3) * k / n); return out; };
+    const rv = (d, z) => {
+      const e = 1.2, h = (x, w) => UC.crown - 0.00255 * w * w - 0.0032 * Math.max(0, Math.abs(x) - 25) ** 2, nx = -(h(d + e, z) - h(d - e, z)) / (2 * e), nz = 0.0051 * z;
       const s = 0.62 + 0.5 * Math.max(0, (nx * SUN.x + SUN.y + nz * SUN.z) / Math.hypot(nx, 1, nz));
-      return { v: [x, roofH(x, z), z], c: [s, s, s], u: (x - UX) / 164 + 0.5, w: (z - UZ) / 124 + 0.5 };
+      return { v: [CX + d, roofY(d, UZ + z), UZ + z], c: [s, s, s] };
     };
-    const pull = (p, f) => [UX + (p[0] - UX) * f, UZ + (p[1] - UZ) * f], FS = [1, 0.88, 0.74, 0.6, 0.45, 0.3, 0.15, 0];
-    for (let j = 0; j + 1 < FS.length; j++) edge.forEach((a, i) => {
-      const b = edge[(i + 1) % edge.length], q = [rv(pull(a, FS[j])), rv(pull(b, FS[j])), rv(pull(b, FS[j + 1])), rv(pull(a, FS[j + 1]))];
-      for (const n of [0, 1, 2, 0, 2, 3]) put("ucroof", q[n].v, q[n].c, q[n].u, q[n].w);
+    for (let i = 0; i + 1 < cols.length; i++) {
+      const d0 = cols[i], d1 = cols[i + 1], r0 = rows(d0), r1 = rows(d1), strip = Math.abs(d0 + d1) / 2 < 28.7, key = strip ? "ucstrip" : "ucroof", T = TILES[key];
+      for (let k = 0; k + 1 < r0.length; k++) {
+        const q = [[d0, r0[k]], [d1, r1[k]], [d1, r1[k + 1]], [d0, r0[k + 1]]], w = q.map(([d, z]) => rv(d, z));
+        for (const n of [0, 1, 2, 0, 2, 3]) put(key, w[n].v, w[n].c, q[n][0] / T.w + 0.5, q[n][1] / T.h + 0.5);
+      }
+    }
+    // its wall, up to a low parapet
+    const edge = [...cols.map((d) => [d, -zAt(d)]), ...[...cols].reverse().map((d) => [d, zAt(d)])]; let run = 0;
+    edge.forEach((a, i) => {
+      const b = edge[(i + 1) % edge.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]); if (len < 0.05) return;
+      const k = lit((b[1] - a[1]) / len, -(b[0] - a[0]) / len), c = [k, k, k], ya = roofY(a[0], UZ + a[1]) + UC.parapet, yb = roofY(b[0], UZ + b[1]) + UC.parapet;
+      quad("ucplain", [CX + a[0], UC.corner, UZ + a[1]], [CX + b[0], UC.corner, UZ + b[1]], [CX + b[0], yb, UZ + b[1]], [CX + a[0], ya, UZ + a[1]], c, c, run / 20, (run + len) / 20, UC.corner / 34, UC.corner / 34, yb / 34, ya / 34);
+      run += len;
     });
-    // "UNITED CENTER" under the eave on Madison St and on the south side (blue letters on the precast)
-    sign("sign-uc-north", "UNITED CENTER", [UX + 31, UZ - 61.8], [UX - 31, UZ - 61.8], 29.4, 32.2, "#ada597", "#1f4fa3", lit(0, -1), 14);
-    sign("sign-uc-south", "UNITED CENTER", [UX - 31, UZ + 61.8], [UX + 31, UZ + 61.8], 29.4, 32.2, "#ada597", "#1f4fa3", lit(0, 1), 14);
-    // the 2017 east addition: the glass atrium and the office building, with its penthouse
-    const atrium = ll(UC_ATRIUM), office = ll(UC_OFFICE);
+    /*
+     * The entrances (Wikimedia Commons, 2006 and 2015): on both long fronts a pale metal canopy bowed out over the doors,
+     * white pipes standing off the wall between the window strips, and dark stone piers between the banks of doors.
+     */
+    for (const [z, s] of [[Z0, -1], [Z1, 1]]) {
+      const out = (x) => 1.5 + 2.4 * Math.min(1, Math.cos(Math.PI * Math.max(0, Math.abs(x) - 9) / 80)), front = [];
+      for (const x of [-49, -42, -34, -26, -17, -9, 9, 17, 26, 34, 42, 49]) front.push([UX + x, z + s * out(x)]);
+      const ring = [[UX - 49, z - s * 0.2], ...front, [UX + 49, z - s * 0.2]];
+      wall(ring, 7.6, 9.5, "metal"); cap(ring, 9.5, "metal"); cap(ring, 7.6, "metal", [0.62, 0.62, 0.62]);
+      for (let bay = -2; bay <= 2; bay++) {
+        const x0 = UX + bay * 20 - 10;
+        for (const p of [4.61, 8.21, 11.81, 15.41]) box(x0 + p - 0.22, x0 + p + 0.22, Math.min(z - s * 0.1, z + s * 0.5), Math.max(z - s * 0.1, z + s * 0.5), 9.4, 26.2, "metal", "metal");
+        for (const [a, b] of [[-0.9, 0.9], [8.7, 11.3]]) if (bay > -2 || a > 0) box(x0 + a, x0 + b, Math.min(z - s * 0.1, z + s * 0.6), Math.max(z - s * 0.1, z + s * 0.6), 0, 7.7, "ucflat", null, [0.62, 0.62, 0.63]);
+      }
+      // "UNITED CENTER" on the canopy, and in blue under the eave
+      sign("UNITED CENTER", [UX - s * 8, z + s * 3.98], [UX + s * 8, z + s * 3.98], 7.85, 9.25, "#dcdedf", "#1f4fa3", lit(0, s), 10);
+      sign("UNITED CENTER", [UX - s * 31, z + s * 0.12], [UX + s * 31, z + s * 0.12], 28.4, 31.2, "#ada597", "#1f4fa3", lit(0, s), 14);
+    }
+    // cooling units in three of the roof's corner wells (the orthophoto; their height assumed), three fans on each
+    for (const [px, py, ang] of [[965, 113, -0.7], [492, 487, -0.7], [975, 470, 0.7]]) {
+      const x = CX + (px - 727) * 0.2706, z = UZ + (py - 299.5) * 0.2706;
+      slab(turned(x, z, 9.4, 5.4, ang), UC.corner, UC.corner + 2.8, "mhscreen", "ucflat");
+      for (const o of [-3, 0, 3]) { const f = turned(x + o * Math.cos(ang), z + o * Math.sin(ang), 2.5, 2.5, ang), y = UC.corner + 3; wall(f, y - 0.25, y, "mhscreen"); quad("grate", ...f.map((p) => [p[0], y, p[1]]), WHITE, WHITE, 0, 1, 0, 0, 1, 1); }
+    }
+    /*
+     * The 2017 east addition: the glass atrium and the office building, with low brown planting on both roofs inside pale
+     * parapets, the roof units, and the angled open-topped equipment enclosure (the 2025 orthophoto; heights from LiDAR).
+     */
+    const atrium = ll(UC_ATRIUM), office = ll(UC_OFFICE), at = (px, py) => [CX + (px - 727) * 0.2706, UZ + (py - 299.5) * 0.2706];
     // (the atrium's walls along the arena's east side and the office building's west side stand in those walls: left out,
     // so no two share a plane)
-    const onWall = (p) => [...office, ...outline].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.05);
-    wall(atrium, 0, UC.atrium, (a, b) => (onWall(a) && onWall(b) ? null : "glass")); cap(atrium, UC.atrium, "ucflat");
-    wall(office, 0, UC.office, "office"); cap(office, UC.office, "ucflat");
-    box(-4377, -4365, -1896, -1844, UC.office, UC.penthouse, "ucflat", "ucflat", [0.9, 0.9, 0.9]);
+    const onWall = (p) => [...office, ...outline].some((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) < 0.05), shared = (a, b) => onWall(a) && onWall(b);
+    const greenRoof = (ring, y) => {
+      const o = cw(ring), i = inset(o, 0.7);
+      o.forEach((p, k) => { const m = (k + 1) % o.length; quad("walk", ...[p, o[m], i[m], i[k]].map((q) => [q[0], y, q[1]]), WHITE, WHITE, 0, 1, 0, 0, 0.1, 0.1); });
+      wall(i, y - 0.6, y, "walk", [0.8, 0.8, 0.8]); cap(i, y - 0.6, "ucplant");
+    };
+    wall(atrium, 0, UC.atrium, (a, b) => (shared(a, b) ? null : "glass")); greenRoof(atrium, UC.atrium);
+    wall(office, 0, UC.office, "glass"); greenRoof(office, UC.office);
+    // the dark metal frame's uprights at the street corners, standing 15 cm proud over the ground floor
+    const frame = cw(office);
+    frame.forEach((a, k) => {
+      const b = frame[(k + 1) % frame.length], L = Math.hypot(b[0] - a[0], b[1] - a[1]), d = [(b[0] - a[0]) / L, (b[1] - a[1]) / L], n = [d[1], -d[0]]; if (shared(a, b) || L < 8) return;
+      const p = (s, o) => [a[0] + d[0] * s + n[0] * o, a[1] + d[1] * s + n[1] * o];
+      for (const [s0, s1] of [[-0.14, 2], [L - 2, L + 0.14]]) slab([p(s0, 0.15), p(s1, 0.15), p(s1, -0.3), p(s0, -0.3)], 5.4, UC.office - 0.05, "ucflat", null, [0.2, 0.22, 0.25]);
+    });
+    const screen = [[1130, 137], [1177, 141], [1168, 270], [1193, 383], [1140, 392], [1117, 270]].map((p) => at(...p)), pale = [1.7, 1.7, 1.66];
+    wall(screen, UC.office - 0.7, UC.penthouse, "mhscreen", pale); wall(inset(screen, 0.3), UC.office - 0.5, UC.penthouse - 0.05, "mhscreen", [1.3, 1.3, 1.3]); cap(inset(screen, 0.3), UC.office - 0.4, "ucflat");
+    for (const [px, py, w, d, a] of [[1152, 165, 6, 9, 0], [1146, 205, 7, 10, 0], [1143, 250, 6, 10, 0.05], [1147, 290, 6, 8, -0.2], [1157, 325, 7, 9, -0.2], [1165, 362, 7, 8, -0.2]]) slab(turned(...at(px, py), w, d, a), UC.office - 0.4, UC.office + 2.6, "ucflat", "ucflat", [1.15, 1.15, 1.15]);
+    for (const [px, py, w, d, a] of [[1047, 218, 13, 8, -0.2], [1058, 333, 14, 8, -0.2], [1053, 279, 3, 9, 0]]) slab(turned(...at(px, py), w, d, a), UC.atrium - 0.6, UC.atrium + 1.6, "ucflat", "ucflat", [1.25, 1.25, 1.25]);
+    // the angled planters on the atrium's south plaza (the orthophoto; planting assumed)
+    for (const [px, py] of [[1038, 437], [1066, 428], [1097, 443], [1052, 466], [1078, 458], [1040, 492], [1062, 402], [1090, 412]]) slab(turned(...at(px, py), 2.6, 6.2, px % 4 ? -0.35 : 0.5), 0, 0.6, "walk", "bed");
   }
 
   /* ---- 2. the Music Hall ---- */
@@ -533,12 +645,12 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
     wall(base, 0, MH.base, (a, b, i) => KEY[BASE[i][2]]);
     cap(base, MH.base, "paver");
     /*
-     * The terrace's guard, round the base's roof: none where the feature stair arrives (the base's wall at x -4601.7)
+     * The terrace's guard, round the base's roof: none along the head of the feature stair
      * or round the entry's recess, which the marquee's canopy bridges (the guard runs along its front instead).
      */
     const inRecess = (p) => p[0] > -4508.5 && p[0] < -4498 && p[1] > -1723.5 && p[1] < -1696.5;
-    wall(base, MH.base, MH.base + 1.1, (a, b) => ((Math.abs(a[0] + 4601.75) < 0.3 && Math.abs(b[0] + 4601.75) < 0.3) || (inRecess(a) && inRecess(b)) ? null : "mhrail"));
-    const shade3 = (nx, ny, nz) => 0.74 + 0.34 * Math.max(0, nx * SUN.x + ny * SUN.y + nz * SUN.z), tone = (s) => [s, s, s];
+    wall(base, MH.base, MH.base + 1.1, (a, b) => { const c = pl(STAIR.u, STAIR.v), top = (p) => Math.abs(Math.hypot(p[0] - c[0], p[1] - c[1]) - STAIR.r0 / 3.025) < 0.3; return (top(a) && top(b)) || (inRecess(a) && inRecess(b)) ? null : "mhrail"; });
+    const tone = (s) => [s, s, s];
     // one upright face from A to B ([x, z]), y0 to y1, in tile k, with its shade
     const face = (k, A, B, y0, y1, s) => {
       const T = TILES[k], L = Math.hypot(B[0] - A[0], B[1] - A[1]), u1 = T.fit ? Math.max(1, Math.round(L / T.w)) : L / T.w;
@@ -546,37 +658,16 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
       quad(k, [A[0], y0, A[1]], [B[0], y0, B[1]], [B[0], y1, B[1]], [A[0], y1, A[1]], lo, hi, 0, u1, v0, v0, v1, v1);
     };
     /*
-     * A volume run west to east from x0 to x1, standing on y0, its top following `prof` ([z, y] from north to south):
-     * its top in topKey(i) between points i and i + 1 (a roof key is mapped in plan, the cladding by height), its ends
-     * and sides in `side`; foot(z, east) is where an end wall starts (higher over the east lobby's glass).
-     */
-    const prism = (x0, x1, y0, prof, topKey, side, foot = () => y0) => {
-      const S = TILES[side];
-      for (let i = 0; i + 1 < prof.length; i++) {
-        const [za, ha] = prof[i], [zb, hb] = prof[i + 1], dz = zb - za, dh = hb - ha, L = Math.hypot(dz, dh);
-        const k = topKey(i), T = TILES[k], c = tone(shade3(0, dz / L, -dh / L)), v = (z, h) => (k === side ? h / T.h : z / T.h);
-        quad(k, [x0, ha, za], [x1, ha, za], [x1, hb, zb], [x0, hb, zb], c, c, x0 / T.w, x1 / T.w, v(za, ha), v(za, ha), v(zb, hb), v(zb, hb));
-        for (const [x, nx, east] of [[x0, -1, false], [x1, 1, true]]) {
-          const yb = foot((za + zb) / 2, east), s = lit(nx, 0);
-          if (Math.max(ha, hb) <= yb) continue;
-          quad(side, [x, yb, za], [x, yb, zb], [x, hb, zb], [x, ha, za], tone(s * 0.92), tone(s), za / S.w, zb / S.w, yb / S.h, yb / S.h, hb / S.h, ha / S.h);
-        }
-      }
-      const [zn, hn] = prof[0], [zs, hs] = prof[prof.length - 1];
-      face(side, [x0, zn], [x1, zn], y0, hn, lit(0, -1));
-      face(side, [x0, zs], [x1, zs], y0, hs, lit(0, 1));
-    };
-    /*
      * The terrace (assumed, after the landscape roof plan's "elevated park & plaza"): rows of low planters 0.9 m in from
      * the guard along the north and west edges, 4 m long with 0.8 m gaps; a few small multi-stem trees in square
      * planters; a bed at the south-west corner; and the pavilion. The guard's line slopes a little, so each planter is
      * placed off it: zN(x) along the north edge, xW(z) along the west.
      */
-    const zN = (x) => (x > -4614.8 ? -1755.9 - 0.0235 * (x + 4601.7) : -1774.7), xW = (z) => -4632.6 + 0.0207 * (z + 1774.7);
+    const zN = (x) => (x > -4614.8 ? -1756.4 - 0.0218 * (x + 4586) : -1774.7), xW = (z) => -4632.6 + 0.0207 * (z + 1774.7);
     const PT = MH.base + 0.55;
     const row = (a, b, at) => { const n = Math.floor((b - a + 0.8) / 4.8); for (let k = 0; k < n; k++) at(a + k * 4.8, a + k * 4.8 + 4); };
-    row(-4598.5, -4503, (x0, x1) => { const z = zN((x0 + x1) / 2) + 0.9; box(x0, x1, z, z + 1.1, MH.base, PT, "walk", "sedum"); });
-    row(-4628.5, -4617, (x0, x1) => box(x0, x1, -1773.8, -1772.7, MH.base, PT, "walk", "sedum"));
+    row(-4583, -4503, (x0, x1) => { const z = zN((x0 + x1) / 2) + 0.9; box(x0, x1, z, z + 1.1, MH.base, PT, "walk", "sedum"); });
+    row(-4628.5, -4619, (x0, x1) => box(x0, x1, -1773.8, -1772.7, MH.base, PT, "walk", "sedum"));
     row(-1771, -1758.5, (z0, z1) => { const x = xW((z0 + z1) / 2) + 0.9; box(x, x + 1.1, z0, z1, MH.base, PT, "walk", "sedum"); });
     row(-1745.5, -1660, (z0, z1) => { const x = xW((z0 + z1) / 2) + 0.9; box(x, x + 1.1, z0, z1, MH.base, PT, "walk", "sedum"); });
     box(-4626, -4616, -1661.2, -1658.6, MH.base, MH.base + 0.4, "walk", "sedum");
@@ -585,71 +676,105 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
       plant("multi", x, MH.base + 0.5, z, 0.85);
     }
     box(-4629, -4619, -1756, -1747, MH.base, 11.6, "mhpanel", "mhroofm");
-    // the landscape feature stair, up from the plaza on Monroe St to the terrace, rising to the west, with a bed beside it
-    // (each step and bed runs 10 cm into the higher one west of it, so neighbours share no wall; the bed stops 10 cm short
-    // of the steps)
-    for (let i = 0; i < 10; i++) box(-4601.7 + i * 1.9 - (i ? 0.1 : 0), -4601.7 + (i + 1) * 1.9, -1766.5, -1759.6, 0, MH.base * (10 - i) / 10, "paver", "paver");
-    for (let i = 0; i < 5; i++) box(-4601.7 + i * 3.8 - (i ? 0.1 : 0), -4601.7 + (i + 1) * 3.8, -1759.5, -1756.6, 0, MH.base * (5 - i) / 5 + 0.4, "walk", "sedum");
-    // the tier at the balcony level (39 ft) and its planted strip
-    box(-4614, -4527.5, -1743.6, -1661.4, MH.base, MH.tier, "mhpanel", "mhroofm");
-    box(-4612.5, -4603.5, -1740, -1665, MH.tier, MH.tier + 0.3, "sedum", "sedum");
-    /*
-     * The hall (78'-6"): on the east elevation its top rises from about 74 ft at the north and south walls to 78'-6"
-     * over the middle half; the plain walls of the south and north elevations stand straight up from the tier.
+/*
+     * The landscape feature stair (the September 2026 plan): a quarter fan up from the plaza on Monroe St to the terrace,
+     * 32 m across its foot and 11 m deep, in 16 steps, with stepped planters down both its edges. (Pale concrete assumed.)
      */
-    const HZ = [-1737.9, -1667.2], hallProf = [];
-    for (let k = 0; k <= 10; k++) {
-      const z = HZ[0] + (HZ[1] - HZ[0]) * k / 10, d = Math.abs(z - (HZ[0] + HZ[1]) / 2);
-      hallProf.push([z, MH.hall - 1.4 * Math.min(1, Math.max(0, (d - 17) / 18.35))]);
+    const sector = (r0, r1, a0, a1, y0, y1, side, top, n) => {
+      const arc = (r) => Array.from({ length: n + 1 }, (_, i) => stairAt(r, a0 + (a1 - a0) * i / n)), out = arc(r1), inn = arc(r0);
+      for (let i = 0; i < n; i++) {
+        const [a, b, c, d] = [out[i], out[i + 1], inn[i + 1], inn[i]], L = Math.hypot(b[0] - a[0], b[1] - a[1]), T = TILES[side], R = TILES[top], s = lit((b[1] - a[1]) / L, -(b[0] - a[0]) / L) * 0.86, k = [s, s, s];
+        quad(side, [a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y1, b[1]], [a[0], y1, a[1]], k, k, i * L / T.w, (i + 1) * L / T.w, y0 / T.h, y0 / T.h, y1 / T.h, y1 / T.h);
+        for (const p of [a, b, c, a, c, d]) put(top, [p[0], y1, p[1]], [1.05, 1.05, 1.05], p[0] / R.w, p[1] / R.h);
+      }
+      return [out, inn];
+    };
+    const STEPS = 16, dr = (STAIR.r1 - STAIR.r0) / STEPS;
+    for (let i = 0; i < STEPS; i++) sector(STAIR.r0, STAIR.r1 - i * dr, STAIR.a0, STAIR.a1, i * MH.base / STEPS, (i + 1) * MH.base / STEPS - (i === STEPS - 1 ? 0.02 : 0), "paver", "paver", 9);
+    for (let i = 0; i < 4; i++) for (const [a0, a1] of [[-89.4, -83], [-33.5, -27.6]]) {
+      const r1 = STAIR.r1 - 1 - i * 8, y1 = (i + 1) * MH.base / 4 + 0.45, [o, n] = sector(r1 - 7.4, r1, a0, a1, i * MH.base / 4, y1, "walk", "sedum", 2);
+      for (const e of [0, 2]) face("walk", o[e], n[e], i * MH.base / 4, y1, 0.85);
+      face("walk", n[0], n[2], y1 - 1.6, y1, 0.8);
+      if (i < 3) plant("multi", ...((p) => [p[0], y1 - 0.1, p[1]])(stairAt(r1 - 3.7, (a0 + a1) / 2)), 0.55);
     }
-    prism(-4601.5, -4527.5, MH.tier, hallProf, () => "mhroofm", "mhpanel");
     /*
-     * The east front (the lobby block, 66 ft): its top arches about 1 m over the middle and, past the glass, sweeps
-     * down in a flare to about 51 ft at the north and south ends (the renderings' wings; the April elevations show
-     * plain steps there). Its face stands 3.5 m in from the base's east wall (the south elevation's cantilever); the
-     * lobby's glass, terrace to soffit (19 to 47 ft), is set 3 m further back under the cladding.
+     * The upper volumes (reshaped 2026-12-23): scalloped in plan as on the September 2026 landscape roof plan, with the
+     * April 2026 elevations' heights and set-backs, which it doesn't contradict: the plan's outline (99 x 82 m) is the
+     * tier at the balcony level (39 ft; 84 m north to south on the west elevation); the hall (78'-6") stands in from it,
+     * 13 m on the west and about 6 m north and south; the lobby block (66 ft) carries the curve on to the east.
      */
-    const ZC = -1702.5, G = [-1723.4, -1679.9], frontProf = [];
-    const frontH = (d) => (d <= 24 ? MH.east + 1.0 * (1 - (d / 24) ** 2) : 15.5 + (MH.east - 15.5) * (1 - (d - 24) / 17.1) ** 2);
-    const zs = new Set([...G]);
-    for (let k = 0; k <= 6; k++) { zs.add(ZC - 24 - 17.1 * k / 6); zs.add(ZC + 24 + 17.1 * k / 6); }
-    for (let d = -20; d <= 20; d += 4) zs.add(ZC + d);
-    for (const z of [...zs].sort((a, b) => a - b)) frontProf.push([z, frontH(Math.abs(z - ZC))]);
-    // (its west end 10 cm inside the hall and the tier)
-    prism(-4527.6, -4501, MH.base, frontProf, (i) => (Math.abs((frontProf[i][0] + frontProf[i + 1][0]) / 2 - ZC) > 24 ? "mhpanel" : "mhroofm"), "mhpanel",
-      (z, east) => (east && z > G[0] && z < G[1] ? 14.4 : MH.base));
-    face("mhglass", [-4504, G[1]], [-4504, G[0]], MH.base, 14.4, lit(1, 0));
-    face("mhpanel", [-4504, G[0]], [-4501, G[0]], MH.base, 14.4, lit(0, -1));
-    face("mhpanel", [-4504, G[1]], [-4501, G[1]], MH.base, 14.4, lit(0, 1));
-    cap(rect(-4504, -4501, G[0], G[1]), 14.4, "mhsoffit");
-    sign("sign-music", "MUSIC", [-4500.85, -1679.2], [-4500.85, -1688.2], 17.2, 19.9, "#4f3527", "#f6f1e7", lit(1, 0));
-    sign("sign-hall", "HALL", [-4500.85, -1679.2], [-4500.85, -1688.2], 14.6, 17.1, "#4f3527", "#f6f1e7", lit(1, 0));
-    // the marquee: a canopy over the entry's recess at the terrace's level, its black band carried on past the doors
-    box(-4507.8, -4497.95, -1722.8, -1697.1, 4.4, MH.base, "mhrail", "paver");
-    cap(rect(-4507.8, -4497.95, -1722.8, -1697.1), 4.4, "mhsoffit");
+    const curve = (p, c, q, n = 6) => Array.from({ length: n }, (_, i) => { const t = (i + 1) / n; return [0, 1].map((a) => (1 - t) ** 2 * p[a] + 2 * t * (1 - t) * c[a] + t * t * q[a]); });
+    const VC = 690, NORTH = [[205, 612], [298, 612], ...curve([298, 612], [325, 610], [342, 582]), [370, 582], ...curve([370, 582], [388, 581], [402, 568]), [420, 567], [436, 563], [455, 567], [480, 568],
+      ...curve([480, 568], [483, 581], [494, 583], 4), ...curve([494, 583], [494, 607], [508, 620])];
+    const flip = (r) => r.map(([u, v]) => [u, 2 * VC - v]).reverse();
+    volume([...NORTH, [482, 620], [482, 760], ...flip(NORTH)], mh, MH.base, () => MH.tier - 0.5, "mhpanel", "mhroofm", { up: 0.5 });
+    slab([mh(209, 617), mh(238, 617), mh(238, 763), mh(209, 763)], MH.tier - 0.5, MH.tier - 0.1, "sedum", "sedum");
+    // the hall: its top is hipped a little, 74 ft at the north and south walls and 78'-6" over the middle half (the east elevation)
+    const HALL = NORTH.map(([u, v]) => [244 + (u - 205) * 0.752, VC + (v - VC) * 0.84]);
+    const hallTop = (v) => MH.hall - 0.6 - 1.4 * Math.min(1, Math.max(0, (Math.abs(v - VC) - 52) / 55));
+    volume([...HALL, ...flip(HALL)], mh, MH.tier - 0.6, hallTop, "mhpanel", "mhroofm", { vs: [VC - 52, VC + 52], up: 0.6 });
+    /*
+     * The lobby block: its front comes to a shallow point over the main doors (the plan) under a top that peaks there and
+     * sweeps down past the glass to about 51 ft at the ends (the renderings' wings). The lobby's glass, terrace to soffit
+     * (19 to 47 ft), stands back under it.
+     */
+    const EAST = [[440, 580], [468, 579], [480, 580], ...curve([480, 580], [483, 592], [494, 594], 3), ...curve([494, 594], [495, 616], [508, 627], 4), [522, VC]];
+    const LOBBY = [...EAST, ...flip(EAST.slice(0, -1))], G = [630, 750], GLASS = 497;
+    const frontTop = (v) => { const d = Math.abs(v - VC) / 3.02; return d <= 21 ? MH.east - 0.4 + 1.9 * (1 - d / 21) ** 1.5 : 15.5 + (MH.east - 15.9) * (1 - (d - 21) / 15.5) ** 2; };
+    const vs = [G[0], G[1], VC]; for (let k = 1; k <= 5; k++) vs.push(VC - k * 10.5, VC + k * 10.5); for (let k = 0; k < 5; k++) vs.push(VC - 63.4 - k * 9, VC + 63.4 + k * 9);
+    volume(LOBBY, mh, MH.base, frontTop, "mhpanel", "mhroofm", { vs, up: 0.4, foot: (v, u) => (u > 500 && v > G[0] && v < G[1] ? 14.4 : MH.base) });
+    const front = (v) => 508 + 14 * (1 - Math.abs(v - VC) / 63);      // the front's u at v
+    face("mhglass", mh(GLASS, G[1]), mh(GLASS, G[0]), MH.base, 14.4, lit(1, 0));
+    for (const v of G) face("mhpanel", mh(GLASS, v), mh(front(v), v), MH.base, 14.4, lit(0, v < VC ? 1 : -1));
+    cap([mh(GLASS, G[0]), mh(front(G[0]), G[0]), mh(522, VC), mh(front(G[1]), G[1]), mh(GLASS, G[1])], 14.4, "mhsoffit");
+    const onFront = (v) => mh(front(v) + 0.4, v);
+    sign("MUSIC", onFront(748), onFront(722), 17.0, 19.3, "#4f3527", "#f6f1e7", lit(1, 0));
+    sign("HALL", onFront(748), onFront(722), 14.7, 16.95, "#4f3527", "#f6f1e7", lit(1, 0));
+        // the marquee: a canopy over the entry's recess at the terrace's level, its black band carried on past the doors
+    box(-4508.6, -4497.95, -1723.4, -1696.5, 4.4, MH.base - 0.03, "mhrail", "paver");   // (its edges run on under the terrace)
+    cap(rect(-4507.8, -4497.95, -1723.4, -1696.5), 4.4, "mhsoffit");
     face("mhrail", [-4497.95, -1722.8], [-4497.95, -1697.1], MH.base, MH.base + 1.1, lit(1, 0));
-    sign("sign-marquee", "CHICAGO LOVES MUSIC", [-4497.8, -1679.9], [-4497.8, -1722.8], 4.45, 5.75, "#121315", "#f2f0ea", lit(1, 0), 6);
+    sign("CHICAGO LOVES MUSIC", [-4497.8, -1697.25], [-4497.8, -1722.65], 4.45, 5.75, "#121315", "#f2f0ea", lit(1, 0), 6);
     // rooftop equipment behind louvered screens (assumed places; the south elevation shows them over the east end)
-    box(-4549, -4535, -1712, -1693, MH.hall - 0.3, MH.hall + 2.4, "mhscreen", "mhroofm");
-    box(-4524, -4515, -1692, -1684, 20.3, 22.6, "mhscreen", "mhroofm");
+    box(-4549, -4535, -1712, -1693, MH.hall - 0.8, MH.hall + 2.0, "mhscreen", "mhroofm");
+    box(-4522, -4514.5, -1694, -1686, 18.9, 22.4, "mhscreen", "mhroofm");
   }
 
   /* ---- 3. the West Garage ---- */
   {
-    const G = rect(...WG_RECT);
-    // shops on the south (the park and plaza) and the east (the arena); service doors on Damen Ave and Madison St
-    wall(G, 0, WG.shop, (a, b, i) => (i === 1 || i === 2 ? "gshop" : "gwall"));
-    wall(grow(G, 0.6), WG.shop, WG.band, "gband"); cap(grow(G, 0.6), WG.band, "gfascia");
-    wall(grow(G, -0.4), WG.band, WG.deck - 0.25, "gopen");
-    wall(grow(G, 0.4), WG.deck - 0.25, WG.top, "gfascia");
-    cap(grow(G, 0.4), WG.deck, "gdeck");                            // the roof's parking deck, inside the fascia
+    /*
+     * Placed by the City's September 2026 plan (Steven, 2026-12-23), 5.5 m west and south of the 2025 drawing and turned
+     * 1.5 degrees; OpenStreetMap's construction outline has its east wall 2-3 m further east. The facade (City file, pages
+     * 23-24): shopfronts set back between dark brick piers, a deep brick band over them, the open parking level behind pale
+     * posts and rails, a dark fascia.
+     */
+    const at = (m) => wgRect(-m, WGA + m, -m, WGB + m), SH = 0.9;    // the outline grown by m; the shopfronts' set-back
+    wall(at(-SH), 0, WG.shop, (a, b, i) => (i === 1 || i === 2 ? "gshop" : "gwall"));
+    cap(at(0.3), WG.shop, "gfascia", [0.7, 0.7, 0.7]); wall(at(0.3), WG.shop, WG.band, "gband"); cap(at(0.3), WG.band, "gfascia");
+    wall(at(-3), WG.band, WG.deck - 0.25, "gopen"); cap(at(0.15), WG.deck - 0.25, "gfascia", [0.6, 0.6, 0.6]);
+    wall(at(0.15), WG.deck - 0.25, WG.top, "gfascia"); wall(at(-0.15), WG.deck, WG.top, "gfascia", [0.8, 0.8, 0.8]);
+    { const o = at(0.15), i = at(-0.15); o.forEach((p, k) => { const m = (k + 1) % 4; quad("gfascia", ...[p, o[m], i[m], i[k]].map((q) => [q[0], WG.top, q[1]]), WHITE, WHITE, 0, 1, 0.1, 0.1, 0.2, 0.2); }); }
+    // the roof's parking deck, its stalls painted square to the building
+    { const [a, b, c, d] = wgRect(0, WGA, 0, WGB).map((p) => [p[0], WG.deck, p[1]]), T = TILES.gdeck; quad("gdeck", a, b, c, d, WHITE, WHITE, 0, Math.round(WGA / T.w), 0, 0, WGB / T.h, WGB / T.h); }
+    const CORE = [31.5, 51.5];                                      // the green core's place on the south side
+    const post = (a, b, w, d, y0, y1, key) => slab(wgRect(a - w / 2, a + w / 2, b - d / 2, b + d / 2), y0, y1, key, key === "metal" ? null : key);
+    for (const [n, along] of [[10, true], [12, false]]) for (let i = 0; i <= n; i++) for (const far of [0, 1]) {
+      if (!along && (i === 0 || i === n)) continue;                  // (the corners' are the other sides')
+      const s = (along ? WGA : WGB) * i / n, e = Math.min(Math.max(s, 0.45), (along ? WGA : WGB) - 0.45), o = far ? (along ? WGB : WGA) : 0, q = far ? -1 : 1;
+      if (along && far && e > CORE[0] && e < CORE[1]) continue;
+      const [a, b] = along ? [e, o + q * 0.35] : [o + q * 0.35, e], [pa, pb] = along ? [e, o + q * 0.5] : [o + q * 0.5, e];
+      post(a, b, along ? 0.9 : 1.24, along ? 1.24 : 0.9, 0, WG.shop + 0.05, "gband");
+      post(pa, pb, 0.34, 0.34, WG.band - 0.05, WG.deck - 0.2, "metal");
+    }
+    for (const y of [6.75, 7.05, 7.35]) for (const r of [wgRect(0.2, WGA - 0.2, 0.18, 0.24), wgRect(0.2, CORE[0], WGB - 0.24, WGB - 0.18), wgRect(CORE[1], WGA - 0.2, WGB - 0.24, WGB - 0.18), wgRect(0.18, 0.24, 0.2, WGB - 0.2), wgRect(WGA - 0.24, WGA - 0.18, 0.2, WGB - 0.2)]) wall(r, y, y + 0.06, "metal");
     // the stair and lift cores: the dark green one in the middle of the south side (42 ft, a part of it 47 ft), and
     // the one by the north-east corner
-    box(-4633.5, -4614.8, -1826, -1812.3, 0, WG.coreLow, "gcore", "gcore");
-    box(-4624, -4614.8, -1826, -1812.3, WG.coreLow, WG.coreHigh, "gcore", "gcore");
-    box(-4595.5, -4589, -1893.3, -1883.4, WG.deck, 12.0, "gcore", "gcore");
-    sign("sign-parking-north", "← PARKING", [-4612, -1916.15], [-4636, -1916.15], 1.9, 3.9, "#5e4c43", "#f1efe9", lit(0, -1));
-    sign("sign-parking-east", "PARKING", [-4577.85, -1875], [-4577.85, -1887], 1.5, 3.9, "#2f6b3f", "#bfe3b4", lit(1, 0));
+    slab(wgRect(...CORE, 90.5, WGB + 0.7), 0, WG.coreLow, "gcore", "gcore");
+    slab(wgRect(41.5, CORE[1] - 0.05, 90.55, WGB + 0.65), WG.coreLow - 0.1, WG.coreHigh, "gcore", "gcore");
+    slab(wgRect(71.3, 78, 21, 32.6), WG.deck - 0.1, 12.0, "gcore", "gcore");
+    slab(wgRect(51.5, 62, 80.5, 83.5), WG.deck - 0.1, WG.deck + 1.5, "gfascia", "ucflat");   // (a small roof housing on the plan)
+    sign("← PARKING", wg(54, SH - 0.1), wg(30, SH - 0.1), 1.9, 3.9, "#5e4c43", "#f1efe9", lit(0, -1));
+    sign("PARKING", wg(WGA - SH + 0.1, 35), wg(WGA - SH + 0.1, 23), 1.5, 3.9, "#2f6b3f", "#bfe3b4", lit(1, 0));
   }
 
   /* ---- 4. the ground between them: the public sidewalks, and the project's walks, plazas and park ---- */
@@ -660,70 +785,86 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
      * The sidewalks (concrete), each from the film's curb to the buildings' line. The film's streets are narrower than
      * the real ones, so these are wider than the plan's (Damen Ave's is 10.5 m there, Adams St's 5.6 m).
      */
-    flat([[-4684, -1922], [-4666, -1922], [-4666, -1660], [-4678, -1660], [-4678.4, -1677], [-4679.4, -1726], [-4679.4, -1761], [-4680.2, -1775],
+    flat([[-4684, -1922], [-4666, -1922], [-4666, -1812], [-4675.5, -1812], [-4675.5, -1660], [-4678, -1660], [-4678.4, -1677], [-4679.4, -1726], [-4679.4, -1761], [-4680.2, -1775],
       [-4680.4, -1791], [-4681.2, -1818], [-4684, -1826]], "walk");                                          // Damen Ave, east side
     flat([[-4666, -1922], [-4648, -1922], [-4534, -1925], [-4450, -1926], [-4326, -1929], [-4289, -1930], [-4289, -1923.5], [-4350, -1923.5],
-      [-4350, -1915], [-4666, -1915]], "walk");                                                              // Madison St, south side
+      [-4350, -1915], [-4584.5, -1915], [-4584.5, -1905], [-4666, -1905]], "walk");                                                              // Madison St, south side
     flat([[-4678, -1660], [-4460, -1660], [-4460, -1655.5], [-4388, -1655.5], [-4388, -1650.2], [-4482, -1648.2], [-4575, -1646.2], [-4657, -1644.6],
       [-4677.4, -1645.2]], "walk");                                                                          // Adams St, north side
     flat([[-4294.5, -1923.5], [-4289, -1923.5], [-4287, -1859], [-4286, -1788.8], [-4291.5, -1788.8], [-4292.5, -1859]], "walk");   // Wood St, west side
     flat(rect(-4388, -4291.5, -1792.2, -1788.8), "walk");           // the path between the two lawns south of the office building, to Wood St
     /*
-     * The project's own ground (pavers): the walk between the garage and the arena; the park and plaza between the
-     * garage and the Music Hall; the Monroe St corridor along the arena's south side to Honore St; the walk east of the
-     * Music Hall; the forecourts of the atrium on Madison St and south of it (the notch is OpenStreetMap's lawn).
-     */
-    /*
      * The project's own paving (light concrete, only where the September 2026 plans show walks and plazas): the walk
      * between the garage and the arena; the walk in front of the garage's shops and the plaza east of the park between
-     * the garage and the Music Hall; the Monroe St corridor along the arena's south side to Honore St; the walk east of
+     * the garage and the Music Hall; the Monroe St corridor along the arena's south side to Honore St; the event lawn's walks east of
      * the Music Hall; the forecourts of the atrium on Madison St and south of it (the notch is OpenStreetMap's lawn).
      * The rest of the old lots is left undrawn, so the map's own ground shows.
      */
-    flat(rect(-4578, -4551, -1915, -1800), "plaza");
-    flat(rect(-4666, -4578, -1813, -1805), "plaza");
-    flat(rect(-4624, -4578, -1805, -1775), "plaza");
-    flat(rect(-4614.8, -4578, -1775, -1756), "plaza");
-    flat(rect(-4578, -4500, -1800, -1757.5), "plaza");
-    flat([[-4500, -1800], [-4393, -1800], [-4393, -1792.2], [-4388, -1792.2], [-4388, -1775], [-4500, -1775]], "plaza");
-    flat(rect(-4500, -4460, -1775, -1660), "plaza");
-    flat(rect(-4508.5, -4500, -1723.5, -1696.5), "plaza");          // (the recess in the Music Hall's east wall)
+    flat([[-4675.5, -1812], [-4584.5, -1812], [-4584.5, -1915], [-4551, -1915], [-4551, -1800], [-4393, -1800], [-4393, -1792.2], [-4388, -1792.2], [-4388, -1775],
+      [-4460, -1775], [-4460, -1660], [-4675.5, -1660]], "plaza");
     flat(rect(-4421, -4382, -1915, -1893), "plaza");
     flat([[-4412, -1830], [-4348, -1830], [-4348, -1801], [-4375, -1801], [-4376, -1818], [-4393, -1801], [-4393, -1800], [-4412, -1800]], "plaza");
-    /*
-     * Landscape (ASSUMED where the plans show none; laid out to the plan's parts): the West Park between Damen Ave's
-     * sidewalk and the Music Hall, a walk along the hall and two cross walks between three lawns, with beds and clusters
-     * of shade trees; the park between the garage and the Music Hall, a lawn with a bed and a cluster of trees.
-     */
-    const bed = (x0, x1, z0, z1, h = 0.35) => box(x0, x1, z0, z1, Y, Y + h, "plaza", "bed");
-    flat(rect(-4637, -4631, -1775, -1660), "plaza");
-    flat(rect(-4666, -4637, -1746, -1742), "plaza"); flat(rect(-4666, -4637, -1692, -1688), "plaza");
-    const LAWNS = [[-4666, -4637, -1775, -1746], [-4666, -4637, -1742, -1692], [-4666, -4637, -1688, -1660], [-4666, -4624, -1805, -1775]];
-    for (const [x0, x1, z0, z1] of LAWNS) flat(rect(x0, x1, z0, z1), "lawn");
-    bed(-4663, -4655, -1771, -1764); bed(-4650, -4640, -1722, -1713); bed(-4664, -4654, -1684, -1677); bed(-4641, -4634, -1801, -1794);
-    // shade trees in clusters on the lawns: a jittered 8.5 m grid, a cell kept where a coarse seeded field says so
-    LAWNS.forEach(([x0, x1, z0, z1], j) => {
-      for (let x = x0 + 4; x < x1 - 3; x += 7) for (let z = z0 + 4; z < z1 - 3; z += 7) {
-        const s = x * 0.13 + z * 0.71 + j * 17;
-        if (hash(Math.floor((x - x0) / 14) * 3.1 + Math.floor((z - z0) / 14) * 7.7 + j) < 0.35 && hash(s) < 0.8) continue;
-        if (hash(s * 1.3) < 0.12) continue;
-        plant(hash(s * 2.1) < 0.72 ? "round" : "upright", x + (hash(s * 3.3) - 0.5) * 2.5, Y, z + (hash(s * 4.7) - 0.5) * 2.5, 1.0 + 0.4 * hash(s * 5.9));
-      }
-    });
-    // planting beds: north of the Music Hall, down the walk beside the arena, beside and east of the Music Hall (the
-    // plan's grove, its trees on the three beds)
-    for (const [x0, x1] of [[-4574, -4560], [-4556, -4542], [-4538, -4524], [-4520, -4506]]) bed(x0, x1, -1772, -1765);
-    for (const [z0, z1] of [[-1908, -1892], [-1884, -1868], [-1860, -1844], [-1836, -1820]]) bed(-4573.5, -4570.5, z0, z1);
-    bed(-4497.5, -4494.5, -1771, -1727); bed(-4497.5, -4494.5, -1693, -1663);
-    for (const x0 of [-4490, -4481, -4472]) {
-      bed(x0, x0 + 3, -1711, -1664);
-      for (let z = -1706.5; z < -1666; z += 9.5) plant(hash(x0 + z) < 0.5 ? "multi" : "round", x0 + 1.5, Y + 0.25, z, 0.75 + 0.25 * hash(z * 0.3 + x0));
-    }
-    // trees in grates: the walk in front of the garage's shops, and a row down the Monroe St corridor
     const grate = (x, z) => box(x - 0.75, x + 0.75, z - 0.75, z + 0.75, Y, Y + 0.08, "grate", "grate");
     const treeInGrate = (x, z, kind, s) => { grate(x, z); plant(kind, x, Y, z, s); };
-    for (let x = -4660; x < -4582; x += 9.5) treeInGrate(x, -1808.2, "upright", 0.8 + 0.2 * hash(x));
-    for (let x = -4572; x < -4398; x += 9) treeInGrate(x, -1783, "round", 0.85 + 0.25 * hash(x * 0.7));
+    /*
+     * The parks, traced from the September 2026 landscape roof plan in its own pixels (pl): free-form lawns and leaf-shaped
+     * beds behind low curbs. The plan has no legend for them: which is lawn, planting or paving is read off its drawing.
+     */
+    const ring = (pts) => smooth(pts.map((p) => pl(...p)));
+    const lawn = (pts) => slab(ring(pts), 0, 0.2, "walk", "lawn"), bed = (pts, h = 0.4) => slab(ring(pts), 0, h, "walk", "bed"), sharp = (pts, h, top, tint) => slab(pts.map((p) => pl(...p)), 0, h, "walk", top, tint);
+    const tree = (u, v, kind = "round", s = 1, y = 0.15) => { const [x, z] = pl(u, v); plant(kind, x, y, z, s * (0.9 + 0.2 * hash(u * 0.7 + v))); };
+    const bench = (u, v, w, d, ang = 0) => slab(turned(...pl(u, v), w, d, ang + 0.03), 0, 0.5, "metal", "metal", [0.82, 0.78, 0.7]);
+    // the West Park, north: a waisted lawn between two long beds
+    lawn([[74, 456], [103, 456], [115, 470], [119, 487], [116, 505], [111, 522], [110, 540], [108, 556], [110, 570], [86, 576], [75, 566], [69, 545], [74, 525], [78, 505], [74, 485], [67, 469]]);
+    bed([[47, 456], [64, 456], [60, 469], [68, 487], [71, 505], [66, 525], [61, 545], [66, 565], [76, 577], [48, 581]]);
+    bed([[108, 453], [134, 453], [136, 466], [128, 480], [134, 494], [138, 505], [129, 515], [122, 525], [115, 521], [119, 505], [123, 488], [119, 470]]);
+    bed([[121, 543], [137, 565], [133, 575], [115, 574]]);
+    for (const [u, v, k] of [[54, 463], [60, 478, "upright"], [60, 500], [54, 520], [53, 548, "upright"], [58, 568], [120, 461], [127, 500], [122, 514, "multi"], [126, 565, "multi"], [97, 505]]) tree(u, v, k, 1.1);
+    // the rounded court (25 x 37 m; the plan gives no use for it), benches on its long sides, and the smaller one south of it
+    slab(smooth([[62, 595], [72, 591], [116, 584], [124, 588], [134, 636], [143, 684], [139, 690], [92, 699], [84, 696], [72, 640]].map((p) => pl(...p)), 2), 0, 0.2, "walk", "paver", [0.86, 0.79, 0.7]);
+    for (const [u, v] of [[70, 627], [79, 672]]) bench(u, v, 0.9, 7, -0.17); for (const [u, v] of [[137, 636], [146, 685]]) bench(u, v, 0.9, 6, -0.17);
+    bed([[47, 604], [60, 604], [68, 645], [78, 690], [72, 698], [60, 660]]);
+    for (const [u, v, k] of [[139, 594], [147, 620, "upright"], [147, 632], [58, 640, "multi"], [66, 672], [50, 690]]) tree(u, v, k, 1);
+    slab(smooth([[88, 713], [96, 709], [132, 703], [139, 707], [143, 731], [138, 736], [100, 743], [92, 739]].map((p) => pl(...p)), 2), 0, 0.2, "walk", "paver", [0.86, 0.79, 0.7]);
+    slab(Array.from({ length: 12 }, (_, i) => pl(114 + 6 * Math.cos(i * Math.PI / 6), 723 + 6 * Math.sin(i * Math.PI / 6))), 0, 0.6, "walk", "sedum");
+    // small planted plots between the court and Adams St, and the garden of round mounds
+    for (const p of [[[84, 700], [106, 697], [104, 704], [88, 708]], [[120, 696], [146, 691], [147, 701], [124, 700]], [[50, 706], [69, 712], [66, 736], [54, 744], [47, 730]], [[50, 750], [68, 748], [74, 762], [60, 770], [49, 768]],
+      [[49, 776], [66, 778], [68, 798], [56, 802], [47, 792]], [[104, 748], [126, 747], [130, 760], [112, 764]], [[134, 738], [147, 738], [148, 766], [138, 766]]]) bed(p);
+    sharp([[84, 766], [145, 773], [136, 814], [75, 810]], 0.2, "paver", [0.86, 0.79, 0.7]);
+    for (const [u, v, a, b] of [[124, 778, 15, 6], [95, 795, 10, 10], [122, 801, 11, 7]]) for (const [f, h] of [[1, 0.5], [0.55, 0.9]]) slab(Array.from({ length: 12 }, (_, i) => pl(u + f * a * Math.cos(i * Math.PI / 6), v + f * b * Math.sin(i * Math.PI / 6))), 0, h, "walk", f === 1 ? "bed" : "sedum");
+    bed([[62, 812], [88, 815], [92, 826], [66, 826]]); bed([[104, 817], [146, 813], [148, 825], [106, 826]]);
+    for (const [u, v, k] of [[93, 703], [137, 696, "multi"], [58, 722], [59, 758], [57, 788, "upright"], [116, 755, "multi"], [141, 745], [142, 760, "upright"], [76, 820], [140, 819]]) tree(u, v, k, 0.95);
+    // the garage's park: a lawn with a row of four trees, curved beds along the shops and the easement's walk
+    lawn([[124, 402], [160, 398], [212, 399], [236, 410], [242, 418], [226, 424], [180, 425], [128, 424], [116, 415]]);
+    for (const u of [135, 158, 182, 206]) tree(u, 413, "round", 1.15);
+    for (const p of [[[158, 375], [180, 372], [207, 374], [202, 385], [186, 391], [170, 388]], [[84, 420], [109, 396], [136, 384], [134, 394], [112, 411], [97, 424]], [[227, 384], [246, 392], [264, 405], [250, 407], [234, 398]],
+      [[264, 385], [292, 383], [320, 385], [330, 408], [318, 407], [290, 405], [276, 396]], [[250, 421], [290, 420], [334, 419], [334, 426], [290, 427], [250, 427]], [[82, 373], [116, 373], [114, 385], [97, 390], [86, 384]], [[48, 402], [74, 398], [80, 408], [62, 422], [48, 424]]]) bed(p);
+    for (const [u, v, k] of [[183, 380, "multi"], [60, 412], [100, 380, "multi"], [290, 394], [312, 396, "upright"], [110, 403, "multi"], [262, 424, "multi"], [320, 422, "multi"]]) tree(u, v, k, 0.9);
+    for (const u of [54, 60, 66, 72]) bench(u, 384, 0.5, 4);           // (the plan's row of racks by Damen Ave)
+    // north of the Music Hall: a leaf-shaped bed by the stair, then four garden rooms with tables and benches
+    for (const p of [[[267, 459], [300, 461], [343, 460], [340, 477], [326, 498], [313, 501], [305, 485], [286, 471]], [[330, 511], [345, 487], [357, 479], [367, 490], [364, 511]], [[372, 458], [404, 458], [405, 474], [382, 477], [371, 468]],
+      [[419, 460], [458, 459], [459, 481], [420, 480]], [[471, 458], [506, 458], [505, 467], [472, 467]], [[517, 460], [562, 458], [563, 484], [518, 481]]]) bed(p);
+    for (const [u, v, k] of [[330, 468], [300, 466, "multi"], [352, 498], [387, 466], [438, 470], [545, 470], [372, 507], [430, 507], [487, 508], [554, 492], [480, 462, "multi"]]) { if (v > 490 && u > 360) treeInGrate(...pl(u, v), "round", 0.85); else tree(u, v, k, 0.95, 0.35); }
+    for (const u0 of [390, 418, 471, 520]) for (let i = 0; i < 4; i++) for (const v of [490, 501]) if (Math.abs(u0 + i * 8 - 430) > 5 || v < 495) bench(u0 + i * 8 + 2, v, 0.8, 2.4);
+    /*
+     * Between the garage and the arena: a walk winding down from Madison St through leaf-shaped beds.
+     */
+    const line = [[334, 30], [345, 55], [357, 85], [364, 115], [362, 148], [350, 176], [335, 203], [331, 226], [338, 252], [353, 282], [366, 312], [369, 342], [362, 372], [354, 396]], way = [[], []];
+    line.forEach((p, i) => { const a = line[Math.max(0, i - 1)], b = line[Math.min(line.length - 1, i + 1)], L = Math.hypot(b[0] - a[0], b[1] - a[1]), nx = -(b[1] - a[1]) / L * 5, ny = (b[0] - a[0]) / L * 5; way[0].push([p[0] - nx, p[1] - ny]); way[1].unshift([p[0] + nx, p[1] + ny]); });
+    slab(ring([...way[0], ...way[1]]), 0, 0.12, "paver", "paver", [0.84, 0.76, 0.66]);
+    for (const p of [[[331, 98], [338, 86], [348, 100], [344, 118], [334, 112]], [[343, 128], [354, 128], [353, 150], [342, 170], [337, 150]], [[346, 190], [355, 205], [357, 224], [354, 248], [347, 256], [340, 240], [339, 212]],
+      [[336, 280], [348, 296], [357, 314], [350, 330], [340, 324], [335, 302]], [[340, 340], [352, 336], [360, 346], [352, 366], [343, 360]], [[371, 116], [378, 116], [378, 142], [372, 158], [368, 150], [372, 132]], [[365, 270], [372, 274], [378, 300], [378, 334], [374, 312], [370, 290]]]) bed(p);
+    for (const [u, v, k] of [[339, 103, "upright"], [346, 142, "upright"], [349, 215, "multi"], [348, 240, "upright"], [344, 305, "upright"], [349, 350, "multi"], [374, 128, "multi"]]) tree(u, v, k, 0.75, 0.35);
+    /*
+     * East of the Music Hall (the plan; the lawn in use for a concert on BrickVisual's terrace rendering): the event lawn,
+     * 26 x 56 m, a paved circle in a small square with boulders, and a grove of four rows of six trees.
+     */
+    slab([[586, 494], [663, 494], [663, 660], [586, 660]].map((p) => pl(...p)), 0, 0.2, "walk", "lawn");
+    slab(Array.from({ length: 20 }, (_, i) => pl(623 + 17 * Math.cos(i * Math.PI / 10), 691 + 17 * Math.sin(i * Math.PI / 10))), 0, 0.16, "walk", "paver", [0.86, 0.79, 0.7]);
+    slab(Array.from({ length: 12 }, (_, i) => pl(623 + 5.5 * Math.cos(i * Math.PI / 6), 691 + 5.5 * Math.sin(i * Math.PI / 6))), 0, 0.55, "walk", "sedum");
+    for (const [u, v, a] of [[592, 672, 0.4], [604, 668, 1.2], [642, 668, 0.2], [655, 673, 0.9], [592, 712, 1], [605, 715, 0.3], [641, 714, 1.3], [655, 709, 0.6]]) slab(smooth(turned(...pl(u, v), 2.4, 1.7, a), 2), 0, 0.7, "walk", "walk", [0.86, 0.85, 0.83]);
+    for (const u of [594, 611, 637, 654]) for (let k = 0; k < 6; k++) treeInGrate(...pl(u, 726 + 17 * k), "round", 0.8 + 0.12 * hash(u + k));
+    for (let x = -4496; x < -4398; x += 9) treeInGrate(x, -1783, "round", 0.85 + 0.25 * hash(x * 0.7));   // the Monroe St corridor's row, along the arena
     /*
      * Street trees in grates along the curbs, 9 m apart (ASSUMED: the plan's street trees, without their exact places),
      * a mix of round and upright crowns: `line` runs with the sidewalk on its left, the trees `o` metres in from the curb.
@@ -753,6 +894,29 @@ export function buildProject1901({ THREE, origin = FILM_ORIGIN, trees = true }) 
     const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ vertexColors: true, map: tileTexture(TILES[k]), side: THREE.DoubleSide }));
     mesh.name = k;
     group.add(mesh);
+  }
+  {                                                                 // the signs: a row of the canvas each
+    const cv = document.createElement("canvas"), P = [], U = [], C = []; cv.width = cv.height = 1024;
+    const c = cv.getContext("2d");
+    SIGNS.forEach((s, r) => {
+      c.save(); c.translate(0, r * 128); c.fillStyle = s.bg; c.fillRect(0, 0, 1024, 128);
+      c.fillStyle = s.fg; c.font = '700 92px "Helvetica Neue", Helvetica, Arial, sans-serif'; c.textBaseline = "middle"; c.textAlign = "center";
+      if (s.spacing && "letterSpacing" in c) c.letterSpacing = s.spacing + "px";
+      const f = Math.min(1, s.w * 0.94 / c.measureText(s.text).width);
+      c.translate(s.w / 2, 68); c.scale(f, 1); c.fillText(s.text, 0, 0); c.restore();
+      const u1 = s.w / 1024, v0 = 1 - (r * 128 + 124) / 1024, v1 = 1 - (r * 128 + 4) / 1024, e = [0.002, v0 + 0.004];
+      for (const q of s.quads) {
+        const at = (p, y, back) => [p[0] - (back ? 0.5 * q.n[0] : 0), y, p[1] - (back ? 0.5 * q.n[1] : 0)], { A, B, y0, y1 } = q;
+        const add = (pts, uv, k) => { for (const i of [0, 1, 2, 0, 2, 3]) { P.push(...pts[i]); U.push(...uv[i]); C.push(k, k, k); } }, edge = [e, e, e, e];
+        add([at(A, y0), at(B, y0), at(B, y1), at(A, y1)], [[0, v0], [u1, v0], [u1, v1], [0, v1]], q.shade);
+        for (const [a, b, ya, yb] of [[A, A, y0, y1], [B, B, y0, y1]]) add([at(a, ya), at(b, ya, 1), at(b, yb, 1), at(a, yb)], edge, q.shade * 0.85);
+        for (const y of [y0, y1]) add([at(A, y), at(B, y), at(B, y, 1), at(A, y, 1)], edge, q.shade * 0.8);
+      }
+    });
+    const t = new THREE.CanvasTexture(cv), geo = new THREE.BufferGeometry(); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8;
+    geo.setAttribute("position", new THREE.Float32BufferAttribute(P, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(U, 2)); geo.setAttribute("color", new THREE.Float32BufferAttribute(C, 3));
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: t, vertexColors: true, side: THREE.DoubleSide }));
+    m.name = "signs"; group.add(m);
   }
 
   /*
