@@ -24,7 +24,8 @@
  * ASSUMED (all as in the film unless said)
  *   - Tracks 10.9 m apart (5.45 m each side of the line: they spread from 4.3 m for the island), standard gauge, ties every 0.65 m, the rail line 0.15 m above the
  *     ground on its ballast (the film's is at its ground). Platforms 1.1 m above the rail (high platforms, for level
- *     boarding), one island 7.5 m wide, 176.5 m long; its canopy 4.45 m up. *   - The mezzanine's girders 1.2 m deep, about 7.2 m clear over the rail; stairs of 40 steps over 15 m; the house 12.5 m
+ *     boarding), one island 7.5 m wide, 176.5 m long; its canopy 4.45 m up.
+ *   - The mezzanine's girders 1.2 m deep, about 7.2 m clear over the rail; stairs of 40 steps over 15 m; the house 12.5 m
  *     long, 17.6 m wide, its roof 5.4 m up.
  *   - Signs: the station's name along the platforms, hung for arriving trains and along the canopy's front; exit signs
  *     over the stairs' feet; elevator signs. Plain text, no live departures (the boards inside are drawn blank).

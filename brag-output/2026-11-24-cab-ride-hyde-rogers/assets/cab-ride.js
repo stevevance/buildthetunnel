@@ -150,6 +150,7 @@ import { buildUnionParkNorth, unionParkNorthSite, unionParkNorthBuildingFootprin
 import { buildUnionParkWest, unionParkWestSite, unionParkWestBuildingFootprints } from "../model-library/union-park-west/union-park-west.js";
 import { buildVanBurenJacksonEast, vanBurenJacksonEastSite, vanBurenJacksonEastBuildingFootprints } from "../model-library/van-buren-jackson-east/van-buren-jackson-east.js";
 import { buildBullsTrainingCenter, bullsTrainingCenterSite, bullsTrainingCenterBuildingFootprints } from "../model-library/bulls-training-center/bulls-training-center.js";
+import { buildUnionStationTransitCenter, unionStationTransitCenterSite, unionStationTransitCenterBuildingFootprints } from "../model-library/union-station-transit-center/union-station-transit-center.js";
 /*
  * Buildings from the model library that stand in the film's distance, seen only from its aerials. Each row: slug, builder,
  * its ground (no street trees there), the city layer's boxes it replaces, and options. One table, so a new one is one line.
@@ -209,6 +210,7 @@ const DISTANT = [
   ["union-park-north", buildUnionParkNorth, unionParkNorthSite, unionParkNorthBuildingFootprints],
   ["union-park-west", buildUnionParkWest, unionParkWestSite, unionParkWestBuildingFootprints],
   ["van-buren-jackson-east", buildVanBurenJacksonEast, vanBurenJacksonEastSite, vanBurenJacksonEastBuildingFootprints],
+  ["union-station-transit-center", buildUnionStationTransitCenter, unionStationTransitCenterSite, unionStationTransitCenterBuildingFootprints],   // (and The Green at 320; the BMO Tower beside it stays the city layer's)
 ];
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
@@ -436,7 +438,6 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // The double-deckers (KISS) are left as they are. Off: the wire runs on to Howard/Clark and the train has four cars.
   const BATTERY = opts.battery ?? true;
   const CLOUDS = opts.clouds ?? true;                               // fair-weather clouds painted into the sky dome (assets/clouds.js; Steven, 2026-12-13: on, still, scattered); index.html?noclouds turns them off
-  const MEZZ = opts.mezz ?? true;                                  // Chicago/Halsted's mezzanine and station house (openStation's stair.mezz; Steven, 2026-12-08: "It is ready to go into the scene"); false brings back the elevator towers
   // Lake Michigan out to the horizon: the map tiles' water stops at the edges of the areas they cover, which left a
   // straight edge in the lake with bare ground beyond. One more piece of water, OSM's shore (assets/lake.js) closed
   // LAKE_OUT metres out in the lake; where it overlaps the tiles' water the two are the same colour at the same level.
@@ -1561,9 +1562,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const boxed = (rings) => rings.map(flatRing).map((r) => { const xs = r.filter((_, i) => i % 2 === 0), zs = r.filter((_, i) => i % 2); return { r, x0: Math.min(...xs), x1: Math.max(...xs), z0: Math.min(...zs), z1: Math.max(...zs) }; });
     const inBoxed = (x, z, list) => list.some((q) => x > q.x0 && x < q.x1 && z > q.z0 && z < q.z1 && inside(x, z, q.r));
     const DISTANT_FOOT = boxed(DISTANT.flatMap(([, , , foot]) => foot(city.origin)));
-    const TWICE = new Set([167, 36184, 38364, 38365, 38366, 38367, 38368, 38369]);   // the same building listed twice in the city file (the walls of the two flicker): the poorer copy left out
+    // the same building listed twice in the city file (the walls of the two flicker): the poorer copy left out, by its own
+    // number (b.i), never by its place in the list, which shifts whenever the city data or ?devmap-models changes; and exact
+    // copies (same number, same first corner) after the first
+    const TWICE = new Set([120, 9345, 10671]), drawn = new Set();
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
-      if (TWICE.has(k)) return;
+      const copy = `${b.i ?? `k${k}`}:${b.p[0]},${b.p[1]}`;
+      if (TWICE.has(b.i) || drawn.has(copy)) return;
+      drawn.add(copy);
       const bi = b.i === undefined ? k : b.i;            // its number in the film's first city file, so its colour stays the same in a wider one
       const n = b.p.length / 2 - 1;
       if (n < 3) return;
@@ -2614,8 +2620,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     // the station's stairs come up through Halsted's east parapet onto its sidewalk (see openStation): gaps there
     for (const sg of [1, -1]) {
-      // (3.95: the elevator's bridge beside the stair widens the opening)
-      const ss = (MEZZ ? [0, PLAT_OUT + 0.5] : [3.95, STAIR_IN, PLAT_OUT]).map((lat) => { let d = CH.d; while (d < LENGTH - 5 && at(d, sg * lat).p.x > VIA_X(at(d, sg * lat).p.z) + HALF) d += 0.25; const p = at(d, sg * lat).p; return H.sOf(p.x, p.z); });
+      const ss = [0, PLAT_OUT + 0.5].map((lat) => { let d = CH.d; while (d < LENGTH - 5 && at(d, sg * lat).p.x > VIA_X(at(d, sg * lat).p.z) + HALF) d += 0.25; const p = at(d, sg * lat).p; return H.sOf(p.x, p.z); });
       H.gaps[1].push([Math.min(...ss) - 0.7, Math.max(...ss) + 0.7]);
     }
     for (const st of [H, C]) st.breaks = [st.lo, st.hi, st.on, st.off, ...[HALF, HALF - PAR_W, st.other.curb].flatMap((k) => [st.cc - k, st.cc + k]), ...st.gaps[1].flat(), ...(st.bank || [])];
@@ -4207,7 +4212,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // 18th's: up onto the East 18th St footbridge, which crosses just past the north end of the island
   islandStation(M18, M18.island.edges, { top: BRIDGE_DECK, reach: (side) => bridgeCross(side) - BRIDGE_W / 2 });
   // Chicago/Halsted's: where a line `side` metres from the centreline passes under the Halsted St viaduct's east edge
-  openStation(CH, { top: VIA_DECK + (MEZZ ? 0.135 : 0), lift: !MEZZ, mezz: MEZZ, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > VIA_X(at(d, side).p.z) + VIA_HALF) d += 0.25; return d; } });
+  openStation(CH, { top: VIA_DECK + 0.135, mezz: true, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > VIA_X(at(d, side).p.z) + VIA_HALF) d += 0.25; return d; } });
   // Clybourn's: stairs down from each platform to a pedestrian tunnel under the tracks (assumed)
   openStation(CLY, { top: -3.6, down: true, reach: () => CLY.bridge });
   // (and the new stops on the UP North, all assumed, likewise)

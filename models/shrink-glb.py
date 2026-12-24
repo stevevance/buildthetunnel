@@ -7,7 +7,9 @@ Shrink a model's GLB for the gallery without changing how it looks or which prog
 The films' exporter writes every triangle with three vertices of its own and colors as 32-bit floats. This shares the
 vertices that are identical (an index buffer), stores colors as 16-bit whole numbers, and leaves out data that repeats.
 Core glTF only: no compression extension, so Blender, SketchUp and the rest still open the file. Prints the sizes and
-checks that every triangle's positions, normals and texture coordinates are bit for bit the same as before.
+checks that every triangle's positions, normals and texture coordinates are bit for bit the same as before. The exception is
+a model placed more than 1 km from its own origin: its positions are moved to the origin first (rounded to 32-bit floats), and
+the check compares with those moved positions, so it doesn't test the move itself.
 """
 import json, struct, sys
 import numpy as np

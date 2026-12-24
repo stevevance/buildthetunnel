@@ -2040,3 +2040,8 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
 - **Jefferson St** at the casino had no pavement in the film: the model's lies 5 cm below grade, under the film's flat ground. It's raised now,
   with the drop-offs' and the garage driveway's (`RESORT.traverse` in `assets/cab-ride.js`; the model is unchanged).
 - `tools/place-audio.mjs` needs `node --preserve-symlinks --preserve-symlinks-main`, as `model-library` is a link (`build.py` passes them).
+- **Buildings wrongly left out** (2026-12-24): the skip list for buildings listed twice went by place in the list and dropped three that aren't
+  duplicates, the warehouse at 1116 N Elston among them. It goes by OpenStreetMap building number (`b.i`) and exact copies now.
+- **Union Station Transit Center and The Green at 320** (`model-library/union-station-transit-center/`, 2026-12-24): the bus canopies, pavilion and
+  raised park by the BMO Tower, in place of a solid block over the bus lanes. From the 2025 aerial, LiDAR and Commons photos.
+- `?nomezz` is gone: Chicago/Halsted's elevator towers belonged to the old side platforms.

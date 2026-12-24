@@ -7,6 +7,8 @@
 #
 # <no-stop-dir>: copies of analysis/networks/scenario's GTFS zips and the street PBF, with stop
 # crosstownerstation-chicago-halsted-bally-s taken out of stop_times.txt and stops.txt in crosstowner-xroutes-gtfs.zip.
+no_stop <- commandArgs(trailingOnly = TRUE)[1]   # checked here, before the slow part
+if (is.na(no_stop) || !dir.exists(no_stop)) stop("Usage: Rscript analysis/r5r_casino_access.R <folder of the scenario network without the Chicago/Halsted stop>")
 options(java.parameters = "-Xmx11G")
 suppressMessages({library(r5r); library(data.table)})
 R <- normalizePath(file.path(dirname(sub("--file=", "", grep("--file=", commandArgs(), value = TRUE))), ".."))
@@ -20,7 +22,7 @@ xw <- fread(cmd=paste("zcat <", shQuote(file.path(R,"analysis/data/lodes/il_xwal
 xw <- xw[substr(cty,3,5) %in% c("031","043","089","097","111","197")]
 jb <- merge(od, xw, by.x="w_geocode", by.y="tabblk2020")[, .(id=w_geocode, lon=blklondd, lat=blklatdd, jobs)]
 cas <- data.table(id="casino", lon=-87.6458, lat=41.8945); ch <- data.table(id="Chicago/Halsted", lon=-87.647364, lat=41.895754)
-nets <- c(today=file.path(R,"analysis/networks/today"), without_stop=commandArgs(trailingOnly = TRUE)[1], with_stop=file.path(R,"analysis/networks/scenario"))
+nets <- c(today=file.path(R,"analysis/networks/today"), without_stop=no_stop, with_stop=file.path(R,"analysis/networks/scenario"))
 P <- list(); J <- list()
 for (n in names(nets)) { net <- build_network(nets[[n]])
   for (h in c("12:00","18:00")) {
