@@ -14,7 +14,13 @@
  *
  * While it runs, the commands above use it by themselves. It loads the film again when a file the film uses has changed,
  * or when PARAMS differ from the last call's, so a still is never out of date. It holds a few GB: stop it before a render.
+ *
+ * Loading the film also saves its camera at every half second (4 s more, only when assets/cab-ride.js has changed since), so
+ * tools/model-views.mjs can draw one model from the film's camera (film:<seconds>) without loading the film. To save them alone:
+ *
+ *   node tools/stills.mjs --cameras
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -24,7 +30,23 @@ import puppeteer from "puppeteer-core";
 const ROOT = path.join(path.dirname(fileURLToPath(import.meta.url)), "..");
 const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";   // (CHROME / CHROME_ARGS: as tools/direct-render.mjs, for a Linux droplet)
 const STATE = path.join(ROOT, "tools/.cache/stills-server.json");     // where a running --serve listens
+const CAMERAS = path.join(ROOT, "tools/.cache/film-cameras.json");    // the film's cameras, for tools/model-views.mjs
 const TYPES = { ".html": "text/html", ".js": "text/javascript", ".mjs": "text/javascript", ".json": "application/json", ".png": "image/png", ".jpg": "image/jpeg" };
+
+/* ---- where the film's camera is at every half second, taken from what it hands the renderer; nothing is drawn ---- */
+async function saveCameras(page) {
+  const film = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets/cab-ride.js"))).digest("hex").slice(0, 16);
+  try { if (JSON.parse(fs.readFileSync(CAMERAS, "utf8")).film === film) return; } catch { /* none saved yet */ }
+  const got = await page.evaluate(() => {
+    const ride = window.__cabRide, { renderer, scene, origin } = ride.debug, draw = renderer.render, at = {};
+    let cam = null;
+    renderer.render = (s, c) => { if (s === scene && c.isPerspectiveCamera) { c.updateMatrixWorld(); cam = { m: c.matrixWorld.toArray().map((v) => +v.toFixed(5)), fov: c.fov, aspect: c.aspect, near: c.near, far: c.far }; } };
+    try { for (let t = 0; t < ride.duration; t += 0.5) { cam = null; ride.render(t); if (cam) at[t] = cam; } } finally { renderer.render = draw; }
+    return { origin, at };
+  });
+  fs.mkdirSync(path.dirname(CAMERAS), { recursive: true });
+  fs.writeFileSync(CAMERAS, JSON.stringify({ film, ...got }));
+}
 
 /* ---- the film in a browser: draw(params, what) gives a PNG (base64), or for info:key,key the values ---- */
 async function openFilm() {
@@ -48,6 +70,7 @@ async function openFilm() {
     page.on("pageerror", (e) => { errors.push(e.message); console.error("page error:", e.message); });
     await page.goto(`http://127.0.0.1:${server.address().port}/index.html${params ? "?" + params : ""}`, { waitUntil: "load", timeout: 180000 });
     await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 }).catch((e) => { throw new Error(errors[0] ? `the film didn't load: ${errors[0]}` : e.message); });
+    if (/^((size=\d+x\d+|nocards|nominimap|nocaptions)(&|$))*$/.test(params)) await saveCameras(page).catch((e) => console.error("the film's cameras weren't saved:", e.message));
     loaded = params;
     page.on("error", () => { loaded = null; });                    // the page crashed: load it again for the next picture
   };
@@ -82,7 +105,10 @@ const running = async () => {                                       // the serve
   try { const s = JSON.parse(fs.readFileSync(STATE, "utf8")); return (await ask(s, { ping: true })).here ? s : null; } catch { return null; }
 };
 
-if (args[0] === "--stop") {
+if (args[0] === "--cameras") {
+  const film = await openFilm();
+  try { await film.load(""); console.log(CAMERAS); } finally { await film.close(); }
+} else if (args[0] === "--stop") {
   const s = await running();
   if (s) { await ask(s, { stop: true }); console.log("stopped"); } else console.log("no stills server is running");
 } else if (args[0] === "--serve") {
@@ -115,7 +141,7 @@ if (args[0] === "--stop") {
   console.log("ready"); idle();
 } else {
   const [outDir, ...times] = args;
-  if (!outDir || outDir.startsWith("--")) { console.error("usage: node tools/stills.mjs <out-dir> <seconds | p<view>@<stop> | info:key,...> ..., or --serve [minutes], or --stop"); process.exit(1); }
+  if (!outDir || outDir.startsWith("--")) { console.error("usage: node tools/stills.mjs <out-dir> <seconds | p<view>@<stop> | info:key,...> ..., or --serve [minutes], or --stop, or --cameras"); process.exit(1); }
   fs.mkdirSync(outDir, { recursive: true });
   const s = await running(), film = s ? null : await openFilm();
   try {

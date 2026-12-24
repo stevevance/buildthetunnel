@@ -44,27 +44,29 @@ it, the user decided. An XS fix may still go to a fresh agent.
 
 ## The detail list
 
-The user approves what gets drawn before anything is built.
+One agent researches and builds a model in one run, and the user reviews the finished model (Steven, 2026-12-23: all 11 lists shown
+before had been approved in full, so waiting for that approval changed nothing).
 
-1. Research and measure as usual (phase 1).
-2. **Propose 8-12 specific details**, most telling first. For each: what it is, its material and condition, where it goes, and
+1. Research and measure (phase 1), starting from the site pack ("Building faster").
+2. **Write down 8-12 specific details**, most telling first. For each: what it is, its material and condition, where it goes, and
    the photo or drawing that shows it, or "assumed". "Rusted steel channels on the north wall's end block (ssw-1.jpg)", not
    "metal details". Give the measured dimensions with it.
-3. **Stop and report the list.** The coordinator takes it to the user, with lists from other models waiting at the same time.
-4. Build once the approved list comes back, and say in the report what became of each item.
+3. Save the list as `refs/DETAILS-<date>.md`, 40 lines at most, and **build it straight away**. No separate build plan.
+4. **Stop and ask only about a real choice**: which state or date to show, going over the tier's triangles, a source that needs
+   permission, or evidence that contradicts itself on something large. Otherwise take the best-supported option and report it.
+5. Say in the report what became of each item, and what is assumed.
 
-- On the Mac the coordinator resumes the same agent with the approved list. On the droplet an agent can't wait, so it's two
-  runs: `models-run <slug> <brief> --job research`, which leaves its measurements and the list in `<slug>.md`, then a build
-  run with the approved list in its brief. The tier's budget covers both.
+- When the user asks to see the list first, stop after step 3 and wait. (On the droplet, where an agent can't wait, that is a `--job research` run,
+  then a build run.)
 - An XS fix needs no list.
 
 ## Phases and checkpoints
 
 | Phase | Share of the budget | Done when |
 |---|---|---|
-| 1. Research and measure | 25% | References saved, the dimensions written down, each marked measured or assumed, and the detail list approved |
+| 1. Research and measure | 25% | References saved, the dimensions written down, each marked measured or assumed, and the detail list saved |
 | 2. Build | 40% | The module builds without errors, within the tier's triangles and materials |
-| 3. Check | 25% | `--check` passes ("The check", below), in at most 3 rounds |
+| 3. Check | 25% | `--check` passes ("The check", below), in at most 2 rounds of fixes |
 | 4. Hook, notes, export, report | 10% | Everything under "Deliverables" |
 
 - At the end of each phase, compare the time and tool calls used against that phase's running share. If a phase has
@@ -72,12 +74,29 @@ The user approves what gets drawn before anything is built.
 - At 90% of the time or tool-call cap, stop. Leave a working state (the module builds, the film loads) and report what's
   left.
 
+## Building faster
+
+The nine updates of 2026-12-23 averaged 21.4 minutes each. These rules aim for 17 or less at the same quality: the check, the photo
+comparisons and the user's review of the finished model don't change.
+
+- **Start from the site pack.** Before launching an agent, the coordinator runs `tools/site-pack.py` (its header says how) into
+  `model-library/<slug>/private/pack/`, for all the waiting models at once. The agent reads `buildings.json` and the overlays, and doesn't fetch
+  the outlines, LiDAR or aerial again. Its heights are from 2022 and can miss tower roofs: compare them with the 2025 aerial.
+- **Record facts while the image is open:** position, size and hex color go in the detail list right then. Read only the parts of the module that
+  change, and make the first edit early.
+- **Change only what changes.** Edit function by function. Rewrite a file only when most of it changes, and only once.
+- **One full pass, then at most two rounds of fixes.** Make every listed detail before the first check. Then look at the whole contact
+  sheet, list everything wrong and fix it in one go; do that once more if needed. A failing check still has to be fixed. Anything else left
+  over goes in the report, for the user to decide.
+- **Look through the film's camera without loading the film.** Add `film:<seconds>` views to the check: a few seconds, against 45 or
+  more for `tools/stills.mjs`. Load the real film once, at the end, for the frames that go in the report.
+
 ## The check
 
 One command builds the model on its own, tests it and draws one contact sheet. Run it in this folder, on the Mac or the droplet:
 
 ```
-node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--expect <width>,<depth>,<top>] [--ref <photo>=<view>] [--glb]
+node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--expect <width>,<depth>,<top>] [--ref <photo>=<view>] [--glb] [film:<seconds> ...]
 ```
 
 - **It must pass** before you report: it builds and draws something, fits its tier, has no flicker, and its code and
@@ -87,6 +106,9 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 - **Look at `stills/check-sheet.png`**, not at single stills. Its last view has the Development Map's own light.
 - **Add your own close-ups** (`name=cx,cy,cz@lx,ly,lz@fov`) for a long or thin model, which the sheet's fixed views show badly.
   `--map-light`, without `--check`, draws them in the Development Map's light.
+- **Add `film:<seconds>`** for a model in the film: the contact sheet then shows it from the film's own camera at that second, and warns when
+  it's out of the picture. It draws the model alone, with no neighbors, haze or blur, so one real film frame is still needed at the end.
+  If it says no cameras are saved, run `node tools/stills.mjs --cameras` once.
 - **Use `--ref`** to put a photo or rendering beside the model from the same viewpoint, and fix what differs.
 - **Don't write your own** views, count, check or GLB script. If the tool lacks something, say so in the report.
 
@@ -121,8 +143,8 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 - **Two tries, then move on.** Don't rerun something that failed twice the same way (e.g. Nearmap's obliques never
   rendered). Note it and use another source.
 - **Use the shared tools** rather than writing new ones: `tools/model-views.mjs` for the check, stills, photo comparisons and
-  the GLB, and `tools/stills.mjs` for film frames. For more than one
-  round of film frames on the Mac, keep the film loaded with `node tools/stills.mjs --serve` (as a background task), and end it with
+  the GLB, and `tools/stills.mjs` for the final film frames. If more than one
+  round of real film frames can't be avoided on the Mac, keep the film loaded with `node tools/stills.mjs --serve` (as a background task), and end it with
   `--stop`: it saves the 35-40 s load each time, and holds a few GB.
 - **Brief a fresh subagent; don't fork the coordinator.** A fork starts with the coordinator's whole context. Malcolm X
   College and Damen Green Line, both forks, ended at about 320,000 tokens each, against about 200,000 for briefed
@@ -248,7 +270,8 @@ different from the Mac:
 1. Find the place: lon/lat, and what the scene draws there now (a generic city box, nothing, an older model).
 2. Check whether it's in view, and when: one or two `tools/stills.mjs` frames, or the film's timeline.
 3. Check which sources exist (renderings, drawings, Plan Commission decks).
-4. Pick the tier and fill in the brief template.
+4. Run `tools/site-pack.py` for every model waiting, and look at the overlay for anything built or demolished since 2022.
+5. Pick the tier and fill in the brief template.
 
 **Brief template**
 
@@ -260,8 +283,9 @@ What the user said: "<their words>"
 Where: <lon, lat>. In view: <t = ... | not in view>.
 What the scene has there now: <generic city box | nothing | an older model>.
 What to build: <bullets>
-This run: <research, ending with the detail list | build, with the approved list below>
-Approved details: <the list, once the user has approved it>
+Site data: model-library/<slug>/private/pack/ (from tools/site-pack.py; what it gets wrong here: <e.g. a building gone since 2022>)
+This run: research and build in one go
+Film seconds to check: <e.g. film:108 film:114, or "not in view">
 Make visuals look better, from above and from the street. Plausible planting, furniture and rooftop units are fine without a
 source, listed as assumed. Light aging if the building exists; new if it's proposed.
 Sources known so far: <renderings, drawings, refs/ folders>

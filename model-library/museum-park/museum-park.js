@@ -6,33 +6,35 @@
 // Where the numbers come from:
 //   - Footprints and the towers' parts: OpenStreetMap, November 2026, through the Chicago Cityscape CLI (the way ids are
 //     the keys of RINGS below).
-//   - Heights of the podiums and the mid-rises: Cook County's 2022 LiDAR (ISGS, the DSM less the DTM, sampled on a 3 m
-//     grid inside each footprint): NEMA's podium 50 m and its green-roofed wing 55.5 m (OSM 49 and 54), the lower podium
-//     round it 15 m; One Museum Park's base 14.4 m and its glass lobby 19.3 m; The Grant's base 15 m; Museum Tower's 15.5 m;
-//     Museum Pointe 82 m (OSM 88) on a 12.7 m podium; Museum Park Tower 1 61.5 m with a 66 m middle (OSM 85); Museum Park
-//     Tower 2 69 m (OSM 72) on a 13.5 m podium.
+//   - Measured, podiums and mid-rises: Cook County's 2022 LiDAR (above the area's median ground): NEMA's podium 50 m and its wing
+//     55.5 m; One Museum Park's podium 15.6 m and lobby 19.6 m; The Grant's base 15 m; Museum Tower's podium 15.5 m; Museum
+//     Pointe's shoulder 77.6 m and curved roof 84 m on a 12.7 m podium; Tower 1's slab 61.7 m, raised middle 65.4 m, dome 77.8 m and
+//     west strip 8.2 m; Tower 2's ends 62 m, raised middle 68.6 m and highest point 71.7 m on a 13.5 m podium.
+//   - Read from the 2025 county orthophoto: where the roofs' plant, wells, pools, lawns, decks and planting lie.
 //   - Heights of the five tall towers: the LiDAR has no returns from their roofs (it reads near the ground there), so
-//     these are OpenStreetMap's: NEMA's ten 12 m squares at 81 to 277 m, The Grant 181 m, Museum Tower 124 m, Sky55 129 m.
+//     these are OpenStreetMap's: NEMA's ten 12 m squares at 81 to 255 m (its top is the published 273.1 m), The Grant 181 m, Museum Tower 124 m, Sky55 129 m.
 //     One Museum Park's parts carry only levels (5 to 70); they are scaled to its published 221 m (725 ft).
 //   - Design, from photographs on Wikimedia Commons and the architects' and critics' descriptions:
 //       NEMA (Rafael Viñoly, 2019): dark glass in a light aluminium frame, a heavy pier at each corner of each 12 m
 //       square, the squares stepping up (Chicago Tribune, December 8, 2019); the setbacks planted (OSM roof:material
 //       grass); the podium white precast with vertical fins round its parking ("NEMA Chicago from NE.jpg", Kestreltail,
-//       2022, CC BY-SA 4.0; "NEMA, Near South Side, Chicago, IL, 2022.jpg", Valentinois26, CC BY-SA 4.0).
+//       2022, CC BY-SA 4.0; "NEMA, Near South Side, Chicago, IL, 2022.jpg", TonyTheTiger, CC BY-SA 4.0).
 //       One Museum Park (Pappageorge Haymes, 2009): blue glass with balconies on the lower, curved parts, which step
 //       back five times (CTBUH); the tallest part a silver ellipse of vertical fins, which run on past the top floor as
-//       an open screen, crowned by a wall of silver bands that winds round, rising to its peak ("20210220 One Museum Park
+//       an open screen, crowned by a wall of silver bands with a sloping top, highest at the north ("20210220 One Museum Park
 //       an the Grant from NEMA.jpg" and "Soldier Field, One Museum Park, the Grant, and Soldier Field, viewed from NEMA in
 //       February 2021.jpg", TonyTheTiger, CC BY-SA 4.0; "One Museum Park and One Museum Park West in 2011.JPG", Idej
 //       Elixe, CC BY-SA 3.0). (The architects' page also names a copper dome; no photograph shows one, so it is left out.)
 //       The Grant (One Museum Park West, Pappageorge Haymes, 2010): green glass with bands of balconies, a box with a
 //       taller rounded top that carries a steel-framed glass screen ("The-Grant-One-Museum-Park-West-Chicago-2014.jpg",
 //       Acediscovery, CC BY 4.0, and the photographs above).
-//       Museum Tower and Sky55: dark glass in a white grid ("One Museum Park from Sears Tower.JPG", 2008, public domain).
-//       The mid-rises: pale precast with punched windows and balconies (the same photograph).
-//   Assumed: the storey heights; the frame's, mullions' and spandrels' proportions; which columns have balconies; where
-//   One Museum Park's crown starts (205 m) and that its spiral makes one turn; The Grant's split of its 181 m between
-//   the box (164.5 m), the rounded top (176 m) and the screen (5 m); the screen's bracing; the podiums' colours.
+//       Museum Tower and Sky55: a curved blue-gray glass front, and a white grid on the flatter sides ("One Museum Park from Sears Tower.JPG", 2008, public domain).
+//       The mid-rises: pale precast piers, tall dark glass between them, stacked balconies, a heavy cornice (the same photograph).
+//   Assumed (the full list is in museum-park.md): the storey heights; bay, frame and mullion proportions; which corners have
+//   balconies and how deep; where One Museum Park's crown starts (205 m); The Grant's split of its 181 m; the depth of NEMA's
+//   frame; the heights of roof plant; furniture and planting; lobbies and canopies; the podiums' colors; the light aging.
+//
+//   108,486 triangles, 19 materials, 170 instances. The details are in parts/details.js, the geometry helpers in parts/kit.js.
 //
 //   import * as THREE from "three";
 //   import { buildMuseumPark, museumParkSite } from "./museum-park.js";
@@ -41,6 +43,9 @@
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's, Roosevelt Rd at the
 // lakefront). Pass { origin: MUSEUM_PARK_CENTRE } to have the cluster round (0, 0, 0). It needs a browser (or another DOM with
 // <canvas>): the facades are painted on canvas textures.
+import { makeKit } from "./parts/kit.js";
+import { addDetails, mtPick, skyPick } from "./parts/details.js";
+
 export const MUSEUM_PARK_CENTRE = [-87.6222, 41.8662];
 const FILM_ORIGIN = [-87.620063, 41.863968];
 
@@ -92,26 +97,26 @@ const OMP = 221 / 70;                                              // One Museum
 const OMP_CROWN = 205;                                             // where its crown starts (assumed; the fins, then the spiral)
 const PARTS = [
   // NEMA Chicago: the white podium under the tower's ten 12 m squares (dark glass in a light frame), stepping up
-  [509032412, 0, 15, "nemaPod", "grey"], [1581043622, 0, 50, "nemaPod", "pale"], [1581043623, 0, 55.5, "nemaPod", "grass"],
-  [1581043624, 0, 50, "nemaPod", "pale"],
-  [1333503937, 0, 81, "nema", "grass"], [1333503938, 0, 108, "nema", "grass"], [1333503939, 0, 135, "nema", "grass"],
-  [1333503940, 0, 180, "nema", "grass"], [1333503941, 0, 203, "nema", "grass"], [1333503946, 0, 216, "nema", "grass"],
-  [1333503942, 0, 226, "nema", "grass"], [1333503944, 0, 242, "nema", "grass"], [1333503943, 0, 255, "nema", "grass"],
-  [1333503945, 0, 277.2, "nema", "pale"],
+  [509032412, 0, 15, "nemaPod", "grey"], [1581043622, 0, 50, "nemaPod", "paverWarm"], [1581043623, 0, 55.5, "nemaPod", "paverWarm"],
+  [1581043624, 0, 50, "nemaPod", "paverWarm"],
+  [1333503937, 0, 81, "nema", "paver"], [1333503938, 0, 108, "nema", "paver"], [1333503939, 0, 135, "nema", "paver"],
+  [1333503940, 0, 180, "nema", "paver"], [1333503941, 0, 203, "nema", "paver"], [1333503946, 0, 216, "nema", "paver"],
+  [1333503942, 0, 226, "nema", "paver"], [1333503944, 0, 242, "nema", "paver"], [1333503943, 0, 255, "nema", "paver"],
+  [1333503945, 0, 273.1, "nema", "none"],
   // One Museum Park: the precast base and podium, the glass lobby, the blue parts with their balconies stepping up, and
   // the silver ellipse to its crown (added below)
-  [151479984, 0, 14.4, "precast", "grey"], [1267940234, 0, 14.4, "precast", "grey"], [1267940235, 0, 19.3, "omp", "grey"],
+  [151479984, 0, 15.5, "podium", "white"], [1267940234, 0, 15.6, "podium", "white"], [1267940235, 0, 19.6, "omp", "grey"],
   [1267940236, 0, 29 * OMP, "omp", "grey"], [1267940237, 0, 39 * OMP, "omp", "grey"], [1267940244, 0, 39 * OMP, "omp", "grey"],
   [1267940242, 0, 49 * OMP, "omp", "grey"], [1267940243, 0, 49 * OMP, "omp", "grey"], [1267940238, 0, 53 * OMP, "omp", "grey"],
-  [1267940239, 0, 66 * OMP, "omp", "grey"], [1267940241, 0, 66 * OMP, "omp", "grey"], [1267940240, 0, OMP_CROWN, "ompCore", "grey"],
+  [1267940239, 0, 66 * OMP, "omp", "grey"], [1267940241, 0, 66 * OMP, "omp", "grey"], [1267940240, 0, OMP_CROWN, "ompCore", "none"],
   // The Grant: its glass base, the shaft, the rounded top (its screen is added below)
-  [1554322545, 0, 15, "grant", "grey"], [1554322546, 0, 164.5, "grant", "grey"], [1554322547, 0, 176, "grant", "grey"],
+  [1554322545, 0, 15, "grant", "grey"], [1554322546, 0, 164.5, "grant", "white"], [1554322547, 0, 176, "grant", "none"],
   // Museum Tower on its podium; Museum Pointe, Museum Park Towers 1 and 2 (precast) on theirs; Sky55
-  [151477513, 0, 15.5, "podium", "grey"], [151477490, 0, 124, "mt", "pale"],
-  [151543012, 0, 12.7, "podium", "grey"], [151479987, 0, 82, "precast", "grey"],
-  [151479985, 0, 61.5, "precast", "grey"], [151479983, 0, 66, "precast", "grey"],
-  [151543013, 0, 13.5, "podium", "grey"], [151479986, 0, 69, "precast", "grey"],
-  [151544480, 0, 129, "sky", "pale"],
+  [151477513, 0, 15.5, "podium", "grey"], [151477490, 0, 115, "mt", "white"],
+  [151543012, 0, 12.7, "podium", "grey"], [151479987, 0, 77.6, "bays", "pointe"],
+  [151479985, 0, 8.2, "podium", "darkdeck"], [151479983, 0, 61.7, "bays", "tan"],
+  [151543013, 0, 13.5, "podium", "grey"], [151479986, 0, 62, "bays", "gravel"],
+  [151544480, 0, 123, "sky", "white"],
 ];
 // The footprints OpenStreetMap's own buildings give way to (the outer ones; every part lies inside one of them)
 const SITE_IDS = [509032412, 151479984, 1267940234, 151371817, 151477513, 151477490, 151543012, 151479987, 151479985,
@@ -140,9 +145,9 @@ export function buildMuseumPark({ THREE, origin = FILM_ORIGIN }) {
   const rnd = () => { seed = (seed * 16807) % 2147483647; return seed / 2147483647; };   // (the same every build)
 
   // ---- the facades, each painted once on a canvas and repeated by the walls' uv (u in tiles along the wall, v up) ----
-  const canvas = (draw) => {
-    const cv = document.createElement("canvas"); cv.width = cv.height = 256;
-    draw(cv.getContext("2d"));
+  const canvas = (draw, size = 256) => {
+    const cv = document.createElement("canvas"); cv.width = cv.height = size;
+    draw(cv.getContext("2d"), size);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
     return t;
   };
@@ -171,7 +176,7 @@ export function buildMuseumPark({ THREE, origin = FILM_ORIGIN }) {
     c.fillStyle = "#d6d7d6"; c.fillRect(0, 0, 256, 256);
     for (let r = 0; r < 2; r++) for (let k = 0; k < 8; k++) {
       const x = 10 + k * 29.5, y = r * 128 + 7, gr = c.createLinearGradient(0, y, 0, y + 112);
-      gr.addColorStop(0, "#7f97a3"); gr.addColorStop(0.3, "#34494f"); gr.addColorStop(1, ["#2c3f45", "#33474d", "#283a40"][Math.floor(rnd() * 3)]);
+      gr.addColorStop(0, "#8fb0bd"); gr.addColorStop(0.3, "#5d8899"); gr.addColorStop(1, ["#2f4f5c", "#41636f", "#38596a"][Math.floor(rnd() * 3)]);
       c.fillStyle = gr; c.fillRect(x, y, 27, 112);
     }
     c.fillStyle = "#e2e3e2"; c.fillRect(0, 0, 10, 256); c.fillRect(246, 0, 10, 256);   // the piers, half a pier each edge
@@ -195,60 +200,77 @@ export function buildMuseumPark({ THREE, origin = FILM_ORIGIN }) {
       c.fillStyle = "rgba(0,0,0,0.25)"; c.fillRect(k * pw + 4, r * ph + ph * 0.05, pw - 8, ph * 0.75);
       c.fillStyle = "#f0ece2"; c.fillRect(k * pw + 2, (r + 1) * ph - ph * 0.12, pw - 4, ph * 0.08);
     }
+    streaks(c, 256, 14);
+  });
+  // faint seeded rain streaks down a light wall
+  const streaks = (c, n, count) => { for (let k = 0; k < count; k++) { const x = rnd() * n, y = rnd() * n, h = (0.1 + 0.35 * rnd()) * n; c.fillStyle = `rgba(60,52,40,${0.04 + 0.03 * rnd()})`; for (const o of [0, -n]) c.fillRect(x, y + o, (0.004 + 0.012 * rnd()) * n, h); } };
+  // the mid-rises' wall: two 5 m bays by four floors (10 x 12.8 m), pale precast piers and tall dark glass between them
+  const bays = canvas((c, n) => {
+    const mx = n / 10, my = n / 12.8;
+    c.fillStyle = "#ded8cc"; c.fillRect(0, 0, n, n); streaks(c, n, 26);
+    for (let k = 0; k < 2; k++) for (let r = 0; r < 4; r++) {
+      const x = (k * 5 + 0.65) * mx, y = r * 3.2 * my, w = 3.7 * mx, h = 3.2 * my;
+      c.fillStyle = "#3b3a3a"; c.fillRect(x, y, w, h);                                         // the frame
+      for (let i = 0; i < 3; i++) {
+        const px = x + (0.08 + i * 1.21) * mx, pw = 1.12 * mx, tone = ["#1c1b1f", "#23262b", "#3a4046", "#2a2f35"][Math.floor(rnd() * 4)], gr = c.createLinearGradient(0, y, 0, y + h);
+        gr.addColorStop(0, "#56636d"); gr.addColorStop(0.35, tone); gr.addColorStop(1, tone);
+        c.fillStyle = gr; c.fillRect(px, y + 0.08 * my, pw, 2.62 * my);
+        if (rnd() < 0.3) { c.fillStyle = "rgba(214,206,190,0.45)"; c.fillRect(px, y + 0.08 * my, pw, (0.5 + 1.1 * rnd()) * my); }   // a blind
+      }
+      c.fillStyle = "#8b857d"; c.fillRect(x, y + 2.74 * my, w, 0.4 * my); c.fillStyle = "#6e6864"; c.fillRect(x, y + 3.08 * my, w, 0.12 * my);
+    }
+  }, 512);
+  // Museum Tower's and Sky55's flatter sides: dark windows in a white grid, two 3 m bays by two floors
+  const grid = canvas((c, n) => {
+    c.fillStyle = "#eceeee"; c.fillRect(0, 0, n, n); streaks(c, n, 8);
+    for (let k = 0; k < 2; k++) for (let r = 0; r < 2; r++) {
+      const x = (k + 0.1) * n / 2, y = (r + 0.04) * n / 2, w = 0.8 * n / 2, h = 0.78 * n / 2, gr = c.createLinearGradient(0, y, 0, y + h);
+      gr.addColorStop(0, "#4a5560"); gr.addColorStop(0.4, "#1b1d22"); gr.addColorStop(1, ["#1b1d22", "#262b31"][Math.floor(rnd() * 2)]);
+      c.fillStyle = gr; c.fillRect(x, y, w, h); c.fillStyle = "#59636b"; c.fillRect(x + w / 2 - 1, y, 2, h);
+    }
   });
   // [texture, tile width m, tile height m, glassy, whole tiles per wall (so a pattern meets each corner)]
   const FACADES = {
     nema: [nema, 12, 6.7, true, true],
     nemaPod: [fins, 12, 6, false, false],
-    ompCore: [curtain({ cols: 8, rows: 4, tones: ["#4d6274", "#5a6f80", "#68798a", "#7a8a98"], mullion: "#d9dee2", mw: 5, spandrel: "#56697a", spH: 0.06 }), 12, 4 * OMP, true, false],
-    omp: [curtain({ cols: 6, rows: 4, tones: ["#2f4a6b", "#365375", "#3e5b7c", "#2a4462"], mullion: "#aeb8c2", spandrel: "#3a5272", balc: 0.4 }), 9, 4 * OMP, true, false],
-    grant: [curtain({ cols: 6, rows: 4, tones: ["#3f6f6c", "#477a75", "#36625f", "#53837c"], mullion: "#b9c6c3", spandrel: "#3e6662", balc: 0.45 }), 9, 13, true, false],
-    mt: [curtain({ cols: 8, rows: 4, tones: ["#33475a", "#3b5064", "#2e4253"], mullion: "#e6e8e8", mw: 7, spandrel: "#4a5c6c", spH: 0.08 }), 12, 12.8, true, false],
-    sky: [curtain({ cols: 6, rows: 2, tones: ["#30465d", "#384f67", "#2b4055"], mullion: "#eceeec", mw: 6, spandrel: "#eceeec", spH: 0.12 }), 9, 6.4, true, false],
-    precast: [punched("#e5dfd0", "#59636c", 3, 2, 0.5, 0.55, 0.3), 6, 6, false, false],
+    ompCore: [curtain({ cols: 8, rows: 4, tones: ["#4d6274", "#5a6f80", "#68798a", "#7a8a98"], mullion: "#e6ebee", mw: 9, spandrel: "#56697a", spH: 0.06 }), 12, 4 * OMP, true, false],
+    omp: [curtain({ cols: 6, rows: 4, tones: ["#2b4a66", "#345674", "#192c3a", "#405366"], mullion: "#8fa3b0", spandrel: "#6f8794", spH: 0.09 }), 9, 4 * OMP, true, false],
+    grant: [curtain({ cols: 6, rows: 4, tones: ["#3f6e72", "#386368", "#294a4f", "#4c7f82"], mullion: "#8fa9a8", spandrel: "#668688", spH: 0.09 }), 9, 12.88, true, false],
+    mt: [curtain({ cols: 8, rows: 4, tones: ["#3b484c", "#667178", "#26343d", "#34434a"], mullion: "#8b979c", spandrel: "#55636a" }), 12, 12.8, true, false],
+    sky: [curtain({ cols: 6, rows: 2, tones: ["#1d2b3c", "#2e4657", "#576779", "#263a4c"], mullion: "#8796a3", spandrel: "#46586a" }), 9, 6.4, true, false],
+    grid: [grid, 6, 6.4, false, 2],
+    bays: [bays, 10, 12.8, false, 2],
     podium: [punched("#c9bda6", "#4b5560", 3, 2, 0.45, 0.5), 6, 7, false, false],
   };
   const MATS = {};
   for (const [k, [map, , , glassy]] of Object.entries(FACADES))
     MATS[k] = new THREE.MeshStandardMaterial({ map, roughness: glassy ? 0.3 : 0.85, metalness: glassy ? 0.2 : 0, vertexColors: true });
-  const ROOFS = {
-    grey: new THREE.MeshStandardMaterial({ color: 0x8f9396, roughness: 0.9 }),
-    pale: new THREE.MeshStandardMaterial({ color: 0xd8d2d2, roughness: 0.9 }),
-    grass: new THREE.MeshStandardMaterial({ color: 0x6d8a4e, roughness: 1 }),
-  };
 
   // ---- a prism: walls from y0 to y1 round the ring (smooth where the wall curves, sharp at corners), and a flat roof ----
-  const prism = (pts, y0, y1, mat, tileW, tileH, glassy, whole, roof) => {
+  //      `fkey` names the facade, or `pick(x, z)` does for each edge by its middle; `roof` is a colour of the kit, or "none"
+  const prism = (pts, y0, y1, fkey, roof, pick = null, tint = 1) => {
     pts = outward(pts);
     const n = pts.length, en = [];
     for (let i = 0; i < n; i++) {                                 // each edge's outward normal and length
       const p = pts[i], q = pts[(i + 1) % n], dx = q[0] - p[0], dz = q[1] - p[1], l = Math.hypot(dx, dz) || 1;
       en.push([dz / l, -dx / l, l]);
     }
-    const pos = [], nor = [], uv = [], col = [];
-    const shade = (y) => glassy ? 0.86 + 0.24 * Math.min(1, y / 220) : 1;   // glass reflects more sky higher up
+    const shade = (y, glassy) => tint * (glassy ? 0.86 + 0.24 * Math.min(1, y / 220) : 1);   // glass reflects more sky higher up
     let u = 0;
     for (let i = 0; i < n; i++) {
       const p = pts[i], q = pts[(i + 1) % n], e = en[i], pe = en[(i + n - 1) % n], ne = en[(i + 1) % n];
+      const f = pick ? pick((p[0] + q[0]) / 2, (p[1] + q[1]) / 2) : fkey, [, tileW, tileH, glassy, whole] = FACADES[f], pos = [], nor = [], uv = [], col = [];
       // at each end, average with the neighbouring edge's normal if the wall turns less than 35 degrees there
       const avg = (o) => { const d = e[0] * o[0] + e[1] * o[1]; if (d < 0.82) return [e[0], e[1]]; const x = e[0] + o[0], z = e[1] + o[1], l = Math.hypot(x, z); return [x / l, z / l]; };
       const n0 = avg(pe), n1 = avg(ne), v0 = y0 / tileH, v1 = y1 / tileH;
-      const u0 = whole ? 0 : u / tileW, u1 = whole ? Math.max(1, Math.round(e[2] / tileW)) : (u + e[2]) / tileW;
+      // (whole: whole tiles on each wall; a number: whole bays, that many to a tile, and a wall under 3 m is all pier)
+      const u0 = whole ? 0 : u / tileW, u1 = !whole ? (u + e[2]) / tileW : whole === true ? Math.max(1, Math.round(e[2] / tileW)) : e[2] < 3 ? 0.03 : Math.max(1, Math.round(e[2] * whole / tileW)) / whole;
       const V = [[p, y0, n0, u0, v0], [q, y1, n1, u1, v1], [q, y0, n1, u1, v0], [p, y0, n0, u0, v0], [p, y1, n0, u0, v1], [q, y1, n1, u1, v1]];
-      for (const [pt, y, nn, uu, vv] of V) { pos.push(pt[0], y, pt[1]); nor.push(nn[0], 0, nn[1]); uv.push(uu, vv); const s = shade(y); col.push(s, s, s); }
+      for (const [pt, y, nn, uu, vv] of V) { pos.push(pt[0], y, pt[1]); nor.push(nn[0], 0, nn[1]); uv.push(uu, vv); const s = shade(y, glassy); col.push(s, s, s); }
+      kit.raw(MATS[f], pos, nor, uv, col);
       u += e[2];
     }
-    const geo = new THREE.BufferGeometry();
-    geo.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    geo.setAttribute("normal", new THREE.Float32BufferAttribute(nor, 3));
-    geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-    geo.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-    g.add(new THREE.Mesh(geo, mat));
-    if (roof) {
-      const top = new THREE.ShapeGeometry(new THREE.Shape(pts.map(([x, z]) => new THREE.Vector2(x, -z))));
-      top.rotateX(-Math.PI / 2); top.translate(0, y1, 0);
-      g.add(new THREE.Mesh(top, roof));
-    }
+    if (roof && roof !== "none") kit.poly(roof, pts, y1, tint);
   };
   // Parts nest (a podium's outline runs along its tower's), so two would draw one stretch of wall in the same plane, which
   // flickers. The lower part stands 4 cm proud of the taller one behind it, so its wall is the one seen (2026-12-21).
@@ -270,7 +292,10 @@ export function buildMuseumPark({ THREE, origin = FILM_ORIGIN }) {
     const k = Math.max(-1, ...done.filter((o) => share(o.pts, part.pts)).map((o) => steps.get(o.p[0]))) + 1;
     steps.set(part.p[0], k); done.push(part);
   }
-  for (const [id, y0, y1, f, r] of PARTS) { const [, w, h, glassy, whole] = FACADES[f]; prism(proud(ring(id), 0.04 * steps.get(id)), y0, y1, MATS[f], w, h, glassy, whole, ROOFS[r]); }
+  const kit = makeKit({ THREE, g, outward, proud, canvas });
+  const wall = (id) => proud(ring(id), 0.04 * steps.get(id));       // the outline a part's walls really stand on
+  for (const [id, y0, y1, f, r] of PARTS) prism(wall(id), y0, y1, f, r, { mt: mtPick, sky: skyPick }[f], f.startsWith("nema") ? 1 : 0.97 + 0.06 * rnd());
+  addDetails({ THREE, g, kit, ring, wall, proud, outward, prism, OMP, OMP_CROWN, parts: PARTS });
 
   // ---- a wall round a ring, open (no roof), its top at y0 + top(s), s from 0 to 1 once round from the ring's first point;
   //      u in metres / tileW along it, v from 0 at y0 to 1 at its top ----
@@ -290,26 +315,31 @@ export function buildMuseumPark({ THREE, origin = FILM_ORIGIN }) {
     geo.computeVertexNormals();
     g.add(new THREE.Mesh(geo, mat));
   };
-  // ---- One Museum Park's crown, as the photographs show it: the ellipse's silver fins run on 7 m past its top floor as an
-  //      open screen, and above them a wall of silver bands winds once round, rising to 221 m at its peak ----
+  // ---- One Museum Park's crown, as the photographs show it: the ellipse's fins run on past its top floor as an open screen,
+  //      and over them stands a wall of silver bands whose top slopes, highest at the north tip, down to the south-west ----
   {
-    const pts = ring(1267940240);
-    // (start the spiral at the ring's north-west, so its peak is over the west side, toward the Loop, as in the photographs)
-    let k0 = 0; pts.forEach(([x, z], k) => { if (x + z < pts[k0][0] + pts[k0][1]) k0 = k; });
-    const turned = [...pts.slice(k0), ...pts.slice(0, k0)];
+    const pts = outward(ring(1267940240)), low = (z) => Math.max(0, Math.min(1, (z + 123.6) / 34.5));   // 0 at the north tip, 1 at the south-west end
+    const crown = (base, top, mat, tileW, tileH) => {
+      let u = 0;
+      pts.forEach((p, i) => {
+        const q = pts[(i + 1) % pts.length], l = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [(q[1] - p[1]) / l, 0, -(q[0] - p[0]) / l], pos = [], nor = [], uv = [];
+        for (const [o, k] of [[p, 0], [p, 1], [q, 1], [p, 0], [q, 1], [q, 0]]) { const f = low(o[1]), y = k ? top(f) : base(f); pos.push(o[0], y, o[1]); nor.push(...n); uv.push((u + (o === q ? l : 0)) / tileW, tileH ? (y - 205) / tileH : k); }
+        kit.raw(mat, pos, nor, uv, []); u += l;
+      });
+    };
     const finTex = canvas((c) => {
-      c.clearRect(0, 0, 256, 256); c.fillStyle = "rgba(170,190,205,0.35)"; c.fillRect(0, 0, 256, 256);
-      c.fillStyle = "#dfe4e7"; for (let k = 0; k < 8; k++) c.fillRect(k * 32, 0, 7, 256);
+      c.clearRect(0, 0, 256, 256); c.fillStyle = "rgba(120,145,165,0.35)"; c.fillRect(0, 0, 256, 256);
+      c.fillStyle = "#c3d0d8"; for (let k = 0; k < 8; k++) c.fillRect(k * 32, 0, 7, 256);
       c.fillRect(0, 0, 256, 6);
     });
     const bandTex = canvas((c) => {
-      for (let r = 0; r < 8; r++) { c.fillStyle = r % 2 ? "#b9c1c7" : "#dde2e5"; c.fillRect(0, r * 32, 256, 32); }
-      c.fillStyle = "rgba(60,70,80,0.35)"; for (let r = 0; r < 8; r++) c.fillRect(0, r * 32 + 28, 256, 4);
+      for (let r = 0; r < 8; r++) { c.fillStyle = r % 2 ? "#b4c0c8" : "#cdd6db"; c.fillRect(0, r * 32, 256, 32); }
+      c.fillStyle = "#8296a5"; for (let r = 0; r < 8; r++) c.fillRect(0, r * 32 + 28, 256, 4);
     });
     const finMat = new THREE.MeshStandardMaterial({ map: finTex, transparent: true, roughness: 0.35, metalness: 0.3, side: THREE.DoubleSide, depthWrite: false });
-    const bandMat = new THREE.MeshStandardMaterial({ map: bandTex, roughness: 0.4, metalness: 0.3, side: THREE.DoubleSide });
-    screen(turned, OMP_CROWN, () => 7, finMat, 12);
-    screen(turned, OMP_CROWN + 7, (s) => 1.2 + (221 - OMP_CROWN - 8.2) * s, bandMat, 12);
+    const bandMat = new THREE.MeshStandardMaterial({ map: bandTex, roughness: 0.45, metalness: 0.1, side: THREE.DoubleSide });
+    crown(() => OMP_CROWN, (f) => 206 + 7 * f, finMat, 12);
+    crown((f) => 206 + 7 * f, (f) => 221 - 5 * f, bandMat, 12, 8);
   }
   // ---- The Grant's crown: a steel-framed glass screen round its rounded top, 5 m tall, braced on the diagonal ----
   {
@@ -322,6 +352,7 @@ export function buildMuseumPark({ THREE, origin = FILM_ORIGIN }) {
     const mat = new THREE.MeshStandardMaterial({ map: tex, transparent: true, roughness: 0.35, metalness: 0.3, side: THREE.DoubleSide, depthWrite: false });
     screen(ring(1554322547), 176, () => 5, mat, 6);
   }
+  kit.finish();
   g.traverse((o) => { if (o.isMesh) { o.castShadow = !o.material.transparent; o.receiveShadow = true; } });
   return g;
 }

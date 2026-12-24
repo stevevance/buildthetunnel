@@ -41,16 +41,26 @@ window.build = async (module, fn, centre, opts, groundY = -0.05) => {
   scene.add(...lights, ground, obj);
   scene.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(obj);
-  built = { scene, obj, mod, ground, lights, box, centre: centre ? mod[centre] : null };
+  built = { scene, obj, mod, ground, lights, box, centre: centre ? mod[centre] : null, origin: opts?.origin ?? (centre ? mod[centre] : null) };
   const r = (v) => +v.toFixed(1);
   return { min: box.min.toArray().map(r), max: box.max.toArray().map(r), ms };
 };
 
 /*
  * A view: { cam: [x, y, z], look: [x, y, z], fov }, { frame: [dx, dy, dz] } (from that direction, framed on the model), or
- * { street: [dx, dz] } (eye level, outside the model's box on that side, looking at it).
+ * { street: [dx, dz] } (eye level, outside the model's box on that side, looking at it), or { film, origin } (the film's camera,
+ * as tools/stills.mjs saves it, and the origin it's measured from).
  */
 const camera = (v, aspect = 16 / 9) => {
+  if (v.film) {
+    const f = new THREE.PerspectiveCamera(v.film.fov, v.film.aspect, v.film.near, v.film.far), o = v.origin, at = built.origin, g = built.box.getCenter(new THREE.Vector3());
+    f.matrix.fromArray(v.film.m).decompose(f.position, f.quaternion, f.scale);
+    if (o && at) { f.position.x -= (at[0] - o[0]) * 111320 * Math.cos(o[1] * Math.PI / 180); f.position.z -= (o[1] - at[1]) * 111070; }   // (the model is built round its own centre)
+    built.ground.position.x = g.x; built.ground.position.z = g.z;
+    f.near = Math.max(v.film.near, 0.5 * built.box.distanceToPoint(f.position)); f.far = Math.max(v.film.far, f.near + 1000);
+    f.updateProjectionMatrix(); f.updateMatrixWorld(true);
+    return f;
+  }
   const cam = new THREE.PerspectiveCamera(v.fov || 40, aspect, 0.1, 8000), c = built.box.getCenter(new THREE.Vector3()), s = built.box.getSize(new THREE.Vector3());
   if (v.frame) { cam.position.copy(c).add(new THREE.Vector3(...v.frame).normalize().multiplyScalar(s.length() * (v.far || 0.62))); cam.lookAt(c); }
   else if (v.street) {
@@ -64,6 +74,7 @@ const camera = (v, aspect = 16 / 9) => {
   cam.updateProjectionMatrix();
   return cam;
 };
+window.inView = (v) => { const c = camera(v); return new THREE.Frustum().setFromProjectionMatrix(new THREE.Matrix4().multiplyMatrices(c.projectionMatrix, c.matrixWorldInverse)).intersectsBox(built.box); };
 window.view = (v) => { renderer.render(built.scene, camera(v)); return canvas.toDataURL("image/png"); };
 
 /*

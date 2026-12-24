@@ -19,7 +19,10 @@
  *   --json    print the result as JSON
  *   view      name=cx,cy,cz@lx,ly,lz[@fov]   camera at (cx, cy, cz) looking at (lx, ly, lz), local metres (x east,
  *             y up, z south); or name=frame:dx,dy,dz   from that direction, framed on the model's bounding box
- *             (--ref takes the part after "name=")
+ *             (--ref takes the part after "name="); or film:<seconds>   from the film's own camera then, to the half second.
+ *             With --check, the film views join the contact sheet. Only this model is drawn, without neighbours, haze or
+ *             blur, so look at one real frame (tools/stills.mjs) at the end. A model with no centre is taken to be built
+ *             round the film's origin
  *
  *   node tools/model-views.mjs previews/soldier-field assets/soldier-field.js buildSoldierField --centre SOLDIER_FIELD_CENTRE \
  *     se=frame:1,0.6,1 west=-400,60,0@0,25,0
@@ -33,6 +36,7 @@
  * and CHROME_ARGS as for tools/scene-lint.mjs. Lights and sky match tools/export-models.html, on a plain ground; the
  * contact sheet's last view has the Development Map's own light.
  */
+import crypto from "node:crypto";
 import fs from "node:fs";
 import http from "node:http";
 import path from "node:path";
@@ -61,11 +65,23 @@ if (slug) {
   module = `model-library/${slug}/${slug}.js`; outDir ||= path.join(lib, "stills");
   if (!fs.existsSync(path.join(ROOT, module))) die(`no ${module}`);
 } else if (!selfTest) { let f; [outDir, module, f] = args.splice(0, 3); fn ||= f; }
-const views = args;
+const views = args.map((v) => (/^film:/.test(v) ? `film-${v.slice(5)}=${v}` : v));
 if (views.some((v) => v.startsWith("--"))) die(`unknown option ${views.find((v) => v.startsWith("--"))}`);
 if (!selfTest && (!module || (!slug && !fn) || !(views.length || check || wantGlb || refs.length)))
   die("usage: node tools/model-views.mjs --model <slug> --check [options], or <out-dir> <module> <builder> [--centre NAME] [--opts JSON] <view> ...");
+// The film's camera at that second (tools/stills.mjs saves them)
+let cameras = null;
+const filmView = (t) => {
+  if (!cameras) {
+    try { cameras = JSON.parse(fs.readFileSync(path.join(ROOT, "tools/.cache/film-cameras.json"), "utf8")); } catch { die("the film's cameras aren't saved yet: run node tools/stills.mjs --cameras"); }
+    const now = crypto.createHash("sha256").update(fs.readFileSync(path.join(ROOT, "assets/cab-ride.js"))).digest("hex").slice(0, 16);
+    if (now !== cameras.film) console.error("note: assets/cab-ride.js has changed since the film's cameras were saved; if the route or timing changed, run node tools/stills.mjs --cameras");
+  }
+  const at = cameras.at[Math.round(+t * 2) / 2]; if (!at) die(`no film camera at ${t} s`);
+  return { film: at, origin: cameras.origin };
+};
 const parseView = (s) => {
+  if (s.startsWith("film:")) return filmView(s.slice(5));
   if (s.startsWith("frame:")) return { frame: s.slice(6).split(",").map(Number) };
   const [c, l, fov] = s.split("@"); if (!l) die(`not a view: ${s}`);
   return { cam: c.split(",").map(Number), look: l.split(",").map(Number), fov: fov ? +fov : undefined };
@@ -220,11 +236,15 @@ try {
           save(path.join(outDir, `ref-${i + 1}.png`), await page.evaluate((u, v) => window.compare(u, v), url, parseView(ref.slice(k + 1))));
         }
         if (mapLight && !check) await page.evaluate(() => window.mapLook());      // (the contact sheet does this itself, last)
-        for (const s of views) { const k = s.indexOf("="); save(path.join(outDir, `${s.slice(0, k)}.png`), await page.evaluate((v) => window.view(v), parseView(s.slice(k + 1)))); }
+        const onFilm = [];
+        for (const s of views) {
+          const k = s.indexOf("="), v = parseView(s.slice(k + 1)); save(path.join(outDir, `${s.slice(0, k)}.png`), await page.evaluate((v) => window.view(v), v));
+          if (v.film) { onFilm.push({ ...v, name: s.slice(k + 1) + " s" }); if (!(await page.evaluate((v) => window.inView(v), v))) r.warns.push(`${s.slice(k + 1)} s: the model is outside the film's picture then`); }
+        }
         if (check && !asJson) save(path.join(outDir, "check-sheet.png"), await page.evaluate((v) => window.sheet(v), [
           { name: "from the south-east", frame: [1, 0.6, 1], far: 0.9 }, { name: "from the north-west", frame: [-1, 0.6, -1], far: 0.9 },
           { name: "street level, from the south", street: [0, 1] }, { name: "street level, from the west", street: [-1, 0] },
-          { name: "from above", frame: [0.001, 1, 0.001], far: 1.3 }, { name: "as the Development Map lights it", frame: [-0.7, 0.8, 1], far: 0.9, map: true }]));
+          { name: "from above", frame: [0.001, 1, 0.001], far: 1.3 }, ...onFilm, { name: "as the Development Map lights it", frame: [-0.7, 0.8, 1], far: 0.9, map: true }]));
       }
       report(slug || module, r); if (r.fails.length) code = 1;
     } else {

@@ -1235,7 +1235,7 @@ left as in v10. Rumble remade, `tools/place-audio.mjs` re-run. Chapters (dry run
 Credits 5:37.
 
 **Evanston to Salt Shed.** (Numbers updated 2026-12-23: 48 vs 38, since the planner's walking limit changed on 2026-11-29;
-it calls that 9 minutes faster. The text below is the first version.) Steven: "right after division/halsted, add a card that says 'evanston to salt shed, tk minutes
+it calls that 9 minutes faster; since 2026-12-23 the card says 10, to match its two numbers. The text below is the first version.) Steven: "right after division/halsted, add a card that says 'evanston to salt shed, tk minutes
 faster'". A trip card, "EVANSTON TO SALT SHED", Evanston (Davis St) to Salt Shed, 56 today vs 38 with CrossTowner (18
 minutes faster), from `HERO_END + 7.5` to `arrive(CLY) - 1.2` (231.66-239.13: 1.7 s after the train leaves Division/
 Elston, once "TODAY'S TRACKS" is done). Numbers from the planner's own code run in Node on its local data (planner/app.js's
@@ -1356,6 +1356,11 @@ shows it.
 - "designed" (proposed look): 175 x 200 m brick box, parapet 23.0 m, truss + PVC canopy to 30.9 m (PD SO2025-0018863).
 - Turned 1.12 deg to Wells. y = 0 = 12'-0" CCD (~180.3 m NAVD88). 8,724 tris / 11 mats (designed 10,588 / 16).
 - GLBs (both states) + stills on the Desktop; refs/fire-stadium-78/ (export-glb.mjs, osm_site.py in generator/).
+- **Updated 2026-12-23 (replaces the numbers above).** Moved to the PD plan's place, 4.3 m west and 32.5 m north of the centre, and
+  resized to 169.6 x 183 m (both states). The centre export is unchanged; the bbox and site ring changed a little.
+- Construction now shows October-November 2026: flat deck, bowl poured in sections, open southeast corner (bare columns, shoring,
+  plywood, rebar), blue wraps, stock and crews, lower tower crane (jib 30 m), pump and mixers north, yards with tracks.
+- 111,108 tris / 29 mats / 254 instances (designed 10,318 / 16). Details: model-library/fire-stadium-78/refs/DETAILS-2026-12-23.md.
 
 ## DuSable Park (dusable-park.js; dev map, standalone; built 2026-12-03 on the models droplet, trees v2 2026-12-03, tier S)
 
@@ -1997,4 +2002,8 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
   chicago-theatre, 1628-w-division, state-lake-station, fulton-651-665-w, city-hall, 227-w-chicago, cook-county-hospital,
   lake-shore-drive-bridge, 105-n-halsted, larrabee-955, randolph-lake-east, dusable-park. Not tried: north-branch-lincoln-yards (its water
   would clash with the film's), lake-park-4160.
+- **Foundry Park v2** (`model-library/foundry-park/`, 2026-12-23): redrawn to the designers' December 2026 renderings, with modeled
+  piers, bands, arches, balconies, roofs and streets in place of painted walls. The hotel is limestone now, F.2 (the tower beside the
+  line at 246 s) a black frame over a white podium; C.3 and E.4 had been drawn the wrong way round. Same site outline and hook;
+  143,300 triangles, 27 materials.
 - `tools/place-audio.mjs` needs `node --preserve-symlinks --preserve-symlinks-main`, as `model-library` is a link (`build.py` passes them).

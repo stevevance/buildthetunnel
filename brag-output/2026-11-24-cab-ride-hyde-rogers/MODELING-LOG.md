@@ -213,28 +213,39 @@ What these runs really cost, from their transcripts (`tools/agent-cost.py`, at O
 | 2026-12-15 | Field Museum (droplet, Dev Map) | 30 min / 300k, $15 | ? | ? | ? ($3.22) | no |
 | 2026-12-15 | Shedd Aquarium (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($3.03) | no; not linted (the droplet's loader looks only in assets/) |
 | 2026-12-15 | Adler Planetarium (droplet, Dev Map) | 20 min / 200k, $10 | ? | ? | ? ($2.40) | no |
-| 2026-12-23 | Research Target Division update | research only | 37.4 | 69 | 127k ($1.24) | no |
-| 2026-12-23 | Research Salt Shed update | research only | 25.7 | 90 | 129k ($1.19) | no |
-| 2026-12-23 | Research Roosevelt/Clark update | research only | 20.0 | 94 | 158k ($1.52) | no |
-| 2026-12-23 | Research River City update | research only | 21.2 | 104 | 148k ($1.32) | no |
-| 2026-12-23 | Research McCormick Place update | research only | 28.7 | 166 | 163k ($1.44) | no |
-| 2026-12-23 | Research Howard/Clark area update | research only | 39.1 | 185 | 143k ($1.61) | no |
-| 2026-12-23 | Research 875 N Michigan update | research only | 31.8 | 78 | 142k ($1.47) | no |
-| 2026-12-23 | Research 410 N Elizabeth update | research only | 31.8 | 65 | 121k ($1.06) | no |
-| 2026-12-23 | Research 1901 Project update | research only | 42.3 | 67 | 134k ($1.40) | no |
-| 2026-12-23 | Rebuild RLE flyover film | ? | 23.5 | 527 | 348k ($5.12) | no |
-| 2026-12-23 | Build Target Division update | 20 min / 200k | 43.6 | 163 | 247k ($3.72) | no |
-| 2026-12-23 | Build Salt Shed update | 20 min / 200k | 45.8 | 108 | 226k ($2.87) | no |
-| 2026-12-23 | Build Roosevelt/Clark update | 20 min / 200k | 30.6 | 129 | 255k ($3.49) | no |
-| 2026-12-23 | Build River City update | 20 min / 200k | 49.0 | 141 | 247k ($3.54) | no |
-| 2026-12-23 | Build McCormick Place update | 20 min / 200k | 29.2 | 181 | 291k ($4.00) | no |
-| 2026-12-23 | Build Howard/Clark update | 20 min / 200k | 22.6 | 226 | 234k ($2.97) | no |
-| 2026-12-23 | Build 875 N Michigan update | 20 min / 200k | 42.1 | 192 | 212k ($3.06) | no |
-| 2026-12-23 | Build 410 N Elizabeth update | 20 min / 200k | 33.2 | 146 | 238k ($3.02) | no |
-| 2026-12-23 | Build 1901 Project update | 30 min / 300k | 32.9 | 182 | 267k ($3.86) | no |
+| 2026-12-23 | Research Target Division update | research only | 5.4 | 69 | 127k ($1.24) | no |
+| 2026-12-23 | Research Salt Shed update | research only | 4.3 | 90 | 129k ($1.19) | no |
+| 2026-12-23 | Research Roosevelt/Clark update | research only | 4.8 | 94 | 158k ($1.52) | no |
+| 2026-12-23 | Research River City update | research only | 5.9 | 104 | 148k ($1.32) | no |
+| 2026-12-23 | Research McCormick Place update | research only | 8.5 | 166 | 163k ($1.44) | no |
+| 2026-12-23 | Research Howard/Clark area update | research only | 6.9 | 185 | 143k ($1.61) | no |
+| 2026-12-23 | Research 875 N Michigan update | research only | 5.6 | 78 | 142k ($1.47) | no |
+| 2026-12-23 | Research 410 N Elizabeth update | research only | 2.9 | 65 | 121k ($1.06) | no |
+| 2026-12-23 | Research 1901 Project update | research only | 4.7 | 67 | 134k ($1.40) | no |
+| 2026-12-23 | Rebuild RLE flyover film | ? | 19.4 | 527 | 348k ($5.12) | no |
+| 2026-12-23 | Build Target Division update | 20 min / 200k | 19.8 | 163 | 247k ($3.72) | no |
+| 2026-12-23 | Build Salt Shed update | 20 min / 200k | 10.5 | 108 | 226k ($2.87) | no |
+| 2026-12-23 | Build Roosevelt/Clark update | 20 min / 200k | 16.1 | 129 | 255k ($3.49) | no |
+| 2026-12-23 | Build River City update | 20 min / 200k | 13.8 | 141 | 247k ($3.54) | no |
+| 2026-12-23 | Build McCormick Place update | 20 min / 200k | 17.9 | 181 | 291k ($4.00) | no |
+| 2026-12-23 | Build Howard/Clark update | 20 min / 200k | 12.6 | 226 | 234k ($2.97) | no |
+| 2026-12-23 | Build 875 N Michigan update | 20 min / 200k | 19.3 | 192 | 212k ($3.06) | no |
+| 2026-12-23 | Build 410 N Elizabeth update | 20 min / 200k | 17.7 | 146 | 238k ($3.02) | no |
+| 2026-12-23 | Build 1901 Project update | 30 min / 300k | 16.0 | 182 | 267k ($3.86) | no |
+| 2026-12-23 | Research Museum Park update, with its build plan | research only | 13.3 | 100 | 158k ($2.57) | no |
+| 2026-12-23 | Build Museum Park update (first with the faster method) | 30 min / 300k | 11.4 | 146 | 223k ($3.44) | no |
+| 2026-12-23 | Research Roosevelt yards update, with its build plan | research only | 21.1 | 135 | 215k ($3.08) | no |
+| 2026-12-23 | Build Roosevelt yards update (second with the faster method) | 30 min / 300k | 9.7 | 110 | 220k ($2.38) | no |
+| 2026-12-23 | Fire stadium update, research and build in one run from the site pack (first with that method) | 30 min / 300k | 11.1 | 167 | 221k ($2.83) | calls |
+| 2026-12-23 | Foundry Park update, research and build in one run (second) | 30 min / 300k | 12.0 | 147 | 257k ($3.44) | calls |
 
 The two forks began with the coordinating session's whole context, which is why their tokens are high for so few tool
 calls. Launch a fresh agent with a brief instead: it starts small.
+
+The 2026-12-23 minutes were corrected that day: `agent-cost.py` had counted time from before each agent was launched, so other rows it printed
+may read high too. The nine updates averaged 5.4 minutes of research and 16.0 of building, 21.4 together; the faster method in `MODELING.md`
+aims for 17 or less. Its first trial (Museum Park and the yards) built in 10.6 minutes on average, but research and a separate build plan took 17.2: 27.8
+together. So from 2026-12-23 a script gathers the site data first and one agent researches and builds.
 
 Before the caps (2026-11-26 and 27), whole models ran 30–60 minutes and 470,000–835,000 tokens each (e.g. Foundry
 Park, Halsted Pointe, Soldier Field, the salt shed).

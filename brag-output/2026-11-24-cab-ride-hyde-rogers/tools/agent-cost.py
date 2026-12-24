@@ -8,7 +8,8 @@
 #
 # row prints a line per run for MODELING-LOG.md: date, run, model and effort, minutes, tool calls, peak context, cost,
 # result. Minutes run from the transcript's first message to its last, because the result file of a resumed run times only
-# its last stretch. Peak context is the biggest single request (input, cache reads and writes), what a tier's token cap means.
+# its last stretch. They leave out what came before the launch (a new agent's transcript opens with older notes) and the waits
+# between a finished run and the message that resumes it. Peak context is the biggest single request (input, cache reads and writes), what a tier's token cap means.
 import glob, json, os, sys
 from datetime import datetime
 
@@ -25,18 +26,24 @@ def rates(model):
     return RATES["opus"]
 
 def read(f):
-    """A transcript's messages (deduped by id), its tool calls and its first and last times."""
-    seen, tools, times = {}, set(), []
+    """A transcript's messages (deduped by id), its tool calls and its [start, end] stretches of work."""
+    seen, tools, work, done = {}, set(), [], True
     for line in open(f):
         try: d = json.loads(line)
         except Exception: continue
-        if d.get("timestamp"): times.append(d["timestamp"])
         m = d.get("message") or {}
+        if d.get("timestamp") and m.get("role"):
+            t = when(d["timestamp"])
+            if done and m["role"] == "user": work.append([t, t])          # launched, or resumed after it had finished
+            elif work: work[-1][1] = max(work[-1][1], t)
+            else: work.append([t, t])
+            # an answer that calls no tool ends a stretch; a tool's result never starts one
+            done = m["role"] == "assistant" and m.get("stop_reason") == "end_turn"
         if m.get("role") != "assistant": continue
         if m.get("usage") and m.get("id"): seen[m["id"]] = (m["usage"], m.get("model", ""))
         for c in m.get("content") or []:
             if isinstance(c, dict) and c.get("type") == "tool_use": tools.add(c.get("id"))
-    return seen, tools, times
+    return seen, tools, work
 
 def totals(seen): return {k: sum((u.get(k) or 0) for u, _ in seen.values()) for k in KEYS}
 def cost(seen):
@@ -49,17 +56,17 @@ def cost(seen):
 def when(t): return datetime.fromisoformat(t.replace("Z", "+00:00"))
 
 def row(name, f, result=None, meta=None):
-    seen, tools, times = read(f)
+    seen, tools, work = read(f)
     if not seen: print(f"(no messages in {f})", file=sys.stderr); return
     result, meta = result or {}, meta or {}
     models = sorted({mo for _, mo in seen.values() if mo and mo != "<synthetic>"})
     peak = max(sum(u.get(k) or 0 for k in KEYS if k != "output_tokens") for u, _ in seen.values())
-    mins = (when(times[-1]) - when(times[0])).total_seconds() / 60 if times else 0
+    mins = sum((b - a).total_seconds() for a, b in work) / 60
     # the result file also counts helper calls (Haiku reading web pages) that the transcript leaves out
     usd = max(cost(seen), result.get("total_cost_usd") or 0)
     ok = "" if not result else "failed" if result.get("is_error") or result.get("subtype") != "success" else "ok"
     clean = lambda s: str(s).replace("|", "/").replace("\n", " ")[:80]      # (an agent wrote these files)
-    day = when(times[0]).astimezone().date() if times else "?"
+    day = work[0][0].astimezone().date() if work else "?"
     print(f"| {day} | {clean(name)} | {clean(', '.join(models))}, {clean(meta.get('effort', 'effort ?'))} | {mins:.1f} | {len(tools)} | {peak/1e3:.0f}k | ${usd:.2f} | {ok} |")
 
 def load(p):

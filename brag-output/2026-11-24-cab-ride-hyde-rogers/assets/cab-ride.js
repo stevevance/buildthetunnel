@@ -5698,9 +5698,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // Planner's 8 AM data, run in Node with its own walking and matrix code (planner/app.js bestTotal), from Evanston's
     // Davis St station to the Salt Shed's front on Elston Ave (41.9063, -87.6597). Today 48: UP North to Clybourn, a
     // 20-minute walk (it was 56, with the #9 bus, until the planner began to count a walk under 21 minutes as within its
-    // limit, 2026-11-29). With CrossTowner 38: the X4 to Division/Elston. The planner rounds the time saved to 9 minutes
+    // limit, 2026-11-29). With CrossTowner 38: the X4 to Division/Elston. The planner rounds the time saved to 9 minutes;
+    // the card says 10, to match its own two numbers (Steven, 2026-12-23).
     { from: HERO_END + 7.5, to: arrive(CLY) - 1.2, kicker: "EVANSTON TO SALT SHED", color: GOLD,
-      trip: { from: "Evanston (Davis St)", to: "Salt Shed", today: 48, with: 38, saved: 9 },
+      trip: { from: "Evanston (Davis St)", to: "Salt Shed", today: 48, with: 38, saved: 10 },
       note: "CrossTowner Trip Planner, 8 AM" },
     { from: arrive(NORTH_STOPS[1]) - 2.0, to: arrive(NORTH_STOPS[1]) + 4.5, kicker: "ON THE LEFT", color: TEAL,
       text: "Trains on the UP North keep to the left-hand track, a holdover from the Chicago & North Western, which built the line." },
@@ -6388,7 +6389,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     };
   }
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
-  const debug = { THREE, scene, renderer, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
+  const debug = { THREE, scene, renderer, origin: city?.origin ?? null, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
   return { scene, debug, render, preview, view, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train

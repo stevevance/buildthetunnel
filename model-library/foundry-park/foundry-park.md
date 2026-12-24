@@ -109,9 +109,38 @@ The City's deck and its slides, Chicago YIMBY's copies of the developer's sheets
 | `fit-phase-1-slide-41-traced.png` | Our analysis over the City's deck (slide 41) | BuildTheTunnel (our analysis), over the deck's drawings | Our work over drawings of unclear license | 2026-11-26 | Phase 1's plan (slide 41, at 4000 px) round D.1 and D.2 with the traced outline. | The second floor's outlines. |
 | `fit-phase-1-slide-43-traced.png` | Our analysis over the City's deck (slide 43) | BuildTheTunnel (our analysis), over the deck's drawings | Our work over drawings of unclear license | 2026-11-26 | Phase 1's plan (slide 43, at 4000 px) round D.1 and D.2 with the traced outline. | D.4's upper floor outline. |
 | `fit-phase-1-slide-44-traced.png` | Our analysis over the City's deck (slide 44) | BuildTheTunnel (our analysis), over the deck's drawings | Our work over drawings of unclear license | 2026-11-26 | Phase 1's plan (slide 44, at 4000 px) round D.1 and D.2 with the traced outline. | The roof plan's outlines (D.4's step-backs, roofs). |
+| `yimby-2026-12-foundry-park-01-skyline-aerial.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | Aerial from the north-west with the skyline. | F.1, F.2, the C towers, E.1 and the river houses: massing, frames, colors. |
+| `yimby-2026-12-foundry-park-02-lofts-d3.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | Southport and Cortland, the D.3 lofts. | D.3 brick, piers, street planting, bike lanes; the C.3 podium. |
+| `yimby-2026-12-foundry-park-03-one-foundry-park-d4.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | One Foundry Park (D.4) from the south-east. | D.4 tiers, arches, corner balconies, crown; E.5 brick, E.6 black. |
+| `yimby-2026-12-foundry-park-04-10-foundry-park.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | 10 Foundry Park from the river. | E.3 blue glass and dark slab rings; the bank. |
+| `yimby-2026-12-foundry-park-05-20-foundry-park.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | 20 Foundry Park from the riverwalk. | E.4 concave to the river; lamps, boulders. |
+| `yimby-2026-12-foundry-park-06-2030-kingsbury-d2.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | 2030 Kingsbury (D.2). | D.2 brick, pale ends and top, balconies, arcade base. |
+| `yimby-2026-12-foundry-park-08-foundry-park-place-townhomes.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | Foundry Park Place townhomes. | Subarea A walls, bays, roof terraces. |
+| `yimby-2026-12-foundry-park-09-homes-site-plan.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | Site plan of the river homes. | Subarea B row and gardens (its house count was not matched). |
+| `yimby-2026-12-foundry-park-11-aerial-from-above.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | Aerial from the north-east. | Roofs, pools, steps of C.2 and C.3, everything from above. |
+| `yimby-2026-12-foundry-park-12-hotel-d1.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | The hotel (D.1). | D.1 limestone, rounded corner, arches. |
+| `yimby-2026-12-foundry-park-13-plaza.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | The plaza. | Central Square paving, lawn, canopy, fountain, lamps. |
+| `yimby-2026-12-foundry-park-14-millwright-park.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | Millwright Park. | The kids' park: passenger car, play area, boulders. |
+| `yimby-2026-12-foundry-park-15-street-view.jpg` | URL not recorded when it was saved (file name: Chicago YIMBY, December 2026) | The project's designers for JDL, published by Chicago YIMBY | © the designers / JDL; news use | 2026-12 | Street view toward D.2 and D.3. | Brick piers, penthouse, street planting. |
 
 ## Other sources the module cites (not saved as files)
 
 - OpenStreetMap (Overpass through the Chicago Cityscape CLI, November 2026): the centerlines of Southport Ave, Cortland St, Kingsbury St, Dickens Ave, Dominick St and Elston Ave; the river banks (relation 3485552); the Finkl lots (ways 399145946, 399145725 and 947059562); the Bloomingdale Line and the proposed 606 extension. Map data © OpenStreetMap contributors, ODbL.
 - Urbanize Chicago, "Plan Commission approves $3 billion Foundry Park development" (January 16, 2026), https://chicago.urbanize.city/post/plan-commission-approves-3-billion-foundry-park-development, and later reporting (autumn 2026): Phase 1's 709 homes, 183-key hotel and 777-space garage.
 - Block Club Chicago (October 22, 2026): 31 acres, up to 3,737 homes, a $201.6 million TIF.
+
+## Notes: version 2, 2026-12-23
+
+- The design shown is the designers' of December 2026, over the January 2026 deck's plan, heights and stories. This replaces what is
+  said above about the look and about which way the C towers step. The biggest change: the hotel is pale limestone, not red brick.
+- Corrected: C.3 steps down at its north end and C.2 only at its south; E.4 is concave to the river and stays on its podium; E.3 and E.4 have rounded ends (they were hollowed inward); D.4 has one
+  setback, at about 133 m on the west (slides 45-47); C.2's and C.3's podiums are two tall stone stories. The site outline is unchanged.
+- Assumed: every pier's and band's depth, bay widths, colors (by eye from the renderings), F.2's step heights (111 and 77 m), D.4's
+  crown (7 m), podium heights off Subarea D, D.4's northwest balcony stacks, the kids' park's layout, planting, furniture, lamps, awnings,
+  cars and roof units.
+- 143,300 triangles, 27 materials. Details and what each rests on: `refs/DETAILS-2026-12-23.md`.
+- Site pack ground: 179.9 m NAVD88 (2022 LiDAR).
+
+## Version 2 approved (Steven, 2026-12-23)
+
+"Foundry Park looks great", with the limestone hotel of the December 2026 renderings. Ready for the models gallery update.
