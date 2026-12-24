@@ -124,7 +124,7 @@ export function buildOgilvie500WestMadison({ THREE, origin = FILM_ORIGIN, sign =
     steel: mat("steel", 0x3c4a55, 0.6, 0.2),
     concrete: mat("concrete", 0x9b978f, 0.95),
     platform: mat("platform", 0xb0aba2, 0.95), edge: mat("platform-edge", 0xd6b62e, 0.8),
-    ballast: mat("ballast", 0x5d5853, 1), rail: mat("rail", 0x6d635a, 0.6, 0.2),
+    ballast: mat("ballast", 0xb0aaa0, 1), rail: mat("rail", 0x6d635a, 0.6, 0.2),
   };
   const acc = new Map();                               // material -> { p: [], n: [], u: [] }
   const bucket = (m) => { if (!acc.has(m)) acc.set(m, { p: [], n: [], u: [] }); return acc.get(m); };

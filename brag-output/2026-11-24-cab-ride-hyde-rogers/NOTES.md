@@ -2045,3 +2045,6 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
 - **Union Station Transit Center and The Green at 320** (`model-library/union-station-transit-center/`, 2026-12-24): the bus canopies, pavilion and
   raised park by the BMO Tower, in place of a solid block over the bus lanes. From the 2025 aerial, LiDAR and Commons photos.
 - `?nomezz` is gone: Chicago/Halsted's elevator towers belonged to the old side platforms.
+- **Trackbeds lighter** (2026-12-24): every trackbed is the light gray of dry crushed stone, #b0aaa0 (`BALLAST` in `assets/cab-ride.js`), the
+  same as in the models, whose color came from Chicago Cityscape's map. Clybourn's model lost its misplaced wing walls and the girders between
+  the two lines south of the station, and its slopes end at the street.

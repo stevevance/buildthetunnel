@@ -204,7 +204,7 @@ export function buildRle103rd({ THREE, origin = FILM_ORIGIN, train = true, makeT
   const M = {};
   const mat = (k, o) => (M[k] = new THREE.MeshStandardMaterial({ roughness: 0.85, metalness: 0, side: THREE.DoubleSide, ...o }));
   mat("rail", { color: 0x6a6460, roughness: 0.4, metalness: 0.6 });
-  mat("ballast", { color: 0x7d766e });
+  mat("ballast", { color: 0xb0aaa0 });
   mat("lawn", { map: tex(canvas(256, 256, (x, w, h) => {          // 8 m of mown grass, faintly mottled
     x.fillStyle = "#86965f"; x.fillRect(0, 0, w, h);
     for (let i = 0; i < 5000; i++) { x.fillStyle = K.hash(i * 1.3) < 0.5 ? "rgba(60,80,30,0.14)" : "rgba(190,200,130,0.12)"; x.fillRect(K.hash(i * 2.1) * w, K.hash(i * 3.7) * h, 3, 3); }

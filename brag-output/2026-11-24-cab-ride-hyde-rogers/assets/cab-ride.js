@@ -1026,6 +1026,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // which leaves a hole down to the water and its banks. The streets ignore it, so the bridges carry on across.
   // (the streets' dips under the UP North set 2 the same way: the ground is drawn only where neither is set)
   const BELOW_RIVER = { stencilWrite: true, stencilRef: 0, stencilFunc: THREE.EqualStencilFunc };
+  const BALLAST = 0xb0aaa0;                                       // dry crushed stone: every trackbed here, and the models' too (Steven 2026-12-24)
   const flatShape = (outline, y, color, holes = [], extra = {}, kind = "ballast") => {
     const s = new THREE.Shape(outline);
     holes.forEach((h) => s.holes.push(new THREE.Path(h)));
@@ -1049,9 +1050,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const p of plan) { x0 = Math.min(x0, p.x - 3000); x1 = Math.max(x1, p.x + 3000); y0 = Math.min(y0, -p.y - 3000); y1 = Math.max(y1, -p.y + 3000); }
     flatShape([V2(x0, y0), V2(x1, y0), V2(x1, y1), V2(x0, y1)], 0, 0x8d928c, [SOUTH.outline(), NORTH_A.outline(), NORTH_B.outline()], BELOW_RIVER, "ground");
   }
-  flatShape(SOUTH.outline(), -0.16, 0x6b6660, [trenchOutline(...TRENCH1)]);
-  flatShape(NORTH_A.outline(), -0.16, 0x6b6660, [trenchOutline(...TRENCH2)], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });   // (not over a street's dip)
-  flatShape(NORTH_B.outline(), -0.16, 0x6b6660, [], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });
+  flatShape(SOUTH.outline(), -0.16, BALLAST, [trenchOutline(...TRENCH1)]);
+  flatShape(NORTH_A.outline(), -0.16, BALLAST, [trenchOutline(...TRENCH2)], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });   // (not over a street's dip)
+  flatShape(NORTH_B.outline(), -0.16, BALLAST, [], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });
 
   /* ---- water and parks: flat polygons, kept clear of the railway ---- */
   // (the water is kept off the railway too, except under the Webster Ave bridge, where it runs on beneath the line:
@@ -1781,7 +1782,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
 
   /* ---- track: bed, rails, ties ---- */
-  const bedMat = grain(new THREE.MeshStandardMaterial({ color: 0x4a4744, roughness: 1, side: THREE.DoubleSide }), "ballast");
+  const bedMat = grain(new THREE.MeshStandardMaterial({ color: BALLAST, roughness: 1, side: THREE.DoubleSide }), "ballast");
   const railMat = new THREE.MeshStandardMaterial({ color: 0xcfd6da, roughness: 0.3, metalness: 0.5,
     emissive: 0x39424a, emissiveIntensity: 0.45 });
   const tieMat = new THREE.MeshStandardMaterial({ color: 0x3a3632, roughness: 1 });
@@ -1939,7 +1940,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const tieTex = (() => {
       const cv = document.createElement("canvas"); cv.width = 64; cv.height = 32;
       const c = cv.getContext("2d"), px = (m) => m / 2.6 * 64;
-      c.fillStyle = "#4a4744"; c.fillRect(0, 0, 64, 32);
+      c.fillStyle = "#" + BALLAST.toString(16); c.fillRect(0, 0, 64, 32);
       c.fillStyle = "#3a3632"; c.fillRect(px(0.05), 0, px(2.5), 32 * 0.24 / TIE_EVERY);
       c.fillStyle = "#c3c9cd"; for (const o of [1.3 - 0.7175, 1.3 + 0.7175]) c.fillRect(px(o - 0.04), 0, Math.max(1, px(0.08)), 32);
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8;
@@ -2112,7 +2113,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
       scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide, ...extra })));
     };
-    mesh(top, 0x6b6660, { roughness: 1 }); mesh(slopes, 0x76805a, { roughness: 1 }); mesh(walls, 0x9d9e97);
+    mesh(top, BALLAST, { roughness: 1 }); mesh(slopes, 0x76805a, { roughness: 1 }); mesh(walls, 0x9d9e97);
     mesh(girders, 0x6d7773, { roughness: 0.75, metalness: 0.15 });
     const sg = new THREE.BufferGeometry();
     sg.setAttribute("position", new THREE.Float32BufferAttribute(strips, 3)); sg.setAttribute("uv", new THREE.Float32BufferAttribute(stripUV, 2)); sg.computeVertexNormals();
@@ -2125,7 +2126,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   {
     const slopeMat = grain(new THREE.MeshStandardMaterial({ color: 0x76805a, roughness: 1, side: THREE.DoubleSide }), "grass");
     const wallMat = grain(new THREE.MeshStandardMaterial({ color: 0x9d9e97, roughness: 0.95, side: THREE.DoubleSide }), "concrete");
-    const topMat = grain(new THREE.MeshStandardMaterial({ color: 0x6b6660, roughness: 1, side: THREE.DoubleSide }), "ballast");
+    const topMat = grain(new THREE.MeshStandardMaterial({ color: BALLAST, roughness: 1, side: THREE.DoubleSide }), "ballast");
     const girderMat = new THREE.MeshStandardMaterial({ color: 0x6d7773, roughness: 0.75, metalness: 0.15, side: THREE.DoubleSide });
     const soffitMat = new THREE.MeshStandardMaterial({ color: 0x8d8f89, emissive: 0x2a2b28, roughness: 1, side: THREE.DoubleSide });   // (in shade: lit a little)
     const DECK = 1.3, PARAPET = 0.6, STEP = 4;

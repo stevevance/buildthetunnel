@@ -96,7 +96,7 @@ export function buildClybournStationHouse({ THREE, origin = CLYBOURN_STATION_HOU
   const M = (name, o) => (mats[name] ||= new THREE.MeshStandardMaterial({ side: THREE.DoubleSide, roughness: 0.9, metalness: 0, ...o }));
   // materials: one per look (matte glass and metal for the map: roughness >= 0.5, metalness <= 0.2)
   M("grass", { color: 0x76805a, roughness: 1 }); M("conc", { color: 0x9d9e97, roughness: 0.95 }); M("coping", { color: 0xd2cfc5 });
-  M("ballast", { color: 0x6b6660, roughness: 1 }); M("girder", { color: 0x44545e, roughness: 0.6, metalness: 0.2 });
+  M("ballast", { color: 0xb0aaa0, roughness: 1 }); M("girder", { color: 0x44545e, roughness: 0.6, metalness: 0.2 });
   M("soffit", { color: 0x8d8f89, emissive: 0x2a2b28, roughness: 1 }); M("rail", { color: 0xcfd6da, roughness: 0.5, metalness: 0.2 });
   M("tie", { color: 0x3a3632, roughness: 1 }); M("brick", { color: 0x8e4632, roughness: 0.9 }); M("brickDark", { color: 0x5f3024, roughness: 0.9 });
   M("glass", { color: 0x8fb3c2, roughness: 0.5, metalness: 0.1, transparent: true, opacity: 0.5, depthWrite: false });
@@ -132,10 +132,10 @@ export function buildClybournStationHouse({ THREE, origin = CLYBOURN_STATION_HOU
   // ---------- a viaduct over a street: u along the line (P(u, v) -> [x, y, z]), ends u = a + ka v and b + kb v, deck from
   // vL to vR, bents [[u, k]], Y(u) the bed ----------
   const DEPTH = 1.75, DECK = 1.3;
-  const viaduct = (P, Y, a, b, ka, kb, vL, vR, bents) => {
+  const viaduct = (P, Y, a, b, ka, kb, vL, vR, bents, sides = [-1, 1]) => {   // sides: which edges get a girder and railing
     const endA = (v) => a + ka * v, endB = (v) => b + kb * v;
     // fascia girders, a little outboard of the fill's edges, on 1 m of bearing at each end
-    for (const [v, s] of [[vL - 0.2, -1], [vR + 0.2, 1]]) {
+    for (const [v, s] of [[vL - 0.2, -1], [vR + 0.2, 1]].filter(([, s]) => sides.includes(s))) {
       const u0 = endA(v) - 1, u1 = endB(v) + 1, n = Math.max(1, Math.ceil((u1 - u0) / 3));
       for (let i = 0; i < n; i++) {
         const ua = u0 + (u1 - u0) * i / n, ub = u0 + (u1 - u0) * (i + 1) / n;
@@ -174,13 +174,16 @@ export function buildClybournStationHouse({ THREE, origin = CLYBOURN_STATION_HOU
     }
   };
 
+  // South of here the two lines' decks touch over Cortland and Ashland, so neither has a girder on the side between them
+  const JOINED = CD;
+
   // ---------- 1. the viaducts under the film's UP-N (its GAPS; the fill and abutments are the film's) ----------
   if (viaducts) {
     const P = (u, v) => at(u, v), Y = (u) => at(u)[1];
     const vL = (u) => Math.min(-15 + 0.9 * Y(u), -10.2);              // (the film's fill edges: assets/cab-ride.js, "the embankments")
     for (const [a, b, k] of DATA.gaps) {
       const c = (a + b) / 2, half = (b - a) / 2 - 2.5;                // (the street's half width along the line, its curbs)
-      viaduct(P, Y, a, b, k, k, vL(c), 10, [[c - half, k], [c + half, k], ...(half * 2 / Math.hypot(1, k) > 18 ? [[c, k]] : [])]);
+      viaduct(P, Y, a, b, k, k, vL(c), 10, [[c - half, k], [c + half, k], ...(half * 2 / Math.hypot(1, k) > 18 ? [[c, k]] : [])], b < JOINED ? [1] : [-1, 1]);
     }
   }
 
@@ -210,7 +213,9 @@ export function buildClybournStationHouse({ THREE, origin = CLYBOURN_STATION_HOU
         const [e0, e1] = ends(sg * TOP), n = Math.max(1, Math.ceil((e1 - e0) / 4));
         for (let i = 0; i < n; i++) {
           const sa = e0 + (e1 - e0) * i / n, sb = e0 + (e1 - e0) * (i + 1) / n, f = (s) => sg * (TOP + SL * Y(s) * (sg > 0 ? smooth((s - 60) / 120) : 1));
-          const A = nwAt(sa, sg * TOP), B = nwAt(sb, sg * TOP), Af = nwAt(sa, f(sa)), Bf = nwAt(sb, f(sb));
+          // (the foot has its own ends, since a street cuts it at another place than the top)
+          const foot0 = ends(f(e0))[0], foot1 = Math.max(foot0, ends(f(e1))[1]), fa = foot0 + (foot1 - foot0) * i / n, fb = foot0 + (foot1 - foot0) * (i + 1) / n;
+          const A = nwAt(sa, sg * TOP), B = nwAt(sb, sg * TOP), Af = nwAt(fa, f(fa)), Bf = nwAt(fb, f(fb));
           quad(sg > 0 && sa < 150 ? "conc" : "grass", [A[0], top(sa), A[2]], [B[0], top(sb), B[2]], [Bf[0], -0.05, Bf[2]], [Af[0], -0.05, Af[2]]);
         }
       }
@@ -222,8 +227,6 @@ export function buildClybournStationHouse({ THREE, origin = CLYBOURN_STATION_HOU
           const pa = nwAt(e + k * vs[i], vs[i]), pb = nwAt(e + k * vs[i + 1], vs[i + 1]);
           quad("conc", [pa[0], -0.05, pa[2]], [pb[0], -0.05, pb[2]], [pb[0], ys[i + 1], pb[2]], [pa[0], ys[i], pa[2]]);
         }
-        // and its wing walls along the street
-        for (const v of [vs[0], vs[3]]) { const p0 = nwAt(e + k * v, v), p1 = nwAt(e + k * v + (end === "a" ? -6 : 6), v); quad("conc", [p0[0], -0.05, p0[2]], [p1[0], -0.05, p1[2]], [p1[0], 0.6, p1[2]], [p0[0], top(e) * 0.9, p0[2]]); }
       }
     }
     // the decks over the streets: the soffit and the ballast across
@@ -235,7 +238,7 @@ export function buildClybournStationHouse({ THREE, origin = CLYBOURN_STATION_HOU
         quad("soffit", q(t0, -TOP, -DECK), q(t1, -TOP, -DECK), q(t1, TOP, -DECK), q(t0, TOP, -DECK));
         quad("ballast", q(t0, -TOP, -0.19), q(t1, -TOP, -0.19), q(t1, TOP, -0.19), q(t0, TOP, -0.19));
       }
-      if (viaducts) viaduct((u, v) => nwAt(u, v), Y, g.a, g.b, g.ka, g.kb, -TOP, TOP, g.bents);
+      if (viaducts) viaduct((u, v) => nwAt(u, v), Y, g.a, g.b, g.ka, g.kb, -TOP, TOP, g.bents, g.b < JOINED - DATA.D0 ? [-1] : [-1, 1]);
     }
     // the tracks: two, HALF either side of the centre (rails as thin boxes, ties every 0.65 m)
     for (const off of [-HALF, HALF]) {

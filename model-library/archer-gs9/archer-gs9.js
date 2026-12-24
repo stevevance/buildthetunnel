@@ -109,7 +109,7 @@ export function archerGs9BuildingFootprints(origin = ARCHER_GS9_CENTRE) {
 
 export function buildArcherGs9({ THREE, origin = ARCHER_GS9_CENTRE, apron = true, buildings = true } = {}) {
   const COL = { road: 0x55585b, white: 0xe8e8e2, yellow: 0xd9a521, curb: 0xb4b2aa, walk: 0xc4c0b6, drive: 0xa9a6a0, grass: 0x7f9163, wall: 0xb0aca2, wave: 0xc9c4b8, coping: 0xa29e95,
-    lot: 0x9b9c99, ballast: 0x8d857c, tie: 0x5d5148, rail: 0x6b625c, steel: 0x8e2f2a, metal: 0x6f767b, deck: 0x9c998f, brick: 0xa58f78, roof: 0x7d7f80, door: 0x4b5a63, lamp: 0xf2efe2,
+    lot: 0x9b9c99, ballast: 0xb0aaa0, tie: 0x5d5148, rail: 0x6b625c, steel: 0x8e2f2a, metal: 0x6f767b, deck: 0x9c998f, brick: 0xa58f78, roof: 0x7d7f80, door: 0x4b5a63, lamp: 0xf2efe2,
     bbrick: 0x93705f, bblock: 0xc3b69f, bmetal: 0xc8cbc8, bpaint: 0xdad7cd, bbase: 0x9d9a92, bglass: 0x41525d, bframe: 0x5d6468, bdoor: 0x8f989c, bdark: 0x33373a, bawn: 0x566158, bmech: 0xaeb2b3, rdark: 0x5a5a5c, rlight: 0xb4b4b0, rwhite: 0xdfe0dc, rtan: 0xa8957a, rbrown: 0x6e4b3c };
   let bin = {};
   const tri = (m, p, q, r, hint) => {

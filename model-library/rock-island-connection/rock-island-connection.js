@@ -479,7 +479,7 @@ export function buildRockIslandConnection({ THREE, origin = ROCK_ISLAND_CONNECTI
   const D = design(origin), { st, H } = D;
   // p*: proposed (light); e*: existing. psoff (deck undersides, piers) and the existing decks get some emissive light
   // so they read under the map's flat top-down lighting.
-  const COL = { pconc: 0xe2ded3, pcap: 0xd3cfc3, pwall: 0xdcd7ca, psoff: 0xe6e2d8, pball: 0xb9b2a6, rail: 0x6e6862, eball: 0x7a7168, efill: 0x6f7a58, eabut: 0x9c978d, edeck: 0x5f6870, ewall: 0x8f887d, ecap: 0x9a948a, etop: 0x5f5951 };
+  const COL = { pconc: 0xe2ded3, pcap: 0xd3cfc3, pwall: 0xdcd7ca, psoff: 0xe6e2d8, pball: 0xb9b2a6, rail: 0x6e6862, eball: 0xb0aaa0, efill: 0x6f7a58, eabut: 0x9c978d, edeck: 0x5f6870, ewall: 0x8f887d, ecap: 0x9a948a, etop: 0x5f5951 };
   const EMI = { psoff: 0x6e6b64, pconc: 0x1e1d1a, eabut: 0x2a2825, edeck: 0x2c3136, ewall: 0x1c1a17, ecap: 0x1c1a17 };
   const bin = {}, uv = {};
   const tri = (m, p, q, r, hint, t) => {
@@ -702,7 +702,7 @@ export function buildRockIslandConnection({ THREE, origin = ROCK_ISLAND_CONNECTI
     if (uv[m] && uv[m].length / 2 === pos.length / 3) geo.setAttribute("uv", new THREE.Float32BufferAttribute(uv[m], 2));
     geo.computeVertexNormals();
     const map = geo.getAttribute("uv") ? (m === "pball" || m === "eball" ? tieTex : m === "ewall" ? wallTex : null) : null;
-    const mat = new THREE.MeshStandardMaterial({ color: map ? (m === "eball" ? 0xb8b0a8 : 0xffffff) : COL[m], map, roughness: m === "rail" ? 0.5 : 0.92, metalness: m === "rail" ? 0.3 : 0 });
+    const mat = new THREE.MeshStandardMaterial({ color: map ? 0xffffff : COL[m], map, roughness: m === "rail" ? 0.5 : 0.92, metalness: m === "rail" ? 0.3 : 0 });
     if (EMI[m]) mat.emissive = new THREE.Color(EMI[m]);
     mat.name = m; if (m === "rail" || m === "eabut") mat.side = THREE.DoubleSide;
     mats[m] = mat;

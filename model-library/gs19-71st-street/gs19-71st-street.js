@@ -51,7 +51,7 @@ export const GS19_71ST_STREET_CENTRE = [-87.67863, 41.76476];
 export const GS19_71ST_STREET_BBOX = [-87.6795, 41.7642, -87.6777, 41.7683];
 
 const COL = {                                             // Forest Hill's colours, plus the street and the stone walls
-  steel: 0x8a9196, conc: 0xb9b5ac, wall: 0xc6c2b8, coping: 0xa8a49b, deck: 0x9c988f, ballast: 0x8e8983,
+  steel: 0x8a9196, conc: 0xb9b5ac, wall: 0xc6c2b8, coping: 0xa8a49b, deck: 0x9c988f, ballast: 0xb0aaa0,
   oldballast: 0x7d766d, ties: 0x4d4035, rail: 0x6a5b4f, railing: 0x6f767b,
   stone: 0x8a8781, asphalt: 0x55575a, sidewalk: 0xbdb9b0, paintY: 0xd9b23a, paintW: 0xe6e4dd, apron: 0xa3aa93,
 };

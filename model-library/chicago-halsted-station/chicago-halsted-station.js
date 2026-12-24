@@ -218,7 +218,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
 
   /* the tracks, along the platforms: ballast, ties, rails */
   if (tracks) {
-    const bed = std(0x4a4744, 1), tieMat = face, railMat = std(0xb9c0c4, 0.5, { metalness: 0.2 });
+    const bed = std(0xb0aaa0, 1), tieMat = face, railMat = std(0xb9c0c4, 0.5, { metalness: 0.2 });
     for (const sg of [-1, 1]) {
       along(F, T, sg * EDGE, -0.12, sg * (OFF + 1.8), -0.12, bed); along(F, T, sg * (OFF + 1.8), -0.12, sg * (OFF + 2.1), G, bed);
       for (const d of [F, T]) ribbon((i) => [atV(d, sg * (i ? OFF + 1.8 : EDGE), G).p, atV(d, sg * (i ? OFF + 1.8 : EDGE), -0.12).p], 1, bed);

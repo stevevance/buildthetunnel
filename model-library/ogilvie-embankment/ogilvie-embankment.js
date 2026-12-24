@@ -91,7 +91,7 @@ export function buildOgilvieEmbankment({ THREE, origin = OGILVIE_EMBANKMENT_CENT
   group.name = "ogilvie-embankment";
   const std = (o) => new THREE.MeshStandardMaterial({ roughness: 1, metalness: 0, side: THREE.DoubleSide, ...o });
   const M = {
-    slope: std({ color: 0x76805a }), wall: std({ color: 0x9d9e97, roughness: 0.95 }), top: std({ color: 0x6b6660 }),
+    slope: std({ color: 0x76805a }), wall: std({ color: 0x9d9e97, roughness: 0.95 }), top: std({ color: 0xb0aaa0 }),
     girder: std({ color: 0x6d7773, roughness: 0.75, metalness: 0.15 }), soffit: std({ color: 0x8d8f89, emissive: 0x2a2b28 }),
     tie: std({ color: 0x3a3632, side: THREE.FrontSide }),
     rail: std({ color: 0xcfd6da, roughness: 0.5, metalness: 0.2, emissive: 0x39424a, emissiveIntensity: 0.45, side: THREE.FrontSide }),

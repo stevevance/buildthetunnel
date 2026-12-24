@@ -238,7 +238,7 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low", finish = "standa
       x.fillStyle = P.soffit; x.fillRect(0, 0, w, h); x.fillStyle = "#d3d6d8";
       for (let i = 0; i < w; i += 64) x.fillRect(i, 0, 2, h); x.fillRect(0, 0, w, 2);
     }),
-    ballast: cv(256, 256, (x, w, h) => { x.fillStyle = "#7f786f"; x.fillRect(0, 0, w, h); speckle(x, w, h, 9000, 0.18, 11); }),
+    ballast: cv(256, 256, (x, w, h) => { x.fillStyle = "#b0aaa0"; x.fillRect(0, 0, w, h); speckle(x, w, h, 9000, 0.18, 11); }),
     curtain: cv(256, 256, (x, w, h) => {                  // 3 m x 3 m of storefront: glass, dark mullions, a transom
       x.fillStyle = P.glass; x.fillRect(0, 0, w, h);
       const gr = x.createLinearGradient(0, 0, w, h); gr.addColorStop(0, "rgba(160,190,210,0.25)"); gr.addColorStop(1, "rgba(0,0,0,0)");

@@ -206,14 +206,14 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
     const grass = std(0x6f7a4e), asphalt = std(0x3c3e40), gird = std(0x4b5550, { roughness: 0.7, metalness: 0.3 });
     const tieTex = (() => {
       const cv = document.createElement("canvas"); cv.width = 64; cv.height = 32; const c = cv.getContext("2d"), px = (m) => m / 2.6 * 64;
-      c.fillStyle = "#4a4744"; c.fillRect(0, 0, 64, 32); c.fillStyle = "#3a3632"; c.fillRect(px(0.05), 0, px(2.5), 13);
+      c.fillStyle = "#b0aaa0"; c.fillRect(0, 0, 64, 32); c.fillStyle = "#857d72"; c.fillRect(px(0.05), 0, px(2.5), 13);
       c.fillStyle = "#c3c9cd"; for (const o of [1.3 - 0.7175, 1.3 + 0.7175]) c.fillRect(px(o - 0.04), 0, Math.max(1, px(0.08)), 32);
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
     })();
     const ballast = std(0xffffff, { map: tieTex });
     const Z0 = -110, Z1 = 145, lw = (z) => xAt(T1, z) - 3.2, le = (z) => xAt(CN2, z) + 3.2;
     const spans = [[Z0, ABUT_N], [ABUT_S, Z1]];
-    strip(std(0x77736c), Z0, Z1, lw, le, BED, BED, 12);                                       // the top (ballast and walkways)
+    strip(std(0xb0aaa0), Z0, Z1, lw, le, BED, BED, 12);                                       // the top (ballast and walkways)
     for (const [a, b] of spans) {
       strip(grass, a, b, (z) => lw(z) - 2.6, lw, -0.05, BED, 6); strip(grass, a, b, le, (z) => le(z) + 2.6, BED, -0.05, 6);
     }

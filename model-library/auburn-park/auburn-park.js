@@ -96,7 +96,7 @@ const BRC_TRACKS = [
 const BRC_Z = [-150, 100], BRC_GAP = [Z79 - 11, Z79 + 11], BRC_TOP = 2.75;   // fill top 183.4 m NAVD88 (LiDAR)
 
 const COL = {
-  ballast: 0x6f6a63, ties: 0x4a3f35, rail: 0x5b5752, concrete: 0xb8b3a9, slope: 0x6d7c4c, platform: 0xcdc8be,
+  ballast: 0xb0aaa0, ties: 0x4a3f35, rail: 0x5b5752, concrete: 0xb8b3a9, slope: 0x6d7c4c, platform: 0xcdc8be,
   tactile: 0xd8b03c, canopy: 0xf0c542, steel: 0x3b4046, glass: 0x8aa2aa, roofWhite: 0xebebe6, green: 0x7aac55,
   paving: 0xc9c3b7, lawn: 0x6e8e48, trunk: 0x5a4632, crown: 0x587c3b, bench: 0x8a6a48, lamp: 0x2d3135,
   sign: 0x1d3f6e, wallLight: 0xd9d5cd, core: 0x9aa0a5, train: 0xb7bbc0, trainDark: 0x2f353b,

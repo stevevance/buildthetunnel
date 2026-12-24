@@ -155,12 +155,12 @@ export function buildRockIslandLine({ THREE, origin = FILM_ORIGIN } = {}) {
   const bed = mk(), top = (e) => e.map((q) => at(q, BED_Y)), foot = (e) => e.map((q) => at(q, -0.05));
   strip(bed, top(west), top(east)); strip(bed, foot(west), top(west)); strip(bed, top(east), foot(east));
   for (const i of [0, west.length - 1]) quad(bed, at(west[i], BED_Y), at(east[i], BED_Y), at(east[i], -0.05), at(west[i], -0.05));
-  group.add(toMesh(THREE, bed, new THREE.MeshStandardMaterial({ color: 0x7d7870, roughness: 1, side: THREE.DoubleSide, ...lifted(2) }), "ballast"));
+  group.add(toMesh(THREE, bed, new THREE.MeshStandardMaterial({ color: 0xb0aaa0, roughness: 1, side: THREE.DoubleSide, ...lifted(2) }), "ballast"));
   // each track: a strip painted with its ties, and two rails
   const [cv, g] = canvas(64, 64), rnd = seeded(7);             // 3 m across, 2 m (four ties) along
-  g.fillStyle = "#7d7870"; g.fillRect(0, 0, 64, 64);
-  for (let i = 0; i < 260; i++) { g.fillStyle = rnd() < 0.5 ? "#6d685f" : "#8d887f"; g.fillRect(Math.floor(rnd() * 64), Math.floor(rnd() * 64), 2, 2); }
-  for (let k = 0; k < 4; k++) { g.fillStyle = k % 2 ? "#4a3f36" : "#52463b"; g.fillRect(4, k * 16 + 4, 56, 7); }
+  g.fillStyle = "#b0aaa0"; g.fillRect(0, 0, 64, 64);
+  for (let i = 0; i < 260; i++) { g.fillStyle = rnd() < 0.5 ? "#9b958b" : "#c0bab0"; g.fillRect(Math.floor(rnd() * 64), Math.floor(rnd() * 64), 2, 2); }
+  for (let k = 0; k < 4; k++) { g.fillStyle = k % 2 ? "#7a7067" : "#857d72"; g.fillRect(4, k * 16 + 4, 56, 7); }
   const tieTex = texture(THREE, cv); tieTex.wrapT = THREE.RepeatWrapping;
   const ties = mk(), rails = mk();
   const lay = (pts, y) => {

@@ -548,7 +548,7 @@ export function buildStCharlesAirLine({ THREE, origin = FILM_ORIGIN, southUp = f
     steelAir: std(0x2a201b, 0.8, 0.15), steelBO: std(0x5d3b29, 0.88, 0.1), frame: std(0x2e231d, 0.8, 0.15), machinery: std(0x262120, 0.7, 0.2),
     grating: std(0x51463c, 0.8, 0.15), girder: std(0x553a2c, 0.82, 0.12), girderBO: std(0x6a4431, 0.9, 0.1), railing: std(0x3a3029, 0.7, 0.2),
     concrete: std(0xa69b88, 0.95), pier: std(0x7f7768, 0.95), deck: std(0xb2a994, 0.92), cwt: std(0xaeaaa1, 0.95), cwtTan: std(0xb09a74, 0.95), pocket: std(0x34302c, 1),
-    ballast: std(0x7a756d, 1), weeds: std(0x77744a, 1), tie: std(0x3d3128, 1), rail: std(0x5e4a3e, 0.75, 0.2), railTop: std(0x9b958d, 0.5, 0.2),
+    ballast: std(0xb0aaa0, 1), weeds: std(0x77744a, 1), tie: std(0x3d3128, 1), rail: std(0x5e4a3e, 0.75, 0.2), railTop: std(0x9b958d, 0.5, 0.2),
     fill: std(0x6b6a47, 1), brick: std(0x7a4636, 0.9), roof: std(0x3b3634, 0.9), window: std(0x262b2f, 0.5, 0.1),
   };
   const emit = (B, parent) => {
