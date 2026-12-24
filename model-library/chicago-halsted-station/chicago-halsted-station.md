@@ -57,4 +57,8 @@ Steven asked (2026-12-10) for an island platform instead of the two side platfor
 7.5 m wide, between tracks 5.45 m each side of the line; one stair and one elevator in the middle of it, up to the same mezzanine and
 house; the mezzanine's columns outside the tracks; the art wall west of the elevator; planters along the mezzanine's edges.
 The `parapet` option is gone (there is no back wall). 20,548 triangles, 35 materials; with the train 46,640 and 56. All assumed.
+Moved with Halsted's new edge (2026-12-24): the real viaduct is 13 to 15 m out from the street's line here, not 8 m, so the
+mezzanine, house, stair and elevator stand about 6 m farther east (`EDGE_E`, the same as the viaducts model's). The film,
+the stills and the GLB still have the old place.
+
 What's above describes the two-platform design. The gallery's stills and GLB (v2) show the island (2026-12-23).

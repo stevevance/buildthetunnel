@@ -1,5 +1,17 @@
 # Sources: chicago-halsted-viaducts
 
+## Redrawn from CDOT's photo (2026-12-24)
+
+- **What changed:** pale concrete decks; Halsted wider toward Chicago Ave (about 24 m south of it, 32 m north of it) and narrow again at the river; corners cut back, the south-west one curved; two lanes each way on Halsted with turn lanes; bus, through and turn lanes on Chicago Ave; crosswalks, arrows, stop lines; the hatched median down the south ramp; nine girders and wider piers to match.
+- **From:** CDOT's aerial photo looking north, December 2026 (supplied by the user, not kept here), and the overall plan and cross-sections in `private/chicagoyimby-2024-07-rebuild-04.jpg` to `-08.jpg`.
+- **Scaled by eye, good to about 1 m:** the widths (`WIDTHS` in the module).
+- **From the plans, not the photo:** Chicago Ave's lanes east of Halsted, which weren't striped yet.
+- **Not drawn:** the unfinished state of Chicago Ave, the new tied-arch bridge over the river (still the old flat one), and Halsted's northbound red bus lane south of Huron, which the photo doesn't show.
+- **The station:** `chicago-halsted-station.js` has the same east edge (`EDGE_E`). Change both together.
+- The cab-ride film keeps its own copy, with 16 m decks.
+
+## Files
+
 | File | Source | Author / publisher | License | Date | What it shows | What the model took |
 |---|---|---|---|---|---|---|
 | osm.json, osm-buildings.json | Overpass (cli/overpass.php) | OpenStreetMap contributors | ODbL | 2026-12-07 | Halsted and Chicago centrelines, bridge and viaduct ways, rail spur, retaining walls, buildings, Halsted bridge outline and bridge house | Plan, widths, cross streets, spur (pier clearance), bridge house footprint |

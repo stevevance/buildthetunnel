@@ -15,6 +15,7 @@
  *   - Printed: undersides of the roofs, 18 ft (retail), 34 ft (Residential 2) and 49 ft (Residential 1).
  *   SCALED (about 1 ft): every plan outline from the site plans; heights and windows of the drawn sides from the elevations. The
  *     elevations draw Residential 1's roof lower than the printed 49 ft (about 45 ft, parapets 48 to 50 ft); the model follows the drawing.
+ *   TRACED (about 1 to 2 ft): the lots' curbs, islands, stalls, crossings, bike racks and trees, from the site and landscape plans.
  *   ASSUMED: every color (the public copy is black and white), the walls no elevation shows (most of Residential 1's west side, the
  *     courtyard, the walls over the deck, Residential 2's east side, the shops' parking side), roof units, the pool terrace's
  *     furniture, plant species' look, fences' exact runs.
@@ -118,7 +119,7 @@ function frame(a, b) {
     } };
 }
 
-export function buildSixCornersPeoplesGas({ THREE, origin = SIX_CORNERS_PEOPLES_GAS_CENTRE, parking = true, trees: withTrees = true } = {}) {   // parking: the surface lots, which the map leaves out; trees: false to see the walls
+export function buildSixCornersPeoplesGas({ THREE, origin = SIX_CORNERS_PEOPLES_GAS_CENTRE, parking = true, trees: withTrees = true } = {}) {   // parking: false leaves out the surface lots; trees: false to see the walls
   const group = new THREE.Group();
   group.name = "six-corners-peoples-gas";
   group.position.set((SIX_CORNERS_PEOPLES_GAS_CENTRE[0] - origin[0]) * KX(origin[1]), 0, (origin[1] - SIX_CORNERS_PEOPLES_GAS_CENTRE[1]) * KY);
@@ -196,7 +197,7 @@ export function buildSixCornersPeoplesGas({ THREE, origin = SIX_CORNERS_PEOPLES_
   mat("brick", 0x5e504a, brickTex(0x5e504a, 3, 0.36)); mat("fiber", 0x8f8a82, lapTex(0x8f8a82, 4)); mat("panel", 0xe4e1d9, panelTex, { roughness: 0.6 });
   mat("siding", 0x64666a, seamTex(0x64666a, 5), metal); mat("precast", 0x625e5b, speckle(0x625e5b, 21, true, 12)); mat("fin", 0xb7b5b0, null, metal);
   mat("trim", 0x2b2c2f, null, metal); mat("coping", 0x3b3b3d, null, metal); mat("rail", 0x222326, barsTex(12, 0), { ...thin, ...(hasDom ? {} : { opacity: 0.4 }) });
-  mat("roof", 0xd9d6cf, speckle(0xd9d6cf, 4, false, 10)); mat("deck", 0xb5b1a8, speckle(0xb5b1a8, 9, true, 18)); mat("paint", 0xe9e7df); mat("unit", 0x9a9e9f, null, metal);
+  mat("roof", 0xd9d6cf, speckle(0xd9d6cf, 4, false, 10)); mat("deck", 0xb5b1a8, speckle(0xb5b1a8, 9, true, 18)); mat("paint", 0xe9e7df); mat("access", 0x2f64a8); mat("unit", 0x9a9e9f, null, metal);
   mat("walk", 0xc2beb3, speckle(0xc2beb3, 7, true, 5)); mat("paver", 0xa39a8e, speckle(0xa39a8e, 8, true, 2)); mat("asphalt", 0x6b6b69, speckle(0x6b6b69, 17, false, 8)); mat("lawn", 0x7c9a55, speckle(0x7c9a55, 16, false, 6)); mat("mulch", 0x66543f, speckle(0x66543f, 18, false, 4));
   mat("water", 0x5fb0c4, waterTex, { roughness: 0.5 }); mat("cushion", 0xdedad2); mat("canvas", 0xb9b2a4); mat("bark", 0x5d4c3c);
   const leafy = { roughness: 1 };
@@ -442,21 +443,37 @@ export function buildSixCornersPeoplesGas({ THREE, origin = SIX_CORNERS_PEOPLES_
   // ---------------------------------------------------------------- ground
   const WK = 0.65, LW = 0.42, AS = 0.2;
   const ground = (m, ring, y, holes) => plate(m, ring, y, { t: y, edge: m === "asphalt" ? "asphalt" : "walk", holes });
-  ground("walk", [[-17, -18], [436, -18], [442.7, 0], [473, 84], [471, 84], [466, 69], [441, 3], [302, 3], [302, 90], [284.5, 90], [284.5, -8], [251, -8], [251, 78], [236, 83], [91, 83], [71.4, 88], [71.4, 239], [-17, 239]], WK,
+  ground("walk", [[-17, -18], [436, -18], [442.7, 0], [473, 84], [471, 84], [466, 69], [441, 3], [302, 3], [302, 90], [432, 90], [432, 96.6], [438.5, 96.6], [438.5, 193], [437.6, 195], [436, 195], [435, 193], [435, 140], [433.5, 131], [427, 118.5], [415, 108.5], [402, 104.8],
+    [300, 104.8], [292, 103], [285, 97], [282, 88], [282.5, -8], [257, -8], [257, 66], [254, 77], [245, 86], [236, 88], [224, 88], [220, 86], [219, 82], [219, 70.5], [103, 70.5], [103, 86], [101, 87.8], [88, 91], [51.7, 91], [51.7, 107], [58, 107], [63, 109.5], [65.5, 114], [66, 118], [66, 238], [64, 245], [58, 250.5], [50, 252], [-17, 252]], WK,
     [rect(3, 71.4, 3, 59), rect(93.8, 233.3, 3, 59), rect(2.5, 51.6, 84.7, 232.6), ...[[10, 92], [96, 158], [162, 240]].map(([a, b]) => rect(a, b, -14, -6)), rect(296, 425, -14, -6), ...[[2, 58], [66, 122], [126, 226]].map(([a, b]) => rect(-14, -6, a, b))]);
   const bed = (r, m = "lawn") => plate(m, r, LW);
   for (const [a, b] of [[10, 92], [96, 158], [162, 240], [296, 425]]) bed(rect(a, b, -14, -6)); for (const [a, b] of [[2, 58], [66, 122], [126, 226]]) bed(rect(-14, -6, a, b));
-  ground("asphalt", rect(-17, 470, 243, 283), AS); ground("asphalt", [[254, -7.98], [281, -7.98], [281, 100], [254, 100]], AS); ground("asphalt", rect(441, 470, 283.02, 526), AS);
-  for (const [a, b] of [[36, 41], [232, 240]]) for (let v = 245; v < 282; v += 4) plate("paint", rect(a, b, v, v + 2), AS + 0.15);
+  const EAST = [[465.5, 275], [465.5, 354], [471, 378], [471, 526.5]];            // the east lane's outer curb
+  if (parking) ground("asphalt", [[-17, 251], [50, 251], [60, 240], [60, 106], [3.5, 106], [3.5, 85.7], [100, 85.7], [100, 69], [222, 69], [222, 80], [240, 80], [251, 70], [251, -7.98], [284, -7.98], [284, 92], [300, 102], [400, 102], [434, 112], [434, 96.6], [455, 96.6], [455, 178],
+    [471.5, 178], [471.5, 243], [455, 245], [462, 256], [466, 266], ...EAST, [423.6, 526.5], [423.6, 352], [438, 340], [438, 290], [221, 284], [221, 293], [196, 293], [196, 284], [-17, 284]], AS);
+  else { ground("asphalt", [[-17, 251], [462, 251], [466, 266], ...EAST, [441, 526.5], [441, 284], [-17, 284]], AS); ground("asphalt", rect(196, 221, 284, 293), AS); ground("asphalt", rect(256, 284, -7.98, 95), AS); ground("asphalt", rect(423.6, 441, 352, 376.5), AS); }
+  const paint = (r) => plate("paint", r, AS + 0.15), turf = (r) => plate("lawn", r, WK + 0.08, { t: 0.55, edge: "walk" }), kerb = (r) => plate("walk", r, WK, { t: 0.5 });
+  // A crossing from a to b, `wide` feet across: bars 2 ft wide, 4 ft apart, lying along the way the cars go
+  const crossing = (a, b, wide) => { const f = frame(a, b), p = (s, o) => { const q = f.at(s, 0, o); return [q[0], q[2]]; }; for (let s = 1; s < f.L - 1.5; s += 4) paint([p(s, -wide / 2), p(s + 2, -wide / 2), p(s + 2, wide / 2), p(s, wide / 2)]); };
+  crossing([60, 252], [60, 275.4], 5.5); crossing([231.4, 252], [231.4, 275.4], 5.5); plate("paver", rect(-7, -1, 252.02, 275.4), AS + 0.3, { t: 0.3 });   // the last: the raised crossing on Kilpatrick's sidewalk
+  // The drive's south side: planted strips, the drop-off between them, two accessible stalls, the loading pocket, the curve into the east lane
+  kerb([[-17, 275.5], [0, 275.5], [0, 283.5], [196, 283.5], [196, 286], [0.02, 286], [-17, 286]]); kerb([[56.5, 275.4], [63, 275.4], [63, 283.5], [56.5, 283.5]]);
+  turf([[0, 275.5], [56.4, 275.5], [56.4, 283.4], [0, 283.4]]); turf([[63.1, 275.5], [68, 275.5], [78, 283.4], [63.1, 283.4]]); turf([[108.5, 283.4], [117, 275.5], [132, 275.5], [143, 283.4]]);
+  turf([[181.5, 283.4], [189, 275.5], [194, 275.5], [196, 278], [196, 283.4]]); kerb([[221, 286], [221, 278], [223.5, 275.5], [234, 275.5], [234, 286]]);
+  turf(rect(234.1, 289.5, 275.5, 286)); kerb(rect(289.6, 349, 284.5, 286)); turf([[349, 286], [349, 283], [354, 275.5], [412, 275.5], [422, 277], [430, 281], [435, 286]]);
+  turf([[423.6, 333.6], [439.6, 333.6], [439.6, 343], [436.5, 350], [431, 352], [423.6, 352]]);
+  // the lot's east edge: planted, from the last stalls down to the lawn behind the deck
+  turf([[475, 242], [451, 242], [448.5, 245], [449, 250], [452, 253.5], [460, 259], [464.5, 267], ...EAST, [475.4, 526.5]]); turf(rect(423.6, 475.4, 526.5, 529.05));
+  turf(rect(251.2, 256.4, 4, 60)); turf(rect(283.2, 288.6, 4, 86)); turf(rect(1, 52, 242, 250.8));
   // Residential 1 and 2's grounds: one lawn with the walks laid on it, down to the lot lines
   const sidewalk = [[-17, 286], [0, 286], [0, 565.7], [204.9, 739.2], [196, 749.5], [-17, 572]];
   ground("walk", sidewalk, WK, [[[-14, 292], [-6, 292], [-6, 372], [-14, 372]], [[-14, 380], [-6, 380], [-6, 460], [-14, 460]], [[-14, 468], [-6, 468], [-6, 548], [-14, 548]], ...[[18, 60], [66, 108], [114, 156], [162, 200]].map(([a, b]) => { const w = (s, o) => [s * 0.763 - o * 0.646, 565.7 + s * 0.646 + o * 0.763]; const k = 1.31; return [w(a * k, 5), w(b * k, 5), w(b * k, 9.6), w(a * k, 9.6)]; })]);
   for (const [a, b] of [[292, 372], [380, 460], [468, 548]]) bed(rect(-14, -6, a, b));
   for (const [a, b] of [[18, 60], [66, 108], [114, 156], [162, 200]]) { const w = (s, o) => [s * 0.763 - o * 0.646, 565.7 + s * 0.646 + o * 0.763], k = 1.31; bed([w(a * k, 5), w(b * k, 5), w(b * k, 9.6), w(a * k, 9.6)]); }
-  plate("lawn", [[0.02, 286], [440, 286], [440, 333.5], [429.5, 333.5], [423.5, 333.5], [423.5, 529.1], [475, 529.1], [475.5, 609.8], [314.5, 610], [204.9, 739.2], [0.02, 565.7]], LW, { t: LW, edge: "walk", holes: [COURT.map((p) => p)] });
+  plate("lawn", [[0.02, 286], [196, 286], [196, 293], [221, 293], [221, 286], [435, 286], [438, 291], [439.6, 298], [439.6, 333.5], [429.5, 333.5], [423.5, 333.5], [423.5, 529.1], [475, 529.1], [475.5, 609.8], [314.5, 610], [204.9, 739.2], [0.02, 565.7]], LW, { t: LW, edge: "walk", holes: [COURT.map((p) => p)] });
   plate("lawn", COURT, LW);
   const path = (a, b, c, d) => plate("walk", rect(a, b, c, d), WK, { t: 0.3 });
-  for (const r of [[6, 440, 286.05, 289.5], [88, 97, 289.5, 602], [205, 249, 289.5, 316], [250, 440, 289.5, 290], [433, 438, 291, 332], [97, 112, 344, 351], [77, 102, 602, 620], [200, 284, 592.5, 607], [286, 432, 572.5, 588], [433, 438, 573, 596], [310, 438, 596, 600], [0.05, 77, 552, 556]]) path(...r);
+  for (const r of [[6, 195.9, 286.05, 289.5], [221.1, 434, 286.05, 289.5], [190, 195.9, 289.5, 293.05], [221.1, 249, 289.5, 293.05], [190, 249, 293.05, 297.5], [88, 97, 289.5, 602], [205, 249, 297.5, 316], [250, 440, 289.5, 290], [433, 438, 291, 332], [97, 112, 344, 351], [77, 102, 602, 620], [200, 284, 592.5, 607], [286, 432, 572.5, 588], [433, 438, 573, 596], [310, 438, 596, 600], [0.05, 77, 552, 556]]) path(...r);
   plate("walk", [[88, 620], [97, 620], [97, 641], [88, 633.5]], WK, { t: 0.3 }); plate("walk", [[284.6, 592], [289, 592], [310, 600], [306, 604], [240, 684], [235.5, 680], [294, 607], [284.6, 603]], WK, { t: 0.3 });
   // each home's walk, stoop and low planted yard, both sides of Residential 2, and Residential 1's patios on the west
   const doors = [317, 330, 343.8, 367, 379, 393.5, 415.5, 434.4, 463.5, 475.5, 488.7, 511.5, 525.3, 537];
@@ -480,13 +497,46 @@ export function buildSixCornersPeoplesGas({ THREE, origin = SIX_CORNERS_PEOPLES_
   for (const [u, v, r] of [[60, 570, 0], [241, 628, 0.75]]) { const c = Math.cos(r), s = Math.sin(r), at = (x, y, z) => [u + x * c - z * s, y, v + x * s + z * c]; plate("paver", [[-12, -11], [12, -11], [12, 11], [-12, 11]].map(([x, z]) => { const p = at(x, 0, z); return [p[0], p[2]]; }), WK + 0.12, { t: 0.4 });
     for (const [x, z] of [[-7, -7], [7, -7], [7, 7], [-7, 7]]) beam(G("trim"), at(x, WK, z), at(x, 10, z), 0.5); for (let x = -8; x <= 8; x += 2) beam(G("fin"), at(x, 10.6, -8.5), at(x, 10.6, 8.5), 0.45); for (const z of [-7, 7]) beam(G("trim"), at(-8.5, 10.1, z), at(8.5, 10.1, z), 0.55); }
 
-  // the surface lots (not on the map): asphalt, stalls, islands
+  // the surface lots, traced from the approved site plan: stalls 8.5 x 18 ft, islands, accessible stalls, the walk through the middle
   if (parking) {
-    ground("asphalt", [[71.5, 88.1], [91, 83.1], [236, 83.1], [251, 78.1], [251, 100.1], [302, 100.1], [302, 90.1], [431.9, 90.1], [431.9, 96.6], [468, 96.6], [468, 242.98], [71.5, 242.98]], AS); ground("asphalt", rect(429, 440.98, 380, 526), AS);
-    const st = (a, b, c, d) => plate("paint", rect(a, b, c, d), AS + 0.15), isl = (a, b, c, d) => plate("lawn", rect(a, b, c, d), WK, { t: 0.5, edge: "walk" });
-    for (const u of [108, 168.5, 283.5, 344]) { for (let v = 128; v < 240; v += 8.5) if (Math.abs(v - 186) > 5) st(u - 18, u + 18, v, v + 0.35); st(u - 0.2, u + 0.2, 125, 239); isl(u - 18, u + 18, 114, 122); isl(u - 18, u + 18, 182, 190.5); isl(u - 18, u + 18, 240.5, 242.9); }
-    for (let v = 122; v < 240; v += 8.5) st(211, 228, v, v + 0.35); isl(229, 241, 125, 240); isl(396, 408, 130, 240); for (let v = 132; v < 240; v += 8.5) st(379, 395, v, v + 0.35); for (let u = 105; u < 220; u += 8.5) st(u, u + 0.35, 84, 101);
-    for (let v = 385; v < 525; v += 8.5) st(430, 440.5, v, v + 0.35);
+    const st = (a, b, c, d) => paint(rect(a, b, c, d)), W = 0.35, TOP = 121.3, END = 242, P8 = (END - TOP) / 14, TOP2 = 138.2, P12 = (END - TOP2) / 12;
+    // An island with its two outer corners rounded: n rounds the north side, s the south side (feet of radius)
+    const isl = (a, b, c, d, n = 0, z = 0) => {
+      const arc = (u, v, r, t) => r ? [0, 1, 2, 3, 4].map((i) => { const q = (t + i / 4) * Math.PI / 2; return [u + Math.cos(q) * r, v + Math.sin(q) * r]; }) : [[u, v]];
+      return [...arc(a + n, c + n, n, 2), ...arc(b - n, c + n, n, 3), ...arc(b - z, d - z, z, 0), ...arc(a + z, d - z, z, 1)];
+    };
+    // Lines between stalls `from` to `to` of a row whose first line is at v0
+    const lines = (a, b, v0, p, from, to) => { for (let i = from; i <= to; i++) st(a, b, v0 + i * p - W / 2, v0 + i * p + W / 2); };
+    // Diagonal hatching clipped to a rectangle, and the square that marks an accessible stall
+    const hatch = (a, b, c, d) => { for (let k = a + c + 2; k < b + d; k += 3) { const cut = (t) => { const u0 = Math.max(a, t - d), u1 = Math.min(b, t - c); return [[u0, t - u0], [u1, t - u1]]; }, [p, q] = cut(k), [r, e] = cut(Math.min(k + 0.7, b + d - 0.01)); paint([p, q, e, r]); } st(a, a + W, c, d); st(b - W, b, c, d); st(a, b, c, c + W); st(a, b, d - W, d); };
+    const badge = (u, v) => plate("access", rect(u - 2.3, u + 2.3, v - 2.3, v + 2.3), AS + 0.16);
+    // the west half: two double rows and a single one
+    for (const [u, mid] of [[107.8, true], [167.8, false]]) {
+      st(u - W / 2, u + W / 2, TOP, END); lines(u - 18, u + 18, TOP, P8, 1, 13);
+      turf(isl(u - 17, u + 17, TOP - 9.2, TOP, 7)); turf(isl(u - 17, u + 17, END, END + 9.4, 0, 7)); if (mid) turf(isl(u - 18, u + 18, TOP + 7 * P8, TOP + 8 * P8, 2.5, 2.5));
+    }
+    lines(210, 228, TOP, P8, 1, 13); st(228, 228.4, TOP, END);
+    turf([[211, TOP], [211, 118], [214, 114], [219, 112.1], [228.4, 113], [228.4, TOP]]); turf([[228.4, END], [211, END], [211.5, 246], [215, 250], [219, 251.4], [228.4, 251.4]]); turf([[228.4, TOP + 7 * P8], [212, TOP + 7 * P8], [210, 183.6], [210, 188.3], [212, TOP + 8 * P8], [228.4, TOP + 8 * P8]]);
+    kerb(rect(228.4, 234.3, 113, 251.4)); turf([[234.4, 116], [238, 119], [241, 124], [242.6, 131], [242.6, 240], [241.5, 246], [238, 250], [234.4, 251.4]]);   // the walk through the lot and its planted side
+    // the east half
+    st(283.7 - W / 2, 283.7 + W / 2, TOP2, END); lines(265.7, 301.7, TOP2, P12, 1, 11); turf(isl(266.7, 300.7, TOP2 - 9.2, TOP2, 7)); turf(isl(265.7, 301.7, TOP2 + 5 * P12, TOP2 + 6 * P12, 2.5, 2.5)); turf(isl(266.7, 300.7, END, END + 9.4, 0, 7));
+    st(343.8 - W / 2, 343.8 + W / 2, TOP2 + P12, END); lines(325.8, 361.8, TOP2, P12, 2, 11); turf(isl(325.8, 341, TOP2 - 10, TOP2)); turf(isl(346.6, 361.8, TOP2 - 10, TOP2)); kerb(rect(341.02, 346.58, TOP2 - 10, TOP2)); turf(isl(326.8, 360.8, END, END + 9.4, 0, 7));
+    for (const [a, b] of [[325.8, 343.6], [344, 361.8]]) { hatch(a, b, TOP2 + 0.1, TOP2 + P12); badge((a + b) / 2, TOP2 + 1.5 * P12); }
+    lines(385, 403, TOP2, P12, 1, 11); st(402.7, 403, TOP2, END);
+    turf([[387.5, TOP2], [387.5, 134], [391, 130], [397, 128.8], [403, 130], [409, 134], [412.5, 140], [413, 146], [413, 236], [412, 243], [408, 248.5], [401, 251.4], [393, 251], [389, 248], [387.5, 244], [387.5, END], [403, END], [403, TOP2]]);
+    // behind the shops: accessible stalls at both ends of two aisles, then eight more
+    for (const [a, b] of [[111, 119.5], [135, 143.5]]) hatch(a, b, 70.6, 88); for (const u of [107, 123.4, 131.2, 147.5]) badge(u, 79); st(127.1, 127.45, 70.6, 88); for (let i = 0; i < 8; i++) st(151.5 + i * 8.44, 151.85 + i * 8.44, 70.6, 88);
+    // by the loading dock: its apron, the trash enclosure, seven stalls
+    kerb([[454, 96.7], [471, 96.7], [471, 181], [456, 181], [454, 179]]); turf(rect(459, 474.2, 143, 180.8)); st(438.6, 454, 168, 168.4); for (let i = 1; i < 7; i++) st(453, 471, 181 + i * 8.7, 181.35 + i * 8.7); kerb(rect(471, 474.6, 181, 241.9));
+    for (const r of [[461, 471, 109.4, 110.2], [461, 461.8, 97, 109.4], [470.2, 471, 97, 109.4]]) { box(G("brick"), r[0], r[1], 0, 6.5, r[2], r[3], "yY"); plate("coping", rect(...r), 6.55); }
+    crossing([231.4, 88.2], [231.4, 112.9], 5.5); crossing([252, 80], [283.5, 94], 5.5); crossing([343.8, 105], [343.8, 128.1], 5);
+    // the drop-off's two accessible stalls, and the 16 stalls along the deck
+    hatch(204.4, 212.6, 275.6, 292.9); badge(200.2, 284.5); badge(216.8, 284.5);
+    turf([[423.6, 376.6], [440, 376.6], [444.5, 378], [446, 381], [444.5, 385.2], [423.6, 385.2]]); kerb(rect(423.6, 430.5, 385.22, 522)); turf([[423.6, 522], [442, 522], [445.5, 523.5], [446.5, 526.4], [423.6, 526.4]]);
+    for (let i = 1; i < 16; i++) st(430.5, 448.5, 385.2 + i * 8.55, 385.55 + i * 8.55);
+    // bike racks where the plan has them: 11 by the plaza, 9 south of building D, 15 and 10 at building A
+    const racks = [...Array.from({ length: 11 }, (_, i) => [29 + i * 2.1, WK, 81.5, 0]), ...Array.from({ length: 9 }, (_, i) => [33 + i * 2, WK, 236.5, 0]), ...Array.from({ length: 15 }, (_, i) => [297.5, WK, 61 + i * 1.95, Math.PI / 2]), ...Array.from({ length: 10 }, (_, i) => [435.2, WK, 98 + i * 1.3, Math.PI / 2])];
+    inst("bike-racks", "trim", part((T) => { for (const z of [-1.3, 1.3]) beam(T, [0, 0, z], [0, 2.9, z], 0.18); beam(T, [0, 2.9, -1.38], [0, 2.9, 1.38], 0.18); }), racks);
   }
 
   // ---------------------------------------------------------------- planting, from the landscape plan
@@ -504,7 +554,7 @@ export function buildSixCornersPeoplesGas({ THREE, origin = SIX_CORNERS_PEOPLES_
   const tr = rng(77), at = (s) => s.split(" ").map((p) => p.split(",").map(Number)).map(([x, y]) => [(x - 187) / 2.22, (y - 163) / 2.2]);   // the plan sheet's pixels to feet
   const street = [...[250, 295, 347, 408, 460, 510, 575, 628, 673, 863, 907, 962, 1013, 1070, 1120].map((x) => [(x - 187) / 2.22, -10]), ...[185, 235, 285, 350, 407, 453, 500, 560, 622].map((y) => [-10, (y - 163) / 2.2]), ...[840, 890, 940, 988, 1043, 1098, 1153, 1207, 1253, 1315].map((y) => [-10, (y - 163) / 2.2]), ...[34, 62, 100, 128, 160, 190, 222, 250].map((s) => [s * 0.763 - 7.3 * 0.646, 565.7 + s * 0.646 + 7.3 * 0.763])];
   const yard = at("193,785 247,785 302,785 228,817 283,817 339,817 445,790 480,790 516,815 552,815 587,815 716,777 760,777 805,777 985,780 1030,780 1073,780 1117,780 345,345 413,853 413,910 413,1005 413,1061 413,1125 413,1192 413,1258 417,1332 422,1473 422,1560 350,1397 350,1473 208,1407 641,1038 768,1038 655,1132 742,1132 634,1305 755,1305 1167,1340 1199,1348 1227,1338 873,1493 923,1493 899,1513 976,1510 1010,1496 1040,1505 1094,1500 1116,1500 1142,1510 848,1540 819,1575 780,1600 624,1574 606,1617 588,1690 560,1700");
-  const lotTrees = parking ? at("407,420 447,420 540,420 580,420 713,455 713,510 713,565 713,621 713,677 407,572 447,572 540,572 580,572 801,420 835,420 930,420 970,420 797,571 835,571 930,571 970,571 1078,498 1078,553 1078,609 1078,664") : [];
+  const lotTrees = at((parking ? "407,420 447,420 540,420 580,420 673,422 713,455 713,510 713,565 713,621 713,677 407,572 447,572 673,572 407,707 447,707 540,707 580,707 673,707 801,457 835,457 797,571 835,571 795,707 835,707 928,457 972,457 929,707 969,707 1066,458 1066,707 1088,498 1088,553 1088,609 1088,664 1213,490 1213,547 1163,1003 1160,1326 " : "") + "192,706 247,706 302,706 608,783 683,340 718,327 400,338 749,181 749,231 749,286 818,181 818,231 818,286 818,342 1119,396 1207,707 1228,745 1228,800 1228,856 1228,912 1228,967 1157,914");
   const trees = (withTrees ? [...street, ...yard, ...lotTrees] : [[40, 575]]).map(([u, v], i) => [u, LW - 0.1, v, i * 2.1, 0.78 + tr() * 0.3]);
   inst("tree-trunks", "bark", part((T) => { beam(T, [0, 0, 0], [0.15, 10, 0.1], 0.6); for (const [x, z] of [[2.6, 1], [-2.2, 1.8], [0.4, -2.8]]) beam(T, [0.15, 9, 0.1], [x, 17, z], 0.26); }), trees);
   inst("tree-crowns", "leaf", leaves(23, 7.6, 16.5, 2.75, 5), trees.filter((_, i) => i % 3 !== 1)); inst("tree-crowns-b", "leafB", leaves(23, 7.2, 17, 2.75, 9), trees.filter((_, i) => i % 3 === 1));

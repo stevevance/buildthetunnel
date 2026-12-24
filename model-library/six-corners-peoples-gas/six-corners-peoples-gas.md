@@ -30,6 +30,7 @@ HKM Architects + Planners' drawings dated November 6, 2025 for XRPR Portage Park
 - **Assumed, colors:** the public copy is black and white. Dark brown brick, gray siding, off-white panels and dark metal match its shades only.
 - **Assumed, walls no elevation shows in full:** Residential 1's west side (partly visible in two elevations), its courtyard and the walls over the deck; Residential 2's east side and south end; the parking side of the shops.
 - **Assumed, small things:** the deck's upper levels and ramp, roof units, stair heads, furniture, the shelters' form, fences' runs, tree sizes. Tree places follow the landscape plan, simplified.
+- **The parking lot (2026-12-24, on the map because the user asked):** traced from the approved site plan to about 1 to 2 ft: curbs, islands, stalls, walks, crossings, the drop-off, the loading dock, the trash enclosure and bike racks. The plan's lines give 142 stalls in the shops' lot, though its note says 134 commercial spaces plus 6 for residents' guests; the model follows the lines.
 - The retail parking and the 16 spaces by the deck are drawn by default; `parking: false` leaves them out. `trees: false` clears the view of the walls.
 
 ## Sources

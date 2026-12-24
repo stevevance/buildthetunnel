@@ -19,7 +19,7 @@
  *   - The line: the film's alignment here (from the CrossTowner GTFS's stop and OSM's spur), read from the running film
  *     with scripts/standalone-probe.mjs (standalone-probe.json), every 4 m over the platforms. Level
  *     and unbanked here.
- *   - Halsted's east edge: the film's (OSM's centreline, 8 m each side), its sidewalk 8.55 m up (the film's deck, 8.4 m,
+ *   - Halsted's east edge: the film's (OSM's centreline; its width is CDOT's new viaduct's, 13 to 15 m out here), its sidewalk 8.55 m up (the film's deck, 8.4 m,
  *     ASSUMED: the 2022 LiDAR reads about 6.2 m), and the mezzanine level with it.
  * ASSUMED (all as in the film unless said)
  *   - Tracks 10.9 m apart (5.45 m each side of the line: they spread from 4.3 m for the island), standard gauge, ties every 0.65 m, the rail line 0.15 m above the
@@ -61,16 +61,20 @@ const D_START = -120.5;
 const F = -114.5, T = 62, STOP = -6, CAN0 = -36;
 const PLAT_OUT = 8.6, PLAT_UP = 1.1, OFF = 5.45, EDGE = 3.75, SH = 1.25, RAIL = 0.15, GIRD = 1.2;
 // Halsted as the film (and assets/chicago-halsted-viaducts.js) draws it: its real centreline, [z, x] in the film's frame
-// (origin FILM_ORIGIN), 8 m each side of it, the deck 8.4 m up and the sidewalk 0.15 m above that
+// (origin FILM_ORIGIN), its east edge EDGE_E metres out, the deck 8.4 m up and the sidewalk 0.15 m above that
 const FILM_ORIGIN = [-87.620063, 41.863968], FKX = 111320 * Math.cos(FILM_ORIGIN[1] * Math.PI / 180);
 const HAL_LINE = [[-3241.2, -2290.0], [-3297.8, -2290.6], [-3324.4, -2291.3], [-3397.9, -2293.0], [-3443.5, -2293.9], [-3510.5, -2293.4],
   [-3557, -2294.5], [-3602.7, -2295.2], [-3650, -2296.2], [-3722, -2300.3]];
-const VIA_HALF = 8, VIA_DECK = 8.4;
+const VIA_DECK = 8.4, VIA_CZ = -3600;
+// how far the new viaduct's east edge is from that line, by metres north of Chicago Ave (VIA_CZ); keep it the same as
+// WIDTHS.H.edge[1] in chicago-halsted-viaducts.js
+const EDGE_E = [[-225, 8], [-175, 12.6], [-135, 13.3], [-88, 14.6], [-27, 14.6], [26, 17.5]];
+const edgeOut = (d) => { if (d <= EDGE_E[0][0]) return EDGE_E[0][1]; for (let i = 1; i < EDGE_E.length; i++) if (d <= EDGE_E[i][0]) { const [a, p] = EDGE_E[i - 1], [b, q] = EDGE_E[i]; return p + (q - p) * (d - a) / (b - a); } return EDGE_E[EDGE_E.length - 1][1]; };
 const edgeX = (z) => {                                         // Halsted's east edge at local z, as local x
   const zf = (FILM_ORIGIN[1] - toLL([0, z])[1]) * KZ;
   let xf = HAL_LINE[HAL_LINE.length - 1][1];
   for (let i = 1; i < HAL_LINE.length; i++) if (zf >= HAL_LINE[i][0]) { const [z0, x0] = HAL_LINE[i - 1], [z1, x1] = HAL_LINE[i]; xf = x0 + (x1 - x0) * (zf - z0) / (z1 - z0); break; }
-  return loc([FILM_ORIGIN[0] + (xf + VIA_HALF) / FKX, 0])[0];
+  return loc([FILM_ORIGIN[0] + (xf + edgeOut(VIA_CZ - zf)) / FKX, 0])[0];
 };
 
 // the line as a polyline in local metres; at(d, side, up): the point d metres along it, side metres to its right, up
