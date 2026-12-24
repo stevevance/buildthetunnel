@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <!-- Made by models/build.mjs from data/models.json: don't edit by hand -->
 <title>Foundry Park: 3D model | Build the Tunnel</title>
-<meta name="description" content="JDL and Kayne Anderson&#39;s neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026. Stills of the model.">
+<meta name="description" content="JDL and Kayne Anderson&#39;s neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026. 3D model with a free GLB download.">
 <link rel="canonical" href="https://explore.buildthetunnelchicago.org/models/foundry-park/">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../../apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Build the Tunnel">
 <meta property="og:title" content="Foundry Park">
-<meta property="og:description" content="JDL and Kayne Anderson&#39;s neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026. Stills of the model.">
+<meta property="og:description" content="JDL and Kayne Anderson&#39;s neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026. 3D model with a free GLB download.">
 <meta property="og:url" content="https://explore.buildthetunnelchicago.org/models/foundry-park/">
 <meta property="og:image" content="https://explore.buildthetunnelchicago.org/models/img/foundry-park/og.jpg">
 <meta property="og:image:width" content="1200">
@@ -20,7 +20,7 @@
 <meta property="og:image:alt" content="A rendering of the 3D model of Foundry Park, with its name and location">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://explore.buildthetunnelchicago.org/models/img/foundry-park/og.jpg">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"3DModel","name":"Foundry Park","description":"JDL and Kayne Anderson's neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026.","url":"https://explore.buildthetunnelchicago.org/models/foundry-park/","image":["https://explore.buildthetunnelchicago.org/models/img/foundry-park/01-west-aerial.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/02-across-river.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/03-phase1.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/04-phase1-kingsbury.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/05-film-aerial-from-the-line.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/06-film-3-51-cab-approaching-clybourn.jpg"],"contentLocation":{"@type":"Place","name":"Cortland St at the North Branch, Lincoln Park","address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}},"isPartOf":{"@type":"CollectionPage","name":"Chicago stations and buildings in 3D","url":"https://explore.buildthetunnelchicago.org/models/"},"license":"https://creativecommons.org/publicdomain/zero/1.0/","creator":{"@type":"Person","name":"Steven Vance"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"3DModel","name":"Foundry Park","description":"JDL and Kayne Anderson's neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026.","url":"https://explore.buildthetunnelchicago.org/models/foundry-park/","image":["https://explore.buildthetunnelchicago.org/models/img/foundry-park/01-aerial-v2.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/02-hotel-v2.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/03-central-square-v2.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/04-one-foundry-park-v2.jpg","https://explore.buildthetunnelchicago.org/models/img/foundry-park/05-film-v2.jpg"],"contentLocation":{"@type":"Place","name":"Cortland St at the North Branch, Lincoln Park","address":{"@type":"PostalAddress","addressLocality":"Chicago","addressRegion":"IL","addressCountry":"US"}},"isPartOf":{"@type":"CollectionPage","name":"Chicago stations and buildings in 3D","url":"https://explore.buildthetunnelchicago.org/models/"},"encoding":{"@type":"MediaObject","contentUrl":"https://buildthetunnel-media.buildthetunnel.workers.dev/models/foundry-park-v2.glb","encodingFormat":"model/gltf-binary","contentSize":"10.3 MB"},"license":"https://creativecommons.org/publicdomain/zero/1.0/","creator":{"@type":"Person","name":"Steven Vance"}}</script>
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <link href="../model.css" rel="stylesheet">
@@ -46,39 +46,40 @@
   <p class="md-where">Cortland St at the North Branch, Lincoln Park <span class="text-secondary">· In the Hyde Park–Rogers Park cab ride</span></p>
   <p class="md-line">JDL and Kayne Anderson&#39;s neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026.</p>
   
-  <p class="md-sources">Sources: OSM; Plan Commission deck (Jan 2026); Chicago YIMBY (2026)</p>
-  <p class="no-glb small text-secondary">No 3D file has been exported for this model yet; the stills show it.</p>
-  <h2 class="md-h">Stills <span class="group-n">6</span></h2>
+  <p class="md-sources">Sources: OSM; Plan Commission deck (Jan 2026); Chicago YIMBY (2026, with the December renderings)</p>
+  <div class="viewer" id="viewer" data-glb="foundry-park-v2.glb" data-name="Foundry Park">
+    <img src="../img/foundry-park/01-aerial-v2.jpg" alt="" class="viewer-poster">
+    <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span class="opacity-75">(10.3 MB)</span></button>
+  </div>
+  <p class="small text-secondary mb-0 mt-1">Drag to turn it, scroll or pinch to zoom, right-drag or two fingers to pan.</p>
+  <p class="dl"><a class="btn btn-outline-crcl btn-sm" href="https://buildthetunnel-media.buildthetunnel.workers.dev/models/foundry-park-v2.glb" download="foundry-park-v2.glb">Download GLB (10.3 MB)</a>
+    <a class="lic" href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0</a> <span class="mc-counts">143,305 triangles · 27 materials</span></p>
+  <h2 class="md-h">Stills <span class="group-n">5</span></h2>
   <div class="stills">
     <figure class="still">
-      <a href="../img/foundry-park/01-west-aerial.jpg"><img srcset="../img/foundry-park/01-west-aerial-t.jpg 480w, ../img/foundry-park/01-west-aerial.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
-        src="../img/foundry-park/01-west-aerial-t.jpg" width="1400" height="788" alt="Foundry Park: West aerial" loading="lazy" decoding="async"></a>
-      <figcaption>West aerial</figcaption>
+      <a href="../img/foundry-park/01-aerial-v2.jpg"><img srcset="../img/foundry-park/01-aerial-v2-t.jpg 480w, ../img/foundry-park/01-aerial-v2.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
+        src="../img/foundry-park/01-aerial-v2-t.jpg" width="1400" height="788" alt="Foundry Park: Aerial" loading="lazy" decoding="async"></a>
+      <figcaption>Aerial</figcaption>
     </figure>
     <figure class="still">
-      <a href="../img/foundry-park/02-across-river.jpg"><img srcset="../img/foundry-park/02-across-river-t.jpg 480w, ../img/foundry-park/02-across-river.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
-        src="../img/foundry-park/02-across-river-t.jpg" width="1400" height="788" alt="Foundry Park: Across river" loading="lazy" decoding="async"></a>
-      <figcaption>Across river</figcaption>
+      <a href="../img/foundry-park/02-hotel-v2.jpg"><img srcset="../img/foundry-park/02-hotel-v2-t.jpg 480w, ../img/foundry-park/02-hotel-v2.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
+        src="../img/foundry-park/02-hotel-v2-t.jpg" width="1400" height="788" alt="Foundry Park: The limestone hotel" loading="lazy" decoding="async"></a>
+      <figcaption>The limestone hotel</figcaption>
     </figure>
     <figure class="still">
-      <a href="../img/foundry-park/03-phase1.jpg"><img srcset="../img/foundry-park/03-phase1-t.jpg 480w, ../img/foundry-park/03-phase1.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
-        src="../img/foundry-park/03-phase1-t.jpg" width="1400" height="788" alt="Foundry Park: Phase1" loading="lazy" decoding="async"></a>
-      <figcaption>Phase1</figcaption>
+      <a href="../img/foundry-park/03-central-square-v2.jpg"><img srcset="../img/foundry-park/03-central-square-v2-t.jpg 480w, ../img/foundry-park/03-central-square-v2.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
+        src="../img/foundry-park/03-central-square-v2-t.jpg" width="1400" height="788" alt="Foundry Park: Central Square" loading="lazy" decoding="async"></a>
+      <figcaption>Central Square</figcaption>
     </figure>
     <figure class="still">
-      <a href="../img/foundry-park/04-phase1-kingsbury.jpg"><img srcset="../img/foundry-park/04-phase1-kingsbury-t.jpg 480w, ../img/foundry-park/04-phase1-kingsbury.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
-        src="../img/foundry-park/04-phase1-kingsbury-t.jpg" width="1400" height="788" alt="Foundry Park: Phase1 kingsbury" loading="lazy" decoding="async"></a>
-      <figcaption>Phase1 kingsbury</figcaption>
+      <a href="../img/foundry-park/04-one-foundry-park-v2.jpg"><img srcset="../img/foundry-park/04-one-foundry-park-v2-t.jpg 480w, ../img/foundry-park/04-one-foundry-park-v2.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
+        src="../img/foundry-park/04-one-foundry-park-v2-t.jpg" width="1400" height="788" alt="Foundry Park: The 39-story tower" loading="lazy" decoding="async"></a>
+      <figcaption>The 39-story tower</figcaption>
     </figure>
     <figure class="still">
-      <a href="../img/foundry-park/05-film-aerial-from-the-line.jpg"><img srcset="../img/foundry-park/05-film-aerial-from-the-line-t.jpg 480w, ../img/foundry-park/05-film-aerial-from-the-line.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
-        src="../img/foundry-park/05-film-aerial-from-the-line-t.jpg" width="1400" height="788" alt="Foundry Park: In the film: aerial from the line" loading="lazy" decoding="async"></a>
-      <figcaption>In the film: aerial from the line</figcaption>
-    </figure>
-    <figure class="still">
-      <a href="../img/foundry-park/06-film-3-51-cab-approaching-clybourn.jpg"><img srcset="../img/foundry-park/06-film-3-51-cab-approaching-clybourn-t.jpg 480w, ../img/foundry-park/06-film-3-51-cab-approaching-clybourn.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
-        src="../img/foundry-park/06-film-3-51-cab-approaching-clybourn-t.jpg" width="1400" height="788" alt="Foundry Park: Film frame at 3:51: cab approaching clybourn" loading="lazy" decoding="async"></a>
-      <figcaption>Film frame at 3:51: cab approaching clybourn</figcaption>
+      <a href="../img/foundry-park/05-film-v2.jpg"><img srcset="../img/foundry-park/05-film-v2-t.jpg 480w, ../img/foundry-park/05-film-v2.jpg 1400w" sizes="(max-width: 700px) 92vw, 460px"
+        src="../img/foundry-park/05-film-v2-t.jpg" width="1400" height="788" alt="Foundry Park: In the film: approaching Clybourn" loading="lazy" decoding="async"></a>
+      <figcaption>In the film: approaching Clybourn</figcaption>
     </figure>
   </div>
   <footer class="page-notes small text-secondary">
@@ -89,7 +90,23 @@
       <a href="../">See all 68 models</a>.</p>
   </footer>
 </main>
-
+<script type="module">
+  // The 3D viewer, loaded only when asked for (or at once for a small GLB), as in the gallery
+  import { glbUrl, MODEL_VIEWER, AUTOLOAD_BYTES } from "../config.js";
+  const box = document.getElementById("viewer");
+  const show = async () => {
+    box.innerHTML = '<p class="viewer-msg">Loading the 3D model…</p>';
+    try { await import(MODEL_VIEWER); } catch { box.innerHTML = '<p class="viewer-msg">The 3D viewer could not load. The GLB can still be downloaded below.</p>'; return; }
+    const mv = document.createElement("model-viewer");
+    for (const [k, v] of [["src", glbUrl(box.dataset.glb)], ["alt", "3D model: " + box.dataset.name], ["camera-controls", ""], ["touch-action", "pan-y"],
+      ["shadow-intensity", "0.6"], ["exposure", "1"], ["interaction-prompt", "none"]]) mv.setAttribute(k, v);
+    mv.className = "mv";
+    mv.addEventListener("error", () => { box.innerHTML = '<p class="viewer-msg">The GLB could not be loaded here. Try the download link below.</p>'; });
+    box.replaceChildren(mv);
+  };
+  document.getElementById("viewer-load").addEventListener("click", show);
+  if (10308512 <= AUTOLOAD_BYTES) show();
+</script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d751782bcb407ba21711f40e685b08"}'></script>
 <!-- End Cloudflare Web Analytics -->

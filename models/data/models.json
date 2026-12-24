@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-13",
+  "generated": "2026-12-23",
   "models": [
     {
       "slug": "howard-clark",
@@ -46,11 +46,11 @@
           "h": 788
         },
         {
-          "src": "img/howard-clark/06-film-326s.jpg",
-          "thumb": "img/howard-clark/06-film-326s-t.jpg",
-          "caption": "In the film: 326s",
+          "src": "img/howard-clark/06-film-approach-v2.jpg",
+          "thumb": "img/howard-clark/06-film-approach-v2-t.jpg",
+          "caption": "In the film: the approach, with the buildings round the stop",
           "w": 1400,
-          "h": 787
+          "h": 788
         }
       ],
       "glb": "howard-clark.glb",
@@ -320,48 +320,48 @@
       "film": "hp",
       "status": "Proposed",
       "where": "Under the Halsted St viaduct, just south of Chicago Ave",
-      "line": "The CrossTowner's proposed X1 stop: two side platforms and a mezzanine at street level with the station house on it, under a mass-timber roof. No plans exist, so the design is assumed.",
+      "line": "The CrossTowner's proposed X1 stop: an island platform between the tracks and a mezzanine at street level with the station house on it, under a mass-timber roof. No plans exist, so the design is assumed.",
       "stills": [
         {
-          "src": "img/chicago-halsted-station/01-aerial.jpg",
-          "thumb": "img/chicago-halsted-station/01-aerial-t.jpg",
+          "src": "img/chicago-halsted-station/01-aerial-v2.jpg",
+          "thumb": "img/chicago-halsted-station/01-aerial-v2-t.jpg",
           "caption": "Aerial, with an X1 at the platform",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/chicago-halsted-station/02-from-halsted.jpg",
-          "thumb": "img/chicago-halsted-station/02-from-halsted-t.jpg",
+          "src": "img/chicago-halsted-station/02-from-halsted-v2.jpg",
+          "thumb": "img/chicago-halsted-station/02-from-halsted-v2-t.jpg",
           "caption": "From Halsted St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/chicago-halsted-station/03-halsted-sidewalk.jpg",
-          "thumb": "img/chicago-halsted-station/03-halsted-sidewalk-t.jpg",
-          "caption": "Along Halsted's east sidewalk",
+          "src": "img/chicago-halsted-station/03-platform-v2.jpg",
+          "thumb": "img/chicago-halsted-station/03-platform-v2-t.jpg",
+          "caption": "On the island platform",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/chicago-halsted-station/04-platform.jpg",
-          "thumb": "img/chicago-halsted-station/04-platform-t.jpg",
-          "caption": "On the platform",
+          "src": "img/chicago-halsted-station/04-south-end-v2.jpg",
+          "thumb": "img/chicago-halsted-station/04-south-end-v2-t.jpg",
+          "caption": "From the platform's south end",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/chicago-halsted-station/05-south-end.jpg",
-          "thumb": "img/chicago-halsted-station/05-south-end-t.jpg",
-          "caption": "From the platforms' south end",
+          "src": "img/chicago-halsted-station/05-film-v2.jpg",
+          "thumb": "img/chicago-halsted-station/05-film-v2-t.jpg",
+          "caption": "In the film: over the stop",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "chicago-halsted-station.glb",
-      "glbBytes": 1846536,
-      "triangles": 24364,
-      "materials": 37,
+      "glb": "chicago-halsted-station-v2.glb",
+      "glbBytes": 867216,
+      "triangles": 20548,
+      "materials": 35,
       "sources": "OSM; Cook County LiDAR (2022); CrossTowner GTFS; Ede-Wageningen station (roof reference)"
     },
     {
@@ -462,38 +462,38 @@
       "line": "A proposed elevated station on CTA's Red Line Extension, matched to CTA's June 2026 renderings.",
       "stills": [
         {
-          "src": "img/rle-michigan/01-overview-n.jpg",
-          "thumb": "img/rle-michigan/01-overview-n-t.jpg",
-          "caption": "The plaza, the one-way bus road and the stationhouse, from the north",
+          "src": "img/rle-michigan/01-overview-v10.jpg",
+          "thumb": "img/rle-michigan/01-overview-v10-t.jpg",
+          "caption": "Overview, with the plaza",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-michigan/02-doors.jpg",
-          "thumb": "img/rle-michigan/02-doors-t.jpg",
-          "caption": "The stationhouse doors, facing Michigan Ave",
+          "src": "img/rle-michigan/02-doors-v10.jpg",
+          "thumb": "img/rle-michigan/02-doors-v10-t.jpg",
+          "caption": "The stationhouse doors",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-michigan/03-michigan-ave.jpg",
-          "thumb": "img/rle-michigan/03-michigan-ave-t.jpg",
+          "src": "img/rle-michigan/03-michigan-ave-v10.jpg",
+          "thumb": "img/rle-michigan/03-michigan-ave-v10-t.jpg",
           "caption": "Michigan Ave beneath the station",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-michigan/04-platform.jpg",
-          "thumb": "img/rle-michigan/04-platform-t.jpg",
-          "caption": "On the platform",
+          "src": "img/rle-michigan/04-platform-v10.jpg",
+          "thumb": "img/rle-michigan/04-platform-v10-t.jpg",
+          "caption": "The platforms",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "rle-michigan-v9.glb",
-      "glbBytes": 14766576,
-      "triangles": 185451,
-      "materials": 65,
+      "glb": "rle-michigan-v10.glb",
+      "glbBytes": 9600104,
+      "triangles": 196704,
+      "materials": 54,
       "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
     },
     {
@@ -506,38 +506,38 @@
       "line": "The Red Line's proposed new southern terminal, between Altgeld Gardens and the Kensington branch.",
       "stills": [
         {
-          "src": "img/rle-130th/01-overview-nw.jpg",
-          "thumb": "img/rle-130th/01-overview-nw-t.jpg",
-          "caption": "Overview from the north-west: side platforms, the stub-end tracks and the park-and-ride lot",
+          "src": "img/rle-130th/01-overview-v9.jpg",
+          "thumb": "img/rle-130th/01-overview-v9-t.jpg",
+          "caption": "Overview",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-130th/02-bus-bays.jpg",
-          "thumb": "img/rle-130th/02-bus-bays-t.jpg",
-          "caption": "The sawtooth bus bays and the stationhouse",
+          "src": "img/rle-130th/02-bus-bays-v9.jpg",
+          "thumb": "img/rle-130th/02-bus-bays-v9-t.jpg",
+          "caption": "The bus bays",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-130th/03-entrance.jpg",
-          "thumb": "img/rle-130th/03-entrance-t.jpg",
-          "caption": "The stationhouse entrance",
+          "src": "img/rle-130th/03-entrance-v9.jpg",
+          "thumb": "img/rle-130th/03-entrance-v9-t.jpg",
+          "caption": "The entrance, by the plaza",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/rle-130th/04-platforms.jpg",
-          "thumb": "img/rle-130th/04-platforms-t.jpg",
-          "caption": "The side platforms, looking south toward the stub end",
+          "src": "img/rle-130th/04-platforms-v9.jpg",
+          "thumb": "img/rle-130th/04-platforms-v9-t.jpg",
+          "caption": "The platforms",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "rle-130th-v8.glb",
-      "glbBytes": 17496788,
-      "triangles": 185471,
-      "materials": 64,
+      "glb": "rle-130th-v9.glb",
+      "glbBytes": 7724452,
+      "triangles": 182312,
+      "materials": 54,
       "sources": "CTA RLE Final EIS plan-and-profile sheets (2022); CTA renderings (2025–26); CTA meeting boards (2026)"
     },
     {
@@ -627,53 +627,53 @@
       "line": "The United Center as it stands, with the 1901 Project's first two buildings on its lots: the Music Hall and the West Garage.",
       "stills": [
         {
-          "src": "img/project-1901/01-model-from-above.jpg",
-          "thumb": "img/project-1901/01-model-from-above-t.jpg",
+          "src": "img/project-1901/01-roof-v3.jpg",
+          "thumb": "img/project-1901/01-roof-v3-t.jpg",
           "caption": "From above",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/project-1901/02-aerial-from-southwest-after.jpg",
-          "thumb": "img/project-1901/02-aerial-from-southwest-after-t.jpg",
-          "caption": "Aerial from southwest after",
+          "src": "img/project-1901/02-music-hall-v3.jpg",
+          "thumb": "img/project-1901/02-music-hall-v3-t.jpg",
+          "caption": "The Music Hall",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/project-1901/03-model-from-southeast.jpg",
-          "thumb": "img/project-1901/03-model-from-southeast-t.jpg",
-          "caption": "From southeast",
+          "src": "img/project-1901/03-fan-stair-v3.jpg",
+          "thumb": "img/project-1901/03-fan-stair-v3-t.jpg",
+          "caption": "The fan-shaped stair up to the terrace",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/project-1901/04-model-park-and-plaza.jpg",
-          "thumb": "img/project-1901/04-model-park-and-plaza-t.jpg",
-          "caption": "Park and plaza",
+          "src": "img/project-1901/04-west-park-v3.jpg",
+          "thumb": "img/project-1901/04-west-park-v3-t.jpg",
+          "caption": "The West Park",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/project-1901/05-music-hall-southwest-corner-after.jpg",
-          "thumb": "img/project-1901/05-music-hall-southwest-corner-after-t.jpg",
-          "caption": "Music hall southwest corner after",
+          "src": "img/project-1901/05-garage-v3.jpg",
+          "thumb": "img/project-1901/05-garage-v3-t.jpg",
+          "caption": "The West Garage, from the south-west",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/project-1901/06-in-film-from-hero-360-southwest-after.jpg",
-          "thumb": "img/project-1901/06-in-film-from-hero-360-southwest-after-t.jpg",
-          "caption": "In the film: from the 360 view southwest after",
+          "src": "img/project-1901/06-in-the-city-v3.jpg",
+          "thumb": "img/project-1901/06-in-the-city-v3-t.jpg",
+          "caption": "In the film's city, from the south-west",
           "w": 1400,
-          "h": 598
+          "h": 788
         }
       ],
-      "glb": "project-1901-v2.glb",
-      "glbBytes": 570064,
-      "triangles": 2483,
-      "materials": 35,
-      "sources": "OSM; Cook County LiDAR (2022); City PD 522 file, RIOS sheets (2026); Plan Commission deck (Jan 2025); Wikimedia Commons photos (CC BY-SA)"
+      "glb": "project-1901-v3.glb",
+      "glbBytes": 1103988,
+      "triangles": 25762,
+      "materials": 36,
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); City PD 522 file, RIOS sheets (2026); Plan Commission deck (Jan 2025); Wikimedia Commons photos (CC BY, CC BY-SA); street-level reference: Mapillary contributors (CC BY-SA)"
     },
     {
       "slug": "halsted-pointe",
@@ -685,49 +685,53 @@
       "line": "Onni Group's five residential towers and a hotel on the old Greyhound garage site, with a riverwalk, a lawn and a beach.",
       "stills": [
         {
-          "src": "img/halsted-pointe/01-stop-aerial.jpg",
-          "thumb": "img/halsted-pointe/01-stop-aerial-t.jpg",
-          "caption": "Stop aerial",
+          "src": "img/halsted-pointe/01-aerial-v2.jpg",
+          "thumb": "img/halsted-pointe/01-aerial-v2-t.jpg",
+          "caption": "Aerial",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/halsted-pointe/02-river-southeast.jpg",
-          "thumb": "img/halsted-pointe/02-river-southeast-t.jpg",
-          "caption": "River southeast",
+          "src": "img/halsted-pointe/02-beach-v2.jpg",
+          "thumb": "img/halsted-pointe/02-beach-v2-t.jpg",
+          "caption": "The beach and the lawn",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/halsted-pointe/03-crown-phase1.jpg",
-          "thumb": "img/halsted-pointe/03-crown-phase1-t.jpg",
-          "caption": "Crown phase1",
+          "src": "img/halsted-pointe/03-riverwalk-v2.jpg",
+          "thumb": "img/halsted-pointe/03-riverwalk-v2-t.jpg",
+          "caption": "From the river",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/halsted-pointe/04-stop-ground.jpg",
-          "thumb": "img/halsted-pointe/04-stop-ground-t.jpg",
-          "caption": "Stop ground",
+          "src": "img/halsted-pointe/04-halsted-v2.jpg",
+          "thumb": "img/halsted-pointe/04-halsted-v2-t.jpg",
+          "caption": "From Halsted St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/halsted-pointe/05-film-3-25-aerial-at-chicago-halsted.jpg",
-          "thumb": "img/halsted-pointe/05-film-3-25-aerial-at-chicago-halsted-t.jpg",
-          "caption": "Film frame at 3:25: aerial at chicago halsted",
+          "src": "img/halsted-pointe/05-pool-deck-v2.jpg",
+          "thumb": "img/halsted-pointe/05-pool-deck-v2-t.jpg",
+          "caption": "The pool deck",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/halsted-pointe/06-film-over-the-chicago-halsted-stop.jpg",
-          "thumb": "img/halsted-pointe/06-film-over-the-chicago-halsted-stop-t.jpg",
-          "caption": "In the film: over the chicago halsted stop",
+          "src": "img/halsted-pointe/06-film-v2.jpg",
+          "thumb": "img/halsted-pointe/06-film-v2-t.jpg",
+          "caption": "In the film: beyond the Chicago/Halsted stop",
           "w": 1400,
           "h": 788
         }
       ],
-      "sources": "OSM; Plan Commission deck (Nov 2026)"
+      "sources": "OSM; Plan Commission deck (Nov 2026)",
+      "glb": "halsted-pointe-v2.glb",
+      "glbBytes": 8028900,
+      "triangles": 124455,
+      "materials": 43
     },
     {
       "slug": "foundry-park",
@@ -739,49 +743,46 @@
       "line": "JDL and Kayne Anderson's neighborhood on the old Finkl steel works, built out; Phase 1 broke ground in October 2026.",
       "stills": [
         {
-          "src": "img/foundry-park/01-west-aerial.jpg",
-          "thumb": "img/foundry-park/01-west-aerial-t.jpg",
-          "caption": "West aerial",
+          "src": "img/foundry-park/01-aerial-v2.jpg",
+          "thumb": "img/foundry-park/01-aerial-v2-t.jpg",
+          "caption": "Aerial",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/foundry-park/02-across-river.jpg",
-          "thumb": "img/foundry-park/02-across-river-t.jpg",
-          "caption": "Across river",
+          "src": "img/foundry-park/02-hotel-v2.jpg",
+          "thumb": "img/foundry-park/02-hotel-v2-t.jpg",
+          "caption": "The limestone hotel",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/foundry-park/03-phase1.jpg",
-          "thumb": "img/foundry-park/03-phase1-t.jpg",
-          "caption": "Phase1",
+          "src": "img/foundry-park/03-central-square-v2.jpg",
+          "thumb": "img/foundry-park/03-central-square-v2-t.jpg",
+          "caption": "Central Square",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/foundry-park/04-phase1-kingsbury.jpg",
-          "thumb": "img/foundry-park/04-phase1-kingsbury-t.jpg",
-          "caption": "Phase1 kingsbury",
+          "src": "img/foundry-park/04-one-foundry-park-v2.jpg",
+          "thumb": "img/foundry-park/04-one-foundry-park-v2-t.jpg",
+          "caption": "The 39-story tower",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/foundry-park/05-film-aerial-from-the-line.jpg",
-          "thumb": "img/foundry-park/05-film-aerial-from-the-line-t.jpg",
-          "caption": "In the film: aerial from the line",
-          "w": 1400,
-          "h": 788
-        },
-        {
-          "src": "img/foundry-park/06-film-3-51-cab-approaching-clybourn.jpg",
-          "thumb": "img/foundry-park/06-film-3-51-cab-approaching-clybourn-t.jpg",
-          "caption": "Film frame at 3:51: cab approaching clybourn",
+          "src": "img/foundry-park/05-film-v2.jpg",
+          "thumb": "img/foundry-park/05-film-v2-t.jpg",
+          "caption": "In the film: approaching Clybourn",
           "w": 1400,
           "h": 788
         }
       ],
-      "sources": "OSM; Plan Commission deck (Jan 2026); Chicago YIMBY (2026)"
+      "sources": "OSM; Plan Commission deck (Jan 2026); Chicago YIMBY (2026, with the December renderings)",
+      "glb": "foundry-park-v2.glb",
+      "glbBytes": 10308512,
+      "triangles": 143305,
+      "materials": 27
     },
     {
       "slug": "marcey-1840",
@@ -833,42 +834,53 @@
       "line": "The first of two apartment towers at Kinzie and Elizabeth Sts (33 stories, 383 apartments), drawn mid-construction with its crane.",
       "stills": [
         {
-          "src": "img/elizabeth-410/01-aerial-se.jpg",
-          "thumb": "img/elizabeth-410/01-aerial-se-t.jpg",
-          "caption": "Aerial southeast",
+          "src": "img/elizabeth-410/01-aerial-v2.jpg",
+          "thumb": "img/elizabeth-410/01-aerial-v2-t.jpg",
+          "caption": "Aerial, from the south-east",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/elizabeth-410/02-aerial-se-close.jpg",
-          "thumb": "img/elizabeth-410/02-aerial-se-close-t.jpg",
-          "caption": "Aerial southeast close",
+          "src": "img/elizabeth-410/02-corner-v2.jpg",
+          "thumb": "img/elizabeth-410/02-corner-v2-t.jpg",
+          "caption": "Kinzie and Elizabeth Sts",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/elizabeth-410/03-kinzie-face.jpg",
-          "thumb": "img/elizabeth-410/03-kinzie-face-t.jpg",
-          "caption": "Kinzie face",
+          "src": "img/elizabeth-410/03-walkway-v2.jpg",
+          "thumb": "img/elizabeth-410/03-walkway-v2-t.jpg",
+          "caption": "The covered walkway on Elizabeth St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/elizabeth-410/04-elizabeth-face.jpg",
-          "thumb": "img/elizabeth-410/04-elizabeth-face-t.jpg",
-          "caption": "Elizabeth face",
+          "src": "img/elizabeth-410/04-deck-v2.jpg",
+          "thumb": "img/elizabeth-410/04-deck-v2-t.jpg",
+          "caption": "The deck and the core",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/elizabeth-410/05-in-film-from-hero-360-south.jpg",
-          "thumb": "img/elizabeth-410/05-in-film-from-hero-360-south-t.jpg",
-          "caption": "In the film: from the 360 view south",
-          "w": 1260,
-          "h": 900
+          "src": "img/elizabeth-410/05-crane-v2.jpg",
+          "thumb": "img/elizabeth-410/05-crane-v2-t.jpg",
+          "caption": "The crane",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/elizabeth-410/06-yard-v2.jpg",
+          "thumb": "img/elizabeth-410/06-yard-v2-t.jpg",
+          "caption": "The yard and the hoist",
+          "w": 1400,
+          "h": 788
         }
       ],
-      "sources": "OSM; City PD 1528 file (2024); Urbanize Chicago and Chicago YIMBY (2024–26); CTBUH (2026)"
+      "sources": "OSM; City PD 1528 file (2024); Urbanize Chicago and Chicago YIMBY (2024–26); CTBUH (2026)",
+      "glb": "elizabeth-410-v2.glb",
+      "glbBytes": 3559748,
+      "triangles": 30716,
+      "materials": 33
     },
     {
       "slug": "ballys-resort",
@@ -963,28 +975,46 @@
       "line": "Studio Gang's 26-story apartment tower (2018), its south face a grid of window bays tilted to the solstice sun.",
       "stills": [
         {
-          "src": "img/solstice-on-the-park/01-southwest.jpg",
-          "thumb": "img/solstice-on-the-park/01-southwest-t.jpg",
-          "caption": "Southwest",
+          "src": "img/solstice-on-the-park/01-aerial-v2.jpg",
+          "thumb": "img/solstice-on-the-park/01-aerial-v2-t.jpg",
+          "caption": "Aerial",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/solstice-on-the-park/02-south.jpg",
-          "thumb": "img/solstice-on-the-park/02-south-t.jpg",
-          "caption": "South",
+          "src": "img/solstice-on-the-park/02-south-v2.jpg",
+          "thumb": "img/solstice-on-the-park/02-south-v2-t.jpg",
+          "caption": "56th St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/solstice-on-the-park/03-west.jpg",
-          "thumb": "img/solstice-on-the-park/03-west-t.jpg",
-          "caption": "West",
+          "src": "img/solstice-on-the-park/03-corner-v2.jpg",
+          "thumb": "img/solstice-on-the-park/03-corner-v2-t.jpg",
+          "caption": "The tilted window bays",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/solstice-on-the-park/04-roof-v2.jpg",
+          "thumb": "img/solstice-on-the-park/04-roof-v2-t.jpg",
+          "caption": "The roof",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/solstice-on-the-park/05-film-v2.jpg",
+          "thumb": "img/solstice-on-the-park/05-film-v2-t.jpg",
+          "caption": "In the film: from the cab",
           "w": 1400,
           "h": 788
         }
       ],
-      "sources": "OSM; Cook County LiDAR (2022); Studio Gang; CTBUH; Wikimedia Commons photos (CC BY-SA)"
+      "sources": "OSM; Cook County LiDAR (2022); Studio Gang; CTBUH; Wikimedia Commons photos (CC BY-SA)",
+      "glb": "solstice-on-the-park-v2.glb",
+      "glbBytes": 1849672,
+      "triangles": 37093,
+      "materials": 30
     },
     {
       "slug": "museum-park",
@@ -996,46 +1026,53 @@
       "line": "The cluster of towers south of Grant Park: NEMA, One Museum Park, The Grant, Museum Tower, Sky55 and their neighbors.",
       "stills": [
         {
-          "src": "img/museum-park/01-north.jpg",
-          "thumb": "img/museum-park/01-north-t.jpg",
-          "caption": "North",
+          "src": "img/museum-park/01-aerial-v2.jpg",
+          "thumb": "img/museum-park/01-aerial-v2-t.jpg",
+          "caption": "Aerial",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/museum-park/02-south-east.jpg",
-          "thumb": "img/museum-park/02-south-east-t.jpg",
-          "caption": "South east",
+          "src": "img/museum-park/02-roosevelt-rd-v2.jpg",
+          "thumb": "img/museum-park/02-roosevelt-rd-v2-t.jpg",
+          "caption": "From Roosevelt Rd",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/museum-park/03-nema.jpg",
-          "thumb": "img/museum-park/03-nema-t.jpg",
-          "caption": "Nema",
+          "src": "img/museum-park/03-tower-2-v2.jpg",
+          "thumb": "img/museum-park/03-tower-2-v2-t.jpg",
+          "caption": "Museum Park Tower 2",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/museum-park/04-film-from-south-east.jpg",
-          "thumb": "img/museum-park/04-film-from-south-east-t.jpg",
-          "caption": "In the film: from south east",
+          "src": "img/museum-park/04-trackside-deck-v2.jpg",
+          "thumb": "img/museum-park/04-trackside-deck-v2-t.jpg",
+          "caption": "Tower 2's trackside deck",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/museum-park/05-film-cab-height.jpg",
-          "thumb": "img/museum-park/05-film-cab-height-t.jpg",
-          "caption": "In the film: cab height",
+          "src": "img/museum-park/05-from-above-v2.jpg",
+          "thumb": "img/museum-park/05-from-above-v2-t.jpg",
+          "caption": "From above",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/museum-park/06-film-v2.jpg",
+          "thumb": "img/museum-park/06-film-v2-t.jpg",
+          "caption": "In the film: from the cab",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "museum-park.glb",
-      "glbBytes": 346400,
-      "triangles": 1711,
-      "materials": 15,
-      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos; architects' pages"
+      "glb": "museum-park-v2.glb",
+      "glbBytes": 8005792,
+      "triangles": 108486,
+      "materials": 19,
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); Wikimedia Commons photos; architects' pages"
     },
     {
       "slug": "soldier-field",
@@ -1047,49 +1084,53 @@
       "line": "Holabird & Roche's 1924 colonnades with the 2003 seating bowl set inside the old walls.",
       "stills": [
         {
-          "src": "img/soldier-field/01-aerial-southeast.jpg",
-          "thumb": "img/soldier-field/01-aerial-southeast-t.jpg",
-          "caption": "Aerial southeast",
+          "src": "img/soldier-field/01-aerial-v2.jpg",
+          "thumb": "img/soldier-field/01-aerial-v2-t.jpg",
+          "caption": "Aerial, from the south-east",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/soldier-field/02-southwest-approach.jpg",
-          "thumb": "img/soldier-field/02-southwest-approach-t.jpg",
-          "caption": "Southwest approach",
+          "src": "img/soldier-field/02-bowl-v2.jpg",
+          "thumb": "img/soldier-field/02-bowl-v2-t.jpg",
+          "caption": "The seating bowl",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/soldier-field/03-west-from-track.jpg",
-          "thumb": "img/soldier-field/03-west-from-track-t.jpg",
-          "caption": "West from track",
+          "src": "img/soldier-field/03-south-entrance-v2.jpg",
+          "thumb": "img/soldier-field/03-south-entrance-v2-t.jpg",
+          "caption": "The south entrance",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/soldier-field/04-colonnade-close.jpg",
-          "thumb": "img/soldier-field/04-colonnade-close-t.jpg",
-          "caption": "Colonnade close",
+          "src": "img/soldier-field/04-colonnade-v2.jpg",
+          "thumb": "img/soldier-field/04-colonnade-v2-t.jpg",
+          "caption": "The colonnade",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/soldier-field/05-film-aerial-over-18th-st.jpg",
-          "thumb": "img/soldier-field/05-film-aerial-over-18th-st-t.jpg",
-          "caption": "In the film: aerial over 18th st",
+          "src": "img/soldier-field/05-north-grounds-v2.jpg",
+          "thumb": "img/soldier-field/05-north-grounds-v2-t.jpg",
+          "caption": "The north grounds",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/soldier-field/06-film-1-36-cab-at-18th.jpg",
-          "thumb": "img/soldier-field/06-film-1-36-cab-at-18th-t.jpg",
-          "caption": "Film frame at 1:36: cab at 18th",
+          "src": "img/soldier-field/06-film-v2.jpg",
+          "thumb": "img/soldier-field/06-film-v2-t.jpg",
+          "caption": "In the film: from the cab",
           "w": 1400,
           "h": 788
         }
       ],
-      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY-SA)"
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY-SA)",
+      "glb": "soldier-field-v2.glb",
+      "glbBytes": 5220868,
+      "triangles": 138691,
+      "materials": 40
     },
     {
       "slug": "willis-tower",
@@ -1148,35 +1189,46 @@
       "line": "The former John Hancock Center: SOM's tapered, X-braced black tower with its two white antennas (1969).",
       "stills": [
         {
-          "src": "img/875-north-michigan/01-sw.jpg",
-          "thumb": "img/875-north-michigan/01-sw-t.jpg",
-          "caption": "Southwest",
+          "src": "img/875-north-michigan/01-aerial-v2.jpg",
+          "thumb": "img/875-north-michigan/01-aerial-v2-t.jpg",
+          "caption": "Aerial, from the south-west",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/875-north-michigan/02-top.jpg",
-          "thumb": "img/875-north-michigan/02-top-t.jpg",
-          "caption": "Top",
+          "src": "img/875-north-michigan/02-street-v2.jpg",
+          "thumb": "img/875-north-michigan/02-street-v2-t.jpg",
+          "caption": "From Michigan Ave",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/875-north-michigan/03-base.jpg",
-          "thumb": "img/875-north-michigan/03-base-t.jpg",
-          "caption": "Base",
+          "src": "img/875-north-michigan/03-crown-v2.jpg",
+          "thumb": "img/875-north-michigan/03-crown-v2-t.jpg",
+          "caption": "The crown and antennas",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/875-north-michigan/04-in-film-from-hero-360-east.jpg",
-          "thumb": "img/875-north-michigan/04-in-film-from-hero-360-east-t.jpg",
-          "caption": "In the film: from the 360 view east",
-          "w": 1080,
-          "h": 780
+          "src": "img/875-north-michigan/04-court-v2.jpg",
+          "thumb": "img/875-north-michigan/04-court-v2-t.jpg",
+          "caption": "The sunken plaza",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/875-north-michigan/05-in-the-city-v2.jpg",
+          "thumb": "img/875-north-michigan/05-in-the-city-v2-t.jpg",
+          "caption": "In the film's city",
+          "w": 1400,
+          "h": 788
         }
       ],
-      "sources": "OSM; CTBUH; Wikipedia; Wikimedia Commons photos"
+      "sources": "OSM; CTBUH; Wikipedia; Wikimedia Commons photos",
+      "glb": "875-north-michigan-v2.glb",
+      "glbBytes": 2054768,
+      "triangles": 17401,
+      "materials": 17
     },
     {
       "slug": "salt-shed",
@@ -1188,53 +1240,53 @@
       "line": "Morton Salt's 1929-30 shed with MORTON SALT painted on its roof, a Chicago Landmark and now a music venue.",
       "stills": [
         {
-          "src": "img/salt-shed/01-aerial-ssw.jpg",
-          "thumb": "img/salt-shed/01-aerial-ssw-t.jpg",
-          "caption": "Aerial south-southwest",
+          "src": "img/salt-shed/01-roofs-v4.jpg",
+          "thumb": "img/salt-shed/01-roofs-v4-t.jpg",
+          "caption": "The roofs, with the Morton Salt lettering",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/salt-shed/02-aerial-wsw.jpg",
-          "thumb": "img/salt-shed/02-aerial-wsw-t.jpg",
-          "caption": "Aerial west-southwest",
+          "src": "img/salt-shed/02-aerial-v4.jpg",
+          "thumb": "img/salt-shed/02-aerial-v4-t.jpg",
+          "caption": "Aerial, over the fairgrounds",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/salt-shed/03-after-elston-nw.jpg",
-          "thumb": "img/salt-shed/03-after-elston-nw-t.jpg",
-          "caption": "After elston northwest",
+          "src": "img/salt-shed/03-elston-v4.jpg",
+          "thumb": "img/salt-shed/03-elston-v4-t.jpg",
+          "caption": "Along Elston Ave",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/salt-shed/04-gallery-from-north.jpg",
-          "thumb": "img/salt-shed/04-gallery-from-north-t.jpg",
-          "caption": "Gallery from north",
+          "src": "img/salt-shed/04-sign-v4.jpg",
+          "thumb": "img/salt-shed/04-sign-v4-t.jpg",
+          "caption": "The sign and the porch",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/salt-shed/05-train-west.jpg",
-          "thumb": "img/salt-shed/05-train-west-t.jpg",
-          "caption": "Train west",
+          "src": "img/salt-shed/05-fairgrounds-v4.jpg",
+          "thumb": "img/salt-shed/05-fairgrounds-v4-t.jpg",
+          "caption": "The fairgrounds stage",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/salt-shed/06-in-film-from-hero-360-west.jpg",
-          "thumb": "img/salt-shed/06-in-film-from-hero-360-west-t.jpg",
-          "caption": "In the film: from the 360 view west",
-          "w": 1260,
-          "h": 846
+          "src": "img/salt-shed/06-film-v4.jpg",
+          "thumb": "img/salt-shed/06-film-v4-t.jpg",
+          "caption": "In the film: from the cab",
+          "w": 1400,
+          "h": 788
         }
       ],
-      "glb": "salt-shed.glb",
-      "glbBytes": 1063092,
-      "triangles": 5462,
-      "materials": 20,
-      "sources": "OSM; Cook County LiDAR (2022); Sanborn map (1938); NAIP aerial (2019); Chicago YIMBY photos (2022)"
+      "glb": "salt-shed-v4.glb",
+      "glbBytes": 2471572,
+      "triangles": 26324,
+      "materials": 32,
+      "sources": "OSM; Cook County LiDAR (2022); Sanborn map (1938); NAIP aerial (2019); Chicago YIMBY photos (2022); Wikimedia Commons and Flickr photos"
     },
     {
       "slug": "target-division",
@@ -1246,35 +1298,46 @@
       "line": "The 2013 store over a street-level parking garage, on part of the former Cabrini-Green site.",
       "stills": [
         {
-          "src": "img/target-division/01-v2-aerial-sw.jpg",
-          "thumb": "img/target-division/01-v2-aerial-sw-t.jpg",
-          "caption": "Aerial southwest",
+          "src": "img/target-division/01-aerial-v3.jpg",
+          "thumb": "img/target-division/01-aerial-v3-t.jpg",
+          "caption": "Aerial, in the film's city",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/target-division/02-v2-top.jpg",
-          "thumb": "img/target-division/02-v2-top-t.jpg",
-          "caption": "Top",
+          "src": "img/target-division/02-corner-v3.jpg",
+          "thumb": "img/target-division/02-corner-v3-t.jpg",
+          "caption": "Division and Larrabee Sts",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/target-division/03-v2-corner-se-eye.jpg",
-          "thumb": "img/target-division/03-v2-corner-se-eye-t.jpg",
-          "caption": "Corner southeast eye",
+          "src": "img/target-division/03-division-st-v3.jpg",
+          "thumb": "img/target-division/03-division-st-v3-t.jpg",
+          "caption": "Along Division St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/target-division/04-v2-north-west-eye.jpg",
-          "thumb": "img/target-division/04-v2-north-west-eye-t.jpg",
-          "caption": "North west eye",
+          "src": "img/target-division/04-canopy-v3.jpg",
+          "thumb": "img/target-division/04-canopy-v3-t.jpg",
+          "caption": "Under the canopy",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/target-division/05-roof-v3.jpg",
+          "thumb": "img/target-division/05-roof-v3-t.jpg",
+          "caption": "The sign and the planted roof",
           "w": 1400,
           "h": 788
         }
       ],
-      "sources": "OSM; Cook County LiDAR (2022); PD 1183 (2011); NAIP aerial (2019)"
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); PD 1183 (2011); street-level reference: Mapillary contributors (CC BY-SA)",
+      "glb": "target-division-v3.glb",
+      "glbBytes": 2916412,
+      "triangles": 31349,
+      "materials": 12
     },
     {
       "slug": "malcolm-x-college",
@@ -1873,42 +1936,59 @@
       "film": "hp",
       "status": "Under construction",
       "where": "1331 S Wells St, South Loop",
-      "line": "Gensler's 22,000-seat soccer stadium for the Chicago Fire, drawn under construction as of December 2026 (the GLB); the finished design is shown too.",
+      "line": "Gensler's 22,000-seat soccer stadium for the Chicago Fire, drawn under construction as it stood on December 7, 2026.",
       "stills": [
         {
-          "src": "img/fire-stadium-78/01-aerial.jpg",
-          "thumb": "img/fire-stadium-78/01-aerial-t.jpg",
-          "caption": "Aerial, under construction",
+          "src": "img/fire-stadium-78/01-north-west-v3.jpg",
+          "thumb": "img/fire-stadium-78/01-north-west-v3-t.jpg",
+          "caption": "From the north-west",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/fire-stadium-78/02-street-wells.jpg",
-          "thumb": "img/fire-stadium-78/02-street-wells-t.jpg",
-          "caption": "Wells St",
+          "src": "img/fire-stadium-78/02-south-east-v3.jpg",
+          "thumb": "img/fire-stadium-78/02-south-east-v3-t.jpg",
+          "caption": "From the south-east",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/fire-stadium-78/03-crane-detail.jpg",
-          "thumb": "img/fire-stadium-78/03-crane-detail-t.jpg",
-          "caption": "Cranes",
+          "src": "img/fire-stadium-78/03-west-v3.jpg",
+          "thumb": "img/fire-stadium-78/03-west-v3-t.jpg",
+          "caption": "The west side's steel, from Wells St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/fire-stadium-78/04-designed-aerial.jpg",
-          "thumb": "img/fire-stadium-78/04-designed-aerial-t.jpg",
-          "caption": "As designed",
+          "src": "img/fire-stadium-78/04-north-east-v3.jpg",
+          "thumb": "img/fire-stadium-78/04-north-east-v3-t.jpg",
+          "caption": "From the north-east",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/fire-stadium-78/05-film-v3.jpg",
+          "thumb": "img/fire-stadium-78/05-film-v3-t.jpg",
+          "caption": "In the film: over the South Branch",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "fire-stadium-78.glb",
-      "glbBytes": 637152,
-      "triangles": 8724,
-      "materials": 11,
-      "sources": "OSM; PD SO2025-0018863; Daniel Schell photos (Oct 2026)"
+      "glb": "fire-stadium-78-v3.glb",
+      "glbBytes": 6600176,
+      "triangles": 101646,
+      "materials": 33,
+      "sources": "OSM; PD SO2025-0018863; Daniel Schell photos (Oct 2026)",
+      "videos": [
+        {
+          "name": "Omni",
+          "url": "https://www.youtube.com/watch?v=8AmHh4o79ik"
+        },
+        {
+          "name": "Devodare_Chicago",
+          "url": "https://www.youtube.com/watch?v=_lbkK5IEt50"
+        }
+      ]
     },
     {
       "slug": "lake-shore-400",
@@ -2133,39 +2213,46 @@
       "line": "The 1928 bascule bridge and the viaduct that carries Roosevelt Rd over the yards, Wells St and the Rock Island tracks, with the Clark St junction on the deck.",
       "stills": [
         {
-          "src": "img/roosevelt-road-bridge/01-aerial.jpg",
-          "thumb": "img/roosevelt-road-bridge/01-aerial-t.jpg",
+          "src": "img/roosevelt-road-bridge/01-aerial-v5.jpg",
+          "thumb": "img/roosevelt-road-bridge/01-aerial-v5-t.jpg",
           "caption": "Aerial",
           "w": 1400,
-          "h": 787
+          "h": 788
         },
         {
-          "src": "img/roosevelt-road-bridge/02-bascule-from-south.jpg",
-          "thumb": "img/roosevelt-road-bridge/02-bascule-from-south-t.jpg",
-          "caption": "Bascule span",
-          "w": 1400,
-          "h": 787
-        },
-        {
-          "src": "img/roosevelt-road-bridge/03-clark-intersection-se-v3.jpg",
-          "thumb": "img/roosevelt-road-bridge/03-clark-intersection-se-v3-t.jpg",
+          "src": "img/roosevelt-road-bridge/02-clark-st-v5.jpg",
+          "thumb": "img/roosevelt-road-bridge/02-clark-st-v5-t.jpg",
           "caption": "Clark St junction",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/roosevelt-road-bridge/04-yard-bents.jpg",
-          "thumb": "img/roosevelt-road-bridge/04-yard-bents-t.jpg",
-          "caption": "Over the yards",
+          "src": "img/roosevelt-road-bridge/03-bike-lane-v5.jpg",
+          "thumb": "img/roosevelt-road-bridge/03-bike-lane-v5-t.jpg",
+          "caption": "The bike lane on Roosevelt Rd",
           "w": 1400,
-          "h": 787
+          "h": 788
+        },
+        {
+          "src": "img/roosevelt-road-bridge/04-median-v5.jpg",
+          "thumb": "img/roosevelt-road-bridge/04-median-v5-t.jpg",
+          "caption": "The planted median",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/roosevelt-road-bridge/05-underpass-v5.jpg",
+          "thumb": "img/roosevelt-road-bridge/05-underpass-v5-t.jpg",
+          "caption": "Clark St underpass",
+          "w": 1400,
+          "h": 788
         }
       ],
-      "glb": "roosevelt-road-bridge-v3.glb",
-      "glbBytes": 649256,
-      "triangles": 12597,
-      "materials": 21,
-      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos"
+      "glb": "roosevelt-road-bridge-v5.glb",
+      "glbBytes": 1785036,
+      "triangles": 57665,
+      "materials": 31,
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); Wikimedia Commons photos"
     },
     {
       "slug": "chicago-halsted-viaducts",
@@ -2214,39 +2301,53 @@
       "line": "Amtrak's 14th Street Coach Yard and shops and Metra/BNSF's 14th Street yard: tracks, sheds and standing trains.",
       "stills": [
         {
-          "src": "img/roosevelt-yards/01-aerial.jpg",
-          "thumb": "img/roosevelt-yards/01-aerial-t.jpg",
+          "src": "img/roosevelt-yards/01-aerial-v2.jpg",
+          "thumb": "img/roosevelt-yards/01-aerial-v2-t.jpg",
           "caption": "Aerial",
           "w": 1400,
           "h": 787
         },
         {
-          "src": "img/roosevelt-yards/02-from-roosevelt-rd-looking-north.jpg",
-          "thumb": "img/roosevelt-yards/02-from-roosevelt-rd-looking-north-t.jpg",
+          "src": "img/roosevelt-yards/02-metra-yard-v2.jpg",
+          "thumb": "img/roosevelt-yards/02-metra-yard-v2-t.jpg",
+          "caption": "The Metra yard, from the west",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/roosevelt-yards/03-curved-tracks-v2.jpg",
+          "thumb": "img/roosevelt-yards/03-curved-tracks-v2-t.jpg",
+          "caption": "The curved Metra tracks",
+          "w": 1400,
+          "h": 787
+        },
+        {
+          "src": "img/roosevelt-yards/04-north-v2.jpg",
+          "thumb": "img/roosevelt-yards/04-north-v2-t.jpg",
           "caption": "North from Roosevelt Rd",
           "w": 1400,
           "h": 787
         },
         {
-          "src": "img/roosevelt-yards/03-from-roosevelt-rd-looking-south.jpg",
-          "thumb": "img/roosevelt-yards/03-from-roosevelt-rd-looking-south-t.jpg",
+          "src": "img/roosevelt-yards/05-south-v2.jpg",
+          "thumb": "img/roosevelt-yards/05-south-v2-t.jpg",
           "caption": "South from Roosevelt Rd",
           "w": 1400,
           "h": 787
         },
         {
-          "src": "img/roosevelt-yards/04-detail-amtrak-train-by-car-shop.jpg",
-          "thumb": "img/roosevelt-yards/04-detail-amtrak-train-by-car-shop-t.jpg",
-          "caption": "Amtrak train by the car shop",
+          "src": "img/roosevelt-yards/06-film-v2.jpg",
+          "thumb": "img/roosevelt-yards/06-film-v2-t.jpg",
+          "caption": "In the film: over the South Branch",
           "w": 1400,
-          "h": 787
+          "h": 788
         }
       ],
-      "glb": "roosevelt-yards.glb",
-      "glbBytes": 2640952,
-      "triangles": 55575,
-      "materials": 29,
-      "sources": "OSM; Cook County LiDAR (2022); USDA NAIP aerial"
+      "glb": "roosevelt-yards-v2.glb",
+      "glbBytes": 6141416,
+      "triangles": 116830,
+      "materials": 24,
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); USDA NAIP aerial; Wikimedia Commons photos"
     },
     {
       "slug": "union-station-power-plant",
@@ -2302,39 +2403,46 @@
       "line": "Shops, a cinema and two loft buildings round a raised court, level with the Roosevelt Rd viaduct, over parking.",
       "stills": [
         {
-          "src": "img/roosevelt-collection/01-aerial.jpg",
-          "thumb": "img/roosevelt-collection/01-aerial-t.jpg",
+          "src": "img/roosevelt-collection/01-aerial-v2.jpg",
+          "thumb": "img/roosevelt-collection/01-aerial-v2-t.jpg",
           "caption": "Aerial",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/roosevelt-collection/02-detail-circle-cinema.jpg",
-          "thumb": "img/roosevelt-collection/02-detail-circle-cinema-t.jpg",
-          "caption": "Circle and cinema",
+          "src": "img/roosevelt-collection/02-court-v2.jpg",
+          "thumb": "img/roosevelt-collection/02-court-v2-t.jpg",
+          "caption": "The raised court",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/roosevelt-collection/03-street-deck-north.jpg",
-          "thumb": "img/roosevelt-collection/03-street-deck-north-t.jpg",
-          "caption": "On the deck",
+          "src": "img/roosevelt-collection/03-on-the-deck-v2.jpg",
+          "thumb": "img/roosevelt-collection/03-on-the-deck-v2-t.jpg",
+          "caption": "On the court",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/roosevelt-collection/04-film-se-oblique.jpg",
-          "thumb": "img/roosevelt-collection/04-film-se-oblique-t.jpg",
-          "caption": "From the south-east",
+          "src": "img/roosevelt-collection/04-wells-st-v2.jpg",
+          "thumb": "img/roosevelt-collection/04-wells-st-v2-t.jpg",
+          "caption": "The Wells St side",
           "w": 1400,
           "h": 788
+        },
+        {
+          "src": "img/roosevelt-collection/05-in-the-city-v2.jpg",
+          "thumb": "img/roosevelt-collection/05-in-the-city-v2-t.jpg",
+          "caption": "In the film's city, beside the Target",
+          "w": 1400,
+          "h": 740
         }
       ],
-      "glb": "roosevelt-collection.glb",
-      "glbBytes": 162704,
-      "triangles": 3203,
-      "materials": 15,
-      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons images (CC BY)"
+      "glb": "roosevelt-collection-v2.glb",
+      "glbBytes": 2276856,
+      "triangles": 39914,
+      "materials": 37,
+      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons images (CC BY); Flickr photo (CC BY-SA)"
     },
     {
       "slug": "target-clark",
@@ -2485,38 +2593,38 @@
       "line": "Bertrand Goldberg's 1986 S-shaped apartment block of rounded bays over a stone-faced base, with its marina.",
       "stills": [
         {
-          "src": "img/river-city/01-aerial.jpg",
-          "thumb": "img/river-city/01-aerial-t.jpg",
+          "src": "img/river-city/01-aerial-v3.jpg",
+          "thumb": "img/river-city/01-aerial-v3-t.jpg",
           "caption": "Aerial",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/river-city/02-street-wells-south-east.jpg",
-          "thumb": "img/river-city/02-street-wells-south-east-t.jpg",
-          "caption": "Wells St, from the south-east",
+          "src": "img/river-city/02-north-v3.jpg",
+          "thumb": "img/river-city/02-north-v3-t.jpg",
+          "caption": "From the north",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/river-city/03-street-river.jpg",
-          "thumb": "img/river-city/03-street-river-t.jpg",
-          "caption": "From the river",
+          "src": "img/river-city/03-wells-st-v3.jpg",
+          "thumb": "img/river-city/03-wells-st-v3-t.jpg",
+          "caption": "The stone wall on Wells St",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/river-city/04-elevation-wells.jpg",
-          "thumb": "img/river-city/04-elevation-wells-t.jpg",
-          "caption": "Wells St elevation",
+          "src": "img/river-city/04-roof-v3.jpg",
+          "thumb": "img/river-city/04-roof-v3-t.jpg",
+          "caption": "The roof deck and skylight, from the south",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "river-city-v2.glb",
-      "glbBytes": 926600,
-      "triangles": 11886,
-      "materials": 19,
+      "glb": "river-city-v3.glb",
+      "glbBytes": 1635612,
+      "triangles": 34361,
+      "materials": 26,
       "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA)"
     },
     {
@@ -2573,39 +2681,53 @@
       "line": "The North, South and West buildings, Lakeside Center and the Grand Concourse, raised over the Metra Electric and the McCormick Place station.",
       "stills": [
         {
-          "src": "img/mccormick-place/01-aerial-ne-v2.jpg",
-          "thumb": "img/mccormick-place/01-aerial-ne-v2-t.jpg",
-          "caption": "Aerial from the north-east",
+          "src": "img/mccormick-place/01-aerial-ne-v3.jpg",
+          "thumb": "img/mccormick-place/01-aerial-ne-v3-t.jpg",
+          "caption": "Aerial, from the north-east",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/mccormick-place/02-king-dr-v2.jpg",
-          "thumb": "img/mccormick-place/02-king-dr-v2-t.jpg",
-          "caption": "The South building on King Dr",
+          "src": "img/mccormick-place/02-aerial-sw-v3.jpg",
+          "thumb": "img/mccormick-place/02-aerial-sw-v3-t.jpg",
+          "caption": "Aerial, from the south-west",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/mccormick-place/03-film-approach-v2.jpg",
-          "thumb": "img/mccormick-place/03-film-approach-v2-t.jpg",
+          "src": "img/mccormick-place/03-king-dr-v3.jpg",
+          "thumb": "img/mccormick-place/03-king-dr-v3-t.jpg",
+          "caption": "King Dr",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place/04-sign-v3.jpg",
+          "thumb": "img/mccormick-place/04-sign-v3-t.jpg",
+          "caption": "The sign over King Dr",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place/05-sky-bridge-v3.jpg",
+          "thumb": "img/mccormick-place/05-sky-bridge-v3-t.jpg",
+          "caption": "The Sky Bridge",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/mccormick-place/06-film-v3.jpg",
+          "thumb": "img/mccormick-place/06-film-v3-t.jpg",
           "caption": "In the film: the approach",
-          "w": 1400,
-          "h": 788
-        },
-        {
-          "src": "img/mccormick-place/04-film-station.jpg",
-          "thumb": "img/mccormick-place/04-film-station-t.jpg",
-          "caption": "In the film: the station under the South building",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "mccormick-place-v2.glb",
-      "glbBytes": 1244680,
-      "triangles": 17157,
-      "materials": 13,
-      "sources": "OSM; Cook County LiDAR (2022); Wikimedia Commons photos (CC BY, CC BY-SA, public domain)"
+      "glb": "mccormick-place-v3.glb",
+      "glbBytes": 3612172,
+      "triangles": 57311,
+      "materials": 21,
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); Wikimedia Commons photos (CC BY, CC BY-SA, public domain); street-level reference: Mapillary contributors (CC BY-SA)"
     },
     {
       "slug": "union-station-chicago",

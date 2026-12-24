@@ -202,7 +202,7 @@ function dialogHtml(m) {
       <span class="md-copied text-secondary" id="copy-msg" role="status"></span>
     </p>
     ${m.credit ? `<p class="md-sources">${esc(m.credit)}</p>` : ""}
-    ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}
+    ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}${m.videos ? `<p class="md-sources">Reference videos, by their creators on YouTube: ${m.videos.map((v) => `<a href="${esc(v.url)}">${esc(v.name)}</a>`).join(", ")}</p>` : ""}
     ${viewerBlock(m)}
     ${dl}
     <h3 class="md-h">Stills <span class="group-n">${m.stills.length}</span></h3>

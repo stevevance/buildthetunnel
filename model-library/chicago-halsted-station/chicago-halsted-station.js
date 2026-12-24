@@ -32,8 +32,8 @@
  *     its cab where the film's stops.
  *
  * Sources: chicago-halsted-station.md (the Ede-Wageningen roof references). Counts (userData.counts; checked
- * by scripts/standalone-export-glb.mjs): 24,364 triangles, 37 materials, 752 instances; with the
- * train 48,752 triangles and 55 materials. No surface parking lots in the model.
+ * by scripts/standalone-export-glb.mjs): 20,548 triangles, 35 materials, 672 instances; with the
+ * train 46,640 triangles and 56 materials. No surface parking lots in the model.
  */
 import { buildCrossTowner } from "../crosstowner-train/crosstowner-train.js";
 
@@ -254,7 +254,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
     const yAt = (d) => PLAT_UP + Math.min(Math.max((d - EX0) / RUN, 0), 1) * (TOP - PLAT_UP);
     const steps = new THREE.InstancedMesh(new THREE.BoxGeometry(2 * SH - 0.03, rise, going), stepConc, STEPS), nose = new THREE.InstancedMesh(new THREE.BoxGeometry(2 * SH - 0.04, 0.035, 0.055), noseMat, STEPS);
     for (let i = 0; i < STEPS; i++) {
-      place(steps, i, EX0 + (i + 0.5) * going, 0, PLAT_UP + (i + 0.5) * rise);
+      place(steps, i, EX0 + (i + 0.5) * going, 0, PLAT_UP + (i + 0.5) * rise - (i ? 0 : 0.03));   // the first is sunk 3 cm, so its underside isn't in the platform's plane
       place(nose, i, EX0 + i * going + 0.0215, 0, PLAT_UP + (i + 0.5) * rise + rise / 2 - 0.0115);   // a contrasting strip along each step's edge
     }
     steps.name = "steps"; nose.name = "nosings"; scene.add(steps, nose);

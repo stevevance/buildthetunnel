@@ -148,7 +148,7 @@ ${jsonLd(ld)}
   <p class="md-where">${esc(m.where)} <span class="text-secondary">· ${esc(film)}</span></p>
   <p class="md-line">${esc(m.line)}</p>
   ${m.credit ? `<p class="md-sources">${esc(m.credit)}</p>` : ""}
-  ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}
+  ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}${m.videos ? `<p class="md-sources">Reference videos, by their creators on YouTube: ${m.videos.map((v) => `<a href="${esc(v.url)}">${esc(v.name)}</a>`).join(", ")}</p>` : ""}
   ${m.glb ? `<div class="viewer" id="viewer" data-glb="${esc(m.glb)}" data-name="${esc(m.name)}">
     <img src="../${esc(m.stills[0].src)}" alt="" class="viewer-poster">
     <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span class="opacity-75">(${mb(m.glbBytes)})</span></button>

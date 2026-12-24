@@ -57,4 +57,4 @@ Steven asked (2026-12-10) for an island platform instead of the two side platfor
 7.5 m wide, between tracks 5.45 m each side of the line; one stair and one elevator in the middle of it, up to the same mezzanine and
 house; the mezzanine's columns outside the tracks; the art wall west of the elevator; planters along the mezzanine's edges.
 The `parapet` option is gone (there is no back wall). 20,548 triangles, 35 materials; with the train 46,640 and 56. All assumed.
-What's above describes the two-platform design. The gallery's stills and GLB haven't been remade.
+What's above describes the two-platform design. The gallery's stills and GLB (v2) show the island (2026-12-23).
