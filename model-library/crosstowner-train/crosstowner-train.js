@@ -149,6 +149,7 @@ const DOOR_W = 1.6, DOOR_TOP = 3.0, BAND = [1.12, 1.32], END = 0.25;   // door f
 const DOOR_BTN = 1.05;                                    // a door-open button's centre above the sill (assumed)
 
 export { section, arcs, vLeftOf, BODY, END };            // for other FLIRT pieces built to match (assets/flirt-powerpack.js)
+export { CARS, WIN_Y, DOOR_W, DOOR_TOP, DOOR_BTN };      // and for its doors opened (open-doors.js)
 
 // The parts every piece of the train is made with, so that others built to match it (the PowerPack) share them: its
 // materials and the sky they reflect, geometry helpers, the livery painter, bogies, roof units and the pantograph.

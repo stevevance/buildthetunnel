@@ -62,7 +62,7 @@ echo "Copying the project..."
 "${SSH[@]}" root@"$IP" "mkdir -p $R /root/btt/model-library"
 rsync -az -e "${SSH[*]}" --exclude private --exclude stills --exclude refs --exclude '*.glb' \
   "$REPO"/model-library/ root@"$IP":/root/btt/model-library/
-rsync -az -e "${SSH[*]}" --exclude node_modules --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude assets/people-src --exclude refs --exclude .git --exclude .linode-token \
+rsync -az -e "${SSH[*]}" --exclude node_modules --exclude '*.mp4' --exclude '*.log' --exclude previews --exclude blender-render-8192 --exclude .hyperframes --exclude assets/people-src --exclude refs --exclude .git --exclude .linode-token \
   "$HERE"/ root@"$IP":"$R"/
 "${SSH[@]}" root@"$IP" "cd $R && npm install --no-audit --no-fund >/dev/null 2>&1"
 

@@ -5,6 +5,9 @@
  *
  *   node tools/stills.mjs <out-dir> 12.5 150 186 ...
  *   node tools/stills.mjs <out-dir> p8@7          preview view 8 (see preview() in assets/cab-ride.js) of stop 7
+ *   node tools/stills.mjs <out-dir> b0@3.5 b1@3.5
+ *                                                the view from the platform at its own second 3.5 (0 to 9.8): riders getting off and on at
+ *                                                Union Station (b0) or 59th (b1); see assets/platform-view.js. Not in the film
  *   PARAMS="nocards&nominimap" node tools/stills.mjs ...   with index.html's options (web, nocards, nominimap, nocaptions, hq, draft, blur=old)
  *
  * Loading the film takes 35-40 s. To pay that once, keep it loaded in another terminal or a background task:
@@ -85,7 +88,8 @@ async function openFilm() {
     const data = await page.evaluate((t) => {
       const m = /^p(\d+)@(\d+)$/.exec(t);
       const v = /^v(.+)$/.exec(t);
-      if (m) window.__cabRide.preview(+m[1], +m[2]); else if (v) window.__cabRide.view(...v[1].split(",").map(Number)); else window.__cabRide.render(+t);
+      const b = /^b(\d)@([\d.]+)$/.exec(t);
+      if (m) window.__cabRide.preview(+m[1], +m[2]); else if (b) window.__cabRide.platform(+b[1], +b[2]); else if (v) window.__cabRide.view(...v[1].split(",").map(Number)); else window.__cabRide.render(+t);
       return document.getElementById("cab").toDataURL("image/png");
     }, what);
     return { png: data.split(",")[1] };
@@ -141,7 +145,7 @@ if (args[0] === "--cameras") {
   console.log("ready"); idle();
 } else {
   const [outDir, ...times] = args;
-  if (!outDir || outDir.startsWith("--")) { console.error("usage: node tools/stills.mjs <out-dir> <seconds | p<view>@<stop> | info:key,...> ..., or --serve [minutes], or --stop, or --cameras"); process.exit(1); }
+  if (!outDir || outDir.startsWith("--")) { console.error("usage: node tools/stills.mjs <out-dir> <seconds | p<view>@<stop> | b<0|1>@<second> | info:key,...> ..., or --serve [minutes], or --stop, or --cameras"); process.exit(1); }
   fs.mkdirSync(outDir, { recursive: true });
   const s = await running(), film = s ? null : await openFilm();
   try {
@@ -149,7 +153,7 @@ if (args[0] === "--cameras") {
       const got = film ? await film.draw(params, t) : await ask(s, { params, what: t });
       if (got.error) throw new Error(got.error);
       if (got.info) { console.log(JSON.stringify(got.info)); continue; }
-      const file = path.join(outDir, `${t.startsWith("p") ? t.replace("@", "-") : t.startsWith("v") ? "v" + t.slice(1).replace(/,/g, "_") : "t" + String(t).padStart(6, "0")}.png`);
+      const file = path.join(outDir, `${/^[pb]/.test(t) ? t.replace("@", "-") : t.startsWith("v") ? "v" + t.slice(1).replace(/,/g, "_") : "t" + String(t).padStart(6, "0")}.png`);
       fs.writeFileSync(file, Buffer.from(got.png, "base64"));
       console.log(file);
     }

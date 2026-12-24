@@ -151,6 +151,7 @@ import { buildUnionParkWest, unionParkWestSite, unionParkWestBuildingFootprints 
 import { buildVanBurenJacksonEast, vanBurenJacksonEastSite, vanBurenJacksonEastBuildingFootprints } from "../model-library/van-buren-jackson-east/van-buren-jackson-east.js";
 import { buildBullsTrainingCenter, bullsTrainingCenterSite, bullsTrainingCenterBuildingFootprints } from "../model-library/bulls-training-center/bulls-training-center.js";
 import { buildUnionStationTransitCenter, unionStationTransitCenterSite, unionStationTransitCenterBuildingFootprints } from "../model-library/union-station-transit-center/union-station-transit-center.js";
+import { buildStationWalls, buildStationBenches, benchSpots, KIT_ACCENTS } from "../model-library/underground-station-kit/underground-station-kit.js";
 /*
  * Buildings from the model library that stand in the film's distance, seen only from its aerials. Each row: slug, builder,
  * its ground (no street trees there), the city layer's boxes it replaces, and options. One table, so a new one is one line.
@@ -3278,10 +3279,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       m.position.copy(q.p); m.lookAt(back ? q.p.clone().add(q.tan) : q.p.clone().sub(q.tan)); scene.add(m);
     }
   }
+  // opts.kit (on; index.html?nokit leaves it out): textured side walls and benches in these stations (model-library/underground-station-kit)
+  const KIT = !!opts.kit, KIT_TOP = 6.0, hung = [];
   STN.forEach((S) => {
     const F = S.boxFrom, T = S.boxTo, WALL = S.hall ? GAL : CEIL;
     for (const sg of [-1, 1]) {
-      along(F, T, sg * PLAT_OUT, PLAT_UP, sg * PLAT_OUT, WALL, tile);                         // side wall
+      if (!KIT) along(F, T, sg * PLAT_OUT, PLAT_UP, sg * PLAT_OUT, WALL, tile);               // side wall
+      else if (WALL > KIT_TOP) along(F, T, sg * PLAT_OUT, KIT_TOP, sg * PLAT_OUT, WALL, tile);   // (the kit's wall up to KIT_TOP)
       along(F, T, sg * PLAT_IN, PLAT_UP, sg * PLAT_OUT, PLAT_UP, floorMat);                   // platform
       along(F, T, sg * PLAT_IN, -0.12, sg * PLAT_IN, PLAT_UP, darkMat);                       // platform face
       along(F, T, sg * (PLAT_IN + 0.08), PLAT_UP + 0.012, sg * (PLAT_IN + 0.68), PLAT_UP + 0.012, yellow);   // tactile edge
@@ -3388,6 +3392,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           if (!a) return;
           const h = a.aspect >= 1 ? Math.min(2.4, 4.6 / a.aspect) : 2.4, w = h * a.aspect, d = spots[j];
           const tex = new THREE.Texture(a.img); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8; tex.needsUpdate = true;
+          hung.push({ S, sg, d, w: w + 0.5 });
           panel(frameMat, w + 0.5, h + 0.5, d, sg * (PLAT_OUT - 0.03), UP);                           // the frame...
           panel(matMat, w + 0.34, h + 0.34, d, sg * (PLAT_OUT - 0.04), UP);                           // ...its mat...
           panel(new THREE.MeshBasicMaterial({ map: tex, color: 0xeeeeee, toneMapped: false, side: THREE.DoubleSide }), w, h, d, sg * (PLAT_OUT - 0.05), UP);
@@ -3400,6 +3405,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         });
       });
     }
+    if (KIT) scene.add(buildStationWalls({ THREE, at, from: F, to: T, wall: PLAT_OUT, floor: PLAT_UP, top: KIT_TOP, boards: S.platFrom + 6,
+      paintings: hung.filter((a) => a.S === S), accent: KIT_ACCENTS[S.name] }));
   });
 
   /* ---- the open-air stations on the surface (all assumed but their positions). A platform each side
@@ -4509,6 +4516,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       leave(wheelchairUser(K + 232), offStair(S.stop + 9.5, 1), 1.5, "behind", 0.1);
       leave(withStroller(K + 233), offStair(S.stop + 13.5, 2), 1.7, "behind");
     });
+    // the underground stations' benches (opts.kit), under the name boards, short of the stairs, and clear of whoever waits near the wall
+    if (KIT) for (const S of STN) scene.add(buildStationBenches({ THREE, at, wall: PLAT_OUT, floor: PLAT_UP, accent: KIT_ACCENTS[S.name],
+      spots: benchSpots({ first: S.platFrom + 21, before: S.stop + 17 - 4, also: [S.stop + 7.5],
+        keepOut: peopleSpots.filter((o) => ALL[o.station] === S && Math.abs(o.side) > 7.0).map((o) => ({ sg: Math.sign(o.side), d: o.d, r: 0.5 })) }) }));
     // McCormick Place's side platforms (see ISLAND_UP): a few waiting for a Metra Electric or South Shore train, which
     // doesn't come while we're there, so they stay. Those on wheels wait by the lift, not near the stair; heads turned
     // up the line where their trains come from. Merged into one mesh, as below.
@@ -4857,8 +4868,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // follows it to 59th; HANDOFF after it stops there, the view has dissolved into the cab (INTRO). 59th stands
   // FIRST_DWELL in all, so the cab sees it stand about as long as when the film opened there (v9), with time for
   // "This is 59th" and then the welcome (tools/place-audio.mjs) before the doors close.
-  const OPEN_STAND = 2.5, HANDOFF = 2.0, FIRST_DWELL = 10.0;
-  const dwellOf = (S) => (S === S63 ? OPEN_STAND : S === FIRST ? FIRST_DWELL : FULL_STOPS.includes(S) ? DWELL : DWELL_SHORT), xfadeOf = (S) => (FULL_STOPS.includes(S) ? XFADE : XFADE_SHORT);
+  // The views from the platform (2026-12-24, Steven: at both stations; SHOTS 6 and 7, assets/platform-view.js; none with ?noplatform):
+  // at 59th between the chase and the cab, VIEW_59 longer standing there; at Union Station from VIEW_US_IN after the train stops
+  const VIEWS = opts.platform !== null,   // (tools that only want the timing pass nothing, and get them)
+     VIEW_59 = VIEWS ? 7.0 : 0, VIEW_US = VIEWS ? 7.6 : 0, VIEW_US_IN = 1.5;
+  const OPEN_STAND = 2.5, HANDOFF = 2.0, FIRST_DWELL = 10.0 + VIEW_59;
+  const dwellOf = (S) => (S === S63 ? OPEN_STAND : S === FIRST ? FIRST_DWELL : S === STN[2] ? DWELL + VIEW_US : FULL_STOPS.includes(S) ? DWELL : DWELL_SHORT), xfadeOf = (S) => (FULL_STOPS.includes(S) ? XFADE : XFADE_SHORT);
   // what a stop takes on the clock: 30 s north of Clybourn (Steven, 2026-11-27), Howard/Clark too, and on the Metra
   // Electric, 63rd through 18th (Steven, 2026-12-09: "some South Side stations still dwell 60 s; tighten them to 30 s");
   // DWELL_REAL (60 s) in the tunnel and on to Clybourn
@@ -4955,10 +4970,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       ph.real = ph.final ? Math.min(realDwellOf(ph.station), speedupAt(ph.station.stop) * ph.T) : realDwellOf(ph.station);   // (the last stop: no time skipped, its clock slowed to fit; the HUD's pill says it's a 30-second stop)
       ph.k = Math.min(speedupAt(ph.station.stop), ph.real / ph.T);   // (the clock slows, rather than runs back, at a stop shorter than its time on screen)
       ph.xf = xfadeOf(ph.station); realAcc += ph.real;
+      // the middle of its dissolve: halfway, or behind the view from the platform, so the cab finds the riders already on their way
+      ph.mid = !VIEWS ? ph.T / 2 : ph.station === FIRST ? HANDOFF + VIEW_59 - ph.xf / 2 - 1.1 : ph.station === STN[2] ? VIEW_US_IN + VIEW_US - ph.xf / 2 - 0.6 : ph.T / 2;
     } else realAcc += ph.run.T;
   }
   const P59 = phases.find((q) => q.station === FIRST), CLOCK0 = DEPART_59 - P59.real0 - P59.real;   // the clock as the film opens, at 63rd (about 7:39)
-  const INTRO = P59.t0 + HANDOFF;                                 // the opening chase hands off to the cab, the train standing at 59th
+  const CHASE_END = P59.t0 + HANDOFF, INTRO = CHASE_END + VIEW_59;                                 // the opening chase hands off to the cab, the train standing at 59th
   const RIDE = tAcc, DURATION = Math.ceil(RIDE + END_CREDITS);
   const clampT = (t) => Math.min(Math.max(t, 0), RIDE - 1e-6);
   const phaseAt = (t) => { t = clampT(t); let p = phases[0]; for (const q of phases) { if (q.t0 <= t) p = q; else break; } return p; };
@@ -4977,13 +4994,13 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     return p.run ? runAt(p, clampT(t) - p.t0)[0] : p.station.stop;
   };
   const stopPhases = phases.filter((q) => q.station);
-  const dwellMid = new Map(stopPhases.map((q) => [q.station, q.t0 + q.T / 2]));   // the middle of each stop's dissolve
+  const dwellMid = new Map(stopPhases.map((q) => [q.station, q.t0 + q.mid]));   // the middle of each stop's dissolve
   // the time of day, seconds after midnight: each run's real time, and at each stop the speed-up there, plus what its
   // dissolve skips (so that every stop takes its realDwellOf on the clock)
   const clockAt = (t) => {
     const p = phaseAt(t), tau = clampT(t) - p.t0;
     if (p.run) return CLOCK0 + p.real0 + runAt(p, tau)[2];
-    return CLOCK0 + p.real0 + p.k * tau + (p.real - p.k * p.T) * smooth((tau - (p.T - p.xf) / 2) / p.xf);
+    return CLOCK0 + p.real0 + p.k * tau + (p.real - p.k * p.T) * smooth((tau - p.mid + p.xf / 2) / p.xf);
   };
   // Show each station's platform as it is before (`after` false) or after its dissolve; `force` sets that for a station mid-dissolve.
   let peopleForce = null;
@@ -5048,7 +5065,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const timeAtDist = (d) => { let lo = 0, hi = DURATION; for (let k = 0; k < 40; k++) { const m = (lo + hi) / 2; if (distAt(m) < d) lo = m; else hi = m; } return lo; };
   const AIR_FADE = 0.45;
   const arrive = (S) => phases.find((q) => q.station === S).t0;
-  const FRONT_IN = arrive(STN[2]) + DWELL + 1.0, FRONT_LEN = 4.8;
+  const FRONT_IN = arrive(STN[2]) + dwellOf(STN[2]) + 1.0, FRONT_LEN = 4.8;
   // The closing shot's move: from PULL_FROM to PULL_TO the camera leaves its place by the north ramp for
   // one high over the tracks north-west of the station, and turns from the train to the Loop's towers; it holds
   // there a moment (to HERO_END) and dissolves, slowly, back to the cab.
@@ -5060,20 +5077,23 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // 3: the Webster Ave bridge from above, cut to as the train nears it and cut away once its tail is over
     { from: timeAtDist(BRIDGE.d0 - 140), to: timeAtDist(BRIDGE.d1 + TRAIN_LONG + 15), cut: true },
     // 4: the opening chase (CHASE), from over 63rd, past the Obama Center, to 59th, into the cab
-    { from: -1, to: INTRO, fadeOut: INTRO_FADE, intro: true },
+    { from: -1, to: CHASE_END, fadeOut: INTRO_FADE, intro: true, under: VIEWS ? 6 : -1 },   // (it dissolves into shot 6, or the cab)
     // 5: under the South Branch, from above: the Fire's stadium, Roosevelt Collection, 1010 S Wells and River City, with
     // the train and its tunnel drawn through the ground (the ghost, below)
     { from: timeAtDist(RIVER_SHOT[0]), to: timeAtDist(RIVER_SHOT[1]), river: true },
+    // 6, 7: from the platform, riders getting off and on at 59th (board: 1, platform()'s number) and Union Station (0); begins: the view's own 0
+    ...(VIEWS ? [{ from: CHASE_END - 0.001, to: INTRO, board: 1, begins: CHASE_END - INTRO_FADE + 0.2, fadeIn: 0, fadeOut: 0.8 },
+      { from: arrive(STN[2]) + VIEW_US_IN, to: arrive(STN[2]) + VIEW_US_IN + VIEW_US, board: 0, begins: arrive(STN[2]) + VIEW_US_IN - 0.2, fadeIn: 0.6, fadeOut: 0.8 }] : []),
   ];
   const RIVER = SHOTS[5];
   const shotAt = (t) => SHOTS.findIndex((s) => t > s.from && t < s.to);
   const airWeight = (t) => {
     const s = SHOTS[shotAt(t)], out = s && s.fadeOut || AIR_FADE;
     if (s && s.cut) return 1;
-    return s ? smooth((t - s.from) / AIR_FADE) * (1 - smooth((t - (s.to - out)) / out)) : 0;
+    return s ? (s.fadeIn === 0 ? 1 : smooth((t - s.from) / (s.fadeIn || AIR_FADE))) * (1 - smooth((t - (s.to - out)) / out)) : 0;
   };
   MEET_T = arrive(STN[2]) + 0.8;                                  // a moment after ours has stopped
-  const MEET_GONE = arrive(STN[2]) + DWELL + 10;                  // by when ours has left it well behind
+  const MEET_GONE = arrive(STN[2]) + dwellOf(STN[2]) + 10;                  // by when ours has left it well behind
 
   /* ---- the other trains met at our stops (at 8x a train passing on the open line is gone in a blink): on the Metra
           Electric and the UP North, CrossTowner double-deckers (makeKiss); at 27th, on the outer eastern track (an
@@ -5341,8 +5361,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     [phases[1].t0 + 2.0, 165, 340, 150, -20, -90, 0],
     [phases[1].t0 + 3.8, 212, 270, 125, 330, 110, 0],             // (the Obama Center's tower right of centre, clear of the card)
     [P59.t0 - 2.5, 242, 190, 85, 60, 220, 15],
-    [INTRO - INTRO_FADE, 195, 28, 11, 40, 0, 2],                  // (nearer than this, the dissolve crowds with the train's roof)
-    [INTRO - 0.1, 180 - 5.7, 9.04, 4.0, 30, -0.2, 1.75],
+    [CHASE_END - INTRO_FADE, 195, 28, 11, 40, 0, 2],                  // (nearer than this, the dissolve crowds with the train's roof)
+    [CHASE_END - 0.1, 180 - 5.7, 9.04, 4.0, 30, -0.2, 1.75],
   ];
   const chaseAt = (t) => {                                        // the keys' values at t (C1: Catmull-Rom slopes, none at the end)
     const K = CHASE, n = K.length - 1;
@@ -5358,6 +5378,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
 
   function drawScene(t, shot = -1) {
     if (waterMat) waterMat.userData.time.value = t;
+    if (shot >= 0 && SHOTS[shot].board !== undefined) { setPeople(t); return drawPlatform(SHOTS[shot].board, t - SHOTS[shot].begins); }
     const dist = distAt(t), air = shot >= 0, dark = air && !!SHOTS[shot].dark, river = air && !!SHOTS[shot].river;
     setPeople(t);
     if (BATTERY) {                                                // our pantograph folds down short of the wire's end (WIRE_END)
@@ -5413,7 +5434,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         // the opening chase (CHASE): round the cab, on the level (so the camera doesn't tip with the track's grade)
         const [th, R, H, la, ls, lh] = chaseAt(t), c = at(dist, sideAt(dist)), u = smooth((t - (P59.t0 - 3)) / 4.5);
         const f = new THREE.Vector3(c.tan.x, 0, c.tan.z).normalize(), r = new THREE.Vector3().crossVectors(f, UP), a = th * Math.PI / 180;
-        airCam.fov = 40 + 18 * smooth((t - (INTRO - INTRO_FADE - 1.2)) / (INTRO_FADE + 1.1));   // widening toward the cab's, for the dissolve
+        airCam.fov = 40 + 18 * smooth((t - (CHASE_END - INTRO_FADE - 1.2)) / (INTRO_FADE + 1.1));   // widening toward the cab's, for the dissolve
         airCam.position.copy(c.p).addScaledVector(f, R * Math.cos(a)).addScaledVector(r, R * Math.sin(a)).addScaledVector(UP, H);
         airCam.lookAt(c.p.clone().addScaledVector(f, la).addScaledVector(r, ls).addScaledVector(UP, lh));
         scene.fog.density = HAZE_DENSITY * (0.55 + 0.45 * u);    // a clearer day from up high
@@ -5710,7 +5731,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // (after the river shot, whose name tags it would crowd; it runs on into the stop at Taylor/Clinton)
     { from: RIVER.to + 0.3, to: RIVER.to + 8.3, kicker: "REGIONAL RAIL", color: TEAL,
       text: "Frequent, all-day trains on Metra's tracks: the missing middle between the \u2018L\u2019 and commuter rail." },
-    { from: arrive(STN[2]) + 0.4, to: SHOTS[1].from + 0.2, kicker: "UNION STATION", color: TEAL,
+    { from: VIEWS ? SHOTS[7].to - 0.4 : arrive(STN[2]) + 0.4, to: SHOTS[1].from + 0.2, kicker: "UNION STATION", color: TEAL,
       text: "Today, Metra trains here end their runs and turn back. With the tunnel, they could run through." },
     { from: SHOTS[1].from + 0.4, to: SHOTS[1].to + 1.6, kicker: "SIX ROUTES", color: TEAL,
       text: "X1 to X4 would share this new tunnel; X5 and X6 would run through Union Station. All six would use mostly existing Metra tracks." },
@@ -5993,7 +6014,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // while a stop's dissolve skips ahead, the clock lights up and a second pill says what the stop really takes
     // (only where the dissolve skips at least a second; the stop's own time on the pill). Howard/Clark, the last, skips
     // nothing: its pill shows from just after the train stops to the end, and the clock stays white
-    const skipOf = (q) => { const m = q.t0 + q.T / 2; return q.final ? smooth((t - (q.t0 + 0.6)) / 0.4) : q.real - q.k * q.T < 1 ? 0 : smooth((t - (m - q.xf / 2 - 0.3)) / 0.3) * (1 - smooth((t - (m + q.xf / 2 + 0.5)) / 0.4)); };
+    const skipOf = (q) => { const m = q.t0 + q.mid; return q.final ? smooth((t - (q.t0 + 0.6)) / 0.4) : q.real - q.k * q.T < 1 ? 0 : smooth((t - (m - q.xf / 2 - 0.3)) / 0.3) * (1 - smooth((t - (m + q.xf / 2 + 0.5)) / 0.4)); };
     const skipStop = stopPhases.reduce((a, q) => (skipOf(q) > skipOf(a) ? q : a), stopPhases[0]), skipping = skipOf(skipStop), lit = skipStop.final ? 0 : skipping;
     ctx.fillStyle = lit > 0.5 ? "#f4c400" : "rgba(255,255,255,0.78)"; ctx.font = `${lit > 0.5 ? 700 : 500} ${15 * K}px Helvetica, Arial, sans-serif`; ctx.fillText(clock, x + 38 * K + wa + 14 * K, y + h / 2 + K);
     if (skipping > 0) {
@@ -6083,15 +6104,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       c.globalAlpha = 1;
     };
     ctx.globalAlpha = 1;
-    const xq = stopPhases.find((q) => !q.final && Math.abs(t - (q.t0 + q.T / 2)) < q.xf / 2);   // in a stop's dissolve? (none at the last)
+    const xq = stopPhases.find((q) => !q.final && Math.abs(t - (q.t0 + q.mid)) < q.xf / 2);   // in a stop's dissolve? (none at the last)
     // One view (the cab's, sh = -1, or a shot's) drawn into c; in a stop's dissolve, the same view a minute on is laid over it.
     const view = (c, sh) => {
-      if (!xq) return accumulate(c, sh);
+      if (!xq || (sh >= 0 && SHOTS[sh].board !== undefined)) return accumulate(c, sh);   // (the platform view has riders of its own)
       peopleForce = false; accumulate(c, sh);
       peopleForce = true; accumulate(laterCtx, sh); peopleForce = null;
-      c.globalAlpha = smooth((t - (xq.t0 + (xq.T - xq.xf) / 2)) / xq.xf); c.drawImage(laterCanvas, 0, 0); c.globalAlpha = 1;
+      c.globalAlpha = smooth((t - (xq.t0 + xq.mid - xq.xf / 2)) / xq.xf); c.drawImage(laterCanvas, 0, 0); c.globalAlpha = 1;
     };
-    if (air < 1) view(ctx, -1);
+    if (air < 1) view(ctx, air > 0 ? SHOTS[shot].under ?? -1 : -1);
     if (air > 0) {                                                // dissolve to and from a shot from outside
       view(air < 1 ? airCtx : ctx, shot);
       if (air < 1) { ctx.globalAlpha = air; ctx.drawImage(airCanvas, 0, 0); ctx.globalAlpha = 1; }
@@ -6105,7 +6126,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // the HUD's pills (speed and clock, the stop's length, the street, the captions) go out over the first 0.6 s of the
     // final fade, so none of them is left over the credits (Steven, 2026-11-28: "get rid of this in the credits")
     const hud = 1 - smooth((t - (DURATION - END_CREDITS - 1.9)) / 0.6);
-    if (t > INTRO - INTRO_FADE && hud > 0) { ctx.save(); ctx.globalAlpha = smooth((t - (INTRO - INTRO_FADE)) / INTRO_FADE) * hud; drawBadge(t); ctx.restore(); }
+    if (t > INTRO - INTRO_FADE && hud > 0) { ctx.save(); ctx.globalAlpha = smooth((t - (INTRO - INTRO_FADE)) / INTRO_FADE) * hud * (air > 0 && SHOTS[shot].board !== undefined ? 1 - air : 1); drawBadge(t); ctx.restore(); }
     if (t > INTRO && hud > 0) { ctx.save(); ctx.globalAlpha = hud; drawStreet(t); ctx.restore(); }
     if (CAPTIONS && hud > 0) { ctx.save(); ctx.globalAlpha = hud; drawCaption(t); ctx.restore(); }
     if (CARDS) drawStory(t); else if (!WEB) drawStory(t, true);
@@ -6195,7 +6216,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // the crowd, one at a time.
   const previewCam = new THREE.PerspectiveCamera(42, width / height, 0.1, 10000);   // (far enough for the skyline: the Willis Tower is 2 km from Chicago/Halsted)
   scene.add(previewCam);
-  function preview(i, station = 0) {
+  function preview(i, station = 0, quiet = false) {
     const S = ALL[station], spots = peopleSpots.filter((o) => o.station === station);
     if (S.outdoor) { scene.fog.color.copy(HAZE); scene.fog.density = HAZE_DENSITY; scene.background.copy(HAZE); hemi.intensity = HEMI; sun.intensity = SUN_LIGHT; scene.environmentIntensity = 1; }
     else { scene.fog.color.copy(DARK); scene.fog.density = 0.0105; scene.background.copy(DARK); hemi.intensity = 0; sun.intensity = 0; scene.environmentIntensity = 0; }
@@ -6223,6 +6244,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       ...[0, 1, 2, 3].map((n) => () => close("standing", n))][i % 19]();
     previewCam.updateProjectionMatrix();
     sky.position.set(previewCam.position.x, 0, previewCam.position.z);   // (the dome round this camera too, as drawScene does)
+    if (quiet) return;                                             // (drawPlatform: only the light and air)
     if (SHADOWS) aimShadow(previewCam, NaN);                       // (hq: the shadow box round this view)
     draw(previewCam);
     ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
@@ -6237,6 +6259,28 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     sky.position.set(previewCam.position.x, 0, previewCam.position.z);
     previewCam.updateProjectionMatrix(); if (SHADOWS) aimShadow(previewCam, NaN); draw(previewCam); ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0);
   }
+  /* ---- the view from the platform (index.html?platform; assets/platform-view.js, which opts.platform is): riders getting off
+          and on, at Union Station (k = 0) and 59th (1), at the view's own second t (SHOTS 6 and 7). Built at its first picture. The station's usual crowd is hidden for it, as it has its own. ---- */
+  let platformView = null;
+  function drawPlatform(k, t) {
+    if (!opts.platform) throw new Error("the platform view is off (?noplatform)");
+    const S = [STN[2], FIRST][k], si = ALL.indexOf(S);
+    if (!S) throw new Error("the platform view: 0 (Union Station) or 1 (59th)");
+    platformView ??= opts.platform.createPlatformView({ THREE, at, sideAt, kit: peopleKit({ THREE, fine: true }), makeTrain: (lit) => makeTrain(lit, TO_NORTH), placeTrain, nose: NOSE, sill: PLAT_UP,
+      stations: opts.platform.stationsFor({ union: STN[2], first: FIRST, gapUnion: Math.abs(PLAT_IN - Math.abs(sideAt(STN[2].stop))) , gapFirst: 1.7 }) });
+    preview(S.outdoor ? 6 : 7, si, true);                               // (its light and air; the film's trains hidden)
+    const usual = [...boarders[si], ...leavers[si], ...(S.island ? farBoarders[si] : []), ...strollers.filter((w) => w.si === si).map((w) => w.mesh)], was = usual.map((g) => g.visible);
+    for (const m of OTHERS) m.train.visible = false;
+    southbound.visible = metra.visible = ghost.visible = brownTrain.visible = false;
+    for (const g of usual) g.visible = false;
+    platformView.show(k, t, previewCam);
+    if (!S.outdoor) hemi.intensity = platformView.light(k);
+    sky.position.set(previewCam.position.x, 0, previewCam.position.z);
+    if (SHADOWS) aimShadow(previewCam, NaN);
+    draw(previewCam);
+    platformView.hide(); usual.forEach((g, i) => { g.visible = was[i]; });
+  }
+  const platform = (k, t) => { drawPlatform(k, t); ctx.globalAlpha = 1; ctx.drawImage(gl, 0, 0); };   // (for stills: b0@3.5)
   const KXo = 111320 * Math.cos(city.origin[1] * Math.PI / 180), KYo = 111070;
   const toLonLat = (p) => [+(city.origin[0] + p.x / KXo).toFixed(6), +(city.origin[1] - p.z / KYo).toFixed(6)];
   const bearingOf = (v) => +((Math.atan2(v.x, -v.z) * 180 / Math.PI + 360) % 360).toFixed(1);   // degrees clockwise from north
@@ -6420,7 +6464,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
   const debug = { THREE, scene, renderer, origin: city?.origin ?? null, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
-  return { scene, debug, render, preview, view, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
+  return { scene, debug, render, preview, view, platform, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
     spots: Object.fromEntries([["lakeside", [-87.612514, 41.852671]], ["addison", BROWN_ADDISON[0][0]]].map(([k, [lon, lat]]) => {

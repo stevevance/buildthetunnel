@@ -2048,3 +2048,23 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
 - **Trackbeds lighter** (2026-12-24): every trackbed is the light gray of dry crushed stone, #b0aaa0 (`BALLAST` in `assets/cab-ride.js`), the
   same as in the models, whose color came from Chicago Cityscape's map. Clybourn's model lost its misplaced wing walls and the girders between
   the two lines south of the station, and its slopes end at the street.
+- **The view from the platform** (in the film since later on 2026-12-24, see the end of this item; `?noplatform` leaves it out; Steven: "people getting on and off the train - model one for an underground
+  station and one for an above ground station"): Union Station and 59th, 9.8 s each. The train stands, its doors open (0.5 to 1.6 s), riders
+  walk out and off toward the exit, then those waiting beside the doors go in (one uses a wheelchair, one pushes a stroller), and the
+  doors shut (8.3 to 9.3 s). No cards.
+  - Draw a frame: `PARAMS="size=1280x720" node tools/stills.mjs <dir> b0@3.5 b1@3.5` (b0 Union Station, b1 59th, then the view's own second).
+  - `assets/platform-view.js`: the riders, their ways, the camera (`stationsFor`); `platform(k, t)` in `assets/cab-ride.js` draws it. Each rider's
+    step is matched to their size and speed, so feet don't slide. `checkPlatform()` there finds bodies that touch each other, a post or a
+    door's edge (none now); run it after moving anyone.
+  - `model-library/crosstowner-train/open-doors.js`: doors that open and an inside, added to a finished train on request. The train
+    model itself only gained an export, so every other train is as it was.
+  - Assumed: the plug doors' travel, the step plate over the gap to the platform, the whole interior, who the riders are and how long they take.
+    In the tunnel, soft light is added for this view only, or the train's side would be nearly black.
+  - **In the film** (Steven: "Both stations"): `SHOTS` 6 and 7. At 59th the opening chase dissolves into it and it into the cab (7.0 s, 59th now stands 17 s);
+    at Union Station it starts 1.5 s after the train stops (7.6 s, a 13.6 s stop), and the "Union Station" card comes up after it. The film is 372 s
+    (was 358). Each stop's dissolve (`ph.mid`) happens behind the view. The speed pill is hidden during it, as it runs at real speed.
+    59th has a cast of its own (`OTHER`), and its camera is on the train's side of the posts; one stays at the picture's left edge.
+    Rumble remade and `tools/place-audio.mjs` re-run. The web page's data (`cabride/data`) is not re-exported.
+- **Textured walls, seats and bins in the four underground stations** (2026-12-24, approved by Steven; `model-library/underground-station-kit`; `?nokit`
+  leaves them out). The first benches (wood slats) looked like outdoor ones and the bins were too close and boring; the second design follows
+  the Paris Metro's shell seats and Budapest M3's sculpted benches (its `refs/SOURCES.md`).
