@@ -5,13 +5,14 @@
 // y = 0 is 179.8 m NAVD88, Lumber St grade, the same as 329-west-18th.js, whose north wall the south sidewalk meets.
 // Measured (2022 LiDAR): the deck's profile, its edges, the bridge house, the portal frame, the trusses' top. 2025 aerial:
 //   curbs, medians, lanes, bike lanes, joints, grating, light poles. National Bridge Inventory: span counts and lengths.
-// Scaled from photos: the trusses' lower chord and panels, brackets, railings, river piers, the shape of the bents.
+// Scaled from photos: the lower chord's curve and its 12 panels, brackets, railings, river piers and fenders, the portal frame, the shape of the bents.
 // Assumed: bents at x -88, -62, 123, 140.4 and 173.7 (no joint shows there), numbers of columns and beams, beam depth,
-//   bracing, the steel bent on the east bank, poles' heights, stains, the portal frame's use (not found).
+//   the exact layout of the laced bracing, the cabin and platform under the deck, the steel bent on the east bank, poles' heights, stains, the portal
+//   frame's use (not found).
 // Bent to fit flat ground: the last 0.65 m down to Canal and to Wentworth is spread over the ramps' last 63-67 m; Stewart
 //   Ave's real ramp runs down to y = 0 at its foot; walls stand in for the lot west of Stewart, really at street level.
 // Left out: water, tracks, vehicles, the lettering and murals on the bents.
-// Sources and notes: 18th-street-bridge.md. Weight: about 42,900 triangles, 10 materials (userData.counts).
+// Sources and notes: 18th-street-bridge.md. Weight: about 54,400 triangles, 10 materials (userData.counts).
 //
 //   scene.add(buildBridge18thStreet({ THREE, origin: BRIDGE_18TH_STREET_CENTRE }));
 //
@@ -81,7 +82,7 @@ const lift = onGrid((x) => 0.15 * clamp(Math.min(x - X0, X1 - x) / 6)), walk = (
 const TR_N = -1.2, TR_S = 16.1;                                                         // the trusses' center lines (z)
 const ST = { w: -190.5, e: -171, rw: -186.5, re: -174.6, n: -74 };                        // Stewart Ave: its corners, road edges and foot
 
-export function buildBridge18thStreet({ THREE, origin = BRIDGE_18TH_STREET_CENTRE } = {}) {
+export function buildBridge18thStreet({ THREE, origin = BRIDGE_18TH_STREET_CENTRE, flatWater = false } = {}) {
   let seed = 1967; const rnd = () => { seed = (seed * 1103515245 + 12345) % 2147483648; return seed / 2147483648; };
   const root = new THREE.Group(); root.name = "18th-street-bridge";
   const canvas = (w, h, draw, wrap = true) => {
@@ -140,7 +141,7 @@ export function buildBridge18thStreet({ THREE, origin = BRIDGE_18TH_STREET_CENTR
   const tmp = new THREE.Color(), rgb = (h, f = 1) => { tmp.set(h); return [tmp.r * f, tmp.g * f, tmp.b * f]; };
   const C = {
     asphalt: rgb("#83868a"), deckW: rgb("#8f8f8c"), deckE: rgb("#a6a6a4"), deckB: rgb("#bcb9b1"), walkW: rgb("#c2b9a5"), walkE: rgb("#bab6ab"), plateA: rgb("#a7aeb3"), plateB: rgb("#b9bab8"),
-    conc: rgb("#b9b1a2"), bent: rgb("#c2a874"), pier: rgb("#b7ab97"), dirty: rgb("#8f8574"), under: rgb("#7b746a"), girder: rgb("#7d5d5e"), truss: rgb("#51403d"), trussTop: rgb("#7d5d5b"),
+    conc: rgb("#b9b1a2"), bent: rgb("#c2a874"), pier: rgb("#b7ab97"), dirty: rgb("#8f8574"), under: rgb("#7b746a"), chord: rgb("#74504f"), under2: rgb("#2b2322"), drum: rgb("#d3b44c"), rust: rgb("#8a5a34"), shed: rgb("#4d5052"), red: rgb("#a8262a"), signal: rgb("#d9a01f"), cabinet: rgb("#aeb2b3"), girder: rgb("#7d5d5e"), truss: rgb("#51403d"), trussTop: rgb("#7d5d5b"),
     rail: rgb("#4b3f3d"), median: rgb("#c6bb94"), white: rgb("#f3f2ec"), yellow: rgb("#d9a62c"), green: rgb("#3f9e5f"), house: rgb("#c0b0a0"), glass: rgb("#39454e"), 
     joint: rgb("#3b3a3a"), pole: rgb("#85807a"), one: [1, 1, 1], brown: rgb("#6b504d"), roof: rgb("#a8a49c"), paintedBase: rgb("#756a6a"),
   };
@@ -327,9 +328,9 @@ export function buildBridge18thStreet({ THREE, origin = BRIDGE_18TH_STREET_CENTR
   bent(-108, 0.06, [0.14, 0.5, 0.86], { color: C.pier, thick: 0.9 }); bent(-88, 0.25, [0.14, 0.5, 0.86], { color: C.pier }); bent(-62, 0.25, [0.14, 0.5, 0.86], { color: C.pier });
   bent(-38.3, 0.25, [0.14, 0.5, 0.86], { color: C.pier }); bent(-18, 0, [], { wall: true, color: C.pier });
   bent(75, 0.26, [0.2, 0.68], { base: true }); bent(102.6, 0.32, [], { wall: true }); bent(123, 0.34, [0.14, 0.5, 0.86]); bent(140.4, 0.32, [0.14, 0.5, 0.86]); bent(173.7, 0.32, [0.14, 0.5, 0.86]); bent(192.5, 0.2, [0.14, 0.5, 0.86]);
-  // the steel bent on the east bank, under the portal frame
-  { const x = 64.4, t = seat(x) - 0.02, zz = [-0.6, 5.2, 11, 16.8]; for (const z of zz) member("steel", [x, 0, z], [x, t - 0.5, z], 0.4, 0.4, C.truss); member("steel", [x, t - 0.26, -1.6], [x, t - 0.26, 17.8], 0.45, 0.5, C.truss);
-    for (let i = 0; i < 3; i++) { member("steel", [x, 0.3, zz[i]], [x, t - 0.6, zz[i + 1]], 0.12, 0.12, C.truss); member("steel", [x + 0.13, 0.3, zz[i + 1]], [x + 0.13, t - 0.6, zz[i]], 0.12, 0.12, C.truss); } }
+  // the steel bent on the east bank, under the portal frame; the 2024 photo shows no column near its south end
+  { const x = 64.4, t = seat(x) - 0.02, zz = [-0.6, 5.2, 11]; for (const z of zz) member("steel", [x, 0, z], [x, t - 0.5, z], 0.4, 0.4, C.truss); member("steel", [x, t - 0.26, -1.6], [x, t - 0.26, 17.8], 0.45, 0.5, C.truss);
+    for (let i = 0; i < 2; i++) { member("steel", [x, 0.3, zz[i]], [x, t - 0.6, zz[i + 1]], 0.12, 0.12, C.truss); member("steel", [x + 0.13, 0.3, zz[i + 1]], [x + 0.13, t - 0.6, zz[i]], 0.12, 0.12, C.truss); } }
 
   // ---------- the bascule span ----------
   const TOP = 1.2, zn = Lc2(TR_N), zs2 = Lc2(TR_S), rdN = TR_N + 0.38, rdS = TR_S - 0.38, GX0 = 21, GX1 = 52.4, GN = 2.1, GS = 13.7, cz = (x) => MED(x);
@@ -338,32 +339,50 @@ export function buildBridge18thStreet({ THREE, origin = BRIDGE_18TH_STREET_CENTR
   flat("grate", GX0, GX1, Lc2(GN), off(cz, -0.35), 0, C.one); flat("grate", GX0, GX1, off(cz, 0.35), Lc2(GS), 0, C.one); flat("road", GX0, GX1, off(cz, -0.35), off(cz, 0.35), 0, C.deckB); double(GX0, GX1, MED);
   for (const x of [XB0, XB1]) quad("plain", [x - 0.22, Y(x) + 0.02, 0.2], [x + 0.22, Y(x) + 0.02, 0.2], [x + 0.22, Y(x) + 0.02, 15.0], [x - 0.22, Y(x) + 0.02, 15.0], C.joint, UP);
   ribbon("plain", XB0, XB1, Lc2(rdN), off(Y, -0.3), Lc2(rdS), off(Y, -0.3), C.joint, DN);
-  // lower chord, scaled from the 2024 and 2026 photos
-  const chord = curve([[4, -1.7], [8, -0.5], [13, 0.9], [20, 1.95], [28, 2.7], [36, 3.1], [46, 3.4], [55.2, 3.5]]), panels = 13, xp = (i) => 4 + (55.2 - 4) * i / panels;
+  // Lower chord: a plate girder, its line read off the 2022 photo (camera solved from the house, the pier and the railing). It runs almost level from the
+  // east pier and drops to the west pier's ledge. Twelve panels of 4.39 m, every second railing post.
+  const chord = curve([[4, -3.4], [8.5, -1.3], [9.7, -0.2], [12, 1.2], [14, 1.95], [17, 2.62], [22, 3.32], [27.2, 3.68], [37, 3.98], [46.5, 4.2], [55.6, 4.26]]), panels = 12, xp = (i) => 3.0 + (55.5 - 3.0) * i / panels;
+  const inward = (z) => (z < 5 ? 1 : -1);
+  // a laced member: two flanges and a zigzag of flat bars between them, as under the span
+  const laced = (a, b, w, color, lace = true) => {
+    const v = [0, 1, 2].map((k) => b[k] - a[k]), L = Math.hypot(...v), t = v.map((k) => k / L), up = Math.abs(t[1]) > 0.95 ? [1, 0, 0] : [0, 1, 0]; let q = [up[1] * t[2] - up[2] * t[1], up[2] * t[0] - up[0] * t[2], up[0] * t[1] - up[1] * t[0]]; const l = Math.hypot(...q); q = q.map((k) => k / l * w / 2);
+    const at = (f, s) => [0, 1, 2].map((k) => a[k] + v[k] * f + q[k] * s); for (const s of [-1, 1]) member("steel", at(0, s), at(1, s), 0.09, 0.2, color);
+    if (lace) { const n = Math.max(2, Math.round(L / 0.95)); for (let i = 0; i < n; i++) member("steel", at(i / n, i % 2 ? 1 : -1), at((i + 1) / n, i % 2 ? -1 : 1), 0.05, 0.05, color); }
+  };
   for (const [z, s, zl] of [[TR_N, -1, zn], [TR_S, 1, zs2]]) {
     bar("steel", -7.9, XB1 - 0.1, zl, 0.66, off(Y, 0.72), off(Y, TOP), C.trussTop); bar("steel", XB0 + 0.1, XB1 - 0.1, zl, 0.5, off(Y, -0.5), off(Y, 0.715), C.truss);
     for (let x = -7.5; x < XB0; x += 2.4) box("steel", x - 0.2, x + 0.2, Y(x), Y(x) + 0.72, z - 0.25, z + 0.25, C.truss, "bt");
-    for (let i = 0; i <= panels; i++) {
-      const x = xp(i), hi = Y(x) - 0.45, lo = chord(x); member("steel", [x, lo, z], [x, hi, z], 0.36, 0.34, C.truss);
-      if (i < panels) { const q = xp(i + 1); member("steel", [x, lo, z], [q, chord(q), z], 0.6, 0.85, C.truss); member("steel", [x, hi, z], [q, chord(q) + 0.2, z], 0.26, 0.22, C.truss); }
-      // the bracket that carries the sidewalk, and its slanted strut
-      const o = s < 0 ? NE(x) + 0.25 : SE(x) - 0.25; member("steel", [x, Y(x) - 0.12, z], [x, Y(x) - 0.12, o], 0.2, 0.3, C.truss); member("steel", [x, Math.max(lo + 0.3, Y(x) - 2.3), z + s * 0.25], [x, Y(x) - 0.28, o], 0.2, 0.2, C.truss);
+    { // the chord in short lengths, so that its curve is smooth, with a flange along its top and its foot
+      const n = 40, X = (i) => 7.9 + (55.55 - 7.9) * (1 - (1 - i / n) ** 1.35), c = (x, d) => chord(x) + d;
+      for (let i = 0; i < n; i++) { const a = X(i), b = X(i + 1), skew = (x) => { const m = (chord(x + 0.05) - chord(x - 0.05)) / 0.1, l = Math.hypot(1, m); return [-m / l, 1 / l]; }, A = skew(a), D = skew(b);
+        const slab = (w, lo, hi, col, sk) => hex("steel", [[a + A[0] * lo, c(a, A[1] * lo), z - w], [b + D[0] * lo, c(b, D[1] * lo), z - w], [b + D[0] * lo, c(b, D[1] * lo), z + w], [a + A[0] * lo, c(a, A[1] * lo), z + w], [a + A[0] * hi, c(a, A[1] * hi), z - w], [b + D[0] * hi, c(b, D[1] * hi), z - w], [b + D[0] * hi, c(b, D[1] * hi), z + w], [a + A[0] * hi, c(a, A[1] * hi), z + w]], col, sk);
+        const ends = (i ? "4" : "") + (i < n - 1 ? "2" : ""); slab(0.27, -0.33, 0.33, C.chord, ends + "bt"); slab(0.36, 0.33, 0.4, C.chord, ends); slab(0.36, -0.4, -0.33, C.chord, ends); }
+    }
+    for (let i = 1; i <= panels; i++) {
+      const x = xp(i), lo = chord(x) + 0.38, o = s < 0 ? NE(x) + 0.2 : SE(x) - 0.2, zi = z + inward(z) * 0.55, top = Y(x) - 0.42; if (lo > top) continue;
+      member("steel", [x, lo - 0.1, z], [x, top, z], 0.3, 0.3, C.truss);                       // the post
+      // on the chord a splayed foot, and from it the slanted bracket out to the sidewalk's edge
+      hex("steel", [[x - 0.62, lo - 0.06, z - 0.2], [x + 0.62, lo - 0.06, z - 0.2], [x + 0.62, lo - 0.06, z + 0.2], [x - 0.62, lo - 0.06, z + 0.2], [x - 0.24, lo + 0.62, z - 0.2], [x + 0.24, lo + 0.62, z - 0.2], [x + 0.24, lo + 0.62, z + 0.2], [x - 0.24, lo + 0.62, z + 0.2]], C.chord, "b");
+      const foot = Math.max(lo + 0.35, Y(x) - 2.6); member("steel", [x, foot, z + s * 0.22], [x, Y(x) - 0.3, o], 0.26, 0.34, C.chord); member("steel", [x, Y(x) - 0.16, z], [x, Y(x) - 0.16, o], 0.22, 0.3, C.truss);
+      // diagonals only inside the truss, dark and laced: a V over every second panel point
+      if (i < panels) for (const d of i % 2 ? [] : [-1, 1]) { const q = xp(i + d); laced([x + d * 0.2, lo + 0.1, zi], [q, Y(q) - 0.6, zi], 0.3, C.under2, i > 2); }
     }
     // sidewalk plates in two shades, the edge beam, the picket railing and the street's name
     const edge = s < 0 ? NE : SE, inner = Lc2(z + s * 0.33);
-    for (let i = 0, x = XB0; x < XB1 - 0.1; i++, x += 2.108) flat("conc", x, Math.min(x + 2.108, XB1), inner, off(edge, -s * 0.12), 0.12, (i * 7 % 5) < 2 ? C.plateA : C.plateB);
+    for (let i = 0, x = XB0; x < XB1 - 0.1; i++, x += 2.196) flat("conc", x, Math.min(x + 2.196, XB1), inner, off(edge, -s * 0.12), 0.12, (i * 7 % 5) < 2 ? C.plateA : C.plateB);
     ribbon("steel", XB0, XB1, inner, off(Y, 0.04), edge, off(Y, 0.04), C.truss, DN); bar("steel", XB0, XB1, off(edge, -s * 0.06), 0.12, off(Y, -0.42), off(Y, 0.2), C.truss);
     const rl = off(edge, -s * 0.06); bar("steel", XB0, XB1, rl, 0.09, off(Y, 1.2), off(Y, 1.29), C.rail); bar("steel", XB0, XB1, rl, 0.05, off(Y, 0.3), off(Y, 0.35), C.rail);
     for (let x = XB0 + 0.1; x < XB1; x += 0.24) put("picket", x, Y(x) + 0.34, rl(x));
-    for (let x = XB0 + 0.1; x < XB1; x += 2.63) put("post", x, Y(x) + 0.21, rl(x), 0.9, 0.98, 0.9);
-    const xm = 29.3, zz = edge(xm) + s * 0.1, y0 = Y(xm) + 0.42, L = 2.6; quad("sign", [xm - s * L, y0, zz], [xm + s * L, y0, zz], [xm + s * L, y0 + 0.65, zz], [xm - s * L, y0 + 0.65, zz], C.one, [0, 0, s], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+    for (let k = 0; k <= 24; k++) { const x = clamp(XB0 + k * 2.196, XB0 + 0.1, XB1 - 0.1); put("post", x, Y(x) - 0.42, edge(x) + s * 0.065, 1.7, 1.74, 1.5); }   // posts that run down over the edge beam
+    const xm = 35.8, zz = edge(xm) + s * 0.14, y0 = Y(xm) + 0.5, L = 2.05; quad("sign", [xm - s * L, y0, zz], [xm + s * L, y0, zz], [xm + s * L, y0 + 0.65, zz], [xm - s * L, y0 + 0.65, zz], C.one, [0, 0, s], [[0, 0], [1, 0], [1, 1], [0, 1]]);
     quad("steel", [xm - L, y0, zz - s * 0.04], [xm + L, y0, zz - s * 0.04], [xm + L, y0 + 0.65, zz - s * 0.04], [xm - L, y0 + 0.65, zz - s * 0.04], C.truss, [0, 0, -s]);
   }
   // floor beams, stringers and the bracing between the lower chords
   for (let i = 0; i <= panels; i++) {
-    const x = xp(i); member("steel", [x, Y(x) - 0.95, TR_N + 0.2], [x, Y(x) - 0.95, TR_S - 0.2], 0.32, 0.9, C.brown); member("steel", [x, chord(x), TR_N + 0.3], [x, chord(x), TR_S - 0.3], 0.26, 0.26, C.truss);
-    const m = (TR_N + TR_S) / 2, h = Y(x) - 1.45; for (const z of [TR_N, TR_S]) member("steel", [x, h, z + (m - z) * 0.04], [x, chord(x) + 0.12, m], 0.16, 0.16, C.truss);
-    if (i < panels) { const q = xp(i + 1), f = i % 2 ? [TR_N, TR_S] : [TR_S, TR_N]; member("steel", [x, chord(x) + 0.02, f[0]], [q, chord(q) + 0.02, f[1]], 0.18, 0.18, C.truss); }
+    const x = xp(i), c = Math.max(chord(x), -0.9), m = (TR_N + TR_S) / 2, h = Y(x) - 1.45; member("steel", [x, Y(x) - 0.95, TR_N + 0.2], [x, Y(x) - 0.95, TR_S - 0.2], 0.32, 0.9, C.brown); if (i < 1) continue;
+    laced([x, c, TR_N + 0.3], [x, c, TR_S - 0.3], 0.34, C.under2);
+    if (h - c > 0.9) for (const z of [TR_N, TR_S]) laced([x, h, z + (m - z) * 0.5], [x, c + 0.1, z + (m - z) * 0.05], 0.3, C.under2);          // knees from the floor beam down to each chord
+    if (i > 1 && i < panels) for (const z of [TR_N, TR_S]) laced([x, c + 0.02, z + (m - z) * 0.04], [xp(i + 1), chord(xp(i + 1)) + 0.02, m], 0.3, C.under2);     // laterals, in a row of Vs
   }
   for (let i = 0; i < 7; i++) bar("steel", XB0 + 0.4, XB1 - 0.4, Lc2(TR_N + 1.6 + i * 2.35), 0.18, off(Y, -0.8), off(Y, -0.31), C.brown);
 
@@ -371,10 +390,32 @@ export function buildBridge18thStreet({ THREE, origin = BRIDGE_18TH_STREET_CENTR
   const ySlab = (x) => Y(x) - 0.57;
   const block = (x0, x1, y0, z0, z1, color) => hex("conc", [[x0, y0, z0], [x1, y0, z0], [x1, y0, z1], [x0, y0, z1], [x0, ySlab(x0), z0], [x1, ySlab(x1), z0], [x1, ySlab(x1), z1], [x0, ySlab(x0), z1]], color);
   block(-12.3, -5.6, 0, -3.9, 19.2, C.pier); block(-5.58, 3.3, -3.9, -3.6, 19.6, C.pier);           // the west pier, with the counterweight inside
-  box("conc", -5.5, 5.2, -3.95, -2.5, -3.75, 21.5, C.bent);                                       // its yellowed ledge at the water
+  for (const [a, b] of [[-3.6, -1.95], [16.85, 19.6]]) box("conc", 3.28, 11.2, -3.9, 4.75, a, b, C.pier);      // its cheek walls, either side of the leaf's heel
+  quad("plain", [3.34, -0.95, -1.95], [3.34, -0.95, 16.85], [3.34, 6.1, 16.85], [3.34, 6.1, -1.95], C.under2, E);    // the dark pit between them
+  box("conc", -5.5, 12.1, -3.95, -0.95, -3.75, 21.5, C.bent);                                      // its yellowed ledge along the water
+  for (const y of [-1.62, -2.2]) { box("conc", 12.1, 12.32, y - 0.17, y + 0.17, -3.6, 21.3, C.dirty); box("conc", -5.4, 12.3, y - 0.17, y + 0.17, 21.5, 21.72, C.dirty); }
   box("conc", -12.3, 2.35, 4.9, 7.0, -5.15, -4.05, C.conc);                                        // the walk to the bridge house
-  // east rest pier: a footing, two broad shafts and a cap under the leaf's end
-  box("conc", 54.6, 59.4, -3.95, -1.6, -4.6, 20.4, C.bent); { const cap = Y(57) - 3.9; for (const z of [0.6, 14.4]) box("conc", 56, 58.4, -1.62, cap + 0.02, z - 1.7, z + 1.7, C.pier); box("conc", 55.5, 58.6, cap, seat(57), -3.4, 18.6, C.pier); box("conc", 53.9, 55.52, cap, chord(55.2) - 0.32, TR_N - 0.9, TR_N + 0.9, C.pier); box("conc", 53.9, 55.52, cap, chord(55.2) - 0.32, TR_S - 0.9, TR_S + 0.9, C.pier); }
+  // East rest pier: a wall along the water, its top level with the park; two round columns; a deep cap with a lower shelf under the leaf's end
+  {
+    const top = 1.05, cap = 2.85, shelf = 3.74; box("conc", 54.6, 62.2, -3.95, top, -4.6, 20.4, C.pier);
+    for (const y of [-0.15, -0.8]) { box("conc", 54.36, 54.6, y - 0.18, y + 0.18, -4.4, 20.2, C.dirty); box("conc", 54.5, 62, y - 0.18, y + 0.18, 20.4, 20.62, C.dirty); }           // fender rails, with blocks between
+    for (let z = -4.2; z < 20.2; z += 2.03) box("conc", 54.4, 54.6, -0.63, -0.32, z - 0.25, z + 0.25, C.dirty);
+    for (const z of [0.4, 14.8]) { const n = 20, ring = (y, r) => Array.from({ length: n }, (_, k) => [57.4 + r * Math.cos(k / n * 6.28319), y, z + r * Math.sin(k / n * 6.28319)]), a = ring(top - 0.02, 0.86), b = ring(cap + 0.02, 0.86); for (let k = 0; k < n; k++) { const q = (k + 1) % n; quad("conc", a[k], a[q], b[q], b[k], C.pier, [a[k][0] - 57.4, 0, a[k][2] - z]); } }
+    box("conc", 55.5, 58.6, cap, seat(57), -3.4, 18.6, C.bent); box("conc", 53.9, 55.52, cap + 0.04, shelf, -3.3, 18.5, C.bent);
+    for (const z of [TR_N, TR_S]) box("steel", 54.7, 55.4, shelf - 0.02, chord(55.1) - 0.38, z - 0.32, z + 0.32, C.brown);      // bearings
+    // fender drums: cells of sheet steel painted yellow and rusting, on dark piles. flatWater is for a map that draws the river
+    // at y = 0: the drums stand on it, without the piles that would show below it
+    for (const [x, z, yTop, r] of [[55.7, -7.3, 0.75, 1.45], [12.2, -12.2, -0.9, 1.35], [12.6, 25.6, -0.9, 1.35]]) {
+      const y = flatWater ? 1.2 : yTop, foot = flatWater ? 0 : yTop - 2.3, n = 24, P = (k, y, d = 0) => { const a = k / n * 6.28319, q = r + (k % 2 ? -0.05 : 0.02) + d; return [x + q * Math.cos(a), y, z + q * Math.sin(a)]; };
+      for (let k = 0; k < n; k++) { const o = P(k + 0.5, 0), out = [o[0] - x, 0, o[2] - z], h = (0.35 + 0.35 * rnd()) * (flatWater ? 0.5 : 1); quad("steel", P(k, foot + h), P(k + 1, foot + h), P(k + 1, y), P(k, y), C.drum, out); quad("steel", P(k, foot), P(k + 1, foot), P(k + 1, foot + h), P(k, foot + h), C.rust, out); quad("conc", [x, y - 0.12, z], [x, y - 0.12, z], P(k, y - 0.12, -0.05), P(k + 1, y - 0.12, -0.05), C.dirty, UP); }
+      if (!flatWater) for (let k = 0; k < 10; k++) { const a = k / 10 * 6.283, q = r - 0.2; member("steel", [x + q * Math.cos(a), -3.95, z + q * Math.sin(a)], [x + q * Math.cos(a), foot + 0.1, z + q * Math.sin(a)], 0.28, 0.28, C.rail); }
+    }
+    // the bridge's equipment under the deck, behind the park's fence: a dark cabin, a railed platform hung from the beams, and a steep ladder up to it
+    box("plain", 59.9, 63.6, top - 0.9, 3.7, 3.6, 11.4, C.shed, "b"); box("plain", 59.75, 63.75, 3.7, 3.84, 3.45, 11.55, C.rail); box("plain", 63.6, 63.64, 0.7, 2.9, 5.2, 6.2, C.rail);
+    const py = 3.0, z0 = -2.5, z1 = 2.2; box("steel", 59.3, 63.6, py - 0.14, py, z0, z1, C.brown); for (const h of [0.4, 0.75, 1.1]) for (const [a, b] of [[[59.3, z0], [63.6, z0]], [[63.6, z0], [63.6, z1]], [[59.3, z0], [59.3, z1]]]) member("steel", [a[0], py + h, a[1]], [b[0], py + h, b[1]], 0.06, 0.09, C.brown);
+    for (const [x, z] of [[59.3, z0], [63.6, z0], [63.6, z1], [59.3, z1], [61.4, z0]]) member("steel", [x, py - 0.1, z], [x, under(x) - 0.4, z], 0.1, 0.1, C.brown);
+    for (const x of [60.2, 61]) member("steel", [x, top - 0.05, 13.4], [x, 4.3, 14.7], 0.06, 0.2, C.rail); for (let k = 1; k < 11; k++) box("steel", 60.2, 61, top + k * 0.3 - 0.03, top + k * 0.3, 13.4 + k * 0.12 - 0.09, 13.4 + k * 0.12 + 0.09, C.rail);
+  }
   { // the house: a plain shaft out of the river, small windows, a flared ring of windows and a railed roof
     const x0 = 2.5, x1 = 8.6, z0 = -11.2, z1 = -3.95, yb = 10.2, yt = 12.9, f = 0.55, H = C.house;
     box("conc", x0, x1, -3.95, yb, z0, z1, H, "b"); box("conc", x0 - 0.5, x1 + 0.5, -3.96, -2.4, z0 - 0.5, z1, C.bent, "b");
@@ -396,7 +437,12 @@ export function buildBridge18thStreet({ THREE, origin = BRIDGE_18TH_STREET_CENTR
 
   // ---------- the portal frame, masts and street lights ----------
   { const x = 65.5, y = Y(x), z0 = NC(x) - 0.55, z1 = SC(x) + 0.55, t = 13.9; for (const z of [z0, z1]) member("steel", [x, y + 0.1, z], [x, t - 0.05, z], 0.55, 0.7, C.brown);
-    box("steel", x - 0.36, x + 0.36, t - 1.95, t, z0 - 0.4, z1 + 0.4, C.trussTop); for (const o of [-1, 1]) box("conc", o < 0 ? x - 0.4 : x + 0.34, o < 0 ? x - 0.34 : x + 0.4, t - 1.75, t - 0.25, z0 + 0.7, z1 - 0.7, C.conc);
+    box("steel", x - 0.36, x + 0.36, t - 1.95, t, z0 - 0.4, z1 + 0.4, C.trussTop); for (const y of [t - 1.99, t - 0.04]) box("steel", x - 0.46, x + 0.46, y, y + 0.09, z0 - 0.45, z1 + 0.45, C.brown);   // a plain plate girder with flanges
+    for (const o of [-0.36, 0.36]) { for (const h of [0.5, 1.0]) member("plain", [x + o, t + h, z0 - 0.35], [x + o, t + h, z1 + 0.35], 0.055, 0.055, C.rail); for (let k = 0; k <= 7; k++) put("post", x + o, t, z0 - 0.35 + (z1 - z0 + 0.7) * k / 7, 0.95, 1.03, 0.95); }   // the railed walk on top
+    for (const o of [-0.25, 0.25]) member("steel", [x, t - 1.95, (z0 + z1) / 2 + o], [x, t - 2.4, (z0 + z1) / 2 + o], 0.08, 0.08, C.rail);
+    // on the nearer mast on each side: twin street lights, the raised crossing gate, a signal and its cabinet
+    for (const s of [-1, 1]) { const q = x + 5, z = (s < 0 ? z0 : z1) + s * 0.35, b = walk(q), g = z - s * 0.3; for (const d of [-1, 1]) { member("plain", [q, b + 8.5, z], [q, b + 8.95, z + d * 1.7], 0.08, 0.08, C.pole); box("plain", q - 0.15, q + 0.15, b + 8.88, b + 9.0, z + d * 1.7 - 0.32, z + d * 1.7 + 0.32, C.rail); }
+      for (let k = 0; k < 8; k++) box("plain", q - 0.3, q - 0.22, b + 1.3 + k * 0.8, b + 2.1 + k * 0.8, g - 0.07, g + 0.07, k % 2 ? C.white : C.red); box("plain", q - 0.42, q - 0.06, b, b + 1.45, z - 0.25, z + 0.25, C.cabinet); box("plain", q + 0.1, q + 0.42, b + 3.0, b + 4.0, z - 0.17, z + 0.17, C.signal); }
     for (const z of [z0, z1]) for (const q of [x + 5, x + 6.2]) { member("plain", [q, walk(q), z + (z < 5 ? -0.35 : 0.35)], [q, walk(q) + 8.6, z + (z < 5 ? -0.35 : 0.35)], 0.13, 0.13, C.pole); box("plain", q - 0.2, q + 0.2, walk(q) + 7.4, walk(q) + 8.3, z + (z < 5 ? -0.6 : 0.1), z + (z < 5 ? -0.1 : 0.6), C.pole); } }
   const lamp = (x, side, twin) => {
     const z = side < 0 ? (twin ? TR_N - 0.55 : NC(x) - 0.35) : (twin ? TR_S + 0.55 : SC(x) + 0.35), y = walk(x), h = twin ? 7.6 : 8.7, c = twin ? C.rail : C.pole;

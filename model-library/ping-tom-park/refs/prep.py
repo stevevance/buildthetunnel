@@ -34,10 +34,10 @@ def spline(p,n=6):   # Catmull-Rom through the mapped points
             o.append(tuple(.5*((2*P[1])+(-P[0]+P[2])*t+(2*P[0]-5*P[1]+4*P[2]-P[3])*t*t+(-P[0]+3*P[1]-3*P[2]+P[3])*t**3)))
     return o+[tuple(p[-1])]
 def spl(p,n=6): return Polygon(spline(list(p)+[p[0]],n)).buffer(0)
-# 18th St: the map draws the street on the ground, viaduct included, so the park opens for it. The edges are straight and follow OSM's viaduct (way
-# 1279170864, z 8.0-9.9 on the north, 30.4-28.8 on the south), about 2.5 m clear of it, and leave latitudes 41.85761-41.85785 empty.
+# 18th St: the park runs on under the viaduct. The strip below it (OSM way 1279170864, z 8.0-9.9 on the north, 30.4-28.8 on the south, and about 2.5 m
+# more on each side) is kept as its own triangles, so the builder's under18th: false can still leave latitudes 41.85761-41.85785 empty.
 cut18=Polygon([(-90,5.5),(60,5.5),(60,32.05),(-90,33.75)])
-west=west.difference(cut18)
+under=west.intersection(cut18)
 # east part: 2 m clear of the centre lines of 18th St's north sidewalk and Wentworth's west one (OSM 1069465571, 1075206496)
 east=big(east.intersection(Polygon([(0,-300),(178.7,-300),(178.7,4.4),(96.4,7.1),(40,7.6)])))
 both=west.union(east)
@@ -51,7 +51,7 @@ for e in O:
     z=g.centroid.y;s=t.get('surface');k='grav' if s=='fine_gravel' else 'conc';w=1.7
     if k=='grav': w=1.15
     elif s=='concrete' and t.get('foot')=='designated' and z<0: k,w='asph',1.75
-    elif e['id'] in(196124030,): w=.95
+    elif e['id'] in(196124030,1326118009): w=.95
     elif z>270 or 60<z<112 : w=1.4
     if e['tags'].get('highway')=='steps': w=1.4
     paths[k].append(g.buffer(w,quad_segs=5))
@@ -89,8 +89,20 @@ K('meadow',spl([(140,-196),(150,-190),(160,-178),(168,-150),(174,-150),(174,-178
 K('bed',fr(FA,FU,[(3,22.3),(17,22.3),(17,36),(3,36)]))
 rip=west.intersection(LineString([(5.8,-243.6),(10.1,-233.4),(15.2,-217.8),(16.2,-212.3),(14.9,-205.8),(11.1,-189),(10.5,-181.8),(13.6,-171.8),(14.2,-164.1),(14.1,-154.4),(12.2,-146.4),(13.9,-119.1)]).buffer(6.5)).difference(rsteps.buffer(1))
 K('riprap',smooth(rip,.8))
-K('conc',west.intersection(Polygon([(-53.5,6),(-45,-10.5),(-38,-5),(-27,-4.5),(-14,-2.5),(5,-2),(8,6)])))
+K('lawn',poly(1427389219).union(poly(1427389220)).intersection(box(-60,-12,20,9.6)).intersection(west))   # the lawns between the boathouse walk and the viaduct
+# under the 18th St viaduct, from the user's photos (private/) and OSM's grass and path outlines: worn ground, a wide path past the solid pier, a round
+# plaza in a concrete ring, the blue-gray river plaza and its band of rough stone, and the fenced strip by the river pier
+wave=lambda p:spline(p,5)
+K('worn',west.intersection(Polygon(wave([(-60,9),(-30,10),(-20,9.2),(-10,10.2),(0,9.5),(10,10.6),(20,9.4),(30,10.4),(45,9.8)])+wave([(45,29),(30,30.2),(18,29),(8,30.6),(-5,31),(-20,30.2),(-30,31),(-60,30.4)]))))
+K('lawn',poly(1427389220).intersection(west))
+K('conc',LineString([(-9.4,9.6),(-15.4,30.2)]).buffer(1.9).intersection(west))
 for k in('grav','asph','conc'): K(k,unary_union(paths[k]))
+K('asph',spl([(2,-2),(-1,4),(-4.5,8),(-7.6,12),(-9.2,17),(-10.9,22),(-13,27),(-16.5,31),(-21,33),(-12,34.6),(-4,34.4),(1.5,36.5),(5.2,41.5),(8.2,43.6),(6.6,38),(4.6,33),(4.1,28),(5.4,20),(7.4,12),(9.2,5),(10.6,-1.5),(6,-4)],5).intersection(west))
+K('blue',C(-33,23.9,7.1,14))
+K('conc',C(-33,23.9,8.5,14).difference(C(-33,23.9,7.05,14)))
+K('blue',west.intersection(Polygon([(-60,6),(-45,-10.5)]+wave([(-41.5,-8.2),(-38.9,-3),(-38.9,3),(-40.2,8.8),(-41.4,16),(-42.2,21),(-42.2,26.6)])+[(-60,26.6)])).difference(C(-33,23.9,8.5,14)))
+K('flag',west.intersection(Polygon(wave([(-60,26.7),(-50,26.3),(-46,26.8),(-41.6,26.4)])+wave([(-39.6,30.3),(-44,30.1),(-49,30.6),(-60,30.5)]))).difference(C(-33,23.9,8.5,14)))
+K('worn',west.intersection(Polygon([(-60,9.5),(-50.8,9.5),(-50.8,23.2),(-54.3,29.8),(-60,30)])))
 # plazas traced from the aerial
 K('conc',Polygon([(-21.8,92),(-11.6,96.4),(-9.6,103.8),(-4.5,101),(3,103),(0,112.5),(-4.5,118.5),(-9,121.5),(-14,119),(-20.3,118.6),(-31.5,113.8)]).buffer(.8).buffer(-.8).intersection(west))
 for i in(1326118002,1326118003): K('bed',poly(i))
@@ -133,6 +145,7 @@ def rings(g):
         if q.geom_type!='Polygon' or q.area<.05: continue
         yield q.exterior
         for h in q.interiors: yield h
+lines.append(LineString(big(under).exterior.coords))
 for g in reg.values(): lines+=[LineString(r.coords) for r in rings(g)]
 # a sliver left by the snapping can send the refinement running away: try the next snap size
 for snap in(.1,.12,.15,.2,.08):
@@ -153,7 +166,7 @@ for snap in(.1,.12,.15,.2,.08):
 else: sys.exit('no snap size works')
 from shapely.prepared import prep
 from shapely import STRtree
-names=['lawn','meadow','bed','conc','asph','grav','paver','rubberg','rubberb','infield','riprap']
+names=['lawn','meadow','bed','conc','asph','grav','paver','rubberg','rubberb','infield','riprap','blue','flag','worn']
 parts=[(k,q) for k,g in reg.items() for q in (g.geoms if hasattr(g,'geoms') else [g]) if q.geom_type=='Polygon' and q.area>.05]
 tree=STRtree([q for _,q in parts]);out={k:[] for k in names}
 for t in T:
@@ -190,7 +203,8 @@ tE=fr(PA,PU,[(-12.5,-6.5),(12.5,-6.5),(12.5,-10),(-12.5,-10)])
 Hw=pull(Hw,tE,1.6,5);Hw=pull(Hw,fr(PA,PU,[(-14,6.2),(14,6.2),(14,13),(-14,13)]),.8,2.5)
 Hw=pull(Hw,bh.union(bcan),1.15,5);Hw=pull(Hw,rsteps,1.35,3);Hw=pull(Hw,C(*play,17),1.05,6);He=pull(He,fh,.2,7);He=pull(He,C(91,-22,19),.12,5)
 ripL=river.intersection(box(-20,-260,40,-121));Hr=.05+(Hw-.05)*st(shapely.distance(ripL,P)/9+.02);Hw=np.where(ZZ<-112,np.minimum(Hr,Hw),Hw)
-Hw=.07+(Hw-.07)*st(shapely.distance(cut18,P)/6)   # after the pulls: down to the street on both sides
+# under the viaduct the ground is lower than beside it, as the deck there is drawn from a datum about 1.1 m above the park's; the river's edge keeps its height
+wu=1-st(shapely.distance(cut18.buffer(-4),P)/9);Tu=.36+.36*(1-st((shapely.distance(rl,P)-1)/9));Hw=Hw*(1-wu)+np.minimum(Hw,Tu)*wu
 isw=shapely.contains(west.buffer(3),P);H=np.where(isw,Hw,He);H=np.where(shapely.contains(east.buffer(1),P),He,Hw)
 def hh(x,z):
     u=(x-GX0)/G;v=(z-GZ0)/G;i=min(max(int(v),0),nz-2);j=min(max(int(u),0),nx-2);a,b=u-j,v-i;return float((H[i,j]*(1-a)+H[i,j+1]*a)*(1-b)+(H[i+1,j]*(1-a)+H[i+1,j+1]*a)*b)
@@ -213,6 +227,18 @@ for a_,b_ in op:
     m=(pos[a_].astype(float)+pos[b_])/2;q=Point(m[0]/75,m[2]/75)
     if nb.contains(q): continue
     (rw if rl.distance(q)<.9 and not ripl.contains(q) else ed).append((a_,b_))
+# what belongs to the strip under the viaduct: its triangles go last in each list, and its edges apart
+inU=lambda i:under.buffer(.2).contains(Point(pos[i][0]/75,pos[i][2]/75));Uv=np.array([inU(i) for i in range(len(pos))]);mid=lambda t:Point(pos[list(t)][:,0].mean()/75,pos[list(t)][:,2].mean()/75)
+isU=lambda t:all(Uv[i] for i in t) and under.buffer(.03).contains(mid(t))
+n18={};cutE=[]
+for k,v in idx.items():
+    m=np.array([isU(t) for t in v]);idx[k]=np.concatenate([v[~m],v[m]]);n18[k]=int(m.sum()*3)
+    for t in v[~m]:
+        for a_,b_ in((t[0],t[1]),(t[1],t[2]),(t[2],t[0])):
+            if Uv[a_] and Uv[b_] and len(cnt[(min(a_,b_),max(a_,b_))])==2 and under.exterior.distance(mid((a_,b_)))<.2: cutE.append((int(a_),int(b_)))
+split=lambda L_:([e for e in L_ if not isE(e)],[e for e in L_ if isE(e)])
+isE=lambda e:Uv[e[0]] and Uv[e[1]] and 5.5<mid(e).y<33.8
+(ed,ed18),(rw,rw18)=split(ed),split(rw)
 # trees
 N=(Sf-D);img=np.array(Image.open('/tmp/ptp/big.png').convert('RGB'))
 nx_=samp(Sf,XX,ZZ)-samp(D,XX,ZZ);nx_=np.nan_to_num(nx_)
@@ -285,7 +311,7 @@ for d in wd:
     walk.append([round(p.x,2),round(max(1.25,hh(p.x,p.y)+.12),2),round(p.y,2)])
 bo=[]
 def B_(x,z,r): 
-    if both.contains(Point(x,z)) and cut18.distance(Point(x,z))>1.5: bo.append([round(x,1),round(hh(x,z),2),round(z,1),round(r,2)])
+    if both.contains(Point(x,z)): bo.append([round(x,1),round(hh(x,z),2),round(z,1),round(r,2)])
 def along(p,off,gap,r):
     g=LineString(spline(p)).parallel_offset(abs(off),'left' if off>0 else 'right') if off else LineString(spline(p))
     for i in range(int(g.length/gap)): q=g.interpolate((i+.5)*gap);B_(q.x+rng.uniform(-.2,.2),q.y+rng.uniform(-.2,.2),r*rng.uniform(.7,1.25))
@@ -294,7 +320,9 @@ for q in([(-20,-47),(-25,-48),(-26,-32),(-28,-27),(-40,-31)],[(-27,-28),(-24,-21
 for s_ in stairN:
     for o_ in(2.7,-2.7): along(list(s_.coords),o_,2.1,.75)
 along([(103,-234),(105.5,-229),(104,-223)],0,1.4,.7);along([(95,-232),(91,-231),(88,-227)],0,1.3,.7);along([(1,-88),(3,-84.6),(7,-83.5),(11,-84.6),(13.4,-88)],0,1.5,.6)
-for x,z,r in[(-84,175,1.3),(-85.5,173.5,.9),(-89,196,1),(-160,222,1.2),(-119,176,1),(-61,166,.8),(-70,186,.9),(-150,232,1),(-39.5,81,1.1),(-38,90,1),(-37.5,97,1.3),(-39,99,1),(-47,107,1.1),(-31,75,.9),(-48,39,1),(-47,54,.9),(-53,61,1.1),(-172,226,1),(-155,270,1.1),(-172,268,1),(-168,287,1.3),(-163,303,1.1),(162,-108,.9),(165,-99,1),(158,-92,.9),(168,-140,.9),(150,-205,1),(156,-160,.8),(20,-103,.8),(23,-101,.7),(12,-36,.7),(-3,-3,.8)]: B_(x,z,r)
+for x,z,r in[(-84,175,1.3),(-85.5,173.5,.9),(-89,196,1),(-160,222,1.2),(-119,176,1),(-61,166,.8),(-70,186,.9),(-150,232,1),(-39.5,81,1.1),(-38,90,1),(-37.5,97,1.3),(-39,99,1),(-47,107,1.1),(-31,75,.9),(-48,39,1),(-47,54,.9),(-53,61,1.1),(-172,226,1),(-155,270,1.1),(-172,268,1),(-168,287,1.3),(-163,303,1.1),(162,-108,.9),(165,-99,1),(158,-92,.9),(168,-140,.9),(150,-205,1),(156,-160,.8),(20,-103,.8),(23,-101,.7),(12,-36,.7),(-3,-3,.8),
+ (-36.4,-4.4,.75),(-34.9,-5,.7),(-33.6,-5.3,.7),(-36.1,-.6,.7),(-34.6,-1.2,.7),(-32.9,-1.7,.75),(-29.3,-1,.65),(-43.5,.4,.5),(-45.6,-5.6,.45),(-46.3,3.4,.75),(-43.6,2.4,.7),(-52,7.6,.7),(-51,6.7,.65),(-49.6,25.7,1),(-48.7,25.3,.85),
+ (-47.3,29.3,1),(-48.7,29.5,.8),(-49.7,29.1,.95),(-46.1,32.6,.85),(-43.4,33,.8),(-16.7,20.2,.7),(-17.3,21.7,.75),(-13.9,27.6,.65),(-12.9,26.2,.75),(3.4,36.4,.8)]: B_(x,z,r)
 bn=[]
 for e in O:
     if e['type']=='node' and e.get('tags',{}).get('amenity')=='bench':
@@ -303,12 +331,12 @@ for e in O:
         if west.contains(p) and cut18.distance(p)>2: q=hard.exterior.interpolate(hard.exterior.project(p)) if hard.geom_type=='Polygon' else shapely.ops.nearest_points(hard.boundary,p)[0];bn.append([round(x,1),round(hh(x,z),2),round(z,1),round(math.atan2(q.x-x,q.y-z),2)])
 ring=lambda g:[round(c,2) for p in g.simplify(.05).exterior.coords[:-1] for c in p]
 b64=lambda a:base64.b64encode(a.tobytes()).decode()
-data=dict(pos=b64(pos),idx={k:b64(v) for k,v in idx.items()},river=b64(np.array(rw,dtype='<u2')),edge=b64(np.array(ed,dtype='<u2')),
+data=dict(pos=b64(pos),idx={k:b64(v) for k,v in idx.items()},river=b64(np.array(rw,dtype='<u2')),edge=b64(np.array(ed,dtype='<u2')),n18=n18,river18=b64(np.array(rw18,dtype='<u2')),edge18=b64(np.array(ed18,dtype='<u2')),cut18=b64(np.array(cutE,dtype='<u2')),
  trees=[[round(x,1),round(hh(x,z),2),round(z,1),round(h,1),round(r,1),k] for x,z,h,r,k in trees],shrubs=fmt(sh),grass=fmt(gr),rocks=fmt(ro),lamps=lamps,walk=walk,boulders=bo,benches=bn,
- site=[ring(q) for q in list(west.geoms)+[east]])
+ site=[ring(q) for q in [west,east]])
 import re as R_
 # spot heights the module needs
-q=dict(boat=hh(-8,-20),field=hh(120,-135),play=hh(*play),south=hh(*S0),over=hh(37,-198),oval=hh(100,-228),ring=hh(7,-90),col=hh(-17,107),dial=hh(-51,171),bust=hh(-59,104.6),rs=hh(18,-105),inf=hh(91,-22))
+q=dict(boat=hh(-8,-20),field=hh(120,-135),play=hh(*play),south=hh(*S0),over=hh(37,-198),oval=hh(100,-228),ring=hh(7,-90),col=hh(-17,107),dial=hh(-51,171),bust=hh(-59,104.6),rs=hh(18,-105),inf=hh(91,-22),pier=hh(-52,20))
 data['y']={k:round(v,2) for k,v in q.items()}
 data['stairs']=[[round(hh(a[0]+(b[0]-a[0])*(k+.6)/9,a[1]+(b[1]-a[1])*(k+.6)/9),2) for k in range(9)] for a,b in(((30.2,-217),(34.2,-202.6)),((38.4,-195.5),(43.6,-183)))]
 js=HERE.parent/'ping-tom-park.js'
@@ -318,3 +346,4 @@ if js.exists():
 else: (HERE/'data.txt').write_text(txt)
 print('verts',len(pos),'tris',{k:len(v) for k,v in idx.items()},sum(map(len,idx.values())),'river',len(rw),'edge',len(ed),'KB',len(txt)//1024,data['y'],'ymax',pos[:,1].max()/1000)
 print('bounds',both.bounds,'shrubs',len(sh),len(gr),len(ro),'lamps',len(lamps),'bo',len(bo),'bn',len(bn))
+print('18th St: tris',sum(n18.values())//3,n18,'river',len(rw18),'edge',len(ed18),'cut',len(cutE),'river edge x',[(round(pos[a][0]/75,1),round(pos[a][1]/1000,2),round(pos[a][2]/75,1)) for a,_ in rw18],'open edges',[tuple(round(float(c),1) for c in mid(e).coords[0]) for e in ed18])
