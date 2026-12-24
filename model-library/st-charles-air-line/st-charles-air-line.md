@@ -67,3 +67,9 @@ heights. A fresh, finer DSM grid was not fetched (the network call was refused i
 MODELING.md's allowed list was used; no Google Maps sources.
 
 Scripts here: v3-count.mjs (counts with instances), v3-stills.sh (how the v3 stills were composed), osm-extract.py, lidar-grid.py, lidar-strips.py, lidar-ridge.py, lidar-decks.py, lidar-png.py, export-glb.mjs/.html.
+
+### Option `atGrade` (2026-12-24, default off; the film leaves it off)
+- `buildStCharlesAirLine({ ..., atGrade: true })` replaces the long bridge over the Rock Island and Clark St with fill, a level crossing of the Rock Island and a 26 m girder span over Clark St alone. Use it with `rock-island-line` `raised: true` and `wells-wentworth-connector`, which draws the yard round it and the freight line beside it.
+- The two tracks become one west of the crossing, as the 2025 aerial's single diamond shows, and it takes the north span; east of Clark St the freight line comes in as the south track.
+- Top of rail 4.40 m at the Rock Island (was 4.15) and 4.70 over Clark St (was 4.45); LiDAR 4.3-4.4 and 4.6-4.7. Underside 4.00 m over y = 0. Assumed: girder depth, the 0.7 m from rail to underside, abutments.
+- 168,744 triangles, 22 materials. Stills `stills/at-grade-*.png`; GLB `st-charles-air-line-at-grade.glb`.

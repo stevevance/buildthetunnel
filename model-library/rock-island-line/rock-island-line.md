@@ -5,6 +5,9 @@
 - Fitted to the neighbours, not to the ground: nudged up to 2.5 m west at Roosevelt Rd (the viaduct model's pier is square to the road) and up to 3.9 m west near 14th St, and the third track ends 440 m early, both for the bridge model's Clark St ramp site. Trim that ramp rectangle's south-west corner and both can go back to OSM (`nudge`, `Z3A`, `Z3B`).
 - The real bed is at grade at Roosevelt Rd (180.3-180.8 m NAVD88), +3.9 m at Polk St and +2.8 m at 16th-18th St; the model is flat at y = 0.14.
 - Clearances: `model-library/rock-island-line/refs/clearances.txt`. Stills and GLBs: `node model-library/rock-island-line/refs/views.mjs <out-dir> --glb`.
+- **Option `raised` (2026-12-24, default off; the film leaves it off):** `buildRockIslandLine({ ..., raised: true })` puts the line on its real fill for a map whose streets are at y = 0 (179.05 m NAVD88). Ballast rises from 0.14 m at lat 41.8638 to 4.19 at the St. Charles Air Line and the freight line, and 4.40 from 41.8593 south. The ramp's first 110 m are lower than the real ground (1.4-1.7 m). Steepest grade about 1.7%.
+  - Slopes 1 up in 1.5; retaining walls on the east side by Clark St north of the junction and along the lots south of it (LiDAR); a wall across the south end. The girder bridge over 18th St opens 20 m (LiDAR) and clears y = 0 by 3.86 m; its girders and 0.75 m floor are assumed.
+  - `rockIslandTrack(origin, which, { raised: true })` follows it. 9,410 triangles, 7 materials. Stills `stills/raised-*.png`; GLB `rock-island-line-raised.glb`.
 
 # Rock Island line and Metra train: sources
 

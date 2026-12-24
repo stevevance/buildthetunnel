@@ -89,11 +89,24 @@ const conv = (origin) => {
   const ko = kx(origin[1]);
   return ([x, z]) => [(FILM_ORIGIN[0] + x / KXF - origin[0]) * ko, (origin[1] - (FILM_ORIGIN[1] - z / KZ)) * KZ];
 };
+/*
+ * The option `raised` (for a map whose streets are at y = 0): the line on its real fill south of about 15th St. BED_AT is the top of the
+ * ballast at [film z, y], from the 2022 LiDAR less 179.05 m NAVD88 (the st-charles-air-line model's datum); its first 110 m, where the real
+ * ground is already 1.4-1.7 m over that datum, are a ramp down to the level part instead. 4.19 across the St. Charles Air Line and
+ * the freight line (film z 337-442), so that all three have the top of rail at 4.40 where they cross.
+ */
+const BED_AT = [[22, BED_Y], [47, 0.32], [87, 0.95], [127, 1.6], [167, 2.2], [207, 2.8], [247, 3.3], [287, 3.72], [337, 4.19], [452, 4.19], [517, 4.4], [2000, 4.4]];
+const bedAt = (z) => { let i = 1; while (i < BED_AT.length - 1 && BED_AT[i][0] < z) i++; const [a, b] = [BED_AT[i - 1], BED_AT[i]]; return a[1] + (b[1] - a[1]) * clamp01((z - a[0]) / (b[0] - a[0])); };
+// how far the raised line is above the level one: the profile, averaged over 40 m so that no grade changes sharply (still flat over the crossings)
+const rise = (z) => { let s = 0; for (let k = -4; k <= 4; k++) s += bedAt(z + k * (z > 337 && z < 452 ? Math.min(5, (z - 337) / 4, (452 - z) / 4) : 5)); return Math.max(0, s / 9 - BED_Y); };
+const LOT_WALL_Z = 449, LOT_WALL_X = -883.2;                // the retaining wall along the lots between 16th and 18th St (LiDAR): where it starts, and its line
+const BRIDGE_18TH = [679, 699];                             // film z of the abutments' faces at 18th St (LiDAR)
 // The centreline of a main track, north to south, every 5 m at top of rail: "southbound" (the west track, outbound
 // trains), "northbound" (the second track, 4.1 m east) or "east" (the third track, Polk St to south of Roosevelt Rd)
-export function rockIslandTrack(origin = FILM_ORIGIN, which = "southbound") {
+// raised: true follows the track of buildRockIslandLine({ raised: true })
+export function rockIslandTrack(origin = FILM_ORIGIN, which = "southbound", { raised = false } = {}) {
   const t = TRACKS()[which] || TRACKS().southbound, c = conv(origin);
-  return (which === "southbound" ? t : resample(t, STEP)).map((q) => { const [x, z] = c(q); return [x, ROCK_ISLAND_RAIL_Y, z]; });
+  return (which === "southbound" ? t : resample(t, STEP)).map((q) => { const [x, z] = c(q); return [x, ROCK_ISLAND_RAIL_Y + (raised ? rise(q[1]) : 0), z]; });
 }
 const bedEdges = () => {
   const L = line(), ids = L.p.map((_, i) => i).filter((i) => i % 2 === 0 || i === L.p.length - 1);
@@ -106,8 +119,12 @@ export function rockIslandLineSite(origin = FILM_ORIGIN) {
   const { west, east } = bedEdges(), c = conv(origin), r = [...west, ...east.reverse()].flatMap((q) => c(q));
   return [[...r, r[0], r[1]]];
 }
-// What it replaces on a basemap: no buildings, only the bed itself (the same ring as the site)
-export function rockIslandLineFootprints(origin = ROCK_ISLAND_LINE_CENTRE) { return rockIslandLineSite(origin); }
+// What it replaces on a basemap: the bed itself (the same ring as the site), and a small OSM building (way 1481589954) just south of 18th St,
+// which reaches under the tracks and would stand up through the raised line's fill
+const BY_18TH = [[-87.630812, 41.857588], [-87.630811, 41.857562], [-87.630656, 41.857568], [-87.630658, 41.857594], [-87.630812, 41.857588]];
+export function rockIslandLineFootprints(origin = ROCK_ISLAND_LINE_CENTRE) {
+  return [...rockIslandLineSite(origin), BY_18TH.flatMap(([lon, lat]) => [+((lon - origin[0]) * kx(origin[1])).toFixed(2), +((origin[1] - lat) * KZ).toFixed(2)])];
+}
 export const ROCK_ISLAND_LINE_BBOX = (() => {                 // [W, S, E, N]
   const { west, east } = bedEdges(), xs = [...west, ...east].map((q) => q[0]), zs = [...west, ...east].map((q) => q[1]);
   return [FILM_ORIGIN[0] + Math.min(...xs) / KXF, FILM_ORIGIN[1] - Math.max(...zs) / KZ, FILM_ORIGIN[0] + Math.max(...xs) / KXF, FILM_ORIGIN[1] - Math.min(...zs) / KZ].map((v) => +v.toFixed(6));
@@ -146,16 +163,16 @@ const texture = (THREE, cv) => { const t = new THREE.CanvasTexture(cv); t.colorS
 const seeded = (s) => () => { s = (s * 1664525 + 1013904223) >>> 0; return s / 4294967296; };
 
 // ---------- the line ----------
-export function buildRockIslandLine({ THREE, origin = FILM_ORIGIN } = {}) {
+export function buildRockIslandLine({ THREE, origin = FILM_ORIGIN, raised = false } = {}) {
   const group = new THREE.Group(); group.name = "rock-island-line";
   const L = line(), c = conv(origin), T = TRACKS(), { west, east } = bedEdges();
-  const at = (q, y) => { const [x, z] = c(q); return [x, y, z]; };
+  const at = (q, y) => { const [x, z] = c(q); return [x, raised ? y + rise(q[1]) : y, z]; };
   const lifted = (n) => ({ polygonOffset: true, polygonOffsetFactor: -n, polygonOffsetUnits: -n });
   // the ballast bed: one slab under all the tracks, its sides and its square ends
   const bed = mk(), top = (e) => e.map((q) => at(q, BED_Y)), foot = (e) => e.map((q) => at(q, -0.05));
   strip(bed, top(west), top(east)); strip(bed, foot(west), top(west)); strip(bed, top(east), foot(east));
   for (const i of [0, west.length - 1]) quad(bed, at(west[i], BED_Y), at(east[i], BED_Y), at(east[i], -0.05), at(west[i], -0.05));
-  group.add(toMesh(THREE, bed, new THREE.MeshStandardMaterial({ color: 0xb0aaa0, roughness: 1, side: THREE.DoubleSide, ...lifted(2) }), "ballast"));
+  group.add(toMesh(THREE, bed, new THREE.MeshStandardMaterial({ color: 0xb0aaa0, roughness: 1, side: THREE.DoubleSide, ...(raised ? {} : lifted(2)) }), "ballast"));
   // each track: a strip painted with its ties, and two rails
   const [cv, g] = canvas(64, 64), rnd = seeded(7);             // 3 m across, 2 m (four ties) along
   g.fillStyle = "#b0aaa0"; g.fillRect(0, 0, 64, 64);
@@ -163,20 +180,60 @@ export function buildRockIslandLine({ THREE, origin = FILM_ORIGIN } = {}) {
   for (let k = 0; k < 4; k++) { g.fillStyle = k % 2 ? "#7a7067" : "#857d72"; g.fillRect(4, k * 16 + 4, 56, 7); }
   const tieTex = texture(THREE, cv); tieTex.wrapT = THREE.RepeatWrapping;
   const ties = mk(), rails = mk();
-  const lay = (pts, y) => {
+  const lay = (pts, tie) => {
+    const y = raised ? tie - 0.025 : tie;                          // the rails' foot: the top of rail is the same either way
     const ids = pts.map((_, i) => i).filter((i) => i % 2 === 0 || i === pts.length - 1), n = (i) => L.n[Math.min(i, L.n.length - 1)];
     const edge = (d, yy) => ids.map((i) => at([pts[i][0] + n(i)[0] * d, pts[i][1] + n(i)[1] * d], yy));
     let s = 0; const vs = ids.map((i, k) => { if (k) s += Math.hypot(pts[i][0] - pts[ids[k - 1]][0], pts[i][1] - pts[ids[k - 1]][1]); return s / 2; });
-    strip(ties, edge(-1.5, y), edge(1.5, y), vs);
+    strip(ties, edge(-1.5, tie), edge(1.5, tie), vs);
     for (const o of [-GAUGE / 2 - 0.037, GAUGE / 2 + 0.037]) {
       strip(rails, edge(o - 0.037, y + 0.19), edge(o + 0.037, y + 0.19)); strip(rails, edge(o - 0.05, y), edge(o - 0.037, y + 0.19)); strip(rails, edge(o + 0.037, y + 0.19), edge(o + 0.05, y));
     }
   };
-  lay(T.southbound, TIE_Y); lay(T.northbound, TIE_Y); lay(T.east, TIE_Y - 0.008);
-  group.add(toMesh(THREE, ties, new THREE.MeshStandardMaterial({ map: tieTex, roughness: 1, side: THREE.DoubleSide, ...lifted(4) }), "ties"));
+  // raised: the ties stand 4.5 cm over the ballast, instead of being pulled toward the camera, which hid the other railroads' rails where they cross
+  const ty = raised ? BED_Y + 0.045 : TIE_Y;
+  lay(T.southbound, ty); lay(T.northbound, ty); lay(T.east, ty - 0.008);
+  group.add(toMesh(THREE, ties, new THREE.MeshStandardMaterial({ map: tieTex, roughness: 1, side: THREE.DoubleSide, ...(raised ? {} : lifted(4)) }), "ties"));
   group.add(toMesh(THREE, rails, new THREE.MeshStandardMaterial({ color: 0x98948f, roughness: 0.6, metalness: 0.2, side: THREE.DoubleSide }), "rails"));
+  if (raised) embankment(THREE, group, L, c);
   group.traverse((o) => { if (o.isMesh) o.receiveShadow = true; });
   return group;
+}
+
+/*
+ * The raised line's fill: ballast shoulders, grassed slopes (1 up in 1.5), retaining walls along Clark St north of the junction and along the
+ * lots south of it, and the girder bridge over 18th St. d is metres east of the west track; h is above the map's ground.
+ */
+function embankment(THREE, group, L, c) {
+  const soil = mk(), grass = mk(), wall = mk(), steel = mk(), E = SPACING + SHOULDER, W = -SHOULDER, bed = (z) => rise(z) + BED_Y, berm = (z) => bed(z) - 0.45;
+  const P = (z, d, h) => { let i = 0; while (i < L.p.length - 2 && L.p[i + 1][1] < z) i++; const a = L.p[i], b = L.p[i + 1], f = (z - a[1]) / (b[1] - a[1]), n = L.n[i], m = L.n[i + 1]; const [x, zz] = c([a[0] + (b[0] - a[0]) * f + d * (n[0] + (m[0] - n[0]) * f), z + d * (n[1] + (m[1] - n[1]) * f)]); return [x, h, zz]; };
+  const Z = [L.p[0][1], L.p[L.p.length - 1][1]], start = 22, end = Z[1];
+  const wd = (z) => { let i = 0; while (i < L.p.length - 1 && L.p[i][1] < z) i++; return LOT_WALL_X - L.p[i][0]; };   // the lots' wall is straight, so its distance from the track varies
+  /* One stretch of fill from z0 to z1. east: null for a slope, or how far out its wall stands; caps: a wall across the end */
+  const run = (z0, z1, east, caps) => {
+    const n = Math.max(1, Math.ceil((z1 - z0) / 5)), zs = Array.from({ length: n + 1 }, (_, i) => z0 + (z1 - z0) * i / n), row = (f) => zs.map(f), out = (z) => Math.max(0, berm(z)) * 1.5, top = (z) => Math.max(0.02, berm(z)), eb = (z) => (east ? east(z) : E + 1.7);
+    strip(soil, row((z) => P(z, W - 0.7, top(z))), row((z) => P(z, W, bed(z)))); strip(soil, row((z) => P(z, E, bed(z))), row((z) => P(z, E + 0.7, top(z))));
+    strip(soil, row((z) => P(z, W - 1.7, top(z))), row((z) => P(z, W - 0.7, top(z)))); strip(soil, row((z) => P(z, E + 0.7, top(z))), row((z) => P(z, eb(z), top(z))));
+    strip(grass, row((z) => P(z, W - 1.7 - out(z), 0)), row((z) => P(z, W - 1.7, top(z))));
+    if (east) {
+      const cap = (z) => top(z) + 0.18; strip(wall, row((z) => P(z, eb(z) + 0.3, cap(z))), row((z) => P(z, eb(z) + 0.3, 0))); strip(wall, row((z) => P(z, eb(z), cap(z))), row((z) => P(z, eb(z) + 0.3, cap(z)))); strip(wall, row((z) => P(z, eb(z), top(z) - 0.1)), row((z) => P(z, eb(z), cap(z))));
+      for (const z of [z0, z1]) quad(wall, P(z, eb(z), 0), P(z, eb(z) + 0.3, 0), P(z, eb(z) + 0.3, cap(z)), P(z, eb(z), cap(z)));
+    } else strip(grass, row((z) => P(z, eb(z), top(z))), row((z) => P(z, eb(z) + out(z), 0)));
+    // the ends: a wall across the fill, up to the ballast between the shoulders
+    zs.forEach((z, i) => { if ((i === 0 && caps[0]) || (i === n && caps[1])) { const o = wall.pos.length / 3; [[W - 1.7 - out(z), 0], [W - 1.7, top(z)], [W - 0.7, top(z)], [W, bed(z)], [E, bed(z)], [E + 0.7, top(z)], [eb(z), top(z)], [east ? eb(z) : eb(z) + out(z), 0]].forEach(([d, h]) => { wall.pos.push(...P(z, d, h)); wall.uv.push(0, 0); }); for (let k = 1; k < 7; k++) wall.idx.push(o, o + k, o + k + 1); } });
+  };
+  const near = () => E + 1.3, [a, b] = BRIDGE_18TH;
+  run(start, 262, near, [false, true]); run(262, LOT_WALL_Z, null, [false, false]); run(LOT_WALL_Z, a, wd, [true, true]); run(b, end, wd, [true, true]);
+  /* the bridge over 18th St: a plate girder each side and a shallow floor under the ballast, on the abutments that end the fill */
+  const beam = (d0, d1, h0, h1) => { const s = [a - 0.7, (a + b) / 2, b + 0.7], q = (d, h) => s.map((z) => P(z, d, bed(z) + h)); strip(steel, q(d0, h0), q(d0, h1)); strip(steel, q(d0, h1), q(d1, h1)); strip(steel, q(d1, h1), q(d1, h0)); strip(steel, q(d1, h0), q(d0, h0)); for (const z of [s[0], s[2]]) quad(steel, P(z, d0, bed(z) + h0), P(z, d1, bed(z) + h0), P(z, d1, bed(z) + h1), P(z, d0, bed(z) + h1)); };
+  beam(W - 1, E + 1, -0.54, -0.42);
+  strip(soil, [a, b].map((z) => P(z, W - 0.75, bed(z) - 0.415)), [a, b].map((z) => P(z, W, bed(z)))); strip(soil, [a, b].map((z) => P(z, E, bed(z))), [a, b].map((z) => P(z, E + 0.75, bed(z) - 0.415)));
+  for (const [d, s] of [[W - 1, -1], [E + 1, 1]]) {
+    beam(d - 0.18, d + 0.18, -0.54, 1.45); beam(d - 0.36, d + 0.36, 1.45, 1.56);
+    for (let z = a + 0.4; z < b; z += 1.7) { const o = d + s * 0.18, q = (zz, dd, h) => P(zz, dd, bed(zz) + h); quad(steel, q(z, o, -0.5), q(z, o + s * 0.16, -0.5), q(z, o + s * 0.16, 1.45), q(z, o, 1.45)); quad(steel, q(z + 0.12, o, -0.5), q(z + 0.12, o + s * 0.16, -0.5), q(z + 0.12, o + s * 0.16, 1.45), q(z + 0.12, o, 1.45)); quad(steel, q(z, o + s * 0.16, -0.5), q(z + 0.12, o + s * 0.16, -0.5), q(z + 0.12, o + s * 0.16, 1.45), q(z, o + s * 0.16, 1.45)); }
+  }
+  const std = (color, roughness = 1) => new THREE.MeshStandardMaterial({ color, roughness, side: THREE.DoubleSide });
+  for (const [m, mat, name] of [[soil, std(0xa69f92), "shoulders"], [grass, std(0x7a8050), "slopes"], [wall, std(0xb9b2a3, 0.95), "walls"], [steel, std(0x553a2c, 0.85), "girders"]]) group.add(toMesh(THREE, m, mat, name));
 }
 
 // ---------- the train ----------

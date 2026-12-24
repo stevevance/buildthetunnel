@@ -96,6 +96,16 @@ const AIR_PARTS = [["yard", -87.6442, -87.6366], ["fill", -87.6366, -87.63525], 
   ["span", -87.629, -87.62865], ["fill", -87.62865, -87.628], ["viaduct", -87.628, -87.6239], ["fill", -87.6239, -87.62265],
   ["span", -87.62265, -87.62222], ["fill", -87.62222, -87.61985]];
 const BOCT_PARTS = [["boct", -87.6392, -87.6356], ["bothrough", -87.6356, -87.635], ["leaf", -87.63486, -87.63422], ["fill", -87.6341, -87.6338]];
+/*
+ * The option `atGrade` (for a map where the rock-island-line model is raised onto its fill): between AT0 and AT1 the long bridge is replaced by
+ * what is there: fill, a level crossing of the Rock Island, and a short girder span over Clark St alone. The two tracks become one before the
+ * crossing (the 2025 aerial shows one line of track at the diamond and one on the north span): the south track carries on, along OSM's ways 56179954/5
+ * and the aerial's span, and becomes the north track east of Clark St, where the freight line (the wells-wentworth-connector model) comes in as
+ * the south one. Top of rail: 4.40 m over the map's ground across the Rock Island, 4.70 over Clark St (2022 LiDAR 4.3-4.4 and 4.6-4.7).
+ */
+const JUNCTION = [[-87.6323022, 41.8607165, 183.03], [-87.6318077, 41.8606328, 182.98], [-87.6315985, 41.8605977, 182.9], [-87.6313573, 41.8605581, 183.02], [-87.6311667, 41.8605275, 183.17], [-87.6310328, 41.8605049, 183.32], [-87.6309098, 41.8604833, 183.45], [-87.6308254, 41.8604689, 183.45], [-87.6307759, 41.8604608, 183.45], [-87.6306794, 41.8604464, 183.45], [-87.6306071, 41.8604356, 183.52], [-87.6305359, 41.8604284, 183.63], [-87.6304394, 41.8604284, 183.75], [-87.6303429, 41.8604392, 183.75], [-87.6301379, 41.8604689, 183.75], [-87.6300534, 41.8604851, 183.75], [-87.6297398, 41.8605662, 183.75], [-87.6294088, 41.8606402, 183.76]];
+const AT0 = JUNCTION[0][0], AT1 = JUNCTION[JUNCTION.length - 1][0], CLARK = [-87.6304454, -87.6301343];   // the abutments' faces (LiDAR and aerial)
+const SPAN_SOFFIT = 0.7;                                                    // rail to the underside of the floor: assumed, a shallow floor
 const KINDS = {
   yard: { every: 14, depth: 2.4, bent: "portal" },                       // Air Line over the yards
   viaduct: { every: 18, depth: 2.0, bent: "portal" },                    // State St to Michigan Ave
@@ -539,7 +549,47 @@ export const stCharlesAirLineFootprints = stCharlesAirLineSite;
 // [west, south, east, north]
 export const ST_CHARLES_AIR_LINE_BBOX = [-87.6445, 41.8589, -87.6197, 41.8615];
 
-export function buildStCharlesAirLine({ THREE, origin = FILM_ORIGIN, southUp = false, northUp = true }) {
+// a line smoothed twice at even points, its ends kept
+function eased(path) { let p = path; for (let k = 0; k < 10; k++) p = p.map((q, i) => (i === 0 || i === p.length - 1 ? q : { x: (p[i - 1].x + 2 * q.x + p[i + 1].x) / 4, z: (p[i - 1].z + 2 * q.z + p[i + 1].z) / 4, y: (p[i - 1].y + 2 * q.y + p[i + 1].y) / 4, lon: (p[i - 1].lon + 2 * q.lon + p[i + 1].lon) / 4 })); return p; }
+/* What atGrade draws between AT0 and AT1 (see JUNCTION) */
+function junction(B, L) {
+  const J = eased(dense(L, JUNCTION, 2)), M = (lon) => (lon + 87.6329) * 82920;     // M: metres east of -87.6329, for the widths below
+  const ease = (a, b, v) => { const t = Math.min(1, Math.max(0, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
+  const west = (p) => 4 * (1 - ease(58, 122, M(p.lon))), east = (p) => 4 * ease(258, 289, M(p.lon));   // how far off the north track still is; how much of the south track's side is filled
+  const across = (p) => 0.05 * ease(158, 168, M(p.lon)) * (1 - ease(188, 196, M(p.lon)));               // the ballast dips under the Rock Island's
+  const metra = (p) => M(p.lon) > 173.9 && M(p.lon) < 182.2;                                         // the diamonds: longer, closer timbers over its ballast, and guard rails
+  // fill, up to the abutments on Clark St
+  for (const [a, b] of [[AT0, CLARK[0]], [CLARK[1], AT1]]) {
+    const p = sub(J, a + 1e-9, b - 1e-9);
+    sweep(B.fill, p, (q) => { const h = q.y - 0.65, n = 3.5 + west(q), s = 3.5 + east(q) - 1.05 * ease(92, 118, M(q.lon)) * (1 - ease(203.6, 203.7, M(q.lon))); return [[-s - h * 0.9, 0], [-s, h], [n, h], [n + h * 0.9, 0]]; }, false, true);
+  }
+  // ballast, ties and rails: the through track, and the north track that joins it from the west
+  for (const [a, b, span] of [[AT0, CLARK[0], 0], [CLARK[0], CLARK[1], 1], [CLARK[1], AT1, 0]]) sweep(B.ballast, sub(J, a + 1e-9, b - 1e-9), (p) => { const t = p.y - 0.2 - across(p), n = 1.9 + west(p), k = span ? 0.3 : 0.5, d = span ? 0.21 : 0.45; return [[-1.9 - k, t - d], [-1.9, t], [n, t], [n + k, t - d]]; }, false);
+  const rails = (path, off, skip) => {
+    for (const r of [-0.7175, 0.7175]) {
+      const t = (p, w) => off(p) + r + w;
+      sweep(B.rail, path, (p) => [[t(p, -0.075), p.y - 0.17], [t(p, 0.075), p.y - 0.17], [t(p, 0.04), p.y - 0.01], [t(p, -0.04), p.y - 0.01]]);
+      sweep(B.railTop, path, (p) => [[t(p, -0.037), p.y - 0.004], [t(p, 0.037), p.y - 0.004]], false);
+    }
+    walk(path, 0.6, (p, [nx, nz]) => { if (skip(p)) return; const o = off(p), D = path === J && metra(p), w = D ? 1.75 : 1.3, half = D ? 0.17 : 0.12, ex = -nz * half, ez = nx * half, y = p.y - (D ? 0.125 : 0.155 + across(p) * 0.6), c = (s, k) => [p.x + nx * (o + s) + k * ex, y, p.z + nz * (o + s) + k * ez]; quad(B.tie, c(w, 1), c(-w, 1), c(-w, -1), c(w, -1)); });
+  };
+  rails(J, () => 0, () => false);
+  const D = J.filter((p) => M(p.lon) > 171.5 && M(p.lon) < 184.6);
+  for (const g of [-0.86, -0.575, 0.575, 0.86]) sweep(B.rail, D, (p) => [[g - 0.045, p.y - 0.14], [g + 0.045, p.y - 0.14], [g + 0.045, p.y - 0.015], [g - 0.045, p.y - 0.015]]);
+  rails(sub(J, AT0 + 1e-9, AT0 + (122 - 50) / 82920), west, (p) => west(p) < 1.35);
+  // the span over Clark St: a plate girder each side and a shallow floor, on concrete abutments with bearing ledges
+  const S = sub(J, CLARK[0] - 0.7 / 82920, CLARK[1] + 0.7 / 82920), hw = 3.2;
+  sweep(B.deck, S, (p) => [[-hw, p.y - SPAN_SOFFIT], [hw, p.y - SPAN_SOFFIT], [hw, p.y - 0.4], [-hw, p.y - 0.4]], true, true);
+  for (const s of [-hw, hw]) {
+    sweep(B.girder, S, (p) => [[s - 0.18, p.y - SPAN_SOFFIT], [s + 0.18, p.y - SPAN_SOFFIT], [s + 0.18, p.y + 1.25], [s - 0.18, p.y + 1.25]], true, true);
+    sweep(B.girder, S, (p) => [[s - 0.33, p.y + 1.25], [s + 0.33, p.y + 1.25], [s + 0.33, p.y + 1.36], [s - 0.33, p.y + 1.36]], true, true);
+  }
+  walk(S, 1.6, (p, nn) => { for (const k of [-1, 1]) { const s = k * (hw + 0.24); beam(B.girder, [p.x + nn[0] * s, p.y - SPAN_SOFFIT + 0.03, p.z + nn[1] * s], [p.x + nn[0] * s, p.y + 1.25, p.z + nn[1] * s], 0.14, 0.14); } }, 0.8);
+  const n = normals(S);
+  for (const [i, k] of [[0, 1], [S.length - 1, -1]]) { const p = S[i], u = [-n[i][1] * k, n[i][0] * k], c = (d, w, y) => [p.x + u[0] * d + n[i][0] * w, y, p.z + u[1] * d + n[i][1] * w]; beam(B.concrete, c(0.1, -hw - 0.35, (p.y - SPAN_SOFFIT) / 2), c(0.1, hw + 0.35, (p.y - SPAN_SOFFIT) / 2), 1.7, p.y - SPAN_SOFFIT - 0.01); }
+}
+
+export function buildStCharlesAirLine({ THREE, origin = FILM_ORIGIN, southUp = false, northUp = true, atGrade = false }) {
   const L = local(origin), g = new THREE.Group(); g.name = "st-charles-air-line";
   const std = (color, r = 0.85, m = 0) => new THREE.MeshStandardMaterial({ color, roughness: r, metalness: m, side: THREE.DoubleSide });
   // colours from the Commons photos (the 2012-2022 colour ones; HAER's are black and white)
@@ -574,7 +624,10 @@ export function buildStCharlesAirLine({ THREE, origin = FILM_ORIGIN, southUp = f
     im.frustumCulled = false; im.name = `${parent.name}-lacing`; parent.add(im);
   };
   const S = bucket(), Sb = [];
-  for (const [line, parts, hw, offs, ends] of [[AIR, AIR_PARTS, 5, [-2, 2], [-87.63525, -87.63497, -87.63411, -87.63395]],
+  // with atGrade, the pieces of the Air Line between AT0 and AT1 make way for junction()
+  const cutOut = (parts) => parts.flatMap(([k, a, b]) => (b <= AT0 || a >= AT1 ? [[k, a, b]] : [[k, a, Math.min(b, AT0)], [k, Math.max(a, AT1), b]].filter((q) => q[2] - q[1] > 1e-6)));
+  if (atGrade) junction(S, L);
+  for (const [line, parts, hw, offs, ends] of [[AIR, atGrade ? cutOut(AIR_PARTS) : AIR_PARTS, 5, [-2, 2], [-87.63525, -87.63497, -87.63411, -87.63395]],
     [BOCT, BOCT_PARTS, 3.4, [], [-87.635, -87.63486, -87.63422, -87.6341]]]) {
     const path = dense(L, line);
     const deckOrWeeds = (p, ballast) => (offs.length ? track(S, p, offs, ballast) : weeds(S, p, hw));
