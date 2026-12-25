@@ -24,3 +24,20 @@ heights, materials and street furniture; no picture is saved, traced or used in 
 | jason_g2 | 2018-07-04 | Eastbound, Jeffery to Paxton (partly blocked) |
 
 Also: Cook County aerial, 2025 (the trench and tunnel); Illinois State Geological Survey LiDAR, 2022 (heights).
+
+Building records (stories, year built, class, wall, roof), fetched December 2026: City of Chicago Building Footprints (data.cityofchicago.org,
+syp8-uezg); Cook County Assessor Parcel Universe and Improvement Characteristics, 2024 (datacatalog.cookcountyil.gov, nj4t-kc8j and x54s-btds).
+
+Cars (`refs/cars/`, small copies from Wikimedia Commons, used to draw the shapes by eye). Dimensions: the four models' Wikipedia articles.
+
+| File | Source | Author | License |
+|---|---|---|---|
+| patriot-rear.jpg | File:Jeep Patriot facelift Sanming 02 2022-08-19.jpg | JamesYoung8167 | CC BY-SA 4.0 |
+| patriot-front.jpg | File:2013 Jeep Patriot Sport, front left, 09-11-2022.jpg | MercurySable99 | CC BY-SA 4.0 |
+| cx5-rear.jpg | File:2017 Mazda CX-5 (KF) Maxx 2WD wagon (2018-11-02) 02.jpg | EurovisionNim | CC BY-SA 4.0 |
+| cx5-front.jpg | File:2017 Mazda CX-5 (KF) Maxx 2WD wagon (2018-11-02) 01.jpg | EurovisionNim | CC BY-SA 4.0 |
+| journey-side.jpg | File:2012 Dodge Journey -- NHTSA 3.jpg | U.S. National Highway Traffic Safety Administration | Public domain |
+| journey-front.jpg | File:2016 Dodge Journey Canada Value Package in Billet Metallic, Front Right, 05-21-2022.jpg | Elise240SX | CC BY-SA 4.0 |
+| journey-rear.jpg | File:2016 Dodge Journey Canada Value Package in Billet Metallic, Rear Right, 05-21-2022.jpg | Elise240SX | CC BY-SA 4.0 |
+| civic-front.jpg | File:Honda Civic Limousine 1.5 VTEC Turbo Executive CVT (X) – f 26122020.jpg | © M 93 | CC BY-SA 3.0 de |
+| civic-rear.jpg | File:Honda Civic Limousine 1.5 VTEC Turbo Executive CVT (X) – h 26122020.jpg | © M 93 | CC BY-SA 3.0 de |

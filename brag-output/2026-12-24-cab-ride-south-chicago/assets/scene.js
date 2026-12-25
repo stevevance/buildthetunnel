@@ -17,7 +17,9 @@ import { buildSteelworkersParkOreWalls } from "../model-library/steelworkers-par
 import { buildApostolicChurchOfGod } from "../model-library/apostolic-church-of-god/apostolic-church-of-god.js";
 import { buildThriveExchange } from "../model-library/thrive-exchange/thrive-exchange.js";
 import { buildSouthShoreCulturalCenter } from "../model-library/south-shore-cultural-center/south-shore-cultural-center.js";
-import { buildStretch, stretchTakes } from "./stretch.js";
+import { buildStretch, stretchTakes, settle, MODELED } from "./stretch.js";
+import { buildFacades } from "./facades.js";
+import { buildCars } from "./cars.js";
 
 const FPS = 30, SHUTTER = 0.5;
 const smooth = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 * x); };
@@ -57,6 +59,7 @@ export class Batch {
 }
 
 export function createRide(THREE, D, out, width, height, opts = {}) {
+  D.buildings.forEach(settle);
   const gl = document.createElement("canvas"); gl.width = width; gl.height = height;
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true, stencil: true });
   renderer.setPixelRatio(1); renderer.setSize(width, height, false);
@@ -331,15 +334,15 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   }
 
   /* ---- buildings: plain, but for the test stretch ---- */
-  const MODELED = new Set([183374137, 1382315509, 1447224121, 1447224120, 1447224089, 1285252658, 1285252660, 211320029]);      // drawn by the models: Apostolic Church of God, Thrive Exchange, South Shore Cultural Center
   const takes = (b) => MODELED.has(b.id) || opts.stretch !== false && stretchTakes(b);      
   const boxes = new Map(), key = (x, z) => Math.floor(x / 40) + "," + Math.floor(z / 40);
   {
-    const w = batch(), r = batch(), GREYS = [0xc9c6bf, 0xbfbcb6, 0xd2cfc8, 0xb5b3ae, 0xc4bfb4];
+    const others = [], w = batch(), r = batch(), GREYS = [0xc9c6bf, 0xbfbcb6, 0xd2cfc8, 0xb5b3ae, 0xc4bfb4];
     for (const b of D.buildings) {
       const q = pairs(b.p), x0 = Math.min(...q.map((p) => p[0])), x1 = Math.max(...q.map((p) => p[0])), z0 = Math.min(...q.map((p) => p[1])), z1 = Math.max(...q.map((p) => p[1]));
       for (let x = Math.floor(x0 / 40); x <= Math.floor(x1 / 40); x++) for (let z = Math.floor(z0 / 40); z <= Math.floor(z1 / 40); z++) { const k = x + "," + z; if (!boxes.has(k)) boxes.set(k, []); boxes.get(k).push([x0, z0, x1, z1]); }
       if (/Metra Station/.test(b.n || "") || (b.k === "roof" || b.k === "train_station") && b.d < 9 || b.y > 3 && b.d < 4 || in63((x0 + x1) / 2, (z0 + z1) / 2) && b.d < 30 || takes(b)) continue;
+      if (b.k !== "roof") { others.push(b); continue; }
       const deck = b.y > 3 ? b.y : 0, top = b.h + deck, foot = b.k === "roof" ? top - 0.35 : deck;   // one on a raised platform stands there; a canopy is only its roof, on posts
       if (b.k === "roof") { w.paint(0x565a5c); q.forEach((p, i) => { const c = [(x0 + x1) / 2, (z0 + z1) / 2]; if (i % 2 === 0) w.rod([mix(p[0], c[0], 0.08), deck, mix(p[1], c[1], 0.08)], [mix(p[0], c[0], 0.08), top - 0.3, mix(p[1], c[1], 0.08)], 0.12); }); }
       w.paint(GREYS[b.id % 5], 0.96); r.paint(0xb3b1ac, 0.85 + 0.25 * hash(b.id % 997));
@@ -347,6 +350,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       const V = q.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(V, [])) { const f = (m) => [q[m][0], top, q[m][1]], A = f(i), B = f(j), c = f(k); ((B[0] - A[0]) * (c[2] - A[2]) - (B[2] - A[2]) * (c[0] - A[0])) < 0 ? r.tri(A, B, c, [0, 1, 0]) : r.tri(A, c, B, [0, 1, 0]); }
     }
     add(w.meshes(lit({ side: THREE.DoubleSide })), true); add(r.meshes(lit({ side: THREE.DoubleSide })), true);
+    buildFacades({ THREE, scene, list: others, pairs, lit, Batch, hash, mix });
   }
   const built = (x, z, pad = 1.5) => (boxes.get(key(x, z)) || []).some((b) => x > b[0] - pad && x < b[2] + pad && z > b[1] - pad && z < b[3] + pad);
 
@@ -363,21 +367,9 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   }
 
   /* ---- cars: parked along 71st St, Exchange Ave and the side streets, and waiting at the crossings ---- */
-  const carGeometry = (() => {
-    const b = new Batch(THREE, Infinity), prof = [[-2.25, 0.32], [-2.28, 0.72], [-1.95, 0.92], [-1.35, 0.98], [-0.85, 1.42], [0.75, 1.45], [1.55, 1.0], [2.2, 0.9], [2.28, 0.7], [2.25, 0.32]], W = 0.89;
-    const w = (y) => (y > 1 ? W - (y - 1) * 0.42 : W);
-    b.paint(0xffffff); for (let i = 0; i + 1 < prof.length; i++) { const [a, c] = [prof[i], prof[i + 1]]; const glass = (i === 3 || i === 5); b.paint(glass ? 0x20262b : 0xffffff); b.quad([a[0], a[1], -w(a[1])], [a[0], a[1], w(a[1])], [c[0], c[1], w(c[1])], [c[0], c[1], -w(c[1])]); }
-    for (const s of [1, -1]) {
-      const F = (l, y0) => { for (let i = 1; i + 1 < l.length; i++) { const P = (p) => [p[0], p[1], s * w(p[1])]; s > 0 ? b.tri(P(l[0]), P(l[i + 1]), P(l[i])) : b.tri(P(l[0]), P(l[i]), P(l[i + 1])); } };
-      b.paint(0xffffff); F([[-2.25, 0.32], [-2.28, 0.72], [-1.95, 0.92], [-1.35, 0.98], [1.55, 1.0], [2.2, 0.9], [2.28, 0.7], [2.25, 0.32]]); b.paint(0x20262b); F([[-1.35, 0.98], [-0.85, 1.42], [0.75, 1.45], [1.55, 1.0]]);
-      b.paint(0x141414); for (const x of [-1.4, 1.42]) { const n = 10, c = [x, 0.33, s * (W + 0.02)]; for (let i = 0; i < n; i++) { const A = (k) => [x + 0.34 * Math.cos(k / n * 6.2832), 0.33 + 0.34 * Math.sin(k / n * 6.2832), s * (W + 0.02)]; s > 0 ? b.tri(c, A(i), A(i + 1)) : b.tri(c, A(i + 1), A(i)); } b.paint(0x9a9da0); for (let i = 0; i < n; i++) { const A = (k) => [x + 0.19 * Math.cos(k / n * 6.2832), 0.33 + 0.19 * Math.sin(k / n * 6.2832), s * (W + 0.03)]; const e = [x, 0.33, s * (W + 0.03)]; s > 0 ? b.tri(e, A(i), A(i + 1)) : b.tri(e, A(i + 1), A(i)); } b.paint(0x141414); }
-      b.paint(0xc8322c); b.box(-2.27, 0.76, s * 0.66, 0.02, 0.07, 0.17); b.paint(0xf3f1e6); b.box(2.25, 0.72, s * 0.62, 0.03, 0.07, 0.18);
-    }
-    return b.meshes(null)[0].geometry;
-  })();
-  const PAINT = [0xe9e9e7, 0xd9dadb, 0x2a2c2f, 0x55595d, 0x8f9498, 0x7d2a28, 0x2d4a6e, 0x1e2022, 0xbfb8a8, 0x3b5a4a], cars = [];
+  const cars = [];
   const corners = D.roads.filter((r) => !line71(r.n) && ["residential", "tertiary", "secondary", "primary", "unclassified"].includes(r.k)).flatMap((r) => pairs(r.p)).filter(([x, z]) => { const k = SB.near(x, z); return Math.abs(k.side) < 26 && k.d > STREET0; });
-  const car = (x, z, ux, uz, seed) => cars.push([x, z, Math.atan2(-uz, ux), seed]);
+  const car = (x, z, ux, uz, seed) => cars.push([x, z, Math.atan2(-uz, ux), seed, Math.abs(SB.near(x, z).side) < 70]);
   D.roads.forEach((r, j) => {
     const on = line71(r.n) && r.o && r.k !== "service"; if (!on && r.k !== "residential") return;
     const q = pairs(r.p); let left = 5 + 6 * hash(j * 3);
@@ -387,11 +379,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         if (!on && k.d > STREET0 && k.d < STREET1 && Math.abs(k.side) < 24 || on && corners.some((c) => Math.hypot(c[0] - x, c[1] - z) < 11)) continue;      // none standing in 71st St or Exchange Ave, or across the mouth of a side street
         if (h > (on ? 0.2 : 0.42) || Math.abs(k.side) > 260 || onX(k.d, on ? 11 : 9) && Math.abs(k.side) < 40 || Math.abs(k.side) < 3.4 || in63(x, z)) continue; car(x, z, ux * (on || s > 0 ? 1 : -1), uz * (on || s > 0 ? 1 : -1), h * 100); } left -= l; }
   });
-  {
-    const m = lit({ roughness: 0.35, metalness: 0.15 }), o = new THREE.Object3D(), c = new THREE.Color(), groups = new Map();
-    for (const q of cars) { const k = Math.floor(q[0] / 400) + "," + Math.floor(q[1] / 400); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(q); }
-    for (const l of groups.values()) { const I = new THREE.InstancedMesh(carGeometry, m, l.length); l.forEach((q, i) => { const s = 0.96 + 0.12 * hash(q[3]); o.position.set(q[0], 0.05, q[1]); o.rotation.set(0, q[2], 0); o.scale.set(s, hash(q[3] * 5) < 0.4 ? 1.2 : 1, s); o.updateMatrix(); I.setMatrixAt(i, o.matrix); I.setColorAt(i, c.set(PAINT[Math.floor(hash(q[3] * 7.7) * PAINT.length)])); }); I.castShadow = I.receiveShadow = true; I.computeBoundingSphere(); scene.add(I); }
-  }
+  buildCars({ THREE, scene, cars, hash });
 
   /* ---- crossing gates (Steven's 2014 photos): a white post with a crossbuck, two flashers and a striped arm ---- */
   const gates = X.flatMap((x) => { const g = gap(x.d).side, t = SB.dir(x.d); return g > -2 || g < -16 ? [] : [[1, 4.1, 7.4], [-1, g - 4.1, -7.4]].map(([s, side, along]) => ({ x, s, p: SB.at(x.d + along, side), t })); });
@@ -456,7 +444,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   for (const f of [buildApostolicChurchOfGod, buildThriveExchange, buildSouthShoreCulturalCenter, buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
 
   /* ---- the test stretch ---- */
-  if (opts.stretch !== false) buildStretch({ THREE, scene, D, SB, NB, gap, S, lit, Batch, pairs, onX, hash, mix, carGeometry });
+  if (opts.stretch !== false) buildStretch({ THREE, scene, D, SB, NB, gap, S, lit, Batch, pairs, onX, hash, mix });
 
   /* ---- trains ---- */
   const placeTrain = (cars2, T, front, dir) => cars2.children.forEach((c) => { const f = front - dir * c.userData.from, a = T.at(f), b = T.at(f - dir * c.userData.len); c.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); c.lookAt(...a); });

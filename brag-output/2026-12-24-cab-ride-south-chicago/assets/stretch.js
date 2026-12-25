@@ -9,6 +9,7 @@
  * `parts`: a building of more than one height, as boxes along the track [d0, d1, near side, far side, what differs, cut corner].
  */
 import { peopleKit } from "../model-library/_lib/people.js";
+import { ALONG } from "./along.js";
 
 const D0 = 2735, D1 = 3802, REACH = 47;
 const BROWN = 0x6a4636, RED = 0x8a4b3a, DARK = 0x55392f, BUFF = 0xc9ad7c, CREAM = 0xddd0b2, TAN = 0xcdbf9f, STONE = 0xc9c1ae, GREY = 0xa9a69c, WHITE = 0xe2dfd6, TILE = 0x8b4a34;
@@ -50,27 +51,42 @@ const SPEC = {
   1483658535: { h: 7.4, f: 1, w: 0xb9b2a4, s: 0x7f8588, top: "plain", shop: 1 },
   211318794: { h: 14, f: 4, w: BUFF, s: STONE, top: "step", shop: 1 },
 };
-export const stretchTakes = (b) => b.s > D0 - 40 && b.s < D1 + 20 && (!!SPEC[b.id] || b.d < REACH && !b.n?.includes("Metra") && b.a > 90 && b.k !== "roof");
+const hash1 = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
+// what the City's and County's records say of a building (assets/along.js), and a front of that kind
+export const recorded = (b) => {
+  const [st, yr, cl, wall, pitched] = ALONG[b.id] || [b.lv || 0, 0, "", "", 0], name = b.n || (b.k === "yes" ? "" : b.k), r = hash1(b.id % 991), r2 = hash1(b.id % 787), c = parseInt(cl) || 0, of = (a) => a[Math.floor(r * a.length)];
+  let f = st; if (!f || b.h / f < 2.3 || b.h / f > 6) f = Math.max(1, Math.round((b.h - 0.9) / 3.3));
+  const frame = wall === "F", old = yr ? yr < 1937 : r2 < 0.6, small = b.a < 260 && f < 4, shed = b.a < 62 || /garage|shed|substation|carport|parking/.test(b.k), shop = !shed && (c >= 500 && c < 600 && f < 4 || c === 318 || c === 212 && b.d < 24 || /retail|Shop|Dollar|Citgo|Plumbing|Starbucks|Chicken/.test(name)), inst = !shop && (cl === "EX" || !!b.n) && f < 3;
+  const w = b.h > 24 ? of([0xd5cfc2, 0xc4b79f, 0xb9b4aa, 0xa8795c, 0xcfc6b0]) : frame ? of([0xdad7cc, 0xb4bfc3, 0xcbc4a4, 0x9fae9b, 0xcdb99c, 0x8b98a6, 0xe3e0d6]) : wall === "S" ? of([0xd9cfb8, 0xcfc8ba]) : old ? of([RED, BROWN, BUFF, DARK, 0x8c4437, 0x9a6a50, 0xc3a77c, 0x7a4c3b]) : of([0xc8b48a, 0xa8694f, 0x8f5a48, 0x9c5a45, 0xb57f62, 0xa99a86, 0x7d4b3c, TAN]);
+  const house = small && !shop && !inst, gable = pitched && small && !shed;
+  return { h: b.h, f, w, s: frame ? 0xefede4 : of([STONE, 0xd9ceb8, 0xc8c2b2]), top: gable ? "tile" : old && !house ? ["step", "crenel", "step", "plain"][Math.floor(r2 * 4)] : "plain", shop: shop ? 1 : 0, plain: !old || frame ? 1 : 0, frame, house, gable, inst, shed, yr, door: shop || shed ? 0 : 1, porch: house && b.d > 17 && r2 < 0.75 ? 1 : 0 };
+};
+// a garage under a tree got the tree's height from the LiDAR: small buildings stand no taller than their size and recorded stories allow
+export const settle = (b) => { const st = Math.max(ALONG[b.id]?.[0] || 0, b.lv || 0); if (b.a < 75) b.h = Math.min(b.h, st > 1 && b.a > 45 ? st * 3.4 + 1 : 3.6); else if (b.a < 300) b.h = Math.min(b.h, st ? st * 3.6 + 4.5 : 12.5); };
+// drawn by the model library: Apostolic Church of God, Thrive Exchange, South Shore Cultural Center and its gate house
+export const MODELED = new Set([183374137, 1382315509, 1447224121, 1447224120, 1447224089, 1285252658, 1285252660, 211320029]);
+export const stretchTakes = (b) => { if (MODELED.has(b.id)) return false; const test = b.s > D0 - 40 && b.s < D1 + 20; if (SPEC[b.id]) return true; if (b.d >= REACH || b.n?.includes("Metra") || b.k === "roof" || b.k === "train_station") return false; return test ? b.a > 90 : b.a > 62 && b.d >= 4 && !(b.y > 3) && !(b.s < 300 && b.d < 30) && !/substation/.test(b.k); };
 
 export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, onX, hash, mix }) {
   const B = () => new Batch(THREE, 200);
-  const brick = B(), stone = B(), glass = B(), metal = B(), roof = B(), pave = B(), tar = B();
+  const brickB = B(), siding = B(); let brick = brickB; const stone = B(), glass = B(), metal = B(), roof = B(), pave = B(), tar = B();
 
   /* brick: courses and joints drawn from the wall's own position, fading out where they'd be too fine to see */
-  const brickMat = lit();
+  const wallMat = (lap) => { const brickMat = lit();      // (lap: clapboard instead of brick)
   brickMat.onBeforeCompile = (s) => {
     s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 wallAt;").replace("#include <project_vertex>", "#include <project_vertex>\nwallAt = (modelMatrix * vec4(transformed, 1.0)).xyz;");
     s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
       varying vec3 wallAt; float rnd(vec2 p) { return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453); }`).replace("#include <color_fragment>", `#include <color_fragment>
       { vec3 n = abs(cross(dFdx(wallAt), dFdy(wallAt))); if (n.y < 0.6 * max(n.x, n.z)) {
-        vec2 g = vec2(n.x > n.z ? wallAt.z : wallAt.x, wallAt.y) / vec2(0.215, 0.076); g.x += 0.5 * mod(floor(g.y), 2.0);
+        ${lap ? "float v = wallAt.y / 0.13, e = fwidth(v), q = fract(v); diffuseColor.rgb *= mix(1.0, 0.62 + 0.38 * smoothstep(0.0, 0.16 + e, q), 1.0 - smoothstep(0.2, 0.6, e)) * (0.95 + 0.1 * rnd(vec2(floor(v), 3.0)));" : ""}
+        ${lap ? "if (false) {" : "{"} vec2 g = vec2(n.x > n.z ? wallAt.z : wallAt.x, wallAt.y) / vec2(0.215, 0.076); g.x += 0.5 * mod(floor(g.y), 2.0);
         vec2 c = floor(g), f = fract(g), w = fwidth(g); float near = 1.0 - smoothstep(0.1, 0.29, max(w.x, w.y));
         float joint = max(1.0 - smoothstep(0.0, 0.07 + w.x, min(f.x, 1.0 - f.x)), 1.0 - smoothstep(0.0, 0.13 + w.y, min(f.y, 1.0 - f.y)));
         float tone = 0.82 + 0.36 * rnd(c), patch_ = 0.93 + 0.14 * rnd(floor(wallAt.xz / 3.1) + floor(wallAt.y / 2.3));
-        diffuseColor.rgb *= mix(1.0, tone, near) * patch_; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.52, 0.49, 0.44), joint * near * 0.55);
+        diffuseColor.rgb *= mix(1.0, tone, near) * patch_; diffuseColor.rgb = mix(diffuseColor.rgb, vec3(0.52, 0.49, 0.44), joint * near * 0.55); }
         diffuseColor.rgb *= 0.86 + 0.14 * smoothstep(0.0, 1.6, wallAt.y); } }`);
   };
-  brickMat.customProgramCacheKey = () => "brick-wall";
+  brickMat.customProgramCacheKey = () => lap ? "lap-wall" : "brick-wall"; return brickMat; };
 
   const shade = [0x39434a, 0x2f383f, 0x434b4d, 0x2a3136];
   // one wall: from a to b (its outside on the right as seen walking a to b is given by n), drawn in its own (along, up, out)
@@ -138,7 +154,7 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
       bar(stone, X0, G - 0.06, X0 + shopL, G + 0.12, 0, 0.14);
     }
     /* windows above (and on the sides) */
-    const fl = Math.max(1, sp.f), y0 = shopL ? G : 0.55, FH = shopL && fl > 1 ? (H - 0.9 - G) / (fl - 1) : (H - 0.9 - 0.5) / fl, first = shopL === L && front ? 1 : 0;
+    const fl = Math.max(1, sp.f), y0 = shopL ? G : 0.55, FH = shopL && fl > 1 ? (H - 0.9 - G) / (fl - 1) : (H - (sp.gable ? 0.35 : 0.9) - 0.5) / fl, first = shopL === L && front ? 1 : 0;
     if (front || L > 4) for (let f = first; f < fl; f++) {
       const y = first ? G + (f - 1) * FH : 0.5 + f * FH, wide = front ? (sp.town ? 3 : 2.9) : 4.2, m = Math.max(1, Math.floor((L - 0.8) / wide)), st = L / m;
       for (let i = 0; i < m; i++) {
@@ -146,10 +162,16 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
         const ww = sp.town ? 0.85 : front ? (h > 0.35 ? 0.95 : 0.6) : 0.55, wh = Math.min(1.75, FH - 1.15), b0 = y + 0.95;
         if (sp.town && f === 0) { const dr = i % 2 === 0; metal.paint(dr ? 0xa9bcc6 : 0xb7c5cb); bar(metal, x - 0.5, 0.45, x + 0.5, 2.6, 0, 0.05); if (dr) { metal.paint(0x6d4030); bar(metal, x - 0.4, 0.45, x + 0.4, 2.12, 0.05, 0.08); glass.paint(0x39434a); Q(glass, x - 0.4, 2.2, x + 0.4, 2.5, 0.056); Q(glass, x - 0.24, 1.3, x + 0.24, 1.95, 0.086); metal.paint(0x17191a); bar(metal, x + 0.62, 1.95, x + 0.74, 2.25, 0, 0.14); } else { metal.paint(0xe4e2da); for (const y of [0.45, 1.5, 2.52]) bar(metal, x - 0.5, y, x + 0.5, y + 0.08, 0.05, 0.08); glass.paint(0x39434a); Q(glass, x - 0.42, 0.56, x + 0.42, 1.48, 0.056); Q(glass, x - 0.42, 1.6, x + 0.42, 2.5, 0.056); } stone.paint(sp.s); bar(stone, x - 0.75, 2.62, x + 0.75, 2.85, 0, 0.14); bar(stone, x - 0.8, 0, x + 0.8, 0.42, 0, 1.1); continue; }
         if (wh < 0.4) continue; stone.paint(sp.s);
-        if (shut) { brick.paint(sp.w, 0.84); Q(brick, x - ww, b0, x + ww, b0 + wh, 0.012); bar(stone, x - ww - 0.1, b0 - 0.13, x + ww + 0.1, b0, 0, 0.07); continue; }      // bricked up
+        if (front && sp.door && f === 0 && i === (m > 2 ? Math.floor(m / 2) : 0)) {
+          const y1 = sp.porch ? 0.6 : 0.3; metal.paint([0x6d4030, 0x2f3b45, 0x4b2f2a, 0xd9d6cc][Math.floor(h * 43) % 4]); bar(metal, x - 0.48, y1, x + 0.48, y1 + 2.05, 0, 0.05); glass.paint(0x39434a); Q(glass, x - 0.26, y1 + 1.1, x + 0.26, y1 + 1.85, 0.056); bar(stone, x - 0.62, y1, x - 0.48, y1 + 2.05, 0, 0.09); bar(stone, x + 0.48, y1, x + 0.62, y1 + 2.05, 0, 0.09); bar(stone, x - 0.7, y1 + 2.05, x + 0.7, y1 + 2.25, 0, 0.12);
+          if (!sp.porch) { bar(stone, x - 0.8, 0, x + 0.8, 0.3, 0, 0.9); bar(stone, x - 0.8, 0, x + 0.8, 0.15, 0.9, 1.25); if (fl > 1) { metal.paint(0x3b3f41); bar(metal, x - 0.9, 2.75, x + 0.9, 2.85, 0, 0.9); } }
+          else { const p0 = Math.max(0.15, x - 2.6), p1 = Math.min(L - 0.15, x + 2.6); stone.paint(0xbdb6a6); bar(stone, p0, 0, p1, 0.6, 0, 1.9); for (let k = 0; k < 3; k++) bar(stone, x - 0.6, 0, x + 0.6, 0.45 - k * 0.15, 1.9 + k * 0.3, 2.2 + k * 0.3); metal.paint(0xe6e3d8); for (const c of [p0 + 0.1, p1 - 0.1]) metal.rod(P(c, 0.6, 1.78), P(c, 2.9, 1.78), 0.09); for (const [c0, c1] of [[p0 + 0.1, x - 0.6], [x + 0.6, p1 - 0.1]]) if (c1 > c0) { bar(metal, c0, 1.4, c1, 1.47, 1.74, 1.82); for (let c = c0 + 0.14; c < c1; c += 0.16) bar(metal, c, 0.6, c + 0.04, 1.4, 1.76, 1.8); } bar(metal, p0 - 0.1, 2.9, p1 + 0.1, 3.08, 0, 2.0); roof.paint(0x5b5550); { const q = [P(p0 - 0.2, 3.5, 0), P(p1 + 0.2, 3.5, 0), P(p1 + 0.2, 3.08, 2.15), P(p0 - 0.2, 3.08, 2.15)]; roof.quad(...q); roof.quad(q[3], q[2], q[1], q[0]); } }
+          continue;
+        }
+        if (shut && sp.frame) continue; if (shut) { brick.paint(sp.w, 0.84); Q(brick, x - ww, b0, x + ww, b0 + wh, 0.012); bar(stone, x - ww - 0.1, b0 - 0.13, x + ww + 0.1, b0, 0, 0.07); continue; }      // bricked up
         const R = 0.17, xa = x - ww - 0.07, xb = x + ww + 0.07, ya = b0 - 0.07, yb = b0 + wh + 0.07; holes.push([xa, ya, xb, yb]); brick.paint(sp.w, 0.9);
         bar(brick, xa - 0.03, ya, xa, yb, -R - 0.06, -0.002); bar(brick, xb, ya, xb + 0.03, yb, -R - 0.06, -0.002); bar(brick, xa, yb, xb, yb + 0.03, -R - 0.06, -0.002);
-        metal.paint(h > 0.5 ? 0xded9cc : 0x3a3230); bar(metal, xa, ya, xb, yb, -R - 0.05, -R); for (const [a0, a1] of ww > 0.8 ? [[xa, xa + 0.06], [x - 0.05, x + 0.05], [xb - 0.06, xb]] : [[xa, xa + 0.06], [xb - 0.06, xb]]) bar(metal, a0, ya, a1, yb, -R, -R + 0.06); bar(metal, xa, b0 + wh / 2 - 0.035, xb, b0 + wh / 2 + 0.035, -R, -R + 0.05); glass.paint(shade[Math.floor(h * 23) % 4]);
+        metal.paint((sp.frame ? 1 : h) > 0.5 ? 0xded9cc : 0x3a3230); bar(metal, xa, ya, xb, yb, -R - 0.05, -R); for (const [a0, a1] of ww > 0.8 ? [[xa, xa + 0.06], [x - 0.05, x + 0.05], [xb - 0.06, xb]] : [[xa, xa + 0.06], [xb - 0.06, xb]]) bar(metal, a0, ya, a1, yb, -R, -R + 0.06); bar(metal, xa, b0 + wh / 2 - 0.035, xb, b0 + wh / 2 + 0.035, -R, -R + 0.05); glass.paint(shade[Math.floor(h * 23) % 4]);
         for (const [a0, a1] of ww > 0.8 ? [[-ww, -0.04], [0.04, ww]] : [[-ww, ww]]) { Q(glass, x + a0, b0, x + a1, b0 + wh / 2 - 0.03, -R + 0.008); Q(glass, x + a0, b0 + wh / 2 + 0.03, x + a1, b0 + wh, -R + 0.016); }
         if (hash(h * 91) > 0.55) { glass.paint(0xd9d3c2); Q(glass, x - ww + 0.05, b0 + wh * (0.35 + 0.35 * hash(h * 47)), x + ww - 0.05, b0 + wh, -R + 0.026); }   // blinds
         else if (hash(h * 63) > 0.6) { glass.paint(0xb9b1a2); for (const e of [-1, 1]) Q(glass, Math.min(x + e * ww * 0.96, x + e * ww * 0.62), b0 + 0.02, Math.max(x + e * ww * 0.96, x + e * ww * 0.62), b0 + wh, -R + 0.026); }   // curtains
@@ -160,9 +182,9 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
       if (front && f > first) { stone.paint(sp.s); bar(stone, 0, y + 0.35, L, y + 0.47, 0, 0.05); }
     }
     if (!front && L > 7) {                                        // side walls: shallow piers, a downspout, a back door
-      brick.paint(sp.w, 0.95); const k = Math.round(L / 6); for (let i = 1; i < k; i++) { const x = i * L / k; if (!holes.some((o) => x > o[0] - 0.3 && x < o[2] + 0.3)) bar(brick, x - 0.24, 0, x + 0.24, H - 0.42, 0, 0.13); }
-      bar(brick, 0, H - 0.42, L, H - 0.2, 0, 0.13); stone.paint(0xa59f92); bar(stone, 0, 0, L, 0.4, 0, 0.05);
-      if (sp.f === 1 || sp.shop) for (let i = 0; i < k; i++) { const x = (i + 0.5) * L / k, q = hash(seed * 2.3 + i); if (q < 0.45 || L * 0.8 - 1.4 < x && x < L * 0.8 + 1.4) continue; metal.paint(0x3a3f41); bar(metal, x - 0.75, 2.2, x + 0.75, 2.85, 0, 0.03); glass.paint(0x7d8b8c); for (let c = 0; c < 5; c++) Q(glass, x - 0.7 + c * 0.28, 2.25, x - 0.45 + c * 0.28, 2.8, 0.036); stone.paint(sp.s); bar(stone, x - 0.85, 2.05, x + 0.85, 2.2, 0, 0.1); }
+      brick.paint(sp.w, 0.95); const k = Math.round(L / 6); for (let i = 1; i < k; i++) { const x = i * L / k; if (!sp.frame && !holes.some((o) => x > o[0] - 0.3 && x < o[2] + 0.3)) bar(brick, x - 0.24, 0, x + 0.24, H - 0.42, 0, 0.13); }
+      if (!sp.gable) bar(brick, 0, H - 0.42, L, H - 0.2, 0, 0.13); stone.paint(0xa59f92); bar(stone, 0, 0, L, 0.4, 0, 0.05);
+      if (sp.shop || sp.inst) for (let i = 0; i < k; i++) { const x = (i + 0.5) * L / k, q = hash(seed * 2.3 + i); if (q < 0.45 || L * 0.8 - 1.4 < x && x < L * 0.8 + 1.4) continue; metal.paint(0x3a3f41); bar(metal, x - 0.75, 2.2, x + 0.75, 2.85, 0, 0.03); glass.paint(0x7d8b8c); for (let c = 0; c < 5; c++) Q(glass, x - 0.7 + c * 0.28, 2.25, x - 0.45 + c * 0.28, 2.8, 0.036); stone.paint(sp.s); bar(stone, x - 0.85, 2.05, x + 0.85, 2.2, 0, 0.1); }
       metal.paint(0x77706a); metal.rod(P(L * 0.93, 0.1, 0.09), P(L * 0.93, H - 0.3, 0.09), 0.055); bar(metal, L * 0.93 - 0.16, H - 0.42, L * 0.93 + 0.16, H - 0.14, 0, 0.2);
       if (hash(seed * 1.7) > 0.4 && sp.f < 4) { const x = L * 0.8; metal.paint(0x4b4f50); if (!holes.some((o) => o[1] < 2.3 && x + 0.6 > o[0] && x - 0.6 < o[2])) { bar(metal, x - 0.5, 0, x + 0.5, 2.15, 0, 0.05); stone.paint(sp.s); bar(stone, x - 0.65, 2.15, x + 0.65, 2.35, 0, 0.07); } }
     }
@@ -196,14 +218,23 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
       for (let i = 0; i < k; i++) { const f = (m, a, b, lo, hi, q) => { const v = [R_(a, lo, q), R_(b, lo, q), R_(b, hi, q), R_(a, hi, q)], n = [(v[1][2] - v[0][2]), -(v[1][0] - v[0][0])], o = [v[0][0] - c[0], v[0][2] - c[2]]; n[0] * o[0] + n[1] * o[1] < 0 ? m.quad(...v) : m.quad(...v.reverse()); }; brick.paint(BUFF); f(brick, i, i + 1, y0, y1); glass.paint(0x39434a); f(glass, i + 0.2, i + 0.8, 5.3, 7.4, r + 0.03); stone.paint(0xd8cfba); f(stone, i, i + 1, y1 - 0.5, y1 - 0.2, r + 0.08); f(stone, i, i + 1, y0, y0 + 0.35, r + 0.08); roof.paint(TILE, i % 2 ? 0.9 : 1); const A = R_(i, y1, r + 0.5), C = R_(i + 1, y1, r + 0.5); ((C[0] - A[0]) * (c[2] - A[2]) - (C[2] - A[2]) * (c[0] - A[0])) < 0 ? roof.tri(A, C, c) : roof.tri(A, c, C); }
     } }
   for (const b of list) {
-    const h0 = hash(b.id % 9973), sp = b.sp || SPEC[b.id] || { h: Math.max(b.h, 4), f: Math.max(1, Math.round((b.h - 1.2) / 3.3)), w: [BROWN, RED, BUFF, DARK][Math.floor(h0 * 4)], s: STONE, top: "plain", shop: 0 };
+    const h0 = hash(b.id % 9973), sp = b.sp || SPEC[b.id] || (b.p && recorded(b)) || { h: Math.max(b.h, 4), f: Math.max(1, Math.round((b.h - 1.2) / 3.3)), w: [BROWN, RED, BUFF, DARK][Math.floor(h0 * 4)], s: STONE, top: "plain", shop: 0 };
     const q = b.q, n = q.length, area = q.reduce((a, p, i) => { const r = q[(i + 1) % n]; return a + p[0] * r[1] - r[0] * p[1]; }, 0), sg = area > 0 ? 1 : -1;
-    const near = Math.min(...q.map(([x, z]) => Math.abs(SB.near(x, z).side)));
+    const near = Math.min(...q.map(([x, z]) => Math.abs(SB.near(x, z).side))); brick = sp.frame ? siding : brickB;
+    if (sp.gable) {                                               // a pitched roof along the longer way of the outline; the LiDAR height is about its middle
+      const e = q.map((p, i) => { const r = q[(i + 1) % n]; return [r[0] - p[0], r[1] - p[1]]; }).sort((a, c) => Math.hypot(...c) - Math.hypot(...a))[0], l = Math.hypot(...e), u = [e[0] / l, e[1] / l], A = q.map((p) => p[0] * u[0] + p[1] * u[1]), C = q.map((p) => p[1] * u[0] - p[0] * u[1]);
+      let [a0, a1, c0, c1] = [Math.min(...A), Math.max(...A), Math.min(...C), Math.max(...C)], fit = Math.abs(area / 2) / ((a1 - a0) * (c1 - c0)), turn = c1 - c0 > a1 - a0; const wd = Math.min(a1 - a0, c1 - c0);
+      if (fit < 0.72 || wd > 13) { sp.gable = 0; sp.top = "plain"; } else {
+        const rise = Math.min(3.4, wd * (ALONG[b.id]?.[1] > 1945 ? 0.2 : 0.38)), G = (a, c, y) => { const [i, j] = turn ? [c, a] : [a, c]; return [i * u[0] - j * u[1], y, i * u[1] + j * u[0]]; }; if (turn) [a0, a1, c0, c1] = [c0, c1, a0, a1]; sp.h = Math.max(b.h - rise / 2, 2.9 * sp.f); const y = sp.h, m = (c0 + c1) / 2, o = 0.35, k = rise / ((c1 - c0) / 2);
+        roof.paint([0x5b5550, 0x6e6259, 0x4c4a4b, 0x74685a][Math.floor(h0 * 37) % 4]); for (const s of [-1, 1]) { const c = s < 0 ? c0 : c1; const v = [G(a0 - o, c + s * o, y - o * k + 0.05), G(a1 + o, c + s * o, y - o * k + 0.05), G(a1 + o, m, y + rise + 0.05), G(a0 - o, m, y + rise + 0.05)]; roof.quad(...v); roof.quad(v[3], v[2], v[1], v[0]); }
+        brick.paint(sp.w); for (const a of [a0, a1]) { const t = [G(a, c0, y), G(a, c1, y), G(a, m, y + rise)]; brick.tri(...t); brick.tri(t[0], t[2], t[1]); const s = a === a0 ? -1 : 1; metal.paint(0xe6e3d8); for (const c of [c0, c1]) metal.rod(G(a + s * 0.3, c + Math.sign(c - m) * o, y - o * k), G(a + s * 0.3, m, y + rise), 0.08); if (rise > 1.7) { const g0 = G(a + s * 0.03, m, y + rise * 0.36); metal.box(g0[0], g0[1], g0[2], turn ? 0.05 : 0.05, 0.5, 0.42, turn ? -u[1] : u[0], turn ? u[0] : u[1]); const g1 = G(a + s * 0.06, m, y + rise * 0.36); glass.paint(0x39434a); glass.box(g1[0], g1[1], g1[2], 0.05, 0.42, 0.34, turn ? -u[1] : u[0], turn ? u[0] : u[1]); } }
+        const ch = G(mix(a0, a1, 0.6 + 0.2 * h0), m + (c1 - c0) * 0.14, y + rise * 0.9); brickB.paint(RED, 0.85); brickB.box(ch[0], ch[1], ch[2], 0.35, 0.95, 0.35); }
+    }
     q.forEach((a, i) => {
       const c = q[(i + 1) % n], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 0.05) return; const out = [(c[1] - a[1]) / L * sg, -(c[0] - a[0]) / L * sg], m = SB.near((a[0] + c[0]) / 2, (a[1] + c[1]) / 2), t = SB.dir(m.d), toward = (-t[2] * out[0] + t[0] * out[1]) * -Math.sign(m.side);
       const front = !sp.back && toward > 0.68 && (Math.abs(m.side) < near + (b.id === 132058356 ? 130 : 6)) && L > 3; wall(a, c, out, sp, front ? "front" : "side", (b.id % 997) + i * 3.7);
     });
-    roof.paint([0xd4d2cb, 0xc4c1b9, 0x6a6865, 0xe0ded8][Math.floor(h0 * 23) % 4]);
+    if (sp.gable) continue; roof.paint([0xd4d2cb, 0xc4c1b9, 0x6a6865, 0xe0ded8][Math.floor(h0 * 23) % 4]);
     const y = sp.h - 0.75; for (const T of THREE.ShapeUtils.triangulateShape(q.map(([x, z]) => new THREE.Vector2(x, z)), [])) { const [A, C, E] = T.map((k) => [q[k][0], y, q[k][1]]); ((C[0] - A[0]) * (E[2] - A[2]) - (C[2] - A[2]) * (E[0] - A[0])) < 0 ? roof.tri(A, C, E, [0, 1, 0]) : roof.tri(A, E, C, [0, 1, 0]); }
     const cx = q.reduce((s, p) => s + p[0], 0) / n, cz = q.reduce((s, p) => s + p[1], 0) / n; metal.paint(0xa9adaf); for (let i = 0; i < Math.min(4, Math.abs(area) / 500); i++) metal.box(cx + (hash(h0 + i) - 0.5) * 9, y + 0.6, cz + (hash(h0 * 3 + i) - 0.5) * 9, 1.1, 0.6, 0.8);
     { const w = Math.min(7, Math.sqrt(Math.abs(area)) / 2 - 2); if (w > 1.5) { for (let i = 0; i < 3; i++) { const x = cx + (hash(h0 * 7 + i) - 0.5) * 2 * w, z = cz + (hash(h0 * 9 + i) - 0.5) * 2 * w; metal.rod([x, y, z], [x, y + 0.9, z], 0.11); metal.rod([x, y + 0.9, z], [x, y + 1.02, z], 0.2); }      // vents, a chimney, a stair head
@@ -254,5 +285,5 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
   const crowd = K.bake(people); crowd.castShadow = true; scene.add(crowd);
 
   const put = (m, mat, cast = true) => { for (const x of m.meshes(mat)) { x.castShadow = cast; x.receiveShadow = true; scene.add(x); } };
-  put(brick, brickMat); put(stone, lit({ roughness: 0.9 }, "concrete")); put(glass, lit({ roughness: 0.12, metalness: 0.25 })); put(metal, lit({ roughness: 0.6 })); put(roof, lit({}, "concrete")); put(pave, lit({}, "concrete"), false); put(tar, lit({}, "asphalt"), false);
+  put(brickB, wallMat()); put(siding, wallMat(true)); put(stone, lit({ roughness: 0.9 }, "concrete")); put(glass, lit({ roughness: 0.12, metalness: 0.25 })); put(metal, lit({ roughness: 0.6 })); put(roof, lit({}, "concrete")); put(pave, lit({}, "concrete"), false); put(tar, lit({}, "asphalt"), false);
 }
