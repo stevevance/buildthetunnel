@@ -7,8 +7,8 @@
  *
  * Windows, lights and bumpers are let into the paint: the paint under them is cut away, so that nothing flickers.
  *
- * Local metres: x forward, y up, z to the car's right; y = 0 is the road under the tires. Two levels of detail. 8,417 to 11,061 triangles
- * near and 3,005 to 3,219 far; three materials shared by all cars (paint, glass and lights, trim). Notes: chicago-cars.md
+ * Local metres: x forward, y up, z to the car's right; y = 0 is the road under the tires. Two levels of detail. 10,035 to 11,303 triangles
+ * near and 3,196 to 3,590 far; three materials shared by all cars (paint, glass and lights, trim). Notes: chicago-cars.md
  *
  *   import { buildCars, buildCar, CAR_KINDS, PAINT } from "./chicago-cars.js";
  *   const { group } = buildCars({ THREE, cars: [{ x, z, heading, kind, color, near }] });   // many, instanced
@@ -20,17 +20,17 @@ const CARS = [
     top: [[2.315, 0.68], [2.27, 0.75], [2, 0.85], [1.6, 0.93], [1.2, 0.985], [0.35, 1.34], [-0.05, 1.41], [-0.45, 1.416], [-0.95, 1.36], [-1.45, 1.22], [-1.9, 1.09], [-2.15, 1.07], [-2.27, 1.03], [-2.315, 0.93]],
     belt: [[2.315, 0.62], [2, 0.76], [1.2, 0.9], [0, 0.94], [-1.4, 0.99], [-2.1, 0.99], [-2.315, 0.87]],
     screen: [1.1, 0.36], rear: [-1.82, -1.0], glass: [[0.86, -0.12], [-0.2, -1.0], [-1.07, -1.5]], pillars: 3 },
-  { id: "mazda-cx-5", name: "Mazda CX-5", L: 4.55, W: 1.84, ax: [1.36, -1.34], r: 0.355, sill: 0.25, nose: 0.1, tail: 0.07, bow: 0.17, lean: 0.33, clad: 0.13, rim: [5, 0.06, 0.035, 1],
-    top: [[2.275, 0.84], [2.22, 0.94], [1.9, 1.04], [1.45, 1.1], [1.15, 1.14], [0.4, 1.53], [0, 1.64], [-0.6, 1.68], [-1.3, 1.65], [-1.75, 1.585], [-1.98, 1.33], [-2.16, 1.13], [-2.275, 1.03]],
-    belt: [[2.275, 0.78], [1.9, 0.94], [1.1, 1.05], [-0.8, 1.09], [-1.7, 1.14], [-2.1, 1.05], [-2.275, 0.96]],
+  { id: "mazda-cx-5", name: "Mazda CX-5", L: 4.55, W: 1.84, ax: [1.36, -1.34], r: 0.355, sill: 0.25, nose: 0.1, tail: 0.07, bow: 0.17, lean: 0.33, clad: 0.12, rim: [5, 0.06, 0.035, 1], refined: 1, gap: 0.045, flare: [0.085, 0.02, PLASTIC], kick: [-1.2, 0.15], mirror: [0.09, 0.075, 0.112],
+    top: [[2.275, 0.9], [2.22, 0.975], [1.9, 1.05], [1.45, 1.1], [1.15, 1.14], [0.4, 1.53], [0, 1.64], [-0.6, 1.68], [-1.3, 1.65], [-1.75, 1.585], [-1.98, 1.33], [-2.16, 1.15], [-2.275, 1.07]],
+    belt: [[2.275, 0.845], [1.9, 0.97], [1.1, 1.05], [-0.8, 1.09], [-1.7, 1.14], [-2.1, 1.07], [-2.275, 1.005]],
     screen: [1.07, 0.4], rear: [-2.05, -1.82], glass: [[0.8, -0.12], [-0.2, -1.02], [-1.1, -1.55]], pillars: 3, wiper: 1 },
-  { id: "dodge-journey", name: "Dodge Journey", L: 4.888, W: 1.834, ax: [1.47, -1.42], r: 0.355, sill: 0.25, nose: 0.08, tail: 0.05, bow: 0.12, lean: 0.27, clad: 0.05, rails: [0.1, -1.6], rim: [5, 0.075, 0.05, 1],
-    top: [[2.444, 0.86], [2.4, 0.95], [2.05, 1.05], [1.55, 1.12], [1.25, 1.155], [0.5, 1.55], [0.1, 1.66], [-0.6, 1.69], [-1.5, 1.665], [-2, 1.61], [-2.2, 1.35], [-2.34, 1.14], [-2.444, 1.05]],
-    belt: [[2.444, 0.8], [2, 0.96], [1.2, 1.06], [-1, 1.08], [-2, 1.1], [-2.3, 1.06], [-2.444, 0.98]],
+  { id: "dodge-journey", name: "Dodge Journey", L: 4.888, W: 1.834, ax: [1.47, -1.42], r: 0.355, sill: 0.25, nose: 0.08, tail: 0.05, bow: 0.12, lean: 0.27, clad: 0.05, rails: [0.1, -1.6], rim: [5, 0.075, 0.05, 1], refined: 1, gap: 0.045, flare: [0.09, 0.02, undefined, 0.36, 0], kick: [-1.6, 0.05], mirror: [0.085, 0.08, 0.115, PLASTIC],
+    top: [[2.444, 0.93], [2.4, 1.0], [2.05, 1.065], [1.55, 1.12], [1.25, 1.155], [0.5, 1.55], [0.1, 1.66], [-0.6, 1.69], [-1.5, 1.665], [-2, 1.61], [-2.2, 1.35], [-2.34, 1.17], [-2.444, 1.11]],
+    belt: [[2.444, 0.875], [2, 0.98], [1.2, 1.06], [-1, 1.08], [-2, 1.1], [-2.3, 1.08], [-2.444, 1.045]],
     screen: [1.17, 0.5], rear: [-2.26, -2.05], glass: [[0.86, -0.08], [-0.17, -1.05], [-1.13, -1.92]], pillars: 3, wiper: 1 },
-  { id: "jeep-patriot", name: "Jeep Patriot", L: 4.41, W: 1.756, ax: [1.32, -1.315], r: 0.345, sill: 0.27, nose: 0.045, tail: 0.04, bow: 0.05, lean: 0.17, clad: 0.17, square: 1, rails: [0.15, -1.7], rim: [5, 0.07, 0.07, 1],
-    top: [[2.205, 0.95], [2.17, 1.03], [1.9, 1.075], [1.3, 1.12], [1.05, 1.135], [0.55, 1.55], [0.35, 1.625], [-0.4, 1.655], [-1.5, 1.64], [-1.92, 1.6], [-2.04, 1.36], [-2.13, 1.12], [-2.205, 1.08]],
-    belt: [[2.205, 0.9], [1.9, 1.02], [1, 1.07], [-1.8, 1.09], [-2.205, 1.02]],
+  { id: "jeep-patriot", name: "Jeep Patriot", L: 4.41, W: 1.756, ax: [1.32, -1.315], r: 0.345, sill: 0.27, nose: 0.045, tail: 0.04, bow: 0.05, lean: 0.17, clad: 0.21, square: 1, rails: [0.15, -1.7], rim: [5, 0.07, 0.07, 1], refined: 1, gap: 0.045, flare: [0.09, 0.026, undefined, 0.56, 0.48], mirror: [0.07, 0.085, 0.115, PLASTIC],
+    top: [[2.205, 0.95], [2.17, 1.03], [1.9, 1.075], [1.3, 1.12], [1.05, 1.135], [0.55, 1.55], [0.35, 1.625], [-0.4, 1.655], [-1.5, 1.64], [-1.92, 1.6], [-2.04, 1.36], [-2.13, 1.16], [-2.205, 1.12]],
+    belt: [[2.205, 0.9], [1.9, 1.02], [1, 1.07], [-1.8, 1.09], [-2.205, 1.065]],
     screen: [1.0, 0.57], rear: [-2.085, -1.95], glass: [[0.72, -0.1], [-0.2, -0.95], [-1.08, -1.72]], pillars: 2, wiper: 1 },
 ];
 export const CAR_KINDS = CARS.map((c) => c.id);
@@ -43,9 +43,9 @@ const curve = (P) => { const p = [...P].reverse(), n = p.length, d = p.slice(1).
 
 
 function shape(THREE, c, fine) {
-  const top = curve(c.top), belt = curve(c.belt), h = c.L / 2, col = new THREE.Color(), R = c.r + (c.gap ?? 0.06), hw = c.W / 2, N = fine ? 1 : 0;
+  const top = curve(c.top), belt = curve(c.belt), h = c.L / 2, col = new THREE.Color(), R = c.r + (c.gap ?? 0.06), Rb = R + (c.flare ? 0.02 : 0), hw = c.W / 2, N = fine ? 1 : 0;
   const wide = (x) => { const k = x > 0 ? c.nose : c.tail, d = Math.max(0, 1 - (h - Math.abs(x)) / (c.square ? 0.35 : 0.8)), e = Math.max(0, 1 - (h - Math.abs(x)) / 0.13); return hw * (1 - k * d * d) - (c.square ? 0.04 : 0.09) * e * e; };
-  const low = (x) => { let y = c.sill + 0.1 * Math.max(0, 1 - (h - Math.abs(x)) / 0.25); for (const a of c.ax) { const d = Math.abs(x - a); if (d < R) y = Math.max(y, c.r + Math.sqrt(R * R - d * d)); } return y; };
+  const low = (x) => { let y = c.sill + 0.1 * Math.max(0, 1 - (h - Math.abs(x)) / 0.25); for (const a of c.ax) { const d = Math.abs(x - a); if (d < Rb) y = Math.max(y, c.r + Math.sqrt(Rb * Rb - d * d)); } return y; };       // (under a flare the paint stops short, hidden)
   // the bumpers bow in plan and curve under: everything built below goes through this
   const warp = ([x, y, z]) => { const s = Math.sign(x), d = Math.min(1, Math.max(0, (Math.abs(x) - (h - 0.5)) / 0.5)), v = (y - 0.52) / 0.45; return [x - s * d * (c.bow * (s > 0 ? 1 : 0.7) * (z / hw) ** 2 + (c.square ? 0.02 : 0.045) * v * v), y, z]; };
   const T = 7, E = 5, ring = (x) => {                               // half of a cross-section: sill, door, shoulder, belt, roof edge, crown, middle
@@ -53,8 +53,9 @@ function shape(THREE, c, fine) {
     if (c.refined) { const u = (v) => Math.min(1, Math.max(0, v)), at = (y) => [y, w * (1 - 0.012 * u((y2 - y) / 0.16) - 0.028 * u((c.sill + 0.16 - y) / 0.16))]; return [at(y0), at(y0 + (y2 - y0) * 0.4), at(y0 + (y2 - y0) * 0.8), [y2, w], [Math.max(b, y2 + 0.01), wb], [t - e, wr], [t - e * 0.2, wr * 0.84], [t, 0]]; }   // (a crease along the shoulder)
     return [[y0, w * (0.955 + 0.045 * f)], [y0 + (y2 - y0) * 0.4, w * (0.978 + 0.022 * f)], [y0 + (y2 - y0) * 0.78, w], [y2, w * 0.996], [Math.max(b, y2 + 0.01), wb], [t - e, wr], [t - e * 0.2, wr * 0.84], [t, 0]];
   };
-  const xs = new Set([h, -h, ...(fine ? [0.012, 0.035, 0.07, 0.11, 0.2, 0.3] : [0.05, 0.2]).flatMap((k) => [h - k, k - h]), ...c.ax.flatMap((a) => (fine ? [-1, -0.98, -0.92, -0.8, -0.6, -0.33, 0, 0.33, 0.6, 0.8, 0.92, 0.98, 1] : [-1, -0.7, 0, 0.7, 1]).map((k) => a + k * R * 1.001)), ...c.top.map((p) => p[0])]);
-  if (fine) for (let x = -h; x < h; x += 0.12) xs.add(x);
+  const arch = !fine ? (c.flare ? [-1, -0.97, -0.75, -0.27, 0.27, 0.75, 0.97, 1] : [-1, -0.7, 0, 0.7, 1]) : c.flare ? [...Array(15)].map((_, i) => -Math.cos(i / 14 * Math.PI)) : [-1, -0.98, -0.92, -0.8, -0.6, -0.33, 0, 0.33, 0.6, 0.8, 0.92, 0.98, 1];
+  const xs = new Set([h, -h, ...(fine ? [0.012, 0.035, 0.07, 0.11, 0.2, 0.3] : [0.05, 0.2]).flatMap((k) => [h - k, k - h]), ...c.ax.flatMap((a) => arch.map((k) => a + k * Rb * 1.001)), ...c.top.map((p) => p[0]), ...(fine && c.flare ? [c.screen[0] + 0.035, c.screen[1] - 0.02, c.rear[0] - 0.02, c.rear[1] + 0.02] : [])]);
+  if (fine) for (let x = -h; x < h; x += 0.12) if (!c.flare || ![...xs].some((v) => Math.abs(v - x) < 0.045)) xs.add(x);
   const X = [...xs].filter((x) => Math.abs(x) <= h).sort((a, b) => a - b).filter((x, i, a) => !i || x - a[i - 1] > 0.006 || x === h), m = 2 * T + 1, P = [], I = [], raw = [], tags = [], add = (p) => { raw.push(p); P.push(...warp(p)); };
   /* the painted shell, one smooth skin, closed at both ends */
   for (const x of X) { const r = ring(x); for (let i = 0; i <= T; i++) add([x, r[i][0], -r[i][1]]); for (let i = T - 1; i >= 0; i--) add([x, r[i][0], r[i][1]]); }
@@ -86,22 +87,35 @@ function shape(THREE, c, fine) {
     for (let i = 0; i < n; i++) for (let j = 0; j + 1 < w.length; j++) { const a = xc ? xc[i] : x0 + (x1 - x0) * i / n, b = xc ? xc[i + 1] : x0 + (x1 - x0) * (i + 1) / n; quad(k, at(a, w[j]), at(b, w[j]), at(b, w[j + 1]), at(a, w[j + 1]), [x0 > 0 ? 1 : -1, 1.2, 0], c0); } on = null; };
   // on the nose (s = 1) or tail (-1), z0 to z1 as shares of its half-width, on both sides, between two heights (which may vary with z)
   const wn = wide(h) * 0.955, wt = wide(-h) * 0.955, end = (k, s, z0, z1, lo, hi, c0, out = 0.008) => { lo = F(lo); hi = F(hi); const w = s > 0 ? wn : wt, n = Math.max(1, Math.round(Math.abs(z1 - z0) * w / (fine ? 0.07 : 0.3))), zm = (z0 + z1) / 2; if ((z1 - z0) * w * (hi(zm) - lo(zm)) > 0.006) for (const g of [1, -1]) cut("end" + s, [(p) => g * p[2] - z0 * w - (z0 ? lip : 0), (p) => z1 * w - lip - g * p[2], (p) => p[1] - lo(g * p[2] / w) - lip, (p) => hi(g * p[2] / w) - lip - p[1]]); on = "end" + s; for (const g of [1, -1]) for (let i = 0; i < n; i++) { const a = z0 + (z1 - z0) * i / n, b = z0 + (z1 - z0) * (i + 1) / n, p = (z, f) => [s * (h + out), f(z), g * z * w]; quad(k, p(a, lo), p(b, lo), p(b, hi), p(a, hi), [s, 0, 0], c0); } on = null; };
-  const disc = (k, s, y, z, r, c0, out) => { const n = fine ? 14 : 8, q = (i) => [s * (h + out), y + r * Math.sin(i / n * 6.2832), z + r * Math.cos(i / n * 6.2832)]; for (let i = 0; i < n; i++) tri(k, [s * (h + out), y, z], q(i), q(i + 1), [s, 0, 0], c0); };
+  const disc = (k, s, y, z, r, c0, out) => { const n = fine ? (c.flare ? 24 : 14) : 8, q = (i) => [s * (h + out), y + r * Math.sin(i / n * 6.2832), z + r * Math.cos(i / n * 6.2832)]; for (let i = 0; i < n; i++) tri(k, [s * (h + out), y, z], q(i), q(i + 1), [s, 0, 0], c0); };
   // round a corner, from the end's edge to the flank's; and a rounded lump (its back cut off flat at x - cutAt)
-  const corner = (k, s, lo, hi, c0, out = 0.008) => { const x = s * (h - 0.004); out += 0.004; for (const g of [1, -1]) for (let i = 0; i < 4; i++) { const [y, v] = [i, i + 1].map((j) => lo + (hi - lo) * j / 4), e = s * (h + out), w = g * ((s > 0 ? wn : wt) - 0.002), p = (t) => [e, t, g * Math.max(Math.abs(w), sideZ(s * h, t) + 0.004)]; quad(k, [e, y, w], p(y), p(v), [e, v, w], [s, 0, 0], c0); quad(k, p(y), [x, y, g * (sideZ(x, y) + out)], [x, v, g * (sideZ(x, v) + out)], p(v), [s, 0, g], c0); } };
+  const corner = (k, s, lo, hi, c0, out = 0.008) => { const x = s * (h - 0.004); out += 0.004; const n = !c.flare ? 4 : hi - lo < 0.06 ? 1 : fine || hi - lo > 0.15 ? 3 : 1, e0 = s * (h + out - (c.flare ? 0.004 : 0)); for (const g of [1, -1]) for (let i = 0; i < n; i++) { const [y, v] = [i, i + 1].map((j) => lo + (hi - lo) * j / n), e = s * (h + out), w = g * ((s > 0 ? wn : wt) - (c.flare ? 0 : 0.002)), p = (t) => [e, t, g * Math.max(Math.abs(w), sideZ(s * h, t) + 0.004)]; quad(k, [e0, y, w], p(y), p(v), [e0, v, w], [s, 0, 0], c0); quad(k, p(y), [x, y, g * (sideZ(x, y) + out)], [x, v, g * (sideZ(x, v) + out)], p(v), [s, 0, g], c0); } };
   const blob = (k, x, y, z, a, b, d, c0, cutAt = 9) => { const n = fine ? 16 : 8, m = fine ? 8 : 4, e = (v) => Math.sign(v) * Math.abs(v) ** 0.7, p = (i, j) => { const u = i / n * 6.2832, v = (j / m - 0.5) * 3.1416; return [x + Math.max(-cutAt, a * e(Math.cos(v)) * e(Math.cos(u))), y + b * e(Math.sin(v)), z + d * e(Math.cos(v)) * e(Math.sin(u))]; }; for (let i = 0; i < n; i++) for (let j = 0; j < m; j++) { const q = [p(i, j), p(i + 1, j), p(i + 1, j + 1), p(i, j + 1)], o = [0, 1, 2].map((t) => (q[0][t] + q[1][t] + q[2][t] + q[3][t]) / 4 - [x, y, z][t]); quad(k, ...q, o, c0); } };
   const ramp = (a, b, y0, y1) => (z) => y0 + (y1 - y0) * Math.min(1, Math.max(0, (z - a) / (b - a)));
 
+  // from z0 round the corner and back along the flank for len, its lower and upper edges climbing by a and b per metre
+  const cap = (x) => ring(x)[E][0] - 0.004, wrap = (k, s, z0, lo, hi, len, a, b, c0, out = 0.008, rows = fine ? 2 : 1) => { const l = F(lo)(1), u = F(hi)(1), under = (x) => l + (h - s * x) * a; end(k, s, z0, 1, lo, hi, c0, out); corner(k, s, l, u, c0, out); if (len) side(k, s * (h - 0.004), s * (h - len), under, (x) => Math.max(under(x) + 0.004, Math.min(cap(x), u + (h - s * x) * b)), c0, out, rows); };
+  // the bottom of a bumper, back to the wheel arch
+  const skirt = (s, hi, c0, out = 0.01) => { end("trim", s, 0, 1, low(h) - 0.008, hi, c0, out); corner("trim", s, low(h) - 0.008, F(hi)(1), c0, out); side("trim", s * (h - 0.004), c.ax[s > 0 ? 0 : 1] + s * (R + 0.01), (x) => low(x) - 0.008, F(hi)(1), c0, out, fine ? 2 : 1); };
+  if (c.flare) for (const a of c.ax) for (const s of [1, -1]) {        // a raised band round each wheel arch, down to the sill
+    const [w, out, c0, ends = 0, doors = 0] = c.flare, path = [[1, 0, c.sill], ...[...arch].reverse().map((k) => [k, Math.sqrt(1 - k * k), c.r]), [-1, 0, c.sill]], rows = fine ? [[0, -0.012], [0, out], [w * 0.65, out * 0.9], [w, -0.004]] : [[0, out], [w, -0.004]];
+    const p = ([u, v, y0], [d, o]) => { const x = a + u * (R + d), y = y0 + v * (R + d); return [x, y, s * (sideZ(x, Math.max(y, low(x))) + o)]; };
+    const well = (q) => { const [x, y] = p(q, [0.002, 0]); return [[x, y, s * (sideZ(x, Math.max(y, low(x))) + (fine ? -0.008 : out - 0.001))], [x, y, s * (hw - 0.3)]]; };      // the wheel well's lining
+    for (let i = 0; i + 1 < path.length; i++) { const [a0, a1] = well(path[i]), [b0, b1] = well(path[i + 1]); quad("trim", a0, b0, b1, a1, [-(path[i][0] + path[i + 1][0]), -(path[i][1] + path[i + 1][1]), 0], 0x08090a); }
+    for (let i = 0; i + 1 < path.length; i++) for (let j = 0; j + 1 < rows.length; j++) { const u = (path[i][0] + path[i + 1][0]) / 2, v = (path[i][1] + path[i + 1][1]) / 2, dark = c0 ?? ((path[i][2] + path[i + 1][2]) / 2 + v * R < (u * a > 0 ? ends : doors) ? PLASTIC : undefined); quad(dark ? "trim" : "paint", p(path[i], rows[j]), p(path[i + 1], rows[j]), p(path[i + 1], rows[j + 1]), p(path[i], rows[j + 1]), j || !fine ? [u * 0.2, v * 0.2, s] : [-u, -v, 0], dark); }
+  }
   /* glass, with the pillars between the doors blacked out as on the real cars */
-  over("trim", c.screen[0] + 0.035, c.screen[1] - 0.02, 0.97, DARK, -1, 0.005); over("glass", ...c.screen, c.refined ? 0.945 : 0.92, GLASS); over("trim", c.rear[0] - 0.02, c.rear[1] + 0.02, 0.95, DARK, -1, 0.005); over("glass", ...c.rear, c.refined ? 0.925 : 0.89, GLASS);
-  side("trim", c.glass[0][0] + 0.04, c.glass[c.pillars - 1][1] - 0.02, (x) => belt(x) + 0.015, (x) => ring(x)[E][0] - 0.022, DARK, 0.005);
-  for (const [a, b] of c.glass) side("glass", a, b, (x) => belt(x) + 0.032, (x) => ring(x)[E][0] - 0.036, GLASS, 0.009);
-  side("trim", c.glass[0][0] + 0.12, c.glass[2][1] - 0.06, (x) => belt(x) + 0.002, (x) => belt(x) + 0.018, c.square || c.refined ? PLASTIC : CHROME, 0.011, 1);
-  if (c.refined) side("trim", c.ax[0] - R - 0.01, c.ax[1] + R + 0.01, c.sill, c.sill + 0.05, PLASTIC, 0.01, 1);     // a dark sill between painted arches
+  const kick = (x) => { if (!c.kick) return 0; const [from, up] = c.kick; return up * Math.min(1, Math.max(0, (from - x) / (from - c.glass[2][1]))); };      // the last window's sill climbs
+  over("trim", c.screen[0] + 0.035, c.screen[1] - 0.02, 0.97, DARK, -1, c.square ? 0.0075 : 0.005); over("glass", ...c.screen, c.refined ? 0.945 : 0.92, GLASS); over("trim", c.rear[0] - 0.02, c.rear[1] + 0.02, 0.95, DARK, -1, 0.005); over("glass", ...c.rear, c.refined ? 0.925 : 0.89, GLASS);
+  side("trim", c.glass[0][0] + 0.04, c.glass[c.pillars - 1][1] - 0.02, (x) => belt(x) + 0.015 + kick(x), (x) => ring(x)[E][0] - 0.022, DARK, 0.005);
+  if (c.pillars < 3 && c.refined) side("trim", c.glass[2][0] + 0.012, c.glass[2][1] - 0.012, (x) => belt(x) + 0.02, (x) => ring(x)[E][0] - 0.024, DARK, 0.005);
+  for (const [a, b] of c.glass) side("glass", a, b, (x) => belt(x) + 0.032 + kick(x), (x) => ring(x)[E][0] - 0.036, GLASS, 0.009);
+  side("trim", c.glass[0][0] + 0.12, c.refined ? c.glass[c.pillars - 1][1] + (c.kick ? 0 : -0.06) : c.glass[2][1] - 0.06, (x) => belt(x) + 0.002 + kick(x), (x) => belt(x) + 0.018 + kick(x), c.square || c.refined ? PLASTIC : CHROME, 0.011, 1);
+  if (c.refined) side("trim", c.ax[0] - R - 0.01, c.ax[1] + R + 0.01, c.sill - (c.flare ? 0.008 : 0), c.sill + c.clad, PLASTIC, 0.01, 1);     // a dark sill between the arches
   else side("trim", h - 0.02, -h + 0.02, low, (x) => low(x) + c.clad, PLASTIC, 0.012, 1);
   if (fine) {
-    const seam = (x) => side("trim", x - 0.005, x + 0.005, (y) => Math.max(low(y) + c.clad, c.sill + 0.12), (y) => belt(y) - 0.005, 0x141617, 0.004, 9), rearSeam = Math.max(c.glass[1][1] - 0.02, c.ax[1] + R * 0.72);
-    seam(Math.min(0.98, c.ax[0] - R - 0.02)); seam((c.glass[0][1] + c.glass[1][0]) / 2); seam(rearSeam);
+    const seam = (x) => side("trim", x - 0.005, x + 0.005, (y) => Math.max(low(y) + c.clad, c.sill + 0.12), (y) => belt(y) - 0.005, 0x141617, c.flare ? 0.007 : 0.004, 9), rearSeam = Math.max(c.glass[1][1] - 0.02, c.ax[1] + R * 0.72);
+    seam(Math.min(0.98, c.ax[0] - R - (c.flare ? c.flare[0] + 0.012 : 0.02))); seam((c.glass[0][1] + c.glass[1][0]) / 2); seam(rearSeam);
     for (const [, b] of c.glass.slice(0, 2)) { const x = b + 0.2, y = belt(x) - 0.1; for (const s of [1, -1]) c.refined ? blob("paint", x, y, s * (sideZ(x, y) + 0.018), 0.1, 0.015, 0.016, 0) : box(c.square ? "trim" : "paint", x, y, s * (sideZ(x, y) + 0.022), 0.095, 0.014, 0.012, PLASTIC); }
     if (!c.refined) side("trim", c.ax[1] + 0.02, c.ax[1] + 0.025, belt(c.ax[1]) - 0.17, belt(c.ax[1]) - 0.04, 0x2a2c2e, 0.004, 2);
     for (const s of [1, -1]) over("trim", h - 0.12, c.screen[0] + 0.06, s * 0.925, 0x141617, 0.915, 0.004);       // the hood's edges
@@ -114,7 +128,7 @@ function shape(THREE, c, fine) {
   /* faces and tails, one by one */
   if (c.id === "honda-civic") {
     // the front: one dark band from lamp to lamp, the lamps running back along the fenders to a point
-    const cap = (x) => ring(x)[E][0] - 0.004, d = (x) => h - x, lo = (x) => 0.566 + d(x) * 0.27, hi = (x) => Math.min(cap(x), 0.65 + d(x) * 0.19), SMOKE = 0x4b555c;
+    const d = (x) => h - x, lo = (x) => 0.566 + d(x) * 0.27, hi = (x) => Math.min(cap(x), 0.65 + d(x) * 0.19), SMOKE = 0x4b555c;
     end("trim", 1, 0, 1, 0.566, ramp(0.8, 1, 0.66, 0.645), DARK, 0.006); corner("trim", 1, 0.566, 0.645, DARK, 0.006); side("trim", h - 0.004, h - 0.52, lo, hi, DARK, 0.006, 2);
     end("glass", 1, 0.66, 1, 0.576, 0.638, SMOKE, 0.011); corner("glass", 1, 0.576, 0.638, SMOKE, 0.011); side("glass", h - 0.004, h - 0.48, (x) => lo(x) + 0.01, (x) => Math.max(lo(x) + 0.014, hi(x) - 0.008), SMOKE, 0.011, 2);
     end("glass", 1, 0.67, 1, 0.577, 0.59, LAMP, 0.015); corner("glass", 1, 0.577, 0.59, LAMP, 0.015); side("glass", h - 0.004, h - 0.42, (x) => lo(x) + 0.011, (x) => lo(x) + 0.023, LAMP, 0.015, 1);
@@ -130,29 +144,53 @@ function shape(THREE, c, fine) {
     end("trim", -1, 0, 0.44, 0.868, 0.882, 0x3a3d40); plate(-1, 0.76, 0.012);
     end("trim", -1, 0, 0.8, 0.31, ramp(0.5, 0.8, 0.39, 0.35), DARK); end("trim", -1, 0.7, 0.98, ramp(0.7, 0.98, 0.45, 0.43), ramp(0.7, 0.98, 0.475, 0.51), DARK, 0.007); end("glass", -1, 0.82, 0.96, 0.455, 0.485, RED, 0.012);
   } else if (c.id === "mazda-cx-5") {
-    const lo = ramp(0.2, 0.62, 0.49, 0.73); end("trim", 1, 0, 0.62, lo, ramp(0.4, 0.62, 0.815, 0.79), DARK); if (fine) for (let i = 0; i < 6; i++) end("trim", 1, 0, 0.3 + i * 0.05, 0.53 + i * 0.045, 0.538 + i * 0.045, 0x33373a, 0.012); end("trim", 1, 0, 0.68, (z) => lo(z) - 0.024, lo, CHROME, 0.018);
-    end("trim", 1, 0.62, 1, 0.715, 0.815, DARK, 0.006); end("glass", 1, 0.66, 1, ramp(0.66, 1, 0.735, 0.728), 0.8, LENS, 0.011); for (const z of [0.76, 0.92]) for (const g of [1, -1]) disc("glass", 1, 0.767, g * z * wn, 0.028, LAMP, 0.015);
-    side("glass", h - 0.004, h - 0.38, (x) => 0.728 + (h - x) * 0.17, (x) => Math.min(belt(x) + 0.03, 0.8 + (h - x) * 0.15), LENS);
-    end("trim", 1, 0, 0.92, 0.36, ramp(0.55, 0.92, 0.46, 0.41), PLASTIC); end("glass", 1, 0.72, 0.9, 0.425, 0.44, LAMP, 0.014); plate(1, 0.52, 0.03);
-    end("trim", -1, 0.5, 1, 0.855, 0.985, DARK, 0.006); end("glass", -1, 0.52, 1, ramp(0.52, 0.72, 0.9, 0.862), 0.978, RED, 0.01); for (const g of [1, -1]) { disc("glass", -1, 0.92, g * 0.84 * wt, 0.043, 0xd4231c, 0.014); disc("glass", -1, 0.92, g * 0.84 * wt, 0.026, DEEP, 0.017); }
-    side("glass", -h + 0.004, -h + 0.36, (x) => 0.862 + (x + h) * 0.28, (x) => Math.min(belt(x) + 0.02, 0.978 + (x + h) * 0.17), RED); plate(-1, 0.79, 0.012); end("trim", -1, 0, 1, 0.36, 0.56, PLASTIC); end("trim", -1, 0.72, 0.97, 0.565, 0.6, DEEP, 0.01); for (const g of [1, -1]) disc("trim", -1, 0.42, g * 0.62, 0.036, CHROME, 0.02);
+    // a dark shield with a bright lower edge that runs on under the slim lamps
+    const g0 = (z) => (z < 0.42 ? 0.55 : 0.55 + (z - 0.42) * 1.0), SMOKE = 0x4b555c, WINE = 0x86100d;
+    for (const [a, b] of [[0, 0.42], [0.42, 0.66]]) { end("trim", 1, a, b, g0, ramp(0.4, 0.66, 0.866, 0.85), DARK); end("trim", 1, a, b, (z) => g0(z) - 0.026, (z) => g0(z) + 0.004, CHROME, 0.018); }
+    if (fine) for (let i = 0; i < 6; i++) { const y = 0.6 + i * 0.042; end("trim", 1, 0, Math.min(0.6, 0.38 + (y - 0.55)), y, y + 0.007, 0x33373a, 0.012); }
+    end("trim", 1, 0.66, 0.8, 0.752, 0.765, CHROME, 0.018);
+    wrap("trim", 1, 0.63, 0.765, ramp(0.63, 1, 0.862, 0.84), 0.5, 0.25, 0.17, DARK, 0.005); wrap("glass", 1, 0.67, 0.776, ramp(0.67, 1, 0.85, 0.83), 0.44, 0.27, 0.17, SMOKE, 0.011);
+    for (const g of [1, -1]) disc("glass", 1, 0.812, g * 0.76 * wn, 0.027, LAMP, 0.016); end("glass", 1, 0.86, 0.98, 0.79, 0.802, LAMP, 0.016); side("glass", h - 0.02, h - 0.3, (x) => 0.784 + (h - x) * 0.27, (x) => 0.794 + (h - x) * 0.27, LAMP, 0.015, 1);
+    skirt(1, ramp(0.55, 1, 0.455, 0.42), PLASTIC); end("trim", 1, 0, 0.5, 0.375, 0.445, DARK, 0.015); end("trim", 1, 0.6, 0.94, 0.478, 0.5, DARK); plate(1, 0.475, 0.026);
+    // the tail: slim lamps that come to a point, a black bumper
+    wrap("trim", -1, 0.44, ramp(0.44, 0.72, 0.945, 0.872), 1.005, 0.44, 0.29, 0.1, DARK, 0.005); wrap("glass", -1, 0.48, ramp(0.48, 0.74, 0.957, 0.882), 0.996, 0.41, 0.29, 0.1, WINE, 0.011);
+    for (const g of [1, -1]) { disc("glass", -1, 0.94, g * 0.82 * wt, 0.04, 0xc4211b, 0.015); disc("glass", -1, 0.94, g * 0.82 * wt, 0.026, DEEP, 0.018); } side("glass", -h + 0.02, -h + 0.3, (x) => 0.93 + (x + h) * 0.24, (x) => 0.945 + (x + h) * 0.24, 0xc4211b, 0.015, 1);
+    plate(-1, 0.8, 0.012); if (fine) { end("trim", -1, 0, 0.8, 0.64, 0.647, 0x2a2c2e, 0.004); end("trim", -1, 0.8, 0.808, 0.64, 0.872, 0x2a2c2e, 0.004); }
+    skirt(-1, 0.55, PLASTIC); wrap("glass", -1, 0.7, 0.505, 0.53, 0.1, 0, 0, DEEP, 0.015, 1); for (const g of [1, -1]) disc("trim", -1, 0.41, g * 0.62 * wt, 0.036, CHROME, 0.02);
   } else if (c.id === "dodge-journey") {
-    end("trim", 1, 0, 0.5, ramp(0.1, 0.5, 0.64, 0.68), 0.845, CHROME, 0.006); end("trim", 1, 0, 0.47, ramp(0.1, 0.47, 0.662, 0.698), 0.828, DARK, 0.011); end("trim", 1, 0, 0.47, 0.742, 0.768, CHROME, 0.018); end("trim", 1, 0, 0.028, 0.65, 0.835, CHROME, 0.019);
-    end("trim", 1, 0.53, 1, 0.68, 0.84, DARK, 0.005); end("glass", 1, 0.55, 1, 0.692, 0.828, LENS, 0.011); for (const [z, r, k] of [[0.67, 0.042, LAMP], [0.84, 0.046, LAMP]]) for (const g of [1, -1]) disc("glass", 1, 0.765, g * z * wn, r, k, 0.015); side("glass", h - 0.004, h - 0.36, (x) => 0.692 + (h - x) * 0.2, (x) => Math.min(belt(x) + 0.02, 0.828 + (h - x) * 0.18), LENS); side("glass", h - 0.2, h - 0.34, (x) => 0.71 + (h - x) * 0.2, (x) => 0.77 + (h - x) * 0.2, AMBER, 0.012, 1);
-    end("trim", 1, 0, 0.6, ramp(0.35, 0.6, 0.37, 0.41), 0.48, DARK); end("trim", 1, 0.7, 0.92, 0.38, 0.5, DARK); for (const g of [1, -1]) disc("glass", 1, 0.44, g * 0.81 * wn, 0.04, LAMP, 0.015); plate(1, 0.56, 0.02);
-    end("glass", -1, 0.48, 1, 0.84, 1.0, RED); end("glass", -1, 0.5, 0.94, 0.875, 0.905, LENS, 0.012); side("glass", -h + 0.004, -h + 0.24, (x) => 0.84 + (x + h) * 0.1, (x) => Math.min(belt(x) + 0.02, 1.0 + (x + h) * 0.1), RED); end("trim", -1, 0, 0.42, 0.975, 0.995, CHROME, 0.011); plate(-1, 0.87, 0.012); end("trim", -1, 0, 0.96, 0.655, 0.67, 0x3a3d40); end("trim", -1, 0, 0.9, 0.36, 0.42, PLASTIC); end("trim", -1, 0.78, 0.96, 0.5, 0.535, DEEP, 0.01);
+    // a cross in a bright frame between big clear lamps
+    const CLEAR = 0xb4bec4;
+    end("trim", 1, 0, 0.5, ramp(0.36, 0.5, 0.665, 0.715), 0.892, CHROME, 0.006); end("trim", 1, 0, 0.465, ramp(0.34, 0.465, 0.692, 0.735), 0.868, DARK, 0.011);
+    if (fine) for (const y of [0.715, 0.74, 0.815, 0.84]) end("trim", 1, 0, 0.42, y, y + 0.006, 0x33373a, 0.014); end("trim", 1, 0, 0.47, 0.765, 0.795, CHROME, 0.019); end("trim", 1, 0, 0.036, 0.68, 0.88, CHROME, 0.021);
+    wrap("trim", 1, 0.515, 0.705, ramp(0.515, 1, 0.892, 0.872), 0.44, 0.3, 0.14, DARK, 0.005); wrap("glass", 1, 0.53, 0.716, ramp(0.53, 1, 0.88, 0.862), 0.4, 0.3, 0.14, CLEAR, 0.011);
+    for (const [z, r] of [[0.665, 0.052], [0.86, 0.056]]) for (const g of [1, -1]) { if (fine) disc("glass", 1, 0.795, g * z * wn, r, 0x8a959c, 0.015); disc("glass", 1, 0.795, g * z * wn, r * 0.72, LAMP, 0.018); }
+    side("glass", h - 0.22, h - 0.37, (x) => 0.73 + (h - x) * 0.3, (x) => 0.85 + (h - x) * 0.13, AMBER, 0.015, 1);
+    skirt(1, 0.385, PLASTIC); end("trim", 1, 0, 0.58, ramp(0.35, 0.58, 0.4, 0.43), 0.51, DARK); if (fine) for (const y of [0.435, 0.465]) end("trim", 1, 0, 0.54, y, y + 0.006, 0x33373a, 0.012);
+    end("trim", 1, 0.68, 0.95, 0.4, ramp(0.68, 0.95, 0.51, 0.47), DARK); for (const g of [1, -1]) { disc("trim", 1, 0.452, g * 0.8 * wn, 0.043, 0x5d6164, 0.012); disc("glass", 1, 0.452, g * 0.8 * wn, 0.034, LAMP, 0.016); } plate(1, 0.585, 0.022);
+    // the tail: wide lamps in two parts, on the tailgate and on the body
+    end("glass", -1, 0.4, 0.665, 0.865, 1.035, RED); wrap("glass", -1, 0.685, 0.865, 1.035, 0.3, 0.22, 0.05, RED);
+    if (fine) for (const y of [0.927, 0.968]) { end("glass", -1, 0.4, 0.665, y, y + 0.006, DEEP, 0.012); wrap("glass", -1, 0.685, y, y + 0.006, 0.2, 0.1, 0.1, DEEP, 0.012, 1); }
+    end("glass", -1, 0.42, 0.65, 0.936, 0.965, 0xd8b4ae, 0.012); if (fine) wrap("glass", -1, 0.7, 0.936, 0.965, 0.17, 0.1, 0.1, 0xc8675e, 0.012, 1);
+    end("trim", -1, 0, 0.37, 0.985, 1.0, CHROME, 0.011); plate(-1, 0.885, 0.012);
+    if (fine) end("trim", -1, 0.672, 0.679, 0.7, 1.04, 0x2a2c2e, 0.004); wrap("trim", -1, 0, 0.69, 0.697, 0.5, 0, 0, 0x2a2c2e, 0.004, 1);
+    skirt(-1, 0.385, PLASTIC); if (fine) wrap("glass", -1, 0.8, 0.5, 0.53, 0.08, 0, 0, DEEP, 0.01, 1);
   } else {
-    for (let i = 0; i < 4; i++) for (const g of i ? [1] : [1]) { const z = i * 0.107 / wn, w = 0.03 / wn; i ? end("trim", 1, z - w, z + w, 0.735, 0.92, DARK) : end("trim", 1, 0, w, 0.735, 0.92, DARK); }
-    for (const g of [1, -1]) { const z = g * (wn - 0.165); disc("trim", 1, 0.825, z, 0.118, CHROME, 0.007); disc("glass", 1, 0.825, z, 0.1, LENS, 0.013); disc("glass", 1, 0.825, z, 0.058, LAMP, 0.018); disc("trim", 1, 0.47, g * 0.62 * wn, 0.055, CHROME, 0.016); disc("glass", 1, 0.47, g * 0.62 * wn, 0.043, LAMP, 0.02); }
-    end("glass", 1, 0.9, 1, 0.68, 0.735, AMBER); side("glass", h - 0.004, h - 0.13, 0.68, 0.735, AMBER, 0.008, 1); end("trim", 1, 0, 1, 0.375, 0.61, PLASTIC); side("trim", h - 0.003, c.ax[0] + R * 0.98, low, 0.61, PLASTIC, 0.013); end("trim", 1, 0, 0.44, 0.41, 0.5, DARK, 0.013); plate(1, 0.6, 0.022);
-    end("glass", -1, 0.8, 1, 0.7, 1.03, RED); end("glass", -1, 0.83, 0.98, 0.82, 0.88, LENS, 0.012); side("glass", -h + 0.004, -h + 0.13, 0.7, 1.03, RED); plate(-1, 0.86, 0.012); end("trim", -1, 0, 0.42, 0.955, 0.985, 0x3a3d40); end("trim", -1, 0, 1, 0.375, 0.6, PLASTIC); side("trim", -h + 0.003, c.ax[1] - R * 0.98, low, 0.6, PLASTIC, 0.013);
+    // seven slots between round lamps, a black bumper with a lamp near each end
+    for (let i = 0; i < 4; i++) { const z = i * 0.107 / wn, w = 0.029 / wn; end("trim", 1, i ? z - w : 0, z + w, 0.735, 0.915, DARK); }
+    for (const g of [1, -1]) { const z = g * (wn - 0.155); disc("trim", 1, 0.825, z, 0.116, 0x6b7175, 0.007); disc("trim", 1, 0.825, z, 0.108, CHROME, 0.01); disc("glass", 1, 0.825, z, 0.098, 0xaeb8be, 0.014); disc("glass", 1, 0.825, z, 0.052, LAMP, 0.018); }
+    wrap("glass", 1, 0.86, 0.645, 0.7, 0.2, 0, 0, AMBER, 0.01, 1);
+    skirt(1, 0.6, PLASTIC); end("trim", 1, 0, 0.5, 0.41, 0.49, DARK, 0.015); for (const g of [1, -1]) { disc("trim", 1, 0.515, g * 0.68 * wn, 0.057, DARK, 0.015); disc("trim", 1, 0.515, g * 0.68 * wn, 0.05, CHROME, 0.018); disc("glass", 1, 0.515, g * 0.68 * wn, 0.042, LAMP, 0.022); } plate(1, 0.6, 0.022);
+    // the tail: tall upright lamps, a step pad on the bumper
+    wrap("glass", -1, 0.79, 0.735, 1.055, 0.15, 0, 0, RED); wrap("glass", -1, 0.79, 0.735, 0.865, 0.15, 0, 0, 0x74100d, 0.012); end("glass", -1, 0.83, 0.96, 0.785, 0.84, LENS, 0.016); wrap("glass", -1, 0.79, 0.865, 0.873, 0.15, 0, 0, DEEP, 0.016, 1);
+    plate(-1, 0.86, 0.012); box("paint", -h + 0.004, 0.99, 0, 0.022, 0.022, 0.36, 0); end("trim", -1, 0, 0.86, 0.655, 0.7, PLASTIC, 0.012); skirt(-1, 0.53, PLASTIC);
+    if (fine) end("trim", -1, 0.77, 0.777, 0.7, 1.06, 0x2a2c2e, 0.004);
   }
   end("glass", -1, 0, 0, 0, 0, RED); over("glass", c.rear[1] + 0.045, c.rear[1] + 0.02, 0.2, RED, -0.2, 0.012);     // the high brake light
 
   /* mirrors, rails, floor, wheels */
   const mx = c.glass[0][0] - 0.03, my = belt(mx) + 0.095;
   for (const s of [1, -1]) {
-    const mz = s * (wide(mx) + 0.1); if (c.refined) { blob("paint", mx + 0.015, my, mz, 0.085, 0.064, 0.108, 0, 0.045); quad("trim", [mx - 0.041, my - 0.046, mz - 0.08], [mx - 0.041, my - 0.046, mz + 0.08], [mx - 0.041, my + 0.046, mz + 0.08], [mx - 0.041, my + 0.046, mz - 0.08], [-1, 0, 0], 0x59636a); } else box("paint", mx + 0.02, my, mz, 0.05, 0.068, 0.098, 0, 0.7); if (!c.refined) box("trim", mx - 0.034, my, mz, 0.004, 0.056, 0.085, 0x59636a); c.refined ? box("trim", mx + 0.02, my - 0.045, s * (wide(mx) + 0.02), 0.026, 0.01, 0.06, PLASTIC) : box("trim", mx + 0.02, my - 0.075, s * (wide(mx) + 0.01), 0.03, 0.018, 0.07, PLASTIC);
+    const mz = s * (wide(mx) + 0.1); if (c.refined) { const [a, b, d, c0] = c.mirror ?? [0.085, 0.064, 0.108]; blob(c0 ? "trim" : "paint", mx + 0.015, my, mz, a, b, d, c0 ?? 0, 0.045); quad("trim", [mx - 0.041, my - 0.046, mz - 0.08], [mx - 0.041, my - 0.046, mz + 0.08], [mx - 0.041, my + 0.046, mz + 0.08], [mx - 0.041, my + 0.046, mz - 0.08], [-1, 0, 0], 0x59636a); } else box("paint", mx + 0.02, my, mz, 0.05, 0.068, 0.098, 0, 0.7); if (!c.refined) box("trim", mx - 0.034, my, mz, 0.004, 0.056, 0.085, 0x59636a); c.refined ? box("trim", mx + 0.02, my - 0.045, s * (wide(mx) + 0.02), 0.026, 0.01, 0.06, PLASTIC) : box("trim", mx + 0.02, my - 0.075, s * (wide(mx) + 0.01), 0.03, 0.018, 0.07, PLASTIC);
     if (c.rails) {                                                     // one bar along the roof, its ends running down into it
       const n = fine ? 16 : 5, [a, b] = c.rails, at = (i, j, up) => { const x = a + (b - a) * i / n, r = ring(x), e = Math.min(1, Math.min(i, n - i) / n * 8); return [x, r[E + 1][0] - 0.012 + up * (0.012 + 0.04 * e), s * (r[E + 1][1] * 0.98 + j * (up ? 0.015 : 0.02))]; };
       for (let i = 0; i < n; i++) { quad("trim", at(i, -1, 1), at(i + 1, -1, 1), at(i + 1, 1, 1), at(i, 1, 1), [0, 1, 0], PLASTIC); for (const j of [1, -1]) quad("trim", at(i, j, 0), at(i + 1, j, 0), at(i + 1, j, 1), at(i, j, 1), [0, 0.1, s * j], PLASTIC); }
@@ -163,7 +201,7 @@ function shape(THREE, c, fine) {
         const t = (i + 0.5) / n * 6.2832, out = [Math.cos(t), Math.sin(t), 0];
         lap(c.r, zi, c.r, z - s * 0.025, i, 0x151617, out); lap(c.r, z - s * 0.025, c.r * 0.93, z, i, 0x1c1d1f); lap(c.r * 0.93, z, c.r * 0.72, z - s * 0.004, i, 0x18191b); lap(c.r * 0.72, z - s * 0.002, c.r * 0.65, z - s * 0.012, i, 0xb2b6b9); lap(c.r * 0.65, z - s * 0.012, c.r * 0.62, z - s * 0.08, i, 0x5d6164, [-out[0], -out[1], 0]);
         tri("trim", [a, c.r, z - s * 0.08], q(c.r * 0.63, i, z - s * 0.08), q(c.r * 0.63, i + 1, z - s * 0.08), O, 0x131415); if (fine) lap(c.r * 0.42, z - s * 0.07, 0.05, z - s * 0.07, i, 0x6f7376);
-        { const back = (j) => { const p = q(R + 0.012, j, zb); return [p[0], Math.max(p[1], c.sill), zb]; }; tri("trim", [a, c.r, zb], back(i), back(i + 1), O, 0x08090a); } if (c.r + R * Math.sin(t) > c.sill - 0.03) { const lip = (j) => { const [x, y] = q(fine ? R + 0.004 : R / Math.cos(Math.PI / n), j, 0), v = Math.max(y, low(x)); return [[x, Math.max(y, c.sill), s * (sideZ(x, v) + (fine && !c.refined ? 0.009 : -0.008))], [x, Math.max(y, c.sill), zb]]; }, [a0, a1] = lip(i), [b0, b1] = lip(i + 1); quad("trim", a0, b0, b1, a1, [-out[0], -out[1], 0], 0x08090a); }
+        { const back = (j) => { const p = q(c.flare ? (R + 0.03) / Math.cos(Math.PI / n) : R + 0.012, j, zb); return [p[0], Math.max(p[1], c.sill), zb]; }; tri("trim", [a, c.r, zb], back(i), back(i + 1), O, 0x08090a); } if (!c.flare && c.r + R * Math.sin(t) > c.sill - 0.03) { const lip = (j) => { const [x, y] = q(fine ? R + 0.004 : R / Math.cos(Math.PI / n), j, 0), v = Math.max(y, low(x)); return [[x, Math.max(y, c.sill), s * (sideZ(x, v) + (fine && !c.refined ? 0.009 : -0.008))], [x, Math.max(y, c.sill), zb]]; }, [a0, a1] = lip(i), [b0, b1] = lip(i + 1); quad("trim", a0, b0, b1, a1, [-out[0], -out[1], 0], 0x08090a); }
       }
       const [count, w0, w1, twin] = c.rim; for (let i = 0; i < count; i++) for (let k = 0; k < twin; k++) { const t = i / count * 6.2832 + 0.3 + (twin > 1 ? (k - 0.5) * 0.36 : 0), u = [Math.cos(t), Math.sin(t)], p = (r, w, zz) => [a + u[0] * r - u[1] * w, c.r + u[1] * r + u[0] * w, zz], [i0, i1, r1] = [w0 / twin, (w1 + w0 * 0.3) / twin, c.r * 0.66]; quad("trim", p(0.03, -i0, z - s * 0.028), p(0.03, i0, z - s * 0.028), p(r1, i1, z - s * 0.01), p(r1, -i1, z - s * 0.01), O, c.refined ? 0x969ba0 : 0xc0c4c7); if (fine) for (const g of [1, -1]) quad("trim", p(0.03, g * i0, z - s * 0.028), p(r1, g * i1, z - s * 0.01), p(r1, g * i1, z - s * 0.05), p(0.03, g * i0, z - s * 0.06), [-u[1] * g, u[0] * g, 0], 0x7d8184); }
       for (let i = 0; i < 10; i++) { const e = (j) => [a + 0.062 * Math.cos(j / 10 * 6.2832), c.r + 0.062 * Math.sin(j / 10 * 6.2832), z - s * 0.024]; tri("trim", [a, c.r, z - s * 0.016], e(i), e(i + 1), O, 0xa9adb0); }
