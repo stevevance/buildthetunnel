@@ -9,10 +9,11 @@
  * Replaces OpenStreetMap way 35601477 only.
  *
  * Measured: the outline (OpenStreetMap); roof and penthouse heights (2022 LiDAR); the roof's plan (LiDAR and 2025 aerial).
- * Scaled: floor levels, bays, windows, moldings and the ground floor, from open photos of 2006-2024.
- * Assumed: most of the Jackson front above the street (from the 1916 drawing and its west end), the alley wall, relief depths, grime.
- * Not drawn: the 'L', signs, lettering, banners, sidewalk planters.
- * 31,458 triangles, 22 materials. Sources, licenses and notes: 243-s-wabash.md.
+ * Scaled: floor levels, bays, windows, moldings and the ground floor, from open photos of 2006-2026; the Jackson front and the
+ * alley wall from street panoramas of June 2026.
+ * Assumed: the Wabash front's north end bay, the penthouses' hidden sides, relief depths, grime.
+ * Not drawn: the 'L', signs, lettering, banners, floodlights, sidewalk planters, the repair scaffold of 2026.
+ * 30,956 triangles, 23 materials. Sources, licenses and notes: 243-s-wabash.md.
  */
 export const SOUTH_WABASH_243_CENTRE = [-87.625608, 41.878492];
 export const SOUTH_WABASH_243_BBOX = [-87.625932, 41.878349, -87.625267, 41.878627];   // west, south, east, north
@@ -37,9 +38,17 @@ const LEN = 52.2, W = 28.8;
 const NW = [-26.12, -13.64], SW = [-25.55, 15.18], SE = [26.61, 13.96], NE = [26.13, -14.72];
 const plan = (d, s) => { const u = d / LEN, v = s / W; return [0, 1].map((i) => (1 - u) * ((1 - v) * NW[i] + v * SW[i]) + u * ((1 - v) * NE[i] + v * SE[i])); };
 
-// ---------- the fronts: 5 bays on Wabash, 9 on Jackson, all 5.5 m, with a margin at each end ----------
-const BAY = 5.5;
-const SIDES = { w: { len: W, n: 5, margin: 0.65 }, j: { len: LEN, n: 9, margin: 1.35 } };
+/*
+ * ---------- the fronts: 5 bays on Wabash ("w"), 9 on Jackson ("j"), and one finished like them on the alley ("e") ----------
+ * bay: bay width; margin: wall before the first bay; half: half a street opening; second: second-floor window width;
+ * pair: how far the end bays' two windows sit from the bay's middle, and half their width; orn: spacing of the belt's ornaments.
+ */
+const SIDES = {
+  w: { len: W, n: 5, bay: 5.5, margin: 0.65, half: 2.0, second: 1.1, pair: [1.12, 0.58], orn: 1.1 },
+  j: { len: LEN, n: 9, bay: 5.62, margin: 0.7, half: 2.2, second: 1.23, pair: [1.26, 0.68], orn: 0.93 },
+  e: { len: 7.46, n: 1, bay: 5.62, margin: 0.92, half: 2.08, second: 1.18, pair: [1.26, 0.66], orn: 0.93 },
+};
+const DOORS_J = [2, 4, 6, 7, 8];                                             // the Jackson bays with a pair of doors, counted from 0 at Wabash
 // ---------- heights, meters above the sidewalk ----------
 const OPEN = 5.8, SECOND = [7.85, 10.1], BELT = [10.4, 11.5], BELT2 = [25.95, 26.55], CAP = 37.3, TOP = 39.2, ROOF = 38.7;
 const MIDDLE = [[11.8, 14.25], [15.6, 18.0], [19.35, 21.8], [23.2, 25.6]];   // [sill, head] of the four brick floors
@@ -71,6 +80,7 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
   const glazeMap = courses([231, 227, 214], "#d2ccba", 10, 32, 0.05, 1.2, 10);
   const terraMap = courses([226, 221, 206], "#bdb6a2", 4, 6, 0.05, 2.5, 12);
   const buffMap = courses([174, 147, 112], "#998163", 10, 32, 0.14, 1.2, 40);
+  const grayMap = courses([205, 203, 193], "#b7b3a6", 10, 32, 0.12, 1.2, 40);
   // The north wall in one picture: buff brick with the pale, worn patches of old whitewash near the ground
   const northMap = paint(1024, 768, (g, w, h) => {
     g.fillStyle = "#ab8f6b"; g.fillRect(0, 0, w, h);
@@ -96,13 +106,13 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
   const M = {
     rust: mat("rusticated stone base", 0xffffff, 0.9, rustMap), glaze: mat("cream glazed brick", 0xffffff, 0.8, glazeMap), terra: mat("terra cotta blocks", 0xffffff, 0.8, terraMap),
     trim: mat("terra cotta moldings", 0xe0dac7, 0.8), aged: mat("weathered cornice", 0xa39b86, 0.9), leaf: mat("carved capitals", 0xcfc5a8, 0.85), reveal: mat("smooth stone in the recesses", 0xcfc6ae, 0.9),
-    north: mat("north wall brick", 0xffffff, 0.95, northMap), buff: mat("buff brick", 0xffffff, 0.95, buffMap), roof: mat("white roof", 0xffffff, 0.95, roofMap), white: mat("white roofing", 0xe3e3de, 0.9),
+    north: mat("north wall brick", 0xffffff, 0.95, northMap), buff: mat("buff brick", 0xffffff, 0.95, buffMap), gray: mat("pale gray alley brick", 0xffffff, 0.95, grayMap), roof: mat("white roof", 0xffffff, 0.95, roofMap), white: mat("white roofing", 0xe3e3de, 0.9),
     frame: mat("dark window frames", 0x3a3936, 0.7), glass: mat("window glass", 0x5b6562, 0.5, null, 0.1), shop: mat("ground floor glass", 0x4c5552, 0.5, null, 0.1), band: mat("dark metal bands", 0x57534d, 0.7, null, 0.1),
     blue: mat("blue column", 0x2f86c8, 0.7), door: mat("doors", 0x25262a, 0.6, null, 0.1), iron: mat("fire escapes", 0x33322f, 0.8, null, 0.1), coping: mat("rusty coping", 0x8a5a43, 0.9),
     unit: mat("roof equipment", 0xc9cbc6, 0.75, null, 0.1), steel: mat("roof steel", 0x8b8c88, 0.8, null, 0.1), dark: mat("fans and vents", 0x4a4032, 0.9),
   };
   // meters for each repeat of a texture
-  const TILE = new Map([[M.rust, [3.66, 3.6]], [M.glaze, [2.4, 2.4]], [M.terra, [3.6, 3.6]], [M.buff, [2.4, 2.4]], [M.north, [LEN, TOP]], [M.roof, [LEN, -W]]]);
+  const TILE = new Map([[M.rust, [3.66, 3.6]], [M.glaze, [2.4, 2.4]], [M.terra, [3.6, 3.6]], [M.buff, [2.4, 2.4]], [M.gray, [2.4, 2.4]], [M.north, [LEN, TOP]], [M.roof, [LEN, -W]]]);
   const bins = new Map();                                   // positions and texture coordinates for each material
 
   // ======== parts, in (d, y, s) ========
@@ -137,9 +147,9 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
   };
 
   // ======== parts on a street front, in (u along it, y, o out from it) ========
-  // u runs south on Wabash ("w") and east on Jackson ("j"), so both start or end at the northwest or southwest corner
-  const P = (side, u, y, o) => (side === "w" ? [-o, y, u] : [u, y, W + o]);
-  const OUT = { w: [-1, 0, 0], j: [0, 0, 1] }, ALONG = { w: [0, 0, 1], j: [1, 0, 0] }, neg = (v) => v.map((x) => -x);
+  // u runs south on Wabash ("w"), east on Jackson ("j") and north on the alley ("e"), each from where the last one ends
+  const P = (side, u, y, o) => (side === "w" ? [-o, y, u] : side === "j" ? [u, y, W + o] : [LEN + o, y, W - u]);
+  const OUT = { w: [-1, 0, 0], j: [0, 0, 1], e: [1, 0, 0] }, ALONG = { w: [0, 0, 1], j: [1, 0, 0], e: [0, 0, -1] }, neg = (v) => v.map((x) => -x);
   /** An upright rectangle facing the street. */
   const front = (side, m, u0, u1, y0, y1, o) => face(m, [P(side, u0, y0, o), P(side, u1, y0, o), P(side, u1, y1, o), P(side, u0, y1, o)], OUT[side]);
   /** An upright cheek at u, from depth o0 to o1, facing along the front (dir 1) or back (-1). */
@@ -147,13 +157,14 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
   /** A level strip facing up or down. */
   const level = (side, m, u0, u1, y, o0, o1, up) => face(m, [P(side, u0, y, o0), P(side, u1, y, o0), P(side, u1, y, o1), P(side, u0, y, o1)], [0, up ? 1 : -1, 0]);
   /*
-   * A box on a front, from depth o0 out to o1, without a back. One that reaches the southwest corner is mitered: the Wabash piece
-   * turns the corner and the Jackson piece starts behind it. Its end faces stop at the wall there and at the two far ends.
+   * A box on a front, from depth o0 out to o1, without a back. One that reaches a street corner is mitered: the Wabash piece
+   * turns the southwest corner and the Jackson piece starts behind it; the Jackson piece turns the southeast corner the same way.
+   * Its end faces stop at the wall there and at the two far ends.
    */
   const fb = (side, m, u0, u1, y0, y1, o0, o1, skip = "") => {
-    const L = SIDES[side].len, atStart = u0 <= 0, atEnd = u1 >= L, end = side === "w" && atEnd ? L + o1 : u1;
+    const L = SIDES[side].len, atStart = u0 <= 0, atEnd = u1 >= L, end = side !== "e" && atEnd ? L + o1 : u1;
     front(side, m, u0, end, y0, y1, o1);
-    if (!skip.includes("l") && !(side === "j" && atStart)) cheek(side, m, u0, y0, y1, atStart ? 0 : o0, o1, -1);
+    if (!skip.includes("l") && !(side !== "w" && atStart)) cheek(side, m, u0, y0, y1, atStart ? 0 : o0, o1, -1);
     if (!skip.includes("r")) cheek(side, m, end, y0, y1, atEnd ? 0 : o0, o1, 1);
     if (!skip.includes("t")) level(side, m, u0, end, y1, o0, o1, true);
     if (!skip.includes("b")) level(side, m, u0, end, y0, o0, o1, false);
@@ -182,17 +193,17 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
     front(side, m, last, u1, sill, head, o);
   };
 
-  for (const side of ["w", "j"]) {
-    const { len, n, margin } = SIDES[side], line = (k) => margin + k * BAY, centre = (k) => margin + (k + 0.5) * BAY;
+  for (const side of ["w", "j", "e"]) {
+    const { len, n, bay, margin, half: HALF, second, pair, orn } = SIDES[side], line = (k) => margin + k * bay, centre = (k) => margin + (k + 0.5) * bay;
     /** Three windows side by side in a bay. */
     const three = (k, w, post3) => [-1, 0, 1].map((i) => { const c = centre(k) + i * (w + post3); return [c - w / 2, c + w / 2]; });
     const bays = [...Array(n).keys()];
 
     // ======== street level: deep openings between banded piers ========
-    const HALF = 2.0, DEEP = 1.1;
+    const DEEP = 1.1;
     // on Wabash the two northern bays are one opening, the entrance
     const openings = side === "w" ? [[centre(0) - HALF, centre(1) + HALF, "entrance"], [centre(2) - HALF, centre(2) + HALF, "doors"], ...[3, 4].map((k) => [centre(k) - HALF, centre(k) + HALF, "window"])]
-      : bays.map((k) => [centre(k) - HALF, centre(k) + HALF, k === 7 ? "doors" : "window"]);
+      : side === "j" ? bays.map((k) => [centre(k) - HALF, centre(k) + HALF, DOORS_J.includes(k) ? "doors" : "window"]) : [[centre(0) - HALF, centre(0) + HALF, "louver"]];
     let last = 0;
     for (const [a, b] of [...openings, [len, len]]) {
       // the pier before this opening: a wall face, a plinth, and raised blocks between beaded edges
@@ -204,6 +215,15 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
       last = b;
     }
     for (const [a, b, kind] of openings) {
+      if (kind === "louver") {
+        // on the alley the opening is closed with blocks up to 3.4 m, with dark louvers above
+        const lo = 3.4, back = -0.3; front(side, M.reveal, a, b, 0, lo, 0); level(side, M.reveal, a, b, lo, back, 0, true); level(side, M.reveal, a, b, OPEN, back, 0, false);
+        for (let i = 0; i < 5; i++) { const y = 1.05 + i * 0.475; fb(side, M.rust, a - 0.16, b + 0.16, y, y + 0.43, 0, 0.09, "lr"); }
+        cheek(side, M.reveal, a, lo, OPEN, back, 0, 1); cheek(side, M.reveal, b, lo, OPEN, back, 0, -1); front(side, M.frame, a, b, lo, OPEN, back);
+        for (let y = lo + 0.12; y < OPEN - 0.1; y += 0.2) fb(side, M.steel, a, b, y, y + 0.05, back, back + 0.12, "lr");
+        for (const u of [a + (b - a) / 3, b - (b - a) / 3]) fb(side, M.frame, u - 0.04, u + 0.04, lo, OPEN, back, back + 0.18, "tb");
+        continue;
+      }
       const deep = kind === "entrance" ? 2.2 : DEEP;
       cheek(side, M.reveal, a, 0, OPEN, -deep, 0, 1); cheek(side, M.reveal, b, 0, OPEN, -deep, 0, -1); level(side, M.reveal, a, b, OPEN, -deep, 0, false);
       front(side, M.shop, a, b, 0, OPEN, -deep);
@@ -231,36 +251,41 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
         for (const u of [c - 0.94, c + 0.04]) { fb(side, M.door, u, u + 0.9, 0.05, 2.3, -deep, -deep + 0.05, "b"); front(side, M.shop, u + 0.14, u + 0.76, 0.4, 2.15, -deep + 0.07); }
         level(side, M.reveal, c - 1.0, c + 1.0, 0.03, -deep, 0, true); rail(2.4);
       }
-      // the window's divisions: a narrow light at the north or west, two wide ones, a rail in each half
-      for (const u of [a + 0.05, a + 0.85, a + 2.45, b - 0.05]) { bar(u, kind === "doors" ? 2.4 : sill, 3.12); bar(u, 3.72, OPEN); }
+      // the window's divisions, with a rail in each half: on Wabash a narrow light at the north and two wide ones; on Jackson a wide one between two narrow ones
+      const c = (a + b) / 2, lights = side === "w" ? [a + 0.05, a + 0.85, a + 2.45, b - 0.05] : [a + 0.05, c - 0.97, c + 0.97, b - 0.05];
+      for (const u of lights) { bar(u, kind === "doors" ? 2.4 : sill, 3.12); bar(u, 3.72, OPEN); }
+      // the side lights beside the Jackson doors come down to the sloped sills
+      if (kind === "doors" && side === "j") for (const [p, q] of [[a, c - 1.0], [c + 1.0, b]]) { fb(side, M.frame, p, q, sill, sill + 0.09, -deep, -deep + 0.1, "lr"); for (const u of [p + 0.04, q - 0.04]) bar(u, sill, 2.4); }
       if (kind === "window") { rail(sill + 0.05); rail(2.2); } rail(3.8); rail(4.75); rail(OPEN - 0.05);
     }
 
     // ======== the block-faced wall over the openings, with the second floor's windows ========
-    windows(side, M.rust, 0, len, OPEN, BELT[0], bays.flatMap((k) => three(k, 1.1, 0.3)), ...SECOND, 0, 0.28);
+    windows(side, M.rust, 0, len, OPEN, BELT[0], bays.flatMap((k) => three(k, second, 0.3)), ...SECOND, 0, 0.28);
     for (const k of bays) {
-      const c = centre(k), h = 2.05;
+      const c = centre(k), h = 1.5 * second + 0.4, m = (second + 0.3) / 2;
       // the wide dark posts between the three windows and the pale molding round them
-      for (const o of [-0.7, 0.7]) front(side, M.frame, c + o - 0.15, c + o + 0.15, ...SECOND, 0.03);
+      for (const o of [-m, m]) front(side, M.frame, c + o - 0.15, c + o + 0.15, ...SECOND, 0.03);
       for (const o of [-1, 1]) fb(side, M.trim, c + o * h - 0.09, c + o * h + 0.09, SECOND[0], SECOND[1] + 0.12, 0, 0.06, "b");
       fb(side, M.trim, c - h - 0.09, c + h + 0.09, SECOND[1] + 0.12, SECOND[1] + 0.24, 0, 0.07); fb(side, M.trim, c - h - 0.12, c + h + 0.12, SECOND[0] - 0.16, SECOND[0], 0, 0.1);
     }
     if (side === "w") { const u = centre(3) + 0.5; oval(side, M.trim, u, 6.85, 0, 0.12, 0.42, 0.66); oval(side, M.reveal, u, 6.85, 0.12, 0.18, 0.3, 0.52); }
+    // Jackson has one too, over the doors at number 64, tucked up against the window sill
+    if (side === "j") { const u = centre(7); oval(side, M.trim, u, 7.15, 0, 0.2, 0.43, 0.65); oval(side, M.reveal, u, 7.15, 0.2, 0.26, 0.31, 0.51); }
 
     // the belt over the second floor: a dull frieze with small brackets, dentils and a ledge
     front(side, M.aged, 0, len, ...BELT, 0); fb(side, M.trim, 0, len, 10.36, 10.46, 0, 0.1); fb(side, M.trim, 0, len, 10.98, 11.06, 0, 0.14);
-    for (let i = 0, q = Math.round(len / 1.1); i < q; i++) { const u = (i + 0.5) * len / q; fb(side, M.trim, u - 0.09, u + 0.09, 10.56, 10.98, 0, 0.13, "t"); }
+    for (let i = 0, q = Math.round(len / orn); i < q; i++) { const u = (i + 0.5) * len / q; fb(side, M.trim, u - 0.09, u + 0.09, 10.56, 10.98, 0, 0.13, "t"); }
     for (let i = 0, q = Math.round(len / 0.32); i < q; i++) { const u = (i + 0.5) * len / q; fb(side, M.trim, u - 0.08, u + 0.08, 11.06, 11.2, 0, 0.26, "t"); }
     fb(side, M.trim, 0, len, 11.2, 11.34, 0, 0.42); fb(side, M.aged, 0, len, 11.34, 11.5, 0, 0.52);
 
     // ======== four floors of glazed brick: two single windows in the end bays, three together in the rest ========
     const edge = [BELT[1], 14.9, 18.7, 22.5, BELT2[0]];
     for (const [f, [y0, y1]] of MIDDLE.entries()) {
-      const list = bays.flatMap((k) => (k === 0 || k === n - 1 ? [-1.12, 1.12].map((o) => [centre(k) + o - 0.58, centre(k) + o + 0.58]) : three(k, 1.12, 0.28)));
+      const list = bays.flatMap((k) => (k === 0 || k === n - 1 ? [-pair[0], pair[0]].map((o) => [centre(k) + o - pair[1], centre(k) + o + pair[1]]) : three(k, 1.12, 0.28)));
       windows(side, M.glaze, 0, len, edge[f], edge[f + 1], list, y0, y1, 0, 0.24);
       for (const k of bays) {
         // a pale sill, and the terra cotta posts between grouped windows
-        if (k === 0 || k === n - 1) { for (const o of [-1.12, 1.12]) fb(side, M.trim, centre(k) + o - 0.68, centre(k) + o + 0.68, y0 - 0.14, y0, 0, 0.09); continue; }
+        if (k === 0 || k === n - 1) { for (const o of [-pair[0], pair[0]]) fb(side, M.trim, centre(k) + o - pair[1] - 0.1, centre(k) + o + pair[1] + 0.1, y0 - 0.14, y0, 0, 0.09); continue; }
         fb(side, M.trim, centre(k) - 2.08, centre(k) + 2.08, y0 - 0.14, y0, 0, 0.09);
         for (const o of [-0.7, 0.7]) front(side, M.trim, centre(k) + o - 0.14, centre(k) + o + 0.14, y0, y1, 0.03);
       }
@@ -305,25 +330,32 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
   // ======== north wall and alley wall ========
   face(M.north, [[0, 0, 0], [LEN, 0, 0], [LEN, TOP, 0], [0, TOP, 0]], [0, 0, -1]);
   for (const [d, y, w, h] of [[9.5, 7.6, 1.0, 0.5], [16.5, 9.4, 0.9, 0.5], [27, 7.2, 1.2, 0.6], [38, 9.8, 0.9, 0.5]]) box(M.frame, d, d + w, y, y + h, -0.05, 0, "s");   // small louvers
-  face(M.buff, [[LEN, 0, 0], [LEN, 0, W], [LEN, TOP, W], [LEN, TOP, 0]], [1, 0, 0]);
-  // plain alley windows on the building's own floors, and two service doors
-  for (const [y0, y1] of [SECOND, ...MIDDLE, ...UPPER]) for (const s of [3.2, 6.4, 9.6, 19.4, 22.6, 25.8]) {
-    box(M.frame, LEN, LEN + 0.05, y0, y1, s - 0.6, s + 0.6, "wb"); box(M.glass, LEN + 0.05, LEN + 0.1, y0 + 0.1, (y0 + y1) / 2 - 0.05, s - 0.5, s + 0.5, "w"); box(M.glass, LEN + 0.05, LEN + 0.13, (y0 + y1) / 2 + 0.05, y1 - 0.1, s - 0.5, s + 0.5, "w");
-    box(M.trim, LEN, LEN + 0.12, y0 - 0.14, y0, s - 0.7, s + 0.7, "w");
+  /*
+   * The alley wall north of its one finished bay: pale gray brick, two windows by themselves, a blank stretch, then two groups of
+   * three on every floor. u is measured north from Jackson.
+   */
+  const U0 = SIDES.e.len, singles = [[7.66, 8.86], [10.5, 11.6]], groups = [[18.7, 19.75, 20.2, 21.25, 21.7, 22.75], [23.8, 24.85, 25.25, 26.3, 26.7, 27.75]];
+  const alley = [...singles, ...groups.flatMap((g) => [[g[0], g[1]], [g[2], g[3]], [g[4], g[5]]])], rows = [SECOND, ...MIDDLE, ...UPPER];
+  front("e", M.gray, U0, W, 0, 7.0, 0);
+  rows.forEach(([y0, y1], i) => {
+    windows("e", M.gray, U0, W, i ? (rows[i - 1][1] + y0) / 2 : 7.0, i < rows.length - 1 ? (y1 + rows[i + 1][0]) / 2 : TOP, alley, y0, y1, 0, 0.22);
+    for (const [a, b] of [...singles, ...groups.map((g) => [g[0], g[5]])]) box(M.trim, LEN, LEN + 0.08, y0 - 0.13, y0, W - b - 0.08, W - a + 0.08, "w");   // sills
+  });
+  // low down: a louvered opening, a small window, a loading door and the black guard panel along the foot of the wall
+  const flat = (m, a, b, y0, y1, o) => box(m, LEN, LEN + o, y0, y1, W - b, W - a, "wb");
+  flat(M.frame, 7.7, 8.8, 3.45, 5.5, 0.06); for (let y = 3.55; y < 5.4; y += 0.2) flat(M.steel, 7.76, 8.74, y, y + 0.05, 0.13);
+  flat(M.frame, 10.6, 11.5, 4.6, 5.8, 0.06); flat(M.steel, 18.4, 24.4, 0, 2.9, 0.07);
+  flat(M.door, 0.35, 17.6, 0, 1.65, 0.17);
+  // one short fire escape under the north windows: a landing at the mezzanine, one at the second floor, and a stair between them
+  const F0 = 17.4, F1 = 22.9, OUTER = LEN + 1.7, iron = (d0, d1, y0, y1, a, b) => box(M.iron, d0, d1, y0, y1, W - b, W - a, "");
+  for (const [y, a, b] of [[3.9, F0, F1], [6.6, F0, F0 + 2.0]]) {
+    iron(LEN, OUTER, y, y + 0.08, a, b);
+    for (const r of [0.55, 1.05]) { iron(OUTER - 0.04, OUTER, y + r, y + r + 0.04, a, b); for (const u of y > 5 ? [a] : [a, b - 0.04]) iron(LEN, OUTER - 0.04, y + r, y + r + 0.04, u, u + 0.04); }
+    for (let k = 0, q = Math.round((b - a) / 0.9); k <= q; k++) { const u = a + 0.02 + k * (b - a - 0.04) / q; iron(OUTER - 0.035, OUTER - 0.005, y + 0.08, y + 1.05, u - 0.015, u + 0.015); }
   }
-  for (const [a, b, h] of [[4, 7.4, 3.2], [20.5, 21.7, 2.3]]) box(M.steel, LEN, LEN + 0.07, 0, h, a, b, "wb");
-  // two fire escapes: a landing at each floor with rails, and a stair down to the next
-  for (const s0 of [2.4, 18.6]) {
-    const s1 = s0 + 4.9, d0 = LEN + 0.16, d1 = LEN + 1.05, ys = [SECOND, ...MIDDLE, ...UPPER].map(([y]) => y - 0.3);
-    ys.forEach((y, i) => {
-      box(M.iron, d0 - 0.16, d1, y, y + 0.07, s0, s1, ""); for (const r of [0.5, 0.95]) { box(M.iron, d1 - 0.04, d1, y + r, y + r + 0.04, s0, s1, ""); for (const s of [s0, s1 - 0.04]) box(M.iron, d0 - 0.16, d1 - 0.04, y + r, y + r + 0.04, s, s + 0.04, ""); }
-      for (let k = 0; k <= 5; k++) { const s = s0 + 0.02 + k * (s1 - s0 - 0.04) / 5; box(M.iron, d1 - 0.035, d1 - 0.005, y + 0.07, y + 0.95, s - 0.015, s + 0.015, "bt"); }
-      if (!i) return;
-      const lo = ys[i - 1] + 0.07, [a, b] = i % 2 ? [s0 + 0.7, s1 - 0.7] : [s1 - 0.7, s0 + 0.7];
-      for (const d of [d0 + 0.32, d1 - 0.1]) for (const o of [-1, 1]) face(M.iron, [[d + o * 0.02, lo, a], [d + o * 0.02, lo + 0.24, a], [d + o * 0.02, y, b], [d + o * 0.02, y - 0.24, b]], [o, 0, 0]);
-      for (let k = 1; k < 12; k++) { const t = k / 12, s = a + (b - a) * t, h = lo + (y - lo) * t; box(M.iron, d0 + 0.34, d1 - 0.12, h - 0.02, h + 0.02, s - 0.12, s + 0.12, "we"); }
-    });
-  }
+  iron(LEN, LEN + 0.8, 6.6, 6.68, F0 + 2.0, F1); iron(LEN + 0.76, LEN + 0.8, 7.65, 7.69, F0 + 2.0, F1); iron(LEN + 0.76, LEN + 0.8, 7.15, 7.19, F0 + 2.0, F1); iron(LEN, LEN + 0.76, 7.65, 7.69, F1 - 0.04, F1);   // the way along the windows
+  for (const d of [LEN + 0.92, OUTER - 0.06]) for (const o of [-1, 1]) face(M.iron, [[d + o * 0.02, 3.98, W - F1 + 0.5], [d + o * 0.02, 4.22, W - F1 + 0.5], [d + o * 0.02, 6.6, W - F0 - 2.0], [d + o * 0.02, 6.36, W - F0 - 2.0]], [o, 0, 0]);
+  for (let k = 1; k < 13; k++) { const f = k / 13, u = F1 - 0.5 + (F0 + 2.0 - F1 + 0.5) * f, y = 3.98 + 2.6 * f; iron(LEN + 0.95, OUTER - 0.09, y - 0.02, y + 0.02, u - 0.12, u + 0.12); }
 
   // ======== the main roof and its low parapet ========
   const T = 0.35, CT = TOP + 0.1;
@@ -338,11 +370,11 @@ export function buildSouthWabash243({ THREE, origin = SOUTH_WABASH_243_CENTRE } 
   /** A brick penthouse with a white roof inside a slim edge; it starts at the parapet's level where it meets an outer wall. */
   const house = (m, d0, d1, s0, s1, top, edge) => { box(m, d0, d1, B, top, s0, s1, "bt"); box(edge, d0 - 0.06, d1 + 0.06, top, top + 0.14, s0 - 0.06, s1 + 0.06, "b"); box(M.white, d0 + 0.25, d1 - 0.25, top + 0.14, top + 0.19, s0 + 0.25, s1 - 0.25); };
   // the long bar and the wider block at the northeast, as one L-shaped penthouse
-  box(M.buff, 11.8, 34.1, B, 43.2, 0.03, 6.9, "bte"); box(M.buff, 34.1, E, B, 43.2, 0.03, 11.2, "btw"); face(M.buff, [[34.1, B, 6.9], [34.1, B, 11.2], [34.1, 43.2, 11.2], [34.1, 43.2, 6.9]], [-1, 0, 0]);
+  box(M.buff, 11.8, 34.1, B, 43.2, 0.03, 6.9, "bte"); box(M.buff, 34.1, E, B, 43.2, 0.03, 11.2, "btwe"); box(M.gray, 34.1, E, B, 43.2, 0.03, 11.2, "wnsbt"); face(M.buff, [[34.1, B, 6.9], [34.1, B, 11.2], [34.1, 43.2, 11.2], [34.1, 43.2, 6.9]], [-1, 0, 0]);
   box(M.trim, 11.74, 34.04, 43.2, 43.34, -0.03, 6.96, "be"); box(M.trim, 34.04, E + 0.06, 43.2, 43.34, -0.03, 11.26, "b");
   box(M.white, 12.05, 33.9, 43.34, 43.4, 0.25, 6.7); box(M.white, 34.3, E - 0.25, 43.34, 43.4, 0.25, 11.0);
   // the tall elevator and tank tower, its lower half to the west, and the small block beside it
-  house(M.buff, 43.5, E, 11.4, 17.7, 56.9, M.coping); house(M.buff, 39.8, 43.4, 11.4, 17.7, 46.9, M.coping); house(M.buff, 45.7, E, 18.0, 22.8, 43.3, M.trim);
+  house(M.gray, 43.5, E, 11.4, 17.7, 56.9, M.coping); house(M.gray, 39.8, 43.4, 11.4, 17.7, 46.9, M.coping); house(M.gray, 45.7, E, 18.0, 22.8, 43.3, M.trim);
   for (const y of [47.2, 51.4]) box(M.trim, 43.42, E + 0.05, y, y + 0.12, 11.33, 17.77);
   for (const [d, s] of [[41, 17.7], [47.4, 22.8]]) { box(M.steel, d, d + 0.95, ROOF, ROOF + 2.1, s, s + 0.05, "nb"); box(M.trim, d - 0.1, d + 1.05, ROOF + 2.1, ROOF + 2.22, s, s + 0.14, "n"); }
   for (const d of [15, 20.5, 26]) { box(M.frame, d, d + 1.6, 40.3, 41.7, 6.9, 6.95, "n"); box(M.glass, d + 0.1, d + 1.5, 40.4, 41.6, 6.95, 7.0, "n"); }
