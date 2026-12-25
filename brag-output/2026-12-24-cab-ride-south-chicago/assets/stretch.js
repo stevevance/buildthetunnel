@@ -248,13 +248,13 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
   for (let d = A0; d < A1; d += 4) {
     const e = d + 4, q = (m, s0, s1, r0, r1, y) => m.quad(SB.at(d, s1, y), SB.at(e, r1, y), SB.at(e, r0, y), SB.at(d, s0, y)), up = -0.2;
     if (onX(d + 2, 3)) continue; const a = N(d) - roadN, b = N(e) - roadN;
-    tar.paint(0x77777a, 0.97 + 0.06 * hash(d * 1.9)); q(tar, a, N(d), b, N(e), -0.158); if (d < 3560) q(tar, 2.75, 2.75 + roadS, 2.75, 2.75 + roadS, -0.158);   // the whole roadway, its parking lane too
-    tar.paint(0x5a5a5c); if (hash(d * 4.7) < 0.35) { const o = -1.5 - 7 * hash(d * 2.2); q(tar, N(d) + o, N(d) + o + 0.07, N(e) + o + 0.5, N(e) + o + 0.57, -0.152); }   // (a tarred crack)
+    tar.paint(0x77777a, 0.97 + 0.06 * hash(d * 1.9)); q(tar, a, N(d), b, N(e), -0.122); if (d < 3560) q(tar, 2.75, 2.75 + roadS, 2.75, 2.75 + roadS, -0.122);   // the whole roadway, its parking lane too
+    tar.paint(0x5a5a5c); if (hash(d * 4.7) < 0.35) { const o = -1.5 - 7 * hash(d * 2.2); q(tar, N(d) + o, N(d) + o + 0.07, N(e) + o + 0.5, N(e) + o + 0.57, -0.115); }   // (a tarred crack)
     if (d < 3640) { pave.paint(0xc2bdb1, 0.96 + 0.08 * hash(d)); const wide = d > 3398 && d < 3620 ? 3.2 : 5.4; q(pave, a - wide, a, b - wide, b, up + 0.15); pave.paint(0x8d5e4d); q(pave, a - 1.1, a - 0.2, b - 1.1, b - 0.2, up + 0.162); stone.paint(0xbdb8ac); const c = SB.at(d + 2, (a + b) / 2 - 0.08, up + 0.08), t = SB.dir(d + 2); stone.box(c[0], c[1], c[2], 2.02, 0.09, 0.09, t[0], t[2]); }
     const s = 2.75 + roadS; if (d < 3560) { pave.paint(0xc2bdb1, 0.96 + 0.08 * hash(d + 1)); q(pave, s, s + 4.6, s, s + 4.6, up + 0.15); pave.paint(0x8d5e4d); q(pave, s + 0.2, s + 1.1, s + 0.2, s + 1.1, up + 0.162); stone.paint(0xbdb8ac); const c = SB.at(d + 2, s + 0.08, up + 0.08), t = SB.dir(d + 2); stone.box(c[0], c[1], c[2], 2.02, 0.09, 0.09, t[0], t[2]); }
   }
   for (const x of D.crossings) if (x > A0 - 10 && x < 3640) for (const s of [-1, 1]) {
-    const c = x + s * 9.3; for (const [l, r] of [[N(c) - roadN, N(c)], [2.75, 2.75 + roadS]]) { pave.paint(0x8d5e4d); pave.quad(SB.at(c - 1.4, r, -0.115), SB.at(c + 1.4, r, -0.115), SB.at(c + 1.4, l, -0.115), SB.at(c - 1.4, l, -0.115)); pave.paint(0xe9e7e0); for (const k of [-1.55, 1.4]) pave.quad(SB.at(c + k, r, -0.11), SB.at(c + k + 0.15, r, -0.11), SB.at(c + k + 0.15, l, -0.11), SB.at(c + k, l, -0.11)); }
+    const c = x + s * 9.3; for (const [l, r] of [[N(c) - roadN, N(c)], [2.75, 2.75 + roadS]]) { pave.paint(0x8d5e4d); pave.quad(SB.at(c - 1.4, r, -0.1), SB.at(c + 1.4, r, -0.1), SB.at(c + 1.4, l, -0.1), SB.at(c - 1.4, l, -0.1)); pave.paint(0xe9e7e0); for (const k of [-1.55, 1.4]) pave.quad(SB.at(c + k, r, -0.092), SB.at(c + k + 0.15, r, -0.092), SB.at(c + k + 0.15, l, -0.092), SB.at(c + k, l, -0.092)); }
   }
   const spots = [], people = [], fence = (d0, d1, s, h, step, iron) => {      // iron pickets, or a chain-link fence's posts and rails
     for (let d = d0; d < d1; d += 3) { const e = Math.min(d + 3, d1); if (onX(d + 1.5, 2)) continue; metal.paint(iron ? 0x15171a : 0x8d9294); for (const y of iron ? [0.15, h - 0.2] : [h]) metal.rod(SB.at(d, s, y), SB.at(e, s, y), 0.022); metal.rod(SB.at(d, s, -0.1), SB.at(d, s, h + (iron ? 0.12 : 0)), iron ? 0.045 : 0.03); if (iron) for (let k = d + step; k < e; k += step) metal.rod(SB.at(k, s, 0), SB.at(k, s, h), 0.011); }
@@ -280,10 +280,12 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
   const K = peopleKit({ THREE, fine: true }), KIND = ["commuter", "student", "nurse", "trades", "elder", "dress", "commuter", "student"];
   for (let i = 0; i < 64; i++) {
     const d = A0 + 6 + hash(i * 3.7) * (A1 - A0 - 180), side = hash(i * 9.1) < 0.68 ? -1 : 1; if (side > 0 && d > 3540) continue;
-    const s = side < 0 ? N(d) - roadN - 1.7 - 2.3 * hash(i * 5.5) : 2.75 + roadS + 1.6 + 1.3 * hash(i * 5.5), p = SB.at(d, s), t = SB.dir(d), g = K.person(KIND[i % 8], 100 + i), w = hash(i * 2.9) < 0.5 ? 1 : -1;
-    g.position.set(p[0], -0.05 + 0.02, p[2]); g.rotation.y = Math.atan2(t[0] * w, t[2] * w) + (hash(i * 8.3) - 0.5) * 0.7; people.push(g);
+    const s = side < 0 ? N(d) - roadN - (d > 3390 && d < 3625 ? 1.3 + 0.6 * hash(i * 5.5) : 1.7 + 2.3 * hash(i * 5.5)) : 2.75 + roadS + 1.6 + 1.3 * hash(i * 5.5), p = SB.at(d, s), t = SB.dir(d), g = K.person(KIND[i % 8], 100 + i), w = hash(i * 2.9) < 0.5 ? 1 : -1;
+    if ([3364.3, 3464.3, 3520.1].some((v) => Math.abs(v - d) < 0.4)) continue;                     // (they would stand in a planter or each other: lint.html)
+    g.position.set(p[0], onX(A0 + 4 * Math.floor((d - A0) / 4) + 2, 3) ? 0.01 : 0.15, p[2]); g.rotation.y = Math.atan2(t[0] * w, t[2] * w) + (hash(i * 8.3) - 0.5) * 0.7; people.push(g);
   }
-  const crowd = K.bake(people); crowd.castShadow = true; scene.add(crowd);
+  const crowd = K.bake(people); crowd.userData.people = people.map((g) => g.position.toArray());   // (for lint.html)
+  crowd.castShadow = true; scene.add(crowd);
 
   const put = (m, mat, cast = true) => { for (const x of m.meshes(mat)) { x.castShadow = cast; x.receiveShadow = true; scene.add(x); } };
   put(brickB, wallMat()); put(siding, wallMat(true)); put(stone, lit({ roughness: 0.9 }, "concrete")); put(glass, lit({ roughness: 0.12, metalness: 0.25 })); put(metal, lit({ roughness: 0.6 })); put(roof, lit({}, "concrete")); put(pave, lit({}, "concrete"), false); put(tar, lit({}, "asphalt"), false);

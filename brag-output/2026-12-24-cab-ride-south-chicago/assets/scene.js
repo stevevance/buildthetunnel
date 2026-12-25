@@ -137,7 +137,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   } else flat([[-far, -far], [far, -far], [far, far], [-far, far]].map(([x, z]) => [x + 4000, z + 12000]), 0, S.grain(new THREE.MeshStandardMaterial({ color: 0x8d9577, roughness: 1 }), "grass"));
   {
     const M = { park: S.grain(new THREE.MeshStandardMaterial({ color: 0x74905a, roughness: 1 }), "grass"), pitch: new THREE.MeshStandardMaterial({ color: 0x8b8a6c, roughness: 1 }), parking: S.grain(new THREE.MeshStandardMaterial({ color: 0x83827f, roughness: 1 }), "asphalt"),
-      beach: S.grain(new THREE.MeshStandardMaterial({ color: 0xd9cba6, roughness: 1 }), "ground"), water: new THREE.MeshStandardMaterial({ color: 0x3d7089, roughness: 0.35 }) }, Y = { park: 0.012, beach: 0.014, pitch: 0.018, parking: 0.02, water: 0.025 };
+      beach: S.grain(new THREE.MeshStandardMaterial({ color: 0xd9cba6, roughness: 1 }), "ground"), water: new THREE.MeshStandardMaterial({ color: 0x3d7089, roughness: 0.35 }) }, Y = { park: 0.006, beach: 0.007, pitch: 0.013, parking: 0.013, water: 0.026 };
     for (const a of D.areas) if (!(a.k === "water" && a.rel)) { const q = pairs(a.p); if (!q.some(([x, z]) => in63(x, z))) flat(q, Y[a.k], M[a.k]); }
   }
 
@@ -150,14 +150,14 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   const line71 = (n) => n === "East 71st Street" || n === "South Exchange Avenue";
   {
     const road = batch(), walk = batch(), mark = batch();
-    const Y = { service: 0.03, footway: 0.055, path: 0.055, pedestrian: 0.055, cycleway: 0.055, residential: 0.04, unclassified: 0.04 };
+    const Y = { service: 0.046, footway: 0.07, path: 0.07, pedestrian: 0.07, cycleway: 0.07, residential: 0.053, unclassified: 0.053 };   // layers at least 6 mm apart, or they flicker (lint.html): 71st St's walks 0.02, the track bed 0.03, streets 0.046 to 0.06, walks 0.07, their lines, crossings 0.092
     for (const r of D.roads) {
       const q = pairs(r.p); if (q.every(([x, z]) => in63(x, z))) continue;
-      const foot = ["footway", "path", "pedestrian", "cycleway"].includes(r.k), y = r.b ? 5 : Y[r.k] ?? 0.05;
-      if (foot) { if (r.f === "crossing") { mark.paint(0xd8d6cf); ribbon(mark, q, r.w / 2, r.w / 2, 0.062); } else { walk.paint(0xb9b4a8, 0.94 + 0.1 * hash(q[0][0])); ribbon(walk, q, r.w / 2, r.w / 2, y); } continue; }
-      road.paint(r.k === "service" ? 0x8b8984 : 0x77777a, 0.94 + 0.1 * hash(q[0][1])); ribbon(road, q, r.w / 2, r.w / 2, y);
-      if (line71(r.n) && r.k !== "service") { walk.paint(0xb9b4a8); ribbon(walk, q, r.w / 2 + 4.6, r.w / 2 + 4.6, 0.028); if (r.o) { mark.paint(0xe6e4de); for (let i = 0; i + 1 < q.length; i++) { const [u, v] = [q[i], q[i + 1]], n = Math.max(1, Math.round(Math.hypot(v[0] - u[0], v[1] - u[1]) / 8)); for (let k = 0; k < n; k++) { const f = (j) => [mix(u[0], v[0], j / n), mix(u[1], v[1], j / n)], c = SB.near(...f(k + 0.5)); if (c.d > 2838 && c.d < (c.side < 0 ? 3738 : 3560)) continue; ribbon(mark, [f(k), f(k + 1)], -(r.w / 2 - 2.5), r.w / 2 - 2.35, y + 0.012); } } } }
-      else if (["primary", "secondary", "tertiary", "trunk"].includes(r.k) && !r.o) { mark.paint(0xd9b64a); ribbon(mark, q, 0.2, -0.08, y + 0.012); ribbon(mark, q, -0.08, 0.2, y + 0.012); }
+      const foot = ["footway", "path", "pedestrian", "cycleway"].includes(r.k), y = r.b ? 5 : Y[r.k] ?? 0.06;
+      if (foot) { if (r.f === "crossing") { mark.paint(0xd8d6cf); ribbon(mark, q, r.w / 2, r.w / 2, 0.092); } else { walk.paint(0xb9b4a8, 0.94 + 0.1 * hash(q[0][0])); ribbon(walk, q, r.w / 2, r.w / 2, y); } continue; }
+      road.paint(r.k === "service" ? 0x8b8984 : 0x77777a, line71(r.n) ? 0.985 : 0.94 + 0.1 * hash(q[0][1])); ribbon(road, q, r.w / 2, r.w / 2, y);
+      if (line71(r.n) && r.k !== "service") { walk.paint(0xb9b4a8); ribbon(walk, q, r.w / 2 + 4.6, r.w / 2 + 4.6, 0.02); if (r.o) { mark.paint(0xe6e4de); for (let i = 0; i + 1 < q.length; i++) { const [u, v] = [q[i], q[i + 1]], n = Math.max(1, Math.round(Math.hypot(v[0] - u[0], v[1] - u[1]) / 8)); for (let k = 0; k < n; k++) { const f = (j) => [mix(u[0], v[0], j / n), mix(u[1], v[1], j / n)], c = SB.near(...f(k + 0.5)); if (c.d > 2838 && c.d < (c.side < 0 ? 3738 : 3560)) continue; ribbon(mark, [f(k), f(k + 1)], -(r.w / 2 - 2.5), r.w / 2 - 2.35, y + 0.016); } } } }
+      else if (["primary", "secondary", "tertiary", "trunk"].includes(r.k) && !r.o) { mark.paint(0xd9b64a); ribbon(mark, q, 0.2, -0.08, y + 0.012); ribbon(mark, q, -0.08, 0.2, y + 0.016); }
     }
     add(road.meshes(lit({}, "asphalt"))); add(walk.meshes(lit({}, "concrete"))); add(mark.meshes(lit()));
   }
@@ -398,7 +398,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   });
   for (const [l, fill] of [[PARK.areas.filter((a) => a[0] === "parking").map((a) => a[1]), 0.5], [TERMINAL.filter((a) => a[0] === "parking" && a[3].length < 60).map((a) => a[3]), 0.42]]) for (const p of l) lotCars({ q: pairs(p), fill, hash, put: car });
   metraLotCars({ hash, put: car });
-  scene.add(buildCars({ THREE, cars: cars.map(([x, z, heading, n]) => ({ x, z, y: 0.05, heading, kind: Math.floor(hash(n * 3.31 + 0.7) * 4), color: PAINT[Math.floor(hash(n * 7.7) * PAINT.length)], near: Math.abs(SB.near(x, z).side) < 24 })) }).group);
+  scene.add(buildCars({ THREE, cars: cars.map(([x, z, heading, n]) => ({ x, z, y: 0.06, heading, kind: Math.floor(hash(n * 3.31 + 0.7) * 4), color: PAINT[Math.floor(hash(n * 7.7) * PAINT.length)], near: Math.abs(SB.near(x, z).side) < 24 })) }).group);
   buildStreet({ THREE, scene, D, SB, gap, lit, batch, add, pairs, hash, onX, line71, built, peopleKit, from: STREET0 + 10, to: STREET1 - 6, skip: [2834, 3742] });
 
   /* ---- crossing gates (Steven's 2014 photos): a white post with a crossbuck, two flashers and a striped arm ---- */
@@ -451,7 +451,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         const a = SB.at((H0 + H1) / 2, mid((H0 + H1) / 2), PLAT), t = SB.dir((H0 + H1) / 2), hw = Math.min(half((H0 + H1) / 2) - 1.35, 1.9);
         brick.paint(0x9d5a44); brick.box(a[0], a[1] + 1.95, a[2], 7.5, 1.95, hw, t[0], t[2]); brick.paint(0xcfc3ad); brick.box(a[0], a[1] + 0.25, a[2], 7.54, 0.25, hw + 0.04, t[0], t[2]);
         b.paint(0x2c3a40); for (let k = -2; k <= 2; k++) for (const s2 of [1, -1]) { const p = SB.at((H0 + H1) / 2 + k * 2.7, mid(H0) + s2 * (hw + 0.03), PLAT); b.box(p[0], p[1] + 2, p[2], 0.75, 1, 0.03, t[0], t[2]); }
-        for (const d of [H1 + 12, H1 + 42]) if (d < g1 - 6) signs.push([s, d, mid(d)]);
+        for (const d of [H1 + 12, H1 + 43.75]) if (d < g1 - 6) signs.push([s, d, mid(d)]);
       }
     });
     add(b.meshes(lit({}, "concrete")), true); add(brick.meshes(lit({}, "concrete")), true); add(roof.meshes(lit({ roughness: 0.7 })), true);
@@ -555,5 +555,5 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   const view = (x, y, z, lx, ly, lz, fov = 46, t = 60) => { draw(t, null, [[x, y, z], [lx, ly, lz], fov]); ctx.drawImage(gl, 0, 0); };
   // a view from a point along the line: d metres, side to the right, up, looking at another, with the train at t seconds
   const beside = (d, side, up, d2, side2, up2, fov = 46, t = 0) => { draw(t, null, [SB.at(d, side, up), SB.at(d2, side2, up2), fov]); ctx.drawImage(gl, 0, 0); };
-  return { render, duration, view: beside, spot: view, info: { duration, ride: rideEnd, stations: stations.map((s) => [s.name, +s.stop.toFixed(0), +s.arrive.toFixed(1), +s.leave.toFixed(1)]), counts: () => ({ ...renderer.info.render, geometries: renderer.info.memory.geometries }) }, debug: { renderer, scene, origin: D.origin, SB, NB } };
+  return { render, duration, view: beside, spot: view, info: { duration, ride: rideEnd, stations: stations.map((s) => [s.name, +s.stop.toFixed(0), +s.arrive.toFixed(1), +s.leave.toFixed(1)]), counts: () => ({ ...renderer.info.render, geometries: renderer.info.memory.geometries }) }, debug: { renderer, scene, origin: D.origin, SB, NB, stations, PLAT, canvas: out } };
 }

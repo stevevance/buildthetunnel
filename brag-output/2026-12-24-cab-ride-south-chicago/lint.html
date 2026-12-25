@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+  <head><meta charset="UTF-8" /><title>Scene check: 63rd St to South Chicago</title></head>
+  <body>
+    <canvas id="cab"></canvas>
+    <script type="module">
+      // The film's scene for the scene linter (github.com/ChicagoCityscape/scene-linter), run from its folder:
+      //   node bin/scene-lint.mjs <this folder> --page lint.html [--shots <dir>] [--confirm-flicker]
+      import * as THREE from "./assets/vendor/three.module.js";
+      import data from "./assets/data.js";
+      import { createRide } from "./assets/scene.js";
+      const ride = createRide(THREE, data, document.getElementById("cab"), 1280, 720, { blur: 0 }), { scene, SB, stations, PLAT, canvas } = ride.debug;
+      ride.spot(0, 60, 0, 10, 0, 10); scene.updateMatrixWorld(true);
+      const people = [], peopleMeshes = [];
+      scene.traverse((o) => { if (o.userData.people) { peopleMeshes.push(o); for (const p of o.userData.people) people.push({ position: p, radius: 0.3, name: "rider" }); } });
+      const box = (s) => { const b = new THREE.Box3(), a = (s.p0 ?? s.stop - 110) - 6, e = Math.min((s.p1 ?? s.stop) + 12, SB.len); for (let d = a; d <= e; d += 8) for (const o of [-14, 8]) for (const y of [-1, 7]) b.expandByPoint(new THREE.Vector3(...SB.at(d, o, y))); b.name = s.name; return b; };
+      const seeds = stations.filter((s) => s.side).flatMap((s) => [0.25, 0.5, 0.75].map((k) => SB.at(s.p0 + (s.p1 - s.p0) * k, s.side[1] - 0.9, PLAT)));
+      const isSign = (o) => { if (o.userData.sign) return o.userData.sign; const g = o.isMesh && o.geometry.type === "PlaneGeometry" && o.material.map ? o.geometry.parameters : null; return g && g.width > 2 && g.width < 5 && g.height > 0.3 && g.height < 0.6 ? { w: g.width, h: g.height, faces: [o] } : null; };
+      window.__sceneLint = { THREE, scene, areas: stations.map(box), people, peopleMeshes, seeds, isSign,
+        locate: (p) => { const n = SB.near(p.x, p.z); return { d: +n.d.toFixed(1), side: +n.side.toFixed(2) }; },
+        camera: (a, b) => { ride.spot(...a, ...b); return canvas; }, options: { curbs: [0.13, 0.15] } };
+    </script>
+  </body>
+</html>

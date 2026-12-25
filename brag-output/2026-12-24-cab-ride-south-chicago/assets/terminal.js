@@ -62,6 +62,7 @@ export function buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, h
   /* riders waiting, and a few on the walk outside */
   const kit = peopleKit({ THREE, fine: true }), kinds = ["commuter", "nurse", "student", "trades", "elder", "dress", "commuter", "student"], people = [];
   for (let i = 0; i < 26; i++) { const out = i > 20, z = out ? 15261 + 1.2 * hash(i) : 15112 + 134 * hash(i * 3.1), s = out ? -9 + 18 * hash(i * 7.7) : (hash(i * 5.3) < 0.5 ? -1 : 1) * (0.75 + 1.1 * hash(i * 2.3)); if (!out && z > 15235) continue; if (!out && [15144.5, 15188.5].some((c) => Math.abs(z - c) < 7.2) && Math.abs(s) < 1.6) continue; const g = kit.person(kinds[i % 8], 300 + i), p = P(z, s, out ? 0.06 : PLAT); g.position.set(...p); g.rotation.y = out ? (hash(i) < 0.5 ? 1 : -1) * Math.PI / 2 : Math.sign(s) * Math.PI / 2 + (hash(i * 4.1) - 0.5); people.push(g); }
-  const crowd = kit.bake(people); crowd.castShadow = true; scene.add(crowd);
+  const crowd = kit.bake(people); crowd.userData.people = people.map((g) => g.position.toArray());   // (for lint.html)
+  crowd.castShadow = true; scene.add(crowd);
   add(con.meshes(lit({}, "concrete")), true); add(steel.meshes(lit({ roughness: 0.55, metalness: 0.15, side: THREE.DoubleSide })), true); add(roof.meshes(lit({ roughness: 0.6, side: THREE.DoubleSide })), true); add(brick.meshes(lit({}, "concrete")), true); add(blue.meshes(lit({ roughness: 0.55 })), true); add(glass.meshes(lit({ roughness: 0.12, metalness: 0.25 })));
 }
