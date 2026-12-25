@@ -122,7 +122,6 @@ export function buildHarrisonHotel({ THREE, origin = HARRISON_HOTEL_CENTRE } = {
     slot: std({ color: 0x777a7a }),
     yellow: std({ color: 0xc9a62c }),
     granite: std({ color: 0x5b554f, roughness: 0.75 }),
-    escape: std({ color: 0x2c5a4c, roughness: 0.75 }),
     rust: std({ color: 0x40372f }),
     roof: std({ map: tile(512, 512, 14, 14, (g, w, h) => {
       g.fillStyle = "#a39c84"; g.fillRect(0, 0, w, h); blotch(g, w, h, ["124,118,98", "190,184,162", "142,134,112"], 60, 70, 0.13);
@@ -394,7 +393,7 @@ export function buildHarrisonHotel({ THREE, origin = HARRISON_HOTEL_CENTRE } = {
     }
   }
 
-  /* ---------- the fire escapes ---------- */
+  /* ---------- the alley fire escape (the green one seen on Wabash belongs to the garage at 615 S Wabash) ---------- */
   /* Balconies at floors 2 to 12 along a wall, from a0 to a1 and 'out' metres deep, with a stair between each pair. */
   const escape = (F, a0, a1, d0, out, m) => {
     const d1 = d0 + out;
@@ -411,7 +410,6 @@ export function buildHarrisonHotel({ THREE, origin = HARRISON_HOTEL_CENTRE } = {
       }
     }
   };
-  escape(WEST, 14.3, 19.4, 0.05, 1.15, "escape");
   escape(EAST, 5.4, 10.4, 0, 1.15, "rust");
 
   /* ---------- one mesh per material ---------- */

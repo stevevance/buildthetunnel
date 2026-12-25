@@ -1,6 +1,6 @@
 # Harrison Hotel (Travelodge by Wyndham Downtown Chicago), 65 E Harrison St
 
-A twelve-story Art Deco hotel at the southeast corner of Harrison St and Wabash Ave, by Alfred S. Alschuler, completed in 1930 as the Harrison Hotel. It is a Travelodge by Wyndham today, with a cafe and a Thai restaurant on the ground floor. The tall building behind it, 615-617 S Wabash, was its garage and is now self-storage; it isn't in this model.
+A twelve-story Art Deco hotel at the southeast corner of Harrison St and Wabash Ave, by Alfred S. Alschuler, completed in 1930 as the Harrison Hotel. It is a Travelodge by Wyndham today, with a cafe and a Thai restaurant on the ground floor. The tall building behind it, 615-617 S Wabash, was its garage and is now self-storage; it has its own model, 615-s-wabash.
 
 ## Facts and where sources disagree
 
@@ -22,7 +22,7 @@ A twelve-story Art Deco hotel at the southeast corner of Harrison St and Wabash 
 
 ## Assumed
 
-- Wabash: the sixth window column, the ground floor's openings, the awning's arched shape. The fire escape's place at the south end is inferred: 088 shows it far from the corner and the 2003 photo shows none on the first five columns.
+- Wabash: the sixth window column, the ground floor's openings, the awning's arched shape. The green fire escape in photos 086 and 088 isn't the hotel's: 088 shows the garage's red wall between the two, and the landings match the garage's floors. It's in the 615-s-wabash model.
 - The court walls, the alley wall and their windows: no source shows them. The party wall is plain.
 - The alley fire escape: LiDAR and the aerial show something about 1.3 m deep there; its form is assumed.
 - The frame on the roof's northwest corner: its plan is from the aerial, its use and its bracing are unknown.
