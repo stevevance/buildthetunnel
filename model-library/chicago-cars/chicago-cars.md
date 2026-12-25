@@ -5,7 +5,7 @@ and models most often in Chicago crash records (City of Chicago, Traffic Crashes
 
 | Car | Kind | Length x width, m | Wheelbase, m | Triangles near | Triangles far |
 |---|---|---|---|---|---|
-| Honda Civic sedan (2016-21) | `honda-civic` | 4.63 x 1.80 | 2.70 | 11,061 | 3,196 |
+| Honda Civic sedan (2016-21) | `honda-civic` | 4.63 x 1.80 | 2.70 | 11,299 | 3,297 |
 | Mazda CX-5 (2017-25) | `mazda-cx-5` | 4.55 x 1.84 | 2.70 | 10,394 | 3,431 |
 | Dodge Journey (2009-20) | `dodge-journey` | 4.888 x 1.834 | 2.89 | 11,303 | 3,590 |
 | Jeep Patriot (2010-17) | `jeep-patriot` | 4.41 x 1.756 | 2.635 | 10,035 | 3,508 |
@@ -45,6 +45,8 @@ The paint and black trim under the windows, lights and bumpers are cut away. The
 warnings (each under 0.1 m²) where the windshield, rear window and their black borders overlap at the edges.
 The far cars have ten-sided wheels and angular arches, and can show a hairline crack beside a lamp up close; the far Civic also shows
 thin light slivers at the wheel arches' lower corners. Use `near: true` in the foreground.
+The Civic was reshaped again the same day, after a viewer took it for an Optima or Sonata: a taller nose, a deep black wing between smoked
+lamps, slanted tail lamps that run onto the flanks, a waist and scooped doors, two-tone wheels, and plain bright blanks where the badges go.
 All four were refined on 2026-12-25 (rounded mirrors, lamps that wrap the corners, smooth glass). In `CARS`, `refined` turns on the
 shared parts of that work, and `flare`, `clad`, `kick` and `mirror` set each car's wheel arches, sill, last side window and mirrors.
 The wheels are a simplified five-spoke design on every car, and the Journey is a mix of the 2012 and 2016 cars in the photos.
