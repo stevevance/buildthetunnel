@@ -40,7 +40,9 @@ is allowed as a reference for this film (facts only, see the other film's `refs/
 - **Every other building** (Steven, 2026-12-25: no plain gray boxes) has walls, windows, shop fronts, cornices and pitched roofs drawn by a shader (`assets/facades.js`), so 12,000 of them cost little; along.js now covers the whole film. Kinds and stories come from the records where they exist (9,485 of 12,717 buildings); colors and window layouts are assumed. The 2022 LiDAR gives garages the height of the trees over them, so `settle()` in stretch.js caps small buildings by size and recorded stories.
 - **Cars** are the model library's own (`chicago-cars`): four bodies in sixteen paints. Steven asked for four drawn at random from the 100 makes and models most often in Chicago crashes: City crash data, vehicles (68nd-jvt3), drivers' and parked vehicles, spellings merged, "unknown" and "other" dropped, drawn 2026-12-25: Honda Civic (#4, 42,887 records), Dodge Journey (#37, 10,219), Jeep Patriot (#48, 8,165), Mazda CX-5 (#66, 5,731). Makers' dimensions; no badges. The fuller version is drawn within 24 m of the line.
 - **Building detail** (Steven, 2026-12-25: "about 20% more refined"): windows set into the walls with sashes, blinds and curtains; brackets under the cornices, corner piers, keystones; shop displays, sign lamps and framed blank sign bands; piers, downspouts and back doors on side walls; vents, chimneys and stair heads on roofs. These small parts are typical of such buildings, not copied from each one.
-- **Stations** are drawn roughly as they are today, all but 93rd St.
+- **Stations** are drawn roughly as they are today, all but 67th St and 93rd St.
+- **67th St** (2026-12-25): two platforms, one outside each of our tracks, where the old station's still stand in the county's 2025 aerial and OpenStreetMap. An island between our tracks doesn't fit: they are 4 m apart. The shelters, benches and signs are assumed.
+- **The crossovers** round 65th St and past 67th St are real (2025 aerial). Their long ties, and one deck of ballast over 65th St, follow the aerial. Wire posts north of 71st St move to the nearest gap between tracks. `lint.html` checks the main line's and CN's tracks too.
 - **93rd St station** (`assets/terminal.js`): outlines of the canopy, houses, shelters, walls, fences and the wires' end frame from OpenStreetMap; looks from photos of June 2024. Heights are judged from the photos; the ramp's two flights, the houses' windows, benches and bins are assumed.
 - **The park** round the Cultural Center (`assets/park.js`): golf course, paths, beach, lots, walls and breakwaters from OpenStreetMap. Colors, mowing stripes, flags and the shore's boulders are assumed.
 - **Trees** within 168 m of the line, in the park and round 93rd St are the 2022 LiDAR's high points that aren't buildings: real places and heights, assumed kinds and crown sizes (`tools/build-grounds.py` -> `assets/grounds.js`). Some may have gone or been planted since. Farther ones are assumed.
@@ -62,3 +64,13 @@ Timed on the same 15 s (60-75 s, 720p, one Chrome, M1): 6.0 frames/s before, 7.8
 
 Bridge girders don't stand up beside a track closer than 2.6 m (`crowded`), found by the scene linter's track check.
 `npm run check` fails here, and did before: index.html isn't set up as a HyperFrames composition.
+
+## To do after preview v7 (Steven, 2026-12-25: "needs so much work")
+
+Wait for the rest of Steven's notes before starting. Then all four:
+
+- Stations: riders on the platforms, and each stop closer to the real one instead of one repeated design.
+- Cab: the Rogers Park film's dashboard (street map, door status, clock, speed-up label).
+- 83rd to 93rd: empty lawns, blank garages, rows of identical trees.
+- 71st St and Exchange Ave: more people, more variety in the plain buildings.
+- The linter still finds the tunnel roof under the main line too low for its standard train outline.

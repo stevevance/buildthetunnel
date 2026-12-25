@@ -19,6 +19,11 @@
       // the branch's two tracks, every 4 m
       const isTrain = (o) => { for (; o; o = o.parent) if (o.userData.train) return true; return false; };
       const paths = [["southbound track", SB], ["northbound track", NB]].map(([name, T]) => ({ name, lowWidth: 2.65, ignore: isTrain, points: Array.from({ length: Math.floor(T.len / 4) + 1 }, (_, i) => T.at(i * 4)) }));
+      // and the main line's and CN's, down to where ours dive under them: a platform once stood on one of these (2026-12-25)
+      for (const [i, o] of data.tracks.entries()) {
+        const points = []; for (let k = 0; k + 1 < o.p.length; k += 2) { const m = SB.near(o.p[k], o.p[k + 1]); if (m.d > 150 && m.d < 1250 && Math.abs(m.side) < 30) points.push([o.p[k], o.h ? o.h[k / 2] : 5.55, o.p[k + 1]]); }
+        if (points.length > 1) paths.push({ name: "other track " + i, lowWidth: 2.65, ignore: isTrain, points });
+      }
       window.__sceneLint = { THREE, scene, paths, areas: stations.map(box), people, peopleMeshes, seeds, isSign,
         locate: (p) => { const n = SB.near(p.x, p.z); return { d: +n.d.toFixed(1), side: +n.side.toFixed(2) }; },
         camera: (a, b) => { ride.spot(...a, ...b); return canvas; }, options: { curbs: [0.13, 0.15] } };

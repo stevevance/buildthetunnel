@@ -191,15 +191,24 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         const m = SB.near(x, z), j = Math.round((m.d - BK.d0) / 4), r = BK.rows[j]; if (!r || m.d > 1250) return; const s = m.side > 0 ? m.side : -m.side - r.g, l = m.side > 0 ? r.r : r.l, k = (s - 2.6) / 4; if (k < 0 || k > l.length - 2) return;
         const a = Math.floor(k); o.h[i] = Math.max(o.h[i], mix(l[a], l[a + 1], k - a) / 10 + 0.12);
       });
+      q.forEach(([x, z], i) => { const m = SB.near(x, z), k = smooth((m.d - 215) / 25) * smooth((560 - m.d) / 25); if (k > 0 && m.side > -27 && m.side < 11) o.h[i] = mix(o.h[i], SB.p(m.d)[1], k); });   // level with ours round 65th St's crossovers, as rails that cross must be
       q.forEach(([x, z], i) => { const m = SB.near(x, z); if (m.d < 836 || m.d > 960 || m.side > 6 || m.side < gap(m.d).side - 6) return; const s = Math.min(Math.abs(m.side), Math.abs(m.side - gap(m.d).side)); h0[i] = o.h[i]; o.h[i] = mix(SB.p(m.d)[1], h0[i], smooth((s - 1.5) / 2.2)); });
       for (let i = 0; i + 1 < q.length; i++) for (let k = 0; k < 8; k++) { const x = mix(q[i][0], q[i + 1][0], k / 8), z = mix(q[i][1], q[i + 1][1], k / 8); for (const T of [SB, NB]) { const m = T.near(x, z), c = Math.round(m.d), s = m.side; if (m.d < 836 || m.d > 960 || Math.abs(s) > 6 || (T === SB ? s < 0.1 : s > -0.1)) continue; const w = SW.get(T); if (!w[c] || Math.abs(s) < Math.abs(w[c])) w[c] = s; } }
     }
     // a bridge's girders stand up beside its track, but not where another track is too close for a train to pass them (at the switches)
     const LINES = [SB, NB].map((T) => T.pts.map((p) => [p[0], p[2]])).concat(D.tracks.map((o) => pairs(o.p)));
-    const crowded = (p, self) => LINES.some((q, k) => { if (k === self) return false; for (let i = 0; i + 1 < q.length; i++) { const [ax, az] = q[i], ex = q[i + 1][0] - ax, ez = q[i + 1][1] - az, u = Math.min(1, Math.max(0, ((p[0] - ax) * ex + (p[2] - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(p[0] - ax - ex * u, p[2] - az - ez * u) < 2.6) return true; } return false; });
+    const X65 = [374, 401], deck65 = (d, s) => d > X65[0] - 6 && d < X65[1] + 6 && s > -25.5 && s < 9.8;   // 65th St's bridge is one deck of ballast from side to side (2025 aerial)
+    const in65 = (p) => { const m = SB.near(p[0], p[2]); return deck65(m.d, m.side); }, crowded = (p, self) => in65(p) || LINES.some((q, k) => { if (k === self) return false; for (let i = 0; i + 1 < q.length; i++) { const [ax, az] = q[i], ex = q[i + 1][0] - ax, ez = q[i + 1][1] - az, u = Math.min(1, Math.max(0, ((p[0] - ax) * ex + (p[2] - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(p[0] - ax - ex * u, p[2] - az - ez * u) < 2.6) return true; } return false; });
     const girder = (P0, P1, y0, y1, up, self) => {                 // from P0 to P1 along the track, y0 and y1 the bed's height there
       const n = Math.max(1, Math.round(Math.hypot(P1[0] - P0[0], P1[2] - P0[2]) / 1)), at = (i, h) => [mix(P0[0], P1[0], i / n), mix(y0, y1, i / n) + h, mix(P0[2], P1[2], i / n)], low = Array.from({ length: n + 1 }, (_, i) => crowded(at(i, 0), self));
       for (let i = 0; i < n; i++) { const h = low[i] || low[i + 1] ? 0 : up, q = [at(i, -1.13), at(i + 1, -1.13), at(i + 1, h), at(i, h)]; con.quad(...q); con.quad(q[3], q[2], q[1], q[0]); }
+    };
+    /* the crossovers either side of 65th St: long ties under both tracks where two run together, as in the aerial */
+    const across = (q, p, t) => { for (let i = 0; i + 1 < q.length; i++) { const f = (v) => (v[0] - p[0]) * t[0] + (v[1] - p[2]) * t[2], a = f(q[i]), b = f(q[i + 1]); if (a * b > 0 || a === b || Math.abs(a) > 400) continue; const u = a / (a - b), x = mix(q[i][0], q[i + 1][0], u) - p[0], z = mix(q[i][1], q[i + 1][1], u) - p[2]; return -t[2] * x + t[0] * z; } return null; };
+    const near65 = (o) => { const m = SB.near(o.p[0], o.p[1]); return m.d > 200 && m.d < 580; }, XO = D.tracks.filter((o) => !o.m && near65(o)).map((o) => pairs(o.p)), HOST = [SB.pts.map((p) => [p[0], p[2]])].concat(D.tracks.filter((o) => o.m && near65(o)).map((o) => pairs(o.p)));
+    const tie65 = (a, t, own) => {                                  // a tie at a: [its middle's shift, its length] or nothing where another track's ties carry this one
+      if (!own) return HOST.some((q) => { const s = across(q, a, t); return s !== null && Math.abs(s) < 2.1; }) ? null : [0, 2.55];
+      let l = -1.275, r = 1.275; for (const q of XO) { const s = across(q, a, t); if (s !== null && Math.abs(s) < 2.1) { l = Math.min(l, s - 1.275); r = Math.max(r, s + 1.275); } } return [(l + r) / 2, r - l];
     };
     const lay = (T, d0, d1, side0) => {                           // one of the branch's two tracks
       for (let d = d0; d < d1; d += 4) {
@@ -216,10 +225,11 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         rail.paint(0xb9bcbf); rail.quad(T.at(d, s + 0.037), T.at(d + 2, s + 0.037), T.at(d + 2, s - 0.037), T.at(d, s - 0.037));
         rail.paint(0x6d4f3d); for (const k of [1, -1]) { const A = T.at(d, s + k * 0.045), B = T.at(d + 2, s + k * 0.045), c = T.at(d + 2, s + k * 0.045, -0.17), f = T.at(d, s + k * 0.045, -0.17); k > 0 ? rail.quad(f, c, B, A) : rail.quad(A, B, c, f); }
       }
-      for (let d = d0; d < d1; d += 0.61) { const a = T.at(d); if (!in63(a[0], a[2]) && !onX(SB.near(a[0], a[2]).d)) { const w = turn(T, d), v = Math.abs(w) < SPLIT && w ? T.at(d, w / 2) : a; TIE.push([v[0], a[1] - 0.14, v[2], T.dir(d), v === a ? 1 : (2.55 + Math.abs(w)) / 2.55]); } }
+      for (let d = d0; d < d1; d += 0.61) { const a = T.at(d); if (!in63(a[0], a[2]) && !onX(SB.near(a[0], a[2]).d)) { if (T === SB && d > 200 && d < 560) { const t = T.dir(d), [s, l] = tie65(a, t, true); TIE.push([a[0] - t[2] * s, a[1] - 0.14, a[2] + t[0] * s, t, l / 2.55]); continue; } const w = turn(T, d), v = Math.abs(w) < SPLIT && w ? T.at(d, w / 2) : a; TIE.push([v[0], a[1] - 0.14, v[2], T.dir(d), v === a ? 1 : (2.55 + Math.abs(w)) / 2.55]); } }
     };
     const room = (T) => { for (let d = 884; d < 960; d += 4) if (Math.min(...[0, 4, 8, 12].map((k) => Math.abs(turn(T, T.near(...SB.at(d + k).filter((_, i) => i !== 1)).d)) || 9)) >= 3.98) return d; return 940; }, TRR = BK ? room(SB) : 0, TRL = BK ? room(NB) : 0;   // each wall starts where its main track leaves room for it
     lay(SB, 0, SB.len); lay(NB, 0, NB.len);
+    if (BK) { bal.paint(0xa39c90); for (let d = X65[0] - 8; d < X65[1] + 8; d += 4) for (let s = -25.5; s < 9.8; s += 5.05) bal.quad(SB.at(d, s + 5.05, -0.185), SB.at(d + 4, s + 5.05, -0.185), SB.at(d + 4, s, -0.185), SB.at(d, s, -0.185)); }
     /* the railroad's bank from 63rd St south, from the 2022 LiDAR (tools/build-data.py), and our tracks' way down through it:
        a walled trench between the main tracks, a tunnel under the southbound ones, and a mouth on the bank's east side at street
        level. The trench, the tunnel's mouths and the ten openings in its roof are placed from the county's 2025 aerial; its
@@ -296,7 +306,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         else if (!inBank(a[2])) { fill.paint(0x7f8a62); fill.quad(P(a, w + 7, 0), P(b, w + 7, 0), P(b, w, z), P(a, w, y)); fill.quad(P(a, -w, y), P(b, -w, z), P(b, -w - 7, 0), P(a, -w - 7, 0)); }
         rail.paint(0xb9bcbf); for (const s of [-0.75, 0.75]) rail.quad(P(a, s + 0.037, y + 0.18), P(b, s + 0.037, z + 0.18), P(b, s - 0.037, z + 0.18), P(a, s - 0.037, y + 0.18)); if (Math.abs(m.side) < 30 && m.d < 1300) { rail.paint(0x6d4f3d); for (const s of [-0.75, 0.75]) for (const k of [1, -1]) { const e = s + k * 0.045, q = [P(a, e, y), P(b, e, z), P(b, e, z + 0.18), P(a, e, y + 0.18)]; k > 0 ? rail.quad(...q) : rail.quad(q[3], q[2], q[1], q[0]); } }
       }
-      for (let d = 0; d < T.len; d += 0.61) { const a = T.p(d); if (!in63(a[0], a[2]) && Math.hypot(a[0] - SB.p(700)[0], a[2] - SB.p(700)[2]) < 900 && !(BK && [SB, NB].some((T) => { const v = T.near(a[0], a[2]); return v.d > 836 && v.d < 960 && Math.abs(v.side) < SPLIT; }))) TIE.push([a[0], a[1] - 0.14, a[2], T.dir(d)]); }
+      for (let d = 0; d < T.len; d += 0.61) { const a = T.p(d); if (!in63(a[0], a[2]) && Math.hypot(a[0] - SB.p(700)[0], a[2] - SB.p(700)[2]) < 900 && !(BK && [SB, NB].some((T) => { const v = T.near(a[0], a[2]); return v.d > 836 && v.d < 960 && Math.abs(v.side) < SPLIT; }))) { const t = T.dir(d), q = SB.near(a[0], a[2]).d, k = q > 200 && q < 580 ? tie65(a, t, o.m) : [0, 2.55]; if (k) TIE.push([a[0] - t[2] * k[0], a[1] - 0.14, a[2] + t[0] * k[0], t, k[1] / 2.55]); } }
     }
     // in the street: a concrete curb down each side of the ballast, as in Steven's 2014 photos; paved over at the crossings
     for (let d = STREET0; d < STREET1; d += 4) {
@@ -326,14 +336,18 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const b = batch(), w = batch(400), GREY = 0x34383a;
     let last = null;
     const GANTRY = [[769, -16.6, 11.4], [847, -16.6, 11.4], [929, -20.4, 11.6], [997, -21.7, 10.7], [1092, -14, 13.4], [1180, 10.6, 38.5]];   // over all the electrified tracks, from the 2025 aerial and the LiDAR
-    if (D.bank) for (const [d, l, r] of GANTRY) {
+    /* a post near s that stands clear of every track, as near to s as there's room (found by the linter's track check, 2026-12-25) */
+    const NEARBY = [SB, NB].map((T) => T.pts.map((p) => [p[0], p[2]])).concat(D.tracks.map((o) => pairs(o.p)));
+    const clear = (d, s) => { const p = SB.at(d, 0), t = SB.dir(d), at = []; for (const q of NEARBY) for (let i = 0; i + 1 < q.length; i++) { const f = (v) => (v[0] - p[0]) * t[0] + (v[1] - p[2]) * t[2], a = f(q[i]), b = f(q[i + 1]); if (a * b > 0 || a === b) continue; const u = a / (a - b), v = -t[2] * (mix(q[i][0], q[i + 1][0], u) - p[0]) + t[0] * (mix(q[i][1], q[i + 1][1], u) - p[2]); if (Math.abs(v) < 60) at.push(v); }
+      let best = s, room = 0; for (let k = 0; k <= 60; k++) for (const v of [s - k * 0.1, s + k * 0.1]) { const m = Math.min(...at.map((x) => Math.abs(x - v))); if (m >= 2.5) return v; if (m > room + 0.35) { room = m; best = v; } } return best; };
+    if (D.bank) for (const [d, l0, r0] of GANTRY) { const l = clear(d, l0), r = clear(d, r0);
       const y = Math.max(5.2, SB.p(d)[1]); b.paint(GREY); const P = (s, h) => { const p = SB.at(d, s); return [p[0], h, p[2]]; };
       for (const s of [l, r]) b.rod(P(s, 3), P(s, y + 8.4), 0.2); for (const h of [7.4, 8.3]) b.rod(P(l, y + h), P(r, y + h), 0.11);
       for (let s = l, k = 0; s < r - 0.5; s += 1.6, k++) b.rod(P(s, y + (k % 2 ? 7.4 : 8.3)), P(Math.min(s + 1.6, r), y + (k % 2 ? 8.3 : 7.4)), 0.05);
     }
     for (let d = 10; d < SB.len - 4; d += 1) {
       if (last !== null && d - last < 52) continue;
-      if (onX(d, 2.5)) continue;
+      if (onX(d, 2.5) || (D.bank && d > 688 && d < 769)) continue;    // no poles on 67th St's platforms
       if (D.bank && d > 740 && d < 1212) { const q = GANTRY.find((v) => v[0] === d) || (d > 1040 && d < 1204 && d % 14 === 0); if (q) { poles.push({ d, k: "roof" }); last = d; } continue; }
       const g = gap(d), a = SB.at(d); if (in63(a[0], a[2])) continue;
       const mid = g.side / 2, wide = -g.side;
@@ -343,7 +357,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         b.paint(0x7a4a38); for (const s of [-2.2, -1.2, 1.2, 2.2]) b.rod(P(s, 10.75), P(s, 11.05), 0.07);
         poles.push({ d, k: "mid" }); last = d;
       } else {                                                    // a pole each side, a beam across
-        const lo = Math.min(0, g.side > -30 ? g.side : 0) - 3.3, hi = 3.3; b.paint(GREY);
+        const L0 = Math.min(0, g.side > -30 ? g.side : 0) - 3.3, bank = D.bank && d < 1250, lo = bank ? clear(d, L0) : L0, hi = bank ? clear(d, 3.3) : 3.3; b.paint(GREY);
         for (const s of [lo, hi]) { const p = SB.at(d, s); b.rod([p[0], Math.min(p[1], 0.5) - 0.5, p[2]], [p[0], a[1] + 8.6, p[2]], 0.15); } b.rod(SB.at(d, lo, 7.7), SB.at(d, hi, 7.7), 0.09); b.rod(SB.at(d, lo, 8.3), SB.at(d, hi, 8.3), 0.07);
         poles.push({ d, k: "two" }); last = d;
       }
@@ -394,6 +408,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     for (const [x, z, h, r] of TREES) {                             // the real ones, by the LiDAR: along the line, in the park and round 93rd St
       if (in63(x, z) || built(x, z, 0.5) || Math.abs(x - 5992) < 11 && z > 15078 && z < 15262 || clubs.some((q) => inRing(x, z, q)) || inRing(x, z, sacred)) continue; const k = SB.near(x, z), s = Math.abs(k.side), g = gap(k.d).side, street = k.d > STREET0 && k.d < STREET1;
       if (k.side > 0 ? s < (street ? 12.6 : 5.2) : k.side > g - (street ? 12.6 : 5.2)) continue; if (k.d > 2830 && k.d < 3745 && s < 27) continue;
+      if (k.d < 1230 && k.side > -26.5 && k.side < 10.5) continue;   // nothing grows on the main line's tracks: those high points are bridges and wires
       (s < 46 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) });
     }
     // SACRED Apartments: the lot was cleared in 2025 (the LiDAR is of 2022), so its trees are the planting plan's, at young sizes
@@ -453,16 +468,27 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       const own = D.platforms.filter((p) => Math.abs(p.s - s.d) < 170), f = own.map((p) => pairs(p.p).map(([x, z]) => SB.near(x, z))).sort((p, q) => Math.min(...p.map((v) => Math.abs(v.side))) - Math.min(...q.map((v) => Math.abs(v.side))))[0];
       const g0 = f ? Math.min(...f.map((v) => v.d)) : s.d - 118, g1 = f ? Math.max(...f.map((v) => v.d)) : s.d - 22; s.p0 = g0; s.p1 = g1; s.stop = Math.min(g1 - 3, SB.len - 14);
       const edge = (d) => { const o = gap(d).side; return o < -4.6 && o > -16 ? [o + 1.62, -1.62] : [-5.6, -1.62]; };
+      if (s.name === "67th") {                                     // where the old station's two platforms still stand (2025 aerial): one outside each of our tracks, shared with the main line's
+        s.side = [1.62, 6.2]; s.sides = [[1.62, 6.2], [-10.2, -5.55]];
+        for (const [l, r] of s.sides) {
+          for (let d = g0; d < g1; d += 4) { const e = Math.min(d + 4, g1), Q = (a, z, y0, y1 = y0) => [SB.at(d, z, y0), SB.at(e, z, y0), SB.at(e, a, y1), SB.at(d, a, y1)];
+            b.paint(0xbab5aa); b.quad(...Q(l, r, PLAT)); b.paint(0xd9a92e); b.quad(...Q(r - 0.6, r, PLAT + 0.012)); b.quad(...Q(l, l + 0.6, PLAT + 0.012));
+            b.paint(0x8f8b83); b.quad(SB.at(d, r, -0.3), SB.at(e, r, -0.3), SB.at(e, r, PLAT), SB.at(d, r, PLAT)); b.quad(SB.at(e, l, -0.3), SB.at(d, l, -0.3), SB.at(d, l, PLAT), SB.at(e, l, PLAT)); }
+          for (const d of [g0, g1]) { const A = SB.at(d, l, -0.3), B = SB.at(d, r, -0.3), c = SB.at(d, r, PLAT), f = SB.at(d, l, PLAT); b.quad(A, B, c, f); b.quad(f, c, B, A); }
+          for (let d = g0 + 14; d < g1 - 8; d += 24) { const p = SB.at(d, (l + r) / 2, PLAT), t = SB.dir(d); b.paint(0x4d6b7c); b.box(p[0], p[1] + 2.55, p[2], 4, 0.07, 1.25, t[0], t[2], true); b.box(p[0], p[1] + 0.62, p[2], 3.8, 0.42, 0.04, t[0], t[2], true); b.box(p[0], p[1] + 2.2, p[2], 3.8, 0.05, 0.05, t[0], t[2], true); for (const k of [-3.8, -1.27, 1.27, 3.8]) { const c = SB.at(d + k, (l + r) / 2, PLAT); b.box(c[0], c[1] + 1.25, c[2], 0.05, 1.25, 0.05, t[0], t[2]); } b.paint(0x8a6a48); for (const s2 of [-0.45, 0.45]) { const c = SB.at(d, (l + r) / 2 + s2, PLAT); b.box(c[0], c[1] + 0.45, c[2], 1.6, 0.04, 0.22, t[0], t[2], true); b.box(c[0], c[1] + 0.21, c[2], 0.08, 0.21, 0.16, t[0], t[2]); } }
+          signs.push([s, g0 + 26, (l + r) / 2], [s, g1 - 12, (l + r) / 2]);
+        }
+        return;
+      }
       s.side = edge((g0 + g1) / 2);
       for (let d = g0; d < g1; d += 4) { const e = Math.min(d + 4, g1), [l0, r0] = edge(d), [l1, r1] = edge(e); if (r0 - l0 < 1) continue;
         b.paint(0xbab5aa); b.quad(SB.at(d, r0, PLAT), SB.at(e, r1, PLAT), SB.at(e, l1, PLAT), SB.at(d, l0, PLAT)); b.paint(0xd9a92e); b.quad(SB.at(d, r0, PLAT + 0.012), SB.at(e, r1, PLAT + 0.012), SB.at(e, r1 - 0.6, PLAT + 0.012), SB.at(d, r0 - 0.6, PLAT + 0.012)); b.quad(SB.at(d, l0 + 0.6, PLAT + 0.012), SB.at(e, l1 + 0.6, PLAT + 0.012), SB.at(e, l1, PLAT + 0.012), SB.at(d, l0, PLAT + 0.012));
         b.paint(0x8f8b83); b.quad(SB.at(d, r0, -0.3), SB.at(e, r1, -0.3), SB.at(e, r1, PLAT), SB.at(d, r0, PLAT)); b.quad(SB.at(e, l1, -0.3), SB.at(d, l0, -0.3), SB.at(d, l0, PLAT), SB.at(e, l1, PLAT)); }
       const trim = TRIM[s.name] ?? 0x2f6b4a, mid = (d) => { const [l, r] = edge(d); return (l + r) / 2; }, half = (d) => { const [l, r] = edge(d); return (r - l) / 2; };
-      if (s.name === "67th") { for (let d = g0 + 20; d < g1 - 10; d += 34) { const p = SB.at(d, mid(d), PLAT), t = SB.dir(d); b.paint(0x4d6b7c); b.box(p[0], p[1] + 2.5, p[2], 4, 0.07, 1.1, t[0], t[2], true); b.box(p[0], p[1] + 1.2, p[2], 3.8, 1.2, 0.05, t[0], t[2]); } }
-      else {
+      {
         const c0 = g0 + 4, c1 = Math.min(g1 - 4, c0 + 78), H0 = c0 + 2, H1 = c0 + 17; s.house = [H0, H1];
         for (let d = c0; d < c1; d += 4.5) {                      // the canopy: ridge along the middle, posts down it
-          const e = Math.min(d + 4.5, c1), w = Math.min(half(d) + 0.5, 3.4), y = d < H1 ? 4.1 : 3.3, R = (dd, s2, up) => SB.at(dd, mid(dd) + s2, PLAT + up);
+          const e = Math.min(d + 4.5, c1), w = Math.min(half(d) - 0.3, 3.4), y = d < H1 ? 4.1 : 3.3, R = (dd, s2, up) => SB.at(dd, mid(dd) + s2, PLAT + up);
           roof.paint(trim); roof.quad(R(d, w, y), R(e, w, y), R(e, 0, y + 1.15), R(d, 0, y + 1.15)); roof.quad(R(d, 0, y + 1.15), R(e, 0, y + 1.15), R(e, -w, y), R(d, -w, y));
           roof.paint(0xdedad0); roof.quad(R(d, 0, y + 1.05), R(e, 0, y + 1.05), R(e, w, y - 0.08), R(d, w, y - 0.08)); roof.quad(R(d, -w, y - 0.08), R(e, -w, y - 0.08), R(e, 0, y + 1.05), R(d, 0, y + 1.05));
           if (d > H1) { b.paint(trim); b.rod(R(d, 0, 0), R(d, 0, y + 1), 0.09); b.rod(R(d, 0, 2.4), R(d, w - 0.3, y), 0.05); b.rod(R(d, 0, 2.4), R(d, -w + 0.3, y), 0.05); }
