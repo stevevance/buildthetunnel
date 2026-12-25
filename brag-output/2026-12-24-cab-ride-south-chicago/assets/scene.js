@@ -67,13 +67,25 @@ export class Batch {
   }
 }
 
+// an InstancedMesh split into squares `cell` metres wide, so those out of the picture (or the sun's) aren't drawn
+export function sections(THREE, mesh, cell = 400) {
+  const cells = new Map(), m = new THREE.Matrix4(), c = new THREE.Color();
+  for (let i = 0; i < mesh.count; i++) { mesh.getMatrixAt(i, m); const k = Math.floor(m.elements[12] / cell) + "," + Math.floor(m.elements[14] / cell); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(i); }
+  return [...cells.values()].map((list) => {
+    const q = new THREE.InstancedMesh(mesh.geometry, mesh.material, list.length); Object.assign(q.userData, mesh.userData);
+    list.forEach((i, j) => { mesh.getMatrixAt(i, m); q.setMatrixAt(j, m); if (mesh.instanceColor) { mesh.getColorAt(i, c); q.setColorAt(j, c); } });
+    q.computeBoundingSphere(); return q;
+  });
+}
+
 export function createRide(THREE, D, out, width, height, opts = {}) {
   D.buildings.forEach(settle);
   const gl = document.createElement("canvas"); gl.width = width; gl.height = height;
   const renderer = new THREE.WebGLRenderer({ canvas: gl, antialias: true, preserveDrawingBuffer: true, logarithmicDepthBuffer: true, stencil: true });
   renderer.setPixelRatio(1); renderer.setSize(width, height, false);
   renderer.outputColorSpace = THREE.SRGBColorSpace; renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.2;
-  renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.enabled = true; renderer.shadowMap.autoUpdate = false;   // (drawn once a picture, for its first pass: see picture)
+  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   out.width = width; out.height = height;
   const ctx = out.getContext("2d");
   const scene = new THREE.Scene(), HAZE = new THREE.Color(0xbdd0e2);
@@ -380,7 +392,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     // SACRED Apartments: the lot was cleared in 2025 (the LiDAR is of 2022), so its trees are the planting plan's, at young sizes
     for (const [x, z] of sacredApartmentsTrees(D.origin)) farT.push({ x, z, h: 5.5 + 1.5 * hash(x), r: 1.7 + 0.5 * hash(z), c: hash(x * 1.7 + z) });
     farT.push(...buildLots({ THREE, lit, batch, add, flat, S, hash }));                             // weeds and trees on the open land round 93rd St
-    for (const m of [...(near.length ? S.leafyTrees(near) : []), ...(farT.length ? S.leafyTrees(farT, true) : [])]) { m.castShadow = true; m.frustumCulled = false; scene.add(m); }
+    for (const m of [...(near.length ? S.leafyTrees(near) : []), ...(farT.length ? S.leafyTrees(farT, true) : [])]) for (const q of sections(THREE, m)) { q.castShadow = true; scene.add(q); }
   }
 
   /* ---- cars: parked along 71st St, Exchange Ave and the side streets, and waiting at the crossings ---- */
@@ -532,12 +544,13 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     sky.position.set(cam.position.x, -20, cam.position.z);
     const fwd = new THREE.Vector3(0, 0, -1).applyQuaternion(cam.quaternion), high = Math.min(Math.max(cam.position.y / 40, 1), 7), size = 130 * high; fwd.y = 0; fwd.normalize();
     const c = cam.position.clone().addScaledVector(fwd, size * 0.72); c.y = 0; const snap = size * 2 / 4096 * 8; c.x = Math.round(c.x / snap) * snap; c.z = Math.round(c.z / snap) * snap;
-    if (sun.shadow.camera.right !== size) { Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size }); sun.shadow.camera.updateProjectionMatrix(); }
-    sun.target.position.copy(c); sun.position.copy(c).addScaledVector(SUN, 450); sun.target.updateMatrixWorld();
+    if (!sunSet && sun.shadow.camera.right !== size) { Object.assign(sun.shadow.camera, { left: -size, right: size, top: size, bottom: -size }); sun.shadow.camera.updateProjectionMatrix(); }
+    // the shadows are drawn for a picture's first pass and kept for its others, so the sun's frame stays where it was for it
+    if (override) sunSet = false; if (!sunSet) { sun.target.position.copy(c); sun.position.copy(c).addScaledVector(SUN, 450); sun.target.updateMatrixWorld(); sunSet = true; renderer.shadowMap.needsUpdate = true; }
     if (blur?.intercept(cam)) return; renderer.render(scene, cam);
   };
-  const picture = (c, t, shot) => { if (cabPanel !== t) { drawPanels(where(t)); cabPanel = t; } if (blur && !shot) blur.accumulate(c, (at) => draw(Math.max(0, at), shot), t, SHUTTER / FPS, 3); else { draw(t, shot); c.globalAlpha = 1; c.drawImage(gl, 0, 0); } };
-  let cabPanel = -1;
+  const picture = (c, t, shot) => { sunSet = false; if (cabPanel !== t) { drawPanels(where(t)); cabPanel = t; } if (blur && !shot) blur.accumulate(c, (at) => draw(Math.max(0, at), shot), t, SHUTTER / FPS, opts.passes ?? 3); else { draw(t, shot); c.globalAlpha = 1; c.drawImage(gl, 0, 0); } };
+  let cabPanel = -1, sunSet = false;                              // (sunSet: this picture's shadows have their place)
   const story = createStory({ ctx, width, smooth, S: stations });
   const overlay = (t) => { story.draw(t);                                        // the stop's name, at the upper left
     const k = height / 1080, w = where(t), s = stations[w.stop ?? w.next], a = w.stop !== undefined ? Math.min(smooth((t - s.arrive + 0.2) / 0.4), smooth((s.leave + 0.9 - t) / 0.6)) : Math.max(smooth((t - s.arrive + 1.6) / 0.5), stations[w.next - 1] ? 1 - smooth((t - stations[w.next - 1].leave) / 0.8) : 0);

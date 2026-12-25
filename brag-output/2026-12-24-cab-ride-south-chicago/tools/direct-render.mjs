@@ -4,7 +4,7 @@
  *
  *   node tools/direct-render.mjs [--size 720|1080|2k|4k] [--output file.mp4] [--start 0] [--end 157] [--bitrate 30]
  *                                [--web | --no-cards --no-minimap --no-captions]
- *                                [--hq | --draft | --blur N|old] [--workers N] [--parts N]
+ *                                [--draft | --blur N] [--workers N] [--parts N] [--patch old.mp4]
  *
  * Every frame of the film is a pure function of time (assets/cab-ride.js: render(t)), so this opens
  * index.html in Google Chrome (new headless mode, which draws on the GPU), steps t through the film a
@@ -24,8 +24,13 @@
  * --hq renders the high-quality look (index.html?hq): the sky's light and reflections, shadows from everything near the
  * camera, and ambient occlusion (HQ in assets/cab-ride.js). Slower; without it the film looks as it always has.
  *
- * --draft renders with 2 motion-blur samples a frame instead of 8 or more (index.html?draft): for checking timing, cards and
- * shots, not the look. Fast-moving things show as double images.
+ * --draft draws one picture a frame, smeared along its motion, instead of 3 (index.html?draft): for checking timing, cards and
+ * shots, not the look.
+ *
+ * --patch old.mp4 renders only --start to --end again (widened to the old video's keyframes, every 2 s) and puts it in place in
+ * a copy of the old video, the rest of whose picture is not touched; the sound is laid under it afresh. For a change seen only
+ * in those seconds. The old video must be the same size and length: a change to the timing needs a whole render.
+ *   node tools/direct-render.mjs --patch v6.mp4 --start 20 --end 34 --output v7.mp4
  *
  * The motion blur is made from 3 pictures a frame, each spread along the motion (assets/motion-blur.js; the default since
  * 2026-12-22): about twice as fast as averaging 8 or more, as before. --blur N takes N pictures; --blur old averages (--hq
@@ -60,13 +65,14 @@ const SIZES = { 720: [1280, 720, 8], 1080: [1920, 1080, 12], "2k": [2560, 1440, 
 const sizeArg = String(arg("size", "720")).toLowerCase().replace(/p$/, "");
 if (!SIZES[sizeArg]) { console.error(`--size must be one of: ${Object.keys(SIZES).join(", ")}`); process.exit(1); }
 const [frameW, frameH, defaultMbps] = SIZES[sizeArg];
-const startT = +arg("start", 0), endArg = arg("end", null), bitrate = +arg("bitrate", defaultMbps) * 1e6;
+let startT = +arg("start", 0), endArg = arg("end", null); const bitrate = +arg("bitrate", defaultMbps) * 1e6;
 const videoOnly = output.replace(/\.mp4$/, "") + ".video.mp4";
 if (["hq", "draft", "blur"].filter((k) => process.argv.includes("--" + k)).length > 1) { console.error("--hq, --draft and --blur don't go together"); process.exit(1); }
 if (process.argv.includes("--blur") && !/^([1-9]\d*|old)$/.test(arg("blur", ""))) { console.error("--blur takes a number of pictures, or old"); process.exit(1); }
 const count = (name, fallback) => { const v = arg(name, fallback); if (!/^[1-9]\d*$/.test(String(v))) { console.error(`--${name} must be a whole number, 1 or more`); process.exit(1); } return +v; };
 const workers = count("workers", 1), parts = Math.max(count("parts", workers), workers);
 const part = arg("part", null)?.split("/").map(Number) ?? null;    // (internal: [k, n], this process renders only part k of n, without sound)
+const patch = arg("patch", null) && !part ? readPatch(path.resolve(arg("patch"))) : null;
 if (parts > 1 && !part) { await renderParts(); process.exit(0); }
 
 /* ---- a small server: the project's files, and a place for the browser to send the encoded video ---- */
@@ -169,7 +175,7 @@ const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw, 
       progress(i + 1);
     }
     await Promise.all(flight);
-    return { W, H, endT, codec: "jpeg", frames: n };
+    return { W, H, endT, codec: "jpeg", frames: n, duration: ride.duration };
   }
   let sends = Promise.resolve();                                   // one after another: the muxer goes back to fill in the header, which must land after the piece it's in
   const muxer = new Muxer({
@@ -192,7 +198,7 @@ const info = await page.evaluate(async (startT, endArg, FPS, bitrate, forceRaw, 
   await enc.flush();
   muxer.finalize();
   await sends;
-  return { W, H, endT, codec: config.codec, frames: n };
+  return { W, H, endT, codec: config.codec, frames: n, duration: ride.duration };
 }, startT, endArg, FPS, bitrate, forceRaw, part);
 await browser.close();
 server.close();
@@ -200,7 +206,40 @@ if (enc) { enc.stdin.end(); await new Promise((r) => enc.on("close", r)); }
 else fs.closeSync(fd);
 console.log(`video: ${info.frames} frames (${info.codec}) in ${((Date.now() - t0) / 60000).toFixed(1)} min`);
 
-if (!part) addSound(info.endT);
+if (patch) joinPatch(info);
+else if (!part) addSound(info.endT);
+
+/* ---- --patch: the old video's keyframes round the seconds asked for, and the new piece put between them ---- */
+function readPatch(old) {
+  if (parts > 1) { console.error("--patch renders one piece: leave out --parts and --workers"); process.exit(1); }
+  if (!process.argv.includes("--start") || !process.argv.includes("--end")) { console.error("--patch needs --start and --end"); process.exit(1); }
+  if (old === output) { console.error("--patch: give the new video another name"); process.exit(1); }
+  const probe = (...a) => execFileSync("ffprobe", ["-v", "error", "-select_streams", "v", ...a, "-of", "csv=p=0", old], { maxBuffer: 1 << 28 }).toString().trim();
+  const [w, h] = probe("-show_entries", "stream=width,height").split(",").map(Number);
+  if (w !== frameW || h !== frameH) { console.error(`--patch: the old video is ${w} x ${h}, not ${frameW} x ${frameH} (--size)`); process.exit(1); }
+  const packets = probe("-show_entries", "packet=flags").split("\n"), keys = packets.flatMap((f, i) => (f.startsWith("K") ? [i] : [])), frames = packets.length;
+  const from = keys.filter((k) => k <= Math.round(startT * FPS)).pop() ?? 0, to = keys.find((k) => k >= Math.round(+endArg * FPS)) ?? frames;
+  startT = from / FPS; endArg = String(to / FPS);
+  console.log(`patch: ${startT.toFixed(2)}-${(to / FPS).toFixed(2)} s, ${to - from} of ${frames} frames`);
+  return { old, from, to, frames };
+}
+function joinPatch(info) {
+  const { old, from, to, frames } = patch, piece = videoOnly + ".new.mp4", list = videoOnly + ".txt", cuts = [from, to].filter((f) => f > 0 && f < frames), bits = [];
+  const whole = Math.round(info.duration * FPS);
+  if (whole !== frames) { console.error(`--patch: the film is now ${whole} frames long and the old video ${frames}: render the whole film`); process.exit(1); }
+  // (the new piece counts time in other units than the old video, and joining needs one: 15360 a second, ffmpeg's own for 30 fps)
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-i", videoOnly, "-c", "copy", "-video_track_timescale", "15360", piece], { stdio: "inherit" }); fs.unlinkSync(videoOnly);
+  const seg = videoOnly + ".old%d.mp4", old1 = (i) => seg.replace("%d", i);
+  if (cuts.length) execFileSync("ffmpeg", ["-v", "error", "-y", "-i", old, "-map", "0:v", "-c", "copy", "-f", "segment", "-segment_frames", cuts.join(","), "-reset_timestamps", "1", "-segment_format_options", "video_track_timescale=15360", seg], { stdio: "inherit" });
+  if (from > 0) bits.push(old1(0)); bits.push(piece); if (to < frames) bits.push(old1(from > 0 ? 2 : 1));
+  fs.writeFileSync(list, bits.map((p) => `file '${p.replace(/'/g, "'\\''")}'`).join("\n") + "\n");
+  execFileSync("ffmpeg", ["-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", list, "-c", "copy", videoOnly], { stdio: "inherit" });
+  for (const f of [list, piece, ...Array.from({ length: cuts.length + 1 }, (_, i) => old1(i))]) if (fs.existsSync(f)) fs.unlinkSync(f);
+  const at = execFileSync("ffprobe", ["-v", "error", "-select_streams", "v", "-show_entries", "packet=pts_time", "-of", "csv=p=0", videoOnly], { maxBuffer: 1 << 28 }).toString().trim().split("\n").map(parseFloat);
+  const off = at.findIndex((t, i) => Math.abs(t - i / FPS) > 0.002);
+  if (at.length !== frames || off >= 0) { console.error(`--patch: the joined video is wrong (${at.length} of ${frames} frames, the first out of place: ${off})`); process.exit(1); }
+  startT = 0; addSound(frames / FPS);
+}
 
 /* ---- the film in parts: this script again for each part, `workers` at a time, then the parts joined without re-encoding ---- */
 async function renderParts() {

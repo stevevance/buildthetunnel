@@ -44,14 +44,14 @@
     <audio id="music" src="assets/audio/music.m4a" data-start="0.00" data-duration="227.60" data-volume="1"></audio>
     <!-- audio:end -->
     <script type="module">
-      // ?size=WxH the frame size; ?noblur without motion blur; ?plain without the finished test stretch
+      // ?size=WxH the frame size; ?noblur without motion blur; ?draft a picture a frame instead of 3 (for timing and cards); ?blur=N pictures a frame; ?plain without the finished test stretch
       import * as THREE from "./assets/vendor/three.module.js";
       import data from "./assets/data.js";
       import { createRide } from "./assets/scene.js";
       const q = new URLSearchParams(location.search), [W, H] = (q.get("size") || "1280x720").split("x").map(Number);
       const logo = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
       const logos = { crosstowner: await logo("assets/logos/crosstowner.png"), starline: await logo("assets/logos/starline-chicago.png") };   // for the final graphic
-      const ride = createRide(THREE, data, document.getElementById("cab"), W, H, { logos, blur: q.has("noblur") ? 0 : 2, stretch: !q.has("plain") });
+      const ride = createRide(THREE, data, document.getElementById("cab"), W, H, { logos, blur: q.has("noblur") ? 0 : 2, passes: q.has("draft") ? 1 : +q.get("blur") || 3, stretch: !q.has("plain") });
       window.__cabRide = ride;
       ride.render(0);
     </script>

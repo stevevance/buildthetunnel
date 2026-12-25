@@ -50,3 +50,14 @@ is allowed as a reference for this film (facts only, see the other film's `refs/
 - **SACRED Apartments**, 9212 S. Burley Ave (`model-library/sacred-apartments/`): under construction, drawn finished as in the City's June 2022 Plan Commission deck. Its lot's old trees are replaced by the planting plan's. The mural wall and signs are blank.
 - **Lots round 93rd St** (`assets/lots.js`): surfaces, stalls, islands and the garden at 3126 E 92nd St are placed from Cook County's 2025 aerial. Steven (2026-12-25): no cars or trucks on empty lots, so the storage lot at about 9139 S Baltimore Ave, full of vehicles in the aerial, stands empty. Weeds, cracks, colors, the scrap heaps behind 9301 S Baltimore Ave and the cars in Metra's stalls are assumed.
 - South Works: only the library's Quantum Park, Advocate hospital and ore walls stand there, small in the closing aerial; the rest is a plain field. Steven (2026-12-25): leave the ending as it is.
+
+## Rendering faster (2026-12-25)
+
+Timed on the same 15 s (60-75 s, 720p, one Chrome, M1): 6.0 frames/s before, 7.8 after.
+
+- The sun's shadows are drawn once a picture, not once for each of its three blur passes (`sunSet` in assets/scene.js): 6.7.
+- The trees are split into 400 m squares (`sections`), so those out of sight aren't drawn: 7.7, and the picture is the same.
+- `--draft` draws one picture a frame instead of three: 16.6. For timing and cards only.
+- `--patch old.mp4 --start A --end B` renders only those seconds again and joins them into a copy of the old video.
+
+`npm run check` fails here, and did before: index.html isn't set up as a HyperFrames composition.
