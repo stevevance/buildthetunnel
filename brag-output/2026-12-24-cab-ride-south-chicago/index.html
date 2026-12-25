@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Cab ride: 63rd St to South Chicago</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+      #cab { width: 100%; height: 100%; object-fit: contain; display: block; }
+    </style>
+  </head>
+  <body>
+    <canvas id="cab"></canvas>
+    <!-- audio:start: placed by tools/place-audio.mjs -->
+    <audio id="rumble" src="assets/audio/rumble.m4a" data-start="0.00" data-duration="216.50" data-volume="0.4"></audio>
+    <audio id="welcome" src="assets/audio/welcome-x2.m4a" data-start="1.00" data-duration="3.52" data-volume="1"></audio>
+    <audio id="closechime0" src="assets/audio/closechime.m4a" data-start="5.60" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="closechime1" src="assets/audio/closechime.m4a" data-start="22.70" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop1" src="assets/audio/stop1.m4a" data-start="16.66" data-duration="1.84" data-volume="1"></audio>
+    <audio id="chime1" src="assets/audio/chime.m4a" data-start="21.25" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="closechime2" src="assets/audio/closechime.m4a" data-start="47.90" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop2" src="assets/audio/stop2.m4a" data-start="41.87" data-duration="1.83" data-volume="1"></audio>
+    <audio id="chime2" src="assets/audio/chime.m4a" data-start="46.45" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="closechime3" src="assets/audio/closechime.m4a" data-start="68.20" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop3" src="assets/audio/stop3.m4a" data-start="62.46" data-duration="1.54" data-volume="1"></audio>
+    <audio id="chime3" src="assets/audio/chime.m4a" data-start="66.75" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="closechime4" src="assets/audio/closechime.m4a" data-start="94.70" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop4" src="assets/audio/stop4.m4a" data-start="85.82" data-duration="1.68" data-volume="1"></audio>
+    <audio id="chime4" src="assets/audio/chime.m4a" data-start="90.25" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="closechime5" src="assets/audio/closechime.m4a" data-start="116.50" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop5" src="assets/audio/stop5.m4a" data-start="110.57" data-duration="1.73" data-volume="1"></audio>
+    <audio id="chime5" src="assets/audio/chime.m4a" data-start="115.05" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="closechime6" src="assets/audio/closechime.m4a" data-start="135.90" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop6" src="assets/audio/stop6.m4a" data-start="129.27" data-duration="2.43" data-volume="1"></audio>
+    <audio id="chime6" src="assets/audio/chime.m4a" data-start="134.45" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="closechime7" src="assets/audio/closechime.m4a" data-start="156.00" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop7" src="assets/audio/stop7.m4a" data-start="150.23" data-duration="1.57" data-volume="1"></audio>
+    <audio id="chime7" src="assets/audio/chime.m4a" data-start="154.55" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="closechime8" src="assets/audio/closechime.m4a" data-start="176.80" data-duration="1.70" data-volume="0.6"></audio>
+    <audio id="stop8" src="assets/audio/stop8.m4a" data-start="170.94" data-duration="1.66" data-volume="1"></audio>
+    <audio id="chime8" src="assets/audio/chime.m4a" data-start="175.35" data-duration="1.28" data-volume="0.7"></audio>
+    <audio id="stop9" src="assets/audio/stop9.m4a" data-start="195.73" data-duration="3.17" data-volume="1"></audio>
+    <audio id="chime9" src="assets/audio/chime.m4a" data-start="201.65" data-duration="1.28" data-volume="0.7"></audio>
+    <!-- audio:end -->
+    <script type="module">
+      // ?size=WxH the frame size; ?noblur without motion blur; ?plain without the finished test stretch
+      import * as THREE from "./assets/vendor/three.module.js";
+      import data from "./assets/data.js";
+      import { createRide } from "./assets/scene.js";
+      const q = new URLSearchParams(location.search), [W, H] = (q.get("size") || "1280x720").split("x").map(Number);
+      const ride = createRide(THREE, data, document.getElementById("cab"), W, H, { blur: q.has("noblur") ? 0 : 2, stretch: !q.has("plain") });
+      window.__cabRide = ride;
+      ride.render(0);
+    </script>
+  </body>
+</html>
