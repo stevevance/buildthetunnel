@@ -285,15 +285,16 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
   const bearingMat = std({ color: 0x2b2c2c, roughness: 0.8 });
   const PX = 20;
   const asphalt = (c, w, h) => {
-    c.fillStyle = "#4b4e51"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#666a6d"; c.fillRect(0, 0, w, h);
     for (let i = 0; i < w * h / 60; i++) { c.fillStyle = hash(i) < 0.5 ? "rgba(20, 20, 20, 0.12)" : "rgba(140, 140, 136, 0.1)"; c.fillRect(hash(i + 0.1) * w, hash(i + 0.2) * h, 3, 3); }
   };
   /*
-   * The decks are pale concrete with a sawn joint every 4.5 m, as in CDOT's photo; the ramps on fill are asphalt. The lines
+   * The decks are concrete with a sawn joint every 4.5 m, as in CDOT's photo; the ramps on fill are asphalt, their grays kept
+   * near each other (Steven, 2026-12-25: the change was too drastic). The lines
    * are drawn as geometry just above, because the lanes change width along the way.
    */
   const deckMat = std({ map: tex(256, 256, (c) => {
-    c.fillStyle = "#a6a8a5"; c.fillRect(0, 0, 256, 256);
+    c.fillStyle = "#8d908f"; c.fillRect(0, 0, 256, 256);
     for (let i = 0; i < 900; i++) { c.fillStyle = hash(i) < 0.5 ? "rgba(70, 72, 72, 0.07)" : "rgba(235, 235, 228, 0.09)"; c.fillRect(hash(i + 0.1) * 256, hash(i + 0.2) * 256, 5, 5); }
     c.fillStyle = "rgba(70, 72, 72, 0.4)"; c.fillRect(0, 0, 3, 256);
   }) });
@@ -400,10 +401,12 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
   for (const e of [-0.15, 0.15]) line(yellowMat, H, -320, -165, (s) => H.yellow(s) + e);
   const Yl = (st, d) => (s) => st.yellow(s) + d, Kb = (st, sg, d) => (s) => st.k[sg](s) - sg * d;
   line(white, H, 21, 72, Yl(H, -3.05)); line(white, H, 21, 60, Yl(H, -9.45)); line(white, H, 24, 108, Yl(H, -6.1), 0.12, 3, 6); line(white, H, 24, 100, Kb(H, 1, 3.35), 0.12, 3, 6); line(white, H, 74, 92, Yl(H, -3.05), 0.12, 1, 2);
-  line(white, H, -72, -19, Yl(H, 3.05)); line(white, H, -132, -22, Kb(H, 1, 3.35), 0.12, 3, 6); line(white, H, -92, -22, (s) => (H.yellow(s) + H.k[-1](s)) / 2, 0.12, 3, 6);
+  line(white, H, -72, -19, Yl(H, 3.05)); line(white, H, -132, -19, Kb(H, 1, 3.35)); line(white, H, -92, -22, (s) => (H.yellow(s) + H.k[-1](s)) / 2, 0.12, 3, 6);
   for (const [d, m] of [[33, leftMat], [44, onlyMat], [58, leftMat]]) paintOn(m, H, d, Yl(H, -1.52), -1, 1.7, 3.8);
   for (const [d, m] of [[33, rightMat], [44, onlyMat]]) paintOn(m, H, d, Yl(H, -10.9), -1, 1.7, 3.8);
   for (const [d, m] of [[-31, leftMat], [-42, onlyMat], [-56, leftMat]]) paintOn(m, H, d, Yl(H, 1.52), 1, 1.7, 3.8);
+  strip(redMat, H, [H.cc - 132, H.cc - 19], Kb(H, 1, 3.35), 0.04, H.k[1], 0.04);          // the northbound curb lane is a bus lane (Steven, 2026-12-25; not yet painted in the photo)
+  for (const d of [-115, -80, -45]) paintOn(busMatW, H, d, Kb(H, 1, 1.675), 1, 2.4, 7);
   {
     const BUSL = 3.35, turn = table([[150, 3.05], [185, 0]]), north = (s) => C.k[-1](s) + (s > C.cc ? turn(s - C.cc) : 0);      // the westbound right-turn lane is outside the bus lane
     for (const [d0, d1] of [[-330, -21], [24, 205]]) {

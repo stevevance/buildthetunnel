@@ -6,7 +6,8 @@
 - **From:** CDOT's aerial photo looking north, December 2026 (supplied by the user, not kept here), and the overall plan and cross-sections in `private/chicagoyimby-2024-07-rebuild-04.jpg` to `-08.jpg`.
 - **Scaled by eye, good to about 1 m:** the widths (`WIDTHS` in the module).
 - **From the plans, not the photo:** Chicago Ave's lanes east of Halsted, which weren't striped yet.
-- **Not drawn:** the unfinished state of Chicago Ave, the new tied-arch bridge over the river (still the old flat one), and Halsted's northbound red bus lane south of Huron, which the photo doesn't show.
+- **Not drawn:** the unfinished state of Chicago Ave, the new tied-arch bridge over the river (still the old flat one).
+- **Red bus lane on Halsted:** the northbound curb lane, from the ramp to Chicago Ave (Steven, 2026-12-25). The photo was taken before it was painted. Whether it continues north of Chicago Ave is unconfirmed, so it isn't drawn there.
 - **The station:** `chicago-halsted-station.js` has the same east edge (`EDGE_E`). Change both together.
 - **The film draws this model** since 2026-12-25 (its own copy had 16 m decks). For it the builder takes `canvas` (sharper textures), `framePosts` (the overhead's posts, which the piers keep clear of) and `foot` (walls and columns run on below ground), returns its columns in `userData.columns`, and exports `chicagoHalstedEastEdge(z)`, which the film's station reaches to.
 - **Small fixes, 2026-12-25:** pier caps run up into the slab, and the signals' faces, bearings and pole bases no longer share a plane with what they touch (they flickered); the columns past the freight track are 2.95 m from its middle. The GLB is older than these.
