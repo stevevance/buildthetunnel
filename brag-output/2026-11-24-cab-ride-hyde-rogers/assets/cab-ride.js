@@ -1877,10 +1877,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 8.2, 0.28), steel, spans.length * 2);
     const beams = new THREE.InstancedMesh(new THREE.BoxGeometry(PR - PL + 0.4, 0.3, 0.3), steel, spans.length);
     spans.forEach((s, i) => {
-      setInst(posts, i * 2, cor.pt(s, PL, 4.1), cor.dirAt(s));
-      setInst(posts, i * 2 + 1, cor.pt(s, PR, 4.1), cor.dirAt(s));
-      for (const l of [PL, PR]) { const q = cor.pt(s, l, 0); COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }
-      setInst(beams, i, cor.pt(s, (PL + PR) / 2, 7.9), cor.dirAt(s));
+      const at = lats.map((l) => sideFn(l)(s)), L = Math.min(PL, Math.min(...at) - 2.75), R = Math.max(PR, Math.max(...at) + 2.75);   // (farther out where a track is, clear of its trains)
+      setInst(posts, i * 2, cor.pt(s, L, 4.1), cor.dirAt(s));
+      setInst(posts, i * 2 + 1, cor.pt(s, R, 4.1), cor.dirAt(s));
+      for (const l of [L, R]) { const q = cor.pt(s, l, 0); COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }
+      dummy.scale.set((R - L + 0.4) / (PR - PL + 0.4), 1, 1); setInst(beams, i, cor.pt(s, (L + R) / 2, 7.9), cor.dirAt(s)); dummy.scale.set(1, 1, 1);
     });
     scene.add(posts, beams);
     const wire = [];
@@ -1899,7 +1900,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2c3030 })));
   };
   // (s is metres along SOUTH, which starts at S0, not d = 0, since the start at 63rd: meSide takes d)
-  surfaceTracks(SOUTH, [(s) => meSide(0, SOUTH.d0 + s), (s) => meSide(2, SOUTH.d0 + s)], true);   // the Metra Electric's other two (it is electrified)
+  // (past the south portal the west one bends 9 m nearer the line, which is in the tunnel by then: the buildings beside it stand where it was)
+  surfaceTracks(SOUTH, [(s) => meSide(0, SOUTH.d0 + s) + 8.7 * smooth((SOUTH.d0 + s - 10420) / 180), (s) => meSide(2, SOUTH.d0 + s)], true);   // the Metra Electric's other two (it is electrified)
   // to the UP North... (the one to the east ends 100 m past Chicago/Halsted, where our line bends onto the industrial
   // spur past Prairie Material's yard: its silos stand where that track would run)
   const EAST_TRACK_END = CH.d + 100;
@@ -2134,6 +2136,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const soffitMat = new THREE.MeshStandardMaterial({ color: 0x8d8f89, emissive: 0x2a2b28, roughness: 1, side: THREE.DoubleSide });   // (in shade: lit a little)
     const DECK = 1.3, PARAPET = 0.6, STEP = 4;
     const P = (d, lat, y) => at(d, lat).p.setY(y);
+    // (a girder doesn't stand up over the deck where another track is too close for a train to pass it)
+    const trackBy = (q, m = 2.6) => lintPaths.some(({ points: l }) => l.some((a, i) => { const b = l[i + 1]; if (!b || Math.abs(a[0] - q.x) > 12 || Math.abs(a[2] - q.z) > 12) return false; const ex = b[0] - a[0], ez = b[2] - a[2], u = Math.min(1, Math.max(0, ((q.x - a[0]) * ex + (q.z - a[2]) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(q.x - a[0] - ex * u, q.z - a[2] - ez * u) < m; }));
     // A strip of fill from d0 to d1: top edges L(d) and R(d), feet FL(d) and FR(d) at street level.
     const fill = (d0, d1, L, R, FL, FR) => {
       if (d1 - d0 < 1) return;
@@ -2166,7 +2170,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         const m = Math.max(1, Math.ceil((b - a) / 2)), along = (E, f) => clamp(cut(a, k, E) + f * (b - a));
         if (along(L, 1) - along(L, 0) < 0.5 && along(R, 1) - along(R, 0) < 0.5) continue;
         ribbon((i) => { const t = along(L, i / m), u = along(R, i / m); return [P(t, L(t), EMB(t) - DECK), P(u, R(u), EMB(u) - DECK)]; }, m, soffitMat);
-        for (const E of [L, R]) ribbon((i) => { const t = along(E, i / m); return [P(t, E(t), EMB(t) - DECK), P(t, E(t), EMB(t) + PARAPET)]; }, m, girderMat);
+        for (const E of [L, R]) ribbon((i) => { const t = along(E, i / m), q = P(t, E(t), 0); return [P(t, E(t), EMB(t) - DECK), P(t, E(t), EMB(t) + (trackBy(q) ? -0.16 : PARAPET))]; }, m, girderMat);
       }
     };
     // (the corridor's ends at the river are walls: the Deering Bridge's piers stand there)

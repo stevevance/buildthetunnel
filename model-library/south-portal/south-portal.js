@@ -289,7 +289,8 @@ export function buildSouthPortal({ THREE, origin = FILM_ORIGIN, flare = 0, surro
   box("grate", 2 * W(DD) - 0.1, 0.03, 0.6, M(DD, 0, rail(DD) - 0.12));
   box("grate", 1.2, 0.04, 1.2, M(PORTAL - 5, -(W(PORTAL - 5) - 0.75), rail(PORTAL - 5) - 0.13));
   {
-    const d = PORTAL - 16, off = -(W(d) + THICK + 7.5), m = M(d, off, 2.25);
+    // (between the Metra Electric's nearest track, 11 m out, with room for its trains to pass, and the edge of the railroad's land)
+    const d = PORTAL - 16, off = -17.3, m = M(d, off, 2.25);
     box("brick", 7, 4.5, 10, m);
     box("roof", 7.5, 0.25, 10.5, M(d, off, 4.6));
     box("concrete", 7.3, 0.18, 10.3, M(d, off, 4.4));                // its coping band

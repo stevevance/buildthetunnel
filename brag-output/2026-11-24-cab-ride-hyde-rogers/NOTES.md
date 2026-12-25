@@ -2068,3 +2068,11 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
 - **Textured walls, seats and bins in the four underground stations** (2026-12-24, approved by Steven; `model-library/underground-station-kit`; `?nokit`
   leaves them out). The first benches (wood slats) looked like outdoor ones and the bins were too close and boring; the second design follows
   the Paris Metro's shell seats and Budapest M3's sculpted benches (its `refs/SOURCES.md`).
+
+## Track conflicts (2026-12-25, not in any render yet)
+
+From `tools/scene-lint.mjs --only tracks`: 32 places blocked before, 11 after. The south portal's pump house moved west, clear of the
+Metra Electric's track; past the portal that track bends up to 9 m nearer the line (in the tunnel by then), clear of three buildings;
+the wires' posts stand farther out where a track swings wide; bridge girders don't stand up beside a track closer than 2.6 m.
+Left: five by the Ohio St feeder and Chicago/Halsted (d 15029-15548), to be settled by the Low Line redraw, and six at platform
+edges on curves and the Deering Bridge's braces.

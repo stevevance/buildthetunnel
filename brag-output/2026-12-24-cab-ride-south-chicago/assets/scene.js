@@ -194,6 +194,13 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       q.forEach(([x, z], i) => { const m = SB.near(x, z); if (m.d < 836 || m.d > 960 || m.side > 6 || m.side < gap(m.d).side - 6) return; const s = Math.min(Math.abs(m.side), Math.abs(m.side - gap(m.d).side)); h0[i] = o.h[i]; o.h[i] = mix(SB.p(m.d)[1], h0[i], smooth((s - 1.5) / 2.2)); });
       for (let i = 0; i + 1 < q.length; i++) for (let k = 0; k < 8; k++) { const x = mix(q[i][0], q[i + 1][0], k / 8), z = mix(q[i][1], q[i + 1][1], k / 8); for (const T of [SB, NB]) { const m = T.near(x, z), c = Math.round(m.d), s = m.side; if (m.d < 836 || m.d > 960 || Math.abs(s) > 6 || (T === SB ? s < 0.1 : s > -0.1)) continue; const w = SW.get(T); if (!w[c] || Math.abs(s) < Math.abs(w[c])) w[c] = s; } }
     }
+    // a bridge's girders stand up beside its track, but not where another track is too close for a train to pass them (at the switches)
+    const LINES = [SB, NB].map((T) => T.pts.map((p) => [p[0], p[2]])).concat(D.tracks.map((o) => pairs(o.p)));
+    const crowded = (p, self) => LINES.some((q, k) => { if (k === self) return false; for (let i = 0; i + 1 < q.length; i++) { const [ax, az] = q[i], ex = q[i + 1][0] - ax, ez = q[i + 1][1] - az, u = Math.min(1, Math.max(0, ((p[0] - ax) * ex + (p[2] - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(p[0] - ax - ex * u, p[2] - az - ez * u) < 2.6) return true; } return false; });
+    const girder = (P0, P1, y0, y1, up, self) => {                 // from P0 to P1 along the track, y0 and y1 the bed's height there
+      const n = Math.max(1, Math.round(Math.hypot(P1[0] - P0[0], P1[2] - P0[2]) / 1)), at = (i, h) => [mix(P0[0], P1[0], i / n), mix(y0, y1, i / n) + h, mix(P0[2], P1[2], i / n)], low = Array.from({ length: n + 1 }, (_, i) => crowded(at(i, 0), self));
+      for (let i = 0; i < n; i++) { const h = low[i] || low[i + 1] ? 0 : up, q = [at(i, -1.13), at(i + 1, -1.13), at(i + 1, h), at(i, h)]; con.quad(...q); con.quad(q[3], q[2], q[1], q[0]); }
+    };
     const lay = (T, d0, d1, side0) => {                           // one of the branch's two tracks
       for (let d = d0; d < d1; d += 4) {
         const a = T.at(d), e = T.at(d + 4); if (in63(a[0], a[2])) continue;
@@ -201,7 +208,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         bal.paint(0xa39c90); const w = 2.35; bal.quad(L(d, w, -0.17), L(d + 4, w, -0.17), L(d + 4, -w, -0.17), L(d, -w, -0.17));
         if (h > 0.6 && (!inBank(a[2]) || isBridge(k))) {          // on its fill: grassy slopes
           fill.paint(0x7f8a62); for (const s of [1, -1]) { const y0 = h - 0.17, y1 = e[1] - 0.17, A = L(d, s * w, -0.17), B = L(d + 4, s * w, -0.17), c = L(d + 4, s * (w + y1 * 1.4), 0), f = L(d, s * (w + y0 * 1.4), 0); c[1] = f[1] = 0; if (isBridge(k)) continue; s > 0 ? fill.quad(f, c, B, A) : fill.quad(A, B, c, f); }
-          if (isBridge(k)) { con.paint(0x59605f); for (const s of [1, -1]) { const A = L(d, s * w, 0.5), B = L(d + 4, s * w, 0.5), c = L(d + 4, s * w, -1.3), f = L(d, s * w, -1.3); con.quad(f, c, B, A); con.quad(A, B, c, f); } con.quad(L(d, -w, -1.3), L(d + 4, -w, -1.3), L(d + 4, w, -1.3), L(d, w, -1.3)); }
+          if (isBridge(k)) { con.paint(0x59605f); for (const s of [1, -1]) girder(L(d, s * w, 0), L(d + 4, s * w, 0), h - 0.17, e[1] - 0.17, 0.67, T === SB ? 0 : 1); con.quad(L(d, -w, -1.3), L(d + 4, -w, -1.3), L(d + 4, w, -1.3), L(d, w, -1.3)); }
         }
       }
       for (let d = d0; d < d1; d += 2) for (const s of [-0.7525, 0.7525]) {
@@ -285,7 +292,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
           const i0 = Math.min(1.5, Math.max(0, D0 - 1.3)), i1 = Math.min(1.5, Math.max(0, D1 - 1.3)), q = [P(a, 1.7 * run, y), P(b, 1.7 * run, z), P(b, -i1 * run, z), P(a, -i0 * run, y)]; run > 0 ? bal.quad(...q) : bal.quad(q[3], q[2], q[1], q[0]);
           if (D0 > 1.3 && D0 < 4.6) { const u = [P(a, -i0 * run, y), P(b, -i1 * run, z), P(b, -Math.max(i1, D1 - 1.42) * run, Math.min(z, SB.p(n_.d)[1] - 0.2)), P(a, -Math.max(i0, D0 - 1.42) * run, Math.min(y, SB.p(m.d)[1] - 0.2))]; if (m.d < (sd > 0 ? TRR : TRL)) run > 0 ? bal.quad(...u) : bal.quad(u[3], u[2], u[1], u[0]); }
         } else bal.quad(P(a, w, y), P(b, w, z), P(b, -w, z), P(a, -w, y));
-        if (o.b) { con.paint(0x59605f); for (const s of [w, -w]) { con.quad(P(a, s, y - 1.3), P(b, s, z - 1.3), P(b, s, z + 0.6), P(a, s, y + 0.6)); con.quad(P(a, s, y + 0.6), P(b, s, z + 0.6), P(b, s, z - 1.3), P(a, s, y - 1.3)); } con.quad(P(a, -w, y - 1.3), P(b, -w, z - 1.3), P(b, w, z - 1.3), P(a, w, y - 1.3)); }
+        if (o.b) { con.paint(0x59605f); for (const s of [w, -w]) girder(P(a, s, y), P(b, s, z), y, z, 0.6, 2 + D.tracks.indexOf(o)); con.quad(P(a, -w, y - 1.3), P(b, -w, z - 1.3), P(b, w, z - 1.3), P(a, w, y - 1.3)); }
         else if (!inBank(a[2])) { fill.paint(0x7f8a62); fill.quad(P(a, w + 7, 0), P(b, w + 7, 0), P(b, w, z), P(a, w, y)); fill.quad(P(a, -w, y), P(b, -w, z), P(b, -w - 7, 0), P(a, -w - 7, 0)); }
         rail.paint(0xb9bcbf); for (const s of [-0.75, 0.75]) rail.quad(P(a, s + 0.037, y + 0.18), P(b, s + 0.037, z + 0.18), P(b, s - 0.037, z + 0.18), P(a, s - 0.037, y + 0.18)); if (Math.abs(m.side) < 30 && m.d < 1300) { rail.paint(0x6d4f3d); for (const s of [-0.75, 0.75]) for (const k of [1, -1]) { const e = s + k * 0.045, q = [P(a, e, y), P(b, e, z), P(b, e, z + 0.18), P(a, e, y + 0.18)]; k > 0 ? rail.quad(...q) : rail.quad(q[3], q[2], q[1], q[0]); } }
       }

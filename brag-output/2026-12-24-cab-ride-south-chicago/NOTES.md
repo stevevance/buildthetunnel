@@ -60,4 +60,5 @@ Timed on the same 15 s (60-75 s, 720p, one Chrome, M1): 6.0 frames/s before, 7.8
 - `--draft` draws one picture a frame instead of three: 16.6. For timing and cards only.
 - `--patch old.mp4 --start A --end B` renders only those seconds again and joins them into a copy of the old video.
 
+Bridge girders don't stand up beside a track closer than 2.6 m (`crowded`), found by the scene linter's track check.
 `npm run check` fails here, and did before: index.html isn't set up as a HyperFrames composition.
