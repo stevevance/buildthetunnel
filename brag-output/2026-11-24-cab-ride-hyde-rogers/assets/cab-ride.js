@@ -1853,7 +1853,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   /* ---- the other tracks on the surface, and (in the south) the overhead wires ---- */
   const steel = new THREE.MeshStandardMaterial({ color: 0x59605f, roughness: 0.8, metalness: 0.3 });
   // lats: each track's offset from the corridor's line, in metres or as a function of s (metres along it)
+  const lintPaths = [];                                           // every track's middle, for tools/scene-lint.mjs (nothing solid on it or too close)
   const surfaceTracks = (cor, lats, wires) => {
+    lats.forEach((lat) => { const la = sideFn(lat), m = Math.round(la(cor.len / 2) * 10) / 10; lintPaths.push({ lowWidth: 2.9, name: `the other track ${Math.abs(m)} m ${m < 0 ? "left" : "right"} of the line, d ${Math.round(cor.d0)}-${Math.round(cor.d0 + cor.len)}`, points: Array.from({ length: Math.floor(cor.len / 5) + 1 }, (_, i) => cor.pt(i * 5, la(i * 5), 0.1).toArray()) }); });
     const n = Math.floor(cor.len / TIE_EVERY);
     const t = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.14, 0.24), tieMat, n * lats.length);
     lats.forEach((lat, k) => {
@@ -6463,7 +6465,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     };
   }
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
-  const debug = { THREE, scene, renderer, origin: city?.origin ?? null, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
+  // (our two tracks: in the tunnel only the train's outline is checked, as its walls stand closer than a surface track's 8 ft)
+  for (const k of [0, 1]) for (const [a, b, under] of [[S0, PORTAL], [PORTAL, PORTAL2, true], [PORTAL2, LENGTH]]) lintPaths.push({ name: `our ${k ? "east" : "west"} track${under ? " (tunnel)" : ""}`, lowWidth: 2.9, ...(under ? { clearance: 0 } : {}),
+    points: Array.from({ length: Math.floor((b - a) / 5) + 1 }, (_, i) => at(a + i * 5, railAt(k, a + i * 5)).p.toArray()) });
+  const debug = { THREE, scene, renderer, paths: lintPaths, origin: city?.origin ?? null, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
   return { scene, debug, render, preview, view, platform, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train

@@ -469,7 +469,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
 
   /* ---- trains ---- */
   const placeTrain = (cars2, T, front, dir) => cars2.children.forEach((c) => { const f = front - dir * c.userData.from, a = T.at(f), b = T.at(f - dir * c.userData.len); c.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); c.lookAt(...a); });
-  const makeTrain = (sign) => { const t = buildCrossTowner({ THREE, sill: PLAT, sign }); t.traverse((o) => { if (o.isMesh) o.castShadow = true; }); scene.add(t); return t; };
+  const makeTrain = (sign) => { const t = buildCrossTowner({ THREE, sill: PLAT, sign }); t.traverse((o) => { if (o.isMesh) o.castShadow = true; }); t.userData.train = true; scene.add(t); return t; };
   const train = makeTrain("93rd/South Chicago"), other = makeTrain("Palatine");
 
   /* ---- timing: film seconds. The train runs at SPEEDUP times real speed ---- */
