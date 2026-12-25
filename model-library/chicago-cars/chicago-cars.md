@@ -5,7 +5,7 @@ and models most often in Chicago crash records (City of Chicago, Traffic Crashes
 
 | Car | Kind | Length x width, m | Wheelbase, m | Triangles near | Triangles far |
 |---|---|---|---|---|---|
-| Honda Civic sedan (2016-21) | `honda-civic` | 4.63 x 1.80 | 2.70 | 9,046 | 3,157 |
+| Honda Civic sedan (2016-21) | `honda-civic` | 4.63 x 1.80 | 2.70 | 11,061 | 3,196 |
 | Mazda CX-5 (2017-25) | `mazda-cx-5` | 4.55 x 1.84 | 2.70 | 8,417 | 3,005 |
 | Dodge Journey (2009-20) | `dodge-journey` | 4.888 x 1.834 | 2.89 | 9,612 | 3,218 |
 | Jeep Patriot (2010-17) | `jeep-patriot` | 4.41 x 1.756 | 2.635 | 8,650 | 3,219 |
@@ -44,7 +44,8 @@ Badges and logos, plate numbers (plates are blank), and interiors (the glass is 
 The paint and black trim under the windows, lights and bumpers are cut away. The model check passes, with small flicker
 warnings (each under 0.1 m²) where a panel overlaps the edge of its opening, and at thin trim that lies on the body.
 The far cars show thin light slivers at the wheel arches' lower corners up close, so use `near: true` in the foreground.
-The mirrors are plain blocks and the headlights are flat panels.
+The Civic was refined on 2026-12-25 (rounded mirrors, lamps that wrap the corners, painted wheel arches, smooth glass). On the other
+three the mirrors are plain blocks and the headlights are flat panels; `refined: 1` in `CARS` turns on the shared parts of that work.
 
 ## Sources
 
