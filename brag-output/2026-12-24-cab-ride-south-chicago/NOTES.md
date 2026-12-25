@@ -15,6 +15,8 @@ simpler versions of the buildings south of 79th St; first a rough ride of the wh
 | Render | `node tools/direct-render.mjs --size 720 --parts 2 --output <name>.mp4` |
 
 - `assets/story.js`: the story cards (wording, times and sources). Steven (2026-12-25): don't say the Cultural Center was a private club; show the time saved at South Shore; no card over the ending.
+- Music: "Warm Vacuum Tube" by Admiral Bob, featuring starfrosch, https://ccmixter.org/files/admiralbob77/59533, CC BY 3.0 (Steven's pick, 2026-12-25; its page, from 2019, has no AI label). It starts at 0:00 (Steven, 2026-12-25) and a 16 s phrase repeats so it ends under the credits. **The license needs a credit wherever the film is shown**: "Warm Vacuum Tube" by Admiral Bob (feat. starfrosch), CC BY 3.0, ccmixter.org/files/admiralbob77/59533.
+- `assets/credits.js`: the final graphic, the Rogers Park film's with this film's credit lines (Steven, 2026-12-25). It follows the closing aerial, which is unchanged.
 - `assets/scene.js`: the ride. Positions are d = metres along the southbound track. `assets/stretch.js`: the finished test stretch.
 - Cached map data: OpenStreetMap through Cityscape's `php cli/overpass.php --json` (the queries are the `.ql` files in `cache/`).
 
@@ -44,4 +46,6 @@ is allowed as a reference for this film (facts only, see the other film's `refs/
 - **Street details** outside Jeffery to Yates (`assets/street.js`): lights, benches, bins, hydrants, blank parking signs, crosswalks and people stand by the real curbs, but their places and styles are assumed.
 - **Cars** are only parked at the curb: none wait at the crossings, stand in 71st St or Exchange Ave, or block a side street (Steven, 2026-12-24).
 - The two passing trains, the cars, people, street trees and lamp spacing are assumed. Speeds are assumed, shown four times faster than life.
+- **SACRED Apartments**, 9212 S. Burley Ave (`model-library/sacred-apartments/`): under construction, drawn finished as in the City's June 2022 Plan Commission deck. Its lot's old trees are replaced by the planting plan's. The mural wall and signs are blank.
+- **Lots round 93rd St** (`assets/lots.js`): surfaces, stalls, islands and the garden at 3126 E 92nd St are placed from Cook County's 2025 aerial. Steven (2026-12-25): no cars or trucks on empty lots, so the storage lot at about 9139 S Baltimore Ave, full of vehicles in the aerial, stands empty. Weeds, cracks, colors, the scrap heaps behind 9301 S Baltimore Ave and the cars in Metra's stalls are assumed.
 - South Works: only the library's Quantum Park, Advocate hospital and ore walls stand there, small in the closing aerial; the rest is a plain field. Steven (2026-12-25): leave the ending as it is.

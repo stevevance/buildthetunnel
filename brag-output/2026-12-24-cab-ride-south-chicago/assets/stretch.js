@@ -64,7 +64,7 @@ export const recorded = (b) => {
 // a garage under a tree got the tree's height from the LiDAR: small buildings stand no taller than their size and recorded stories allow
 export const settle = (b) => { const st = Math.max(ALONG[b.id]?.[0] || 0, b.lv || 0); if (b.a < 75) b.h = Math.min(b.h, st > 1 && b.a > 45 ? st * 3.4 + 1 : 3.6); else if (b.a < 300) b.h = Math.min(b.h, st ? st * 3.6 + 4.5 : 12.5); };
 // drawn by the model library: Apostolic Church of God, Thrive Exchange, South Shore Cultural Center and its gate house
-export const MODELED = new Set([183374137, 1382315509, 1447224121, 1447224120, 1447224089, 1285252658, 1285252660, 211320029,
+export const MODELED = new Set([1547802233, 183374137, 1382315509, 1447224121, 1447224120, 1447224089, 1285252658, 1285252660, 211320029,
   822860365, 822860368, 1422758636, 1422758639, 1422758641, 1481235124, 1481235125]);      // (the second row: 93rd St station, terminal.js)
 export const stretchTakes = (b) => { if (MODELED.has(b.id)) return false; const test = b.s > D0 - 40 && b.s < D1 + 20; if (SPEC[b.id]) return true; if (b.d >= REACH || b.n?.includes("Metra") || b.k === "roof" || b.k === "train_station") return false; return test ? b.a > 90 : b.a > 62 && b.d >= 4 && !(b.y > 3) && !(b.s < 300 && b.d < 30) && !/substation/.test(b.k); };
 

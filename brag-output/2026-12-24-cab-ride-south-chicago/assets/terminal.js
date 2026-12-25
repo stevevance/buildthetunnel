@@ -4,6 +4,7 @@
  * blue railings, orange bumpers, and the frame that holds the wires' ends.
  * Outlines: OpenStreetMap. Looks: photos of June 2024 (CC BY 4.0, refs/SOURCES.md). Heights are judged from the photos.
  */
+import { METRA_LOT } from "./lots.js";
 export function buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, hash, peopleKit, TERMINAL, PLAT }) {
   const K = 0.01781, cx = (z) => 5990.5 + (z - 15090) * K, P = (z, s, y) => [cx(z) + s, y, z - s * K], Z0 = 15089, Z1 = 15253.4, HS = 15237.2, HN = 15105.3, E = 2.98;
   const con = batch(), steel = batch(), roof = batch(), brick = batch(), glass = batch(), blue = batch();
@@ -49,9 +50,10 @@ export function buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, h
   for (const [k, id, , p] of TERMINAL) if (k === "fence") { const iron = [822860353, 822860355, 1422758654, 1422758644].includes(id), q = pairs(p); for (let i = 0; i + 1 < q.length; i++) { const [a, c] = [q[i], q[i + 1]], l = Math.hypot(c[0] - a[0], c[1] - a[1]), n = Math.max(1, Math.round(l / 2.4)), front = a[1] > 15259 && c[1] > 15259, ir = iron || front; if ([822860352, 822860366, 822860367, 822860343].includes(id) || a[0] > 5991 && a[0] < 5996 && a[1] > 15250 && !front) continue; const at = (t, y) => [a[0] + (c[0] - a[0]) * t, y, a[1] + (c[1] - a[1]) * t];
     steel.paint(ir ? 0x15171a : 0x9a9f9f); for (let j = 0; j <= n; j++) steel.rod(at(j / n, 0), at(j / n, ir ? 1.5 : 1.8), ir ? 0.035 : 0.03); for (const y of ir ? [0.15, 1.3] : [1.78]) steel.rod(at(0, y), at(1, y), 0.02); if (ir) for (let t = 0.14; t < l; t += 0.14) steel.rod(at(t / l, 0.1), at(t / l, 1.42), 0.009); } }
   /* the ground round it */
-  const G = { grass: S.grain(new THREE.MeshStandardMaterial({ color: 0x74905a, roughness: 1 }), "grass"), garden: S.grain(new THREE.MeshStandardMaterial({ color: 0x5f8045, roughness: 1 }), "grass"), parking: S.grain(new THREE.MeshStandardMaterial({ color: 0x8d8c88, roughness: 1 }), "asphalt"), lot: S.grain(new THREE.MeshStandardMaterial({ color: 0xaaa598, roughness: 1 }), "concrete") }, Yg = { grass: 0.02, garden: 0.024, parking: 0.033 };
-  for (const [k, , , p] of TERMINAL) if (Yg[k]) flat(pairs(p), Yg[k], G[k]);
-  for (const q of [[[5956.5, 15019], [5979, 15018.5], [5979.5, 15055], [5957.5, 15055.5]], [[5958, 15130], [5982, 15130], [5985.6, 15258], [5958, 15258]]]) flat(q, 0.018, G.lot);      // the empty paved lots west of the tracks (2025 aerial)
+  const G = { grass: S.grain(new THREE.MeshStandardMaterial({ color: 0x74905a, roughness: 1 }), "grass"), garden: S.grain(new THREE.MeshStandardMaterial({ color: 0x5f8045, roughness: 1 }), "grass"), parking: S.grain(new THREE.MeshStandardMaterial({ color: 0x8d8c88, roughness: 1 }), "asphalt") }, Yg = { grass: 0.02, garden: 0.024, parking: 0.033 };
+  G.metra = S.grain(new THREE.MeshStandardMaterial({ color: 0x63676a, roughness: 1 }), "asphalt");
+  for (const [k, id, , p] of TERMINAL) if (Yg[k]) flat(pairs(p), Yg[k], [METRA_LOT, 243977241, 1422758647].includes(id) ? G.metra : G[k]);
+  // (the empty lots, the yards and the lots' markings: assets/lots.js)
   /* signs: the name on posts, and over the glazed end */
   const sign = (w, h, bg) => { const c = document.createElement("canvas"); c.width = 1024; c.height = Math.round(1024 * h / w); const g = c.getContext("2d"); g.fillStyle = bg; g.fillRect(0, 0, c.width, c.height); g.fillStyle = "#fff"; g.font = `700 ${Math.round(c.height * 0.56)}px Helvetica, Arial, sans-serif`; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText("93rd/South Chicago", 512, c.height * 0.53, 960); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; const m = new THREE.MeshStandardMaterial({ map: t, roughness: 0.5 }); return (x, y, z, r) => { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m); q.position.set(x, y, z); q.rotation.y = r + K; scene.add(q); }; };
   const post = sign(2.4, 0.42, "#1b5fae"), band = sign(3.9, 0.46, "#1c78b8");

@@ -13,6 +13,7 @@ import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB } from "../model-library/cros
 import { buildStation63rd, STATION_63RD_CENTRE } from "../model-library/station-63rd/station-63rd.js";
 import { buildQuantumParkSouthWorks } from "../model-library/quantum-park-south-works/quantum-park-south-works.js";
 import { buildAdvocateSouthWorksHospital } from "../model-library/advocate-south-works-hospital/advocate-south-works-hospital.js";
+import { buildSacredApartments, sacredApartmentsSite, sacredApartmentsTrees } from "../model-library/sacred-apartments/sacred-apartments.js";
 import { buildSteelworkersParkOreWalls } from "../model-library/steelworkers-park-ore-walls/steelworkers-park-ore-walls.js";
 import { buildApostolicChurchOfGod } from "../model-library/apostolic-church-of-god/apostolic-church-of-god.js";
 import { buildThriveExchange } from "../model-library/thrive-exchange/thrive-exchange.js";
@@ -25,6 +26,8 @@ import { createStory } from "./story.js";
 import { PARK, TERMINAL, TREES } from "./grounds.js";
 import { buildPark, lotCars } from "./park.js";
 import { buildTerminal } from "./terminal.js";
+import { buildLots, metraLotCars } from "./lots.js";
+import { createCredits, FADE } from "./credits.js";
 import { peopleKit } from "../model-library/_lib/people.js";
 
 const FPS = 30, SHUTTER = 0.5;
@@ -368,12 +371,15 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     for (const [x, z] of D.trees) put(x, z, 8, 2.9);
     D.roads.forEach((r, j) => { if (r.k !== "residential" || r.b) return; const q = pairs(r.p); let left = 6 * hash(j);
       for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (; left < l; left += 11) { const u = left / l, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l; for (const s of [-1, 1]) { const x = mix(a[0], b[0], u) + nx * s * (r.w / 2 + 1.8), z = mix(a[1], b[1], u) + nz * s * (r.w / 2 + 1.8); if (hash(x * 3.1 + z) < 0.6) put(x, z, 7 + 5 * hash(z), 2.6 + 1.5 * hash(x)); } } left -= l; } });
-    const clubs = southShoreCulturalCenterBuildingFootprints(D.origin).map((r) => pairs(r)), inRing = (x, z, q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [a, d] = q[i], [e, f] = q[j]; if ((d > z) !== (f > z) && x < (e - a) * (z - d) / (f - d) + a) c = !c; } return c; };
+    const clubs = southShoreCulturalCenterBuildingFootprints(D.origin).map((r) => pairs(r)), sacred = sacredApartmentsSite(D.origin), inRing = (x, z, q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [a, d] = q[i], [e, f] = q[j]; if ((d > z) !== (f > z) && x < (e - a) * (z - d) / (f - d) + a) c = !c; } return c; };
     for (const [x, z, h, r] of TREES) {                             // the real ones, by the LiDAR: along the line, in the park and round 93rd St
-      if (in63(x, z) || built(x, z, 0.5) || Math.abs(x - 5992) < 11 && z > 15078 && z < 15262 || clubs.some((q) => inRing(x, z, q))) continue; const k = SB.near(x, z), s = Math.abs(k.side), g = gap(k.d).side, street = k.d > STREET0 && k.d < STREET1;
+      if (in63(x, z) || built(x, z, 0.5) || Math.abs(x - 5992) < 11 && z > 15078 && z < 15262 || clubs.some((q) => inRing(x, z, q)) || inRing(x, z, sacred)) continue; const k = SB.near(x, z), s = Math.abs(k.side), g = gap(k.d).side, street = k.d > STREET0 && k.d < STREET1;
       if (k.side > 0 ? s < (street ? 12.6 : 5.2) : k.side > g - (street ? 12.6 : 5.2)) continue; if (k.d > 2830 && k.d < 3745 && s < 27) continue;
       (s < 46 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) });
     }
+    // SACRED Apartments: the lot was cleared in 2025 (the LiDAR is of 2022), so its trees are the planting plan's, at young sizes
+    for (const [x, z] of sacredApartmentsTrees(D.origin)) farT.push({ x, z, h: 5.5 + 1.5 * hash(x), r: 1.7 + 0.5 * hash(z), c: hash(x * 1.7 + z) });
+    farT.push(...buildLots({ THREE, lit, batch, add, flat, S, hash }));                             // weeds and trees on the open land round 93rd St
     for (const m of [...(near.length ? S.leafyTrees(near) : []), ...(farT.length ? S.leafyTrees(farT, true) : [])]) { m.castShadow = true; m.frustumCulled = false; scene.add(m); }
   }
 
@@ -390,7 +396,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         if (!on && k.d > STREET0 && k.d < STREET1 && Math.abs(k.side) < 24 || on && corners.some((c) => Math.hypot(c[0] - x, c[1] - z) < 11)) continue;      // none standing in 71st St or Exchange Ave, or across the mouth of a side street
         if (h > (on ? 0.2 : 0.42) || Math.abs(k.side) > 260 || onX(k.d, on ? 11 : 9) && Math.abs(k.side) < 40 || Math.abs(k.side) < 3.4 || in63(x, z)) continue; car(x, z, ux * (on || s > 0 ? 1 : -1), uz * (on || s > 0 ? 1 : -1), h * 100); } left -= l; }
   });
-  for (const [l, fill] of [[PARK.areas.filter((a) => a[0] === "parking").map((a) => a[1]), 0.5], [TERMINAL.filter((a) => a[0] === "parking" && a[3].length < 60).map((a) => a[3]), 0.42], [TERMINAL.filter((a) => a[0] === "parking" && a[3].length >= 60).map((a) => a[3]), 0.05]]) for (const p of l) lotCars({ q: pairs(p), fill, hash, put: car });
+  for (const [l, fill] of [[PARK.areas.filter((a) => a[0] === "parking").map((a) => a[1]), 0.5], [TERMINAL.filter((a) => a[0] === "parking" && a[3].length < 60).map((a) => a[3]), 0.42]]) for (const p of l) lotCars({ q: pairs(p), fill, hash, put: car });
+  metraLotCars({ hash, put: car });
   scene.add(buildCars({ THREE, cars: cars.map(([x, z, heading, n]) => ({ x, z, y: 0.05, heading, kind: Math.floor(hash(n * 3.31 + 0.7) * 4), color: PAINT[Math.floor(hash(n * 7.7) * PAINT.length)], near: Math.abs(SB.near(x, z).side) < 24 })) }).group);
   buildStreet({ THREE, scene, D, SB, gap, lit, batch, add, pairs, hash, onX, line71, built, peopleKit, from: STREET0 + 10, to: STREET1 - 6, skip: [2834, 3742] });
 
@@ -455,7 +462,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     }
   }
   scene.add(buildStation63rd({ THREE, origin: D.origin }));
-  for (const f of [buildApostolicChurchOfGod, buildThriveExchange, buildSouthShoreCulturalCenter, buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
+  for (const f of [buildApostolicChurchOfGod, buildThriveExchange, buildSouthShoreCulturalCenter, buildSacredApartments, buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
 
   /* ---- the test stretch ---- */
   if (opts.stretch !== false) buildStretch({ THREE, scene, D, SB, NB, gap, S, lit, Batch, pairs, onX, hash, mix });
@@ -473,7 +480,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     phases.push({ t0: T0, t1: T0 + run, a, L, vm, ta, tc, i }); s.arrive = T0 + run; T0 += run; s.leave = T0 + (i === stations.length - 1 ? END : s.name === "South Shore" ? 6 : 3); T0 = s.leave;
   });
   stations[0].arrive = 0; stations[0].leave = OPEN;
-  const duration = Math.round(T0 * FPS) / FPS;
+  const rideEnd = Math.round(T0 * FPS) / FPS, credits = createCredits({ ctx, width, height, smooth, logos: opts.logos, from: rideEnd }), duration = Math.round(credits.duration * FPS) / FPS;   // the ride, then the final graphic
   const where = (t) => {
     for (const p of phases) { if (t < p.t0) return { d: p.a, stop: p.i - 1 }; if (t < p.t1) { const x = t - p.t0, { vm, ta, tc, L } = p; const s = x < ta ? 0.5 * ACC * x * x : x < ta + tc ? 0.5 * vm * ta + vm * (x - ta) : L - 0.5 * ACC * (p.t1 - t) ** 2, v = x < ta ? ACC * x : x < ta + tc ? vm : ACC * (p.t1 - t); return { d: p.a + s, v, next: p.i }; } }
     return { d: stations[stations.length - 1].stop, stop: stations.length - 1 };
@@ -541,12 +548,12 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     ctx.textAlign = "left"; ctx.font = "700 " + 46 * k + "px " + F; ctx.fillText(show.name, 174 * k, 118 * k); ctx.fillStyle = "#b9cbd4"; ctx.font = "500 " + 27 * k + "px " + F; ctx.fillText(show.exit, 174 * k, 158 * k); ctx.restore();
   };
   const render = (t) => {
-    t = Math.min(Math.max(t, 0), duration); const s = shots.find((q) => t >= q.t0 && t < q.t1), into = s && s.t0 > 0 ? (t - s.t0) / X_FADE : 1, outOf = s && s.t1 < 1e8 ? (s.t1 - t) / X_FADE : 1, k = s ? smooth(Math.min(into, outOf, 1)) : 0;
+    t = Math.min(Math.max(t, 0), duration); if (t >= rideEnd + FADE) { ctx.globalAlpha = 1; credits.draw(t); return; } const s = shots.find((q) => t >= q.t0 && t < q.t1), into = s && s.t0 > 0 ? (t - s.t0) / X_FADE : 1, outOf = s && s.t1 < 1e8 ? (s.t1 - t) / X_FADE : 1, k = s ? smooth(Math.min(into, outOf, 1)) : 0;
     if (!s) picture(ctx, t, null); else if (k >= 1) picture(ctx, t, s); else { picture(ctx, t, null); picture(tctx, t, s); ctx.globalAlpha = k; ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1; }
-    overlay(t);
+    overlay(t); credits.draw(t);
   };
   const view = (x, y, z, lx, ly, lz, fov = 46, t = 60) => { draw(t, null, [[x, y, z], [lx, ly, lz], fov]); ctx.drawImage(gl, 0, 0); };
   // a view from a point along the line: d metres, side to the right, up, looking at another, with the train at t seconds
   const beside = (d, side, up, d2, side2, up2, fov = 46, t = 0) => { draw(t, null, [SB.at(d, side, up), SB.at(d2, side2, up2), fov]); ctx.drawImage(gl, 0, 0); };
-  return { render, duration, view: beside, spot: view, info: { duration, stations: stations.map((s) => [s.name, +s.stop.toFixed(0), +s.arrive.toFixed(1), +s.leave.toFixed(1)]), counts: () => ({ ...renderer.info.render, geometries: renderer.info.memory.geometries }) }, debug: { renderer, scene, origin: D.origin, SB, NB } };
+  return { render, duration, view: beside, spot: view, info: { duration, ride: rideEnd, stations: stations.map((s) => [s.name, +s.stop.toFixed(0), +s.arrive.toFixed(1), +s.leave.toFixed(1)]), counts: () => ({ ...renderer.info.render, geometries: renderer.info.memory.geometries }) }, debug: { renderer, scene, origin: D.origin, SB, NB } };
 }
