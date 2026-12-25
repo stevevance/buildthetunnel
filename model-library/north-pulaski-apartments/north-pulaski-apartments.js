@@ -11,8 +11,10 @@
  *   WRITTEN ON THE DRAWINGS (Planned Development 1205, 2012): bays, 63 ft depth, floors at 15 ft 1 in and every 10 ft above, parapet at
  *     57 ft 2 1/2 in, and each part's material.
  *   SCALED FROM THE DRAWINGS (about 0.15 m either way): windows, piers, bands, columns, storefronts, doors, the raised entrance parapet.
- *   ASSUMED: all wall, frame and door colors (no openly licensed photo shows the building), how far parts stand out, the entrance
- *     canopy's depth, the shapes of rooftop ducts, planting. The drawings are the 2012 design, not as-built drawings.
+ *   MATCHED BY EYE to a photo on the developer's website, a private reference: the brick, precast, ground floor and window frame colors
+ *     of the street front.
+ *   ASSUMED: the courtyard side's colors (the same as the front's), door colors, how far parts stand out, the entrance canopy's depth,
+ *     the shapes of rooftop ducts, planting. The drawings are the 2012 design, not as-built drawings.
  *
  * Engraved lettering, the parking lot and the sidewalk are left out. Sources: model-library/north-pulaski-apartments/north-pulaski-apartments.md
  *   import { buildNorthPulaskiApartments, northPulaskiApartmentsBuildingFootprints } from "./north-pulaski-apartments.js";
@@ -84,13 +86,13 @@ export function buildNorthPulaskiApartments({ THREE, origin = NORTH_PULASKI_APAR
   const look = (color, roughness = 0.9, map = null, metalness = 0) =>
     new THREE.MeshStandardMaterial({ color: map ? 0xffffff : color, roughness, metalness, map });
   const M = {
-    brick: look(0, 0.95, canvasTex(512, 1.6, 1.6, blocks("#6f4b3d", "#5a463b", 8, 24, 11, 0.34))),
-    precast: look(0, 0.95, canvasTex(512, 3, 3, (g, n) => speckle(g, n, "#cdc2ab", 0.07, 5))),
-    painted: look(0, 0.9, canvasTex(512, 3, 3, (g, n) => speckle(g, n, "#dcd5c5", 0.04, 6, 1200))),
-    joint: look("#978d7a", 1),
+    brick: look(0, 0.95, canvasTex(512, 1.6, 1.6, blocks("#c18a55", "#a87748", 8, 24, 11, 0.16))),
+    precast: look(0, 0.95, canvasTex(512, 3, 3, (g, n) => speckle(g, n, "#d6c9b4", 0.06, 5))),
+    painted: look(0, 0.9, canvasTex(512, 3, 3, (g, n) => speckle(g, n, "#b8a68c", 0.04, 6, 1200))),
+    joint: look("#a89a84", 1),
     stone: look(0, 0.95, canvasTex(512, 2.4, 2.4, blocks("#b7a587", "#8f8067", 4, 8, 21, 0.2))),
     coping: look("#b9bab4", 0.6, null, 0.15),
-    frame: look("#c6cac6", 0.6, null, 0.15),
+    frame: look("#5a605b", 0.6, null, 0.15),
     glass: look("#5d7b73", 0.5, null, 0.1),
     store: look("#4f6b64", 0.5, null, 0.1),
     door: look("#7b7365", 0.75),
