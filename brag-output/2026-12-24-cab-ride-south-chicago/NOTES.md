@@ -21,10 +21,19 @@ Steven's review of the first rough ride (2026-12-24): keep the pace (3:36); more
 is allowed as a reference for this film (facts only, see the other film's `refs/MAPILLARY.md`).
 
 ## Assumed or missing
-- **Heights:** the State's LiDAR server timed out on 2026-12-24, so building heights come from story counts (OpenStreetMap, then the
-  City's older footprints) or a guess, and the track's heights are assumed: raised to 67th St, down to the street by about 71st St.
-- **71st St, Jeffery to Yates:** a few fronts follow Steven's October 2014 photos; the rest have their real outline and an assumed
-  local-style front. Buildings may have changed since. No shop names are shown or invented.
+- **Heights** of buildings, the railroad's bank and its tracks: the State's 2022 LiDAR (`tools/fetch-lidar.py`); about 640 of the
+  12,717 buildings aren't in it and use story counts or a guess.
+- **The way down under the main line (67th to 71st St):** the walled trench, the tunnel, the ten openings in its roof, both mouths and the
+  overhead frames are placed from Cook County's 2025 aerial. The LiDAR can't see into the trench, so the grade down, the tunnel's
+  headroom, its wires' height, its lights, the look of its walls and the tunnel's width (3.2 m from each track's middle, wider than the trench) are assumed.
+- **71st St, Jeffery to Yates:** fronts marked `photo` in `assets/stretch.js` follow Steven's October 2014 photos, and `seen` ones
+  street-level pictures of July 2018 (Mapillary); the rest have their real outline and height and an assumed local-style front. Buildings may
+  have changed since. No shop names or banner art are shown or invented.
+- The Apostolic Church of God by 63rd St is the model library's own (`apostolic-church-of-god`); its north and west walls are assumed. Steven approved the model on 2026-12-25.
+- Thrive Exchange at 79th St is the model library's own (`thrive-exchange`), from the architect's November 2023 drawings; its plain south wall is assumed, and it hasn't been checked against photos of the finished building. Approved 2026-12-25.
+- The South Shore Cultural Center and its gate house are the model library's own (`south-shore-cultural-center`); its lake side is assumed. The theater and police stables beside it are plain blocks. The South Shore stop's overhead shot turns from the train to it. Both approved 2026-12-25; the apartments in that shot stay plain blocks (Steven).
+- **Building detail** (Steven, 2026-12-25: "about 20% more refined"): windows set into the walls with sashes, blinds and curtains; brackets under the cornices, corner piers, keystones; shop displays, sign lamps and framed blank sign bands; piers, downspouts and back doors on side walls; vents, chimneys and stair heads on roofs. These small parts are typical of such buildings, not copied from each one.
 - **Stations** are drawn roughly as they are today. The 93rd St platform is not in OpenStreetMap, so its place is assumed.
+- **Cars** are only parked at the curb: none wait at the crossings, stand in 71st St or Exchange Ave, or block a side street (Steven, 2026-12-24).
 - The two passing trains, the cars, people, street trees and lamp spacing are assumed. Speeds are assumed, shown four times faster than life.
 - South Works is still empty land here; its planned buildings come later.

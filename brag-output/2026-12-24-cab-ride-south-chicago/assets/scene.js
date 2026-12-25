@@ -14,6 +14,9 @@ import { buildStation63rd, STATION_63RD_CENTRE } from "../model-library/station-
 import { buildQuantumParkSouthWorks } from "../model-library/quantum-park-south-works/quantum-park-south-works.js";
 import { buildAdvocateSouthWorksHospital } from "../model-library/advocate-south-works-hospital/advocate-south-works-hospital.js";
 import { buildSteelworkersParkOreWalls } from "../model-library/steelworkers-park-ore-walls/steelworkers-park-ore-walls.js";
+import { buildApostolicChurchOfGod } from "../model-library/apostolic-church-of-god/apostolic-church-of-god.js";
+import { buildThriveExchange } from "../model-library/thrive-exchange/thrive-exchange.js";
+import { buildSouthShoreCulturalCenter } from "../model-library/south-shore-cultural-center/south-shore-cultural-center.js";
 import { buildStretch, stretchTakes } from "./stretch.js";
 
 const FPS = 30, SHUTTER = 0.5;
@@ -141,7 +144,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       const foot = ["footway", "path", "pedestrian", "cycleway"].includes(r.k), y = r.b ? 5 : Y[r.k] ?? 0.05;
       if (foot) { if (r.f === "crossing") { mark.paint(0xd8d6cf); ribbon(mark, q, r.w / 2, r.w / 2, 0.062); } else { walk.paint(0xb9b4a8, 0.94 + 0.1 * hash(q[0][0])); ribbon(walk, q, r.w / 2, r.w / 2, y); } continue; }
       road.paint(r.k === "service" ? 0x8b8984 : 0x77777a, 0.94 + 0.1 * hash(q[0][1])); ribbon(road, q, r.w / 2, r.w / 2, y);
-      if (line71(r.n) && r.k !== "service") { walk.paint(0xb9b4a8); ribbon(walk, q, r.w / 2 + 4.6, r.w / 2 + 4.6, 0.028); if (r.o) { mark.paint(0xe6e4de); ribbon(mark, q, -(r.w / 2 - 2.5), r.w / 2 - 2.35, y + 0.012); } }
+      if (line71(r.n) && r.k !== "service") { walk.paint(0xb9b4a8); ribbon(walk, q, r.w / 2 + 4.6, r.w / 2 + 4.6, 0.028); if (r.o) { mark.paint(0xe6e4de); for (let i = 0; i + 1 < q.length; i++) { const [u, v] = [q[i], q[i + 1]], n = Math.max(1, Math.round(Math.hypot(v[0] - u[0], v[1] - u[1]) / 8)); for (let k = 0; k < n; k++) { const f = (j) => [mix(u[0], v[0], j / n), mix(u[1], v[1], j / n)], c = SB.near(...f(k + 0.5)); if (c.d > 2838 && c.d < (c.side < 0 ? 3738 : 3560)) continue; ribbon(mark, [f(k), f(k + 1)], -(r.w / 2 - 2.5), r.w / 2 - 2.35, y + 0.012); } } } }
       else if (["primary", "secondary", "tertiary", "trunk"].includes(r.k) && !r.o) { mark.paint(0xd9b64a); ribbon(mark, q, 0.2, -0.08, y + 0.012); ribbon(mark, q, -0.08, 0.2, y + 0.012); }
     }
     add(road.meshes(lit({}, "asphalt"))); add(walk.meshes(lit({}, "concrete"))); add(mark.meshes(lit()));
@@ -154,12 +157,25 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   {
     const bal = batch(), rail = batch(), con = batch(), pan = batch(), fill = batch();
     const isBridge = (d) => D.bridges.some(([a, b]) => d > a - 1 && d < b + 1);
+    const BK = D.bank, TR0 = 884, TU0 = 1040, TU1 = 1204, inBank = (z) => BK && z > SB.p(236)[2] && z < BK.south[BK.south.length - 1].z;   // the trench from TR0, the tunnel from TU0 to TU1 (2025 aerial)
+    /* the switches past 67th St, where a main track parts from each of ours: how far off it is at each metre of ours, so that they
+       share long ties and one bed until there's room between them, and the mains' height eased from ours to their own */
+    const SW = new Map([[SB, []], [NB, []]]), SPLIT = 2.6, turn = (T, d) => (BK && SW.get(T)[Math.round(d)]) || 0;
+    if (BK) for (const o of D.tracks) {
+      const q = pairs(o.p); if (!o.h) continue; const h0 = [...o.h];
+      q.forEach(([x, z], i) => {                                  // no lower than the bank it lies on
+        const m = SB.near(x, z), j = Math.round((m.d - BK.d0) / 4), r = BK.rows[j]; if (!r || m.d > 1250) return; const s = m.side > 0 ? m.side : -m.side - r.g, l = m.side > 0 ? r.r : r.l, k = (s - 2.6) / 4; if (k < 0 || k > l.length - 2) return;
+        const a = Math.floor(k); o.h[i] = Math.max(o.h[i], mix(l[a], l[a + 1], k - a) / 10 + 0.12);
+      });
+      q.forEach(([x, z], i) => { const m = SB.near(x, z); if (m.d < 836 || m.d > 960 || m.side > 6 || m.side < gap(m.d).side - 6) return; const s = Math.min(Math.abs(m.side), Math.abs(m.side - gap(m.d).side)); h0[i] = o.h[i]; o.h[i] = mix(SB.p(m.d)[1], h0[i], smooth((s - 1.5) / 2.2)); });
+      for (let i = 0; i + 1 < q.length; i++) for (let k = 0; k < 8; k++) { const x = mix(q[i][0], q[i + 1][0], k / 8), z = mix(q[i][1], q[i + 1][1], k / 8); for (const T of [SB, NB]) { const m = T.near(x, z), c = Math.round(m.d), s = m.side; if (m.d < 836 || m.d > 960 || Math.abs(s) > 6 || (T === SB ? s < 0.1 : s > -0.1)) continue; const w = SW.get(T); if (!w[c] || Math.abs(s) < Math.abs(w[c])) w[c] = s; } }
+    }
     const lay = (T, d0, d1, side0) => {                           // one of the branch's two tracks
       for (let d = d0; d < d1; d += 4) {
         const a = T.at(d), e = T.at(d + 4); if (in63(a[0], a[2])) continue;
         const h = a[1], k = SB.near(a[0], a[2]).d, L = (dd, s, up) => T.at(dd, s, up);
         bal.paint(0xa39c90); const w = 2.35; bal.quad(L(d, w, -0.17), L(d + 4, w, -0.17), L(d + 4, -w, -0.17), L(d, -w, -0.17));
-        if (h > 0.6) {                                            // on its fill: grassy slopes
+        if (h > 0.6 && (!inBank(a[2]) || isBridge(k))) {          // on its fill: grassy slopes
           fill.paint(0x7f8a62); for (const s of [1, -1]) { const y0 = h - 0.17, y1 = e[1] - 0.17, A = L(d, s * w, -0.17), B = L(d + 4, s * w, -0.17), c = L(d + 4, s * (w + y1 * 1.4), 0), f = L(d, s * (w + y0 * 1.4), 0); c[1] = f[1] = 0; if (isBridge(k)) continue; s > 0 ? fill.quad(f, c, B, A) : fill.quad(A, B, c, f); }
           if (isBridge(k)) { con.paint(0x59605f); for (const s of [1, -1]) { const A = L(d, s * w, 0.5), B = L(d + 4, s * w, 0.5), c = L(d + 4, s * w, -1.3), f = L(d, s * w, -1.3); con.quad(f, c, B, A); con.quad(A, B, c, f); } con.quad(L(d, -w, -1.3), L(d + 4, -w, -1.3), L(d + 4, w, -1.3), L(d, w, -1.3)); }
         }
@@ -169,23 +185,87 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         rail.paint(0xb9bcbf); rail.quad(T.at(d, s + 0.037), T.at(d + 2, s + 0.037), T.at(d + 2, s - 0.037), T.at(d, s - 0.037));
         rail.paint(0x6d4f3d); for (const k of [1, -1]) { const A = T.at(d, s + k * 0.045), B = T.at(d + 2, s + k * 0.045), c = T.at(d + 2, s + k * 0.045, -0.17), f = T.at(d, s + k * 0.045, -0.17); k > 0 ? rail.quad(f, c, B, A) : rail.quad(A, B, c, f); }
       }
-      for (let d = d0; d < d1; d += 0.61) { const a = T.at(d); if (!in63(a[0], a[2]) && !onX(SB.near(a[0], a[2]).d)) TIE.push([a[0], a[1] - 0.14, a[2], T.dir(d)]); }
+      for (let d = d0; d < d1; d += 0.61) { const a = T.at(d); if (!in63(a[0], a[2]) && !onX(SB.near(a[0], a[2]).d)) { const w = turn(T, d), v = Math.abs(w) < SPLIT && w ? T.at(d, w / 2) : a; TIE.push([v[0], a[1] - 0.14, v[2], T.dir(d), v === a ? 1 : (2.55 + Math.abs(w)) / 2.55]); } }
     };
+    const room = (T) => { for (let d = 884; d < 960; d += 4) if (Math.min(...[0, 4, 8, 12].map((k) => Math.abs(turn(T, T.near(...SB.at(d + k).filter((_, i) => i !== 1)).d)) || 9)) >= 3.98) return d; return 940; }, TRR = BK ? room(SB) : 0, TRL = BK ? room(NB) : 0;   // each wall starts where its main track leaves room for it
     lay(SB, 0, SB.len); lay(NB, 0, NB.len);
-    // the main line's and CN's tracks, on the fill at 63rd St's height, each with its own strip of it
+    /* the railroad's bank from 63rd St south, from the 2022 LiDAR (tools/build-data.py), and our tracks' way down through it:
+       a walled trench between the main tracks, a tunnel under the southbound ones, and a mouth on the bank's east side at street
+       level. The trench, the tunnel's mouths and the ten openings in its roof are placed from the county's 2025 aerial; its
+       walls' look, its lights and the grade are assumed. */
+    if (BK) {
+      const TOP = 0xa39c90, GRASS = 0x7b8b5a, H = (v) => (v ? v / 10 - 0.12 : -0.3), tone = (y, steep, crest) => (crest < 0 && y > 2 || y > crest && crest > 0 && steep < 0.32 ? TOP : GRASS);
+      const cell = (A, B, C, E, crest = 3.6) => {                               // A, B along the line; C, E beside them farther right
+        if (Math.max(A[1], B[1], C[1], E[1]) < 0) return; const lo = Math.min(A[1], B[1], C[1], E[1]), hi = Math.max(A[1], B[1], C[1], E[1]), c = tone((lo + hi) / 2, (hi - lo) / 4, crest), step = (A[1] + C[1]) - (B[1] + E[1]), wall = Math.abs(step) > 5, m = wall ? con : c === TOP ? bal : fill;   // (an abutment, at a street)
+        if (wall) { const N = (p, q) => [mix(p[0], q[0], 0.06), q[1], mix(p[2], q[2], 0.06)]; if (step > 0) [B, E] = [N(A, B), N(C, E)]; else [A, C] = [N(B, A), N(E, C)]; }
+        m.paint(wall ? 0xb1ab9d : c, 0.95 + 0.1 * hash(A[0] + A[2])); m.quad(C, E, B, A);
+      };
+      const wing = (d) => mix(5.6, 0.5, Math.min(1, Math.max(0, d - TU1) / 40));   // the wall beside the southbound track past the tunnel
+      const base = (d) => (d >= TU0 && d <= TU1 + 44 ? 3.5 : 2.75), W = (d) => (d >= TU0 ? 3.2 : 2.45);   // the walls' distance from each track's middle: as far as the main tracks beside the trench allow, and farther inside the tunnel
+      const row = (i) => { const r = BK.rows[i], d = BK.d0 + 4 * i, P = (s, v) => { const p = SB.at(d, s); return [p[0], H(v), p[2]]; }; return { d, g: r.g, r: r.r.map((v, k) => P(k ? 2.6 + 4 * k : base(d), v)), l: r.l.map((v, k) => P(-r.g - (k ? 2.6 + 4 * k : base(d)), v)), c: [P(-r.g - 2.6, r.c), P(2.6, r.c)] }; }, ease = (q) => { if (q.d > 844 && q.d < 912) { const y = SB.p(q.d)[1]; for (const [v, T] of [[q.r[0], SB], [q.l[0], NB]]) { const s = Math.abs(turn(T, T.near(v[0], v[2]).d)) || 0; if (s < 4) v[1] = Math.min(v[1], mix(y, v[1], smooth((s - 1.5) / 2.2)) - 0.25); } } return q; };
+      for (let i = 0; i + 1 < BK.rows.length; i++) {
+        const a = ease(row(i)), b = ease(row(i + 1)), by = D.bridges.some(([p, q]) => a.d > p - 22 && a.d < q + 18); for (const q of [a, b]) if (q.d >= TU1 && q.d < TU1 + 44) q.r[0][1] = wing(q.d) - 0.2; if (in63(a.r[0][0], a.r[0][2])) continue;
+        for (let k = 0; k + 1 < a.r.length; k++) cell(a.r[k], b.r[k], a.r[k + 1], b.r[k + 1], Math.min(a.r[k + 1][1], b.r[k + 1][1]) > 4 || by && a.r[k + 1][1] > 4 ? -1 : 3.6);
+        for (let k = 0; k + 1 < a.l.length; k++) cell(a.l[k + 1], b.l[k + 1], a.l[k], b.l[k], (by ? Math.max : Math.min)(a.l[k + 1][1], b.l[k + 1][1]) > 4 ? -1 : 3.6);
+        if (a.d < TR0) { const u = (p, d) => [p[0], Math.min(p[1], SB.p(d)[1] - 0.3), p[2]]; cell(u(a.l[0], a.d), u(b.l[0], b.d), u(a.r[0], a.d), u(b.r[0], b.d)); }
+        else if (a.d >= TU0 + 32 && a.d < TU1) { const y = (q) => Math.max(q.l[0][1], q.r[0][1], 5.9), e = (p, h) => [p[0], h, p[2]]; cell(e(a.l[0], y(a)), e(b.l[0], b.d >= TU1 ? y(a) : y(b)), e(a.r[0], y(a)), e(b.r[0], b.d >= TU1 ? y(a) : y(b))); }
+      }
+      for (let i = 0; i + 1 < BK.south.length; i++) {
+        const [a, b] = [BK.south[i], BK.south[i + 1]], P = (r, k) => [r.x - r.t[1] * (-52 + 4 * k), H(r.h[k]), r.z + r.t[0] * (-52 + 4 * k)];
+        for (let k = 0; k + 1 < a.h.length; k++) { const q = [P(a, k), P(b, k), P(a, k + 1), P(b, k + 1)]; for (const v of q) { const s = SB.near(v[0], v[2]).side; if (s < 3.4) v[1] = -0.3; } cell(...q, Math.max(...a.h) / 10 - 1.3); }   // (it stops short of our own tracks)
+      }
+      // the trench's walls, bed and coping; the tunnel's walls and roof
+      const WALL = 0xa8a294, IN = 0x8d887d, G = (d) => -gap(d).side, edge = (d) => row(Math.min(Math.max(Math.round((d - BK.d0) / 4), 0), BK.rows.length - 1));
+      for (const [d, s] of [[TRR, 2.6], [TRL, -(-gap(TRL).side) - 2.6]]) { const p = SB.at(d, s), v = SB.dir(d), y = SB.p(d)[1] - 0.5, t = edge(d)[s > 0 ? "r" : "l"][0][1] + 0.34; con.paint(0xb7b2a5); con.box(p[0], (y + t) / 2, p[2], 0.25, (t - y) / 2, 0.17, v[0], v[2]); }   // the walls' ends
+      const roofAt = (d) => { const e = edge(Math.min(d, TU1 - 4)); return Math.max(e.l[0][1], e.r[0][1], 5.9); };
+      const face = (d, e, s, f, y0, y1, z0, z1, right) => { const q = [[d, s, y0], [e, f, y0], [e, f, z1], [d, s, z0]].map(([k, o, y]) => { const p = SB.at(k, o); return [p[0], y, p[2]]; }); right ? con.quad(...q) : con.quad(q[3], q[2], q[1], q[0]); };
+      for (let d = TR0; d < TU1 + 44; d += 4) {
+        const e = d + 4, y = Math.min(SB.p(d)[1], SB.p(e)[1]) - 0.5, a = edge(d), b = edge(e), tunnel = d >= TU0 && d < TU1, past = d >= TU1;
+        bal.paint(0x958e82); const w = W(d); { const r = d < TRR ? 2.9 : w, l = d < TRL ? 2.9 : w, q = [SB.at(d, r, -0.2), SB.at(e, r, -0.2), SB.at(e, -G(e) - l, -0.2), SB.at(d, -G(d) - l, -0.2)]; bal.quad(...q); }
+        for (const right of [true, false]) {
+          if (d < (right ? TRR : TRL)) continue;
+          const s = right ? w : -G(d) - w, f = right ? w : -G(e) - w, o = right ? 0.3 : -0.3, A = right ? a.r[0] : a.l[0], B = right ? b.r[0] : b.l[0];
+          let t0 = tunnel ? roofAt(d) - 0.8 : A[1] + 0.35, t1 = tunnel ? roofAt(e) - 0.8 : B[1] + 0.35;
+          if (past) { if (!right) continue; t0 = wing(d); t1 = wing(e); }   // the wall holding the bank back beside the southbound track
+          con.paint(tunnel ? IN : WALL, 0.93 + 0.12 * hash(d + (right ? 0.5 : 0))); face(d, e, s, f, y, 0, t0, t1, !right);
+          if (!tunnel) { con.paint(0xb7b2a5); face(d, e, s + o, f + o, 0, 0, t0, t1, right); const q = [[d, s, t0], [e, f, t1], [e, f + o, t1], [d, s + o, t0]].map(([k, z, v]) => { const p = SB.at(k, z); return [p[0], v, p[2]]; }); right ? con.quad(q[3], q[2], q[1], q[0]) : con.quad(...q); }
+          if (!tunnel && d % 12 === 0) { con.paint(0x7d786d); const p = SB.at(d, s - Math.sign(o) * 0.012), v = SB.dir(d); con.box(p[0], (y + t0) / 2, p[2], 0.03, (t0 - y) / 2, 0.015, v[0], v[2]); }   // joints
+        }
+        if (tunnel) {                                              // the roof: a slab, open along its middle at the north end
+          const open = d < TU0 + 28, z = roofAt(d), z1 = roofAt(e), m = -G(d) / 2, SL = (k0, k1, s0, s1, up, y2) => { const q = [[k0, s1], [k1, s1], [k1, s0], [k0, s0]].map(([k, s]) => { const p = SB.at(k, s); return [p[0], y2, p[2]]; }); up ? con.quad(...q) : con.quad(q[3], q[2], q[1], q[0]); };
+          con.paint(0x77736a); const l = -G(d) - w - 0.35, r = w + 0.35;
+          if (!open) SL(d, e, l, r, false, z - 0.8); else { SL(d, e, l, m - 0.95, false, z - 0.8); SL(d, e, m + 0.95, r, false, z - 0.8); }
+          if (d < TU0 + 32) { con.paint(0xb3aea2); if (!open) SL(d, e, l, r, true, z + 0.12); else { SL(d, e, l, m - 0.95, true, z + 0.12); SL(d, e, m + 0.95, r, true, z + 0.12); } }
+        }
+      }
+      for (let k = 0; k <= 10; k++) { const d = TU0 + k * 2.8, m = -G(d) / 2, p = SB.at(d + 0.4, m), v = SB.dir(d); con.paint(0xa39e92); con.box(p[0], roofAt(d) - 0.34, p[2], 0.42, 0.46, 0.96, v[0], v[2], true); }   // the bars between the ten openings
+      for (const s of [-0.95, 0.95]) for (let d = TU0; d < TU0 + 28; d += 4) { const m = -G(d) / 2 + s, p = SB.at(d + 2, m), v = SB.dir(d + 2); con.paint(0xa39e92); con.box(p[0], roofAt(d) - 0.3, p[2], 2, 0.5, 0.06, v[0], v[2], true); }
+      for (const [d, dir] of [[TU0, -1], [TU1, 1]]) {              // the mouths: a deep beam across, and on the east side the wall it sits in
+        const W0 = dir < 0 ? 2.45 : 3.2, l = -G(d) - W0, z = roofAt(d), v = SB.dir(d), c = SB.at(d + dir * 0.25, (l + W0) / 2), half = (W0 - l) / 2; con.paint(0xb9b3a5); con.box(c[0], z - 0.12, c[2], 0.3, 0.8, half + 0.5, v[0], v[2], true); con.paint(0xc6c0b2); con.box(c[0], z + 0.72, c[2], 0.4, 0.09, half + 0.7, v[0], v[2], true);
+        if (dir < 0) for (const s of [W0 + 0.45, l - 0.45]) { con.paint(0xaaa497); const p = SB.at(d + 0.3, s), y = SB.p(d)[1] - 0.5; con.box(p[0], (y + z) / 2, p[2], 0.3, (z - y) / 2, 0.45, v[0], v[2]); }   // (the tunnel is wider than the trench)
+        if (dir > 0) for (const [s0, s1] of [[W0, W0 + 9], [l - 5.5, l]]) { con.paint(0xb3ad9f); const p = SB.at(d + 0.25, (s0 + s1) / 2), h = z + 0.6; con.box(p[0], h / 2, p[2], 0.3, h / 2, (s1 - s0) / 2, v[0], v[2]); }
+      }
+      const glow = new Batch(THREE, 1e4); glow.paint(0xffe9bd); for (let d = TU0 + 38; d < TU1 - 4; d += 14) for (const s of [W(d) - 0.1, -G(d) - W(d) + 0.1]) { const p = SB.at(d, s), v = SB.dir(d); glow.box(p[0], SB.p(d)[1] + 3.5, p[2], 0.55, 0.07, 0.05, v[0], v[2], true); }
+      add(glow.meshes(new THREE.MeshBasicMaterial({ vertexColors: true })));
+    }
+    // the main line's and CN's tracks, on the bank at its own height
     for (const o of D.tracks) {
-      const q = pairs(o.p), T = track(q.map(([x, z]) => [x, 5.55, z]).flatMap((p, i, l) => { if (!i) return [p]; const a = l[i - 1], n = Math.max(1, Math.round(Math.hypot(p[0] - a[0], p[2] - a[2]) / 6)); return Array.from({ length: n }, (_, k) => [mix(a[0], p[0], (k + 1) / n), 5.55, mix(a[2], p[2], (k + 1) / n)]); }));
+      const q = pairs(o.p), T = o.h ? track(q.map(([x, z], i) => [x, o.h[i], z])) : track(q.map(([x, z]) => [x, 5.55, z]).flatMap((p, i, l) => { if (!i) return [p]; const a = l[i - 1], n = Math.max(1, Math.round(Math.hypot(p[0] - a[0], p[2] - a[2]) / 6)); return Array.from({ length: n }, (_, k) => [mix(a[0], p[0], (k + 1) / n), 5.55, mix(a[2], p[2], (k + 1) / n)]); }));
       for (let i = 0; i + 1 < T.pts.length; i++) {
         const a = T.pts[i], b = T.pts[i + 1]; if (in63(a[0], a[2])) continue;
-        const m = SB.near(a[0], a[2]), over = SB.p(m.d)[1] < 3.2 && Math.abs(m.side) < 9 && m.d > 850, l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, nx = -(b[2] - a[2]) / l, nz = (b[0] - a[0]) / l, P = (p, s, y) => [p[0] + nx * s, y, p[2] + nz * s];
+        const m = SB.near(a[0], a[2]), n_ = SB.near(b[0], b[2]), own = (v) => { const g = gap(v.d).side; return v.side > g / 2 ? v.side : g - v.side; }, close = BK && m.d > 846 && m.d < 1000 && m.side < 6 && m.side > gap(m.d).side - 6, l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1, nx = -(b[2] - a[2]) / l, nz = (b[0] - a[0]) / l, P = (p, s, y) => [p[0] + nx * s, y, p[2] + nz * s];
         if (m.d > 1250 && Math.abs(m.side) < 60 && !o.m) continue;
-        const w = 2.7, y = 5.38; bal.paint(0xa39c90); bal.quad(P(a, w, y), P(b, w, y), P(b, -w, y), P(a, -w, y));
-        if (o.b || over) { con.paint(0x59605f); for (const s of [w, -w]) { con.quad(P(a, s, 4.1), P(b, s, 4.1), P(b, s, 6), P(a, s, 6)); con.quad(P(a, s, 6), P(b, s, 6), P(b, s, 4.1), P(a, s, 4.1)); } con.quad(P(a, -w, 4.1), P(b, -w, 4.1), P(b, w, 4.1), P(a, w, 4.1)); }
-        else if (m.d > 780 && Math.abs(m.side) < 17 && SB.p(m.d)[1] < 5) { con.paint(0x9c978c); for (const s of [w, -w]) { con.quad(P(a, s, 0), P(b, s, 0), P(b, s, y), P(a, s, y)); con.quad(P(a, s, y), P(b, s, y), P(b, s, 0), P(a, s, 0)); } }   // a retaining wall where our track drops beside it (assumed)
-        else { fill.paint(0x7f8a62); fill.quad(P(a, w + 7, 0), P(b, w + 7, 0), P(b, w, y), P(a, w, y)); fill.quad(P(a, -w, y), P(b, -w, y), P(b, -w - 7, 0), P(a, -w - 7, 0)); }
-        rail.paint(0xb9bcbf); for (const s of [-0.75, 0.75]) rail.quad(P(a, s + 0.037, 5.56), P(b, s + 0.037, 5.56), P(b, s - 0.037, 5.56), P(a, s - 0.037, 5.56));
+        const w = m.d > 872 && m.d < TU0 && Math.abs(m.side) < 14 ? 1.5 : 2.4, y = a[1] - 0.17, z = b[1] - 0.17; bal.paint(0xa39c90);
+        if (close) {                                              // beside one of ours: its bed ends in a slope down to ours, until the trench's wall begins
+          const sd = (m.side > gap(m.d).side / 2 ? 1 : -1), D0 = own(m), D1 = own(n_), run = sd * (nx * SB.dir(m.d)[2] * -1 + nz * SB.dir(m.d)[0]) > 0 ? 1 : -1;      // which way is away from ours
+          const i0 = Math.min(1.5, Math.max(0, D0 - 1.3)), i1 = Math.min(1.5, Math.max(0, D1 - 1.3)), q = [P(a, 1.7 * run, y), P(b, 1.7 * run, z), P(b, -i1 * run, z), P(a, -i0 * run, y)]; run > 0 ? bal.quad(...q) : bal.quad(q[3], q[2], q[1], q[0]);
+          if (D0 > 1.3 && D0 < 4.6) { const u = [P(a, -i0 * run, y), P(b, -i1 * run, z), P(b, -Math.max(i1, D1 - 1.42) * run, Math.min(z, SB.p(n_.d)[1] - 0.2)), P(a, -Math.max(i0, D0 - 1.42) * run, Math.min(y, SB.p(m.d)[1] - 0.2))]; if (m.d < (sd > 0 ? TRR : TRL)) run > 0 ? bal.quad(...u) : bal.quad(u[3], u[2], u[1], u[0]); }
+        } else bal.quad(P(a, w, y), P(b, w, z), P(b, -w, z), P(a, -w, y));
+        if (o.b) { con.paint(0x59605f); for (const s of [w, -w]) { con.quad(P(a, s, y - 1.3), P(b, s, z - 1.3), P(b, s, z + 0.6), P(a, s, y + 0.6)); con.quad(P(a, s, y + 0.6), P(b, s, z + 0.6), P(b, s, z - 1.3), P(a, s, y - 1.3)); } con.quad(P(a, -w, y - 1.3), P(b, -w, z - 1.3), P(b, w, z - 1.3), P(a, w, y - 1.3)); }
+        else if (!inBank(a[2])) { fill.paint(0x7f8a62); fill.quad(P(a, w + 7, 0), P(b, w + 7, 0), P(b, w, z), P(a, w, y)); fill.quad(P(a, -w, y), P(b, -w, z), P(b, -w - 7, 0), P(a, -w - 7, 0)); }
+        rail.paint(0xb9bcbf); for (const s of [-0.75, 0.75]) rail.quad(P(a, s + 0.037, y + 0.18), P(b, s + 0.037, z + 0.18), P(b, s - 0.037, z + 0.18), P(a, s - 0.037, y + 0.18)); if (Math.abs(m.side) < 30 && m.d < 1300) { rail.paint(0x6d4f3d); for (const s of [-0.75, 0.75]) for (const k of [1, -1]) { const e = s + k * 0.045, q = [P(a, e, y), P(b, e, z), P(b, e, z + 0.18), P(a, e, y + 0.18)]; k > 0 ? rail.quad(...q) : rail.quad(q[3], q[2], q[1], q[0]); } }
       }
-      for (let d = 0; d < T.len; d += 0.61) { const a = T.p(d); if (!in63(a[0], a[2]) && Math.hypot(a[0] - SB.p(700)[0], a[2] - SB.p(700)[2]) < 900) TIE.push([a[0], 5.41, a[2], T.dir(d)]); }
+      for (let d = 0; d < T.len; d += 0.61) { const a = T.p(d); if (!in63(a[0], a[2]) && Math.hypot(a[0] - SB.p(700)[0], a[2] - SB.p(700)[2]) < 900 && !(BK && [SB, NB].some((T) => { const v = T.near(a[0], a[2]); return v.d > 836 && v.d < 960 && Math.abs(v.side) < SPLIT; }))) TIE.push([a[0], a[1] - 0.14, a[2], T.dir(d)]); }
     }
     // in the street: a concrete curb down each side of the ballast, as in Steven's 2014 photos; paved over at the crossings
     for (let d = STREET0; d < STREET1; d += 4) {
@@ -206,7 +286,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     add(bal.meshes(lit({}, "ballast"))); add(fill.meshes(lit({}, "grass"))); add(rail.meshes(lit({ roughness: 0.45, metalness: 0.35 }))); add(con.meshes(lit({}, "concrete")), true); add(pan.meshes(lit({}, "asphalt")));
     const g = new THREE.BoxGeometry(0.23, 0.1, 2.55), m = new THREE.MeshStandardMaterial({ color: 0x75695c, roughness: 1 }), o = new THREE.Object3D(), groups = new Map();
     for (const t of TIE) { const k = Math.floor(t[0] / 400) + "," + Math.floor(t[2] / 400); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(t); }
-    for (const l of groups.values()) { const I = new THREE.InstancedMesh(g, m, l.length); l.forEach((t, i) => { o.position.set(t[0], t[1], t[2]); o.rotation.set(0, -Math.atan2(t[3][2], t[3][0]), 0); o.updateMatrix(); I.setMatrixAt(i, o.matrix); }); I.receiveShadow = true; I.computeBoundingSphere(); scene.add(I); }
+    for (const l of groups.values()) { const I = new THREE.InstancedMesh(g, m, l.length); l.forEach((t, i) => { o.position.set(t[0], t[1], t[2]); o.rotation.set(0, -Math.atan2(t[3][2], t[3][0]), 0); o.scale.set(1, 1, t[4] || 1); o.updateMatrix(); I.setMatrixAt(i, o.matrix); }); I.receiveShadow = true; I.computeBoundingSphere(); scene.add(I); }
   }
   /* the overhead: black poles between the tracks with two crossarms (Commons, 2014), a contact and a messenger wire per
      track, and feeders along the arms; portals over the main line's fill */
@@ -214,12 +294,19 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   {
     const b = batch(), w = batch(400), GREY = 0x34383a;
     let last = null;
+    const GANTRY = [[769, -16.6, 11.4], [847, -16.6, 11.4], [929, -20.4, 11.6], [997, -21.7, 10.7], [1092, -14, 13.4], [1180, 10.6, 38.5]];   // over all the electrified tracks, from the 2025 aerial and the LiDAR
+    if (D.bank) for (const [d, l, r] of GANTRY) {
+      const y = Math.max(5.2, SB.p(d)[1]); b.paint(GREY); const P = (s, h) => { const p = SB.at(d, s); return [p[0], h, p[2]]; };
+      for (const s of [l, r]) b.rod(P(s, 3), P(s, y + 8.4), 0.2); for (const h of [7.4, 8.3]) b.rod(P(l, y + h), P(r, y + h), 0.11);
+      for (let s = l, k = 0; s < r - 0.5; s += 1.6, k++) b.rod(P(s, y + (k % 2 ? 7.4 : 8.3)), P(Math.min(s + 1.6, r), y + (k % 2 ? 8.3 : 7.4)), 0.05);
+    }
     for (let d = 10; d < SB.len - 4; d += 1) {
       if (last !== null && d - last < 52) continue;
       if (onX(d, 2.5)) continue;
+      if (D.bank && d > 740 && d < 1212) { const q = GANTRY.find((v) => v[0] === d) || (d > 1040 && d < 1204 && d % 14 === 0); if (q) { poles.push({ d, k: "roof" }); last = d; } continue; }
       const g = gap(d), a = SB.at(d); if (in63(a[0], a[2])) continue;
       const mid = g.side / 2, wide = -g.side;
-      if (wide > 3.2 && wide < 9 && d > STREET0 - 100 && !D.platforms.some((q) => { const v = pairs(q.p).map(([x, z]) => SB.near(x, z).d); return d > Math.min(...v) - 6 && d < Math.max(...v) + 6; })) {
+      if (wide > 3.2 && wide < 9 && d > (D.bank ? 1212 : STREET0 - 100) && !D.platforms.some((q) => { const v = pairs(q.p).map(([x, z]) => SB.near(x, z).d); return d > Math.min(...v) - 6 && d < Math.max(...v) + 6; })) {
         const t = SB.dir(d), P = (s, y) => SB.at(d, mid + s, y);
         b.paint(GREY); b.rod(P(0, -0.4), P(0, 11.6), 0.17); for (const [y, h] of [[10.7, 2.3], [9.7, 1.8]]) b.rod(P(-h, y), P(h, y), 0.08); for (const s of [-1, 1]) { b.rod(P(0, 6.6), P(s * -mid, 6.9), 0.045); b.rod(P(0, 8), P(s * -mid, 6.9), 0.03); }
         b.paint(0x7a4a38); for (const s of [-2.2, -1.2, 1.2, 2.2]) b.rod(P(s, 10.75), P(s, 11.05), 0.07);
@@ -230,12 +317,13 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         poles.push({ d, k: "two" }); last = d;
       }
     }
+    const WH = (d) => 5.75 - (D.bank ? 1.35 * smooth((d - 985) / 50) * smooth((1262 - d) / 50) : 0), low = (d) => D.bank && d > 1036 && d < 1208;   // the contact wire's height, lower through the tunnel
     w.paint(0x2b2d2f);
     for (let i = 0; i + 1 < poles.length; i++) {
       const p = poles[i], q = poles[i + 1], n = 4;
       for (let k = 0; k < n; k++) {
         const u = k / n, v = (k + 1) / n, d0 = mix(p.d, q.d, u), d1 = mix(p.d, q.d, v), sag = (x) => 1.25 - 0.75 * 4 * x * (1 - x), g0 = gap(d0).side, g1 = gap(d1).side;
-        for (const [s0, s1] of [[0, 0], [g0, g1]]) { if (Math.abs(s0) > 30) continue; w.rod(SB.at(d0, s0, 5.75), SB.at(d1, s1, 5.75), 0.012); w.rod(SB.at(d0, s0, 5.75 + sag(u)), SB.at(d1, s1, 5.75 + sag(v)), 0.012); }
+        for (const [s0, s1] of [[0, 0], [g0, g1]]) { if (Math.abs(s0) > 30) continue; w.rod(SB.at(d0, s0, WH(d0)), SB.at(d1, s1, WH(d1)), 0.012); if (!low(d0) && !low(d1)) w.rod(SB.at(d0, s0, WH(d0) + sag(u)), SB.at(d1, s1, WH(d1) + sag(v)), 0.012); }
         if (p.k === "mid" && q.k === "mid") for (const s of [-2.2, -1.2, 1.2, 2.2]) w.rod(SB.at(d0, g0 / 2 + s, 11.05 - 3.2 * u * (1 - u)), SB.at(d1, g1 / 2 + s, 11.05 - 3.2 * v * (1 - v)), 0.014);
       }
     }
@@ -243,28 +331,34 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   }
 
   /* ---- buildings: plain, but for the test stretch ---- */
-  const takes = (b) => opts.stretch !== false && stretchTakes(b);
+  const MODELED = new Set([183374137, 1382315509, 1447224121, 1447224120, 1447224089, 1285252658, 1285252660, 211320029]);      // drawn by the models: Apostolic Church of God, Thrive Exchange, South Shore Cultural Center
+  const takes = (b) => MODELED.has(b.id) || opts.stretch !== false && stretchTakes(b);      
   const boxes = new Map(), key = (x, z) => Math.floor(x / 40) + "," + Math.floor(z / 40);
   {
     const w = batch(), r = batch(), GREYS = [0xc9c6bf, 0xbfbcb6, 0xd2cfc8, 0xb5b3ae, 0xc4bfb4];
     for (const b of D.buildings) {
       const q = pairs(b.p), x0 = Math.min(...q.map((p) => p[0])), x1 = Math.max(...q.map((p) => p[0])), z0 = Math.min(...q.map((p) => p[1])), z1 = Math.max(...q.map((p) => p[1]));
       for (let x = Math.floor(x0 / 40); x <= Math.floor(x1 / 40); x++) for (let z = Math.floor(z0 / 40); z <= Math.floor(z1 / 40); z++) { const k = x + "," + z; if (!boxes.has(k)) boxes.set(k, []); boxes.get(k).push([x0, z0, x1, z1]); }
-      if (/Metra Station/.test(b.n || "") || (b.k === "roof" || b.k === "train_station") && b.d < 9 || in63((x0 + x1) / 2, (z0 + z1) / 2) && b.d < 30 || takes(b)) continue;
+      if (/Metra Station/.test(b.n || "") || (b.k === "roof" || b.k === "train_station") && b.d < 9 || b.y > 3 && b.d < 4 || in63((x0 + x1) / 2, (z0 + z1) / 2) && b.d < 30 || takes(b)) continue;
+      const deck = b.y > 3 ? b.y : 0, top = b.h + deck, foot = b.k === "roof" ? top - 0.35 : deck;   // one on a raised platform stands there; a canopy is only its roof, on posts
+      if (b.k === "roof") { w.paint(0x565a5c); q.forEach((p, i) => { const c = [(x0 + x1) / 2, (z0 + z1) / 2]; if (i % 2 === 0) w.rod([mix(p[0], c[0], 0.08), deck, mix(p[1], c[1], 0.08)], [mix(p[0], c[0], 0.08), top - 0.3, mix(p[1], c[1], 0.08)], 0.12); }); }
       w.paint(GREYS[b.id % 5], 0.96); r.paint(0xb3b1ac, 0.85 + 0.25 * hash(b.id % 997));
-      q.forEach((p, i) => { const n = q[(i + 1) % q.length]; w.quad([n[0], 0, n[1]], [p[0], 0, p[1]], [p[0], b.h, p[1]], [n[0], b.h, n[1]]); });
-      const V = q.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(V, [])) { const f = (m) => [q[m][0], b.h, q[m][1]], A = f(i), B = f(j), c = f(k); ((B[0] - A[0]) * (c[2] - A[2]) - (B[2] - A[2]) * (c[0] - A[0])) < 0 ? r.tri(A, B, c, [0, 1, 0]) : r.tri(A, c, B, [0, 1, 0]); }
+      q.forEach((p, i) => { const n = q[(i + 1) % q.length]; w.quad([n[0], foot, n[1]], [p[0], foot, p[1]], [p[0], top, p[1]], [n[0], top, n[1]]); });
+      const V = q.map(([x, z]) => new THREE.Vector2(x, z)); for (const [i, j, k] of THREE.ShapeUtils.triangulateShape(V, [])) { const f = (m) => [q[m][0], top, q[m][1]], A = f(i), B = f(j), c = f(k); ((B[0] - A[0]) * (c[2] - A[2]) - (B[2] - A[2]) * (c[0] - A[0])) < 0 ? r.tri(A, B, c, [0, 1, 0]) : r.tri(A, c, B, [0, 1, 0]); }
     }
-    add(w.meshes(lit({ side: THREE.DoubleSide })), true); add(r.meshes(lit()), true);
+    add(w.meshes(lit({ side: THREE.DoubleSide })), true); add(r.meshes(lit({ side: THREE.DoubleSide })), true);
   }
   const built = (x, z, pad = 1.5) => (boxes.get(key(x, z)) || []).some((b) => x > b[0] - pad && x < b[2] + pad && z > b[1] - pad && z < b[3] + pad);
 
   /* ---- trees: OpenStreetMap's, and a row on each side of the residential streets (assumed) ---- */
   {
-    const near = [], farT = [], put = (x, z, h, r) => { if (built(x, z, 2) || in63(x, z)) return; const k = SB.near(x, z), s = Math.abs(k.side), g = k.side < 0 ? 12 : 6.5; if (s < g || s > 460) return; if (k.d > STREET0 && k.d < STREET1 && s < 24 && hash(x) < 0.4) return; (s < 80 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) }); };
+    const near = [], farT = [], put = (x, z, h, r) => { if (built(x, z, 2) || in63(x, z)) return; const k = SB.near(x, z), s = Math.abs(k.side), g = k.side < 0 ? 12.5 : onX(k.d, 16) ? 14 : 8; if (s < g || s > 460) return; if (k.d > STREET0 && k.d < STREET1 && s < 24 && hash(x) < 0.4) return; (s < 80 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) }); };
     for (const [x, z] of D.trees) put(x, z, 8, 2.9);
     D.roads.forEach((r, j) => { if (r.k !== "residential" || r.b) return; const q = pairs(r.p); let left = 6 * hash(j);
       for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (; left < l; left += 11) { const u = left / l, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l; for (const s of [-1, 1]) { const x = mix(a[0], b[0], u) + nx * s * (r.w / 2 + 1.8), z = mix(a[1], b[1], u) + nz * s * (r.w / 2 + 1.8); if (hash(x * 3.1 + z) < 0.6) put(x, z, 7 + 5 * hash(z), 2.6 + 1.5 * hash(x)); } } left -= l; } });
+    if (D.bank) D.bank.rows.forEach((r, i) => {                    // the thick trees down both sides of the bank (2025 aerial)
+      const d = D.bank.d0 + 4 * i; if (d < 420 || i % 2) return; for (const [l, sg] of [[r.r, 1], [r.l, -1]]) { let k = l.length - 1; while (k > 1 && l[k] < 12) k--; if (k > l.length - 3 || k < 2) continue; const s = sg > 0 ? 2.6 + 4 * k + 1.5 : -r.g - 2.6 - 4 * k - 1.5, p = SB.at(d + 3 * hash(d), s + 2 * hash(d * 1.7) - 1); if (hash(d * 2.7 + sg) < 0.8 && !built(p[0], p[2], 2) && !D.bridges.some(([a, b]) => d > a - 14 && d < b + 14)) near.push({ x: p[0], z: p[2], h: 8 + 4.5 * hash(d * 3.3 + sg), r: 2.8 + 1.4 * hash(d + sg), c: hash(d * 5.1 + sg) }); }
+    });
     for (const m of [...(near.length ? S.leafyTrees(near) : []), ...(farT.length ? S.leafyTrees(farT, true) : [])]) { m.castShadow = true; m.frustumCulled = false; scene.add(m); }
   }
 
@@ -282,15 +376,16 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     return b.meshes(null)[0].geometry;
   })();
   const PAINT = [0xe9e9e7, 0xd9dadb, 0x2a2c2f, 0x55595d, 0x8f9498, 0x7d2a28, 0x2d4a6e, 0x1e2022, 0xbfb8a8, 0x3b5a4a], cars = [];
+  const corners = D.roads.filter((r) => !line71(r.n) && ["residential", "tertiary", "secondary", "primary", "unclassified"].includes(r.k)).flatMap((r) => pairs(r.p)).filter(([x, z]) => { const k = SB.near(x, z); return Math.abs(k.side) < 26 && k.d > STREET0; });
   const car = (x, z, ux, uz, seed) => cars.push([x, z, Math.atan2(-uz, ux), seed]);
   D.roads.forEach((r, j) => {
     const on = line71(r.n) && r.o && r.k !== "service"; if (!on && r.k !== "residential") return;
     const q = pairs(r.p); let left = 5 + 6 * hash(j * 3);
     for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1, ux = (b[0] - a[0]) / l, uz = (b[1] - a[1]) / l;
-      for (; left < l; left += 6.4) for (const s of on ? [1] : [-1, 1]) { const x = a[0] + ux * left - uz * s * (r.w / 2 - 1.15), z = a[1] + uz * left + ux * s * (r.w / 2 - 1.15), h = hash(x * 2.3 + z * 1.1), k = SB.near(x, z); if (h > (on ? 0.5 : 0.42) || Math.abs(k.side) > 260 || onX(k.d, 9) && Math.abs(k.side) < 40 || Math.abs(k.side) < 3.4 || in63(x, z)) continue; car(x, z, ux * (on || s > 0 ? 1 : -1), uz * (on || s > 0 ? 1 : -1), h * 100); } left -= l; }
-  });
-  X.forEach((x, i) => {                                          // the first ones wait behind the gates' stop lines
-    const t = SB.dir(x.d), g = gap(x.d).side; for (const s of [1, -1]) for (let k = 0; k < Math.floor(hash(i * 7 + s) * 3.4); k++) { const off = s > 0 ? 6.6 + k * 6.3 : g - 6.6 - k * 6.3, p = SB.at(x.d + s * 2.1, off); if (off * s > 26) continue; car(p[0], p[2], s * t[2], -s * t[0], i * 13 + k * 3 + s); }
+      for (; left < l; left += 6.4) for (const s of on ? [1] : [-1, 1]) { let x = a[0] + ux * left - uz * s * (r.w / 2 - 1.15), z = a[1] + uz * left + ux * s * (r.w / 2 - 1.15); const h = hash(x * 2.3 + z * 1.1), k = SB.near(x, z);
+        if (on && k.d > 2838 && k.d < (k.side < 0 ? 3738 : 3560)) { const p = SB.at(k.d, k.side < 0 ? gap(k.d).side - 2.75 - 10.6 + 1.2 : 2.75 + 10.4 - 1.2); x = p[0]; z = p[2]; }   // at the curb, where the test stretch paves the street's real width
+        if (!on && k.d > STREET0 && k.d < STREET1 && Math.abs(k.side) < 24 || on && corners.some((c) => Math.hypot(c[0] - x, c[1] - z) < 11)) continue;      // none standing in 71st St or Exchange Ave, or across the mouth of a side street
+        if (h > (on ? 0.2 : 0.42) || Math.abs(k.side) > 260 || onX(k.d, on ? 11 : 9) && Math.abs(k.side) < 40 || Math.abs(k.side) < 3.4 || in63(x, z)) continue; car(x, z, ux * (on || s > 0 ? 1 : -1), uz * (on || s > 0 ? 1 : -1), h * 100); } left -= l; }
   });
   {
     const m = lit({ roughness: 0.35, metalness: 0.15 }), o = new THREE.Object3D(), c = new THREE.Color(), groups = new Map();
@@ -358,7 +453,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     }
   }
   scene.add(buildStation63rd({ THREE, origin: D.origin }));
-  for (const f of [buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
+  for (const f of [buildApostolicChurchOfGod, buildThriveExchange, buildSouthShoreCulturalCenter, buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
 
   /* ---- the test stretch ---- */
   if (opts.stretch !== false) buildStretch({ THREE, scene, D, SB, NB, gap, S, lit, Batch, pairs, onX, hash, mix, carGeometry });
@@ -409,8 +504,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   // the shots outside the cab: [from, to] in film seconds; each looks, at u = 0..1, from one point at another
   const last = stations[stations.length - 1];
   const shots = [
-    { t0: 0, t1: OPEN + 2.2, cam: (u, w) => { const e = smooth(u); return [SB.at(mix(20, 95, e), mix(20, 9, e), mix(17, 9, e)), SB.at(mix(150, 330, e), 0, mix(1, 2, e))]; } },
-    { t0: ss.arrive + 0.6, t1: ss.leave + 6, cam: (u, w) => { const e = smooth(u), c = SB.p(ss.stop); return [[c[0] + mix(-70, -40, e), mix(14, 85, e), c[2] + mix(-14, 30, e)], [c[0] + mix(60, 430, e), mix(3, -30, e), c[2] + mix(4, -210, e)]]; } },
+    { t0: 0, t1: OPEN + 2.2, cam: (u, w) => { const e = smooth(u); return [SB.at(mix(12, 95, e), mix(-15, 9, e), mix(21, 9, e)), SB.at(mix(118, 330, e), mix(50, 0, e), mix(3, 2, e))]; } },
+    { t0: ss.arrive + 0.6, t1: ss.leave + 6, cam: (u, w) => { const e = smooth(u); return [SB.at(mix(3838, 3706, e), mix(44, -34, e), mix(30, 52, e)), SB.at(mix(3738, 3650, e), mix(-42, -262, e), mix(0, 4, e))]; } },      // from the train to the South Shore Cultural Center and the lake
     { t0: last.arrive - 1.2, t1: 1e9, cam: (u, w, t) => { const e = smooth((t - last.arrive + 1.2) / (END + 0.4)), c = SB.p(last.stop); return [[c[0] + mix(-26, -330, e), mix(9, 235, e), c[2] + mix(34, 420, e)], [c[0] + mix(10, 900, e), mix(3, -60, e), c[2] + mix(-30, -760, e)]]; } },
   ];
   const X_FADE = 0.7;

@@ -14,3 +14,13 @@ Wikimedia Commons, used to see how the branch's stations and trains look. Nothin
 | South-Chicago-station-platform-and-Metra-Electric-train-June-2024.jpg | File:South Chicago station platform and Metra Electric train (June 2024).jpg | CC BY 4.0 | 2024-06-14 |
 | South-Chicago-station-platform-June-2024.jpg | File:South Chicago station platform (June 2024).jpg | CC BY 4.0 | 2024-06-14 |
 | Windsor-Park-Metra-Station.jpg | File:Windsor Park Metra Station.jpg | CC BY-SA 4.0 | 2010-06-03 |
+
+Street-level reference: Mapillary contributors (CC BY-SA 4.0), https://www.mapillary.com. 71st St between Jeffery and Yates, looked at for building
+heights, materials and street furniture; no picture is saved, traced or used in the film.
+
+| Contributor | Date | Direction |
+|---|---|---|
+| mly_ord05 | 2018-07-25 | Westbound, Yates to Jeffery |
+| jason_g2 | 2018-07-04 | Eastbound, Jeffery to Paxton (partly blocked) |
+
+Also: Cook County aerial, 2025 (the trench and tunnel); Illinois State Geological Survey LiDAR, 2022 (heights).

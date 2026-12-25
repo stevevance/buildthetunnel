@@ -77,6 +77,9 @@ def bed(line):
     return np.array(out)
 sby,nby=bed(sb),bed(nb)
 json.dump(dict(sb=[round(float(v),2) for v in sby[::10]],d=[round(float(v)) for v in cum[::10]]),open(C+'profile-raw.json','w'))
+FLAT=1232                                   # from here on the line is at street level: the film's ground is flat there
+def rise(d):                                 # our two tracks in their trench and tunnel, which the LiDAR can't see into: from its last clear reading to street level at the east portal, at an even grade (assumed)
+    return float(np.interp(d,[868,884,1062,FLAT],[5.25,4.95,.3,.2]))
 def fair(line,y):                            # bridges read as the street below: take the upper envelope, then smooth; no steeper than 2.5%
     n=len(y);y=np.where(np.isfinite(y),y,np.nanmedian(y))
     up=np.array([np.percentile(y[max(0,i-12):i+13],70) for i in range(n)]);cc=np.concatenate([[0],np.cumsum(np.hypot(*np.diff(line,axis=0).T))])
@@ -85,6 +88,67 @@ sby,nby=fair(sb,sby),fair(nb,nby)
 if L is None:                                # assumed: level with ours beside it, but up on the main line's fill where it leaves it
     nby=np.array([max(float(sby[near(sb,p)[1]]),5.55*max(0,min(1,(1085-float(cum[near(sb,p)[1]]))/110)) if near(sb,p)[0]>3 else 0) for p in nb])
     nby=np.maximum(smooth(nby[:,None],20,3)[:,0],.2)
+
+def top(q):                                  # raised track: the bank's own height along it, across the street bridges too
+    ln=sum(math.dist(a,b) for a,b in zip(q,q[1:]));n0=0
+    if len(q)>1 and ln<160:                  # a short piece, often the bridge alone: look 60 m past both its ends too
+        q=[tuple(map(float,v)) for v in q];u=lambda a,b:((b[0]-a[0])/math.dist(a,b),(b[1]-a[1])/math.dist(a,b));a,b=u(q[1],q[0]),u(q[-2],q[-1]);n0=10
+        r=top_([(q[0][0]+a[0]*6*k,q[0][1]+a[1]*6*k) for k in range(n0,0,-1)]+q+[(q[-1][0]+b[0]*6*k,q[-1][1]+b[1]*6*k) for k in range(1,n0+1)],6.0);return r[n0:-n0]
+    return top_(q,None)
+def top_(q,st_):
+    out=[];st=st_ or (math.dist(q[0],q[1]) if len(q)>1 else 2)
+    for v in q:
+        w,i=near(sb,v);x,z=v
+        if 872<cum[i]<1050 and w<14:         # beside the trench: read the bank a little farther out, as below
+            a,b=sb[max(i-2,0)],sb[i+2];tx,tz=(b-a)/np.hypot(*(b-a));s=-(x-sb[i][0])*tz+(z-sb[i][1])*tx;g=near(nb,sb[i])[0]
+            if -g-7<s<7:s=9 if s>-g/2 else -g-9;x,z=sb[i][0]-tz*s,sb[i][1]+tx*s
+        out.append(np.nanmedian([lid('DTM',x+a,z+b) for a in(-1.2,0,1.2) for b in(-1.2,0,1.2)])-Y0+.2)
+    h=np.array(out);h=np.where(np.isfinite(h),h,5.55);n=len(h);k=max(2,int(60/st))
+    m=np.array([np.percentile(h[max(0,i-k):i+k+1],65) for i in range(n)]);ok=h>m-1.2      # a dip is a street under a bridge
+    if ok.sum()>1:h=np.interp(np.arange(n),np.arange(n)[ok],h[ok])
+    k=max(1,int(8/st));return smooth(h[:,None],min(k,max(1,(n-2)//2)),2)[:,0] if n>5 else h
+BR=[]                                       # where the southbound track is on a bridge
+BANK=None
+if L is not None:
+    d63=lambda d,h:h if d>=300 else 5.55 if d<=236 else 5.55+(h-5.55)*(d-236)/64
+    t=top(sb[:480]);sby=np.array([d63(cum[i],t[i]) if cum[i]<868 else rise(cum[i]) for i in range(len(sb))]);sby=smooth(sby[:,None],7,2)[:,0]
+    nby=np.array([sby[near(sb,p)[1]] for p in nb])
+    # the railroad bank itself, in rows across the line: heights (dm) at 4 m steps out from each side of our two tracks, and over them
+    def bank(x,z):
+        h=lid('DTM',x,z)-Y0;w=max(0,min(1,(h-1.5)/1.1));return round(max(0,(h-.08)*w)*10) if h==h else 0
+    rows=[]
+    for d in range(236,1257,4):
+        i=int(round(d/(cum[1])));a,b=sb[max(i-2,0)],sb[i+2];tx,tz=(b-a)/np.hypot(*(b-a));at=lambda s:(sb[i][0]-tz*s,sb[i][1]+tx*s)
+        g,j=near(nb,sb[i]);g=min(max(g,3.8),6) if d>846 else 3.8
+        s0=lambda s:s if not 872<d<1050 or not -g-7<s<7 else (9 if s>0 else -g-9)      # beside the trench: read the bank a little farther out
+        rows.append(dict(g=round(g,2),l=[bank(*at(s0(-g-2.6-4*k))) for k in range(19)],r=[bank(*at(s0(2.6+4*k))) for k in range(20)],c=bank(*at(-g/2))))
+    for key in('l','r'):                     # even tops for the trench's walls
+        for k in range(3):
+            v=[r[key][k] for r in rows]
+            for i in range((872-236)//4,(1052-236)//4):rows[i][key][k]=round(float(np.mean(v[i-5:i+6])))
+    ev=lambda k,row,rs,i:round((rs[max(i-1,0)][k][row]+2*rs[i][k][row]+rs[min(i+1,len(rs)-1)][k][row])/4)      # a little smoother along the line
+    for key in('l','r'):
+        S_=[[ev(key,k,rows,i) for k in range(len(rows[i][key]))] for i in range(len(rows))]
+        for i,v in enumerate(S_):rows[i][key]=v
+    br=[(a,b) for a,b in BR if b<1250]       # the streets under it: square-cut openings between abutments, not slopes
+    src_=[{k:(list(v) if isinstance(v,list) else v) for k,v in r.items()} for r in rows]
+    for i,r in enumerate(rows):
+        d=236+4*i
+        for a,b in br:
+            if a<=d<=b:r['l']=[0]*19;r['r']=[0]*20;r['c']=0
+            elif a-13<d<a or b<d<b+13:
+                j=max(0,min(len(rows)-1,int(((a-15 if d<a else b+15)-236)//4)));
+                if not any(p<=236+4*j<=q_ for p,q_ in br):
+                    for k in('l','r','c'):r[k]=src_[j][k]
+    # and on south, where the main line leaves ours: rows across its own middle track
+    M=resample([P(q) for q in way[117727622]['geometry']],6.0)
+    if M[0][1]>M[-1][1]:M=M[::-1]
+    z0=sb[int(1246/cum[1])][1];south=[]
+    for i in range(2,len(M)-2):
+        if M[i][1]<z0:continue
+        t_=(M[i+2]-M[i-2]);tx,tz=t_/np.hypot(*t_);south.append(dict(x=round(M[i][0],1),z=round(M[i][1],1),t=[round(float(tx),4),round(float(tz),4)],h=[bank(M[i][0]-tz*s,M[i][1]+tx*s) for s in range(-52,57,4)]))
+        if len(south)>260:break
+    BANK=dict(d0=236,rows=rows,south=south);print('bank',len(rows),'rows,',len(south),'south; at 900/1040/1100/1200:',[(rows[(d-236)//4]['l'][:3],rows[(d-236)//4]['c'],rows[(d-236)//4]['r'][:3]) for d in(900,1040,1100,1200)])
 
 # ---- buildings ----
 rnd=random.Random(71)
@@ -192,14 +256,15 @@ OT=[]
 for e in rails:
     if e['id'] in SB_IDS or e['id'] in(1422761393,57359932,57359934,34583903):continue
     q=[P(v) for v in e['geometry']]
-    if min(near(sb,v)[0] for v in q)<90:OT.append(dict(p=[round(v,1) for a in q for v in a],e=int(T(e).get('electrified') not in(None,'no')),b=int(T(e).get('bridge')=='yes'),m=int(T(e).get('usage')=='main')))
+    if min(near(sb,v)[0] for v in q)<90:
+        q=[tuple(v) for v in resample(q,6.0)] if L is not None and len(q)>1 else q;hh=[round(float(d63(cum[near(sb,v)[1]],h)),2) for v,h in zip(q,top(q))] if L is not None else None
+        OT.append(dict(h=hh,p=[round(v,1) for a in q for v in a],e=int(T(e).get('electrified') not in(None,'no')),b=int(T(e).get('bridge')=='yes'),m=int(T(e).get('usage')=='main')))
 PF=[]
 for e in list(A)+list(S):
     t=T(e)
     if e['type']=='way' and (t.get('railway')=='platform' or t.get('public_transport')=='platform' and t.get('train')=='yes') and len(e['geometry'])>3:
         q=[P(v) for v in e['geometry']];d,i=near(sb,(sum(v[0] for v in q)/len(q),sum(v[1] for v in q)/len(q)))
         if d<30 and not any(k['id']==e['id'] for k in PF):PF.append(dict(id=e['id'],s=round(float(cum[i])),p=[round(v,1) for a in q for v in a]))
-BR=[]                                       # where the southbound track is on a bridge
 for i in SB_IDS:
     if T(way[i]).get('bridge')=='yes':
         v=sorted(float(cum[near(sb,P(q))[1]]) for q in way[i]['geometry']);BR.append([round(v[0]),round(v[-1])])
@@ -220,7 +285,7 @@ if seg:
         shore=shore+s if b[2]==-1 else s[::-1]+shore
     if shore[0][1]>shore[-1][1]:shore=shore[::-1]
 line=lambda a,y:[[round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)] for p,v in zip(a,y)]
-D=dict(origin=O,y0=Y0,lidar=L is not None,sb=line(sb,sby),nb=line(nb,nby),stops=stn,buildings=B,roads=R,areas=PK,trees=TR,signals=SIG,crossings=X,tracks=OT,platforms=PF,bridges=BR,shore=[round(v,1) for q in shore for v in q])
+D=dict(bank=BANK,origin=O,y0=Y0,lidar=L is not None,sb=line(sb,sby),nb=line(nb,nby),stops=stn,buildings=B,roads=R,areas=PK,trees=TR,signals=SIG,crossings=X,tracks=OT,platforms=PF,bridges=BR,shore=[round(v,1) for q in shore for v in q])
 open(ROOT+'/assets/data.js','w').write('// Made by tools/build-data.py. (c) OpenStreetMap contributors; heights: Cook County LiDAR 2022.\nexport default '+json.dumps(D,separators=(',',':'))+';\n')
 print('track',round(float(cum[-1])),'m; stops',[(s['name'],s['d']) for s in stn])
 print(len(B),'buildings',n_l,'with LiDAR heights;',len(R),'streets;',len(PK),'areas;',len(TR),'trees;',len(X),'crossings',X,';',len(PF),'platforms',[(k['id'],k['s']) for k in PF],len(OT),'other tracks')
