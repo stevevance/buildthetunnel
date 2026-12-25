@@ -21,6 +21,7 @@ import { buildStretch, stretchTakes, settle, MODELED } from "./stretch.js";
 import { buildFacades } from "./facades.js";
 import { buildCars, PAINT } from "../model-library/chicago-cars/chicago-cars.js";
 import { buildStreet } from "./street.js";
+import { createStory } from "./story.js";
 import { PARK, TERMINAL, TREES } from "./grounds.js";
 import { buildPark, lotCars } from "./park.js";
 import { buildTerminal } from "./terminal.js";
@@ -530,7 +531,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   };
   const picture = (c, t, shot) => { if (cabPanel !== t) { drawPanels(where(t)); cabPanel = t; } if (blur && !shot) blur.accumulate(c, (at) => draw(Math.max(0, at), shot), t, SHUTTER / FPS, 3); else { draw(t, shot); c.globalAlpha = 1; c.drawImage(gl, 0, 0); } };
   let cabPanel = -1;
-  const overlay = (t) => {                                        // the stop's name, at the upper left
+  const story = createStory({ ctx, width, smooth, S: stations });
+  const overlay = (t) => { story.draw(t);                                        // the stop's name, at the upper left
     const k = height / 1080, w = where(t), s = stations[w.stop ?? w.next], a = w.stop !== undefined ? Math.min(smooth((t - s.arrive + 0.2) / 0.4), smooth((s.leave + 0.9 - t) / 0.6)) : Math.max(smooth((t - s.arrive + 1.6) / 0.5), stations[w.next - 1] ? 1 - smooth((t - stations[w.next - 1].leave) / 0.8) : 0);
     const show = w.stop !== undefined ? s : t > s.arrive - 1.8 ? s : stations[w.next - 1]; if (a <= 0.01) return;
     ctx.save(); ctx.globalAlpha = a; ctx.font = "700 " + 46 * k + "px " + F; const tw = ctx.measureText(show.name).width; ctx.font = "500 " + 27 * k + "px " + F; const bw = Math.max(tw, ctx.measureText(show.exit).width) + 150 * k;

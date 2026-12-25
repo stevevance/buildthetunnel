@@ -14,6 +14,7 @@ simpler versions of the buildings south of 79th St; first a rough ride of the wh
 | Stills | `node tools/stills.mjs <out-dir> 67 82 v3330,3,2.6,3372,24,5` (seconds, or a view: from d,side,up to d,side,up, lens) |
 | Render | `node tools/direct-render.mjs --size 720 --parts 2 --output <name>.mp4` |
 
+- `assets/story.js`: the story cards (wording, times and sources). Steven (2026-12-25): don't say the Cultural Center was a private club; show the time saved at South Shore; no card over the ending.
 - `assets/scene.js`: the ride. Positions are d = metres along the southbound track. `assets/stretch.js`: the finished test stretch.
 - Cached map data: OpenStreetMap through Cityscape's `php cli/overpass.php --json` (the queries are the `.ql` files in `cache/`).
 
