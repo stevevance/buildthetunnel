@@ -279,3 +279,19 @@ The page (cabride/) plays v13 since 2026-12-07: page 1.5, `cabride-v5-1080/720.m
 - Done 2026-12-23: the rail bed is lowered to the measured fill from Fullerton to about Bryn Mawr, and 24 streets dip under it
   (NOTES, "Embankments"). From Hollywood to Howard the fill measures 4.7-5.0 m, so that stretch keeps its 5.0 m.
 
+## After v21: replace v20 everywhere (Steven, 2026-12-25)
+
+v20 has building collisions round Chicago/Halsted (the tracks ran through or too close to the ramp, a stair tower and
+buildings there), so v21 replaces it once Steven approves it. In order:
+
+1. **Film:** v21 with the Low Line redraw and the track fixes. Scene check clean, 720p preview, Steven's approval, then 1080p (and 4K
+   for Vimeo).
+2. **360 views:** render all three again (hero, erie, platform; `tools/web-panos.sh`). All are at Chicago/Halsted, where
+   the tracks, platform and viaduct columns moved. Check the platform view's spot against the new columns and wire posts (it
+   was moved once already for a post in the way), and `places.json`'s hotspots and walking times. Upload under a new `PANO_VERSION`
+   (the page has v8).
+3. **Page video with chapters** (`cabride/`): the page still plays `cabride-v6`, made from **v17**, not v20. Render the
+   page's cut, encode and upload it as `cabride-v7` (1080 and 720), run `tools/export-web.mjs` for the chapters, cards, captions,
+   train position and route, update `config.js` and `UPLOAD_DATE`, then `node cabride/build.mjs`, and remake the poster and share image.
+4. **Vimeo** (1250156972) has v20 in 4K, which stays up until v21 is ready (Steven, 2026-12-25). Then replace it with v21, and update the changelog. Ask Steven first.
+5. **Test the page** locally with the new video and 360s before pushing. The page goes live with the push.

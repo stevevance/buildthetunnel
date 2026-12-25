@@ -47,15 +47,19 @@ const toLL = ([x, z]) => [C0[0] + x / KX, C0[1] - z / KZ];
 
 // ---------- the plan ----------
 // the line's centre, south-east to north-west, every 4 m from 120.5 m before the station's point (the film's CH.d) to 68.5 past
-const LINE = [[-87.6466975, 41.8947861], [-87.6467233, 41.8948166], [-87.646749, 41.894847], [-87.6467746, 41.8948776], [-87.6468001, 41.8949081],
-  [-87.6468256, 41.8949387], [-87.646851, 41.8949693], [-87.6468763, 41.895], [-87.6469015, 41.8950307], [-87.6469267, 41.8950614], [-87.6469519, 41.8950921],
-  [-87.646977, 41.8951229], [-87.647002, 41.8951537], [-87.647027, 41.8951845], [-87.647052, 41.8952153], [-87.647077, 41.8952461], [-87.647102, 41.8952769],
-  [-87.6471269, 41.8953077], [-87.6471519, 41.8953386], [-87.6471768, 41.8953694], [-87.6472018, 41.8954002], [-87.6472267, 41.895431], [-87.6472517, 41.8954618],
-  [-87.6472767, 41.8954926], [-87.6473018, 41.8955234], [-87.6473268, 41.8955542], [-87.6473519, 41.8955849], [-87.6473771, 41.8956157], [-87.6474022, 41.8956464],
-  [-87.6474275, 41.8956771], [-87.6474528, 41.8957077], [-87.6474782, 41.8957384], [-87.6475037, 41.895769], [-87.6475293, 41.8957995], [-87.647555, 41.89583],
-  [-87.6475808, 41.8958604], [-87.6476069, 41.8958907], [-87.6476331, 41.8959209], [-87.6476595, 41.8959511], [-87.6476861, 41.8959811], [-87.647713, 41.896011],
-  [-87.6477402, 41.8960408], [-87.6477676, 41.8960704], [-87.6477953, 41.8960999], [-87.6478232, 41.8961293], [-87.6478514, 41.8961585], [-87.6478798, 41.8961876],
-  [-87.6479085, 41.8962165], [-87.6479157, 41.8962237]];
+const LINE = [
+  [-87.6467278,41.8947792], [-87.6467547,41.8948091], [-87.6467813,41.8948392], [-87.6468078,41.8948693], [-87.646834,41.8948995],
+  [-87.64686,41.8949298], [-87.6468858,41.8949603], [-87.6469114,41.8949908], [-87.6469368,41.8950214], [-87.6469619,41.8950522],
+  [-87.6469868,41.895083], [-87.6470115,41.895114], [-87.647036,41.895145], [-87.6470602,41.8951761], [-87.6470843,41.8952074],
+  [-87.6471081,41.8952387], [-87.6471318,41.8952701], [-87.6471553,41.8953015], [-87.6471786,41.895333], [-87.6472019,41.8953646],
+  [-87.6472252,41.8953961], [-87.6472485,41.8954277], [-87.6472718,41.8954592], [-87.6472953,41.8954906], [-87.647319,41.895522],
+  [-87.6473428,41.8955533], [-87.6473667,41.8955846], [-87.6473907,41.8956158], [-87.6474146,41.8956471], [-87.6474382,41.8956786],
+  [-87.6474614,41.8957101], [-87.6474842,41.8957419], [-87.6475066,41.8957738], [-87.6475287,41.8958058], [-87.6475507,41.8958378],
+  [-87.6475728,41.8958698], [-87.6475952,41.8959017], [-87.647618,41.8959335], [-87.6476415,41.8959649], [-87.6476657,41.8959961],
+  [-87.6476906,41.8960269], [-87.6477162,41.8960574], [-87.6477425,41.8960877], [-87.6477693,41.8961176], [-87.6477968,41.8961472],
+  [-87.6478248,41.8961765], [-87.6478533,41.8962055], [-87.6478824,41.8962343], [-87.6478898,41.8962414]];
+// the one freight track, metres right of the line, at the same points (both: the approved Low Line layout, 2026-12-25, the film's assets/low-line-route.js)
+const FREIGHT = [10.12,10.08,10.04,10.01,9.98,9.96,9.94,9.94,9.94,9.95,9.96,9.97,9.99,10,10.02,10.02,10.03,10.02,10.01,10,9.98,9.97,9.96,9.95,9.96,9.98,10.01,10.04,10.06,10.07,10.05,10.02,9.97,9.92,9.88,9.84,9.83,9.84,9.88,9.92,9.97,10.01,10.05,10.07,10.07,10.06,10.04,10.01,10.01];
 const D_START = -120.5;
 // along the line from the station's point: the platforms, where the cab stops, the canopies' south end
 const F = -114.5, T = 62, STOP = -6, CAN0 = -36;
@@ -88,6 +92,7 @@ function at(d, side = 0, up = 0) {
   const tx = (b[0] - a[0]) / L, tz = (b[1] - a[1]) / L, rx = -tz, rz = tx;                     // right: tan x up
   return { x: a[0] + (b[0] - a[0]) * t + rx * side, y: RAIL + up, z: a[1] + (b[1] - a[1]) * t + rz * side, tan: [tx, 0, tz], right: [rx, 0, rz] };
 }
+const freight = (d) => { const f = Math.min(Math.max((d - D_START) / 4, 0), FREIGHT.length - 1.0001), i = Math.floor(f); return FREIGHT[i] + (FREIGHT[i + 1] - FREIGHT[i]) * (f - i); };
 // where a line `side` metres out meets Halsted's east edge
 const reachCache = new Map();
 const reach = (side) => {
@@ -323,9 +328,14 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       const r0 = H1f(sg * W), r1 = reach(sg * W);
       ribbon((i) => { const d = r0 + i * (r1 - r0); return [atV(d, sg * W, Y).p, atV(d, sg * W, Y + 1.1).p]; }, 1, glass);
       ribbon((i) => { const d = r0 + i * (r1 - r0); return [atV(d, sg * W, Y + 1.1).p, atV(d, sg * W, Y + 1.17).p]; }, 1, handrail);
-      // columns outside the tracks (between them and the freight tracks), every 9 m or so
-      const cl = sg * 7.97, c0 = M0f(cl) + 0.5, nC = Math.round((reach(cl) - 1 - c0) / 9);
-      for (let k = 0; k <= nC; k++) post(c0 + (reach(cl) - 1 - c0) * k / nC, cl, G, Y - GIRD, 0.45, mzSteel);
+      // columns every 9 m or so: on the left beside our track; on the right past the freight track, each with a beam out to it
+      // over that track (none between it and ours: Steven, 2026-12-25)
+      const cl = sg * 8.55, c0 = M0f(cl) + 0.5, nC = Math.round((reach(cl) - 1 - c0) / 9);
+      for (let k = 0; k <= nC; k++) {
+        const d = c0 + (reach(cl) - 1 - c0) * k / nC, far = freight(d) + 3.05;
+        post(d, sg < 0 ? cl : far, G, Y - GIRD, 0.45, mzSteel);
+        if (sg > 0) block(d - 0.2, d + 0.2, (W + far + 0.25) / 2, far + 0.25 - W, Y - GIRD, Y - 0.35, mzSteel);
+      }
       if (sg < 0) continue;
       // the elevator: a glazed shaft in the middle of the island, short of the stair, from the platform into the house near its far end
       const LI = -1.25, LO = 1.25, L0 = Math.max(hd0f(LI), hd0f(LO)) + 0.7, L1 = L0 + 2.4, mid = 0, hw = LO - 0.15;
@@ -567,8 +577,9 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       planter(H1f(sg * 4.6) + 0.8, H1f(sg * 4.6) + 2.4, sg * 4.6, 1.6);                                     // flanking the doors
     }
     if (signs) {                                                  // the name in big letters along the canopy's front edge, facing Halsted
-      const y = Y + HF - 0.05, f = (l) => R1(l) + 0.62, a = atV(f(-5), -5, y).p, b = atV(f(5), 5, y).p, q = a.clone().add(b).multiplyScalar(0.5);
+      const y = Y + HF - 0.05, [a, b] = [-RW, RW].map((l) => atV(R1(l) + 0.45, l * (RW + 0.45) / RW, y).p), q = a.clone().add(b).multiplyScalar(0.5);   // (the edge's top runs straight from corner to corner)
       const n = new THREE.Vector3().crossVectors(b.clone().sub(a), new THREE.Vector3(0, 1, 0)).normalize();
+      q.addScaledVector(n, -0.12);   // (n points back to the house)
       const m = twoSided(nameTex, 5.6, 1.4, nameTex); m.position.copy(q); m.lookAt(q.clone().add(n)); scene.add(m);
     }
   }

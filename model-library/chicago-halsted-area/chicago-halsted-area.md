@@ -37,3 +37,11 @@ building; Openverse (Flickr) found only CC BY-NC-SA photos of the area, outside 
 
 Assumed: every wall of 810-824 and 811-823 W Superior (no photo), the west and rear faces, the number of bays. Not drawn: the advertisement on 700's
 south wall and the murals on the hall's Halsted wall. The GLB (December 8) and the counts at the top of the module predate this.
+
+## 734 N Halsted's short neighbor and 825 W Chicago's outdoor stair (December 25, 2026)
+
+From the 2022 LiDAR, while refitting the Low Line: the pointed corner north-east of 734 N Halsted is a short building of its own, roof 603.8 ft,
+12 ft over the patio (591.8 ft) and about 8 ft below the Halsted deck beside it (611.7 ft, all NAVD88). It is drawn 4.2 m over the
+tracks, true to the ground; the film's deck is about 1.8 m higher over the tracks than the LiDAR's (which predates the
+viaduct's rebuild), so on screen the roof is about 14 ft below the deck. At 825 W Chicago's north-east corner stands an outdoor stair,
+19 x 21 ft, its top 607 ft. Its place and height are measured; its frame, flights and rails are assumed.

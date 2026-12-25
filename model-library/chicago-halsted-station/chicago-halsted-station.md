@@ -58,7 +58,14 @@ Steven asked (2026-12-10) for an island platform instead of the two side platfor
 house; the mezzanine's columns outside the tracks; the art wall west of the elevator; planters along the mezzanine's edges.
 The `parapet` option is gone (there is no back wall). 20,548 triangles, 35 materials; with the train 46,640 and 56. All assumed.
 Moved with Halsted's new edge (2026-12-24): the real viaduct is 13 to 15 m out from the street's line here, not 8 m, so the
-mezzanine, house, stair and elevator stand about 6 m farther east (`EDGE_E`, the same as the viaducts model's). The film,
-the stills and the GLB still have the old place.
+mezzanine, house, stair and elevator stand about 6 m farther east (`EDGE_E`, the same as the viaducts model's). The film
+followed on 2026-12-25; the stills and the GLB still have the old place. The name on the canopy's front edge was hidden behind
+the metal there after the move; it stands clear of it again (2026-12-25).
 
 What's above describes the two-platform design. The gallery's stills and GLB (v2) show the island (2026-12-23).
+
+## Moved with the Low Line (December 25, 2026)
+
+- The line follows the layout Steven approved that day (the film's `assets/low-line-route.js`): the island platform moved by up to about 3 m, sideways, and stays under the viaduct.
+- One freight track, about 10 m to the right of the line. The mezzanine's columns on that side stand beyond it, with a beam over it: none between our east track and the freight track.
+- The GLB here and the one in the gallery are still the old ones.

@@ -8,7 +8,8 @@
 - **From the plans, not the photo:** Chicago Ave's lanes east of Halsted, which weren't striped yet.
 - **Not drawn:** the unfinished state of Chicago Ave, the new tied-arch bridge over the river (still the old flat one), and Halsted's northbound red bus lane south of Huron, which the photo doesn't show.
 - **The station:** `chicago-halsted-station.js` has the same east edge (`EDGE_E`). Change both together.
-- The cab-ride film keeps its own copy, with 16 m decks.
+- **The film draws this model** since 2026-12-25 (its own copy had 16 m decks). For it the builder takes `canvas` (sharper textures), `framePosts` (the overhead's posts, which the piers keep clear of) and `foot` (walls and columns run on below ground), returns its columns in `userData.columns`, and exports `chicagoHalstedEastEdge(z)`, which the film's station reaches to.
+- **Small fixes, 2026-12-25:** pier caps run up into the slab, and the signals' faces, bearings and pole bases no longer share a plane with what they touch (they flickered); the columns past the freight track are 2.95 m from its middle. The GLB is older than these.
 
 ## Files
 
@@ -24,3 +25,9 @@
 | private/roadsbridges-2025-07-chicago-halsted-rendering.png | roadsbridges.com 2025-07-24 | Roads & Bridges / CDOT | news, private | 2025-07-24 | Same CDOT rendering | not viewed |
 
 Text facts (no images): CDOT project page (chicago.gov .../chicago-avenue-bridge-and-halsted-street-viaduct-.html); ConstructConnect bid listing 4434816 (13 spans, steel multi-girder on open concrete piers, in kind); Streetsblog 2024-06-06 and 2024-01-24 (lanes, bus lanes, raised bike lanes, tied-arch river bridge).
+
+## Column rows for the Low Line (December 25, 2026)
+
+- Over the railway, columns stand in rows along it: down the middle of the platform, and 9.5 ft from the freight track's middle on Bally's side. None between our east track and the freight track. Chicago Ave also has a row beside our west track. The rows are assumed, not CDOT's plan.
+- South of the tracks Halsted is a solid ramp with a slanted end, 7 ft from a train (Cook County's 2022 LiDAR, which predates the viaduct's rebuild).
+- The line and the freight track come from the film's `assets/low-line-route.js`. The gallery's GLB is still the old one.

@@ -26,3 +26,9 @@ Tried and not used:
 - **Cook County CookOrtho2025** `exportImage`: one `curl`, no file came back (no network from the shell, it seems). Not retried. The Cook County LiDAR wasn't needed: the film's ground is flat, and the street grade was already measured for the feeder.
 
 Nothing outside MODELING.md's allowed list (plus this task's approvals) was used.
+
+## Moved with the Low Line (December 25, 2026)
+
+Re-baked on the layout Steven approved (the film's `assets/low-line-route.js`): the portal is up to 2.4 m farther west, at d = 15021.5. One freight
+track passes on the east side, 10 to 11.2 m from the line, so the compound's east fence is now 6.75 to 7.8 m out, the pump house is
+0.75 m nearer the line (and 0.3 m narrower) and the headwall 0.2 m narrower each side. The boundary fence stays where it stood. The gallery's GLB is still the old one.

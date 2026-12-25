@@ -22,3 +22,11 @@ contributors, ODbL):
 | 56629623, 1286236043 | West Kinzie Street, North Jefferson Street | the south end |
 
 No photographs were used (none needed for a plain track; Google Maps, YoChicago, Mapillary and Nearmap not consulted).
+
+## One freight track (December 25, 2026)
+
+The model now draws one track, on the route Steven approved: inside railroad parcel 17-09-112-019 (Cook County GIS, 2025 tax
+parcels, class RR) from Kinzie St to Grand Ave, after OSM way 56630662, then to the right of the CrossTowner's north portal,
+where the film's own freight track takes over. Points: `LOW_LINE_FREIGHT` in the film's `assets/low-line-route.js`. It starts about
+75 m north of Kinzie St, because nearer the street the parcel lies inside the embankment model's fill (assumed, not surveyed). The old
+route (way 56629618, along Jefferson St) and the west leg are gone.

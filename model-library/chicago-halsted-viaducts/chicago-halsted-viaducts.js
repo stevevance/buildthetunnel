@@ -6,13 +6,13 @@
  * lane and a lane each way, with turn lanes, comes down east of the viaduct and crosses the river at street level. On the decks: street
  * lights, the intersection's signals, CTA's four bus stops and a #8 bus at the northbound one. Pulled out of the film's
  * inline scene (assets/cab-ride.js, "the Halsted St and Chicago Ave viaducts", VIA_DECK) for Chicago Cityscape's
- * Development Map (Steven, 2026-12-10, preferring it to the LiDAR-measured module that was here, commit 77f7a35); the
- * film keeps its own copy.
+ * Development Map (Steven, 2026-12-10, preferring it to the LiDAR-measured module that was here, commit 77f7a35); since
+ * 2026-12-25 the film draws this model too (canvas, framePosts and foot are its options).
  *
  * Redrawn December 24, 2026 after CDOT's aerial photo of that month and its June 2024 plans (WIDTHS): the pale concrete
  * decks, Halsted's flare toward Chicago Ave, the cut-back corners, the lanes and their markings, and the hatched median down
- * the south ramp. Chicago Ave's lanes east of Halsted are the plan's: in the photo that side wasn't finished. The film still
- * draws both streets 16 m wide with one lane each way.
+ * the south ramp. Chicago Ave's lanes east of Halsted are the plan's: in the photo that side wasn't finished. The 2022 LiDAR
+ * agrees with the widths south of Chicago Ave (13-14.3 m east of the street's line, about 10 m west).
  *
  * Coordinates: local metres round CHICAGO_HALSTED_VIADUCTS_CENTRE, x east, y up, z south; the builder places the group at
  * the centre's offset from `origin`. y = 0 is grade at the ramps' feet, 180.5 m NAVD88 (the datum of
@@ -25,7 +25,7 @@
  *     16 m wide at the ends and up to 32 m at the crossing (WIDTHS); ramps 110 m long; Halsted's south ramp on fill (LiDAR); north of Chicago Ave it comes down to the river
  *     (deck 6.4 / 6.0 / 5.0 m at the south bank, mid-span and north bank, LiDAR) and to grade 185 m past it.
  *   - Spans wherever the deck is 4.6 m or more up and over the whole railway; piers about 28 m apart, their columns kept off
- *     the tracks, platforms and stairs; over the railway a skewed line of columns 14 m out each side of the line.
+ *     the tracks, platforms and stairs; over the railway, rows along it (2026-12-25): the middle of the island, and beyond the one freight track.
  *   - The rail corridor and its tracks, the station's platforms and the overhead's frame posts that the piers keep clear of,
  *     from the film's alignment (model-library/chicago-halsted-station/scripts/standalone-probe-viaduct.mjs, .json).
  *   - Halsted's east parapet opens where the Chicago/Halsted station's mezzanine meets it (stationOpening).
@@ -45,7 +45,10 @@ const smooth = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 *
 
 // ---------- from the film ----------
 const VIA_DECK = 8.4, VIA_HALF = 8, VIA_CZ = -3600;
-// Halsted St's real centreline from Erie St to north of the river, [z, x] in the film's frame (OSM, 2026-11-28)
+// Halsted St's real centreline from Erie St to north of the river, [z, x] in the film's frame, from OSM's Halsted ways
+// (2026-11-28): the at-grade street (ways 337517720, 990135815, 621300836), the middle of the two one-way carriageways round
+// the station (464711479/621625478 and the viaduct ways 242897402-621625482), the bascule bridge (24231504) and the street
+// north of it (624683181, 623095622, 242897403). It meets the city's at-grade Halsted at both ends with no jog
 const HAL_LINE = [[-3241.2, -2290.0], [-3297.8, -2290.6], [-3324.4, -2291.3], [-3397.9, -2293.0], [-3443.5, -2293.9], [-3510.5, -2293.4],
   [-3557, -2294.5], [-3602.7, -2295.2], [-3650, -2296.2], [-3722, -2300.3], [-3753.9, -2301.3], [-3804, -2303.1], [-3896.8, -2306.5],
   [-3935, -2307.8], [-4018.4, -2310.5]];
@@ -59,8 +62,11 @@ const VIA_X = (z) => {
 };
 // the X1's line (the film's alignment), [x, z] every 5 m from d = 15250; the station's numbers along it; the film's
 // north portal's end (PORTAL2) and where the line joins the UP North's tracks (JOIN_D)
-const LINE_D0 = 15250, LINE = [[-2156.47,-3348.06],[-2159.45,-3352.07],[-2162.41,-3356.1],[-2165.36,-3360.14],[-2168.29,-3364.19],[-2171.21,-3368.25],[-2174.11,-3372.32],[-2177,-3376.4],[-2179.87,-3380.49],[-2182.72,-3384.6],[-2185.55,-3388.72],[-2188.37,-3392.86],[-2191.16,-3397],[-2193.94,-3401.16],[-2196.7,-3405.33],[-2199.43,-3409.51],[-2202.16,-3413.71],[-2204.86,-3417.91],[-2207.55,-3422.13],[-2210.23,-3426.35],[-2212.89,-3430.58],[-2215.55,-3434.82],[-2218.19,-3439.07],[-2220.82,-3443.32],[-2223.44,-3447.58],[-2226.05,-3451.84],[-2228.66,-3456.11],[-2231.26,-3460.38],[-2233.86,-3464.65],[-2236.45,-3468.92],[-2239.04,-3473.2],[-2241.62,-3477.48],[-2244.21,-3481.76],[-2246.8,-3486.04],[-2249.38,-3490.32],[-2251.97,-3494.6],[-2254.56,-3498.88],[-2257.15,-3503.15],[-2259.75,-3507.42],[-2262.35,-3511.69],[-2264.95,-3515.96],[-2267.57,-3520.22],[-2270.19,-3524.48],[-2272.82,-3528.74],[-2275.46,-3532.98],[-2278.11,-3537.22],[-2280.79,-3541.44],[-2283.48,-3545.65],[-2286.2,-3549.85],[-2288.95,-3554.03],[-2291.72,-3558.18],[-2294.53,-3562.32],[-2297.38,-3566.43],[-2300.26,-3570.52],[-2303.17,-3574.59],[-2306.11,-3578.63],[-2309.09,-3582.65],[-2312.09,-3586.64],[-2315.13,-3590.61],[-2318.2,-3594.56],[-2321.29,-3598.49],[-2324.42,-3602.39],[-2327.59,-3606.26],[-2330.8,-3610.09],[-2334.07,-3613.87],[-2337.39,-3617.61],[-2340.79,-3621.28],[-2344.26,-3624.88],[-2347.81,-3628.4],[-2351.45,-3631.83],[-2355.17,-3635.17],[-2358.97,-3638.41],[-2362.85,-3641.57],[-2366.8,-3644.64],[-2370.8,-3647.63],[-2374.86,-3650.55],[-2378.97,-3653.4],[-2383.12,-3656.19],[-2387.3,-3658.93],[-2391.52,-3661.62],[-2395.76,-3664.26],[-2400.02,-3666.88],[-2404.3,-3669.45],[-2408.6,-3672.01],[-2412.92,-3674.53],[-2417.24,-3677.04],[-2421.58,-3679.53],[-2425.92,-3682],[-2430.28,-3684.45],[-2434.64,-3686.89],[-2439.02,-3689.3],[-2443.4,-3691.71],[-2447.8,-3694.09],[-2452.2,-3696.46],[-2456.61,-3698.8],[-2461.04,-3701.13],[-2465.47,-3703.43],[-2469.92,-3705.72],[-2474.38,-3707.97],[-2478.85,-3710.21],[-2483.34,-3712.42],[-2487.83,-3714.61],[-2492.34,-3716.77],[-2496.85,-3718.92],[-2501.38,-3721.04],[-2505.91,-3723.15],[-2510.45,-3725.24],[-2515,-3727.31],[-2519.56,-3729.36],[-2524.12,-3731.41],[-2528.69,-3733.44],[-2533.26,-3735.46],[-2537.84,-3737.47],[-2542.42,-3739.47],[-2547,-3741.46],[-2551.59,-3743.45],[-2556.18,-3745.43],[-2560.77,-3747.41],[-2565.36,-3749.38],[-2569.96,-3751.35],[-2574.56,-3753.3],[-2579.17,-3755.24],[-2583.78,-3757.16],[-2588.41,-3759.05],[-2593.05,-3760.91],[-2597.71,-3762.72],[-2602.39,-3764.49],[-2607.08,-3766.21],[-2611.8,-3767.87],[-2616.53,-3769.47],[-2621.29,-3771.01]];
-const CH = { d: 15461.5, platFrom: 15347, platTo: 15523.5 }, PORTAL2 = 15023, JOIN_D = 16060;
+const LINE_D0 = 15250, LINE = [[-2156.51,-3348.43],[-2159.56,-3352.39],[-2162.6,-3356.36],[-2165.64,-3360.33],[-2168.67,-3364.3],[-2171.7,-3368.28],[-2174.72,-3372.27],[-2177.73,-3376.26],[-2180.72,-3380.27],[-2183.71,-3384.28],[-2186.68,-3388.3],[-2189.63,-3392.33],[-2192.57,-3396.38],[-2195.49,-3400.44],[-2198.39,-3404.51],[-2201.27,-3408.6],[-2204.13,-3412.7],[-2206.96,-3416.82],[-2209.77,-3420.96],[-2212.56,-3425.11],[-2215.32,-3429.28],[-2218.05,-3433.46],[-2220.76,-3437.67],[-2223.44,-3441.89],[-2226.09,-3446.13],[-2228.71,-3450.38],[-2231.31,-3454.66],[-2233.87,-3458.95],[-2236.41,-3463.26],[-2238.91,-3467.59],[-2241.39,-3471.93],[-2243.85,-3476.28],[-2246.29,-3480.65],[-2248.71,-3485.03],[-2251.12,-3489.41],[-2253.53,-3493.79],[-2255.95,-3498.16],[-2258.39,-3502.53],[-2260.85,-3506.88],[-2263.33,-3511.22],[-2265.81,-3515.56],[-2268.28,-3519.91],[-2270.71,-3524.28],[-2273.08,-3528.68],[-2275.4,-3533.11],[-2277.69,-3537.56],[-2279.97,-3542],[-2282.28,-3546.44],[-2284.65,-3550.84],[-2287.1,-3555.2],[-2289.64,-3559.5],[-2292.28,-3563.75],[-2295,-3567.95],[-2297.8,-3572.09],[-2300.67,-3576.18],[-2303.62,-3580.22],[-2306.63,-3584.21],[-2309.72,-3588.15],[-2312.88,-3592.02],[-2316.11,-3595.84],[-2319.41,-3599.6],[-2322.78,-3603.29],[-2326.22,-3606.92],[-2329.73,-3610.48],[-2333.3,-3613.97],[-2336.94,-3617.4],[-2340.65,-3620.75],[-2344.42,-3624.04],[-2348.25,-3627.26],[-2352.13,-3630.41],[-2356.07,-3633.49],[-2360.06,-3636.5],[-2364.1,-3639.44],[-2368.18,-3642.33],[-2372.31,-3645.15],[-2376.49,-3647.9],[-2380.71,-3650.58],[-2384.98,-3653.18],[-2389.29,-3655.72],[-2393.62,-3658.21],[-2397.97,-3660.67],[-2402.33,-3663.13],[-2406.67,-3665.61],[-2411,-3668.11],[-2415.31,-3670.65],[-2419.61,-3673.2],[-2423.91,-3675.75],[-2428.22,-3678.29],[-2432.54,-3680.8],[-2436.88,-3683.28],[-2441.24,-3685.72],[-2445.63,-3688.12],[-2450.04,-3690.48],[-2454.48,-3692.79],[-2458.93,-3695.06],[-2463.4,-3697.29],[-2467.9,-3699.48],[-2472.41,-3701.65],[-2476.93,-3703.77],[-2481.47,-3705.87],[-2486.02,-3707.94],[-2490.58,-3709.99],[-2495.16,-3712.01],[-2499.74,-3714],[-2504.34,-3715.97],[-2508.94,-3717.92],[-2513.55,-3719.86],[-2518.16,-3721.78],[-2522.78,-3723.71],[-2527.38,-3725.66],[-2531.97,-3727.64],[-2536.54,-3729.67],[-2541.09,-3731.76],[-2545.6,-3733.9],[-2550.1,-3736.08],[-2554.6,-3738.28],[-2559.09,-3740.46],[-2563.61,-3742.6],[-2568.16,-3744.68],[-2572.73,-3746.7],[-2577.33,-3748.67],[-2581.95,-3750.58],[-2586.58,-3752.46],[-2591.23,-3754.31],[-2595.89,-3756.12],[-2600.55,-3757.92],[-2605.23,-3759.7],[-2609.91,-3761.46],[-2614.59,-3763.22],[-2619.27,-3764.97],[-2623.96,-3766.72]];
+// the one freight track, metres right of the line, at the same points (the approved Low Line layout, 2026-12-25: the film's
+// assets/low-line-route.js, as is LINE)
+const FREIGHT = [9.87,9.87,9.86,9.85,9.84,9.84,9.83,9.84,9.87,9.91,9.97,10.04,10.12,10.19,10.23,10.25,10.23,10.19,10.14,10.09,10.04,9.99,9.96,9.94,9.94,9.94,9.95,9.97,9.99,10.01,10.02,10.03,10.02,10.01,9.99,9.97,9.95,9.95,9.97,10,10.04,10.07,10.06,10.03,9.97,9.9,9.85,9.83,9.85,9.89,9.95,10.01,10.05,10.07,10.07,10.05,10.01,9.96,9.91,9.85,9.79,9.73,9.65,9.56,9.44,9.3,9.14,8.94,8.73,8.49,8.24,7.98,7.72,7.47,7.23,7.02,6.86,6.76,6.72,6.72,6.75,6.78,6.81,6.81,6.78,6.75,6.71,6.67,6.65,6.65,6.66,6.68,6.7,6.73,6.75,6.76,6.77,6.76,6.76,6.74,6.72,6.7,6.68,6.67,6.67,6.67,6.69,6.72,6.75,6.78,6.79,6.79,6.76,6.73,6.69,6.66,6.65,6.66,6.68,6.71,6.74,6.76,6.77,6.77,6.76,6.74,6.72,6.69,6.67,6.65,6.65];
+const CH = { d: 15462, platFrom: 15347.5, platTo: 15524 }, PORTAL2 = 15021.5, RAMP_END = 15218, JOIN_D = 16058.5;
 const PLAT_IN = 3.65, PLAT_OUT = 8.6, OFF = 2.15, TRENCH = 5.65;
 // the line at d, `side` metres to its right (the film's at(), in plan)
 const at = (d, side = 0) => {
@@ -68,6 +74,10 @@ const at = (d, side = 0) => {
   const L = Math.hypot(b[0] - a[0], b[1] - a[1]), tx = (b[0] - a[0]) / L, tz = (b[1] - a[1]) / L;
   return { x: a[0] + (b[0] - a[0]) * t - tz * side, z: a[1] + (b[1] - a[1]) * t + tx * side };
 };
+// how far each of our two tracks is from the line (they spread round the station's island, as in the film), and the freight track
+const quint = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * x * (x * (x * 6 - 15) + 10); };
+const ours = (d) => OFF + (d < RAMP_END || d > CH.platTo + 130 ? 0 : 3.3 * quint((d - RAMP_END) / (CH.platFrom - RAMP_END)) * (1 - quint((d - CH.platTo) / 130)));
+const freight = (d) => { const f = Math.min(Math.max((d - LINE_D0) / 5, 0), FREIGHT.length - 1.0001), i = Math.floor(f); return FREIGHT[i] + (FREIGHT[i + 1] - FREIGHT[i]) * (f - i); };
 // the film's rail corridor here (NORTH_A): 15 m each side of the line, narrowing on the right toward the UP's join.
 // has(x, z, m): where a point within m of it lies along and across the line ({ d, lat }), or false
 const NORTH = { has: (x, z, m) => {
@@ -165,6 +175,8 @@ export const CHICAGO_HALSTED_VIADUCTS_BBOX = (() => {             // [W, S, E, N
   const ll = SITE.flat().map(toLL), lo = ll.map((p) => p[0]), la = ll.map((p) => p[1]);
   return [Math.min(...lo), Math.min(...la), Math.max(...lo), Math.max(...la)].map((v) => +v.toFixed(6));
 })();
+// Halsted's east edge, where the Chicago/Halsted station's mezzanine meets it: its x at a z, both in the film's frame
+export const chicagoHalstedEastEdge = (z) => VIA_X(z) + P0.H.edge[1](-3270 - z);
 // The basemap buildings this replaces, as closed rings round origin: the Chicago Ave bridge's house on the North Branch
 // (OSM 1316043705), which the river bridge's deck overlaps by about 12 m² (checked 2026-12-10; on Halsted the nearest,
 // 681-695 N Green, stands 1.9 m off the deck)
@@ -176,8 +188,11 @@ export function chicagoHalstedViaductsBuildingFootprints(origin = CHICAGO_HALSTE
 // ---------- the model ----------
 // stationOpening: Halsted's east parapet left out where the Chicago/Halsted station's mezzanine meets it (as in the film);
 // halstedEastOpening: [latS, latN], another gap there; busStops, bus: CTA's stops and the #8 bus at the northbound one
+// For the film: canvas(w, h) -> [canvas, context], to draw the textures larger; framePosts, its overhead frames' posts as
+// [{ x, z }] in the film's frame (instead of the ones worked out here); foot, how far the walls and columns run on down below y 0
+const plainCanvas = (w, h) => { const cv = typeof document !== "undefined" ? Object.assign(document.createElement("canvas"), { width: w, height: h }) : new OffscreenCanvas(w, h); return [cv, cv.getContext("2d")]; };
 export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VIADUCTS_CENTRE, lights = true, signals = true, busStops = true, bus = true,
-  stationOpening = true, halstedEastOpening = null } = {}) {
+  stationOpening = true, halstedEastOpening = null, canvas = plainCanvas, framePosts = null, foot = 0 } = {}) {
   const { HX, HALF, CZ, H, C } = plan();
   const DECK = VIA_DECK;
   const SLAB = 0.28, DEPTH = 1.4, PAR_W = 0.4, PAR_H = 0.7, CURB = 0.15, RAIL = 0.6, BAND = SLAB + CURB + PAR_H;
@@ -231,7 +246,6 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
   const minus = (ranges, [c0, c1]) => ranges.flatMap(([a, b]) => b <= c0 || a >= c1 ? [[a, b]] : [[a, Math.min(b, c0)], [Math.max(a, c1), b]].filter(([p, q]) => q - p > 0.01));
 
   /* the look (matte: roughness >= 0.5, metalness <= 0.2) */
-  const canvas = (w, h) => { const cv = typeof document !== "undefined" ? Object.assign(document.createElement("canvas"), { width: w, height: h }) : new OffscreenCanvas(w, h); return [cv, cv.getContext("2d")]; };
   const tex = (w, h, draw) => { const [cv, c] = canvas(w, h); draw(c); const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping; return t; };
   const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, side: THREE.DoubleSide, ...o });
   const linerMat = std({ map: tex(256, 256, (c) => {
@@ -327,7 +341,7 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
         for (const s of r) if (!st.cut.some((k) => Math.abs(s - k) < 0.01)) { const h = st.h(s) + CURB; quad(concrete, st.P(s, st.edge[sg](s), h), st.P(s, inn(s), h), st.P(s, inn(s), h + PAR_H), st.P(s, st.edge[sg](s), h + PAR_H)); }
       }
       // below the edge: the ramps' retaining walls, form-lined, down to the ground
-      for (const r of [[st.on, st.lo], [st.bank ? st.bank[1] : st.hi, st.off]]) strip(linerMat, st, r, st.edge[sg], () => 0, st.edge[sg], -SLAB, 2.4, 0, (s) => (st.h(s) - SLAB) / 2.4);
+      for (const r of [[st.on, st.lo], [st.bank ? st.bank[1] : st.hi, st.off]]) strip(linerMat, st, r, st.edge[sg], () => -foot, st.edge[sg], -SLAB, 2.4, -foot / 2.4, (s) => (st.h(s) - SLAB) / 2.4);
     }
   }
 
@@ -411,16 +425,17 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
   }
 
   /* the structure over the railway: girders and cross frames under a slab, abutments with bearings, open piers */
-  const TRACKS = (d) => d < JOIN_D ? [-10.5, -OFF, OFF, 10.5] : [-14.5, -10.5, -OFF, OFF];
-  const posts = [];                                               // the film's overhead frames' posts, every 30 m, TRENCH + 0.25 m out
-  for (let d = PORTAL2 + 12; d < LINE_D0 + 640; d += 30) for (const sg of [-1, 1]) { if (d < LINE_D0) continue; const p = at(d, sg * (TRENCH + 0.25)); if (Math.hypot(p.x - HX, p.z - CZ) < 250) posts.push(p); }
+  const TRACKS = (d) => [-ours(d), ours(d), freight(d)];
+  const posts = framePosts ? framePosts.filter((p) => Math.hypot(p.x - HX, p.z - CZ) < 250) : [], columns = [];   // the film's overhead frames' posts, every 30 m: 2.8 m outside our west track and the freight track
+  if (!framePosts) for (let d = PORTAL2 + 12; d < LINE_D0 + 640; d += 30) for (const lat of [-ours(d) - 2.8, freight(d) + 2.8]) { if (d < LINE_D0) continue; const p = at(d, lat); if (Math.hypot(p.x - HX, p.z - CZ) < 250) posts.push(p); }
   const COL_R = 0.45;
-  const colFree = (x, z) => {
+  const colFree = (x, z, mid = false) => {                      // (mid: one of the row down the middle of the island)
     if (posts.some((p) => Math.hypot(p.x - x, p.z - z) < 1.6)) return false;
     const q = NORTH.has(x, z, 0);
     if (!q) return true;
-    if (TRACKS(q.d).some((t) => Math.abs(q.lat - t) < 3.2)) return false;
-    return !(q.d > CH.platFrom - 3 && q.d < CH.platTo + 3 && Math.abs(q.lat) > PLAT_IN - 0.5 - COL_R && Math.abs(q.lat) < PLAT_OUT + 0.6 + COL_R);
+    if (TRACKS(q.d).some((t) => Math.abs(q.lat - t) < 2.87)) return false;
+    if (q.lat > ours(q.d) && q.lat < freight(q.d)) return false;     // none between our east track and the freight track (Steven, 2026-12-25)
+    return mid || !(q.d > CH.platFrom - 3 && q.d < CH.platTo + 3 && Math.abs(q.lat) < ours(q.d) - 1.7 + 0.6 + COL_R);   // (the island)
   };
   const pierAt = (st, s) => {
     const ok = [], w0 = st.edge[-1](s), w1 = st.edge[1](s);
@@ -435,22 +450,25 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
     const e = near((w0 + w1) / 2);
     return { score: 40 - 6 * Math.abs(e), cols: [e] };
   };
-  const SKEW = 14;
+  // rows of columns along the railway (Steven, 2026-12-25): down the middle of the island, and 9.5 ft from the freight track's middle on
+  // Bally's side; on the other side, Chicago Ave has a row beside our west track, and Halsted the slanted end of its solid ramp
+  const ROWS = [{ west: true, lat: (d) => -ours(d) - 3.2 }, { ramp: true, lat: (d) => -ours(d) - 3.7 }, { mid: true, lat: (d) => ours(d) > 3.25 ? 0 : null }, { lat: (d) => freight(d) + 2.95 }];
   for (const st of [H, C]) {
     st.skew = [];
-    for (const L of [-SKEW, SKEW]) {
+    for (const row of ROWS) {
+      if (st === H ? row.west : row.ramp) continue;
       const cross = (e) => {
         let prev = null;
         for (let s = st.lo; s <= st.hi; s += 0.5) {
-          const [x, z] = st.xz(s, e(s)), r = NORTH.has(x, z, 8), l = r ? r.lat : null;
-          if (l !== null && prev && Math.sign(l - L) !== Math.sign(prev[1] - L)) return prev[0] + (L - prev[1]) / (l - prev[1]) * (s - prev[0]);
+          const [x, z] = st.xz(s, e(s)), r = NORTH.has(x, z, 8), L = r ? row.lat(r.d) : null, l = L === null ? null : r.lat - L;
+          if (l !== null && prev && Math.sign(l) !== Math.sign(prev[1])) return prev[0] - prev[1] / (l - prev[1]) * (s - prev[0]);
           prev = l === null ? null : [s, l];
         }
         return null;
       };
-      const s0 = cross(inset(st, -1, 0.8)), s1 = cross(inset(st, 1, 0.8));   // where it passes under the outer girders
+      const in_ = row.ramp ? 0 : 0.8, s0 = cross(inset(st, -1, in_)), s1 = cross(inset(st, 1, in_));   // where it passes under the outer girders
       if (s0 === null || s1 === null || (st === C && Math.abs((s0 + s1) / 2 - st.cc) < 15)) continue;
-      st.skew.push({ s0, s1, at: (i) => s0 + i / (NG - 1) * (s1 - s0) });   // at girder i
+      st.skew.push({ ...row, s0, s1, at: (i) => s0 + i / (NG - 1) * (s1 - s0) });   // at girder i
     }
   }
   const chain = (st, from, to) => {
@@ -518,23 +536,36 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
     for (const [sa, dir] of [[st.lo, 1], [st.hi, -1], ...(st.bank ? [[st.bank[1], -1]] : [])]) {   // the abutments
       const h = st.h(sa), seat = h - DEPTH - 0.12;
       const wall = (s, y0, y1) => { const a = st.edge[-1](s), b = st.edge[1](s); quad(linerMat, st.P(s, a, y0), st.P(s, b, y0), st.P(s, b, y1), st.P(s, a, y1), [a / 2.4, y0 / 2.4], [b / 2.4, y0 / 2.4], [b / 2.4, y1 / 2.4], [a / 2.4, y1 / 2.4]); };
-      wall(sa, 0, seat); wall(sa - dir * 0.9, seat, h - SLAB);
+      wall(sa, -foot, seat); wall(sa - dir * 0.9, seat, h - SLAB);
       quad(concrete, st.P(sa, st.edge[-1](sa), seat), st.P(sa, st.edge[1](sa), seat), st.P(sa - dir * 0.9, st.edge[1](sa), seat), st.P(sa - dir * 0.9, st.edge[-1](sa), seat));
-      for (const i of GIRDERS) { const e = girder(st, i)(sa); boxS(bearingMat, st, sa - dir * 0.3 - 0.22, sa - dir * 0.3 + 0.22, e - 0.26, e + 0.26, seat, seat + 0.12); }
+      for (const i of GIRDERS) { const e = girder(st, i)(sa); boxS(bearingMat, st, sa - dir * 0.3 - 0.22, sa - dir * 0.3 + 0.22, e - 0.26, e + 0.26, seat - 0.03, seat + 0.14); }
     }
     for (const k of st.skew) {                                     // the skewed piers: a cap as deep as the girders, on round columns
+      if (k.ramp) {                                                // the solid ramp on from its square end to the slanted one: its two sides and its face, up to the deck
+        const top = (s) => st.h(s) - SLAB - 0.01;
+        for (const [sg, s1] of [[-1, k.s0], [1, k.s1]]) if (s1 > st.lo) strip(linerMat, st, [st.lo, s1], st.edge[sg], () => -foot, st.edge[sg], -SLAB, 2.4, -foot / 2.4, (s) => (st.h(s) - SLAB) / 2.4);
+        const a = st.edge[-1](k.s0), b = st.edge[1](k.s1), w = Math.hypot(b - a, k.s1 - k.s0) / 2.4;
+        quad(linerMat, st.P(k.s0, a, -foot), st.P(k.s1, b, -foot), st.P(k.s1, b, top(k.s1)), st.P(k.s0, a, top(k.s0)), [0, -foot / 2.4], [w, -foot / 2.4], [w, top(k.s1) / 2.4], [0, top(k.s0) / 2.4]);
+        continue;
+      }
       const a = st.P(k.s0, girder(st, 0)(k.s0), 0), b = st.P(k.s1, girder(st, NG - 1)(k.s1), 0), len = a.distanceTo(b), n = Math.ceil(len / 7), h = st.h((k.s0 + k.s1) / 2);
       const m = a.clone().lerp(b, 0.5), dx = (b.x - a.x) / len, dz = (b.z - a.z) / len;
-      put(concrete, BOX, facing(m.x, (h - DEPTH - 0.05 + h - SLAB) / 2, m.z, dx, dz, 1.4, DEPTH - SLAB + 0.05, len));
+      put(concrete, BOX, facing(m.x, (h - DEPTH - 0.05 + h - SLAB + 0.06) / 2, m.z, dx, dz, 1.4, DEPTH - SLAB + 0.11, len));   // (its top up in the slab)
       for (let i = 0; i < n; i++) {
-        const c = a.clone().lerp(b, (i + 0.5) / n);
-        if (colFree(c.x, c.z)) put(concrete, COL, facing(c.x, (h - DEPTH - 0.05) / 2, c.z, 1, 0, 1, h - DEPTH - 0.05, 1));
+        const c = a.clone().lerp(b, (i + 0.5) / n), r = NORTH.has(c.x, c.z, 8);
+        if (r && k.lat(r.d) !== null) { const q = at(r.d, k.lat(r.d)); c.x = q.x; c.z = q.z; }   // (on the row itself, which curves; the cap is straight)
+        if (!colFree(c.x, c.z, k.mid)) continue;
+        columns.push({ x: c.x, z: c.z, r: COL_R });
+        put(concrete, COL, facing(c.x, (h - DEPTH - 0.05 - foot) / 2, c.z, 1, 0, 1, h - DEPTH - 0.05 + foot, 1));
       }
     }
     for (const p of st.piers) {
       const h = st.h(p.s);
-      boxS(concrete, st, p.s - 0.7, p.s + 0.7, st.edge[-1](p.s) + 0.35, st.edge[1](p.s) - 0.35, h - DEPTH - 0.05, h - SLAB);
-      for (const e of p.cols) put(concrete, COL, frame(st, p.s, e, (h - DEPTH - 0.05) / 2, 1, h - DEPTH - 0.05, 1));
+      boxS(concrete, st, p.s - 0.7, p.s + 0.7, st.edge[-1](p.s) + 0.35, st.edge[1](p.s) - 0.35, h - DEPTH - 0.05, h - SLAB + 0.06);
+      for (const e of p.cols) {
+        const [x, z] = st.xz(p.s, e); columns.push({ x, z, r: COL_R });
+        put(concrete, COL, frame(st, p.s, e, (h - DEPTH - 0.05 - foot) / 2, 1, h - DEPTH - 0.05 + foot, 1));
+      }
     }
   }
 
@@ -544,7 +575,7 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
     for (const st of [H, C]) for (const sg of [-1, 1]) for (let s = st.on + 6 + (sg > 0 ? 15 : 0); s < st.off - 4; s += 30) {
       if ((s > st.cut[0] - 3 && s < st.cut[1] + 3) || st.gaps[sg].some(([a, b]) => s > a - 2 && s < b + 2)) continue;
       const lat = inset(st, sg, PAR_W + 0.3)(s), y0 = st.h(s) + CURB;
-      put(poleMat, BOX, frame(st, s, lat, y0 + 0.3, 0.36, 0.6, 0.36));
+      put(poleMat, BOX, frame(st, s, lat, y0 + 0.28, 0.36, 0.64, 0.36));
       put(poleMat, POLE, frame(st, s, lat, y0 + (LIGHT + 0.6) / 2, 1, LIGHT - 0.6, 1));
       seg(poleMat, st, s, lat, y0 + LIGHT - 0.35, lat - sg * ARM, y0 + LIGHT + 0.2, 0.09);
       put(headMat, BOX, frame(st, s, lat - sg * (ARM + 0.3), y0 + LIGHT + 0.14, 0.34, 0.14, 0.8));
@@ -568,18 +599,18 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
     for (const [sx, sz, ax, az, lit] of [[1, -1, -1, 0, greenHead], [-1, 1, 1, 0, greenHead], [-1, -1, 0, 1, redHead], [1, 1, 0, -1, redHead]]) {
       const px = H.xz(H.cut[sz < 0 ? 1 : 0], H.k[sx](H.cut[sz < 0 ? 1 : 0]))[0] + sx * 3.4, pz = CZ + C.k[sz](C.cut[sx > 0 ? 1 : 0]) + sz * 3.4, fx = ax ? 0 : -sx, fz = ax ? -sz : 0;
       put(poleMat, POLE, facing(px, base + 3, pz, 1, 0, 1.6, 6, 1.6));
-      put(poleMat, BOX, facing(px, base + 0.25, pz, 1, 0, 0.5, 0.5, 0.5));
+      put(poleMat, BOX, facing(px, base + 0.23, pz, 1, 0, 0.5, 0.54, 0.5));
       const ARM2 = 12.5, ya = base + 5.75;
       put(poleMat, BOX, facing(px + ax * ARM2 / 2, ya, pz + az * ARM2 / 2, ax || 0.0001, az, 0.14, 0.14, ARM2));
       for (const k of [5.6, 8.8, 12]) {
         const hx = px + ax * k, hz = pz + az * k, m = facing(hx, ya - 0.75, hz, fx, fz);
         put(signalMat, BOX, facing(hx, ya - 0.75, hz, fx, fz, 0.36, 1.05, 0.26));
-        face(lit, m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.135)), 0.58, 1.3);
+        face(lit, m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.16)), 0.58, 1.3);
       }
       for (const [dx, dz, mat] of [[-sx, 0, handHead], [0, -sz, walkHead]]) {
         const m = facing(px + dx * 0.25, base + 2.7, pz + dz * 0.25, dx || 0.0001, dz);
         put(signalMat, BOX, m.clone().scale(V(0.42, 0.42, 0.24)));
-        face(mat, m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.125)), 0.36, 0.36);
+        face(mat, m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.15)), 0.36, 0.36);
       }
     }
   }
@@ -683,6 +714,6 @@ export function buildChicagoHalstedViaducts({ THREE, origin = CHICAGO_HALSTED_VI
   let tris = 0; const mats = new Set();
   out.traverse((o) => { if (o.isMesh) { tris += (o.geometry.index ? o.geometry.index.count : o.geometry.attributes.position.count) / 3; mats.add(o.material); } });
   out.userData = { centre: CHICAGO_HALSTED_VIADUCTS_CENTRE, bbox: CHICAGO_HALSTED_VIADUCTS_BBOX, groundNavd88: CHICAGO_HALSTED_VIADUCTS_GROUND_NAVD88,
-    deck: DECK, counts: { triangles: Math.round(tris), materials: mats.size, piers: { halsted: H.piers.length + H.skew.length, chicago: C.piers.length + C.skew.length } } };
+    deck: DECK, columns, counts: { triangles: Math.round(tris), materials: mats.size, piers: { halsted: H.piers.length + H.skew.length, chicago: C.piers.length + C.skew.length } } };
   return out;
 }

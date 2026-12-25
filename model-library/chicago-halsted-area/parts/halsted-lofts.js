@@ -102,8 +102,11 @@ export function buildHalstedLofts({ THREE, P, base = 0 }) {
     top(M.deck, [[-64, -8.8], [-60.6, -8.8], [-60.6, -12.4], [-64, -12.4]], y + 0.1); top(M.deck, [[-46.8, -15.6], [-42.7, -15.7], [-42.8, -19.5], [-46.9, -19.4]], y + 0.1);
     const W = [[-67.6, 3.2], [-61.5, 2.8], [-56, -2.4], [-54.5, -8]], W2 = [[-66, -4.6], [-62, -7], [-54, -7.8]], W3 = [[-65.5, -18.4], [-54.6, -12.8]];
     for (const line of [W, W2, W3]) for (let i = 0; i < line.length - 1; i++) { const F = face(line[i], line[i + 1]); quad(M.walk, F(0, y + 0.08, -0.7), F(F.len, y + 0.08, -0.7), F(F.len, y + 0.08, 0.7), F(0, y + 0.08, 0.7)); }
-    // the wedge at its north-east, a low roof beside the Halsted viaduct
-    const low = [[-42.4, -19.9], [-42.5, -28.8], [-62.7, -19.4]]; low.forEach((p, i) => { const F = face(p, low[(i + 1) % 3]); F.rect(M.red, 0, F.len, -1, 4.6); }); top(M.roofGrey, low, 4.6);
+    // against its north-east corner, a short building of its own, lower than the Halsted viaduct (Steven, 2026-12-25). 2022 LiDAR: roof
+    // 603.8 ft, the patio beside it 591.8 ft (NAVD88), so 12 ft (3.7 m) over the patio, which is 0.5 m over the tracks. Its windows are assumed
+    const low = [[-42.6, -20.05], [-42.6, -28.7], [-62.2, -19.6]], LT = 4.2;
+    const LF = low.map((p, i) => { const F = face(p, low[(i + 1) % 3]); F.rect(M.common, 0, F.len, -1, LT); F.slab(M.lime, 0, F.len, LT, LT + 0.14, 0.06, -0.3); return F; }); top(M.roofGrey, low, LT - 0.02);
+    for (const u of [4, 7.5, 11, 14.5]) LF[1].window(u - 0.9, u + 0.9, 1.5, 3.2, { bars: 1 });
     // the glazed bridge to 825 W Chicago
     const BR = [[-67, -18.6], [-63.9, -19.3], [-67, -25], [-70, -24.2]];
     BR.forEach((p, i) => { const F = face(p, BR[(i + 1) % 4]); F.rect(M.metal, 0, F.len, 24.6, 28.6); F.rect(M.glassLit, 0.2, F.len - 0.2, 25.6, 27.9, 0.04); }); top(M.roofGrey, BR, 28.6); top(M.metal, BR, 24.6);
@@ -158,6 +161,24 @@ export function buildHalstedLofts({ THREE, P, base = 0 }) {
     n.slab(M.lime, 0, n.len, y0, 4.8, 0.14); for (let i = 0; i < 5; i++) { const c = (i + 0.5) * n.len / 5; n.window(c - 1.9, c + 1.9, 1.6, 4.2, { bars: 2, cross: false, o: 0.18 }); }
     rows(s, 0, s.len, 5, false);
     for (const k of [0, 1]) for (const u of [0.25, 0.75]) w.window(w.len * u - 1.3, w.len * u + 1.3, 19.4 + k * 3.8, 21.8 + k * 3.8, { bars: 2 });
+    // the outdoor stair at the north-east corner, by the Chicago Ave viaduct: 2022 LiDAR (EPSG:3435 feet x 1170797-1170816, y
+    // 1905518-1905539), its top 607 ft over a patio at 592 (NAVD88); the railroad's west track passes 6 ft from it. Only its place
+    // and height are measured: the steel frame, two flights and landings are assumed
+    {
+      const X0 = -64.35, X1 = -58.65, Z0 = -58.2, Z1 = -51.95, XM = (X0 + X1) / 2, YM = 2.6, YT = 4.3, za = Z0 + 1.4, zb = Z1 - 1.4;
+      for (const x of [X0 + 0.09, XM, X1 - 0.09]) for (const z of [Z0 + 0.09, Z1 - 0.09]) box(M.rail, x - 0.09, x + 0.09, z - 0.09, z + 0.09, 0, 5.2);
+      const flight = (x0, x1, z0, z1, y0, y1) => {                   // treads from (z0, y0) up to (z1, y1), stringers and handrails each side
+        const n = Math.round((y1 - y0) / 0.18), g = (z1 - z0) / n, r = (y1 - y0) / n;
+        for (let i = 0; i < n; i++) { const a = z0 + g * i, b = a + g; box(M.conc, x0 + 0.08, x1 - 0.08, Math.min(a, b), Math.max(a, b), y0 + r * (i + 1) - 0.06, y0 + r * (i + 1)); }
+        for (const x of [x0 + 0.04, x1 - 0.04]) for (const [lo, hi] of [[-0.22, 0.1], [0.95, 1.02]]) quad(M.rail, at(x, y0 + lo, z0), at(x, y1 + lo, z1), at(x, y1 + hi, z1), at(x, y0 + hi, z0));
+      };
+      flight(XM, X1, zb, za, 0, YM); flight(X0, XM, za, zb, YM, YT);
+      box(M.conc, X0 + 0.02, X1 - 0.02, Z0 + 0.02, za, YM - 0.14, YM); box(M.conc, X0 + 0.02, X1 - 0.02, zb, Z1 - 0.02, YT - 0.14, YT);
+      const guard = (p, q, y) => { const F = face(p, q); for (const [lo, hi] of [[0.98, 1.05], [0.5, 0.54], [0.12, 0.16]]) F.rect(M.rail, 0, F.len, y + lo, y + hi); for (let u = 0; u <= F.len; u += 0.45) F.rect(M.rail, u, u + 0.04, y, y + 1); };
+      guard([X1, za], [X1, Z0], YM); guard([X1, Z0], [X0, Z0], YM); guard([X0, Z0], [X0, za], YM);
+      guard([X0, Z1], [X1, Z1], YT); guard([X1, Z1], [X1, zb], YT); guard([X1, zb], [XM, zb], YT); guard([X0, zb], [X0, Z1], YT);
+      for (const z of [Z0 + 0.09, Z1 - 0.09]) box(M.rail, X0, X1, z - 0.06, z + 0.06, 5.12, 5.24);
+    }
     // the tower: its dark glazed bay, an arched parapet
     const tw = [[E + 0.2, -24.3 - mid + T], [E, -24.3 - mid - T], [E - 6, -24.3 - mid - T + 0.1], [E - 5.8, -24.3 - mid + T + 0.1]], TF = tw.map((p, i) => face(p, tw[(i + 1) % 4]));
     TF.forEach((F) => F.slab(M.red, 0, F.len, 27, 35.4, 0.14)); top(M.roofGrey, tw, 35.4);

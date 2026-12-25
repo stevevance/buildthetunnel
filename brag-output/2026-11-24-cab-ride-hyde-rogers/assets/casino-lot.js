@@ -57,8 +57,8 @@ export const CASINO_LOT_SITES = (sw) => [[[212, 80], ...FENCE, SW_PX].flatMap(([
   [...N_EDGE, [682, 1262]].flatMap(([x, y]) => [sw.x + EAST + (x - NW_PX[0]) * PX, sw.y - NORTH_BY + (y - NW_PX[1]) * PX])];
 
 // clip(x, z) -> [x, z], pulled back to the railway's west edge; lat(x, z): metres east of the line (west of it below 0; null
-// far off); rail(l): the line's course l metres east of it, [[x, z], ...] from south to north. Returns { group, trees: [[x, z], ...] }.
-export function buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground, hash }) {
+// far off); under(x, z, m): whether a point lies within m of a viaduct's deck or ramp, where no tree or car goes; rail(l): the line's course l metres east of it, [[x, z], ...] from south to north. Returns { group, trees: [[x, z], ...] }.
+export function buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground, hash, under = () => false }) {
   const group = new THREE.Group(); group.name = "casino-lot";
   const free = (x, z) => { const l = lat(x, z); return l === null || Math.abs(l) > 20.2; };   // clear of the railway
   let frame = [SW_PX, sw.x, sw.y];                                // which sheet the plan coordinates are of (the south lot's first)
@@ -127,7 +127,7 @@ export function buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground, hash
   const stalls = (a, u, v, L, wide = STALL) => {
     const at = (s, t) => W([a[0] + u[0] * s + v[0] * t, a[1] + u[1] * s + v[1] * t]);
     const n = Math.floor(L / wide + 0.01), ok = [];
-    for (let i = 0; i < n; i++) ok.push([[0.5, 0.5], [0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]].every(([p, q]) => { const [x, z] = at((i + p) * wide, q * DEEP); return free(x, z) && !inBed(x, z); }));
+    for (let i = 0; i < n; i++) ok.push([[0.5, 0.5], [0.1, 0.1], [0.9, 0.1], [0.1, 0.9], [0.9, 0.9]].every(([p, q]) => { const [x, z] = at((i + p) * wide, q * DEEP); return free(x, z) && !under(x, z, 0.3) && !inBed(x, z); }));
     for (let i = 0; i <= n; i++) {
       if (!ok[i] && !ok[i - 1]) continue;
       const s = i * wide, h = 0.33;                               // 4 in wide
@@ -151,7 +151,7 @@ export function buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground, hash
   /* ---- the north lot ---- */
   const southRuns = [[W([212, 80]), W([212, 1092])], [W([212, 1142]), W(SW_PX)], [W(SW_PX), edge[edge.length - 1]]];
   for (let i = 0; i < edge.length - 1; i++) southRuns.push([edge[i], edge[i + 1]]);
-  const T2 = [], trees = [], keep = () => { trees.push(...T2.map(W).filter(([x, z]) => free(x, z))); T2.length = 0; };   // (T2: this sheet's)
+  const T2 = [], trees = [], keep = () => { trees.push(...T2.map(W).filter(([x, z]) => free(x, z) && !under(x, z, 3.5))); T2.length = 0; };   // (T2: this sheet's)
   // the trees: down Halsted, both sides of the driveway, along Erie, and two to an island
   for (let y = 130; y < 1010; y += 50) T2.push([219, y]);
   for (let x = 268; x < 440; x += 50) T2.push([x, 1077]);
@@ -247,7 +247,14 @@ export function buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground, hash
   });
 
   // the fence: posts and three rails, round each lot, but for the ways in
-  const runs = [...southRuns, ...northRuns];
+  // (nor, round the south lot, inside Halsted's solid ramp: its wall closes the lot there; the north lot's fence runs on under the open deck)
+  const runs = [...southRuns.flatMap((r) => {
+    const [[ax, az], [bx, bz]] = r, n = Math.ceil(Math.hypot(bx - ax, bz - az) / 2.4), at = (i) => [ax + (bx - ax) * i / n, az + (bz - az) * i / n], hid = Array.from({ length: n }, (_, i) => under(...at(i), 0.2) || under(...at(i + 1), 0.2));
+    if (!hid.some(Boolean)) return [r];
+    const out = []; let from = null;
+    for (let i = 0; i <= n; i++) if (i < n && !hid[i]) from ??= i; else if (from !== null) { out.push([at(from), at(i)]); from = null; }
+    return out;
+  }), ...northRuns];
   const posts = [], rails = [];
   for (const [[ax, az], [bx, bz]] of runs) {
     const L = Math.hypot(bx - ax, bz - az), n = Math.max(1, Math.round(L / 2.4)); if (L < 0.2) continue;

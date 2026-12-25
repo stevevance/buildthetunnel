@@ -789,7 +789,7 @@ embankment is widened east to take CN's track (`introEmb.beside`), with trees al
   Grand Ave (asphalt panels); north of Grand Ave it lies on our own line (OSM's track and `RR_STRIP` agree to 1 m), over
   the bore, and 40 m north of Grand Ave it splits, the two legs easing out onto the existing tracks 10.5 m either side
   of the trench exactly where `surfaceTracks` starts them (`PORTAL2 - 40`). The film's line there is copied into the
-  module (`FILM_LINE`, d = 13860-14040): **if the line moves near the north portal, re-sample it** or the join will
+  module (`FILM_LINE`, d = 13860-14040): (changed 2026-12-25: one track on its own route, no split; see "The Low Line redrawn") **if the line moves near the north portal, re-sample it** or the join will
   step. Not drawn: Metra's Ogilvie embankment, whose Geneva and Harvard Subdivision bridges pass 7.9 m over the track
   north of Kinzie (the film has no embankment there, so the track runs in the open); the disused branch south-east to the
   Kinzie St bridge; crossbucks. The Ohio St feeder ramp over the junction is `assets/ohio-feeder.js`.
@@ -2074,5 +2074,45 @@ Steven: "work on all of thoes except for platform heights and ensure the latest 
 From `tools/scene-lint.mjs --only tracks`: 32 places blocked before, 11 after. The south portal's pump house moved west, clear of the
 Metra Electric's track; past the portal that track bends up to 9 m nearer the line (in the tunnel by then), clear of three buildings;
 the wires' posts stand farther out where a track swings wide; bridge girders don't stand up beside a track closer than 2.6 m.
-Left: five by the Ohio St feeder and Chicago/Halsted (d 15029-15548), to be settled by the Low Line redraw, and six at platform
+Left: five by the Ohio St feeder and Chicago/Halsted (d 15029-15548), settled by the Low Line redraw (below), and six at platform
 edges on curves and the Deering Bridge's braces.
+
+## The Low Line redrawn (2026-12-25, not in any render yet)
+
+Steven approved a layout that fits the railroad's own land, from Grand Ave to the UP North. The points, and where they came from, are in
+`assets/low-line-route.js`; `buildPlan` puts them in place of the old line, and `LOW` in `cab-ride.js` holds the freight track, the ballast's edges and the wires' posts.
+
+- **Tracks:** our two, with Chicago/Halsted's island platform still under the viaduct, and one freight track on the right from Kinzie St to the
+  UP North. The freight track on the left is gone. Our line moves up to 2.4 m at the portal, 3 m along the platform and 6.6 m beside Prairie Material.
+- **Land:** open land of 770 Halsted LP and the edge of Bally's parking. No building is touched: 6.1 ft from a train to the stair tower at 825 W Chicago,
+  6.8 ft to the end of Halsted's solid ramp, 22.3 ft to the short building by 734 N Halsted. Past Chicago Ave a train also overhangs slivers of
+  17-05-424-001 and 17-05-422-012 (checked on the layout before the last few-foot shift, not after).
+- **Viaduct:** columns in rows down the middle of the platform and beyond the freight track, none between it and our east track. South of the tracks Halsted is a
+  solid ramp with a slanted end, from the 2022 LiDAR, which predates the viaduct's rebuild.
+- **Timing:** the line is 1.0 m shorter, so every stop from Division/Elston on is at a d 1.0 m less. `STOPS_AT` keeps the stops' film times (within 1 ms); the film is still 372 s.
+- **Checks** (`tools/scene-lint.mjs`): tracks blocked 11 to 6 (the five here are gone), too close 133 to 42, everything 439 to 331, no new kind of problem.
+- **Assumed:** the draft isn't engineered (about 210 m at the tightest for our tracks, 180 m for the freight track near Kinzie St). The freight track starts about 75 m
+  north of Kinzie St, because nearer the street the parcel lies inside the embankment model's fill. Past Sangamon St it follows today's spur, then joins our east track by a turnout.
+- **Not redone:** the web page's data and 360 views (`cabride/`), and the gallery's GLBs of the station, viaducts, north portal and Low Line.
+
+## The Halsted St and Chicago Ave viaducts at their real width (2026-12-25, not in any render yet)
+
+Steven: "chicago/halsted is actually wider than drawn". The film's own 16 m decks are gone from `cab-ride.js`; it now draws
+`model-library/chicago-halsted-viaducts/`, whose widths come from CDOT's December 2026 aerial photo (good to about 1 m).
+
+- **Width:** Halsted is about 24 m wide south of Chicago Ave and 32 m just north of it, Chicago Ave 23 to 29 m, with cut-back corners; both taper to 16 m at their far ends. South of Chicago Ave the 2022 LiDAR agrees.
+- **New with it:** pale concrete decks, two lanes each way on Halsted, turn lanes and arrows, pale bike lanes with white lines (they were green), and the hatched median on the south ramp.
+- **Tracks, freight track, platform and the ramp's slanted end:** not moved. The rows of columns are where they were, but the one past the freight track is 5 cm farther out.
+- **Station:** the mezzanine, house, stair and elevator follow the wider east edge (`chicagoHalstedEastEdge`), about 6 m east; the platform's canopy is shorter to match.
+- **Buildings:** the deck overlaps none that the film draws, and none was cut. Nearest: about 0.3 m to 825 W Chicago and to 681-695 N Green, 2.3 m to the Tribune building.
+- **Bally's lots** (`casino-lot.js`): no trees within 3.5 m of a deck or ramp, no parked cars under one, and the south lot's fence stops where Halsted's ramp stands.
+- **Checks:** stop times and the 372 s are unchanged. `scene-lint`: 331 findings to 324; tracks blocked 6 to 3 (from the track fixes in the next section, not this one), too close 42 to 43.
+- **Not redone:** the web page's data and 360 views, and the gallery's GLBs.
+
+## The last track conflicts, and rendering only what changed (2026-12-25)
+
+- **Leaning track:** `tools/scene-lint.mjs` now leans the train's outline with the track's cant (`lintPaths` gives it as each point's fourth number). Four of the six conflicts left were false alarms from checking it upright.
+- **Webster / Deering Bridge:** the portal brace stood across both tracks at 3.65 m; it is now at 6.65 m, on the sloped end posts.
+- **Howard/Clark:** the film's track runs 0.06-0.14 m east of the model's line, so the east platform's edge was inside the train's outline. In the film the station is moved 0.1 m east and its platform edges stand 4 cm further back.
+- **Tunnel end walls:** their holes are 2 cm wider, which leaves one finding at Taylor/Clinton: a corner of the freight-car outline grazes the wall over 1 cm. Our train is narrower there.
+- **`tools/direct-render.mjs --patch old.mp4 --start A --end B`** renders only those seconds again and puts them in a copy of the old video (from the South Chicago film). A part that fails is tried up to three times.

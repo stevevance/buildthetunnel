@@ -149,9 +149,10 @@ export function buildRiverBridge({ THREE, scene, at, d0, d1, trackLats, ground =
     const s = i % 2 ? -TRUSS : TRUSS;
     add(beam(at(dAt(i), s, TOP_Y).p, at(dAt(i + 1), -s, TOP_Y).p, 0.35, 0.35, bracing));
   }
-  // Portal bracing at the toe end, across the sloped end posts at mid-height.
-  const toeMidY = (BOT_Y + TOP_Y) / 2;
-  add(beam(at(dAt(n), -TRUSS, toeMidY).p, at(dAt(n), TRUSS, toeMidY).p, 0.5, 0.5, bracing));
+  // Portal bracing at the toe end, from one sloped end post to the other, near their tops: over the trains (4.72 m) and the
+  // wire (5.7 m). It was at mid-height until 2026-12-25, across the trains' way and clear of the posts (tools/scene-lint.mjs).
+  const PORTAL_Y = 6.65, portalD = dAt(n - (PORTAL_Y - BOT_Y) / (TOP_Y - BOT_Y));
+  add(beam(at(portalD, -TRUSS, PORTAL_Y).p, at(portalD, TRUSS, PORTAL_Y).p, 0.5, 0.5, bracing));
 
   // Operator's house beyond the west counterweight, on the bank at ground level.
   const house = at(d0 - 18, -19, 1.75 - ground);

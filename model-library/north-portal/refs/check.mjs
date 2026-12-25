@@ -6,7 +6,7 @@ const t0 = performance.now();
 const g = buildNorthPortal({ THREE, textures: false });
 const ms = performance.now() - t0;
 const box = new THREE.Box3().setFromObject(g);
-const P = [-2014.725, -3170.688];                    // the portal's centre, film origin (portal-geometry.json, d = 15022.5)
+const P = [-2016.011, -3168.504];                    // the portal's centre, film origin (portal-geometry.json, d = 15021.5)
 let top = -1e9; const v = new THREE.Vector3(), m = new THREE.Matrix4();
 g.traverse((o) => {
   if (!o.geometry) return;

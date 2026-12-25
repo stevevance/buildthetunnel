@@ -7,36 +7,30 @@
 // film (brag-output/2026-11-24-cab-ride-hyde-rogers), as a shareable module like salt-shed.js.
 //
 // What it draws (the stretch the film didn't have: from the portal junction south to Kinzie St):
-//   - One track, standard gauge, on a low ballast bed at grade, from the end of track 23 m north of Kinzie St's center line
-//     (by Blommer's, where Jefferson St stops) north along OSM's spur to Grand Ave, over Grand Ave on a level crossing
-//     (asphalt panels between and beside the rails, the road's own surface either side), and on north-west, over the
-//     CrossTowner's bore (which is deep there), to the junction south of the feeder ramp.
-//   - The junction: the track splits 40 m north of Grand Ave and its two legs ease out (smoothsteps in the film's own frame,
-//     about 100-130 m radius at their tightest) onto the two existing tracks the film already draws either side of the
-//     CrossTowner's trench (cab-ride.js, surfaceTracks from PORTAL2 - 40, 10.5 m either side of the line), meeting them
-//     exactly where they start, on the same line and heading, with the same rails and ties, so the join is seamless.
+//   - One track, standard gauge, on a low ballast bed at grade, from a bumping post about 75 m north of Kinzie St's center line
+//     (just clear of the fill of the UP's embankment, model-library/ogilvie-embankment) north-west inside the railroad's own parcel,
+//     over Grand Ave on a level crossing (asphalt panels between and beside the rails, the road's own surface either side), over
+//     the CrossTowner's bore (which is deep there), and to the right (east) of its north portal, where the film's own
+//     freight track carries on, to the UP North (cab-ride.js, LOW). One freight track, not one each side of the CrossTowner:
+//     Steven, 2026-12-25.
 //   - A bumping post at the Kinzie end.
 //   No overhead, no signals and no crossing gates: the line has never been electrified (OSM: electrified=no) and is out of
 //   use (railway=disused), so none are drawn. No bridges of its own: the LiDAR shows it level with the streets throughout.
 //
 // Where the numbers come from:
-//   - Which railroad and where: OpenStreetMap (November 2026, through the Chicago Cityscape CLI): way 56629618 (railway=disused,
-//     service=spur, usage industrial, operator Union Pacific Railroad), Kinzie St to Grand Ave; ways 1018700022 and 1567709421
-//     (disused) and 59196062 (abandoned) on from Grand Ave to the feeder ramp, which the film's own line (RR_STRIP in
-//     cab-ride.js) already follows to within 1 m, so north of Grand Ave the track is laid on the film's line itself
-//     (FILM_LINE, sampled from cab-ride.js's webData, d = 13860-14040 m, November 2026); the legs either side of the trench
-//     after OSM's 1567709422/1567709425 (west) and 1567709424/1567709427/1567709431 (east), which fan out to 10-15 m. One
-//     track: OSM has one through this stretch (the old yard tracks were east of it, on the Tribune site).
+//   - Where the track goes: the approved Low Line layout of 2026-12-25 (cab-ride.js's assets/low-line-route.js): inside Cook County's
+//     2025 railroad parcel 17-09-112-019 from Kinzie St to Grand Ave, after OSM way 56630662 (disused); before then this model
+//     followed way 56629618, along Jefferson St, and split into two legs, one each side of the portal.
+//   - Which railroad: OpenStreetMap (November 2026): railway=disused, service=spur, operator Union Pacific Railroad.
 //   - Heights: Cook County's 2022 LiDAR (ISGS IL_Cook_DTM_2022 and IL_Cook_DSM_2022), a profile every 4 m along the track
 //     from Kinzie St to the feeder ramp: bare earth 179.1-179.9 m NAVD88 the whole 470 m, no embankment and no street
 //     passing under it; Grand Ave's crossing reads 0.2 m above the track either side (the crossing's hump). The surface model
 //     reads 187.6 m (7.9 m over the track) for 40 m where Metra's Geneva and Harvard Subdivision bridges (OSM bridge=yes,
 //     layer 1) pass over it north of Kinzie St, and 188.0-188.7 m under the Ohio St feeder ramp: neither is the Low Line's
 //     (the film doesn't draw the Metra embankment here; the feeder ramp is model-library/ohio-feeder/ohio-feeder.js).
-//   Assumed: the track's exact line between OSM's nodes (a smooth curve through them); the junction's split point and the
-//   legs' curves (OSM's tracks there are disused and broken up); the ballast's width and color; the crossing's panels; the
-//   bumping post's design and that the track ends 23 m short of Kinzie's center line (OSM's spur stops at the sidewalk).
-//   Left out: the branch south-east from Grand Ave to the Kinzie St railroad bridge (OSM 56630662, disused), the old yard
+//   Assumed: the track's exact line and curves (a draft, about 190 m radius at the tightest, near Kinzie St); the ballast's width and
+//   color; the crossing's panels; the bumping post's design and place. (The LiDAR profile is along the old route, a few metres east.)
+//   Left out: the last 75 m to Kinzie St and the bridge over the river there (disused), the old yard
 //   tracks on the Bally's site, crossbuck signs at Grand Ave.
 //   Reference notes: model-library/low-line/low-line.md.
 //
@@ -50,21 +44,21 @@
 export const LOW_LINE_CENTRE = [-87.643008, 41.891115];          // where OSM's spur meets the film's line, just north of Grand Ave
 const FILM_ORIGIN = [-87.620063, 41.863968];
 
-// The CrossTowner's line as cab-ride.js draws it, every 10 m from d = 13860 to 14040 (PORTAL2 = 14071; its existing tracks
-// either side of the trench start at PORTAL2 - 40 = 14031)
-const FILM_D0 = 13860, FILM_STEP = 10;
-const FILM_LINE = [[-87.642898, 41.890967], [-87.64296, 41.891044], [-87.643023, 41.891121], [-87.643087, 41.891198],
-  [-87.643151, 41.891274], [-87.643217, 41.891349], [-87.643284, 41.891424], [-87.643351, 41.891499], [-87.643419, 41.891573],
-  [-87.643487, 41.891647], [-87.643556, 41.891721], [-87.643626, 41.891795], [-87.643696, 41.891868], [-87.643767, 41.891941],
-  [-87.643839, 41.892013], [-87.643912, 41.892085], [-87.643985, 41.892157], [-87.644059, 41.892228], [-87.644133, 41.892298]];
-// OSM way 56629618, south to north, from the end of track (23 m north of Kinzie's center line) to where it meets the film's
-// line (d = 13860)
-const SPUR = [[-87.642941, 41.88928], [-87.642947, 41.889663], [-87.642949, 41.88976], [-87.642963, 41.890122],
-  [-87.642958, 41.890192], [-87.642954, 41.890228], [-87.642934, 41.890319], [-87.642839, 41.890633], [-87.642824, 41.890718],
-  [-87.642824, 41.890781], [-87.642836, 41.890845], [-87.642865, 41.890918]];
-const SPLIT = 13935;                       // the turnout, 40 m north of Grand Ave's center line
-const LEGS = [[-10.5, 14015], [10.5, 14031]];   // each leg's offset from the film's line, and where it gets there
-const JOIN = 14031;                        // where the film's own existing tracks begin
+// The track's middle, south to north, every 5 m; its last point is where the film's own track starts (40 m before the portal).
+// From cab-ride.js's assets/low-line-route.js, LOW_LINE_FREIGHT
+const TRACK = [
+  [-87.6418187,41.8897375], [-87.6418534,41.8897745], [-87.6418884,41.8898111], [-87.641924,41.8898476], [-87.6419597,41.8898839], [-87.6419953,41.8899202],
+  [-87.6420302,41.8899569], [-87.6420642,41.8899941], [-87.6420972,41.8900318], [-87.6421295,41.8900699], [-87.6421612,41.8901083], [-87.6421924,41.8901468],
+  [-87.6422235,41.8901854], [-87.6422545,41.8902241], [-87.6422854,41.8902627], [-87.6423163,41.8903014], [-87.6423473,41.89034], [-87.6423784,41.8903786],
+  [-87.6424096,41.8904172], [-87.6424409,41.8904557], [-87.6424722,41.8904942], [-87.6425037,41.8905327], [-87.6425353,41.8905711], [-87.642567,41.8906094],
+  [-87.6425988,41.8906478], [-87.6426307,41.890686], [-87.6426627,41.8907243], [-87.6426947,41.8907625], [-87.6427269,41.8908006], [-87.642759,41.8908388],
+  [-87.6427913,41.8908768], [-87.6428236,41.8909149], [-87.642856,41.8909529], [-87.6428884,41.8909909], [-87.6429209,41.8910288], [-87.6429535,41.8910667],
+  [-87.6429861,41.8911046], [-87.6430188,41.8911425], [-87.6430515,41.8911803], [-87.6430843,41.8912181], [-87.6431172,41.8912559], [-87.6431502,41.8912937],
+  [-87.6431832,41.8913314], [-87.6432163,41.8913691], [-87.6432494,41.8914068], [-87.6432826,41.8914445], [-87.6433158,41.8914821], [-87.6433491,41.8915197],
+  [-87.6433824,41.8915573], [-87.6434158,41.8915949], [-87.6434492,41.8916324], [-87.6434826,41.8916699], [-87.643516,41.8917074], [-87.6435494,41.8917449],
+  [-87.6435828,41.8917823], [-87.6436162,41.8918198], [-87.6436497,41.8918573], [-87.6436831,41.8918947], [-87.6437165,41.8919322], [-87.6437498,41.8919698],
+  [-87.6437832,41.8920073], [-87.6438166,41.8920449], [-87.64385,41.8920825], [-87.6438833,41.8921201], [-87.6439167,41.8921578], [-87.6439501,41.8921954],
+  [-87.6439836,41.892233], [-87.6440059,41.8922582]];
 const GRAND = { lat: 41.89124, half: 7.5 };   // Grand Ave's center line where it crosses, and its half-width to the curbs (OSM)
 const HALF_GAUGE = 0.7175, TIE_EVERY = 0.65, RAIL_Y = 0.1, TIE_Y = -0.04;
 
@@ -72,25 +66,9 @@ function local(origin) {
   const KX = 111320 * Math.cos(origin[1] * Math.PI / 180), KY = 111070;
   return (lon, lat) => [(lon - origin[0]) * KX, (origin[1] - lat) * KY];
 }
-const smooth = (u) => { u = Math.max(0, Math.min(1, u)); return u * u * (3 - 2 * u); };
 
-// The tracks' center lines as [x, z] points: the main track (Kinzie end to the turnout), then the two legs
-function centerLines(origin) {
-  const P = local(origin), L = FILM_LINE.map(([lo, la]) => P(lo, la));
-  const filmAt = (d, lat) => {                                    // `lat` metres right of the film's line, d metres along it
-    const f = (d - FILM_D0) / FILM_STEP, k = Math.max(0, Math.min(L.length - 2, Math.floor(f))), u = f - k;
-    const [ax, az] = L[k], [bx, bz] = L[k + 1], dx = bx - ax, dz = bz - az, n = Math.hypot(dx, dz);
-    return [ax + dx * u - lat * dz / n, az + dz * u + lat * dx / n];
-  };
-  const main = SPUR.map(([lo, la]) => P(lo, la));
-  for (let d = FILM_D0 + 10; d <= SPLIT + 1e-6; d += 5) main.push(filmAt(d, 0));
-  const legs = LEGS.map(([lat, to]) => {
-    const pts = [];
-    for (let d = SPLIT; d <= JOIN + 1e-6; d += 3) pts.push(filmAt(d, lat * smooth((d - SPLIT) / (to - SPLIT))));
-    return pts;
-  });
-  return [main, ...legs];
-}
+// The tracks' center lines as [x, z] points (one)
+function centerLines(origin) { const P = local(origin); return [TRACK.map(([lo, la]) => P(lo, la))]; }
 
 // The ground the railroad takes, as closed rings of local meters [x0, z0, x1, z1, ..., x0, z0], 3.5 m either side of each
 // track, for clearing OpenStreetMap's buildings (by their centers) and keeping trees off.
@@ -147,23 +125,22 @@ export function buildLowLine({ THREE, origin = FILM_ORIGIN }) {
   };
 
   const tieAt = [];
-  lines.forEach((ln, k) => {
+  lines.forEach((ln) => {
     const fr = frames(ln, 1);
-    // the bed: low ballast, its shoulders down to the ground (the legs a hair lower, where they overlap the main track)
-    const y0 = -0.004 * k;
+    // the bed: low ballast, its shoulders down to the ground
+    const y0 = 0;
     ribbon(fr, [[-2.5, y0 - 0.06], [-1.65, y0], [1.65, y0], [2.5, y0 - 0.06]], ballastMat);
     for (const s of [-HALF_GAUGE, HALF_GAUGE]) {
       const pts = fr.map(([p, , nr]) => new THREE.Vector3(p.x + nr.x * s, RAIL_Y, p.z + nr.z * s));
       group.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.055, 6, false), railMat));
     }
-    // ties, but none on the level crossing; on the west leg, none for its first 14 m, where it is within 1.6 m of the east
-    // leg and that one's ties carry it (as a turnout's long ties would)
-    frames(ln, TIE_EVERY).forEach(([p, t], i) => {
-      if (inGrand(p.z) || (k === 1 && i * TIE_EVERY < 14)) return;
+    // ties, but none on the level crossing
+    frames(ln, TIE_EVERY).forEach(([p, t]) => {
+      if (inGrand(p.z)) return;
       tieAt.push([p, t]);
     });
     // the level crossing over Grand Ave: asphalt panels between and beside the rails, flush with the railheads
-    if (k === 0) {
+    {
       const cr = fr.filter(([p]) => inGrand(p.z, 0.5));
       if (cr.length > 1) for (const [a, b] of [[-1.7, -HALF_GAUGE - 0.09], [-HALF_GAUGE + 0.09, HALF_GAUGE - 0.09], [HALF_GAUGE + 0.09, 1.7]])
         ribbon(cr, [[a, 0.14], [b, 0.14]], panelMat);

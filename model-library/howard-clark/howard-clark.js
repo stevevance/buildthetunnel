@@ -63,7 +63,7 @@ export const HOWARD_CLARK_CENTRE = [-87.6768795, 42.019417];   // the line's mid
 const FILM_ORIGIN = [-87.620063, 41.863968];
 const BEAR = 9.7 * Math.PI / 180;                                  // the line runs 9.7 degrees west of north
 const A = [-Math.sin(BEAR), -Math.cos(BEAR)], E = [Math.cos(BEAR), -Math.sin(BEAR)];   // along it (north) and across (east), as [x, z]
-const RAIL = 5.15, BED = 4.95, PU = 1.10, TR = 2.0, PIN = 3.65, POUT = 8.6, PAR = 1.15;
+const RAIL = 5.15, BED = 4.95, PU = 1.10, TR = 2.0, PIN0 = 3.65, POUT = 8.6, PAR = 1.15;
 const PS0 = -117, PS1 = -11;                                       // the platforms, metres along the line from Howard's centreline (+ north)
 const CAN0 = -82, CAN1 = -15, POSTS = 8.375;                       // the canopies
 const LAND = [-33, -31], STAIR_T = [11.8, 13.8];                   // the stair's top landing (along) and the stair (across)
@@ -92,7 +92,9 @@ export function buildHowardClark({ THREE, origin = FILM_ORIGIN, film = false, ra
   const [cx, cz] = local(origin)(...HOWARD_CLARK_CENTRE);
   const root = new THREE.Group();
   root.name = "howard-clark";
-  root.position.set(cx, 0, cz);
+  const OFF = film ? 0.1 : 0;                                        // (the film's track runs 0.06-0.14 m east of the line drawn here: keep the platforms clear of the train)
+  root.position.set(cx + OFF * E[0], 0, cz + OFF * E[1]);
+  const PIN = film ? 3.69 : PIN0;                                    // the platforms' edges (4 cm back in the film, where the track bends a little beside them)
   const RY = film ? railY : RAIL, P = RY + PU, G = film ? 0 : -1.5;   // the rail, the platforms, where walls start below ground
   const gy = (sg) => (film ? 0 : sg < 0 ? -0.1 : 0.15);               // the ground at each entrance (the DTM: -0.2 to 0.2)
 

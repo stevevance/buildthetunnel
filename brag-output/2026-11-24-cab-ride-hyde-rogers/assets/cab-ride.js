@@ -68,6 +68,7 @@ import { buildChicagoBlueEntrance, chicagoBlueEntranceSite, buildBlueLineKiosks,
 import { buildHowardClark, howardClarkSite, HOWARD_CLARK_CENTRE } from "../model-library/howard-clark/howard-clark.js";
 import { buildStation63rd, station63rdSite } from "../model-library/station-63rd/station-63rd.js";
 import { buildWoodlawnCentral, woodlawnCentralSite, WOODLAWN_CENTRAL_CENTRE } from "../model-library/woodlawn-central/woodlawn-central.js";
+import { LOW_LINE_FREIGHT, LOW_LINE_ROUTE } from "./low-line-route.js";
 import { buildLowLine, lowLineSite } from "../model-library/low-line/low-line.js";
 import { buildOhioFeeder, ohioFeederMilwaukeeSite, ohioFeederSite } from "../model-library/ohio-feeder/ohio-feeder.js";
 import { buildNorthPortal, northPortalSite } from "../model-library/north-portal/north-portal.js";
@@ -91,6 +92,7 @@ import { buildMccormickSquare, mccormickSquareSite } from "../model-library/mcco
 import { buildOgilvie500WestMadison, ogilvie500WestMadisonSite } from "../model-library/ogilvie-500-west-madison/ogilvie-500-west-madison.js";
 import { buildOgilvieEmbankment, ogilvieEmbankmentSite } from "../model-library/ogilvie-embankment/ogilvie-embankment.js";
 import { buildHowardClarkArea, howardClarkAreaSite } from "../model-library/howard-clark-area/howard-clark-area.js";
+import { buildChicagoHalstedViaducts, chicagoHalstedViaductsSite, chicagoHalstedEastEdge } from "../model-library/chicago-halsted-viaducts/chicago-halsted-viaducts.js";
 import { buildChicagoHalstedArea, chicagoHalstedAreaSite } from "../model-library/chicago-halsted-area/chicago-halsted-area.js";
 import { buildCortlandStreetBridge, cortlandStreetBridgeSite } from "../model-library/cortland-street-bridge/cortland-street-bridge.js";
 import { buildClybournStationHouse, clybournStationHouseSite } from "../model-library/clybourn-station-house/clybourn-station-house.js";
@@ -286,6 +288,9 @@ const RR_STRIP = [[-1000, 0], [-566, -15.5], [-466, -17], [-366, -21], [-266, -2
   [-100, -19.7], [-50, -14.75], [0, -9.8], [50, -6], [100, -6.5], [130, -7.1], [160, -9.5], [190, -12.4], [220, -14.3],
   [250, -14.7], [280, -13.9], [310, -12.5], [340, -10.6], [370, -8.0], [400, -4.9], [430, -1.1], [480, 0]];
 
+// (Since 2026-12-25 the line from Grand Ave to where it joins the UP North is LOW_LINE_ROUTE instead, assets/low-line-route.js:
+// RR_STRIP still shapes the bore south of there, and its ends.)
+
 // The alignment in plan: straight legs joined by circular arcs, as 2D points
 // (x east, z south) every ~2.5 m. Also used by tools/export-route.mjs, so the
 // minimap is drawn along exactly the line the train follows.
@@ -414,6 +419,18 @@ export function buildPlan(THREE, city, curves = CURVES) {
   {
     const sm = smoothed(plan, (i, n, W) => Math.min(1, i / 40, (n - 1 - i) / 40));
     for (let i = 0; i < plan.length; i++) plan[i].copy(sm[i]);
+  }
+  // The Low Line: the approved route (assets/low-line-route.js) in place of the plan between its two ends, which lie on it
+  {
+    const Q = LOW_LINE_ROUTE.map(([lon, lat]) => local([lon, lat])), end = plan[routeEnd].clone();
+    const near = (q, L) => { let k = 0, b = Infinity; L.forEach((p, i) => { const e = p.distanceTo(q); if (e < b) { b = e; k = i; } }); return k; };
+    const a = near(Q[0], plan), b = near(Q[Q.length - 1], plan), dirA = plan[a + 2].clone().sub(plan[a - 2]), dirB = plan[b + 2].clone().sub(plan[b - 2]);
+    let i0 = a, i1 = b;                                           // the last point before it and the first after it, not on top of its ends
+    while (plan[i0].clone().sub(Q[0]).dot(dirA) > -1.5 * dirA.length()  / 2) i0--;
+    while (plan[i1].clone().sub(Q[Q.length - 1]).dot(dirB) < 1.5 * dirB.length() / 2) i1++;
+    const c = new THREE.CatmullRomCurve3(Q.map((q) => new THREE.Vector3(q.x, 0, q.y)), false, "centripetal"), n = Math.round(c.getLength() / 2.5);
+    plan.splice(i0 + 1, i1 - i0 - 1, ...Array.from({ length: n + 1 }, (_, i) => { const q = c.getPointAt(i / n); return V2(q.x, q.z); }));
+    routeEnd = near(end, plan);
   }
   return { plan, planStart, joinIndex, dir1, dirN, routeEnd, join, meStart };
 }
@@ -804,7 +821,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const railAt = (k, d) => (k ? OFF + spread(d) : d < D_JOIN ? meSide(1, d) : -OFF - spread(d));
   // the wires' frames (every 30 m): how far out their posts stand (between our tracks and the freight tracks where ours spread),
   // and one moved off Chicago/Halsted's elevator
-  const framePost = (d) => TRENCH + 0.25 + spread(d) / CH_SPREAD * 2.07, frameD = (d) => (Math.abs(d - (CH.d - 6)) < 3.5 ? CH.d - 2.2 : d);
+  // (framePost: where they stand to each side, [left, right]; along the Low Line LOW.posts, past the freight track on the right
+  // where there is no room for a post between it and our east track)
+  const framePost = (d) => (d < PORTAL2 ? [-TRENCH - 0.25, TRENCH + 0.25] : LOW.posts(d)), frameD = (d) => (Math.abs(d - (CH.d - 6)) < 3.5 ? CH.d - 2.2 : d);
   const sideAt = (d) => railAt(0, d), otherAt = (d) => railAt(1, d);   // the X1's path, and the trains' the other way
   for (const S of CALLS) S.our = Math.sign(sideAt(S.stop));       // the side of the line the train stands on at each stop (the left, at every one)
   // The Metra Electric's island platforms (OpenStreetMap's; Oakwood Blvd's assumed): at 59th, 55th-56th-57th and
@@ -844,7 +863,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   };
   // A railway corridor on the surface that follows the alignment, from d0 to d1, between two edges. latRAt(s), if given, narrows
   // or widens its right-hand edge along the way (latR is then its widest).
-  const curvedCorridor = (d0, d1, latL, latR, latRAt = () => latR) => {
+  // latLAt(s): the same for its left-hand edge (latL is then its widest)
+  const curvedCorridor = (d0, d1, latL, latR, latRAt = () => latR, latLAt = () => latL) => {
     const len = d1 - d0, STEP = 5, cs = [];                       // centreline samples, for finding the nearest
     for (let s = 0; s <= len; s += STEP) { const q = at(d0 + s); cs.push([q.p.x, q.p.z, q.tan.x, q.tan.z, s]); }
     const xs = cs.map((c) => c[0]), zs = cs.map((c) => c[1]), box = [Math.min(...xs), Math.min(...zs), Math.max(...xs), Math.max(...zs)];
@@ -852,7 +872,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const GRID = 50, cells = new Map(), key = (i, j) => i * 100003 + j;
     for (const c of cs) { const k = key(Math.floor(c[0] / GRID), Math.floor(c[1] / GRID)); if (!cells.has(k)) cells.set(k, []); cells.get(k).push(c); }
     return {
-      d0, len, latL, latR, latRAt,
+      d0, len, latL, latR, latRAt, latLAt,
       pt: (s, lat, up = 0) => at(d0 + s, lat).p.setY(up + EMB(d0 + s)),     // (up from the top of any embankment)
       dirAt: (s) => { const t = at(d0 + s).tan; return new THREE.Vector3(t.x, 0, t.z).normalize(); },
       has: (x, z, m) => {
@@ -866,11 +886,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         if (!best) return false;                                    // no part of the line within reach
         const tl = Math.hypot(best[2], best[3]), rx = x - best[0], rz = z - best[1];
         const s = best[4] + (rx * best[2] + rz * best[3]) / tl, lat = (-rx * best[3] + rz * best[2]) / tl;
-        return s > -20 && s < len + 20 && lat > latL - m && lat < latRAt(s) + m && { d: d0 + s, lat };
+        return s > -20 && s < len + 20 && lat > latLAt(s) - m && lat < latRAt(s) + m && { d: d0 + s, lat };
       },
       outline() {
         const c = [];
-        for (let s = 0; s <= len; s += 10) { const p = this.pt(s, latL); c.push(V2(p.x, -p.z)); }
+        for (let s = 0; s <= len; s += 10) { const p = this.pt(s, latLAt(s)); c.push(V2(p.x, -p.z)); }
         for (let s = Math.floor(len / 10) * 10; s >= 0; s -= 10) { const p = this.pt(s, latRAt(s)); c.push(V2(p.x, -p.z)); }
         return c;
       },
@@ -883,8 +903,57 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // as Clybourn) is to the west, so there the corridor's east side narrows to just past the platforms, and the buildings
   // beside it stay.
   const northFrom = PORTAL2 - 40;
+  // The Low Line (assets/low-line-route.js), beside our line: LOW.freight(d), how far right of it the one freight track is
+  // (null before it reaches northFrom and after it joins our east track); LOW.left(d) and LOW.right(d), the ballast's edges,
+  // on the lots' edges where they are nearer than the 15 m it otherwise has, but never closer to a track than its trains and
+  // the wires' posts need; LOW.posts(d), where the wires' frames stand. North of where it ends, all as on the rest of the UP North.
+  const LOW = (() => {
+    // a table [d, value] for points given as [lon, lat, ...]: where each lies along the line, and how far to its right
+    const cs = []; for (let d = northFrom - 60; d < JOIN_D + 700; d += 2.5) { const q = at(d); const l = Math.hypot(q.tan.x, q.tan.z); cs.push([d, q.p.x, q.p.z, q.tan.x / l, q.tan.z / l]); }
+    const onLine = ([lon, lat]) => {
+      const p = lonLat(lon, lat); let b = null, bd = 900;
+      for (const c of cs) { const e = (p.x - c[1]) ** 2 + (p.z - c[2]) ** 2; if (e < bd) { bd = e; b = c; } }
+      return b && [b[0] + (p.x - b[1]) * b[3] + (p.z - b[2]) * b[4], -(p.x - b[1]) * b[4] + (p.z - b[2]) * b[3]];
+    };
+    const table = (T) => (d) => {                                 // straight between its rows
+      if (d <= T[0][0]) return T[0][1];
+      let lo = 0, hi = T.length - 1; if (d >= T[hi][0]) return T[hi][1];
+      while (hi - lo > 1) { const m = (lo + hi) >> 1; if (T[m][0] <= d) lo = m; else hi = m; }
+      return T[lo][1] + (T[hi][1] - T[lo][1]) * (d - T[lo][0]) / (T[hi][0] - T[lo][0]);
+    };
+    const F = LOW_LINE_FREIGHT.map(onLine).filter(Boolean), at0 = table(F);
+    let END = JOIN_D; while (END < F[F.length - 1][0] && at0(END) - otherAt(END) > 0.15) END += 1;   // (where its rails have met our east track's)
+    const lots = LOW_LINE_ROUTE.map((q) => [onLine(q), q[2], q[3]]).filter(([p]) => p);
+    // (the nearest the lot comes within 10 m, then evened out over 20 m, so that no edge jogs)
+    const edge = (k) => {
+      const near = lots.map(([p]) => [p[0], Math.min(...lots.filter(([q]) => Math.abs(q[0] - p[0]) < 10).map((q) => q[k]))]);
+      return table(near.map(([d]) => { const w = near.filter(([e]) => Math.abs(e - d) < 20); return [d, w.reduce((s, [, v]) => s + Math.min(v, 15), 0) / w.length]; }));
+    };
+    const lotL = edge(1), lotR = edge(2);
+    const freight = (d) => (d < northFrom - 1 || d > END ? null : at0(d));
+    const old = (d) => 15 - 5 * smooth((d - JOIN_D) / 60), POST = 2.8;   // (a post's middle, 9 ft and a little from a track's: Illinois's rule)
+    const base = (d) => TRENCH + 0.25 + spread(d) / CH_SPREAD * 2.07;
+    const posts = (d) => {
+      const f = freight(d), ours = otherAt(d) + POST;
+      if (f === null || d <= RAMP_END) return [-base(d), base(d)];
+      const right = f - POST >= Math.max(base(d), ours) ? Math.max(base(d), ours) : Math.max(f, otherAt(d)) + POST;   // (between the tracks only where both are clear of it)
+      return [d < JOIN_D ? -Math.max(ours, Math.min(base(d), lotL(d) - 0.3)) : -base(d), right];
+    };
+    const ends = smooth;                                          // (the lots' edges are followed as far as the join)
+    return {
+      freight, posts, END,
+      // the fill's top edges (the embankments): past the posts and the freight track, and as before from the join on
+      topL: (d) => Math.min(NORTH_A.latLAt(d - northFrom) + 0.9 * EMB(d), posts(d)[0] - 0.2, -10.2 * ends((d - (JOIN_D - 90)) / 60)),
+      topR: (d) => { const f = freight(d), R = NORTH_A.latRAt(d - northFrom); return Math.max(R - 0.9 * EMB(d), Math.min(R, Math.max(f === null ? 0 : Math.max(f, otherAt(d)) + 2.95, 10.2 * ends((d - (JOIN_D - 140)) / 60)))); },
+      left: (d) => { const w = ends((d - (JOIN_D - 90)) / 60); return -((1 - w) * Math.max(Math.min(lotL(d), 15), otherAt(d) + 3.0) + w * 15); },
+      right: (d) => {
+        const f = freight(d), w = ends((d - (JOIN_D - 140)) / 60), need = f === null ? 0 : Math.max(f, otherAt(d)) + 3.0;
+        return Math.max(need, (1 - w) * Math.min(lotR(d), 15) + w * old(d));
+      },
+    };
+  })();
   // (in two, either side of the Webster Ave bridge, so the river runs on under it)
-  const NORTH_A = curvedCorridor(northFrom, BRIDGE.d0, -15, 15, (s) => 15 - 5 * smooth((northFrom + s - JOIN_D) / 60));
+  const NORTH_A = curvedCorridor(northFrom, BRIDGE.d0, -15, 25, (s) => LOW.right(northFrom + s), (s) => LOW.left(northFrom + s));   // (its edges on the Low Line: LOW)
   const NORTH_B = curvedCorridor(BRIDGE.d1, LENGTH, -15, 10);
   const NORTH = { has: (x, z, m) => NORTH_A.has(x, z, m) || NORTH_B.has(x, z, m) };
   const nearRailway = (x, z, m) => SOUTH.has(x, z, m) || NORTH.has(x, z, m);
@@ -1312,25 +1381,6 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // Ave, 7 storeys each on the corner of Chicago and Halsted, 11.5 and 13.4 m from the line's centre where it keeps to
   // the railroad's strip (RR_STRIP), clear of the platforms (8.6 m)
   const KEPT = [[-87.64805, 41.8958291], [-87.6484805, 41.8961227]].map(([lon, lat]) => lonLat(lon, lat));
-  // Halsted St's real centreline from Erie St to north of the river, [z, x] in local metres, from OSM's Halsted ways
-  // (2026-11-28): the at-grade street (ways 337517720, 990135815, 621300836), the middle of the two one-way carriageways
-  // round the station (464711479/621625478 and the viaduct ways 242897402-621625482), the bascule bridge (24231504) and
-  // the street north of it (624683181, 623095622, 242897403). It is not straight: x -2291 at the south ramp's foot,
-  // -2295 at Chicago Ave, -2301 at the south bank, -2310 at the north ramp's foot. The viaduct follows it (VIA_X), so it
-  // meets city.roads' at-grade Halsted at both ends with no jog, and the buildings beside it clear by themselves: the
-  // nearest, 681-695 N Green (OSM way 210307922; Steven, 2026-11-28), is 9.9 m from it, 1.9 m off the deck's edge, and
-  // Halsted Pointe's paving 10.2 m (an earlier clearHalsted cut both of those and 734 N Halsted back to a deck 6 m west)
-  const HAL_LINE = [[-3241.2, -2290.0], [-3297.8, -2290.6], [-3324.4, -2291.3], [-3397.9, -2293.0], [-3443.5, -2293.9], [-3510.5, -2293.4],
-    [-3557, -2294.5], [-3602.7, -2295.2], [-3650, -2296.2], [-3722, -2300.3], [-3753.9, -2301.3], [-3804, -2303.1], [-3896.8, -2306.5],
-    [-3935, -2307.8], [-4018.4, -2310.5]];
-  const VIA_X = (z) => {
-    if (z >= HAL_LINE[0][0]) return HAL_LINE[0][1];
-    for (let i = 1; i < HAL_LINE.length; i++) if (z >= HAL_LINE[i][0]) {
-      const [z0, x0] = HAL_LINE[i - 1], [z1, x1] = HAL_LINE[i];
-      return x0 + (x1 - x0) * (z - z0) / (z1 - z0);
-    }
-    return HAL_LINE[HAL_LINE.length - 1][1];
-  };
   const MCC_CENTRE = lonLat(-87.6155, 41.8524);
   const skybridge = (b) => {
     if (b.h > 6 || Math.hypot(b.p[0] - MCC_CENTRE.x, b.p[1] - MCC_CENTRE.z) > 400) return false;
@@ -1755,7 +1805,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       scene.add(buildNorthAveYard({ THREE, origin: city.origin, level, inner, skip: [59195982, 59195998, 59196003, 59196005, 1013569112] }));
     }
     // (assets/prairie-material.js; its yard stops at our line's ballast, and its fence and trucks keep off the track)
-    scene.add(buildPrairieMaterial({ THREE, origin: city.origin, railway: { line: plan.map((p) => [p.x, p.y]), half: 15 } }));
+    scene.add(buildPrairieMaterial({ THREE, origin: city.origin, railway: { line: LOW_LINE_FREIGHT.map(([lon, lat]) => { const p = lonLat(lon, lat); return [p.x, p.z]; }), half: 3.4 } }));   // (the freight track is the nearer one)
     // (assets/casino-lot.js: the casino's interim lots, employees' west of the tracks and visitors' east of them, from the
     // City's February 2024 approval; the January 2025 one leaves them out, and in December 2026 they were a construction yard.
     // Their track sides run along the line, 19 m from its centre, where the line keeps to the railroad's strip)
@@ -1764,7 +1814,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const clip = (x, z) => { const u = lineAt(x, z, 60); if (!u || u.lat < -19) return [x, z]; const q = at(u.d, -19).p; return [q.x, q.z]; };
       const lat = (x, z) => lineAt(x, z, 60)?.lat ?? null;
       const rail = (l) => { const P = []; for (let d = CH.d - 500; d < CH.d + 250; d += 5) { const q = at(d, l).p; P.push([q.x, q.z]); } return P; };
-      const lot = buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground: asGround, hash });
+      const DECKS = chicagoHalstedViaductsSite(city.origin), under = (x, z, m) => [[-m, -m], [m, -m], [m, m], [-m, m]].some(([a, b]) => DECKS.some((r) => inside(x + a, z + b, r)));   // (the viaducts and their ramps reach over the lots' edges)
+      const lot = buildCasinoLot({ THREE, sw, clip, lat, rail, grain, ground: asGround, hash, under });
       scene.add(lot.group); casinoLot = { sites: CASINO_LOT_SITES(sw), trees: lot.trees };
     }
     for (const [k, G] of Object.entries(groups)) {
@@ -1854,7 +1905,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const steel = new THREE.MeshStandardMaterial({ color: 0x59605f, roughness: 0.8, metalness: 0.3 });
   // lats: each track's offset from the corridor's line, in metres or as a function of s (metres along it)
   const lintPaths = [];                                           // every track's middle, for tools/scene-lint.mjs (nothing solid on it or too close)
-  const surfaceTracks = (cor, lats, wires) => {
+  const surfaceTracks = (cor, lats, wires, noTie = () => false) => {
     lats.forEach((lat) => { const la = sideFn(lat), m = Math.round(la(cor.len / 2) * 10) / 10; lintPaths.push({ lowWidth: 2.9, name: `the other track ${Math.abs(m)} m ${m < 0 ? "left" : "right"} of the line, d ${Math.round(cor.d0)}-${Math.round(cor.d0 + cor.len)}`, points: Array.from({ length: Math.floor(cor.len / 5) + 1 }, (_, i) => cor.pt(i * 5, la(i * 5), 0.1).toArray()) }); });
     const n = Math.floor(cor.len / TIE_EVERY);
     const t = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.14, 0.24), tieMat, n * lats.length);
@@ -1866,7 +1917,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         pts.push(cor.pt(cor.len, la(cor.len) + s, 0.1));
         scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), pts.length * 2, 0.055, 6, false), railMat));
       }
-      for (let i = 0; i < n; i++) setInst(t, k * n + i, cor.pt(i * TIE_EVERY, la(i * TIE_EVERY), -0.04), cor.dirAt(i * TIE_EVERY));
+      for (let i = 0; i < n; i++) setInst(t, k * n + i, cor.pt(i * TIE_EVERY, la(i * TIE_EVERY), noTie(i * TIE_EVERY) ? -3 : -0.04), cor.dirAt(i * TIE_EVERY));
     });
     scene.add(t);
     if (!wires) return;
@@ -1902,11 +1953,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // (s is metres along SOUTH, which starts at S0, not d = 0, since the start at 63rd: meSide takes d)
   // (past the south portal the west one bends 9 m nearer the line, which is in the tunnel by then: the buildings beside it stand where it was)
   surfaceTracks(SOUTH, [(s) => meSide(0, SOUTH.d0 + s) + 8.7 * smooth((SOUTH.d0 + s - 10420) / 180), (s) => meSide(2, SOUTH.d0 + s)], true);   // the Metra Electric's other two (it is electrified)
-  // to the UP North... (the one to the east ends 100 m past Chicago/Halsted, where our line bends onto the industrial
-  // spur past Prairie Material's yard: its silos stand where that track would run)
-  const EAST_TRACK_END = CH.d + 100;
-  surfaceTracks(curvedCorridor(northFrom, EAST_TRACK_END, -15, 15), [-10.5, 10.5], false);
-  surfaceTracks(curvedCorridor(EAST_TRACK_END, JOIN_D, -15, 15), [-10.5], false);
+  // from the north portal to the UP North, one freight track, on our right (LOW; Steven, 2026-12-25: "the freight line needs to be
+  // a single track"; there was one 10.5 m out on each side). South of here assets/low-line.js draws it, to Kinzie St; at its
+  // north end it joins our east track (a turnout, assumed: its ties stop where that track's carry it)
+  // (coming up to that turnout it takes on our track's height and bank, so that their rails meet)
+  const freightCor = curvedCorridor(northFrom, LOW.END, -15, 25), flatPt = freightCor.pt;
+  freightCor.pt = (s, lat, up = 0) => {
+    const d = northFrom + s, p = flatPt(s, lat, up), w = d < JOIN_D ? 0 : smooth((4 - (LOW.freight(Math.min(d, LOW.END)) - otherAt(d))) / 1.8);
+    if (w) p.y += w * (at(d, Math.min(lat, otherAt(d) + 0.72)).p.y - EMB(d));
+    return p;
+  };
+  surfaceTracks(freightCor, [(s) => LOW.freight(Math.min(northFrom + s, LOW.END))], false, (s) => LOW.freight(northFrom + s) - otherAt(northFrom + s) < 1.2);
   // ...and beside it to the west, the UP Northwest's two tracks, until they curve away north-west at Clybourn (in OSM they
   // are 4 m apart, right beside the UP North's; here moved out past the platforms, assumed). North of Clybourn the UP North
   // is its own two tracks.
@@ -2179,6 +2236,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const [a, b] = span(cor), s = (d) => d - cor.d0;
       // (in the south, wider on the east where CN's track runs beside ours, to take it: introEmb.beside)
       const wide = (d, edge, out) => { const c = cor === SOUTH && introEmb?.beside(d); return c ? edge + Math.max(0, c.lat + 3 + out - edge) * c.w : edge; };
+      if (cor === NORTH_A) { fill(a, b, LOW.topL, LOW.topR, (d) => cor.latLAt(s(d)), (d) => cor.latRAt(s(d))); continue; }
       fill(a, b, (d) => Math.min(cor.latL + 0.9 * EMB(d), -10.2), (d) => wide(d, Math.max(cor.latRAt(s(d)) - 0.9 * EMB(d), Math.min(10.2, cor.latRAt(s(d)))), 0),
         () => cor.latL, (d) => wide(d, cor.latRAt(s(d)), 0.9 * EMB(d)));
     }
@@ -2366,6 +2424,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     MODEL_SITES.push(...chicago700wSite(city.origin));                     // (assets/chicago-700w.js: Freedom Center North and its truck court)
     MODEL_SITES.push(fireStadium78Site(city.origin).flat());               // (assets/fire-stadium-78.js: the Fire stadium's construction site)
     if (casinoLot) MODEL_SITES.push(...casinoLot.sites);
+    MODEL_SITES.push(...chicagoHalstedViaductsSite(city.origin));          // (none on or under the Halsted St and Chicago Ave decks)
     MODEL_SITES.push(...wells1010Site(city.origin));                       // (assets/wells-1010.js: 1010 S. Wells at Riverline)
     MODEL_SITES.push(...rooseveltCollectionSite(city.origin));             // (assets/roosevelt-collection.js: it plants its own trees)
     MODEL_SITES.push(riverCitySite(city.origin).flat());                   // (assets/river-city.js: its plinth's park and gardens)
@@ -2508,552 +2567,30 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const fDrops = new THREE.InstancedMesh(new THREE.BoxGeometry(0.07, 1, 0.07), steel, frames.length * 2);
     frames.forEach((d, i) => {
       const h = wireAt(d), ground = -at(d).p.y + EMB(d);          // ground level (or the top of an embankment), measured from the rail
-      dummy.scale.set(framePost(d) / POST, 1, 1); place(fBeams, i, d, 0, h + LIFT); dummy.scale.set(1, 1, 1);
-      [-1, 1].forEach((sg, k) => {
-        upright(fPosts, i * 2 + k, d, sg * framePost(d), Math.min(ground, h + LIFT - 0.01), h + LIFT);
-        { const q = at(d, sg * framePost(d)).p; COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }   // (for the signs and the crowd)
+      const [pL, pR] = framePost(d);
+      dummy.scale.set((pR - pL + 0.3) / (POST * 2 + 0.3), 1, 1); place(fBeams, i, d, (pL + pR) / 2, h + LIFT); dummy.scale.set(1, 1, 1);
+      [pL, pR].forEach((lat, k) => {
+        upright(fPosts, i * 2 + k, d, lat, Math.min(ground, h + LIFT - 0.01), h + LIFT);
+        { const q = at(d, lat).p; COLUMNS.push({ x: q.x, z: q.z, r: 0.2 }); }   // (for the signs and the crowd)
         upright(fDrops, i * 2 + k, d, railAt(k, d), h + 0.02, h + LIFT);
       });
     });
     scene.add(fBeams, fPosts, fDrops);
   }
 
-  /* ---- the Halsted St and Chicago Ave viaducts: the two streets meet on a bridge right over the
-          railway, each climbing to it on a ramp, fill between walls and then spans on piers (heights and ramp
-          lengths assumed). The City (CDOT) is rebuilding them now (August 2025 to late 2026), and the film shows the
-          new ones: steel-beam spans on open concrete piers, replaced in kind (the project's bid notice), raised bike
-          lanes on Halsted, 24-hour CTA bus lanes on Chicago, new street lights and signals (CDOT's project page), and
-          a concrete parapet topped with a black steel railing (CDOT's renderings for its June 2024 community meeting,
-          as Streetsblog Chicago printed them). CDOT's streets are wider (Halsted 64-104 ft, Chicago 91 ft); here they
-          keep the film's 16 m, so the lanes are squeezed in. The girders, piers, bearings, finishes and colors are
-          assumed ---- */
-  // deck top above the ground, half-width; Chicago's centreline (city.roads) and where Halsted crosses it (local metres).
-  // Halsted's deck follows the street's real line, VIA_X(z) (see HAL_LINE): VIA_HX is only its x at Chicago Ave
-  const VIA_DECK = 8.4, VIA_HALF = 8, VIA_CZ = -3600, VIA_HX = VIA_X(VIA_CZ);
+  /* ---- the Halsted St and Chicago Ave viaducts: the two streets meet on a deck right over the railway, each climbing to
+          it between retaining walls and then on steel girders and open piers. They are the standalone model
+          (model-library/chicago-halsted-viaducts/), since 2026-12-25: the film's own copy drew both streets 16 m wide, and
+          the rebuilt ones are 23-33 m by Chicago Ave (Steven, from CDOT's December 2026 aerial photo; the 2022 LiDAR agrees).
+          Its bus, bus stops, signals, street lights, the river bridges and the solid ramp's slanted end come with it; its
+          rows of columns stand clear of the tracks it has from assets/low-line-route.js and of the overhead's posts here ---- */
+  const VIA_DECK = 8.4;                                           // the deck's top above the ground
   {
-    const DECK = VIA_DECK, HALF = VIA_HALF, HX = VIA_HX, CZ = VIA_CZ, RAMP = 110;   // ramp length
-    const SLAB = 0.28, DEPTH = 1.4;                               // the deck slab; slab and girders together, so 7.0 m clear over the rails
-    const PAR_W = 0.4, PAR_H = 0.7, CURB = 0.15, RAIL = 0.6;       // the parapet (its height above the sidewalk), the curb, the railing on the parapet
-    const BAND = SLAB + CURB + PAR_H;                             // the deck's edge and the parapet's outer face, one band of concrete
-    const BIKE = 1.4;                                             // Halsted's bike lanes, at sidewalk level between the curb and the sidewalk
-    const GIRDERS = [-7.2, -4.8, -2.4, 0, 2.4, 4.8, 7.2];         // steel plate girders under each street, 2.4 m apart (the deck overhangs 0.8 m)
-    const SEAT = DECK - DEPTH - 0.12;                             // the abutments' bridge seats, under the girders' bearings
-    const HMIN = 4.6;                                             // the fill gives way to open spans where the deck is this high
-    const STAIR_IN = 6.1;                                         // (openStation's IN: the station's stairs run up between this and PLAT_OUT)
-    const hash = (n) => { const x = Math.sin(n * 74.7 + 13.9) * 43758.5453; return x - Math.floor(x); };
-    const V = (x, y, z) => new THREE.Vector3(x, y, z);
-
-    // everything is gathered by material and drawn as one mesh each
-    const batches = new Map();
-    const bat = (mat) => { if (!batches.has(mat)) batches.set(mat, { p: [], uv: [] }); return batches.get(mat); };
-    const quad = (mat, a, b, c, d, ta = [0, 0], tb = [1, 0], tc = [1, 1], td = [0, 1]) => {
-      const B = bat(mat);
-      for (const [q, t] of [[a, ta], [b, tb], [c, tc], [a, ta], [c, tc], [d, td]]) { B.p.push(q.x, q.y, q.z); B.uv.push(t[0], t[1]); }
-    };
-    const put = (mat, geo, m) => {                                // a geometry, placed by a matrix
-      const g = (geo.index ? geo.toNonIndexed() : geo.clone()).applyMatrix4(m), p = g.attributes.position, uv = g.attributes.uv, B = bat(mat);
-      for (let i = 0; i < p.count; i++) { B.p.push(p.getX(i), p.getY(i), p.getZ(i)); B.uv.push(uv ? uv.getX(i) : 0, uv ? uv.getY(i) : 0); }
-    };
-    const BOX = new THREE.BoxGeometry(1, 1, 1), COL = new THREE.CylinderGeometry(0.45, 0.45, 1, 12, 1, true);
-    const POLE = new THREE.CylinderGeometry(0.075, 0.12, 1, 8, 1, true);
-    const WHEEL = new THREE.CylinderGeometry(0.5, 0.5, 0.3, 12).rotateX(Math.PI / 2);
-
-    // each street, from (ax, az) to (bx, bz), at full height between s0 and s1 meters along it: P(s, lat, y) is a point
-    // `lat` meters to its right (east on Halsted, south on Chicago); curb: half its roadway's width; off(s): how far the
-    // street's centreline bends right of the straight line there (Halsted's real line wanders up to 4 m off a chord), and
-    // dir(s) its heading there. sOf measures along the straight line, so it is unchanged by the bend
-    const street = (ax, az, bx, bz, s0, s1, curb, off = () => 0) => {
-      const len = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / len, uz = (bz - az) / len;
-      return { len, ux, uz, s0, s1, curb, off, gaps: { [-1]: [], [1]: [] },
-        P: (s, lat, y) => V(ax + ux * s - uz * (lat + off(s)), y, az + uz * s + ux * (lat + off(s))),
-        dir: (s) => { const k = off(s + 0.5) - off(s - 0.5), dx = ux - uz * k, dz = uz + ux * k, m = Math.hypot(dx, dz); return [dx / m, dz / m]; },
-        h: (s) => DECK * smooth((s - (s0 - RAMP)) / RAMP) * (1 - smooth((s - s1) / RAMP)),
-        sOf: (x, z) => (x - ax) * ux + (z - az) * uz };
-    };
-    // Halsted St, south to north: one 3.3 m lane each way (Steven, 2026-11-28: "wider sidewalks, and one travel lane in
-    // each direction"; it had one lane south and two north), so behind each curb a 1.4 m raised bike lane and a 2.9 m
-    // sidewalk. It runs on the street's real line (VIA_X; Steven: "move the viaduct to where it really belongs")
-    const H = street(HX, -3270, HX, -3990, 220, 420, 3.3, (s) => VIA_X(-3270 - s) - HX);
-    // North of Chicago Ave, Halsted stays up: the viaduct runs on to the North Branch, the street crosses the river on its
-    // bascule bridge (OSM way 24231504, bridge=movable, layer 1; its leaves down) at about the viaduct's height, and comes
-    // down to grade on fill north of it. Measured on the Cook County 2022 LiDAR (ISGS DSM and DTM, spring 2022, before the
-    // rebuild), above the rail level under the viaduct (180.0 m NAVD88): the deck 6.4 m up at the south bank, 6.0 m at
-    // mid-span and 5.0 m at the north bank (the water 4.4 m below grade), and the road on the north bank on fill, back at
-    // grade about 185 m north of the river. The film's viaduct is 8.4 m up (assumed; its 2022 deck read 6.6-6.9 m), so the
-    // deck comes down 2 m over the 64 m before the river. bank: the river's banks along Halsted (city.water), as s; end:
-    // the foot of the ramp
-    H.bank = [484, 534]; H.end = 720;
-    // South of the railway Halsted climbs on solid fill, not on spans: the 2022 LiDAR's bare earth and surface agree along
-    // its centreline from Erie St (180.7 m NAVD88) up past Huron (183.8) and Superior (185.0, both meeting it at grade, as
-    // OSM has them) to 185.9 m at z -3535, and the ground drops away under the deck only from z -3550, where OSM's bridge
-    // begins (ways 242897403/621625477). So the spans start no further south than that (bridge0, as s), and the ramp south
-    // of it is fill between retaining walls (Steven, 2026-11-28: "I don't think the roads go under like this")
-    H.bridge0 = -3270 - -3550;
-    {
-      const K = [[H.s1, DECK], [H.bank[0], 6.4], [(H.bank[0] + H.bank[1]) / 2, 6.0], [H.bank[1], 5.0], [H.end, 0]], h0 = H.h;
-      H.h = (s) => {
-        if (s <= K[0][0]) return h0(s);
-        if (s >= H.end) return 0;
-        let i = 1; while (s > K[i][0]) i++;
-        return K[i - 1][1] + (K[i][1] - K[i - 1][1]) * (s - K[i - 1][0]) / (K[i][0] - K[i - 1][0]);
-      };
-    }
-    const C = street(-2640, CZ, -2080, CZ, 220, 450, 6.0);         // Chicago Ave, west to east: a bus lane and a lane each way
-    H.other = C; C.other = H;
-    // a matrix on street st: at s along it, lat across it, y up; its x along the street, z across it
-    const frame = (st, s, lat, y, sx = 1, sy = 1, sz = 1) => { const [dx, dz] = st.dir(s); return new THREE.Matrix4().makeBasis(V(dx, 0, dz), V(0, 1, 0), V(-dz, 0, dx)).setPosition(st.P(s, lat, y)).scale(V(sx, sy, sz)); };
-    // a matrix at (x, y, z) facing (fx, fz)
-    const facing = (x, y, z, fx, fz, sx = 1, sy = 1, sz = 1) => new THREE.Matrix4().makeBasis(V(fz, 0, -fx), V(0, 1, 0), V(fx, 0, fz)).setPosition(x, y, z).scale(V(sx, sy, sz));
-    const boxS = (mat, st, s0, s1, l0, l1, y0, y1) => put(mat, BOX, frame(st, (s0 + s1) / 2, (l0 + l1) / 2, (y0 + y1) / 2, s1 - s0, y1 - y0, l1 - l0));
-    // a bar from (l0, y0) to (l1, y1) across street st at s, t thick
-    const seg = (mat, st, s, l0, y0, l1, y1, t) => put(mat, BOX, frame(st, s, (l0 + l1) / 2, (y0 + y1) / 2)
-      .multiply(new THREE.Matrix4().makeRotationX(-Math.atan2(y1 - y0, l1 - l0))).scale(V(t, t, Math.hypot(l1 - l0, y1 - y0))));
-
-    for (const st of [H, C]) {
-      st.cc = st.sOf(HX, CZ);                                     // where the other crosses
-      // Open beneath, spans on piers between an abutment at each end, wherever the deck is HMIN or more up (and over the
-      // whole railway, from 3 m before either edge comes within 3 m of its corridor to 3 m after); below that, the
-      // ramps are fill between retaining walls
-      let lo = Infinity, hi = -Infinity;
-      for (let s = st.s0; s <= st.s1; s += 0.5) for (const lat of [-HALF, 0, HALF]) {
-        const q = st.P(s, lat, 0);
-        if (NORTH.has(q.x, q.z, 3)) { lo = Math.min(lo, s); hi = Math.max(hi, s); }
-      }
-      let a = st.s0, b = st.s1;
-      while (st.h(a - 0.5) >= HMIN) a -= 0.5;
-      while (st.h(b + 0.5) >= HMIN && !(st.bank && b + 0.5 > st.bank[0])) b += 0.5;   // (Halsted's spans end at the river)
-      st.lo = Math.min(lo - 3, st.cc - HALF, Math.max(a, st.bridge0 ?? -Infinity)); st.hi = Math.max(hi + 3, st.cc + HALF, b);
-      st.on = st.s0 - RAMP; while (st.h(st.on) < 0.25) st.on += 0.5;      // where the parapets begin and end, on the ramps
-      st.off = st.end ?? st.s1 + RAMP; while (st.h(st.off) < 0.25) st.off -= 0.5;
-    }
-    // the station's stairs come up through Halsted's east parapet onto its sidewalk (see openStation): gaps there
-    for (const sg of [1, -1]) {
-      const ss = [0, PLAT_OUT + 0.5].map((lat) => { let d = CH.d; while (d < LENGTH - 5 && at(d, sg * lat).p.x > VIA_X(at(d, sg * lat).p.z) + HALF) d += 0.25; const p = at(d, sg * lat).p; return H.sOf(p.x, p.z); });
-      H.gaps[1].push([Math.min(...ss) - 0.7, Math.max(...ss) + 0.7]);
-    }
-    for (const st of [H, C]) st.breaks = [st.lo, st.hi, st.on, st.off, ...[HALF, HALF - PAR_W, st.other.curb].flatMap((k) => [st.cc - k, st.cc + k]), ...st.gaps[1].flat(), ...(st.bank || [])];
-    // sample points along a street: every 8 m on its ramps, and wherever something begins or ends
-    const sampleS = (st, from, to) => {
-      const v = [from, to, ...st.breaks];
-      for (const [r0, r1] of [[st.s0 - RAMP, st.s0], [st.s1, st.end ?? st.s1 + RAMP]]) for (let s = r0; s <= r1 + 1e-6; s += 8) v.push(s);
-      return [...new Set(v.filter((s) => s >= from && s <= to).map((s) => Math.round(s * 1000) / 1000))].sort((a, b) => a - b);
-    };
-    // a strip along street st over [from, to], from (latA, yA) to (latB, yB): each y meters above the deck, or a function
-    // of s giving it outright; u along it, one per `tile` meters, and v from vA to vB across it (or the other way round: swap)
-    const strip = (mat, st, [from, to], latA, yA, latB, yB, tile = 1, vA = 0, vB = 1, swap = false) => {
-      if (to - from < 0.01) return;
-      const ss = sampleS(st, from, to), Y = (y, s) => typeof y === "function" ? y(s) : st.h(s) + y, F = (v, s) => typeof v === "function" ? v(s) : v;
-      const T = (u, v) => swap ? [v, u] : [u, v];
-      for (let i = 1; i < ss.length; i++) {
-        const a = ss[i - 1], b = ss[i];
-        quad(mat, st.P(a, latA, Y(yA, a)), st.P(b, latA, Y(yA, b)), st.P(b, latB, Y(yB, b)), st.P(a, latB, Y(yB, a)),
-          T(a / tile, F(vA, a)), T(b / tile, F(vA, b)), T(b / tile, F(vB, b)), T(a / tile, F(vB, a)));
-      }
-    };
-    const minus = (ranges, [c0, c1]) => ranges.flatMap(([a, b]) => b <= c0 || a >= c1 ? [[a, b]] : [[a, Math.min(b, c0)], [Math.max(a, c1), b]].filter(([p, q]) => q - p > 0.01));
-
-    /* the look: canvas textures, materials */
-    const tex = (w, h, draw) => {
-      const [cv, c] = hiCanvas(w, h); draw(c);
-      const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; t.wrapS = t.wrapT = THREE.RepeatWrapping;
-      return t;
-    };
-    const std = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, side: THREE.DoubleSide, ...o });
-    // form-lined concrete for the abutments and the ramps' walls: a "fractured fin" liner, ribs every 15 cm (2.4 m a tile)
-    const linerMat = std({ map: tex(256, 256, (c) => {
-      c.fillStyle = "#bdbcb2"; c.fillRect(0, 0, 256, 256);
-      for (let i = 0; i < 16; i++) {
-        const x = i * 16;
-        c.fillStyle = `rgba(62, 62, 56, ${0.3 + 0.15 * hash(i)})`; c.fillRect(x, 0, 4, 256);                        // the groove
-        for (let y = 0; y < 256; y += 8) {                                                                             // the rib's broken face
-          c.fillStyle = `rgba(255, 255, 248, ${0.04 + 0.14 * hash(i * 31 + y)})`; c.fillRect(x + 5 + 3 * hash(i + y * 0.37), y, 7, 8);
-          c.fillStyle = `rgba(60, 60, 55, ${0.1 * hash(i * 17 + y)})`; c.fillRect(x + 12, y, 3, 8);
-        }
-      }
-      c.fillStyle = "rgba(55, 55, 50, 0.5)"; c.fillRect(0, 253, 256, 3);                                              // a lift joint every 2.4 m
-    }) });
-    // the deck's edge and the parapet: smooth concrete, a joint where the parapet sits on the deck, the drip line along
-    // the slab's lower edge, a control joint every 6 m
-    const bandMat = std({ map: tex(384, 72, (c) => {
-      c.fillStyle = "#c9c8bf"; c.fillRect(0, 0, 384, 72);
-      for (let i = 0; i < 80; i++) { c.fillStyle = `rgba(90, 90, 80, ${0.06 * hash(i)})`; c.fillRect(hash(i + 0.3) * 384, hash(i + 0.6) * 72, 18, 4); }
-      const y = (m) => 72 - (m / BAND) * 72;                       // meters up from the band's foot, on the canvas
-      c.fillStyle = "rgba(45, 47, 45, 0.6)"; c.fillRect(0, y(SLAB) - 1, 384, 2);
-      c.fillStyle = "rgba(25, 27, 25, 0.75)"; c.fillRect(0, y(0.05), 384, 3);
-      c.fillStyle = "rgba(45, 47, 45, 0.5)"; c.fillRect(0, 0, 2, y(SLAB));
-    }) });
-    // the railing: 3 m panels of black steel pickets between a top and a bottom rail, a post at each end
-    const railMat = std({ color: 0x23272a, roughness: 0.55, metalness: 0.35, alphaTest: 0.5, map: tex(512, 104, (c) => {
-      c.clearRect(0, 0, 512, 104); c.fillStyle = "#fff";
-      c.fillRect(0, 0, 512, 8); c.fillRect(0, 86, 512, 7); c.fillRect(0, 0, 12, 104);
-      for (let x = 22; x < 512; x += 20) c.fillRect(x, 0, 4, 93);
-    }) });
-    // the fascia girders' webs: painted steel, a stiffener every 2 m (and the stiffeners themselves: fin, below)
-    const fasciaMat = std({ roughness: 0.55, metalness: 0.25, map: tex(128, 68, (c) => {
-      c.fillStyle = "#506069"; c.fillRect(0, 0, 128, 68);
-      c.fillStyle = "rgba(0, 0, 0, 0.32)"; c.fillRect(0, 0, 128, 5); c.fillRect(0, 63, 128, 5);
-      c.fillStyle = "rgba(255, 255, 255, 0.16)"; c.fillRect(59, 0, 4, 68);
-      c.fillStyle = "rgba(0, 0, 0, 0.3)"; c.fillRect(63, 0, 6, 68);
-    }) });
-    const paint = std({ color: 0x506069, roughness: 0.55, metalness: 0.25 });           // painted steel (assumed): the fascia girders
-    const paintDark = std({ color: 0x323b41, roughness: 0.7, metalness: 0.2, emissive: 0x323b41, emissiveIntensity: 0.35 });   // and in the shade under the deck, lit from the ground
-    const concrete = std({ color: 0xbebdb3 }), soffit = std({ color: 0x8e908a, emissive: 0x8e908a, emissiveIntensity: 0.22 }), drip = std({ color: 0x2a2c2b });
-    const bearingMat = std({ color: 0x2b2c2c, roughness: 0.8 });
-    const PX = 20;                                                // road markings: canvas pixels a meter
-    const asphalt = (c, w, h) => {
-      c.fillStyle = "#4b4e51"; c.fillRect(0, 0, w, h);
-      for (let i = 0; i < w * h / 60; i++) { c.fillStyle = hash(i) < 0.5 ? "rgba(20, 20, 20, 0.12)" : "rgba(140, 140, 136, 0.1)"; c.fillRect(hash(i + 0.1) * w, hash(i + 0.2) * h, 3, 3); }
-    };
-    const yellow2 = (c, x, L) => { c.fillStyle = "#e0b43a"; c.fillRect(x - 4, 0, 2, L); c.fillRect(x + 2, 0, 2, L); };
-    // Halsted: a 12 m tile across its roadway (x) and along it (y): the double yellow down the middle, a lane each side
-    const hRoad = std({ map: tex(H.curb * 2 * PX, 12 * PX, (c) => {
-      const W = H.curb * 2 * PX, L = 12 * PX, x = (lat) => (lat + H.curb) * PX;
-      asphalt(c, W, L); yellow2(c, x(0), L);
-    }) });
-    // Chicago: red bus lanes at the curbs, marked CTA BUS ONLY (read from the bottom up by those driving in each), a lane each way
-    const BUSL = 3.2;
-    const cRoad = std({ map: tex(C.curb * 2 * PX, 48 * PX, (c) => {
-      const W = C.curb * 2 * PX, L = 48 * PX, x = (lat) => (lat + C.curb) * PX;
-      asphalt(c, W, L);
-      c.fillStyle = "#a3282b"; c.fillRect(x(-C.curb), 0, BUSL * PX, L); c.fillRect(x(C.curb - BUSL), 0, BUSL * PX, L);
-      c.fillStyle = "#e8e8e2"; c.fillRect(x(-C.curb + BUSL) - 1, 0, 3, L); c.fillRect(x(C.curb - BUSL) - 2, 0, 3, L);
-      yellow2(c, x(0), L);
-      const words = (cx, cy, flip) => {
-        c.save(); c.translate(cx, cy); if (flip) c.rotate(Math.PI); c.scale(1, 2.6);
-        c.fillStyle = "#efefe8"; c.font = "bold 16px Arial, Helvetica, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle";
-        ["ONLY", "BUS", "CTA"].forEach((w, i) => c.fillText(w, 0, (i - 1) * 23)); c.restore();
-      };
-      // eastbound (the south lane) up the canvas, westbound down; each 25 m before the intersection (and every 48 m on)
-      const yAt = (s) => L * (1 - (((s % 48) + 48) % 48) / 48);
-      words(x(C.curb - BUSL / 2), yAt(C.cc - 25), false); words(x(-C.curb + BUSL / 2), yAt(C.cc + 25), true);
-    }) });
-    const plainRoad = std({ color: 0x4b4e51 }), white = std({ color: 0xe8e8e2 });
-    const walkMat = std({ map: tex(48, 48, (c) => { c.fillStyle = "#bfbeb6"; c.fillRect(0, 0, 48, 48); c.fillStyle = "rgba(80, 80, 72, 0.45)"; c.fillRect(0, 0, 2, 48); }) });   // scored every 1.5 m
-    const bikeMat = std({ map: tex(32, 32, (c) => { c.fillStyle = "#3f8a52"; c.fillRect(0, 0, 32, 32); c.fillStyle = "#e6e6df"; c.fillRect(0, 0, 32, 4); }) });   // green, a white line on the sidewalk's side
-    const poleMat = std({ color: 0x9ba1a5, roughness: 0.5, metalness: 0.15 }), headMat = std({ color: 0x7a8085, roughness: 0.5, metalness: 0.15 });
-    const signalMat = std({ color: 0x1b1d1f, roughness: 0.6 });
-
-    /* the decks: roadway, curbs, sidewalks (and Halsted's bike lanes), the deck's edge, the parapet and its railing */
-    for (const st of [H, C]) {
-      const o = st.other, cc = st.cc, L = [[0, st.len]];
-      const roadCut = [cc - o.curb, cc + o.curb], edgeCut = [cc - HALF, cc + HALF], inner = [cc - HALF + PAR_W, cc + HALF - PAR_W];
-      const walkCut = st === H ? roadCut : inner, parCut = st === H ? inner : edgeCut;      // (Halsted's sidewalks and parapets run round the corners)
-      for (const r of minus(L, roadCut)) strip(st === H ? hRoad : cRoad, st, r, -st.curb, 0.02, st.curb, 0.02, st === H ? 12 : 48, 0, 1, true);
-      for (const sg of [-1, 1]) {
-        for (const r of minus(L, roadCut)) strip(concrete, st, r, sg * st.curb, 0.02, sg * st.curb, CURB);
-        for (const r of minus(L, walkCut)) {
-          const w = st === H ? st.curb + BIKE : st.curb;
-          if (st === H) strip(bikeMat, st, r, sg * st.curb, CURB, sg * w, CURB, 4);
-          strip(walkMat, st, r, sg * w, CURB, sg * (HALF - PAR_W), CURB, 1.5);
-        }
-        for (const r of minus([[st.on, st.off]], edgeCut)) strip(bandMat, st, r, sg * HALF, -SLAB, sg * HALF, CURB, 6, 0, (SLAB + CURB) / BAND);
-        let par = minus([[st.on, st.off]], parCut);
-        for (const g of st.gaps[sg]) par = minus(par, g);
-        // where the parapet is left out (the station's way in), the sidewalk runs on over its footing to the deck's edge (it
-        // was left open, a dark sliver at the mezzanine's edge: Steven, 2026-12-08)
-        for (const g of st.gaps[sg]) for (const r of minus([g], parCut)) strip(walkMat, st, r, sg * (HALF - PAR_W), CURB, sg * HALF, CURB, 1.5);
-        for (const r of par) {
-          strip(bandMat, st, r, sg * HALF, CURB, sg * HALF, CURB + PAR_H, 6, (SLAB + CURB) / BAND, 1);
-          strip(concrete, st, r, sg * HALF, CURB + PAR_H, sg * (HALF - PAR_W), CURB + PAR_H);
-          strip(concrete, st, r, sg * (HALF - PAR_W), CURB, sg * (HALF - PAR_W), CURB + PAR_H);
-          strip(railMat, st, r, sg * (HALF - PAR_W / 2), CURB + PAR_H, sg * (HALF - PAR_W / 2), CURB + PAR_H + RAIL, 3);
-          for (const s of r) if (Math.abs(Math.abs(s - cc) - HALF) > 0.01) quad(concrete, st.P(s, sg * HALF, st.h(s) + CURB), st.P(s, sg * (HALF - PAR_W), st.h(s) + CURB), st.P(s, sg * (HALF - PAR_W), st.h(s) + CURB + PAR_H), st.P(s, sg * HALF, st.h(s) + CURB + PAR_H));
-        }
-        // below the edge: the ramps' retaining walls, form-lined, down to the ground
-        for (const r of [[st.on, st.lo], [st.bank ? st.bank[1] : st.hi, st.off]]) strip(linerMat, st, r, sg * HALF, () => -0.1, sg * HALF, -SLAB, 2.4, -0.1 / 2.4, (s) => (st.h(s) - SLAB) / 2.4);
-      }
-    }
-    // the intersection: plain asphalt between the curbs, a crosswalk across each street beside it, and a stop line
-    quad(plainRoad, V(HX - H.curb, DECK + 0.02, CZ - C.curb), V(HX + H.curb, DECK + 0.02, CZ - C.curb), V(HX + H.curb, DECK + 0.02, CZ + C.curb), V(HX - H.curb, DECK + 0.02, CZ + C.curb));
-    for (const st of [H, C]) for (const k of [-1, 1]) {
-      const s = st.cc + k * (st.other.curb + 1.8), y = st.h(s) + 0.04;
-      for (let lat = -st.curb + 0.5; lat < st.curb - 0.3; lat += 1.2) quad(white, st.P(s - 1.5, lat, y), st.P(s + 1.5, lat, y), st.P(s + 1.5, lat + 0.6, y), st.P(s - 1.5, lat + 0.6, y));
-      const sb = st.cc + k * (st.other.curb + 4.0), l0 = k < 0 ? 0.15 : -st.curb, l1 = k < 0 ? st.curb : -0.15;   // (traffic keeps right: it comes in on the right of the center line)
-      quad(white, st.P(sb - 0.25, l0, y), st.P(sb + 0.25, l0, y), st.P(sb + 0.25, l1, y), st.P(sb - 0.25, l1, y));
-    }
-
-    /* the structure over the railway: girders and cross frames under a slab, abutments with bearings, open piers */
-    const TRACKS = (d) => d < JOIN_D ? [-10.5, sideAt(d), otherAt(d), 10.5] : [-14.5, -10.5, sideAt(d), otherAt(d)];   // ours, and the UP's others (see surfaceTracks)
-    const posts = [];                                             // the overhead's frames' posts (see the overhead: every 30 m, TRENCH + 0.25 m out)
-    for (let d = PORTAL2 + 12; d < LENGTH; d += 30) for (const sg of [-1, 1]) { const p = at(frameD(d), sg * framePost(frameD(d))).p; if (Math.hypot(p.x - HX, p.z - CZ) < 250) posts.push(p); }
-    const COL_R = 0.45;
-    const colFree = (x, z) => {                                   // may a column stand here? Not on a track, a platform or its stair, or by a post
-      if (posts.some((p) => Math.hypot(p.x - x, p.z - z) < 1.6)) return false;
-      const q = NORTH.has(x, z, 0);
-      if (!q) return true;
-      if (TRACKS(q.d).some((t) => Math.abs(q.lat - t) < 3.2)) return false;                  // its face 2.75 m or more from a track's center
-      return !(q.d > CH.platFrom - 3 && q.d < CH.platTo + 3 && Math.abs(q.lat) < CH_SPREAD + OFF - 1.7 + 0.6 + COL_R);   // (the island)
-    };
-    // a pier across street st at s: two or three columns as far apart as the railway lets them be (or one, with the cap
-    // cantilevered both ways), and how good a pier that is
-    const pierAt = (st, s) => {
-      const ok = [];
-      for (let e = -HALF + 0.9; e <= HALF - 0.9 + 1e-6; e += 0.25) { const q = st.P(s, e, 0); if (colFree(q.x, q.z)) ok.push(e); }
-      if (!ok.length) return null;
-      const a = ok[0], b = ok[ok.length - 1];
-      if (b - a >= 4.5) {
-        const m = ok.reduce((k, e) => Math.abs(e - (a + b) / 2) < Math.abs(k - (a + b) / 2) ? e : k, a), cols = m - a >= 4.5 && b - m >= 4.5 ? [a, m, b] : [a, b];
-        return { score: 100 - 6 * Math.max(a + HALF, HALF - b) + cols.length, cols };
-      }
-      const e = ok.reduce((k, e) => Math.abs(e) < Math.abs(k) ? e : k);
-      return { score: 40 - 6 * Math.abs(e), cols: [e] };
-    };
-    // Over the railway the piers run along it, not square to the streets (it crosses them on the skew): a line of columns
-    // 14 m out from the line each side, just outside the four tracks, under a cap that carries the girders where they
-    // cross it. Between the two lines, a clear span over all the tracks and the platforms
-    const SKEW = 14;
-    for (const st of [H, C]) {
-      st.skew = [];
-      for (const L of [-SKEW, SKEW]) {
-        const cross = (e) => {                                    // where the line L m out crosses lat e of the street, as s
-          let prev = null;
-          for (let s = st.lo; s <= st.hi; s += 0.5) {
-            const q = st.P(s, e, 0), r = NORTH.has(q.x, q.z, 8), l = r ? r.lat : null;
-            if (l !== null && prev && Math.sign(l - L) !== Math.sign(prev[1] - L)) return prev[0] + (L - prev[1]) / (l - prev[1]) * (s - prev[0]);
-            prev = l === null ? null : [s, l];
-          }
-          return null;
-        };
-        const e0 = -HALF + 0.35, e1 = HALF - 0.35, s0 = cross(e0), s1 = cross(e1);
-        if (s0 === null || s1 === null || (st === C && Math.abs((s0 + s1) / 2 - st.cc) < HALF)) continue;   // (in the intersection it is Halsted's)
-        st.skew.push({ e0, s0, e1, s1, at: (e) => s0 + (e - e0) / (e1 - e0) * (s1 - s0) });
-      }
-    }
-    // the other piers, about 28 m apart and never more than 34 (none in the intersection, and Chicago Ave's spans end at
-    // Halsted's girders): the cheapest chain of spans and piers from one support to the next
-    const chain = (st, from, to) => {
-      const cand = [{ s: from, cost: 0 }];
-      for (let s = from + 12; s <= to - 12; s += 0.5) {
-        if (Math.abs(s - st.cc) < HALF + 3) continue;
-        const p = pierAt(st, s);
-        if (p) cand.push({ s, p, cost: Infinity });
-      }
-      cand.push({ s: to, cost: Infinity });
-      for (let i = 1; i < cand.length; i++) for (let j = i - 1; j >= 0 && cand[i].s - cand[j].s <= 45; j--) {
-        const span = cand[i].s - cand[j].s;
-        if (span < 12) continue;
-        const c = cand[j].cost + 0.05 * (span - 28) ** 2 + (span > 34 ? 50 * (span - 34) : 0) + (cand[i].p ? 0.3 * (120 - cand[i].p.score) : 0);
-        if (c < cand[i].cost) { cand[i].cost = c; cand[i].prev = cand[j]; }
-      }
-      const out = [];
-      for (let k = cand[cand.length - 1].prev; k && k.p; k = k.prev) out.unshift({ s: k.s, ...k.p });
-      return out;
-    };
-    for (const st of [H, C]) {
-      const cc = st.cc, edgeCut = [cc - HALF, cc + HALF];
-      // the girders: Halsted's run right through the intersection; Chicago's stop at Halsted's outer ones
-      const runs = st === H ? [[st.lo, st.hi]] : [[st.lo, cc - 7.2], [cc + 7.2, st.hi]];
-      st.piers = runs.flatMap(([a, b]) => {                      // (between the skewed piers too)
-        const out = []; let from = a;
-        for (const [p, q] of st.skew.map((k) => [Math.min(k.s0, k.s1), Math.max(k.s0, k.s1)]).filter(([p, q]) => q > a && p < b).sort((x, y) => x[0] - y[0])) { out.push(...chain(st, from, p)); from = q; }
-        return [...out, ...chain(st, from, b)];
-      });
-      // and Halsted's bascule bridge, from the abutment at the south bank (its backwall) to the one at the north bank
-      const spans = st.bank ? [...runs, [st.bank[0] + 0.9, st.bank[1]]] : runs;
-      for (const [a, b] of spans) for (const e of GIRDERS) {
-        const r = [a === st.lo ? a - 0.6 : a, b === st.hi || (st.bank && b === st.bank[1]) ? b + 0.6 : b], outer = Math.abs(e) > 7, sg = Math.sign(e);
-        if (outer) {                                              // the fascia girder: its web's outer face painted and stiffened, its inner face in shade
-          strip(fasciaMat, st, r, e + sg * 0.02, -DEPTH + 0.05, e + sg * 0.02, -SLAB - 0.04, 2);
-          strip(paintDark, st, r, e - sg * 0.02, -DEPTH + 0.05, e - sg * 0.02, -SLAB - 0.04);
-        } else strip(paintDark, st, r, e, -DEPTH + 0.05, e, -SLAB - 0.04);
-        strip(outer ? paint : paintDark, st, r, e - 0.225, -DEPTH, e + 0.225, -DEPTH);          // the bottom flange
-      }
-      // the slab's underside, and the drip groove along each edge where it is open to the sky; the fascia's stiffeners
-      strip(soffit, st, [st.lo - 0.9, st.hi + 0.9], -HALF, -SLAB - 0.008, HALF, -SLAB - 0.008);
-      if (st.bank) strip(soffit, st, [st.bank[0] + 0.9, st.bank[1] + 0.9], -HALF, -SLAB - 0.008, HALF, -SLAB - 0.008);
-      for (const sg of [-1, 1]) for (const r of minus(st.bank ? [[st.lo, st.hi], [st.bank[0] + 0.9, st.bank[1]]] : [[st.lo, st.hi]], edgeCut)) {
-        strip(drip, st, r, sg * (HALF - 0.12), -SLAB - 0.005, sg * (HALF - 0.08), -SLAB - 0.005);
-        for (let s = Math.ceil((r[0] - 1) / 2) * 2 + 1; s < r[1] - 0.3; s += 2) {             // (on the texture's lines)
-          const h = st.h(s);
-          quad(paint, st.P(s, sg * 7.22, h - DEPTH + 0.05), st.P(s, sg * 7.42, h - DEPTH + 0.05), st.P(s, sg * 7.42, h - SLAB - 0.04), st.P(s, sg * 7.22, h - SLAB - 0.04));
-        }
-      }
-      // cross frames between the girders, an X and a bottom strut, at most 8 m apart between supports
-      for (const [a, b] of spans) {
-        const sup = [a, ...st.piers.map((p) => p.s).filter((s) => s > a && s < b), b];
-        for (let k = 1; k < sup.length; k++) {
-          const n = Math.ceil((sup[k] - sup[k - 1]) / 8);
-          for (let j = 1; j < n; j++) {
-            const s = sup[k - 1] + (j / n) * (sup[k] - sup[k - 1]), h = st.h(s), y0 = h - DEPTH + 0.12, y1 = h - SLAB - 0.15, w = 0.05;
-            for (let g = 1; g < GIRDERS.length; g++) {
-              if (st.skew.some((k) => Math.abs(s - k.at((GIRDERS[g - 1] + GIRDERS[g]) / 2)) < 1.6)) continue;   // (not into a skewed pier's cap)
-              const l0 = GIRDERS[g - 1] + 0.05, l1 = GIRDERS[g] - 0.05, n2 = Math.hypot(l1 - l0, y1 - y0), ol = (y1 - y0) / n2 * w, oy = (l1 - l0) / n2 * w;
-              quad(paintDark, st.P(s, l0 + ol, y1 + oy), st.P(s, l1 + ol, y0 + oy), st.P(s, l1 - ol, y0 - oy), st.P(s, l0 - ol, y1 - oy));   // the X
-              quad(paintDark, st.P(s, l0 - ol, y0 + oy), st.P(s, l1 - ol, y1 + oy), st.P(s, l1 + ol, y1 - oy), st.P(s, l0 + ol, y0 - oy));
-              quad(paintDark, st.P(s - w, l0, y0), st.P(s - w, l1, y0), st.P(s + w, l1, y0), st.P(s + w, l0, y0));
-            }
-          }
-        }
-      }
-      // the abutments, where the fill ends: a form-lined wall up to the bridge seat, the seat, and the backwall behind it up
-      // to the deck; a bearing under each girder's end
-      for (const [sa, dir] of [[st.lo, 1], [st.hi, -1], ...(st.bank ? [[st.bank[1], -1]] : [])]) {
-        const h = st.h(sa), seat = h - DEPTH - 0.12;
-        const wall = (s, y0, y1) => quad(linerMat, st.P(s, -HALF, y0), st.P(s, HALF, y0), st.P(s, HALF, y1), st.P(s, -HALF, y1), [-HALF / 2.4, y0 / 2.4], [HALF / 2.4, y0 / 2.4], [HALF / 2.4, y1 / 2.4], [-HALF / 2.4, y1 / 2.4]);
-        wall(sa, -0.1, seat); wall(sa - dir * 0.9, seat, h - SLAB);
-        quad(concrete, st.P(sa, -HALF, seat), st.P(sa, HALF, seat), st.P(sa - dir * 0.9, HALF, seat), st.P(sa - dir * 0.9, -HALF, seat));
-        for (const e of GIRDERS) boxS(bearingMat, st, sa - dir * 0.3 - 0.22, sa - dir * 0.3 + 0.22, e - 0.26, e + 0.26, seat, seat + 0.12);
-      }
-      // the piers: a cap as deep as the girders (so nothing hangs lower over the tracks), on round columns
-      for (const k of st.skew) {
-        const a = st.P(k.at(GIRDERS[0]), GIRDERS[0], 0), b = st.P(k.at(GIRDERS[6]), GIRDERS[6], 0), len = a.distanceTo(b), n = Math.ceil(len / 7), h = st.h((k.s0 + k.s1) / 2);
-        const m = a.clone().lerp(b, 0.5), dx = (b.x - a.x) / len, dz = (b.z - a.z) / len;      // (from one fascia girder to the other)
-        put(concrete, BOX, facing(m.x, (h - DEPTH - 0.05 + h - SLAB) / 2, m.z, dx, dz, 1.4, DEPTH - SLAB + 0.05, len));
-        for (let i = 0; i < n; i++) {
-          const c = a.clone().lerp(b, (i + 0.5) / n);
-          if (colFree(c.x, c.z)) put(concrete, COL, facing(c.x, (h - DEPTH - 0.05 - 0.3) / 2, c.z, 1, 0, 1, h - DEPTH - 0.05 + 0.3, 1));
-        }
-      }
-      for (const p of st.piers) {
-        const h = st.h(p.s);
-        boxS(concrete, st, p.s - 0.7, p.s + 0.7, -HALF + 0.35, HALF - 0.35, h - DEPTH - 0.05, h - SLAB);
-        for (const e of p.cols) put(concrete, COL, frame(st, p.s, e, (h - DEPTH - 0.05 - 0.3) / 2, 1, h - DEPTH - 0.05 + 0.3, 1));
-      }
-    }
-
-    /* on the decks: street lights, the intersection's signals, CTA's bus stops, and a bus */
-    // Chicago's standard: a gray steel pole, its arm reaching out over the road to an LED cobra head 9.1 m up, about every
-    // 30 m along each side (staggered); not by the corners, where the signals are, nor in front of the stairs
-    const LIGHT = 9.1, ARM = 2.4;
-    for (const st of [H, C]) for (const sg of [-1, 1]) for (let s = st.on + 6 + (sg > 0 ? 15 : 0); s < st.off - 4; s += 30) {
-      if (Math.abs(s - st.cc) < HALF + 9 || st.gaps[sg].some(([a, b]) => s > a - 2 && s < b + 2)) continue;
-      const lat = sg * (HALF - PAR_W - 0.3), y0 = st.h(s) + CURB;
-      put(poleMat, BOX, frame(st, s, lat, y0 + 0.3, 0.36, 0.6, 0.36));
-      put(poleMat, POLE, frame(st, s, lat, y0 + (LIGHT + 0.6) / 2, 1, LIGHT - 0.6, 1));
-      seg(poleMat, st, s, lat, y0 + LIGHT - 0.35, lat - sg * ARM, y0 + LIGHT + 0.2, 0.09);
-      put(headMat, BOX, frame(st, s, lat - sg * (ARM + 0.3), y0 + LIGHT + 0.14, 0.34, 0.14, 0.8));
-    }
-    // the signals (galvanized poles and mast arms; black heads on yellow-bordered backplates, all assumed): a pole at each
-    // corner, its mast arm out over the far side of one approach. Halsted has the green; Chicago waits at red
-    const headTex = (lit) => tex(64, 160, (c) => {
-      c.fillStyle = "#f0c000"; c.fillRect(0, 0, 64, 160);
-      c.fillStyle = "#16181a"; c.fillRect(5, 5, 54, 150);
-      ["#ff3b2f", "#ffb000", "#3dffa0"].forEach((col, i) => { c.fillStyle = i === lit ? col : "#2c2f31"; c.beginPath(); c.arc(32, 31 + i * 49, 19, 0, Math.PI * 2); c.fill(); });
-    });
-    const greenHead = new THREE.MeshBasicMaterial({ map: headTex(2) }), redHead = new THREE.MeshBasicMaterial({ map: headTex(0) });
-    const pedTex = (walk) => tex(48, 48, (c) => {
-      c.fillStyle = "#16181a"; c.fillRect(0, 0, 48, 48); c.fillStyle = walk ? "#f4f4ee" : "#ff8a1e";
-      if (walk) { c.beginPath(); c.arc(24, 10, 4, 0, 7); c.fill(); c.fillRect(21, 15, 6, 15); c.fillRect(17, 29, 4, 14); c.fillRect(27, 29, 4, 14); }
-      else { c.fillRect(17, 16, 14, 18); for (let k = 0; k < 4; k++) c.fillRect(17 + k * 3.6, 6, 2.6, 12); c.fillRect(31, 22, 6, 4); }
-    });
-    const walkHead = new THREE.MeshBasicMaterial({ map: pedTex(true) }), handHead = new THREE.MeshBasicMaterial({ map: pedTex(false) });
-    const face = (mat, m, w, h) => quad(mat, V(-w / 2, -h / 2, 0).applyMatrix4(m), V(w / 2, -h / 2, 0).applyMatrix4(m), V(w / 2, h / 2, 0).applyMatrix4(m), V(-w / 2, h / 2, 0).applyMatrix4(m));
-    const CORNER = 6.9, base = DECK + CURB;                        // the poles stand back on the corners' sidewalks
-    for (const [sx, sz, ax, az, lit] of [[1, -1, -1, 0, greenHead], [-1, 1, 1, 0, greenHead], [-1, -1, 0, 1, redHead], [1, 1, 0, -1, redHead]]) {
-      const px = HX + sx * CORNER, pz = CZ + sz * CORNER, fx = ax ? 0 : -sx, fz = ax ? -sz : 0;   // the arm along (ax, az); its heads face back across the intersection
-      put(poleMat, POLE, facing(px, base + 3, pz, 1, 0, 1.6, 6, 1.6));
-      put(poleMat, BOX, facing(px, base + 0.25, pz, 1, 0, 0.5, 0.5, 0.5));
-      const ARM2 = 6.2, ya = base + 5.75;
-      put(poleMat, BOX, facing(px + ax * ARM2 / 2, ya, pz + az * ARM2 / 2, ax || 0.0001, az, 0.14, 0.14, ARM2));
-      for (const k of [2.4, 5.2]) {                               // two heads over the approach's lanes
-        const hx = px + ax * k, hz = pz + az * k, m = facing(hx, ya - 0.75, hz, fx, fz);
-        put(signalMat, BOX, facing(hx, ya - 0.75, hz, fx, fz, 0.36, 1.05, 0.26));
-        face(lit, m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.135)), 0.58, 1.3);
-      }
-      // a pedestrian head on the pole for each crosswalk at this corner: walk across Chicago (with Halsted's green), not across Halsted
-      for (const [dx, dz, mat] of [[-sx, 0, handHead], [0, -sz, walkHead]]) {   // (each faces those waiting on the far side)
-        const m = facing(px + dx * 0.25, base + 2.7, pz + dz * 0.25, dx || 0.0001, dz);
-        put(signalMat, BOX, m.clone().scale(V(0.42, 0.42, 0.24)));
-        face(mat, m.clone().multiply(new THREE.Matrix4().makeTranslation(0, 0, 0.125)), 0.36, 0.36);
-      }
-    }
-    // CTA's bus stops (CTA's positions, each moved onto the sidewalk on its side of the film's narrower street): a sign
-    // on a pole, facing the buses coming in (the sign's design simplified)
-    const stopTex = (route, name, dir) => tex(120, 180, (c) => {
-      c.fillStyle = "#ffffff"; c.fillRect(0, 0, 120, 180);
-      c.fillStyle = "#0b5aa6"; c.fillRect(0, 0, 120, 46);
-      c.textAlign = "center"; c.fillStyle = "#ffffff"; c.font = "bold 24px Arial, Helvetica, sans-serif"; c.fillText("CTA", 60, 24);
-      c.font = "bold 13px Arial, Helvetica, sans-serif"; c.fillText("BUS STOP", 60, 40);
-      c.fillStyle = "#111"; c.fillRect(14, 54, 92, 64); c.fillStyle = "#fff"; c.font = "bold 52px Arial, Helvetica, sans-serif"; c.fillText(route, 60, 106);
-      c.fillStyle = "#111"; c.font = "bold 19px Arial, Helvetica, sans-serif"; c.fillText(name, 60, 144);
-      c.font = "14px Arial, Helvetica, sans-serif"; c.fillText(dir, 60, 166);
-      c.strokeStyle = "#9a9a9a"; c.lineWidth = 3; c.strokeRect(1.5, 1.5, 117, 177);
-    });
-    const STOPS = [[-87.647606, 41.896724, H, 1, "8", "Halsted", "Northbound"], [-87.647853, 41.896104, H, -1, "8", "Halsted", "Southbound"],
-      [-87.647269, 41.896297, C, 1, "66", "Chicago", "Eastbound"], [-87.648183, 41.896518, C, -1, "66", "Chicago", "Westbound"]];
-    for (const [lon, lat0, st, sg, route, name, dir] of STOPS) {
-      const q = lonLat(lon, lat0), s = st.sOf(q.x, q.z), lat = sg * (st === H ? st.curb + BIKE + 0.3 : st.curb + 0.35), y = st.h(s) + CURB;
-      st.stop = st.stop || {}; st.stop[sg] = s;
-      put(poleMat, BOX, frame(st, s, lat, y + 1.45, 0.06, 2.9, 0.06));
-      const mat = new THREE.MeshStandardMaterial({ map: stopTex(route, name, dir), roughness: 0.6 });
-      for (const k of [-1, 1]) {                                  // both faces, each the right way round: toward the buses coming in (-sg along), and away
-        const ds = -sg * k * 0.012, w = 0.225 * sg * k;
-        quad(mat, st.P(s + ds, lat - w, y + 2.15), st.P(s + ds, lat + w, y + 2.15), st.P(s + ds, lat + w, y + 2.83), st.P(s + ds, lat - w, y + 2.83));
-      }
-    }
-    // a bus waiting at the #8's northbound stop: a generic 40-foot low-floor bus in CTA's white, its blue and red stripe, "8 Halsted" on its signs
-    {
-      const BL = 12.2, BW = 2.59, B0 = 0.3, B1 = 3.2;             // length, width, body from 0.3 to 3.2 m above the road
-      const busTex = tex(1024, 512, (c) => {
-        const side = (x0, frontRight, doors) => {                 // 512 x 256 at the top: m meters from the rear, at y meters up
-          const X = (m) => x0 + (frontRight ? m : BL - m) / BL * 512, Y = (y) => 256 - (y - B0) / (B1 - B0) * 256;
-          const rect = (m0, m1, y0, y1, col) => { c.fillStyle = col; const a = X(m0), b = X(m1); c.fillRect(Math.min(a, b), Y(y1), Math.abs(b - a), Y(y0) - Y(y1)); };
-          rect(0, BL, B0, B1, "#f3f4f1"); rect(0, BL, 3.02, B1, "#d4d7d8");
-          rect(0.4, BL - 0.15, 1.3, 2.72, "#1f2a31");
-          for (let m = 1.6; m < BL - 1; m += 1.45) rect(m, m + 0.07, 1.3, 2.72, "#e9ebe8");     // window pillars
-          rect(0, BL, 0.5, 0.8, "#0b5ca8"); rect(0, BL, 0.84, 0.92, "#c8212f");
-          if (doors) for (const [m0, m1] of [[BL - 1.85, BL - 0.65], [4.5, 5.7]]) { rect(m0, m1, 0.36, 2.78, "#cfd3d4"); rect(m0 + 0.06, m1 - 0.06, 0.42, 2.72, "#25313a"); rect((m0 + m1) / 2 - 0.02, (m0 + m1) / 2 + 0.02, 0.42, 2.72, "#cfd3d4"); }
-          c.fillStyle = "#151617";
-          for (const m of [BL - 2.25, BL - 9.25]) { c.beginPath(); c.ellipse(X(m), 256, 0.66 / BL * 512, 0.7 / (B1 - B0) * 256, 0, Math.PI, 0); c.fill(); }
-          c.fillStyle = "#0b5ca8"; c.font = "bold 26px Arial, Helvetica, sans-serif"; c.textAlign = "center"; c.fillText("CTA", X(BL * 0.42), Y(1.08));
-        };
-        side(0, true, true); side(512, false, false);             // its right (curb) side with the doors, and its left
-        const end = (x0, front) => {                              // 256 x 256 below: x across its width, y up
-          const X = (w) => x0 + w / BW * 256, Y = (y) => 512 - (y - B0) / (B1 - B0) * 256, rect = (w0, w1, y0, y1, col) => { c.fillStyle = col; c.fillRect(X(w0), Y(y1), X(w1) - X(w0), Y(y0) - Y(y1)); };
-          rect(0, BW, B0, B1, "#f3f4f1"); rect(0, BW, 0.5, 0.8, "#0b5ca8"); rect(0, BW, B0, 0.46, "#2b2e30");
-          if (front) {
-            rect(0.08, BW - 0.08, 1.05, 2.45, "#1c262d"); rect(0.2, BW - 0.2, 2.55, 2.95, "#0d0d0d");
-            c.fillStyle = "#ffb21e"; c.font = "bold 30px Arial, Helvetica, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("8  Halsted", X(BW / 2), Y(2.75));
-            for (const w of [0.18, BW - 0.48]) rect(w, w + 0.3, 0.62, 0.78, "#f6f2dc");
-          } else {
-            rect(0.35, BW - 0.35, 1.1, 2.0, "#9ea4a6"); rect(BW / 2 - 0.35, BW / 2 + 0.35, 2.55, 2.95, "#0d0d0d");
-            c.fillStyle = "#ffb21e"; c.font = "bold 30px Arial, Helvetica, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("8", X(BW / 2), Y(2.75));
-            for (const w of [0.1, BW - 0.3]) rect(w, w + 0.2, 0.95, 1.6, "#b3191c");
-          }
-        };
-        end(0, true); end(256, false);
-        c.fillStyle = "#d9dcdc"; c.fillRect(512, 256, 512, 256); c.fillStyle = "#b9bdbe"; c.fillRect(560, 300, 160, 168);     // the roof, and its air conditioning
-      });
-      const busMat = std({ map: busTex, roughness: 0.5 }), dark = std({ color: 0x161718 }), roofMat = std({ color: 0xc4c8c9, roughness: 0.6 });
-      busTex.wrapS = busTex.wrapT = THREE.ClampToEdgeWrapping;
-      const s = H.stop[1] + 1.0 - BL / 2, lat = H.curb / 2, y = H.h(s) + 0.02;   // in the middle of the northbound lane, its front door at the sign
-      const M = frame(H, s, lat, y), P = (x, yy, z) => V(x, yy, z).applyMatrix4(M);
-      const uv = (px, py) => [px / 1024, 1 - py / 512];
-      const r4 = (a, b, c2, d, x0, y0, x1, y1) => quad(busMat, a, b, c2, d, uv(x0, y1), uv(x1, y1), uv(x1, y0), uv(x0, y0));   // corners as seen from outside: bottom left first
-      const x = BL / 2, z = BW / 2;
-      r4(P(-x, B0, z), P(x, B0, z), P(x, B1, z), P(-x, B1, z), 0, 0, 512, 256);           // right side
-      r4(P(x, B0, -z), P(-x, B0, -z), P(-x, B1, -z), P(x, B1, -z), 512, 0, 1024, 256);    // left side
-      r4(P(x, B0, z), P(x, B0, -z), P(x, B1, -z), P(x, B1, z), 0, 256, 256, 512);         // front
-      r4(P(-x, B0, -z), P(-x, B0, z), P(-x, B1, z), P(-x, B1, -z), 256, 256, 512, 512);   // rear
-      r4(P(-x, B1, z), P(x, B1, z), P(x, B1, -z), P(-x, B1, -z), 512, 256, 1024, 512);    // roof
-      quad(dark, P(-x, B0, z), P(x, B0, z), P(x, B0, -z), P(-x, B0, -z));
-      for (const ax of [x - 2.25, x - 9.25]) for (const k of [-1, 1]) put(dark, WHEEL, M.clone().multiply(new THREE.Matrix4().makeTranslation(ax, 0.5, k * (z - 0.2))));
-      put(roofMat, BOX, M.clone().multiply(new THREE.Matrix4().makeTranslation(-x + 2.6, B1 + 0.18, 0)).scale(V(3.6, 0.36, 2.0)));
-    }
-
-    for (const [mat, B] of batches) {
-      const g = new THREE.BufferGeometry();
-      g.setAttribute("position", new THREE.Float32BufferAttribute(B.p, 3));
-      g.setAttribute("uv", new THREE.Float32BufferAttribute(B.uv, 2));
-      g.computeVertexNormals();
-      scene.add(new THREE.Mesh(g, mat));
-    }
-
-    // and on across the North Branch: the Chicago Ave bridge, at street level from the foot of the viaduct's ramp
-    // to where the avenue picks up again on the east bank (its bascule leaves are assumed down, its girders 1.6 m deep)
-    const wallMat = new THREE.MeshStandardMaterial({ color: 0xa9aaa2, roughness: 0.95, side: THREE.DoubleSide });
-    const roadMat = new THREE.MeshStandardMaterial({ color: 0x45484b, roughness: 1, side: THREE.DoubleSide });
-    const underMat = new THREE.MeshStandardMaterial({ color: 0x5b5d59, roughness: 1, side: THREE.DoubleSide });
-    {
-      const ax = -2084, az = CZ, bx = -1972, bz = -3610, len = Math.hypot(bx - ax, bz - az), ux = (bx - ax) / len, uz = (bz - az) / len, n = Math.ceil(len / 4);
-      const P = (i, lat, y) => { const s2 = (i / n) * len; return new THREE.Vector3(ax + ux * s2 - uz * lat, y, az + uz * s2 + ux * lat); };
-      ribbon((i) => [P(i, -VIA_HALF, 0.03), P(i, VIA_HALF, 0.03)], n, roadMat);
-      ribbon((i) => [P(i, -VIA_HALF, -1.6), P(i, VIA_HALF, -1.6)], n, underMat);
-      for (const lat of [-VIA_HALF, VIA_HALF]) {
-        ribbon((i) => [P(i, lat, -1.6), P(i, lat, 0.03)], n, wallMat);                               // the girders' faces
-        ribbon((i) => [P(i, lat * 0.97, 0.03), P(i, lat * 0.97, 1.15)], n, new THREE.MeshStandardMaterial({ color: 0x3f5560, roughness: 0.6, metalness: 0.4, side: THREE.DoubleSide, transparent: true, opacity: 0.55 }));   // open steel railings
-      }
-    }
+    const framePosts = [];                                        // the overhead's frames' posts, every 30 m (see the overhead)
+    for (let d = PORTAL2 + 12; d < LENGTH; d += 30) for (const lat of framePost(frameD(d))) framePosts.push(at(frameD(d), lat).p);
+    const via = buildChicagoHalstedViaducts({ THREE, origin: city.origin, canvas: hiCanvas, framePosts, foot: 0.1 });
+    scene.add(via);
+    COLUMNS.push(...via.userData.columns);                        // (for the crowd and the signs)
   }
 
   /* ---- the ramps' retaining walls and the two portals ---- */
@@ -3062,7 +2599,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // A wall across the line with the bore cut out of it, facing along the track.
   const boreWall = (d, halfW, bottom, top, mat, clipWorldY = null) => {
     const s = new THREE.Shape([V2(-halfW, bottom), V2(halfW, bottom), V2(halfW, top), V2(-halfW, top)]);
-    const hole = new THREE.Path(); hole.absarc(0, CY, R - 0.04, 0, Math.PI * 2, true); s.holes.push(hole);
+    const hole = new THREE.Path(); hole.absarc(0, CY, R - 0.02, 0, Math.PI * 2, true); s.holes.push(hole);
     const q = at(d);
     const g = new THREE.ShapeGeometry(s, 48);
     if (clipWorldY !== null) {
@@ -3280,7 +2817,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const [d, back] of [[F, true], [T, false]]) {
       const sh = new THREE.Shape([V2(-HALL, -0.14), V2(HALL, -0.14)]);
       for (let i = 0; i <= 48; i++) { const x = HALL - (i / 48) * 2 * HALL; sh.lineTo(x, vaultY(S, x, d) + 0.05); }
-      const hole = new THREE.Path(); hole.absarc(0, CY, R - 0.04, 0, Math.PI * 2, true); sh.holes.push(hole);
+      const hole = new THREE.Path(); hole.absarc(0, CY, R - 0.02, 0, Math.PI * 2, true); sh.holes.push(hole);
       const q = at(d), m = new THREE.Mesh(new THREE.ShapeGeometry(sh, 48), screenMat);
       m.position.copy(q.p); m.lookAt(back ? q.p.clone().add(q.tan) : q.p.clone().sub(q.tan)); scene.add(m);
     }
@@ -3711,12 +3248,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         const r0 = H1f(sg * W), r1 = reach(sg * W);
         ribbon((i) => { const d = r0 + i * (r1 - r0); return [at(d, sg * W, Y).p, at(d, sg * W, Y + 1.1).p]; }, 1, glass);
         ribbon((i) => { const d = r0 + i * (r1 - r0); return [at(d, sg * W, Y + 1.1).p, at(d, sg * W, Y + 1.17).p]; }, 1, handrail);
-        // columns between our tracks and the freight tracks, every 9 m or so (clear of the wires' frames, which stand on the same line)
-        const cl = sg * 7.97, c0 = M0f(cl) + 0.5, nC = Math.round((reach(cl) - 1 - c0) / 9);
+        // columns every 9 m or so (clear of the wires' frames, which stand on the same line): on the left beside our track; on the
+        // right past the freight track, each with a beam out to it over that track (none between it and ours: Steven, 2026-12-25)
+        const cl = sg * 8.55, c0 = M0f(cl) + 0.5, nC = Math.round((reach(cl) - 1 - c0) / 9);
         for (let k = 0; k <= nC; k++) {
           let d = c0 + (reach(cl) - 1 - c0) * k / nC;
           for (let j = 0; j < 8 && COLUMNS.some((c) => { const p = at(d, cl).p; return Math.hypot(c.x - p.x, c.z - p.z) < 1.4; }); j++) d += k ? -0.4 : 0.4;
-          post(d, cl, -0.1, Y - GIRD, 0.45, mzSteel);
+          if (sg < 0) { post(d, cl, -0.1, Y - GIRD, 0.45, mzSteel); continue; }
+          let far = LOW.freight(d) + 3.05;
+          for (let j = 0; j < 8 && COLUMNS.some((c) => { const p = at(d, far).p; return Math.hypot(c.x - p.x, c.z - p.z) < 1.2; }); j++) { d += k ? -0.4 : 0.4; far = LOW.freight(d) + 3.05; }
+          post(d, far, -0.1, Y - GIRD, 0.45, mzSteel);
+          block(d - 0.2, d + 0.2, (W + far + 0.25) / 2, far + 0.25 - W, Y - GIRD, Y - SLAB, mzSteel);
         }
         if (sg < 0) continue;
         // the elevator: a glazed shaft in the middle of the island, short of the stair, from the platform into the house near its far end
@@ -4012,8 +3554,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       }
       // the name in big letters along the canopy's front edge, facing Halsted, standing just proud of its sloping metal edge
       {
-        const y = Y + HF - 0.05, f = (l) => R1(l) + 0.62, a = at(f(-5), -5, y).p, b = at(f(5), 5, y).p, q = a.clone().add(b).multiplyScalar(0.5);
+        const y = Y + HF - 0.05, [a, b] = [-RW, RW].map((l) => at(R1(l) + 0.45, l * (RW + 0.45) / RW, y).p), q = a.clone().add(b).multiplyScalar(0.5);   // (the edge's top runs straight from corner to corner)
         const n = new THREE.Vector3().crossVectors(b.clone().sub(a), new THREE.Vector3(0, 1, 0)).normalize();
+        q.addScaledVector(n, -0.12);   // (n points back to the house)
         const m = twoSided(nameTex, 5.6, 1.4, nameTex); m.position.copy(q); m.lookAt(q.clone().add(n)); scene.add(m);
       }
     }
@@ -4226,7 +3769,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // 18th's: up onto the East 18th St footbridge, which crosses just past the north end of the island
   islandStation(M18, M18.island.edges, { top: BRIDGE_DECK, reach: (side) => bridgeCross(side) - BRIDGE_W / 2 });
   // Chicago/Halsted's: where a line `side` metres from the centreline passes under the Halsted St viaduct's east edge
-  openStation(CH, { top: VIA_DECK + 0.135, mezz: true, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > VIA_X(at(d, side).p.z) + VIA_HALF) d += 0.25; return d; } });
+  openStation(CH, { top: VIA_DECK + 0.135, mezz: true, reach: (side) => { let d = CH.d; while (d < LENGTH - 5 && at(d, side).p.x > chicagoHalstedEastEdge(at(d, side).p.z)) d += 0.25; return d; } });
   // Clybourn's: stairs down from each platform to a pedestrian tunnel under the tracks (assumed)
   openStation(CLY, { top: -3.6, down: true, reach: () => CLY.bridge });
   // (and the new stops on the UP North, all assumed, likewise)
@@ -4955,13 +4498,21 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (let i = 1; i <= run.n; i++) tf[i] = tf[i - 1] + (run.ts[i] - run.ts[i - 1]) / speedupAt(run.x0 + (i - 0.5) * run.ds);
     return Object.assign(run, { tf });
   };
+  // the film times (s) at which the train stopped at these two before the Low Line's new route (assets/low-line-route.js, 2026-12-25)
+  // moved the curves between them: the runs to them are played a few hundredths of a second faster to keep them, so that the
+  // captions, cards and shots still fall where they did
+  const STOPS_AT = new Map([[CH, 233.005], [CALLS[CALLS.indexOf(CH) + 1], 251.109]]);
   const phases = [];
   {
     // standing at 63rd as the film opens; then each run, and the stop at its end; and at the last, Howard/Clark, the
     // train stands with its doors open (no dissolve, no doors closing: `final`) until the film fades to the credits
     phases.push({ T: dwellOf(S63), station: S63 });
+    let t = dwellOf(S63);
     for (let i = 1; i < CALLS.length; i++) {
       const run = withFilmTime(fastest(CALLS[i - 1].stop, CALLS[i].stop)), final = CALLS[i] === HC;
+      const keep = STOPS_AT.has(CALLS[i]) ? (STOPS_AT.get(CALLS[i]) - t) / run.tf[run.n] : 1;
+      if (keep !== 1) for (let k = 0; k <= run.n; k++) run.tf[k] *= keep;
+      t += run.tf[run.n] + (final ? FINAL_DWELL : dwellOf(CALLS[i]));
       phases.push({ run, T: run.tf[run.n] }, { T: final ? FINAL_DWELL : dwellOf(CALLS[i]), station: CALLS[i], final });
     }
   }
@@ -6471,9 +6022,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // for tools (tools/scene-lint.mjs): the scene, the people standing at stations, the alignment, the stations
   // (our two tracks: in the tunnel only the train's outline is checked, as its walls stand closer than a surface track's 8 ft)
   for (const k of [0, 1]) for (const [a, b, under] of [[S0, PORTAL], [PORTAL, PORTAL2, true], [PORTAL2, LENGTH]]) lintPaths.push({ name: `our ${k ? "east" : "west"} track${under ? " (tunnel)" : ""}`, lowWidth: 2.9, ...(under ? { clearance: 0 } : {}),
-    points: Array.from({ length: Math.floor((b - a) / 5) + 1 }, (_, i) => at(a + i * 5, railAt(k, a + i * 5)).p.toArray()) });
+    points: Array.from({ length: Math.floor((b - a) / 5) + 1 }, (_, i) => [...at(a + i * 5, railAt(k, a + i * 5)).p.toArray(), bankAt(a + i * 5)]) });
   const debug = { THREE, scene, renderer, paths: lintPaths, origin: city?.origin ?? null, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
-  return { scene, debug, render, preview, view, platform, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
+  return { scene, debug, render, preview, view, platform, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, stopTimes: phases.filter((ph) => ph.station).map((ph) => +ph.t0.toFixed(3)), stopDs: CALLS.map((S) => +S.stop.toFixed(2)), duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
     spots: Object.fromEntries([["lakeside", [-87.612514, 41.852671]], ["addison", BROWN_ADDISON[0][0]]].map(([k, [lon, lat]]) => {
