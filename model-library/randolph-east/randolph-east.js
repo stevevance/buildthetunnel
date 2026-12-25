@@ -269,7 +269,8 @@ function facade(THREE, L, seed) {
   return t;
 }
 
-export function buildRandolphEast({ THREE, origin = RANDOLPH_EAST_CENTRE } = {}) {
+// skip: names of BUILDINGS to leave out, where a detailed model of its own stands instead
+export function buildRandolphEast({ THREE, origin = RANDOLPH_EAST_CENTRE, skip = [] } = {}) {
   // One matte material per look (roughness >= 0.5, metalness <= 0.2, so MapLibre shows no white streaks)
   // Glass at 0.7 / 0.1: at 0.55 / 0.15 the dark towers glared on the Development Map (2026-12-12)
   const M = {};
@@ -283,7 +284,7 @@ export function buildRandolphEast({ THREE, origin = RANDOLPH_EAST_CENTRE } = {})
   }
   const s = Object.fromEntries(Object.keys(M).map((k) => [k, soup()]));
 
-  for (const b of BUILDINGS) for (const m of b.masses) {
+  for (const b of BUILDINGS.filter((b) => !skip.includes(b.name))) for (const m of b.masses) {
     // Inset first, then clip: clipped the other way round, the inset pulled both halves of a split tower back from
     // the cut and left a 0.25 m see-through slot to the lower half's roof (a white streak down One Pru's south face)
     let r = inset(clean(pts(m.ring)), 0.15 * m.rank);
@@ -292,6 +293,7 @@ export function buildRandolphEast({ THREE, origin = RANDOLPH_EAST_CENTRE } = {})
     roof(THREE, s.roof, r, m.top);
   }
   // Two Prudential Plaza's crown: two setbacks, the pyramid and the spire (assumed, see the header)
+  if (!skip.includes("two-prudential-plaza")) {
   const p2 = clean(pts("pru2"));
   [[2.5, 232.0], [5.0, 240.0]].reduce((y0, [d, y1]) => {
     const r = inset(p2, d); walls(s.pru2, r, y0 - 0.3, y1, LOOKS.pru2); roof(THREE, s.roof, r, y1); return y1;
@@ -299,13 +301,16 @@ export function buildRandolphEast({ THREE, origin = RANDOLPH_EAST_CENTRE } = {})
   const [px, pz] = centroid(p2);
   pyramid(s.crown, inset(p2, 6.5), 239.8, [px, 282.0, pz]);
   post(s.spire, px, pz, 279.0, 303.0, 0.9, 0.05);
+  }
   // 340 on the Park's crown, set 3 m in
   const c340 = inset(clean(pts("p340")), 3.0);
   walls(s.p340, c340, 203.5, 212.8, LOOKS.p340); roof(THREE, s.roof, c340, 212.8);
   // One Prudential Plaza's mast, on its OSM node ring (published 278 m)
+  if (!skip.includes("one-prudential-plaza")) {
   const [mx, mz] = centroid(clean(pts("pru1Mast")));
   post(s.mast, mx, mz, 179.5, 200.0, 1.5, 1.5);
   post(s.mast, mx, mz, 199.8, 278.0, 0.6, 0.12);
+  }
 
   const group = new THREE.Group();
   group.name = "randolph-east";
@@ -326,7 +331,7 @@ export function buildRandolphEast({ THREE, origin = RANDOLPH_EAST_CENTRE } = {})
   });
   tri(pr, [[A[0], 1, A[1]], [Bp[0], 1, Bp[1]], [P[0], 1, P[1]]], [[0, 0], [1, 0], [0.5, 1]], [0, 1, 0]);
   const aon = clean(pts("aon")), piers = [];
-  aon.forEach((a, i) => {
+  if (!skip.includes("aon-center")) aon.forEach((a, i) => {
     const b = aon[(i + 1) % aon.length], len = Math.hypot(b[0] - a[0], b[1] - a[1]);
     if (len < 4) return;
     const n = Math.floor(len / 1.52), [nx, nz] = outward(a, b);
