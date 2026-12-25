@@ -7,8 +7,8 @@
  *
  * Windows, lights and bumpers are let into the paint: the paint under them is cut away, so that nothing flickers.
  *
- * Local metres: x forward, y up, z to the car's right; y = 0 is the road under the tires. Two levels of detail. 10,035 to 11,303 triangles
- * near and 3,297 to 3,590 far; three materials shared by all cars (paint, glass and lights, trim). Notes: chicago-cars.md
+ * Local metres: x forward, y up, z to the car's right; y = 0 is the road under the tires. Two levels of detail. 10,035 to 11,972 triangles
+ * near and 3,431 to 3,772 far; three materials shared by all cars (paint, glass and lights, trim). Notes: chicago-cars.md
  *
  *   import { buildCars, buildCar, CAR_KINDS, PAINT } from "./chicago-cars.js";
  *   const { group } = buildCars({ THREE, cars: [{ x, z, heading, kind, color, near }] });   // many, instanced
@@ -16,7 +16,7 @@
  */
 const DARK = 0x0e1011, GLASS = 0x10161b, RED = 0xa3110d, DEEP = 0x5c0c0a, LENS = 0x9aa4ab, LAMP = 0xf4f7f8, AMBER = 0xd77a1c, CHROME = 0xc3c8cb, PLASTIC = 0x232527, PLATE = 0xdfe3e6;
 const CARS = [
-  { id: "honda-civic", name: "Honda Civic", L: 4.63, W: 1.8, ax: [1.42, -1.28], r: 0.335, sill: 0.2, nose: 0.12, tail: 0.09, bow: 0.2, lean: 0.36, clad: 0.05, rim: [5, 0.046, 0.034, 2], duo: 1, scoop: 0.035, shoulder: 0.94, waist: 0.028, mirror: [0.08, 0.054, 0.104], refined: 1, gap: 0.035,
+  { id: "honda-civic", name: "Honda Civic", L: 4.63, W: 1.8, ax: [1.42, -1.28], r: 0.335, sill: 0.2, nose: 0.12, tail: 0.09, bow: 0.2, lean: 0.36, clad: 0.05, rim: [5, 0.036, 0.03, 2], duo: 1, scoop: 0.035, shoulder: 0.94, waist: 0.028, mirror: [0.08, 0.054, 0.104], refined: 1, gap: 0.035,
     top: [[2.315, 0.79], [2.27, 0.835], [2, 0.905], [1.6, 0.96], [1.2, 1.0], [0.35, 1.345], [-0.05, 1.412], [-0.45, 1.416], [-0.95, 1.365], [-1.45, 1.235], [-1.88, 1.105], [-2.12, 1.085], [-2.25, 1.09], [-2.315, 1.045]],
     belt: [[2.315, 0.735], [2, 0.835], [1.2, 0.92], [0, 0.945], [-1.4, 1.0], [-2.1, 1.02], [-2.315, 0.99]],
     screen: [1.1, 0.36], rear: [-1.84, -1.0], glass: [[0.86, -0.12], [-0.2, -1.0], [-1.07, -1.56]], pillars: 3 },
@@ -32,8 +32,13 @@ const CARS = [
     top: [[2.205, 0.95], [2.17, 1.03], [1.9, 1.075], [1.3, 1.12], [1.05, 1.135], [0.55, 1.55], [0.35, 1.625], [-0.4, 1.655], [-1.5, 1.64], [-1.92, 1.6], [-2.04, 1.36], [-2.13, 1.16], [-2.205, 1.12]],
     belt: [[2.205, 0.9], [1.9, 1.02], [1, 1.07], [-1.8, 1.09], [-2.205, 1.065]],
     screen: [1.0, 0.57], rear: [-2.085, -1.95], glass: [[0.72, -0.1], [-0.2, -0.95], [-1.08, -1.72]], pillars: 2, wiper: 1 },
+  // not one of the four drawn at random: made to compare with the Civic (Steven, 2026-12-25), so only drawn when asked for by name
+  { id: "honda-accord", name: "Honda Accord", extra: 1, L: 4.882, W: 1.862, ax: [1.5, -1.33], r: 0.35, sill: 0.2, nose: 0.11, tail: 0.08, bow: 0.18, lean: 0.36, clad: 0.05, rim: [5, 0.045, 0.05, 1], duo: 1, scoop: 0.03, shoulder: 0.945, waist: 0.024, mirror: [0.085, 0.06, 0.108], refined: 1, gap: 0.035,
+    top: [[2.441, 0.79], [2.4, 0.835], [2.1, 0.92], [1.6, 0.985], [1.15, 1.03], [0.25, 1.375], [-0.15, 1.445], [-0.55, 1.45], [-1.1, 1.4], [-1.65, 1.26], [-2.03, 1.14], [-2.25, 1.115], [-2.38, 1.105], [-2.441, 1.04]],
+    belt: [[2.441, 0.74], [2.1, 0.85], [1.15, 0.94], [0, 0.965], [-1.5, 1.005], [-2.2, 1.03], [-2.441, 0.985]],
+    screen: [1.05, 0.26], rear: [-1.99, -1.12], glass: [[0.8, -0.22], [-0.3, -1.12], [-1.2, -1.74]], pillars: 3 },
 ];
-export const CAR_KINDS = CARS.map((c) => c.id);
+export const CAR_KINDS = CARS.filter((c) => !c.extra).map((c) => c.id);
 // the colors most American cars come in: white, silver, gray and black first
 export const PAINT = [0xe9e9e7, 0xe9e9e7, 0xd2d4d5, 0xa9adb0, 0xa9adb0, 0x6d7276, 0x4a4e52, 0x17191b, 0x17191b, 0x202326, 0x7a1719, 0x9b1c1c, 0x1f3b63, 0x2c5a86, 0x71695c, 0x2f4538];
 
@@ -126,6 +131,7 @@ function shape(THREE, c, fine) {
   const plate = (s, y, out) => end("trim", s, 0, 0.152 / (s > 0 ? wn : wt), y - 0.075, y + 0.075, PLATE, out);
 
   /* faces and tails, one by one */
+  const crease = (x0, x1, y0, y1, up, w) => { const n = fine ? 20 : 5, p = (i, [dy, o]) => { const x = x0 + (x1 - x0) * i / n, y = y0 + (y1 - y0) * i / n + dy, k = Math.min(1, i / 3, (n - i) / 3); return (s) => [x, y, s * (sideZ(x, y) + 0.002 + o * k)]; }; for (const s of [1, -1]) for (let i = 0; i < n; i++) for (const [a, b, q] of [[[-w, 0], [0, up], [0, -0.5, s]], [[0, up], [0.012, 0], [0, 1, s * 0.4]]]) quad("paint", p(i, a)(s), p(i + 1, a)(s), p(i + 1, b)(s), p(i, b)(s), q); };
   if (c.id === "honda-civic") {
     // the front: a deep black wing from lamp to lamp, its glossy bar dipping to a blank badge; tall lamps swept back under it
     const d = (x) => h - x, lo = (x) => 0.605 + d(x) * 0.27, hi = (x) => Math.min(cap(x), 0.728 + d(x) * 0.2), SMOKE = 0x20272b, GLOSS = 0x2a2e31;
@@ -137,17 +143,41 @@ function shape(THREE, c, fine) {
     for (const z of [0.63, 0.695, 0.76, 0.825, 0.89, 0.955]) end("glass", 1, z, z + 0.036, 0.64, 0.668, 0xb9c4ca, 0.015); for (const q of [0.03, 0.1]) side("glass", h - q, h - q - 0.045, (x) => lo(x) + 0.036, (x) => lo(x) + 0.066, 0xb9c4ca, 0.015, 1);
     end("trim", 1, 0, 0.07, 0.612, 0.7, CHROME, 0.022);
     // the bumper: one wide black mouth, flaring down to a lamp in a pocket at each corner, over a painted lip
-    end("trim", 1, 0, 0.99, ramp(0.5, 0.99, 0.3, 0.325), (z) => (z < 0.62 ? 0.455 : z < 0.72 ? 0.455 - (z - 0.62) * 0.5 : 0.405 + (z - 0.72) * 0.33), DARK); if (fine) for (const y of [0.335, 0.365, 0.395, 0.425]) end("trim", 1, 0, 0.58, y, y + 0.006, 0x2b2f32, 0.012);
-    for (const g of [1, -1]) { disc("trim", 1, 0.385, g * 0.82 * wn, 0.042, 0x5d6164, 0.012); disc("glass", 1, 0.385, g * 0.82 * wn, 0.033, LAMP, 0.016); } plate(1, 0.462, 0.022);
+    for (const [a, b] of [[0, 0.51], [0.49, 0.65], [0.63, 0.99]]) end("trim", 1, a, b, ramp(0.5, 0.99, 0.3, 0.325), (z) => (z < 0.5 ? 0.45 : z < 0.64 ? 0.45 - (z - 0.5) * 0.7 : 0.352 + (z - 0.64) * 0.5), DARK); if (fine) for (const y of [0.335, 0.365, 0.395, 0.425]) end("trim", 1, 0, 0.58, y, y + 0.006, 0x2b2f32, 0.012);
+    for (const g of [1, -1]) { disc("trim", 1, 0.385, g * 0.86 * wn, 0.036, 0x5d6164, 0.012); disc("glass", 1, 0.385, g * 0.86 * wn, 0.027, LAMP, 0.016); } plate(1, 0.462, 0.022);
     // the tail: big lamps shaped like a C, open toward the middle, their upper arms reaching in along the edge of the lid
-    const e = (x) => x + h, tl = (x) => 0.842 + e(x) * 0.36, th = (x) => Math.min(cap(x), 1.0 + e(x) * 0.03), Z = 0.36, foot = (z) => (z < 0.54 ? 0.972 - (z - Z) * 1.07 : 0.779 + (z - 0.54) * 0.137);
-    end("glass", -1, Z, 1, foot, 1.0, RED, 0.008); corner("glass", -1, 0.842, 1.0, RED); side("glass", -h + 0.004, -h + 0.45, tl, th, RED);
-    end("glass", -1, 0.5, 0.74, (z) => foot(z) + 0.02, (z) => Math.max(foot(z) + 0.022, 0.93 - (z - 0.5) * 0.2), 0x4a5054, 0.012); end("glass", -1, 0.56, 0.72, (z) => foot(z) + 0.045, (z) => foot(z) + 0.075, 0xc9ced1, 0.016);
+    const e = (x) => x + h, tl = (x) => 0.829 + e(x) * 0.4, th = (x) => Math.min(cap(x), 1.0 + e(x) * 0.03), Z = 0.33, foot = (z) => (z < 0.42 ? 0.965 : z < 0.54 ? 0.965 - (z - 0.42) * 1.9 : 0.737 + (z - 0.54) * 0.2);
+    for (const [a, b] of [[Z, 0.43], [0.41, 0.55], [0.53, 1]]) end("glass", -1, a, b, foot, 1.0, RED, 0.008); corner("glass", -1, 0.829, 1.0, RED); side("glass", -h + 0.004, -h + 0.45, tl, th, RED);
+    end("glass", -1, 0.485, 0.76, (z) => Math.max(foot(z) + 0.004, 0.795 + (z - 0.485) * 0.1), (z) => 0.945 - (z - 0.485) * 0.12, 0x2c3134, 0.012); end("glass", -1, 0.52, 0.73, 0.835, 0.862, 0xc9ced1, 0.016); end("glass", -1, 0.52, 0.73, 0.88, 0.888, 0x7d8488, 0.016);      // (the clear heart of the C, open toward the plate)
     end("glass", -1, 0.44, 1, 0.958, 0.966, DEEP, 0.012); corner("glass", -1, 0.958, 0.966, DEEP, 0.012); side("glass", -h + 0.004, -h + 0.3, (x) => 0.958 + e(x) * 0.02, (x) => 0.966 + e(x) * 0.02, DEEP, 0.012, 1);
     end("glass", -1, 0.78, 1, 0.9, 0.908, DEEP, 0.012); corner("glass", -1, 0.9, 0.908, DEEP, 0.012); side("glass", -h + 0.004, -h + 0.14, (x) => 0.9 + e(x) * 0.3, (x) => 0.908 + e(x) * 0.3, DEEP, 0.012, 1);
     end("trim", -1, 0, 0.055, 0.94, 1.005, CHROME, 0.012); plate(-1, 0.83, 0.012);
+    // creases pressed into the paint: two along the hood, closing toward the grille; one through the door handles to the tail lamp; one rising low on the doors
+    const over1 = (x, z, up) => { const r = ring(x), a = Math.abs(z), y = a > r[E + 1][1] ? r[E + 1][0] + (r[E][0] - r[E + 1][0]) * (a - r[E + 1][1]) / Math.max(1e-4, r[E][1] - r[E + 1][1]) : r[T][0] + (r[E + 1][0] - r[T][0]) * a / Math.max(1e-4, r[E + 1][1]); return [x, y + up, z]; };
+    for (const s of [1, -1]) { const n = fine ? 9 : 3, zc = (x) => 0.36 + (2.2 - x) * 0.2, p = (i, o) => { const x = 1.16 + 1.06 * i / n, k = Math.min(1, (n - i) / 2); return over1(x, s * (zc(x) + o[0]), 0.002 + o[1] * k); }; for (let i = 0; i < n; i++) for (const [a, b, q] of [[[-0.07, 0], [0, 0.014], [-0.3, 1, 0]], [[0, 0.014], [0.016, 0], [0, 0.6, s]]]) quad("paint", p(i, a), p(i + 1, a), p(i + 1, b), p(i, b), q); }
+    crease(0.93, -1.88, 0.765, 0.915, 0.007, 0.1); crease(0.72, -0.8, 0.33, 0.47, 0.009, 0.1);
     // a lip along the lid, the seam under the lamps, vents with reflectors at the corners, a black valance
     end("trim", -1, 0, 0.6, 0.735, 0.741, 0x141617, 0.005); end("trim", -1, 0, 0.82, 0.29, ramp(0.45, 0.82, 0.4, 0.34), DARK); end("trim", -1, 0.6, 0.99, ramp(0.6, 0.99, 0.5, 0.44), ramp(0.6, 0.99, 0.508, 0.56), DARK, 0.007); end("glass", -1, 0.82, 0.97, 0.468, 0.505, RED, 0.012);
+  } else if (c.id === "honda-accord") {
+    // the front: a deep black grille from the bumper's foot up to a metal bar that runs from side to side over slim lamps
+    const d = (x) => h - x, lo = (x) => 0.6 + d(x) * 0.2, hi = (x) => Math.min(cap(x), 0.7 + d(x) * 0.17), BAR = 0x7f868b, SMOKE = 0x39434a;
+    for (const [a, b] of [[0, 0.45], [0.435, 0.56]]) end("trim", 1, a, b, (z) => (z < 0.44 ? 0.29 : 0.29 + (z - 0.44) * 2.6), 0.7, DARK, 0.006); end("trim", 1, 0.545, 1, 0.6, 0.7, DARK, 0.006); corner("trim", 1, 0.6, 0.7, DARK, 0.006); side("trim", h - 0.004, h - 0.52, lo, hi, DARK, 0.006, 2);
+    if (fine) for (const y of [0.33, 0.37, 0.41, 0.56, 0.6, 0.64]) end("trim", 1, 0, 0.44, y, y + 0.008, 0x33383b, 0.011);
+    end("trim", 1, 0, 1, 0.692, 0.738, BAR, 0.018); corner("trim", 1, 0.692, 0.738, BAR, 0.018); side("trim", h - 0.004, h - 0.46, (x) => 0.692 + d(x) * 0.17, (x) => 0.738 + d(x) * 0.12, BAR, 0.014, 1);
+    end("glass", 1, 0.55, 1, 0.61, 0.688, SMOKE, 0.011); corner("glass", 1, 0.61, 0.688, SMOKE, 0.011); side("glass", h - 0.004, h - 0.49, (x) => lo(x) + 0.01, (x) => Math.max(lo(x) + 0.014, hi(x) - 0.01), SMOKE, 0.011, 2);
+    for (const z of [0.58, 0.67, 0.76, 0.85, 0.94]) end("glass", 1, z, z + 0.055, 0.645, 0.68, 0xc6d0d5, 0.015); end("glass", 1, 0.58, 1, 0.615, 0.624, 0xd3dce0, 0.015); corner("glass", 1, 0.615, 0.624, 0xd3dce0, 0.015); side("glass", h - 0.03, h - 0.3, (x) => lo(x) + 0.03, (x) => lo(x) + 0.055, 0xc6d0d5, 0.015, 1);
+    side("glass", h - 0.36, h - 0.47, (x) => lo(x) + 0.014, (x) => Math.max(lo(x) + 0.018, hi(x) - 0.012), AMBER, 0.015, 1);
+    end("trim", 1, 0, 0.068, 0.6, 0.682, CHROME, 0.02); plate(1, 0.485, 0.022);
+    end("trim", 1, 0.62, 0.99, 0.375, 0.445, DARK); end("glass", 1, 0.68, 0.95, 0.398, 0.42, LAMP, 0.014);          // a slim fog lamp in a flat slot
+    // the tail: flat wedges, white toward the plate and red round the corner
+    const e = (x) => x + h, tl = (x) => 0.8 + e(x) * 0.36, th = (x) => Math.min(cap(x), 0.975 + e(x) * 0.02);
+    end("glass", -1, 0.42, 1, 0.8, 0.975, RED, 0.008); corner("glass", -1, 0.8, 0.975, RED); side("glass", -h + 0.004, -h + 0.38, tl, th, RED);
+    end("glass", -1, 0.44, 0.7, 0.86, 0.945, 0xb9bfc2, 0.012); end("glass", -1, 0.77, 0.94, 0.862, 0.925, 0xb9bfc2, 0.012); end("trim", -1, 0.715, 0.723, 0.77, 0.985, 0x2a2c2e, 0.016);
+    end("trim", -1, 0, 0.055, 0.915, 0.975, CHROME, 0.012); plate(-1, 0.805, 0.012); end("trim", -1, 0, 0.72, 0.7, 0.706, 0x141617, 0.005);
+    end("glass", -1, 0.72, 1, 0.57, 0.586, DEEP, 0.01); corner("glass", -1, 0.57, 0.586, DEEP, 0.01); end("trim", -1, 0, 0.86, 0.29, ramp(0.6, 0.86, 0.375, 0.36), DARK); end("trim", -1, 0, 0.86, 0.386, 0.396, CHROME, 0.012);
+    // bright trim over the windows and along the sill, and one long crease through the door handles
+    side("trim", c.glass[0][0] - 0.1, c.glass[2][1], (x) => ring(x)[E][0] - 0.03, (x) => ring(x)[E][0] - 0.017, CHROME, 0.012, 1); side("trim", 0.95, -0.85, 0.262, 0.274, CHROME, 0.012, 1);
+    crease(0.98, -1.95, 0.79, 0.9, 0.007, 0.1);
   } else if (c.id === "mazda-cx-5") {
     // a dark shield with a bright lower edge that runs on under the slim lamps
     const g0 = (z) => (z < 0.42 ? 0.55 : 0.55 + (z - 0.42) * 1.0), SMOKE = 0x4b555c, WINE = 0x86100d;
@@ -225,7 +255,7 @@ function shape(THREE, c, fine) {
 
 const made = new Map();                                              // shapes are drawn once and shared
 const shapeOf = (THREE, kind, near) => { const k = kind + (near ? "+" : "-"); if (!made.has(k)) made.set(k, shape(THREE, CARS[kind], near)); return made.get(k); };
-const kindOf = (k) => (typeof k === "string" ? CAR_KINDS.indexOf(k) : k ?? 0);
+const kindOf = (k) => (typeof k === "string" ? CARS.findIndex((c) => c.id === k) : k ?? 0);
 const looks = (THREE) => {                                           // a small sky for the paint and the glass to mirror
   const w = 64, d = new Uint8Array(w * 32 * 4), px = (i, r, g, b) => d.set([r, g, b, 255], i * 4);
   for (let y = 0; y < 32; y++) for (let x = 0; x < w; x++) { const e = (y - 15.5) / 16; e < -0.04 ? px(y * w + x, 88, 88, 84) : e < 0.1 ? px(y * w + x, 128 + 18 * Math.sin(x * 2.1), 128 + 14 * Math.sin(x * 1.3), 126) : px(y * w + x, 206 - 110 * e, 222 - 80 * e, 240 - 30 * e); }
@@ -238,7 +268,7 @@ export function buildCars({ THREE, cars, cell = 400 }) {
   const mat = looks(THREE), group = new THREE.Group(), sets = new Map(), o = new THREE.Object3D(), c = new THREE.Color(); group.name = "cars";
   for (const q of cars) { const k = [Math.floor(q.x / cell), Math.floor(q.z / cell), kindOf(q.kind), q.near === false ? 0 : 1].join(); sets.has(k) ? sets.get(k).push(q) : sets.set(k, [q]); }
   for (const [k, l] of sets) { const [, , kind, near] = k.split(",").map(Number), g = shapeOf(THREE, kind, !!near); for (const part of ["paint", "glass", "trim"]) {
-    const M = new THREE.InstancedMesh(g[part], mat[part], l.length); M.name = CAR_KINDS[kind] + "-" + part;
+    const M = new THREE.InstancedMesh(g[part], mat[part], l.length); M.name = CARS[kind].id + "-" + part;
     l.forEach((q, i) => { o.position.set(q.x, q.y || 0, q.z); o.rotation.set(0, q.heading || 0, 0); o.updateMatrix(); M.setMatrixAt(i, o.matrix); if (part === "paint") M.setColorAt(i, c.set(q.color ?? PAINT[i % PAINT.length])); });
     M.castShadow = part !== "glass"; M.receiveShadow = true; M.computeBoundingSphere(); group.add(M); } }
   return { group };
@@ -246,14 +276,14 @@ export function buildCars({ THREE, cars, cell = 400 }) {
 
 // one car, as plain meshes
 export function buildCar({ THREE, kind = 0, color = 0xa9adb0, near = true, materials } = {}) {
-  const k = kindOf(kind), mat = materials || looks(THREE), g = shapeOf(THREE, k, near), group = new THREE.Group(); group.name = CAR_KINDS[k];
-  for (const part of ["paint", "glass", "trim"]) { const m = part === "paint" ? mat.paint.clone() : mat[part]; if (part === "paint") { m.color.set(color); m.name = CAR_KINDS[k] + "-paint"; } const M = new THREE.Mesh(g[part], m); M.name = CAR_KINDS[k] + "-" + part; M.castShadow = part !== "glass"; M.receiveShadow = true; group.add(M); }
+  const k = kindOf(kind), mat = materials || looks(THREE), g = shapeOf(THREE, k, near), group = new THREE.Group(); group.name = CARS[k].id;
+  for (const part of ["paint", "glass", "trim"]) { const m = part === "paint" ? mat.paint.clone() : mat[part]; if (part === "paint") { m.color.set(color); m.name = CARS[k].id + "-paint"; } const M = new THREE.Mesh(g[part], m); M.name = CARS[k].id + "-" + part; M.castShadow = part !== "glass"; M.receiveShadow = true; group.add(M); }
   return group;
 }
 
 // all four side by side, for the library's stills and GLB
 export function buildChicagoCars({ THREE, near = true } = {}) {
   const group = new THREE.Group(), materials = looks(THREE); group.name = "chicago-cars";
-  CARS.forEach((c, i) => { const g = buildCar({ THREE, kind: i, near, materials, color: [0xa9adb0, 0x9b1c1c, 0x1f3b63, 0x2f4538][i] }); g.position.z = (i - 1.5) * 3.2; group.add(g); });
+  CAR_KINDS.forEach((c, i) => { const g = buildCar({ THREE, kind: i, near, materials, color: [0xa9adb0, 0x9b1c1c, 0x1f3b63, 0x2f4538][i] }); g.position.z = (i - 1.5) * 3.2; group.add(g); });
   return group;
 }
