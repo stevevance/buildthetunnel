@@ -23,7 +23,7 @@ heights, materials and street furniture; no picture is saved, traced or used in 
 | mly_ord05 | 2018-07-25 | Westbound, Yates to Jeffery |
 | jason_g2 | 2018-07-04 | Eastbound, Jeffery to Paxton (partly blocked) |
 
-Also: Cook County aerial, 2025 (the trench and tunnel); Illinois State Geological Survey LiDAR, 2022 (heights).
+Also: Cook County aerial, 2025 (the trench and tunnel; colors in the park and round 93rd St); Illinois State Geological Survey LiDAR, 2022 (heights, trees).
 
 Building records (stories, year built, class, wall, roof), fetched December 2026: City of Chicago Building Footprints (data.cityofchicago.org,
 syp8-uezg); Cook County Assessor Parcel Universe and Improvement Characteristics, 2024 (datacatalog.cookcountyil.gov, nj4t-kc8j and x54s-btds).

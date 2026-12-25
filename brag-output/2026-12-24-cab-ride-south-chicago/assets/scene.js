@@ -16,10 +16,15 @@ import { buildAdvocateSouthWorksHospital } from "../model-library/advocate-south
 import { buildSteelworkersParkOreWalls } from "../model-library/steelworkers-park-ore-walls/steelworkers-park-ore-walls.js";
 import { buildApostolicChurchOfGod } from "../model-library/apostolic-church-of-god/apostolic-church-of-god.js";
 import { buildThriveExchange } from "../model-library/thrive-exchange/thrive-exchange.js";
-import { buildSouthShoreCulturalCenter } from "../model-library/south-shore-cultural-center/south-shore-cultural-center.js";
+import { buildSouthShoreCulturalCenter, southShoreCulturalCenterBuildingFootprints } from "../model-library/south-shore-cultural-center/south-shore-cultural-center.js";
 import { buildStretch, stretchTakes, settle, MODELED } from "./stretch.js";
 import { buildFacades } from "./facades.js";
-import { buildCars } from "./cars.js";
+import { buildCars, PAINT } from "../model-library/chicago-cars/chicago-cars.js";
+import { buildStreet } from "./street.js";
+import { PARK, TERMINAL, TREES } from "./grounds.js";
+import { buildPark, lotCars } from "./park.js";
+import { buildTerminal } from "./terminal.js";
+import { peopleKit } from "../model-library/_lib/people.js";
 
 const FPS = 30, SHUTTER = 0.5;
 const smooth = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 * x); };
@@ -354,22 +359,27 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   }
   const built = (x, z, pad = 1.5) => (boxes.get(key(x, z)) || []).some((b) => x > b[0] - pad && x < b[2] + pad && z > b[1] - pad && z < b[3] + pad);
 
+  const PC = [(-87.56 - D.origin[0]) * 111320 * Math.cos(D.origin[1] * Math.PI / 180), (D.origin[1] - 41.7695) * 111070], last93 = D.stops.at(-1);
+  buildPark({ THREE, scene, S, lit, batch, add, flat, ribbon, hash, pairs, PARK, shore, centre: PC });
   /* ---- trees: OpenStreetMap's, and a row on each side of the residential streets (assumed) ---- */
   {
-    const near = [], farT = [], put = (x, z, h, r) => { if (built(x, z, 2) || in63(x, z)) return; const k = SB.near(x, z), s = Math.abs(k.side), g = k.side < 0 ? 12.5 : onX(k.d, 16) ? 14 : 8; if (s < g || s > 460) return; if (k.d > STREET0 && k.d < STREET1 && s < 24 && hash(x) < 0.4) return; (s < 80 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) }); };
+    const near = [], farT = [], real = (x, z) => Math.abs(SB.near(x, z).side) < 168 || Math.hypot(x - PC[0], z - PC[1]) < 636 || Math.hypot(x - last93.x, z - last93.z) < 326, put = (x, z, h, r) => { if (real(x, z)) return; if (built(x, z, 2) || in63(x, z)) return; const k = SB.near(x, z), s = Math.abs(k.side), g = k.side < 0 ? 12.5 : onX(k.d, 16) ? 14 : 8; if (s < g || s > 460) return; if (k.d > STREET0 && k.d < STREET1 && s < 24 && hash(x) < 0.4) return; (s < 80 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) }); };
     for (const [x, z] of D.trees) put(x, z, 8, 2.9);
     D.roads.forEach((r, j) => { if (r.k !== "residential" || r.b) return; const q = pairs(r.p); let left = 6 * hash(j);
       for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (; left < l; left += 11) { const u = left / l, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l; for (const s of [-1, 1]) { const x = mix(a[0], b[0], u) + nx * s * (r.w / 2 + 1.8), z = mix(a[1], b[1], u) + nz * s * (r.w / 2 + 1.8); if (hash(x * 3.1 + z) < 0.6) put(x, z, 7 + 5 * hash(z), 2.6 + 1.5 * hash(x)); } } left -= l; } });
-    if (D.bank) D.bank.rows.forEach((r, i) => {                    // the thick trees down both sides of the bank (2025 aerial)
-      const d = D.bank.d0 + 4 * i; if (d < 420 || i % 2) return; for (const [l, sg] of [[r.r, 1], [r.l, -1]]) { let k = l.length - 1; while (k > 1 && l[k] < 12) k--; if (k > l.length - 3 || k < 2) continue; const s = sg > 0 ? 2.6 + 4 * k + 1.5 : -r.g - 2.6 - 4 * k - 1.5, p = SB.at(d + 3 * hash(d), s + 2 * hash(d * 1.7) - 1); if (hash(d * 2.7 + sg) < 0.8 && !built(p[0], p[2], 2) && !D.bridges.some(([a, b]) => d > a - 14 && d < b + 14)) near.push({ x: p[0], z: p[2], h: 8 + 4.5 * hash(d * 3.3 + sg), r: 2.8 + 1.4 * hash(d + sg), c: hash(d * 5.1 + sg) }); }
-    });
+    const clubs = southShoreCulturalCenterBuildingFootprints(D.origin).map((r) => pairs(r)), inRing = (x, z, q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [a, d] = q[i], [e, f] = q[j]; if ((d > z) !== (f > z) && x < (e - a) * (z - d) / (f - d) + a) c = !c; } return c; };
+    for (const [x, z, h, r] of TREES) {                             // the real ones, by the LiDAR: along the line, in the park and round 93rd St
+      if (in63(x, z) || built(x, z, 0.5) || Math.abs(x - 5992) < 11 && z > 15078 && z < 15262 || clubs.some((q) => inRing(x, z, q))) continue; const k = SB.near(x, z), s = Math.abs(k.side), g = gap(k.d).side, street = k.d > STREET0 && k.d < STREET1;
+      if (k.side > 0 ? s < (street ? 12.6 : 5.2) : k.side > g - (street ? 12.6 : 5.2)) continue; if (k.d > 2830 && k.d < 3745 && s < 27) continue;
+      (s < 46 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) });
+    }
     for (const m of [...(near.length ? S.leafyTrees(near) : []), ...(farT.length ? S.leafyTrees(farT, true) : [])]) { m.castShadow = true; m.frustumCulled = false; scene.add(m); }
   }
 
   /* ---- cars: parked along 71st St, Exchange Ave and the side streets, and waiting at the crossings ---- */
   const cars = [];
   const corners = D.roads.filter((r) => !line71(r.n) && ["residential", "tertiary", "secondary", "primary", "unclassified"].includes(r.k)).flatMap((r) => pairs(r.p)).filter(([x, z]) => { const k = SB.near(x, z); return Math.abs(k.side) < 26 && k.d > STREET0; });
-  const car = (x, z, ux, uz, seed) => cars.push([x, z, Math.atan2(-uz, ux), seed, Math.abs(SB.near(x, z).side) < 70]);
+  const car = (x, z, ux, uz, seed) => cars.push([x, z, Math.atan2(-uz, ux), seed]);
   D.roads.forEach((r, j) => {
     const on = line71(r.n) && r.o && r.k !== "service"; if (!on && r.k !== "residential") return;
     const q = pairs(r.p); let left = 5 + 6 * hash(j * 3);
@@ -379,7 +389,9 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         if (!on && k.d > STREET0 && k.d < STREET1 && Math.abs(k.side) < 24 || on && corners.some((c) => Math.hypot(c[0] - x, c[1] - z) < 11)) continue;      // none standing in 71st St or Exchange Ave, or across the mouth of a side street
         if (h > (on ? 0.2 : 0.42) || Math.abs(k.side) > 260 || onX(k.d, on ? 11 : 9) && Math.abs(k.side) < 40 || Math.abs(k.side) < 3.4 || in63(x, z)) continue; car(x, z, ux * (on || s > 0 ? 1 : -1), uz * (on || s > 0 ? 1 : -1), h * 100); } left -= l; }
   });
-  buildCars({ THREE, scene, cars, hash });
+  for (const [l, fill] of [[PARK.areas.filter((a) => a[0] === "parking").map((a) => a[1]), 0.5], [TERMINAL.filter((a) => a[0] === "parking" && a[3].length < 60).map((a) => a[3]), 0.42], [TERMINAL.filter((a) => a[0] === "parking" && a[3].length >= 60).map((a) => a[3]), 0.05]]) for (const p of l) lotCars({ q: pairs(p), fill, hash, put: car });
+  scene.add(buildCars({ THREE, cars: cars.map(([x, z, heading, n]) => ({ x, z, y: 0.05, heading, kind: Math.floor(hash(n * 3.31 + 0.7) * 4), color: PAINT[Math.floor(hash(n * 7.7) * PAINT.length)], near: Math.abs(SB.near(x, z).side) < 24 })) }).group);
+  buildStreet({ THREE, scene, D, SB, gap, lit, batch, add, pairs, hash, onX, line71, built, peopleKit, from: STREET0 + 10, to: STREET1 - 6, skip: [2834, 3742] });
 
   /* ---- crossing gates (Steven's 2014 photos): a white post with a crossbuck, two flashers and a striped arm ---- */
   const gates = X.flatMap((x) => { const g = gap(x.d).side, t = SB.dir(x.d); return g > -2 || g < -16 ? [] : [[1, 4.1, 7.4], [-1, g - 4.1, -7.4]].map(([s, side, along]) => ({ x, s, p: SB.at(x.d + along, side), t })); });
@@ -410,6 +422,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const b = batch(), brick = batch(), roof = batch(), signs = [];
     stations.forEach((s) => {
       if (s.i === 0) { s.stop = 139; return; }
+      if (s.i === D.stops.length - 1) { s.p0 = SB.near(5995, 15092).d; s.p1 = SB.near(5998, 15253).d; s.stop = s.p1 - 9; s.side = [-7.6, -1.64]; buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, hash, peopleKit, TERMINAL, PLAT }); return; }
       const own = D.platforms.filter((p) => Math.abs(p.s - s.d) < 170), f = own.map((p) => pairs(p.p).map(([x, z]) => SB.near(x, z))).sort((p, q) => Math.min(...p.map((v) => Math.abs(v.side))) - Math.min(...q.map((v) => Math.abs(v.side))))[0];
       const g0 = f ? Math.min(...f.map((v) => v.d)) : s.d - 118, g1 = f ? Math.max(...f.map((v) => v.d)) : s.d - 22; s.p0 = g0; s.p1 = g1; s.stop = Math.min(g1 - 3, SB.len - 14);
       const edge = (d) => { const o = gap(d).side; return o < -4.6 && o > -16 ? [o + 1.62, -1.62] : [-5.6, -1.62]; };
@@ -494,7 +507,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   const shots = [
     { t0: 0, t1: OPEN + 2.2, cam: (u, w) => { const e = smooth(u); return [SB.at(mix(12, 95, e), mix(-15, 9, e), mix(21, 9, e)), SB.at(mix(118, 330, e), mix(50, 0, e), mix(3, 2, e))]; } },
     { t0: ss.arrive + 0.6, t1: ss.leave + 6, cam: (u, w) => { const e = smooth(u); return [SB.at(mix(3838, 3706, e), mix(44, -34, e), mix(30, 52, e)), SB.at(mix(3738, 3650, e), mix(-42, -262, e), mix(0, 4, e))]; } },      // from the train to the South Shore Cultural Center and the lake
-    { t0: last.arrive - 1.2, t1: 1e9, cam: (u, w, t) => { const e = smooth((t - last.arrive + 1.2) / (END + 0.4)), c = SB.p(last.stop); return [[c[0] + mix(-26, -330, e), mix(9, 235, e), c[2] + mix(34, 420, e)], [c[0] + mix(10, 900, e), mix(3, -60, e), c[2] + mix(-30, -760, e)]]; } },
+    { t0: last.arrive - 1.2, t1: 1e9, cam: (u, w, t) => { const e = smooth((t - last.arrive + 1.2) / (END + 0.4)), c = SB.p(last.stop); return [[c[0] + mix(15, -330, e), mix(6.5, 235, e), c[2] + mix(27, 420, e)], [c[0] + mix(-5, 900, e), mix(3.2, -60, e), c[2] + mix(-24, -760, e)]]; } },
   ];
   const X_FADE = 0.7;
   const trains = [train, other], blur = opts.blur === 0 ? null : createMotionBlur({ THREE, renderer, scene, camera, movers: trains });
