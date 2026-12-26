@@ -65,8 +65,9 @@
       "kind": "stations",
       "film": "hp",
       "status": "Proposed",
-      "where": "On the Brown Line el at Division St and Orleans St, on the Near North Branch library's lot",
-      "line": "A new Brown Line station where the el crosses Division St, with a 30-story apartment tower on the library's lot: a CTA station house with a coffee shop, the tenants' lobby and a new library branch on its ground floor, and a roof deck on the podium. The el runs from Chicago to Sedgwick. No plans exist, so the design is assumed.",
+      "where": "On the Brown Line \"L\" at Division St and Orleans St, on the Near North Branch library's lot",
+      "line": "A new Brown Line station where the \"L\" crosses Division St, with a 30-story apartment tower on the library's lot: a CTA station house with a coffee shop, the tenants' lobby and a new library branch on its ground floor, and a roof deck on the podium. The \"L\" runs from Chicago to Sedgwick. No plans exist, so the design is assumed.",
+      "seo": "A possible Brown Line station at Division St with a 30-story apartment tower, a coffee shop and a library branch. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/division-orleans/01-in-context.jpg",
@@ -321,6 +322,7 @@
       "status": "Proposed",
       "where": "Under the Halsted St viaduct, just south of Chicago Ave",
       "line": "The CrossTowner's proposed X1 stop: an island platform between the tracks and a mezzanine at street level with the station house on it, under a mass-timber roof. No plans exist, so the design is assumed.",
+      "seo": "The CrossTowner's proposed X1 stop at Chicago and Halsted: an island platform under a mass-timber roof. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/chicago-halsted-station/01-aerial-v2.jpg",
@@ -372,6 +374,7 @@
       "status": "Proposed",
       "where": "103rd St near Eggleston Ave, Washington Heights",
       "line": "A proposed elevated station on CTA's Red Line Extension (opening planned for 2030): the stationhouse north of 103rd St with the elevators and escalators, exit-only stairs south of it.",
+      "seo": "The planned 103rd St station on CTA's Red Line Extension, with its stationhouse, elevators and escalators. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/rle-103rd/01-stationhouse-sw.jpg",
@@ -625,6 +628,7 @@
       "status": "Proposed",
       "where": "1901 W Madison St, Near West Side",
       "line": "The United Center as it stands, with the 1901 Project's first two buildings on its lots: the Music Hall and the West Garage.",
+      "seo": "The United Center with the 1901 Project's first two buildings, the Music Hall and the West Garage. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/project-1901/01-roof-v3.jpg",
@@ -832,6 +836,7 @@
       "status": "Under construction",
       "where": "410 N Elizabeth St, Fulton Market",
       "line": "The first of two apartment towers at Kinzie and Elizabeth Sts (33 stories, 383 apartments), drawn mid-construction with its crane.",
+      "seo": "A 33-story, 383-unit apartment tower at Kinzie and Elizabeth in Chicago, drawn mid-construction. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/elizabeth-410/01-aerial-v2.jpg",
@@ -890,6 +895,7 @@
       "status": "Under construction",
       "where": "Chicago Ave at the North Branch (the old Tribune printing plant), River West",
       "line": "The casino, its podium and parking decks, the hotel tower and the riverfront park as designed, adapted from a separate exterior model.",
+      "seo": "Bally's Chicago casino as designed, with its parking decks, hotel tower and riverfront park. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/ballys-resort/01-ballys-resort.jpg",
@@ -915,6 +921,7 @@
       "status": "Exists",
       "where": "Jackson Park at Stony Island Ave and the Midway Plaisance, Woodlawn",
       "line": "The Museum tower with its letter screen, the Forum, the Library and its roof garden, Home Court and the plaza (opened 2026).",
+      "seo": "The Obama Presidential Center: the Museum tower, Forum, Library, Home Court and plaza. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/obama-center/01-overhead-campus.jpg",
@@ -1398,6 +1405,7 @@
       "status": "Exists",
       "where": "1801 W Jackson Blvd, Near West Side",
       "line": "The Blackhawks' practice and community ice arena (renamed the Blackhawks Ice Center in 2026), as it stands at the end of 2026.",
+      "seo": "The Blackhawks' practice and community ice arena, renamed the Blackhawks Ice Center in 2026. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/fifth-third-arena/01-aerial-northwest.jpg",
@@ -1710,6 +1718,7 @@
       "status": "Exists",
       "where": "700-756 W Chicago Ave, between the North Branch and Halsted St",
       "line": "The Chicago Tribune's 2002 north wing of its Freedom Center printing plant: a brick box with a tall block along Chicago Ave and an empty truck court on the north; disused. Heights from the 2022 LiDAR; window spacing, doors and rooftop units assumed.",
+      "seo": "The Chicago Tribune's former Freedom Center North printing plant at 700 W Chicago Ave, built in 2002. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/chicago-700w/01-aerial.jpg",
@@ -1805,6 +1814,7 @@
       "status": "Under construction",
       "where": "71st St at the CSX tracks near Western Ave, Chicago Lawn",
       "line": "71st St lowered under a new bridge carrying CSX and Metra SouthWest Service, as it will be when done in 2027. It joins the Forest Hill Flyover.",
+      "seo": "71st St lowered under a new CSX and Metra SouthWest Service bridge, as planned for 2027. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/gs19-71st-street/01-aerial.jpg",
@@ -1849,6 +1859,7 @@
       "status": "Proposed",
       "where": "75th St to 72nd St, west of Halsted, Auburn Gresham",
       "line": "A planned two-track Metra flyover that lifts SouthWest Service trains off the 75th St freight corridor onto the Rock Island.",
+      "seo": "A planned Metra flyover to move SouthWest Service trains onto the Rock Island at 75th St. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/rock-island-connection/01-aerial.jpg",
@@ -1998,6 +2009,7 @@
       "status": "Under construction",
       "where": "400 N Lake Shore Dr, Streeterville",
       "line": "SOM's 857 ft north tower on the old Chicago Spire site, exterior finished in July 2026; the south tower is a faint placeholder.",
+      "seo": "SOM's 857-foot north tower at 400 Lake Shore, on the old Chicago Spire site. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/lake-shore-400/01-aerial.jpg",
@@ -2042,6 +2054,7 @@
       "status": "Under construction",
       "where": "401 N DuSable Lake Shore Dr, at the mouth of the Chicago River",
       "line": "The 3.5-acre peninsula park east of Lake Shore Drive, drawn as designed and finished: hills, pavilions, prairie and a boardwalk.",
+      "seo": "DuSable Park as designed: 3.5 acres of hills, pavilions, prairie and boardwalk east of Lake Shore Drive. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/dusable-park/01-aerial.jpg",
@@ -2167,6 +2180,7 @@
       "status": "Under construction",
       "where": "The museum's south side, facing the Columbia Basin, Jackson Park",
       "line": "RAMSA's rebuilt South Portico as a full-time accessible entrance (due December 2027): glass wall, terrace cafe and elevator. Layout assumed.",
+      "seo": "The Griffin Museum of Science and Industry's rebuilt South Portico entrance, due December 2027. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/griffin-msi-south-entrance/01-aerial.jpg",
@@ -2211,6 +2225,7 @@
       "status": "Exists",
       "where": "Roosevelt Rd from Canal St to State St, over the South Branch and the rail yards",
       "line": "The 1928 bascule bridge and the viaduct that carries Roosevelt Rd over the yards, Wells St and the Rock Island tracks, with the Clark St junction on the deck.",
+      "seo": "Chicago's 1928 Roosevelt Rd bascule bridge and its viaduct over the rail yards and Wells St. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/roosevelt-road-bridge/01-aerial-v5.jpg",
@@ -2262,6 +2277,7 @@
       "status": "Exists",
       "where": "Halsted St and Chicago Ave where they cross on one deck over the rail spur, and the Chicago Ave bridge over the North Branch",
       "line": "The two streets meeting on one deck over the railroad, as the cab ride draws them: one lane each way and raised bike lanes on Halsted, red bus lanes on Chicago, steel spans on concrete piers, a #8 bus at its stop.",
+      "seo": "The Halsted St and Chicago Ave viaducts over the railroad, with bike lanes and red bus lanes. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/chicago-halsted-viaducts/01-aerial.jpg",
@@ -2540,6 +2556,7 @@
       "status": "Proposed",
       "where": "132 N Kedzie Ave, East Garfield Park",
       "line": "A proposed five-story, 51-unit building beside the CTA's Kedzie Green Line station (rezoned 2025), with the station and 300 m of the Lake St elevated.",
+      "seo": "A proposed five-story, 51-unit building beside the CTA's Kedzie Green Line station. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/hub32-kedzie/01-hub32-kedzie.jpg",
@@ -2635,6 +2652,7 @@
       "status": "Exists",
       "where": "433 W Van Buren St, Canal St to the river",
       "line": "The 1932 post office over the Eisenhower Expressway and Union Station's south tracks, with its corner towers and rooftop park.",
+      "seo": "Chicago's 1932 Old Main Post Office over the Eisenhower Expressway, with its rooftop park. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/old-post-office/01-aerial.jpg",
@@ -2679,6 +2697,7 @@
       "status": "Exists",
       "where": "2301 S Lake Shore Dr, Near South Side",
       "line": "The North, South and West buildings, Lakeside Center and the Grand Concourse, raised over the Metra Electric and the McCormick Place station.",
+      "seo": "McCormick Place's North, South and West buildings and Lakeside Center, over the Metra Electric. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/mccormick-place/01-aerial-ne-v3.jpg",
@@ -2737,6 +2756,7 @@
       "status": "Exists",
       "where": "210 S Canal St, West Loop",
       "line": "The headhouse with the Great Hall's skylight, the concourse building on Jackson, the south platform canopies, and 222 and 300 S Riverside Plaza.",
+      "seo": "Chicago Union Station: the headhouse, the Great Hall's skylight, the concourse and platform canopies. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/union-station-chicago/01-aerial-sw.jpg",
@@ -2781,6 +2801,7 @@
       "status": "Exists",
       "where": "200 E Cermak Rd and around, Near South Side",
       "line": "Wintrust Arena's bowl roof and glazed corners, the Marriott Marquis and the Hyatt Regency McCormick Place's two towers, with the bridge over Prairie Ave.",
+      "seo": "Wintrust Arena, the Marriott Marquis and the Hyatt Regency McCormick Place in Chicago. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/mccormick-square/01-aerial-se.jpg",
@@ -2811,6 +2832,7 @@
       "status": "Exists",
       "where": "500 W Madison St, West Loop",
       "line": "Helmut Jahn's 1987 tower with its curved glass atrium over Madison St, and Metra's train shed and platforms north to Lake St.",
+      "seo": "Helmut Jahn's 1987 tower at 500 W Madison and Metra's Ogilvie train shed and platforms. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/ogilvie-500-west-madison/01-aerial.jpg",
@@ -2848,6 +2870,7 @@
       "status": "Exists",
       "where": "Between Clark St and Wells St, under the Roosevelt Rd viaduct, South Loop",
       "line": "Metra's Rock Island main line south of LaSalle Street Station: three tracks to Roosevelt Rd, two beyond. A Metra train runs south on it in the film's river shot.",
+      "seo": "Metra's Rock Island District tracks south of LaSalle Street Station, from Polk St to 18th St. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/rock-island-line/01-tracks-and-neighbours-aerial.jpg",
@@ -2892,6 +2915,7 @@
       "status": "Exists",
       "where": "An MP36PH-3S locomotive and six gallery cars, as on the Rock Island District",
       "line": "The Metra train that runs south through the film's river shot: the locomotive leading, stainless bilevel gallery cars, the last a cab car.",
+      "seo": "A Metra Rock Island train: a locomotive, stainless bilevel gallery cars and a cab car. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/metra-train/01-train-side.jpg",
@@ -2929,6 +2953,7 @@
       "status": "Under construction",
       "where": "On the Loop L over Lake St, at State St",
       "line": "The CTA's new, fully accessible State/Lake station, by SOM: a glass vault over both platforms that swells into a bowl over State St, with stairs, escalators and elevators at the corners. Built to the 2021 renderings; the track centers and the structure under the platforms are assumed. Opening 2029.",
+      "seo": "The CTA's new State/Lake Loop L station by SOM, with a glass vault over both platforms, opening 2029. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/state-lake-station/01-state-st-from-south.jpg",
@@ -2980,6 +3005,7 @@
       "status": "Under construction",
       "where": "E 57th St between Maryland and Drexel Aves, Hyde Park (UChicago Medicine)",
       "line": "CannonDesign's cancer hospital: a glass block in white fins whose top sweeps down to a terrace, a rounded corner over the drop-off court, and waving floor edges over the 57th St entrance. Opening 2027.",
+      "seo": "UChicago Medicine's AbbVie Foundation Cancer Pavilion on 57th St by CannonDesign, opening 2027. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/uchicago-cancer-pavilion/01-57th-street.jpg",
@@ -3031,6 +3057,7 @@
       "status": "Under construction",
       "where": "Oak St and Larrabee St, Near North Side",
       "line": "A seven-story, 78-unit mixed-income CHA building by Pappageorge Haymes Partners, with a one-story garage wing on Oak St and a terrace on its roof, drawn as designed.",
+      "seo": "A seven-story, 78-unit mixed-income CHA building at 955 N Larrabee, drawn as designed. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/larrabee-955/01-corner-nw.jpg",
@@ -3075,6 +3102,7 @@
       "status": "Exists",
       "where": "50 W Washington St, the Loop",
       "line": "The 1965 courthouse tower in weathering steel and bronze glass; its plaza of granite paving, benches, fountain and trees; and the Chicago Picasso on its granite base, its sloping shoulders the slide children climb.",
+      "seo": "Chicago's 1965 Daley Center courthouse tower, its granite plaza and the Chicago Picasso. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/daley-center/01-picasso-washington.jpg",
@@ -3133,6 +3161,7 @@
       "status": "Exists",
       "where": "121 N LaSalle St, the Loop",
       "line": "The 1911 block filling LaSalle, Randolph, Clark and Washington: colossal columns on all four streets, two light courts, and the green roof.",
+      "seo": "Chicago's 1911 City Hall-County Building, with its colossal columns, light courts and green roof. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/city-hall/01-overview-sw.jpg",
@@ -3177,6 +3206,7 @@
       "status": "Exists",
       "where": "Randolph St to Monroe St, Columbus Dr to DuSable Lake Shore Dr, the Loop",
       "line": "The rolling park on the Millennium Lakeside Garage's roof: the skating ribbon and the lights strung over it, the hollow climbing wall and its domes, the play garden, a coffee stand and 1,240 trees, with a winter version under snow.",
+      "seo": "Maggie Daley Park with its skating ribbon, climbing wall and play garden, in summer and winter. 3D model with a free GLB download.",
       "stills": [
         {
           "src": "img/maggie-daley-park/01-aerial.jpg",

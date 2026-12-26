@@ -104,22 +104,25 @@
   .not-faster{ background:#eef1f3; color:#3a4750; border-radius:8px; padding:.6rem .9rem; }
   @keyframes faster-pop{ from{ transform:scale(.85); opacity:0; } to{ transform:none; opacity:1; } }
   @media (prefers-reduced-motion: reduce){ .faster{ animation:none; } }
+  /* the menu: an underline on hover and keyboard focus, like the current page's */
+  header nav a{ border-bottom:2px solid transparent; padding-bottom:1px; }
+  header nav a:hover, header nav a:focus-visible{ border-bottom-color:#fff; }
 </style>
 </head>
 <body class="d-flex flex-column">
 
 <header class="bg-crcl text-white px-3 py-2 flex-shrink-0">
   <h1 class="h5 mb-0">CrossTowner Trip Planner</h1>
-  <div class="small opacity-75">Plan a Chicago-area rail trip and see it today vs. with the proposed CrossTowner tunnel.</div>
+  <div class="small">Plan a Chicago-area rail trip and see it today vs. with the proposed CrossTowner tunnel.</div>
   <nav class="small mt-2 d-flex flex-wrap gap-3">
-    <a href="../" class="text-white text-decoration-none opacity-75">Home</a>
-    <a href="index.html" class="text-white text-decoration-none fw-semibold" style="border-bottom:2px solid #fff;padding-bottom:1px">Trip planner</a>
-    <a href="../popular.html" class="text-white text-decoration-none opacity-75">Popular trips</a>
-    <a href="../driving.html" class="text-white text-decoration-none opacity-75">Faster than driving</a>
-    <a href="../analysis.html" class="text-white text-decoration-none opacity-75">Analysis</a>
-    <a href="../videos.html" class="text-white text-decoration-none opacity-75">Videos</a>
-    <a href="../models/" class="text-white text-decoration-none opacity-75">Models</a>
-    <a href="../signup.html" class="text-white text-decoration-none opacity-75">Get updates</a>
+    <a href="../" class="text-white text-decoration-none">Home</a>
+    <a href="./" class="text-white text-decoration-none fw-semibold" style="border-bottom:2px solid #fff;padding-bottom:1px">Trip planner</a>
+    <a href="../popular.html" class="text-white text-decoration-none">Popular trips</a>
+    <a href="../driving.html" class="text-white text-decoration-none">Faster than driving</a>
+    <a href="../analysis.html" class="text-white text-decoration-none">Analysis</a>
+    <a href="../videos.html" class="text-white text-decoration-none">Videos</a>
+    <a href="../models/" class="text-white text-decoration-none">Models</a>
+    <a href="../signup.html" class="text-white text-decoration-none">Get updates</a>
   </nav>
 </header>
 
@@ -242,14 +245,14 @@
   </div>
 </div>
 
-<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+<script defer src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
         integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+<script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
         integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
 <!-- turf.js: slices each rail line between the board and alight points for the map -->
-<script src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
-<script src="config.js"></script>
-<script src="app.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@turf/turf@7.2.0/turf.min.js"></script>
+<script defer src="config.js"></script>
+<script defer src="app.js"></script>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d751782bcb407ba21711f40e685b08"}'></script>
 <!-- End Cloudflare Web Analytics -->

@@ -17,6 +17,9 @@ a { color: var(--crcl-dark); }
 .bg-crcl { background: var(--crcl) !important; }
 .site-header { flex: none; }
 .site-header h1 { letter-spacing: -.01em; }
+/* the menu: an underline on hover and keyboard focus, like the current page's */
+header nav a{ border-bottom:2px solid transparent; padding-bottom:1px; }
+header nav a:hover, header nav a:focus-visible{ border-bottom-color:#fff; }
 .nav-current { border-bottom: 2px solid #fff; padding-bottom: 1px; }
 
 :focus-visible { outline: 3px solid var(--gain); outline-offset: 2px; }

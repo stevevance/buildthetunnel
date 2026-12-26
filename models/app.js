@@ -165,7 +165,7 @@ function viewerBlock(m) {
   const poster = m.stills[0];
   return `<div class="viewer" id="viewer">
       <img src="${esc(poster.src)}" alt="" class="viewer-poster">
-      <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span class="opacity-75">(${mb(m.glbBytes)})</span></button>
+      <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span>(${mb(m.glbBytes)})</span></button>
     </div>
     <p class="small text-secondary mb-0 mt-1">Drag to turn it, scroll or pinch to zoom, right-drag or two fingers to pan.</p>`;
 }

@@ -10,12 +10,13 @@
  *    without JavaScript see every model; app.js redraws the same cards and adds search), and a schema.org ItemList.
  *  - models/<slug>/index.html, one page per model: its title and description, stills, the 3D viewer (loaded on
  *    demand, as in the gallery), the GLB download, and schema.org 3DModel data.
- *  - sitemap.xml, between its <!-- build:models --> markers: every model's page.
+ *  - sitemap.xml, between its <!-- build:models --> markers: every model's page; then sitemap-dates.mjs adds each page's <lastmod>.
  * (SEO audit, 2026-12-13: the models were only in JavaScript, and had no pages of their own to be found by.)
  */
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { execFileSync } from "node:child_process";
 
 const DIR = path.dirname(fileURLToPath(import.meta.url)), ROOT = path.join(DIR, "..");
 const SITE = "https://explore.buildthetunnelchicago.org", MEDIA = "https://buildthetunnel-media.buildthetunnel.workers.dev/models/";
@@ -31,8 +32,10 @@ const mb = (b) => (b / 1e6).toFixed(b < 1e6 ? 2 : 1) + " MB";
 const num = (n) => n.toLocaleString("en-US");
 const counts = (m) => (m.triangles ? `${num(m.triangles)} triangles · ${num(m.materials)} materials` : "");
 const cc0 = (m) => !("license" in m);
-// A description for search results: the model's line, cut at a word to about 155 characters
+// A description for search results: the model's own `seo` text (written for the longer ones), or its line, cut at a word
+// to about 155 characters
 const describe = (m) => {
+  if (m.seo) return m.seo;
   const t = `${m.line} ${m.glb ? "3D model with a free GLB download." : "Stills of the model."}`;
   return t.length <= 158 ? t : t.slice(0, 155).replace(/\s+\S*$/, "") + "…";
 };
@@ -90,7 +93,8 @@ function page(m) {
   // og:image: the link-preview card from og-cards.mjs, or the first still until it has one
   const card = fs.existsSync(path.join(DIR, "img", m.slug, "og.jpg"));
   const s0 = m.stills[0], url = `${SITE}/models/${m.slug}/`, img = card ? `${SITE}/models/img/${m.slug}/og.jpg` : `${SITE}/models/${s0.src}`;
-  const [ogW, ogH] = card ? [1200, 630] : [s0.w, s0.h], title = `${m.name}: 3D model | Build the Tunnel`;
+  const [ogW, ogH] = card ? [1200, 630] : [s0.w, s0.h], long = `${m.name}: 3D model | Build the Tunnel`,
+    title = long.length > 60 ? `${m.name}: 3D model` : long;   // search results cut titles near 60 characters
   const film = FILM[m.film] ? FILM[m.film] : "In the Hyde Park–Rogers Park cab ride";
   const lic = cc0(m) ? `<a class="lic" href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0</a>` : (m.license ? `<span class="lic">${esc(m.license)}</span>` : "");
   const glbHref = m.glb ? MEDIA + m.glb : "";
@@ -138,7 +142,7 @@ ${jsonLd(ld)}
 <header class="site-header bg-crcl text-white px-3 py-2">
   <p class="h5 mb-0">Cab ride models</p>
   <nav class="small mt-2 d-flex flex-wrap column-gap-3 row-gap-1" aria-label="Site">
-    ${NAV.map(([h, t]) => `<a href="${h}" class="text-white text-decoration-none ${t === "Models" ? "fw-semibold" : "opacity-75"}">${t}</a>`).join("\n    ")}
+    ${NAV.map(([h, t]) => `<a href="${h}" class="text-white text-decoration-none${t === "Models" ? ' fw-semibold" style="border-bottom:2px solid #fff;padding-bottom:1px' : ""}">${t}</a>`).join("\n    ")}
   </nav>
 </header>
 <main class="container-fluid px-3 mt-3 model-page">
@@ -151,7 +155,7 @@ ${jsonLd(ld)}
   ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}${m.videos ? `<p class="md-sources">Reference videos, by their creators on YouTube: ${m.videos.map((v) => `<a href="${esc(v.url)}">${esc(v.name)}</a>`).join(", ")}</p>` : ""}
   ${m.glb ? `<div class="viewer" id="viewer" data-glb="${esc(m.glb)}" data-name="${esc(m.name)}">
     <img src="../${esc(m.stills[0].src)}" alt="" class="viewer-poster">
-    <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span class="opacity-75">(${mb(m.glbBytes)})</span></button>
+    <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span>(${mb(m.glbBytes)})</span></button>
   </div>
   <p class="small text-secondary mb-0 mt-1">Drag to turn it, scroll or pinch to zoom, right-drag or two fingers to pan.</p>
   <p class="dl">${m.download === false ? "" : `<a class="btn btn-outline-crcl btn-sm" href="${glbHref}" download="${esc(m.glb)}">Download GLB (${mb(m.glbBytes)})</a>`}
@@ -211,4 +215,5 @@ for (const d of fs.readdirSync(DIR, { withFileTypes: true })) {
 let sm = fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8");
 sm = between(sm, "models", models.map((m) => `  <url><loc>${SITE}/models/${m.slug}/</loc></url>`).join("\n"));
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sm);
+execFileSync(process.execPath, [path.join(DIR, "sitemap-dates.mjs")], { stdio: "inherit" });   // each page's <lastmod>
 console.log(`${models.length} model pages, the gallery's cards and the sitemap written`);

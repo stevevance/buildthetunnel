@@ -49,7 +49,7 @@
   .tools{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:.9rem; margin:1.2rem 0; }
   .tool{ display:block; background:#fff; border:1px solid #d7dee2; border-radius:10px; padding:1rem 1.1rem; text-decoration:none; color:inherit; }
   .tool:hover,.tool:focus{ border-color:var(--crcl); background:#eef5f6; color:inherit; }
-  .tool h3{ font-size:1.05rem; font-weight:700; color:var(--crcl); margin:0 0 .35rem; }
+  .tool h2{ font-size:1.05rem; font-weight:700; color:var(--crcl); margin:0 0 .35rem; }
   .tool p{ font-size:.9rem; margin:0; color:#424a4d; }
   .ride-thumb{ display:block; max-width:640px; margin:.4rem 0 .8rem; }
   .ride-thumb img{ width:100%; height:auto; border-radius:10px; border:1px solid #d7dee2; display:block; }
@@ -58,7 +58,7 @@
     padding:1.25rem 1.35rem; box-shadow:0 6px 18px rgba(11,114,133,.25); transition:transform .15s, box-shadow .15s; }
   .tool-featured:hover,.tool-featured:focus{ background:#095c6c; border-color:#095c6c; color:#fff;
     transform:translateY(-2px); box-shadow:0 10px 24px rgba(11,114,133,.32); }
-  .tool-featured h3{ color:#fff; font-size:1.35rem; }
+  .tool-featured h2{ color:#fff; font-size:1.35rem; }
   .tool-featured p{ color:#e3f1f3; font-size:1rem; }
   .tool-featured .badge-start{ display:inline-block; background:var(--gain); color:#1c2427; font-size:.72rem;
     font-weight:700; text-transform:uppercase; letter-spacing:.05em; border-radius:999px; padding:.15rem .6rem; margin-bottom:.5rem; }
@@ -69,24 +69,27 @@
   .stats{ display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.9rem; margin:1.2rem 0; }
   .stat{ background:#fff; border:1px solid #d7dee2; border-radius:10px; padding:.9rem 1rem; }
   .stat .n{ font-size:1.8rem; font-weight:800; color:var(--crcl); line-height:1.05; }
-  .stat .n.gain{ color:var(--gain); }
+  .stat .n.gain{ color:#a35f00; }
   .stat .l{ font-size:.82rem; color:#5b6770; margin-top:.25rem; }
+  /* the menu: an underline on hover and keyboard focus, like the current page's */
+  header nav a{ border-bottom:2px solid transparent; padding-bottom:1px; }
+  header nav a:hover, header nav a:focus-visible{ border-bottom-color:#fff; }
 </style>
 </head>
 <body>
 <header class="bg-crcl text-white px-3 py-3">
   <div class="mx-auto" style="max-width:780px">
     <h1 class="h4 mb-0">Build the Tunnel</h1>
-    <div class="small opacity-75">CrossTowner regional rail for Chicago, mapped and measured</div>
+    <div class="small">CrossTowner regional rail for Chicago, mapped and measured</div>
     <nav class="small mt-2 d-flex flex-wrap gap-3">
       <a href="./" class="text-white text-decoration-none fw-semibold" style="border-bottom:2px solid #fff;padding-bottom:1px">Home</a>
-      <a href="planner/" class="text-white text-decoration-none opacity-75">Trip planner</a>
-      <a href="popular.html" class="text-white text-decoration-none opacity-75">Popular trips</a>
-      <a href="driving.html" class="text-white text-decoration-none opacity-75">Faster than driving</a>
-      <a href="analysis.html" class="text-white text-decoration-none opacity-75">Analysis</a>
-      <a href="videos.html" class="text-white text-decoration-none opacity-75">Videos</a>
-      <a href="models/" class="text-white text-decoration-none opacity-75">Models</a>
-      <a href="signup.html" class="text-white text-decoration-none opacity-75">Get updates</a>
+      <a href="planner/" class="text-white text-decoration-none">Trip planner</a>
+      <a href="popular.html" class="text-white text-decoration-none">Popular trips</a>
+      <a href="driving.html" class="text-white text-decoration-none">Faster than driving</a>
+      <a href="analysis.html" class="text-white text-decoration-none">Analysis</a>
+      <a href="videos.html" class="text-white text-decoration-none">Videos</a>
+      <a href="models/" class="text-white text-decoration-none">Models</a>
+      <a href="signup.html" class="text-white text-decoration-none">Get updates</a>
     </nav>
   </div>
 </header>
@@ -100,24 +103,24 @@
   <div class="tools">
     <a class="tool tool-featured" href="planner/">
       <span class="badge-start">Start here</span>
-      <h3>Trip planner</h3>
+      <h2>Trip planner</h2>
       <p>Enter any two Chicago-area addresses and compare the rail trip today with the same trip once the tunnel is built.</p>
       <span class="cta">Plan a trip &rarr;</span>
     </a>
     <a class="tool" href="popular.html">
-      <h3>Popular trips</h3>
+      <h2>Popular trips</h2>
       <p>The trips people plan most, with a map and the travel time for each one today and with CrossTowner.</p>
     </a>
     <a class="tool" href="ohareaccess.html">
-      <h3>O'Hare workforce</h3>
+      <h2>O'Hare workforce</h2>
       <p>Where O'Hare's 48,921 workers live, and how many more could commute there by transit with CrossTowner.</p>
     </a>
     <a class="tool" href="cabride/">
-      <h3>Cab ride video</h3>
+      <h2>Cab ride video</h2>
       <p>Ride the X1 from Woodlawn to Rogers Park through the new tunnel, with a map that follows the train and a 360&deg; view.</p>
     </a>
     <a class="tool" href="flythrough/">
-      <h3>3D map</h3>
+      <h2>3D map</h2>
       <p>Fly along the proposed Clinton&ndash;Roosevelt Connector Line, station by station, over real 3D buildings.</p>
     </a>
   </div>
@@ -151,7 +154,9 @@
   <p><a href="ohareaccess.html">See the maps and the full analysis of O'Hare's workforce</a>.</p>
 
   <h2>Ride the X1 from the cab</h2>
-  <a class="ride-thumb" href="cabride/"><img src="cabride/img/poster.jpg" width="1280" height="720" loading="lazy" decoding="async"
+  <a class="ride-thumb" href="cabride/"><img src="cabride/img/poster-720.webp"
+     srcset="cabride/img/poster-720.webp 720w, cabride/img/poster-1280.webp 1280w" sizes="(max-width: 672px) calc(100vw - 2rem), 640px"
+     width="1280" height="720" loading="lazy" decoding="async"
      alt="The start of the cab ride video: the train leaving 63rd St in Woodlawn, seen from above"></a>
   <p>The <a href="cabride/">cab ride video</a> follows a CrossTowner X1 from 63rd St in Woodlawn to Howard/Clark in
   Rogers Park: up the Metra Electric, through the new tunnel under downtown, and north on the Union Pacific North line,

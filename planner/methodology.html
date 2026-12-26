@@ -8,6 +8,16 @@
 <link rel="canonical" href="https://explore.buildthetunnelchicago.org/planner/methodology.html">
 <link rel="icon" href="../favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Build the Tunnel">
+<meta property="og:title" content="How the CrossTowner Trip Planner works">
+<meta property="og:description" content="The routing, walking estimates, data sources and limitations behind the CrossTowner Trip Planner.">
+<meta property="og:url" content="https://explore.buildthetunnelchicago.org/planner/methodology.html">
+<meta property="og:image" content="https://explore.buildthetunnelchicago.org/img/og-planner.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Trip planner: Rogers Park to McCormick Place, 63 minutes today and 39 minutes with the tunnel">
+<meta name="twitter:card" content="summary_large_image">
 <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
       integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
 <style>
@@ -20,6 +30,9 @@
   .lead-sm{ font-size:1.02rem; }
   code{ color:#095c6c; }
   .box{ background:#f4f6f7; border:1px solid #d7dee2; border-radius:8px; padding:1rem 1.15rem; }
+  /* the menu: an underline on hover and keyboard focus, like the current page's */
+  header nav a{ border-bottom:2px solid transparent; padding-bottom:1px; }
+  header nav a:hover, header nav a:focus-visible{ border-bottom-color:#fff; }
 </style>
 </head>
 <body>
@@ -27,14 +40,14 @@
   <div class="mx-auto" style="max-width:760px">
     <h1 class="h4 mb-0">How the CrossTowner Trip Planner works</h1>
     <nav class="small mt-2 d-flex flex-wrap gap-3">
-      <a href="../" class="text-white text-decoration-none opacity-75">Home</a>
-      <a href="index.html" class="text-white text-decoration-none opacity-75">Trip planner</a>
-      <a href="../popular.html" class="text-white text-decoration-none opacity-75">Popular trips</a>
-      <a href="../driving.html" class="text-white text-decoration-none opacity-75">Faster than driving</a>
+      <a href="../" class="text-white text-decoration-none">Home</a>
+      <a href="./" class="text-white text-decoration-none">Trip planner</a>
+      <a href="../popular.html" class="text-white text-decoration-none">Popular trips</a>
+      <a href="../driving.html" class="text-white text-decoration-none">Faster than driving</a>
       <a href="../analysis.html" class="text-white text-decoration-none fw-semibold" style="border-bottom:2px solid #fff;padding-bottom:1px">Analysis</a>
-      <a href="../videos.html" class="text-white text-decoration-none opacity-75">Videos</a>
-      <a href="../models/" class="text-white text-decoration-none opacity-75">Models</a>
-      <a href="../signup.html" class="text-white text-decoration-none opacity-75">Get updates</a>
+      <a href="../videos.html" class="text-white text-decoration-none">Videos</a>
+      <a href="../models/" class="text-white text-decoration-none">Models</a>
+      <a href="../signup.html" class="text-white text-decoration-none">Get updates</a>
     </nav>
   </div>
 </header>
@@ -175,7 +188,7 @@
     </table>
     <div class="small text-secondary">Because the Blue Line drops you in the terminal core, it wins for
     Terminals&nbsp;1&ndash;3; because O'Hare Transfer sits at the MMF, it wins for Terminal&nbsp;5 and the MMF.
-    Think these are off? <a href="index.html">Send feedback</a> — the numbers are easy to change.</div>
+    Think these are off? <a href="./">Send feedback</a> — the numbers are easy to change.</div>
   </div>
 
   <h2>Reaching the South Shore Line</h2>
@@ -253,7 +266,7 @@
   schedule as input to Conveyal R5 trip-planning software.
   Fuller technical documentation lives in the project's <code>analysis/METHODOLOGY.md</code>.</p>
 
-  <p class="mt-4"><a href="index.html" class="btn btn-crcl" style="background:var(--crcl);color:#fff">&larr; Back to the planner</a></p>
+  <p class="mt-4"><a href="./" class="btn btn-crcl" style="background:var(--crcl);color:#fff">&larr; Back to the planner</a></p>
 </main>
 <!-- Cloudflare Web Analytics -->
 <script type="module" src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "93d751782bcb407ba21711f40e685b08"}'></script>
