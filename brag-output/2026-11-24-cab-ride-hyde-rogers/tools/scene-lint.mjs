@@ -47,6 +47,10 @@
  *           within 2.44 m (8 ft) of the middle, but for what is under 1.3 m high (platforms). In the tunnel only the outline.
  *           A point's fourth number is the track's lean there (bankAt), so on a curve the outline leans as the train does.
  *           (Steven, 2026-12-25: a brick building stood on a track by the south portal.)
+ *   surfaces  track-color, road-color: a track's bed, or a road (debug.roads), that changes color all at once: the 10 m before
+ *           a place against the 10 m after it, 12 or more apart (--surface-diff, CIE Lab), but not if it changes back within 35 m
+ *           (--surface-patch: a crossing). Where a bed's materials change, pictures from a low angle are compared too.
+ *           (Steven, 2026-12-26: 63rd St's flat painted bed against the real ties beyond it.)
  *   --probe "d,lat0,lat1;..." lists the surfaces found along those rows (y; * walkable, ~ sloped, ^ under 1.9 m clear).
  *
  * Areas off the line: any object in the scene with userData.lintArea = { name, min: [x, y, z], max: [x, y, z], seeds?:
@@ -70,8 +74,8 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 const EXTRA_ARGS = (process.env.CHROME_ARGS || "").split(" ").filter(Boolean);
 const arg = (name, fallback) => { const i = process.argv.indexOf("--" + name); return i > 0 ? process.argv[i + 1] : fallback; };
 const JSON_OUT = process.argv.includes("--json"), SHOTS = arg("shots", null), QUERY = arg("query", null);
-const ONLY = (arg("only", "signs,people,floors,sky,flicker,tracks")).split(",");
-const opts = { only: ONLY, station: arg("station", null), step: +arg("step", 0.25), minCut: +arg("min-cut", 0.03), minStep: +arg("min-step", 0.01), flickerGap: +arg("flicker-gap", 0.005), flickerMinArea: +arg("flicker-min-area", 0.0025), confirmFlicker: process.argv.includes("--confirm-flicker"), confirmMix: +arg("confirm-mix", 0.05), confirmDistances: [3, 15, 60], probe: arg("probe", null) };
+const ONLY = (arg("only", "signs,people,floors,sky,flicker,tracks,surfaces")).split(",");
+const opts = { only: ONLY, station: arg("station", null), step: +arg("step", 0.25), minCut: +arg("min-cut", 0.03), minStep: +arg("min-step", 0.01), flickerGap: +arg("flicker-gap", 0.005), flickerMinArea: +arg("flicker-min-area", 0.0025), confirmFlicker: process.argv.includes("--confirm-flicker"), confirmMix: +arg("confirm-mix", 0.05), confirmDistances: [3, 15, 60], surfaceDiff: +arg("surface-diff", 12), surfacePatch: +arg("surface-patch", 35), probe: arg("probe", null) };
 const T0 = Date.now(), log = (...a) => console.error(...a);
 
 /* ---- one headless Chrome at a time: wait for another job's to finish ---- */
@@ -683,10 +687,11 @@ function lint(opts) {
   // a surface (a post's foot on a floor), the usual cures (polygon offset, no depth test, a stencil), and two of the same plain color.
   // Signs are left to the signs check (sign-flush). (From the public ChicagoCityscape/scene-linter, 2026-12-08: Steven
   // asked whether flickering could be scanned for)
+  // a small picture from any place: for confirming flicker, and for the surfaces check
+  const rc = document.createElement("canvas"); rc.width = 320; rc.height = 180; const rx = rc.getContext("2d", { willReadFrequently: true });
+  const render = (from, to) => { const c = cam(new THREE.Vector3(...from), new THREE.Vector3(...to)); if (Array.isArray(c)) R.view(...c); else shoot(c.from, c.to); rx.drawImage(document.getElementById("cab"), 0, 0, 320, 180); return rx.getImageData(0, 0, 320, 180); };
   if (want("flicker")) {
     // the pictures for opts.confirmFlicker: view() (daylight, the train hidden), read back small
-    const rc = document.createElement("canvas"); rc.width = 320; rc.height = 180; const rx = rc.getContext("2d", { willReadFrequently: true });
-    const render = (from, to) => { const c = cam(new THREE.Vector3(...from), new THREE.Vector3(...to)); if (Array.isArray(c)) R.view(...c); else shoot(c.from, c.to); rx.drawImage(document.getElementById("cab"), 0, 0, 320, 180); return rx.getImageData(0, 0, 320, 180); };
     const D = new Float64Array(nT), LO = new Float32Array(nT), HI = new Float32Array(nT), PAD = 2 * opts.flickerGap + 0.001;   // each one's plane, and its lowest and highest point
     for (let i = 0; i < nT; i++) { const j = i * 9; D[i] = N[i * 3] * T[j] + N[i * 3 + 1] * T[j + 1] + N[i * 3 + 2] * T[j + 2]; LO[i] = Math.min(T[j + 1], T[j + 4], T[j + 7]); HI[i] = Math.max(T[j + 1], T[j + 4], T[j + 7]) + PAD; }
     // the area where triangles i and k overlap, both projected onto i's plane (convex clipping)
@@ -933,6 +938,195 @@ function lint(opts) {
       issues.push({ type: f.type, station: place, at: where(p), amount: f.amount, what: f.what, objects: f.objects.slice(0, 8), cam: cam(new THREE.Vector3(...f.from), p) });
     }
     stats.tracks = R.debug.paths.length; stats.tracksSeconds = +((performance.now() - t1) / 1000).toFixed(1);
+  }
+  /* ======== surfaces: the color of a track's bed, or of a road, that changes all at once along the way ======== */
+  // Looks straight down on each way at points across it every half metre and takes the color of the highest surface near the
+  // way's own height: material color x vertex colors x instance color x texture. (Colors a custom shader adds aren't seen, nor
+  // is the light.) The average of the surfaceWindow before a place is compared with the one after it, in CIE Lab. A change
+  // that goes back to the same color within surfacePatch (a grade crossing, a short bridge) isn't reported.
+  const checkSurfaces = (tracks, roads, skipObject, name, opt) => {
+    const PT = (p) => (Array.isArray(p) ? p : [p.x, p.y, p.z]), STEP = 0.5;
+    const ways = tracks.map((P, i) => ({ kind: "track bed", name: P.name || `path ${i + 1}`, pts: P.points.map(PT), half: P.surfaceHalf ?? 1.5, up: 0.12, down: 0.9, ignore: P.ignore }));
+    // roads that meet end to end, nearly straight on, are one way: the color often changes where two pieces join
+    let R = roads.map((P, i) => ({ kind: "roadway", name: P.name || `road ${i + 1}`, pts: P.points.map(PT), half: Math.max(0.5, (P.width ?? 7) / 2 - 0.6), up: 0.3, down: 0.5, ignore: P.ignore })).filter((w) => w.pts.length > 1);
+    const ends = new Map(), ek = (p) => Math.round(p[0] * 2) + "," + Math.round(p[2] * 2), dirAt = (w, end) => { const q = w.pts, n = q.length, [a, b] = end ? [q[n - 1], q[n - 2]] : [q[0], q[1]], l = Math.hypot(b[0] - a[0], b[2] - a[2]) || 1; return [(b[0] - a[0]) / l, (b[2] - a[2]) / l]; };   // (into the road)
+    R.forEach((w, i) => { for (const e of [0, 1]) { const k = ek(e ? w.pts[w.pts.length - 1] : w.pts[0]); if (!ends.has(k)) ends.set(k, []); ends.get(k).push([i, e]); } });
+    const mate = new Map();
+    for (const list of ends.values()) {
+      const pairs = [];
+      for (let a = 0; a < list.length; a++) for (let b = a + 1; b < list.length; b++) { if (list[a][0] === list[b][0]) continue; const u = dirAt(R[list[a][0]], list[a][1]), v = dirAt(R[list[b][0]], list[b][1]), c = u[0] * v[0] + u[1] * v[1]; if (c < -0.85) pairs.push([c, list[a].join(), list[b].join()]); }
+      for (const [, a, b] of pairs.sort((p, q) => p[0] - q[0])) if (!mate.has(a) && !mate.has(b)) { mate.set(a, b); mate.set(b, a); }
+    }
+    const used = new Set();
+    const chain = (i, e) => {                                    // from road i's end e, on through its mates
+      const pts = [], names = [], half = [];
+      for (let k = i, end = e; !used.has(k);) { used.add(k); const q = end ? [...R[k].pts].reverse() : R[k].pts; pts.push(...(pts.length ? q.slice(1) : q)); if (!names.includes(R[k].name)) names.push(R[k].name); half.push(R[k].half); const m = mate.get(k + "," + (1 - end)); if (!m) break; [k, end] = m.split(",").map(Number); }
+      ways.push({ ...R[i], pts, name: names.slice(0, 3).join(", "), half: Math.min(...half) });
+    };
+    for (let i = 0; i < R.length; i++) for (const e of [0, 1]) if (!used.has(i) && !mate.has(i + "," + e)) chain(i, e);
+    for (let i = 0; i < R.length; i++) if (!used.has(i)) chain(i, 0);   // (loops)
+    // the points looked at, in 4 m cells
+    const X = [], Y = [], Z = [], UP = [], DN = [], cells = new Map(), C = 4, gk = (x, z) => (x + 65536) * 131072 + (z + 65536);
+    for (const w of ways) {
+      w.rows = []; let s = 0, next = 0; const across = Math.max(5, Math.min(17, Math.round(w.half * 2 / 0.2) + 1)); w.across = across; w.first = X.length;
+      for (let i = 0; i + 1 < w.pts.length; i++) {
+        const [ax, ay, az] = w.pts[i], [bx, by, bz] = w.pts[i + 1], len = Math.hypot(bx - ax, bz - az); if (len < 1e-6) continue; const ux = (bx - ax) / len, uz = (bz - az) / len;
+        for (; next < s + len; next += STEP) {
+          const t = next - s; w.rows.push({ s: next, p: [ax + ux * t, ay + (by - ay) * t / len, az + uz * t], dir: [ux, uz] });
+          for (let k = 0; k < across; k++) {
+            const o = -w.half + 2 * w.half * k / (across - 1), j = t + ((k * 0.618 + w.rows.length * 0.3819) % 1 - 0.5) * STEP;   // (off the grid a little, so evenly spaced ties are neither all hit nor all missed)
+            const x = ax + ux * j - uz * o, z = az + uz * j + ux * o, q = gk(Math.floor(x / C), Math.floor(z / C)), n = X.length;
+            X.push(x); Y.push(ay + (by - ay) * t / len); Z.push(z); UP.push(w.up); DN.push(w.down); if (!cells.has(q)) cells.set(q, []); cells.get(q).push(n);
+          }
+        }
+        s += len;
+      }
+      w.len = s;
+    }
+    const n = X.length, top = new Float64Array(n).fill(-Infinity), col = new Float32Array(n * 3), own = new Int32Array(n).fill(-1), mats = new Int32Array(n).fill(-1), objs = [], matId = new Map();
+    const wayOf = new Int32Array(n); ways.forEach((w, i) => wayOf.fill(i, w.first, w.first + w.rows.length * w.across));
+    // a texture's color at (u, v), read once at up to 64 x 64 (null: can't be read, or none)
+    const maps = new Map(), lin = (c) => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4);
+    const pixels = (map) => {
+      if (maps.has(map)) return maps.get(map); let out = null;
+      try {
+        const im = map.image; let W = im?.width, H = im?.height, d = im?.data;
+        if (!d && im && typeof document !== "undefined") { const c = document.createElement("canvas"); c.width = Math.min(64, W); c.height = Math.min(64, H); const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(im, 0, 0, c.width, c.height); W = c.width; H = c.height; d = g.getImageData(0, 0, W, H).data; }
+        if (d && d.length >= W * H * 4) out = { W, H, d, flip: map.flipY !== false && !im.data, srgb: map.colorSpace === "srgb" };
+      } catch { /* (an image from another site) */ }
+      maps.set(map, out); return out;
+    };
+    const texel = (map, u, v) => {
+      const P = pixels(map); if (!P) return [1, 1, 1];
+      if (map.matrixAutoUpdate) map.updateMatrix(); const e = map.matrix.elements, a = e[0] * u + e[3] * v + e[6], b = e[1] * u + e[4] * v + e[7], f = (t) => t - Math.floor(t);
+      const x = Math.min(P.W - 1, Math.floor(f(a) * P.W)), y0 = Math.min(P.H - 1, Math.floor(f(b) * P.H)), y = P.flip ? P.H - 1 - y0 : y0, i = (y * P.W + x) * 4;
+      return [0, 1, 2].map((k) => (P.srgb ? lin(P.d[i + k] / 255) : P.d[i + k] / 255));
+    };
+    const bb = new THREE.Box3(), mw = new THREE.Matrix4(), im = new THREE.Matrix4(), v = new THREE.Vector3(), ic = new THREE.Color();
+    const inCells = (x0, z0, x1, z1, f) => {
+      const a = Math.floor(x0 / C), b = Math.floor(x1 / C), c = Math.floor(z0 / C), d = Math.floor(z1 / C);
+      if ((b - a + 1) * (d - c + 1) > cells.size) { for (const l of cells.values()) if (f(l)) return true; }
+      else for (let x = a; x <= b; x++) for (let z = c; z <= d; z++) { const l = cells.get(gk(x, z)); if (l && f(l)) return true; }
+      return false;
+    };
+    const scan = (o, mat, tint) => {
+      bb.copy(o.geometry.boundingBox).applyMatrix4(mat);
+      if (!inCells(bb.min.x, bb.min.z, bb.max.x, bb.max.z, (l) => l.some((i) => Y[i] + UP[i] >= bb.min.y && Y[i] - DN[i] <= bb.max.y))) return;
+      const g = o.geometry, P = g.attributes.position, K = g.attributes.color, U = g.attributes.uv, m = P.count, W = new Float64Array(m * 3), id = objs.length; objs.push(o);
+      for (let i = 0; i < m; i++) { v.fromBufferAttribute(P, i).applyMatrix4(mat); W[i * 3] = v.x; W[i * 3 + 1] = v.y; W[i * 3 + 2] = v.z; }
+      const I = g.index ? g.index.array : null, all = I ? I.length : m, st = g.drawRange?.start || 0, en = Math.min(all, st + (g.drawRange && isFinite(g.drawRange.count) ? g.drawRange.count : all));
+      const matAt = (t) => { if (!Array.isArray(o.material)) return o.material; const G = g.groups.find((q) => t >= q.start && t < q.start + q.count); return o.material[G ? G.materialIndex : 0]; };
+      for (let t = st; t + 2 < en; t += 3) {
+        const a = I ? I[t] : t, b = I ? I[t + 1] : t + 1, c = I ? I[t + 2] : t + 2, ax = W[a * 3], ay = W[a * 3 + 1], az = W[a * 3 + 2], bx = W[b * 3], by = W[b * 3 + 1], bz = W[b * 3 + 2], cx = W[c * 3], cy = W[c * 3 + 1], cz = W[c * 3 + 2];
+        const det = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz); if (Math.abs(det) < 1e-9) continue;   // (upright: nothing to see from above)
+        const y0 = Math.min(ay, by, cy), y1 = Math.max(ay, by, cy); let mt = null;
+        inCells(Math.min(ax, bx, cx), Math.min(az, bz, cz), Math.max(ax, bx, cx), Math.max(az, bz, cz), (l) => {
+          for (const i of l) {
+            if (Y[i] + UP[i] < y0 || Y[i] - DN[i] > y1 || top[i] >= y1) continue;
+            const p = ((bz - cz) * (X[i] - cx) + (cx - bx) * (Z[i] - cz)) / det, q = ((cz - az) * (X[i] - cx) + (ax - cx) * (Z[i] - cz)) / det, r = 1 - p - q; if (p < -1e-6 || q < -1e-6 || r < -1e-6) continue;
+            const y = p * ay + q * by + r * cy; if (y <= top[i] || y > Y[i] + UP[i] || y < Y[i] - DN[i]) continue;
+            const wy = ways[wayOf[i]]; if (wy.ignore && wy.ignore(o)) continue;
+            mt ||= matAt(t); if (!mt || !mt.color || mt.visible === false || (mt.transparent && mt.opacity < 0.9)) return true;
+            const e = mt.userData?.lintColor ? new THREE.Color(mt.userData.lintColor) : mt.color, rgb = [e.r, e.g, e.b];
+            if (tint) { rgb[0] *= tint.r; rgb[1] *= tint.g; rgb[2] *= tint.b; }
+            if (mt.vertexColors && K) { rgb[0] *= p * K.getX(a) + q * K.getX(b) + r * K.getX(c); rgb[1] *= p * K.getY(a) + q * K.getY(b) + r * K.getY(c); rgb[2] *= p * K.getZ(a) + q * K.getZ(b) + r * K.getZ(c); }
+            if (mt.map && U) { const x = texel(mt.map, p * U.getX(a) + q * U.getX(b) + r * U.getX(c), p * U.getY(a) + q * U.getY(b) + r * U.getY(c)); for (let k = 0; k < 3; k++) rgb[k] *= x[k]; }
+            top[i] = y; own[i] = id; if (!matId.has(mt)) matId.set(mt, matId.size); mats[i] = matId.get(mt); col.set(rgb, i * 3);
+          }
+          return false;
+        });
+      }
+    };
+    scene.traverseVisible((o) => {
+      if (!o.isMesh || !o.layers.isEnabled(0) || !o.geometry?.attributes?.position || skipObject(o)) return;
+      if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, im); if (o.instanceColor) o.getColorAt(i, ic); scan(o, mw.multiplyMatrices(o.matrixWorld, im), o.instanceColor ? ic : null); }
+      else scan(o, o.matrixWorld, null);
+    });
+    const lab = ([r, g, b]) => { const f = (t) => (t > 0.008856 ? Math.cbrt(t) : 7.787 * t + 16 / 116), x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505), y = f(0.2126 * r + 0.7152 * g + 0.0722 * b), z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089); return [116 * y - 16, 500 * (x - y), 200 * (y - z)]; };
+    const hex = (c) => "#" + new THREE.Color(...c).getHexString(), dE = (p, q) => Math.hypot(p[0] - q[0], p[1] - q[1], p[2] - q[2]);
+    const found = [], seams = [];
+    for (const w of ways) {
+      const nr = w.rows.length, WIN = Math.round(opt.window / STEP), PATCH = Math.round(opt.patch / STEP);
+      // each stretch's color: a track's is the average, ties and all; a road's is the median, so lane lines don't count
+      const cum = new Float64Array((nr + 1) * 4);
+      for (let i = 0; i < nr; i++) { const a = [0, 0, 0, 0]; for (let k = 0; k < w.across; k++) { const j = w.first + i * w.across + k; if (own[j] < 0) continue; for (let c = 0; c < 3; c++) a[c] += col[j * 3 + c]; a[3]++; } for (let c = 0; c < 4; c++) cum[(i + 1) * 4 + c] = cum[i * 4 + c] + a[c]; }
+      const mean = (a, b) => { a = Math.max(0, a); b = Math.min(nr, b); const k = b > a ? cum[b * 4 + 3] - cum[a * 4 + 3] : 0; if (k < 0.75 * WIN * w.across) return null; return [0, 1, 2].map((c) => (cum[b * 4 + c] - cum[a * 4 + c]) / k); };
+      const median = (a, b) => { const m = [[], [], []]; for (let i = Math.max(0, a); i < Math.min(nr, b); i++) for (let k = 0; k < w.across; k++) { const j = w.first + i * w.across + k; if (own[j] >= 0) for (let c = 0; c < 3; c++) m[c].push(col[j * 3 + c]); } if (m[0].length < 0.75 * WIN * w.across) return null; return m.map((q) => q.sort((x, y) => x - y)[q.length >> 1]); };
+      const tone = w.kind === "roadway" ? median : mean, G = 2, memo = new Map();
+      const at = (a, b) => { const k = a * 1e6 + b; if (!memo.has(k)) { const c = tone(a, b); memo.set(k, c && { c, lab: lab(c) }); } return memo.get(k); };
+      const jump = new Float64Array(nr);
+      for (let i = 4; i < nr - 4; i++) {
+        if (w.kind === "roadway") { const a = mean(i - G - WIN, i - G), b = mean(i + G, i + G + WIN); if (!a || !b || dE(lab(a), lab(b)) < opt.min * 0.6) continue; }   // (the quick look first)
+        const A = at(i - G - WIN, i - G), B = at(i + G, i + G + WIN);
+        if (A && B && !(w.kind === "roadway" && (A.lab[1] < -6 || B.lab[1] < -6))) jump[i] = dE(A.lab, B.lab);   // (green: grass, over a road that isn't drawn there)
+      }
+      for (let i = 4; i < nr - 4; i++) {
+        if (jump[i] < opt.min) continue; let best = i, e = i; for (; e < nr && jump[e] >= opt.min; e++) if (jump[e] > jump[best]) best = e;
+        { let a = best, b = best; while (a > i && jump[a - 1] > jump[best] - 0.5) a--; while (b < e - 1 && jump[b + 1] > jump[best] - 0.5) b++; best = (a + b) >> 1; }   // (the middle of the change)
+        const A = at(best - G - WIN, best - G), B = at(best + G, best + G + WIN); i = e;
+        const back = (C, from, sign) => { for (let k = 6; k <= PATCH; k += 2) { const a = sign > 0 ? from + k : from - k - WIN, q = at(a, a + WIN); if (q && dE(q.lab, C.lab) < opt.min / 2) return true; } return false; };
+        if (back(A, best, 1) || back(B, best, -1)) continue;
+        const what = (a, b) => { const m = new Map(); for (let j = w.first + Math.max(0, a) * w.across; j < w.first + Math.min(nr, b) * w.across; j++) if (own[j] >= 0) m.set(own[j], (m.get(own[j]) || 0) + 1); return [...m].sort((p, q) => q[1] - p[1]).slice(0, 2).map(([k]) => name(objs[k])); };
+        const r = w.rows[best]; found.push({ way: w, r, d: jump[best], a: hex(A.c), b: hex(B.c), wa: what(best - G - WIN, best - G), wb: what(best + G, best + G + WIN) });
+      }
+    }
+    // where what the way is made of changes, whatever its colors: a bed painted flat beside one with real ties can average the
+    // same from above and still look nothing alike. Pictures decide, if there is a render(): from 12 m back and 5 m up, three
+    // before the place and three after it, each looking at the middle of the way (the middle one of the three, so that one
+    // tree's shadow doesn't count); and the middle of the tracks there, up to five.
+    if (opt.render) {
+      const SH = Math.round(8 / STEP);
+      for (const w of ways) {
+        if (w.kind === "roadway") continue;                      // (a road's lane lines, crossings and shadows make pictures of it differ anyway)
+        const nr = w.rows.length, share = (a, b) => { const m = new Map(); let c = 0; for (let j = w.first + a * w.across; j < w.first + b * w.across; j++) if (own[j] >= 0) { m.set(mats[j], (m.get(mats[j]) || 0) + 1); c++; } return c < 0.5 * (b - a) * w.across ? null : new Map([...m].map(([k, q]) => [k, q / c])); };
+        const unlike = (A, B) => { if (!A || !B) return 0; let d = 0; for (const k of new Set([...A.keys(), ...B.keys()])) d += Math.abs((A.get(k) || 0) - (B.get(k) || 0)); return d / 2; }, apart = (i) => unlike(share(i - SH, i), share(i, i + SH));
+        // (made of the same again within surfacePatch: a grade crossing, or a street over the tracks)
+        const returns = (i) => { const A = share(i - SH, i), B = share(i, i + SH); for (let k = 4; k <= opt.patch / STEP; k += 2) { const a = i + k + SH <= nr ? share(i + k, i + k + SH) : null, b = i - k - SH >= 0 ? share(i - k - SH, i - k) : null; if (a && unlike(A, a) < 0.45 || b && unlike(B, b) < 0.45) return true; } return false; };
+        const mine = []; for (let i = SH + 1, hot = null; i < nr - SH; i += 2) { const d = apart(i); if (d > 0.5) { if (!hot || d > hot.d) { if (!hot) mine.push(hot = { way: w }); Object.assign(hot, { d, i, r: w.rows[i] }); } } else hot = null; }
+        seams.push(...mine.filter((q) => !returns(q.i)));
+      }
+      const spots = [];
+      for (const q of seams) { const g = spots.find((l) => l[0].way.kind === q.way.kind && Math.hypot(l[0].r.p[0] - q.r.p[0], l[0].r.p[2] - q.r.p[2]) < 25); if (g) g.push(q); else spots.push([q]); }
+      opt.stats.surfaceSeams = spots.length;
+      const look = (w, i) => {                                   // the average color in the picture's middle
+        const r = w.rows[i]; if (!r) return null; const [x, y, z] = r.p, [ux, uz] = r.dir, im = opt.render([x - ux * 12, y + 5, z - uz * 12], [x, y, z]); if (!im) return null;
+        const c = [0, 0, 0], hw = Math.max(3, Math.round(im.width * 0.045)), hh = Math.max(3, Math.round(im.height * 0.08)); let m = 0;
+        for (let a = (im.width >> 1) - hw; a <= (im.width >> 1) + hw; a++) for (let b = (im.height >> 1) - hh; b <= (im.height >> 1) + hh; b++) { const k = (b * im.width + a) * 4; for (let q = 0; q < 3; q++) c[q] += lin(im.data[k + q] / 255); m++; }
+        const v = c.map((q) => q / m); return { c: v, lab: lab(v) };
+      };
+      const mid3 = (l) => { const q = l.filter(Boolean).sort((a, b) => a.lab[0] - b.lab[0]); return q.length ? q[q.length >> 1] : null; };
+      for (const g of spots) {
+        const seen = new Set(), tries = [];
+        for (const q of g) {
+          if (seen.has(q.way) || tries.length >= 5) continue; seen.add(q.way); const m = (v) => Math.round(v / STEP);
+          const A = mid3([-8, -14, -20].map((v) => look(q.way, q.i + m(v)))), B = mid3([8, 14, 20].map((v) => look(q.way, q.i + m(v)))); if (!A || !B) continue;
+          tries.push({ ...q, d: dE(A.lab, B.lab), A, B });
+        }
+        tries.sort((a, b) => a.d - b.d); const t = tries[tries.length >> 1]; if (!t || t.d < opt.min) continue;
+        const what = (a, b) => { const m = new Map(); for (let j = t.way.first + a * t.way.across; j < t.way.first + b * t.way.across; j++) if (own[j] >= 0) m.set(own[j], (m.get(own[j]) || 0) + 1); return [...m].sort((p, q) => q[1] - p[1]).slice(0, 2).map(([k]) => name(objs[k])); };
+        for (const q of tries.filter((x) => x.d >= opt.min).reverse()) found.push({ way: q.way, r: q.r, d: q.d, a: hex(q.A.c), b: hex(q.B.c), wa: what(t.i - SH, t.i), wb: what(t.i, t.i + SH), seen: true });
+      }
+    }
+    // the same change on several tracks side by side is one
+    const groups = [];
+    for (const f of found.sort((a, b) => b.d - a.d)) { const g = groups.find((q) => q[0].way.kind === f.way.kind && Math.hypot(q[0].r.p[0] - f.r.p[0], q[0].r.p[2] - f.r.p[2]) < 25); if (g) g.push(f); else groups.push([f]); }
+    return groups.map((g) => { const f = g[0], [x, y, z] = f.r.p, [ux, uz] = f.r.dir, also = [...new Set(g.slice(1).map((q) => q.way.name))].filter((q) => q !== f.way.name);
+      return { type: f.way.kind === "roadway" ? "road-color" : "track-color", p: f.r.p, amount: +f.d.toFixed(1), what: `${f.way.name}: the ${f.way.kind} changes color all at once, from ${f.a} to ${f.b}${f.seen ? " in pictures from a low angle" : ""} (a difference of ${f.d.toFixed(0)}; ${opt.min} or more is reported)${also.length ? "; also " + also.slice(0, 4).join(", ") + (also.length > 4 ? ` and ${also.length - 4} more` : "") : ""}`,
+        objects: [...f.wa.map((q) => "before: " + q), ...f.wb.map((q) => "after: " + q)], from: [x - ux * 26, y + 13, z - uz * 26] }; });
+  };
+  if (want("surfaces") && R.debug.paths) {
+    const idx = new Map(owners.map((w, i) => [w.o, i])), t1 = performance.now(), near = new Set();
+    // (the streets within about 80 m of a track; the others are too far off to see, and there are thousands)
+    for (const P of R.debug.paths) for (const [x, , z] of P.points) for (let a = -1; a <= 1; a++) for (let b = -1; b <= 1; b++) near.add((Math.floor(x / 60) + a) + "," + (Math.floor(z / 60) + b));
+    const roads = (R.debug.roads || []).filter((r) => r.points.some(([x, , z]) => near.has(Math.floor(x / 60) + "," + Math.floor(z / 60))))
+      // (not the ground, which is cut away by a stencil where a street dips under the line, nor the tracks' gravel laid over a street)
+      .map((r) => ({ ...r, ignore: (o) => [0x8d928c, 0xb0aaa0].includes((Array.isArray(o.material) ? o.material[0] : o.material).color?.getHex()) }));
+    for (const f of checkSurfaces(R.debug.paths, roads, (o) => isPerson(o) || skipMat(Array.isArray(o.material) ? o.material[0] : o.material), (o) => (idx.has(o) ? describe(idx.get(o)) : o.name || o.type), { min: opts.surfaceDiff, window: 10, patch: opts.surfacePatch, render, stats })) {
+      const p = new THREE.Vector3(...f.p), place = placeOf(p); if (opts.station && !match({ name: place || "" })) continue;
+      issues.push({ type: f.type, station: place, at: where(p), amount: f.amount, what: f.what, objects: f.objects, cam: cam(new THREE.Vector3(...f.from), p) });
+    }
+    stats.roads = roads.length; stats.surfacesSeconds = +((performance.now() - t1) / 1000).toFixed(1);
   }
   stats.checkSeconds = +((performance.now() - t0) / 1000).toFixed(1);
   return { issues, stats };

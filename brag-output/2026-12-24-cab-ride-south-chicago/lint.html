@@ -10,6 +10,7 @@
       import data from "./assets/data.js";
       import { createRide } from "./assets/scene.js";
       const ride = createRide(THREE, data, document.getElementById("cab"), 1280, 720, { blur: 0 }), { scene, SB, NB, stations, PLAT, canvas } = ride.debug;
+      scene.traverse((o) => { if (o.userData.train) o.traverse((c) => c.layers.set(31)); });   // (the trains are left out of every check, and its pictures)
       ride.spot(0, 60, 0, 10, 0, 10); scene.updateMatrixWorld(true);
       const people = [], peopleMeshes = [];
       scene.traverse((o) => { if (o.userData.people) { peopleMeshes.push(o); for (const p of o.userData.people) people.push({ position: p, radius: 0.3, name: "rider" }); } });
@@ -24,9 +25,12 @@
         const points = []; for (let k = 0; k + 1 < o.p.length; k += 2) { const m = SB.near(o.p[k], o.p[k + 1]); if (m.d > 150 && m.d < 1250 && Math.abs(m.side) < 30) points.push([o.p[k], o.h ? o.h[k / 2] : 5.55, o.p[k + 1]]); }
         if (points.length > 1) paths.push({ name: "other track " + i, lowWidth: 2.65, ignore: isTrain, points });
       }
-      window.__sceneLint = { THREE, scene, paths, areas: stations.map(box), people, peopleMeshes, seeds, isSign,
+      const isCar = (o) => /civic|accord|cx-5|journey|patriot|-trim$/i.test(o.name), roads = data.roads.filter((r) => !["footway", "path", "pedestrian", "cycleway", "service"].includes(r.k)).map((r) => ({ name: r.n || r.k, width: r.w, ignore: isCar, points: Array.from({ length: r.p.length / 2 }, (_, i) => [r.p[i * 2], r.b ? 5 : 0.05, r.p[i * 2 + 1]]) })).filter((r) => r.points.some(([x, , z]) => { const m = SB.near(x, z); return Math.abs(m.side) < 250; }));
+      // the main line's tracks through 63rd St and north of it, for the color of their beds only
+      for (const [i, o] of data.tracks.entries()) { const points = []; for (let k = 0; k + 1 < o.p.length; k += 2) if (o.p[k + 1] < 9700 && o.p[k + 1] > 8650) points.push([o.p[k], o.h ? o.h[k / 2] : 5.55, o.p[k + 1]]); if (points.length > 1) paths.push({ name: "main line track " + i, only: "surfaces", ignore: isTrain, points }); }
+      window.__sceneLint = { THREE, scene, paths, roads, areas: stations.map(box), people, peopleMeshes, seeds, isSign,
         locate: (p) => { const n = SB.near(p.x, p.z); return { d: +n.d.toFixed(1), side: +n.side.toFixed(2) }; },
-        camera: (a, b) => { ride.spot(...a, ...b); return canvas; }, options: { curbs: [0.13, 0.15] } };
+        camera: (a, b) => { ride.spot(...a, ...b); return canvas; }, options: { curbs: [0.13, 0.15], surfacePatch: 65 } };   // (Stony Island Ave's crossing is 57 m long, on the slant)
     </script>
   </body>
 </html>
