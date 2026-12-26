@@ -37,7 +37,7 @@ export const STATION_KEEP_CLEAR = Object.values(STOPS).flatMap((s) => { const r 
 const CHAIR = new Set([0x2a4d8f, 0xb8bcc0, 0x8d9296, 0x1c1e20]);
 export const sitting = (THREE, kit, k) => { const g = kit.wheelchairUser(k), o = new THREE.Group(); for (const m of [...g.children]) if (m.isMesh && CHAIR.has(m.material.color.getHex())) g.remove(m); g.position.y = -0.07; o.add(g); return o; };
 
-export function buildStations({ THREE, scene, lit, batch, add, SB, gap, PLAT, stations, poles, peopleKit, hash }) {
+export function buildStations({ THREE, scene, lit, batch, add, SB, gap, PLAT, stations, poles, peopleKit, hash, at63 }) {
   const con = batch(), steel = batch(), roof = batch(), brick = batch(), glass = batch(), signs = [], mids = new Map();
   const P = (d, s, y) => SB.at(d, s, PLAT + y), mid = (d) => { const k = Math.round(d * 2); if (!mids.has(k)) mids.set(k, gap(d).side / 2); return mids.get(k); }, M = (d, m, y) => P(d, mid(d) + m, y);
   // how far from the middle a roof (2.03 m from either track's middle), a post and a person (short of the yellow line) may reach
@@ -121,14 +121,21 @@ export function buildStations({ THREE, scene, lit, batch, add, SB, gap, PLAT, st
   /* As in the Rogers Park film, those waiting for our train board it: the picture dissolves and they're gone 0.65 s before the closing
      alarm (Steven, 2026-12-26), which sounds 1.2 s before the train leaves (tools/place-audio.mjs); the doors close 0.5 s before (dash.js). Those on 67th St's other platform wait for the other way and stay. */
   const BOARDED = 0.6, mid0 = (s) => s.leave - 2.15;               // (seconds the dissolve takes, and its middle)
-  const place = (s, list, boards = true) => {                                      // list: [body, d, s, height, turn from the line's direction]
+  const place = (s, list, boards = true) => { if (!list.length) return null;                                      // list: [body, d, s, height, turn from the line's direction]
     const g = new THREE.Group(), by = new Map(), o = new THREE.Object3D(); for (const r of list) { if (!by.has(r[0])) by.set(r[0], []); by.get(r[0]).push(r); }
     const at = []; for (const [k, l] of by) { const I = new THREE.InstancedMesh(bodies[k].geometry, bodies[k].material, l.length); l.forEach(([, d, x, y, turn], i) => { const p = P(d, x, y), t = SB.dir(d); o.position.set(...p); o.rotation.set(0, Math.atan2(t[0], t[2]) + turn, 0); o.updateMatrix(); I.setMatrixAt(i, o.matrix); at.push(p); }); I.castShadow = true; I.computeBoundingSphere(); I.userData.people = l.map(([, d, x, y]) => P(d, x, y)); g.add(I); }
-    scene.add(g); groups.push({ g, s: boards ? s : null, c: SB.at((s.p0 + s.p1) / 2) }); return g;
+    scene.add(g); groups.push({ g, s: boards ? s : null, c: s.p0 === undefined ? at[0] : SB.at((s.p0 + s.p1) / 2) }); return g;
   };
   const walker = (s, k, path, off = null, wait = 9) => { const src = strollers[k % 2], m = new THREE.Mesh(src.mesh.geometry, src.mesh.material); m.updateMorphTargets(); m.castShadow = true; scene.add(m); walkers.push({ s, m, path, off, wait, cycle: 1.2 * src.tall, tall: 1 }); };
 
   const RIGHT = -Math.PI / 2, LEFT = Math.PI / 2;                   // a turn from facing down the line to facing our track, or the other one
+  /* 63rd St, in the opening shot: those beside our track board, the rest wait for other trains (the model's own places: station-63rd.js) */
+  if (at63) at63.islands.forEach(([z0, z1], i) => {
+    const [c0] = at63.canopy(i), board = [], stay = [], had = [];
+    for (let n = 0, j = 0; n < 200 && j < 16; n++) { const z = z0 + 5 + (z1 - z0 - 14) * hash(n * 3.3 + i * 41), e = hash(n * 7.1 + i) < 0.55 ? 1 : 0, k = e ? 0.86 - 0.16 * hash(n * 1.7) : 0.14 + 0.16 * hash(n * 1.7); if (had.some((q) => Math.abs(q[0] - z) < 1.1 && Math.abs(q[1] - k) < 0.4)) continue;
+      had.push([z, k]); const [x, w] = at63.place(i, z, k), q = SB.near(x, w), [ex, ez] = at63.place(i, z, e), near = Math.abs(SB.near(ex, ez).side) < 2.4; (near ? board : stay).push([(j * 3 + i) % STAND, q.d, q.side, 0.03, ((e ? 1 : -1) > 0 ? LEFT : RIGHT) + (hash(n) - 0.5) * 1.1]); j++; }
+    place(stations[0], board); place(stations[0], stay, false);
+  });
   for (const s of stations) {
     if (!s.side) continue; const g0 = s.p0, g1 = s.p1;
     if (s.name === "67th") {
@@ -185,7 +192,7 @@ export function buildStations({ THREE, scene, lit, batch, add, SB, gap, PLAT, st
   add(con.meshes(lit(two, "concrete")), true); add(brick.meshes(lit({}, "concrete")), true); add(steel.meshes(lit({ roughness: 0.6, ...two })), true); add(roof.meshes(lit({ roughness: 0.65, ...two })), true); add(glass.meshes(lit({ roughness: 0.15, metalness: 0.2, ...two })));
 
   /* the walkers' places at film time t; riders far from the camera aren't drawn */
-  const swap = (t) => stations.find((s) => s.side && s.leave && Math.abs(t - mid0(s)) < BOARDED / 2);
+  const swap = (t) => stations.find((s) => (s.side || s === stations[0]) && s.leave && Math.abs(t - mid0(s)) < BOARDED / 2);
   const move = (t, eye, force = null) => {
     const gone = (s) => force !== null && Math.abs(t - mid0(s)) <= BOARDED ? force : t >= mid0(s);
     for (const { g, s, c } of groups) g.visible = !(s && gone(s)) && Math.hypot(eye.x - c[0], eye.z - c[2]) < 420;

@@ -10,7 +10,8 @@ import { createSurfaces } from "./surfaces.js";
 import { createMotionBlur } from "./motion-blur.js";
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB } from "../model-library/crosstowner-train/crosstowner-train.js";
-import { buildStation63rd, STATION_63RD_CENTRE } from "../model-library/station-63rd/station-63rd.js";
+import { buildStation63rd, station63rdPlaces, STATION_63RD_CENTRE } from "../model-library/station-63rd/station-63rd.js";
+import { buildWoodlawnCentral, woodlawnCentralSite } from "../model-library/woodlawn-central/woodlawn-central.js";
 import { buildQuantumParkSouthWorks } from "../model-library/quantum-park-south-works/quantum-park-south-works.js";
 import { buildAdvocateSouthWorksHospital } from "../model-library/advocate-south-works-hospital/advocate-south-works-hospital.js";
 import { buildSacredApartments, sacredApartmentsSite, sacredApartmentsTrees } from "../model-library/sacred-apartments/sacred-apartments.js";
@@ -120,6 +121,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   const in63 = (x, z) => z > C63[1] - 138 && z < C63[1] + 144 && Math.abs(x - C63[0]) < 70;   // the 63rd St model's own ground
 
   const pairs = (a) => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+  // Woodlawn Central's sub areas (all but the church's own, the last): what's there now makes way for it
+  const WC = woodlawnCentralSite(D.origin).slice(0, -1).map((r) => pairs(r)), inWC = (x, z) => z < 9600 && WC.some((q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [a, d] = q[i], [e, f] = q[j]; if ((d > z) !== (f > z) && x < (e - a) * (z - d) / (f - d) + a) c = !c; } return c; });
 
   /* ---- light and sky ---- */
   const SUN = new THREE.Vector3(-0.62, 0.62, 0.55).normalize();   // mid-afternoon, from the southwest: on the storefronts north of 71st St
@@ -155,7 +158,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   {
     const M = { park: S.grain(new THREE.MeshStandardMaterial({ color: 0x74905a, roughness: 1 }), "grass"), pitch: new THREE.MeshStandardMaterial({ color: 0x8b8a6c, roughness: 1 }), parking: S.grain(new THREE.MeshStandardMaterial({ color: 0x83827f, roughness: 1 }), "asphalt"),
       beach: S.grain(new THREE.MeshStandardMaterial({ color: 0xd9cba6, roughness: 1 }), "ground"), water: new THREE.MeshStandardMaterial({ color: 0x3d7089, roughness: 0.35 }) }, Y = { park: 0.006, beach: 0.007, pitch: 0.013, parking: 0.013, water: 0.026 };
-    for (const a of D.areas) if (!(a.k === "water" && a.rel || swArea(a))) { const q = pairs(a.p); if (!q.some(([x, z]) => in63(x, z))) flat(q, Y[a.k], M[a.k]); }
+    for (const a of D.areas) if (!(a.k === "water" && a.rel || swArea(a) || inWC(a.p[0], a.p[1]) && a.k === "parking")) { const q = pairs(a.p); if (!q.some(([x, z]) => in63(x, z))) flat(q, Y[a.k], M[a.k]); }
   }
 
   /* ---- streets ---- */
@@ -169,7 +172,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const road = batch(), walk = batch(), mark = batch();
     const Y = { service: 0.046, footway: 0.07, path: 0.07, pedestrian: 0.07, cycleway: 0.07, residential: 0.053, unclassified: 0.053 };   // layers at least 6 mm apart, or they flicker (lint.html): 71st St's walks 0.02, the track bed 0.03, streets 0.046 to 0.06, walks 0.07, their lines, crossings 0.092
     for (const r of D.roads) {
-      const q = pairs(r.p); if (q.every(([x, z]) => in63(x, z))) continue;
+      const q = pairs(r.p); if (q.every(([x, z]) => in63(x, z) || inWC(x, z))) continue;
       if (r.k === "service" && Math.hypot(q[0][0] - 5593, q[0][1] - 12445) < 3 && Math.hypot(q.at(-1)[0] - 5614, q.at(-1)[1] - 12473) < 3) { walk.paint(0xb9b4a8); ribbon(walk, [...q, [5619, 12480]], 4.4, 4.4, 0.066); continue; }   // in front of Thrive Exchange's shops: a walk, not a driveway (KOO's ground floor plan has no garage)
       const foot = ["footway", "path", "pedestrian", "cycleway"].includes(r.k), y = r.b ? 5 : Y[r.k] ?? 0.06;
       if (foot) { if (r.f === "crossing") { mark.paint(0xd8d6cf); ribbon(mark, q, r.w / 2, r.w / 2, 0.092); } else { walk.paint(0xb9b4a8, 0.94 + 0.1 * hash(q[0][0])); ribbon(walk, q, r.w / 2, r.w / 2, y); } continue; }
@@ -391,7 +394,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   }
 
   /* ---- buildings: plain, but for the test stretch ---- */
-  const takes = (b) => MODELED.has(b.id) || swTakes(b) || opts.stretch !== false && stretchTakes(b);      
+  const takes = (b) => MODELED.has(b.id) || inWC(b.p[0], b.p[1]) || swTakes(b) || opts.stretch !== false && stretchTakes(b);      
   const boxes = new Map(), key = (x, z) => Math.floor(x / 40) + "," + Math.floor(z / 40);
   {
     const others = [], w = batch(), r = batch(), GREYS = [0xc9c6bf, 0xbfbcb6, 0xd2cfc8, 0xb5b3ae, 0xc4bfb4];
@@ -409,7 +412,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     add(w.meshes(lit({ side: THREE.DoubleSide })), true); add(r.meshes(lit({ side: THREE.DoubleSide })), true);
     buildFacades({ THREE, scene, list: others, pairs, lit, Batch, hash, mix });
   }
-  const built = (x, z, pad = 1.5) => (boxes.get(key(x, z)) || []).some((b) => x > b[0] - pad && x < b[2] + pad && z > b[1] - pad && z < b[3] + pad);
+  const built = (x, z, pad = 1.5) => inWC(x, z) || (boxes.get(key(x, z)) || []).some((b) => x > b[0] - pad && x < b[2] + pad && z > b[1] - pad && z < b[3] + pad);
 
   const PC = [(-87.56 - D.origin[0]) * 111320 * Math.cos(D.origin[1] * Math.PI / 180), (D.origin[1] - 41.7695) * 111070], last93 = D.stops.at(-1);
   buildPark({ THREE, scene, S, lit, batch, add, flat, ribbon, hash, pairs, PARK, shore, centre: PC });
@@ -501,7 +504,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         b.paint(0xbab5aa); b.quad(SB.at(d, r0, PLAT), SB.at(e, r1, PLAT), SB.at(e, l1, PLAT), SB.at(d, l0, PLAT)); b.paint(0xd9a92e); b.quad(SB.at(d, r0, PLAT + 0.012), SB.at(e, r1, PLAT + 0.012), SB.at(e, r1 - 0.6, PLAT + 0.012), SB.at(d, r0 - 0.6, PLAT + 0.012)); b.quad(SB.at(d, l0 + 0.6, PLAT + 0.012), SB.at(e, l1 + 0.6, PLAT + 0.012), SB.at(e, l1, PLAT + 0.012), SB.at(d, l0, PLAT + 0.012));
         b.paint(0x8f8b83); b.quad(SB.at(d, r0, PLAT - 0.3), SB.at(e, r1, PLAT - 0.3), SB.at(e, r1, PLAT), SB.at(d, r0, PLAT)); b.quad(SB.at(e, l1, PLAT - 0.3), SB.at(d, l0, PLAT - 0.3), SB.at(d, l0, PLAT), SB.at(e, l1, PLAT)); }
     });
-    riders = buildStations({ THREE, scene, lit, batch, add, SB, gap, PLAT, stations, poles, peopleKit, hash });   // canopies, houses, ramps, stairs, railings, riders: assets/stations.js
+    riders = buildStations({ THREE, scene, lit, batch, add, SB, gap, PLAT, stations, poles, peopleKit, hash, at63: station63rdPlaces(D.origin) });   // canopies, houses, ramps, stairs, railings, riders: assets/stations.js
     add(b.meshes(lit({}, "concrete")), true);
     for (const [s, d, m] of signs) {
       const c = document.createElement("canvas"); c.width = 1024; c.height = 160; const g = c.getContext("2d"); g.fillStyle = "#0f6f78"; g.fillRect(0, 0, 1024, 160); g.fillStyle = "#fff"; g.font = "700 96px Helvetica, Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(s.name, 512, 84, 980);
@@ -509,7 +512,11 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       for (const f of [1, -1]) { const p = SB.at(d + f * 0.03, m, PLAT + 2.35), t = SB.dir(d), q = new THREE.Mesh(new THREE.PlaneGeometry(2.7, 0.42), mat); q.position.set(...p); q.rotation.y = Math.atan2(t[0] * f, t[2] * f); scene.add(q); }
     }
   }
-  scene.add(buildStation63rd({ THREE, origin: D.origin }));
+  { const own = (color, grain, o = {}) => { const m = new THREE.MeshStandardMaterial({ color, roughness: 1, side: THREE.DoubleSide, ...o }); return grain ? S.grain(m, grain) : m; };   // the film's own gravel, ties, rails and pavement, so there's no line where the station's ground ends
+    const st = buildStation63rd({ THREE, origin: D.origin, style: "crosstowner", looks: { ballast: own(0xa39c90, "ballast"), grass: own(0x7f8a62, "grass"), asphalt: own(0x77777a, "asphalt"), rail: own(0x8a8078, null, { roughness: 0.45, metalness: 0.35 }), tie: own(0x75695c), concrete: (c) => own(c, "concrete"), tieShape: new THREE.BoxGeometry(0.23, 0.1, 2.55) } });
+    st.traverse((o) => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = !o.material.transparent; } }); scene.add(st);
+    // Woodlawn Central, as in the Rogers Park film; the church it surrounds is the detailed model, below
+    const wc = buildWoodlawnCentral({ THREE, origin: D.origin }), old = []; wc.traverse((o) => { if (o.userData.phase === 0) old.push(o); if (o.isMesh) { o.receiveShadow = true; o.castShadow = true; } }); old.forEach((o) => o.removeFromParent()); scene.add(wc); }
   for (const f of [buildStarbucks71st, buildApostolicChurchOfGod, buildThriveExchange, buildSouthShoreCulturalCenter, buildSacredApartments, buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
   const southWorks = buildSouthWorks({ THREE, scene, D, S, lit, batch, add, ribbon, hash, mix, sections });
 
@@ -573,7 +580,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   // the shots outside the cab: [from, to] in film seconds; each looks, at u = 0..1, from one point at another
   const last = stations[stations.length - 1];
   const shots = [
-    { t0: 0, t1: OPEN + 2.2, cam: (u, w) => { const e = smooth(u); return [SB.at(mix(12, 95, e), mix(-15, 9, e), mix(21, 9, e)), SB.at(mix(118, 330, e), mix(50, 0, e), mix(3, 2, e))]; } },
+    { t0: 0, t1: OPEN + 2.2, cam: (u, w) => { const e = smooth(u), k = smooth(u * 1.15); return [SB.at(mix(12, 95, e), mix(-98, 9, k), mix(35, 9, e)), SB.at(mix(66, 330, e), mix(34, 0, k), mix(9, 2, e))]; } },   // from the north-east: the station, Woodlawn Central's two towers and the church; then in behind the train
     ccShot(),
     { t0: last.arrive - 1.2, t1: 1e9, cam: (u, w, t) => { const e = smooth((t - last.arrive + 1.2) / (END + 0.4)), c = SB.p(last.stop); return [[c[0] + mix(15, -330, e), mix(6.5, 235, e), c[2] + mix(27, 420, e)], [c[0] + mix(-5, 900, e), mix(3.2, -60, e), c[2] + mix(-24, -760, e)]]; } },
   ];
@@ -597,7 +604,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     if (override) sunSet = false; if (!sunSet) { sun.target.position.copy(c); sun.position.copy(c).addScaledVector(SUN, 450); sun.target.updateMatrixWorld(); sunSet = true; renderer.shadowMap.needsUpdate = true; }
     if (blur?.intercept(cam)) return; renderer.render(scene, cam);
   };
-  const picture = (c, t, shot) => { sunSet = false; if (cabPanel !== t) { dash.draw(where(t), t); cabPanel = t; } if (blur && !shot) blur.accumulate(c, (at) => draw(Math.max(0, at), shot), t, SHUTTER / FPS, opts.passes ?? 3); else if (blur && shot.smear > t) { const n = 7; for (let i = 0; i < n; i++) { draw(t + (i / n - 0.5) * SHUTTER / FPS, shot); c.globalAlpha = 1 / (i + 1); c.drawImage(gl, 0, 0); } c.globalAlpha = 1; }      // (a shot that flies fast: several moments of it, averaged)
+  const picture = (c, t, shot) => { sunSet = false; if (cabPanel !== t) { dash.draw(where(t), t); cabPanel = t; } if (blur && !shot) blur.accumulate(c, (at) => draw(Math.max(0, at), shot), t, SHUTTER / FPS, opts.passes ?? 3); else if (blur) {                                              // from outside: several pictures, each a fraction of a pixel aside, averaged, or the far ties beat against the pixels in dark swirls (and a shot that flies fast: several moments of it)
+      const n = 8, fast = shot.smear > t; for (let i = 0; i < n; i++) { aerial.setViewOffset(width, height, ((i + 0.5) / n - 0.5) * 1.5, ((i * 3 % n + 0.5) / n - 0.5) * 1.5, width, height); draw(fast ? t + (i / n - 0.5) * SHUTTER / FPS : t, shot); c.globalAlpha = 1 / (i + 1); c.drawImage(gl, 0, 0); } aerial.clearViewOffset(); c.globalAlpha = 1; }
     else { draw(t, shot); c.globalAlpha = 1; c.drawImage(gl, 0, 0); } };
   let boarded = null, cabPanel = -1, sunSet = false;                              // (sunSet: this picture's shadows have their place)
   const story = createStory({ ctx, width, smooth, S: stations });
@@ -618,8 +626,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   };
   const render = (t) => {
     t = Math.min(Math.max(t, 0), duration); if (t >= rideEnd + FADE) { ctx.globalAlpha = 1; credits.draw(t); return; } const s = shots.find((q) => t >= q.t0 && t < q.t1), into = s && s.t0 > 0 ? (t - s.t0) / X_FADE : 1, outOf = s && s.t1 < 1e8 ? (s.t1 - t) / X_FADE : 1, k = s ? smooth(Math.min(into, outOf, 1)) : 0;
-    const b = s ? null : riders.boarding(t);                       // at a stop: from the platform with those waiting to the platform once they've boarded
-    if (b !== null) { boarded = false; picture(ctx, t, null); boarded = true; picture(tctx, t, null); boarded = null; ctx.globalAlpha = smooth(b); ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1; }
+    const b = s && !(s === shots[0] && k >= 1) ? null : riders.boarding(t);                       // at a stop: from the platform with those waiting to the platform once they've boarded
+    if (b !== null) { boarded = false; picture(ctx, t, s || null); boarded = true; picture(tctx, t, s || null); boarded = null; ctx.globalAlpha = smooth(b); ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1; }
     else if (!s) picture(ctx, t, null); else if (k >= 1) picture(ctx, t, s); else { picture(ctx, t, null); picture(tctx, t, s); ctx.globalAlpha = k; ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1; }
     overlay(t); credits.draw(t);
   };

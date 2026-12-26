@@ -7,7 +7,8 @@ const TEAL = "#15a3bb", GOLD = "#f4a300", SANS = "Helvetica, Arial, sans-serif",
 export function createStory({ ctx, width, smooth, S }) {           // S: [{ name, arrive, leave }]
   const at = (n) => S.find((s) => s.name.startsWith(n)), c67 = at("67th"), st = at("Stony"), ss = at("South Shore"), wp = at("Windsor"), c79 = at("79th"), c87 = at("87th");
   const CARDS = [
-    { from: 1.2, to: 8.6, kicker: "THE X2", color: TEAL, text: "This is the X2, one of six proposed CrossTowner lines. It would run from Palatine to South Chicago, through a new downtown tunnel." },
+    { from: 0.8, to: 5.6, kicker: "WOODLAWN CENTRAL", color: TEAL, text: "The Apostolic Church of God plans homes, a hotel and shops around its church, beside the 63rd St station." },
+    { from: 6.2, to: 13.6, kicker: "THE X2", color: TEAL, text: "This is the X2, one of six proposed CrossTowner lines. It would run from Palatine to South Chicago, through a new downtown tunnel." },
     { from: c67.arrive + 0.6, to: c67.leave + 4.4, kicker: "A NEW STOP", color: GOLD, text: "67th St would be a new stop. Metra's South Chicago trains don't stop here today." },
     { from: st.arrive - 14.4, to: st.arrive - 6.6, kicker: "UNDER THE MAIN LINE", color: TEAL, text: "Here the tracks pass under the Metra Electric's main line and come up in the middle of 71st St." },
     { from: st.leave + 1.6, to: st.leave + 8.6, kicker: "ALL-DAY SERVICE", color: TEAL, text: "X1 and X2 trains would share this line, with a train every 15 minutes from morning to night." },

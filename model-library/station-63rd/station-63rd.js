@@ -38,6 +38,9 @@
 //   import { buildStation63rd, station63rdSite } from "./station-63rd.js";
 //   scene.add(buildStation63rd({ THREE }));                              // with its setting: fill, tracks, bridge, street
 //   scene.add(buildStation63rd({ THREE, film: true, railY: 5.33 }));     // only the station, on a scene's own embankment
+//   style: "crosstowner" draws the platforms as the Rogers Park film's CrossTowner stops (islandStation in its cab-ride.js): concrete
+//   decks, a long flat canopy edged in teal, hanging name signs, benches and wind screens. Assumed: there is no design for 63rd St.
+//   looks: { ballast, grass, asphalt, rail, tie, tieShape } draws the setting in a scene's own materials, with real ties
 //
 // Coordinates: local metres, x east, z south, y up, from `origin` ([lon, lat]; by default the film's, Roosevelt Rd at the
 // lakefront): x = (lon - lon0) 111320 cos(lat0), z = (lat0 - lat) 111070. Pass { origin: STATION_63RD_CENTRE } to have
@@ -77,7 +80,13 @@ export function station63rdSite(origin = FILM_ORIGIN) {
   return [[...r, r[0], r[1]]];
 }
 
-export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, railY = film ? 5.33 : RAIL } = {}) {
+// the islands in a scene's metres, for its riders: place(island 0 (west) or 1, metres south of the stop, 0..1 across from the west edge) -> [x, z]
+export function station63rdPlaces(origin = FILM_ORIGIN) {
+  const f = toFilm(origin);
+  return { islands: ISL.map((I) => [I.z0, I.z1]), place: (i, z, k) => { const I = ISL[i], a = xAt(I.a, z) + E, b = xAt(I.b, z) - E; return f(a + (b - a) * k, z); }, canopy: (i) => [ISL[i].z0 + 9, ISL[i].z1 - 22], post: 8.5 * Math.cos(ROT) };
+}
+
+export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, railY = film ? 5.33 : RAIL, looks = null, style = "today" } = {}) {
   const group = new THREE.Group(); group.name = "station-63rd";
   const ko = 111320 * Math.cos(origin[1] * Math.PI / 180);
   group.position.set((S_LON - origin[0]) * ko, 0, (origin[1] - S_LAT) * 111070);
@@ -136,16 +145,43 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
   const posts = inst(new THREE.BoxGeometry(0.22, 1, 0.22), M.timber);
   const poles = inst(new THREE.CylinderGeometry(0.07, 0.09, 1, 6), M.steel);
   const heads = inst(new THREE.BoxGeometry(0.35, 0.14, 0.9), M.lamp);
+  const NEW = style === "crosstowner", grainy = looks?.concrete ?? ((c) => std(c));
+  const N = NEW && { deck: grainy(0x9da19c), face: std(0x3a3d3f), teal: new THREE.MeshBasicMaterial({ color: 0x15a3bb, side: THREE.DoubleSide }), roof: std(0xc3c9cb, { roughness: 0.8, emissive: 0xc3c9cb, emissiveIntensity: 0.12 }), steel: std(0x2b2f31, { roughness: 0.6 }), wood: std(0x8a6a47), light: std(0xffffff, { emissive: 0xfff6e2, emissiveIntensity: 0.9 }) };
   for (const I of ISL) {
     const lo = (z) => xAt(I.a, z) + E, hi = (z) => xAt(I.b, z) - E, mid = (z) => (lo(z) + hi(z)) / 2;
     const { z0, z1 } = I;
-    strip(M.deck, z0, z1, lo, hi, PLAT, PLAT);
+    strip(NEW ? N.deck : M.deck, z0, z1, lo, hi, PLAT, PLAT, NEW ? 24 : 8);
     strip(M.yellow, z0, z1, (z) => lo(z) + 0.05, (z) => lo(z) + 0.65, PLAT + 0.012, PLAT + 0.012);
     strip(M.yellow, z0, z1, (z) => hi(z) - 0.65, (z) => hi(z) - 0.05, PLAT + 0.012, PLAT + 0.012);
-    for (const e of [lo, hi]) strip(M.fascia, z0, z1, e, e, PLAT - 0.4, PLAT, 4);
-    for (const z of [z0, z1]) quad(M.fascia, [lo(z), PLAT - 0.4, z], [hi(z), PLAT - 0.4, z], [hi(z), PLAT, z], [lo(z), PLAT, z]);
+    const under = NEW ? BED - 0.02 : PLAT - 0.4, side = NEW ? N.face : M.fascia;
+    for (const e of [lo, hi]) strip(side, z0, z1, e, e, under, PLAT, NEW ? 24 : 4);
+    for (const z of [z0, z1]) quad(side, [lo(z), under, z], [hi(z), under, z], [hi(z), PLAT, z], [lo(z), PLAT, z]);
+    if (NEW) {
+      const c0 = z0 + 9, c1 = z1 - 22, R = PLAT + 3.35, inn = (f, k) => (z) => f(z) + k, run = Math.cos(ROT), xz = (z, u) => [mid(z) + u * Math.cos(ROT), z - u * Math.sin(ROT)];
+      const a = inn(lo, 0.82), b = inn(hi, -0.82);   // (2.5 m clear of each track's middle)
+      strip(N.roof, c0, c1, a, b, R, R, 24); strip(N.roof, c0, c1, a, b, R + 0.14, R + 0.14, 24);
+      for (const e of [a, b]) strip(N.teal, c0, c1, e, e, R - 0.14, R + 0.17, 24);
+      for (const z of [c0, c1]) quad(N.teal, [a(z), R - 0.14, z], [b(z), R - 0.14, z], [b(z), R + 0.17, z], [a(z), R + 0.17, z]);
+      const gap = 8.5 * run, n = Math.floor((c1 - c0 - 2) / gap);
+      for (let i = 0; i <= n; i++) {
+        const z = c0 + 1 + i * gap; box(N.steel, mid(z), PLAT + 1.67, z, 0.2, 3.34, 0.2);
+        if (i === n) break; const m = z + gap / 2;
+        box(N.light, mid(m), R - 0.04, m, 0.16, 0.05, 3.2);
+        if (i % 2 === 0) {                                          // the name, facing each track
+          for (const s of [-1, 1]) plane(M.sign, mid(m) + s * 0.03 * Math.cos(ROT), PLAT + 2.45, m - s * 0.03 * Math.sin(ROT), 2.9, 0.72, ROT + s * Math.PI / 2);
+          for (const v of [-1.2, 1.2]) box(N.steel, mid(m) + v * Math.sin(ROT), PLAT + 3.08, m + v * Math.cos(ROT), 0.04, 0.56, 0.04);
+        } else if (i % 4 === 1) {                                   // a bench, back to back seats
+          box(N.wood, mid(m), PLAT + 0.45, m, 0.95, 0.06, 2.2); box(N.steel, mid(m), PLAT + 0.7, m, 0.05, 0.45, 2.2); for (const v of [-0.8, 0.8]) box(N.steel, mid(m) + v * Math.sin(ROT), PLAT + 0.21, m + v * Math.cos(ROT), 0.7, 0.42, 0.07);
+        } else {                                                    // a wind screen
+          box(M.glass, mid(m), PLAT + 1.2, m, 0.03, 1.9, 3.4); for (const v of [-1.72, 0, 1.72]) box(N.steel, mid(m) + v * Math.sin(ROT), PLAT + 1.15, m + v * Math.cos(ROT), 0.06, 2.3, 0.06);
+        }
+      }
+      for (const z of [z0 + 4, z1 - 14, z1 - 4]) { poles.push([mid(z), PLAT + 2.2, z, ROT, 4.4]); heads.push([mid(z), PLAT + 4.4, z, ROT, 1]); }
+      for (const z of [z1 - 0.12]) { box(N.steel, mid(z), PLAT + 1.05, z, hi(z) - lo(z) - 1.7, 0.05, 0.05); for (let k = 0; k <= 6; k++) { const [x, w] = xz(z, (k / 6 - 0.5) * (hi(z) - lo(z) - 1.7) * Math.cos(ROT)); box(N.steel, x, PLAT + 0.52, w, 0.05, 1.05, 0.05); } }   // a railing across the south end
+    }
     const H = PLAT - 0.4 - BED;                                    // the posts under the deck, in bents every 3 m
-    for (let z = z0 + 0.5; z < z1; z += 3) for (const f of [0.08, 0.5, 0.92]) posts.push([lo(z) + (hi(z) - lo(z)) * f, BED + H / 2, z, ROT, H]);
+    if (!NEW) for (let z = z0 + 0.5; z < z1; z += 3) for (const f of [0.08, 0.5, 0.92]) posts.push([lo(z) + (hi(z) - lo(z)) * f, BED + H / 2, z, ROT, H]);
+    if (!NEW) {
     // the shelter (10 x 2.6 m): glass round white posts, a roof with a blue band, a bench; open in the middle of each side
     const zs = I.shelter, xs = mid(zs), cs = Math.cos(ROT), sn = Math.sin(ROT);
     const at = (u, v) => [xs + u * cs + v * sn, zs - u * sn + v * cs];    // u across (east), v along (south), from its middle
@@ -161,6 +197,7 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
       for (const dv of [-1.15, 1.15]) box(M.steel, x + dv * Math.sin(ROT), PLAT + 1.25, z + dv * Math.cos(ROT), 0.08, 2.5, 0.08);
       plane(M.sign, x + 0.03 * Math.cos(ROT), PLAT + 2.2, z - 0.03 * Math.sin(ROT), 2.4, 0.6, ROT + Math.PI / 2);
       plane(M.sign, x - 0.03 * Math.cos(ROT), PLAT + 2.2, z + 0.03 * Math.sin(ROT), 2.4, 0.6, ROT - Math.PI / 2);
+    }
     }
     // north end: steps down to the bed (to about 2.6 m off the end), a walk on to the stair house's door
     const n = Math.max(5, Math.round((PLAT - BED) / 0.17)), rise = (PLAT - BED) / n, going = 2.6 / n;
@@ -203,17 +240,17 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
 
   /* ---- standalone: the setting (the film draws its own embankment, tracks, bridges, streets and ground) ---- */
   if (!film) {
-    const grass = std(0x6f7a4e), asphalt = std(0x3c3e40), gird = std(0x4b5550, { roughness: 0.7, metalness: 0.3 });
+    const grass = looks?.grass ?? std(0x6f7a4e), asphalt = looks?.asphalt ?? std(0x3c3e40), bed = looks?.ballast ?? std(0xb0aaa0), railM = looks?.rail ?? M.steel, gird = std(0x4b5550, { roughness: 0.7, metalness: 0.3 });
     const tieTex = (() => {
       const cv = document.createElement("canvas"); cv.width = 64; cv.height = 32; const c = cv.getContext("2d"), px = (m) => m / 2.6 * 64;
       c.fillStyle = "#b0aaa0"; c.fillRect(0, 0, 64, 32); c.fillStyle = "#857d72"; c.fillRect(px(0.05), 0, px(2.5), 13);
       c.fillStyle = "#c3c9cd"; for (const o of [1.3 - 0.7175, 1.3 + 0.7175]) c.fillRect(px(o - 0.04), 0, Math.max(1, px(0.08)), 32);
       const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t;
     })();
-    const ballast = std(0xffffff, { map: tieTex });
+    const ballast = std(0xffffff, { map: tieTex }), ties = looks?.tie && inst(looks.tieShape, looks.tie);   // (looks: a scene's own gravel, ties, rails, grass and pavement, so the setting matches what it runs into)
     const Z0 = -110, Z1 = 145, lw = (z) => xAt(T1, z) - 3.2, le = (z) => xAt(CN2, z) + 3.2;
     const spans = [[Z0, ABUT_N], [ABUT_S, Z1]];
-    strip(std(0xb0aaa0), Z0, Z1, lw, le, BED, BED, 12);                                       // the top (ballast and walkways)
+    strip(bed, Z0, Z1, lw, le, BED, BED, 12);                                       // the top (ballast and walkways)
     for (const [a, b] of spans) {
       strip(grass, a, b, (z) => lw(z) - 2.6, lw, -0.05, BED, 6); strip(grass, a, b, le, (z) => le(z) + 2.6, BED, -0.05, 6);
     }
@@ -221,11 +258,12 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
     strip(M.concrete, ABUT_N, ABUT_S, lw, le, DECK_U + 0.02, DECK_U + 0.02, 2);               // its soffit
     quad(M.concrete, [lw(ABUT_N), 0, ABUT_N], [le(ABUT_N), 0, ABUT_N], [le(ABUT_N), BED, ABUT_N], [lw(ABUT_N), BED, ABUT_N]);   // the north abutment
     for (const zz of [ABUT_N, ABUT_S]) for (const [e, s] of [[lw, -1], [le, 1]]) quad(M.concrete, [e(zz), -0.05, zz], [e(zz) + s * 2.6, -0.05, zz], [e(zz), BED, zz], [e(zz), BED, zz]);
-    for (const T of [T1, T2, T3, T4, CN1, CN2]) {                  // each track: ties painted on a strip, and its two rails
+    for (const T of [T1, T2, T3, T4, CN1, CN2]) {                  // each track: ties painted on a strip (or real ones), and its two rails
+      if (ties) for (let z = Z0; z < Z1; z += 0.6) { const x = xAt(T, z); ties.push([x, railY - 0.14, z, Math.atan2(xAt(T, z + 0.5) - xAt(T, z - 0.5), 1) - Math.PI / 2, 1]); }
       for (let z = Z0; z < Z1; z += 15) {
         const z2 = Math.min(z + 15, Z1), a = xAt(T, z), b = xAt(T, z2), len = Math.hypot(b - a, z2 - z), v = len / 0.6;
-        quad(ballast, [a - 1.3, BED + 0.03, z], [a + 1.3, BED + 0.03, z], [b + 1.3, BED + 0.03, z2], [b - 1.3, BED + 0.03, z2], [0, 0, 1, 0, 1, v, 0, v]);
-        for (const o of [-0.7175, 0.7175]) beam(M.steel, [a + o, railY - 0.08, z], [b + o, railY - 0.08, z2], 0.08, 0.15);
+        if (!ties) quad(ballast, [a - 1.3, BED + 0.03, z], [a + 1.3, BED + 0.03, z], [b + 1.3, BED + 0.03, z2], [b - 1.3, BED + 0.03, z2], [0, 0, 1, 0, 1, v, 0, v]);
+        for (const o of [-0.7175, 0.7175]) beam(railM, [a + o, railY - 0.08, z], [b + o, railY - 0.08, z2], 0.08, 0.15);
       }
     }
     quad(asphalt, [-90, 0.04, CURB_N], [90, 0.04, CURB_N], [90, 0.04, CURB_S], [-90, 0.04, CURB_S]);   // 63rd St
