@@ -17,6 +17,8 @@ import { buildAdvocateSouthWorksHospital } from "../model-library/advocate-south
 import { buildSacredApartments, sacredApartmentsSite, sacredApartmentsTrees } from "../model-library/sacred-apartments/sacred-apartments.js";
 import { buildSteelworkersParkOreWalls } from "../model-library/steelworkers-park-ore-walls/steelworkers-park-ore-walls.js";
 import { buildApostolicChurchOfGod } from "../model-library/apostolic-church-of-god/apostolic-church-of-god.js";
+import { buildGreatRepublic } from "../model-library/great-republic/great-republic.js";
+import { buildCalumetFisheries } from "../model-library/calumet-fisheries/calumet-fisheries.js";
 import { buildStarbucks71st, starbucks71stCars } from "../model-library/starbucks-71st-stony-island/starbucks-71st-stony-island.js";
 import { buildThriveExchange } from "../model-library/thrive-exchange/thrive-exchange.js";
 import { buildSouthShoreCulturalCenter, southShoreCulturalCenterBuildingFootprints } from "../model-library/south-shore-cultural-center/south-shore-cultural-center.js";
@@ -517,7 +519,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     st.traverse((o) => { if (o.isMesh) { o.receiveShadow = true; o.castShadow = !o.material.transparent; } }); scene.add(st);
     // Woodlawn Central, as in the Rogers Park film; the church it surrounds is the detailed model, below
     const wc = buildWoodlawnCentral({ THREE, origin: D.origin }), old = []; wc.traverse((o) => { if (o.userData.phase === 0) old.push(o); if (o.isMesh) { o.receiveShadow = true; o.castShadow = true; } }); old.forEach((o) => o.removeFromParent()); scene.add(wc); }
-  for (const f of [buildStarbucks71st, buildApostolicChurchOfGod, buildThriveExchange, buildSouthShoreCulturalCenter, buildSacredApartments, buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
+  for (const f of [buildCalumetFisheries, buildStarbucks71st, buildApostolicChurchOfGod, buildThriveExchange, buildSouthShoreCulturalCenter, buildSacredApartments, buildQuantumParkSouthWorks, buildAdvocateSouthWorksHospital, buildSteelworkersParkOreWalls]) { const m = f({ THREE, origin: D.origin }); scene.add(m); }
   const southWorks = buildSouthWorks({ THREE, scene, D, S, lit, batch, add, ribbon, hash, mix, sections });
 
   /* ---- the test stretch ---- */
@@ -587,13 +589,14 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   const X_FADE = 0.7;
   const trains = [train, ...others], blur = opts.blur === 0 ? null : createMotionBlur({ THREE, renderer, scene, camera, movers: trains });
   const tmp = document.createElement("canvas"); tmp.width = width; tmp.height = height; const tctx = tmp.getContext("2d");
+  const ship = buildGreatRepublic({ THREE }); ship.rotation.y = -Math.atan2(0.96, -0.279); scene.add(ship);   // coming in from the lake to load coal, past the bridge at 92nd St; the river lies 1.6 m down
   const setCamera = (cam, eye, look) => { cam.position.copy(eye); cam.up.set(0, 1, 0); cam.lookAt(look); cam.updateMatrixWorld(true); };
   const draw = (t, shot, override) => {
     const w = where(t); placeTrain(train, SB, w.d, 1);
     others.forEach((o, i) => { const od = otherAt(t, i); o.visible = od > 0 && od < NB.len - 80 && Math.abs(t - MEET[i][1]) < 22; if (o.visible) placeTrain(o, NB, od, -1); });
-    setGates(w.d, t); southWorks.at(t);
+    setGates(w.d, t); southWorks.at(t); ship.visible = t > 190; { const s = (t - 212) * 2.5; ship.position.set(6446.5 - 0.279 * s, -1.6, 15332 + 0.96 * s); }
     let cam; if (override) { cam = aerial; setCamera(aerial, V3(override[0]), V3(override[1])); aerial.fov = override[2] ?? 46; aerial.updateProjectionMatrix(); }
-    else if (shot) { cam = aerial; aerial.fov = 46; aerial.updateProjectionMatrix(); const u = (t - shot.t0) / (shot.t1 - shot.t0), [a, b] = shot.cam(Math.min(Math.max(u, 0), 1), w, t); setCamera(aerial, V3(a), V3(b)); }
+    else if (shot) { cam = aerial; aerial.fov = 46; aerial.updateProjectionMatrix(); const u = (t - shot.t0) / (shot.t1 - shot.t0), [a, b] = shot.cam(Math.min(Math.max(u, 0), 1), w, t); aerial.near = Math.min(Math.max((a[1] - 10) * 0.06, 0.5), 12); aerial.updateProjectionMatrix(); setCamera(aerial, V3(a), V3(b)); }   // (higher up, a farther near plane: lines and paths lie centimeters over the ground, and flickered through each other from far off)
     else { cam = camera; const e = SB.at(w.d - 1.2, 0, 2.75), k = SB.at(w.d + 22, 0, 2.35); setCamera(camera, V3(e), V3(k)); }
     train.visible = cam !== camera; cab.visible = cam === camera;
     sky.position.set(cam.position.x, -20, cam.position.z); riders.move(t, cam.position, boarded);

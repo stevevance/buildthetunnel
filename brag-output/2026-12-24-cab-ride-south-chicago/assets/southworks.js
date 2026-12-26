@@ -147,6 +147,7 @@ export function buildSouthWorks({ THREE, scene, D, S, lit, batch, add, ribbon, h
 
   /* ---- South Lake Shore Drive and Harbor Ave: a planted median, lane lines, stop bars, trees each side, lamps ---- */
   const width = (n) => ({ 2: 9, 3: 12.3, 4: 15.6 })[n] ?? 9, mark = batch(400), med = batch(400), curb = batch(400), lamp = batch(400), trees = [], ROADS = [DATA.sb, DATA.nb].map((q) => q.map((p, i) => { const a = q[Math.max(0, i - 1)], b = q[Math.min(q.length - 1, i + 1)], l = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1; return { x: p[0], z: p[1], n: p[2], near: p[3], ux: (b[0] - a[0]) / l, uz: (b[1] - a[1]) / l }; }));
+  const BUFFERED = 14025;                                                                                         // 87th St
   const beside = (p, o) => [p.x - p.uz * o, p.z + p.ux * o];                                                      // o metres to the right
   for (const q of ROADS) for (let i = 0; i + 1 < q.length; i++) {
     const p = q[i], e = q[i + 1], w = width(p.n), line = (o, r, from = 0, to = 1) => { const f = (k) => { const a = beside(p, o), b = beside(e, o); return [mix(a[0], b[0], k), mix(a[1], b[1], k)]; }; ribbon(mark, [f(from), f(to)], r, r, 0.078); };
@@ -154,8 +155,10 @@ export function buildSouthWorks({ THREE, scene, D, S, lit, batch, add, ribbon, h
       const c = p.near ? p : e; mark.paint(0xe9e7e0); for (let s = -w / 2 + 0.9; s < w / 2 - 0.5; s += 1.5) { const [x, z] = beside(c, s); ribbon(mark, [[x - c.ux * 1.6, z - c.uz * 1.6], [x + c.ux * 1.6, z + c.uz * 1.6]], 0.35, 0.35, 0.1); }
     }
     if (p.near || e.near) { if (!p.near) { mark.paint(0xe9e7e0); const a = beside(p, -w / 2 + 0.4), b = beside(p, w / 2 - 0.4); ribbon(mark, [a, b], 0.35, 0.35, 0.084); } continue; }
-    mark.paint(0xe9e7e0); if (p.n === e.n) for (let k = 1; k < p.n; k++) if (i % 2 === 0 || k === 1 && p.n > 2) line(-w / 2 + k * w / p.n, 0.12, 0, k === 1 && p.n > 2 ? 1 : 0.75);   // dashed between lanes, solid beside a turn lane
-    line(w / 2 - 0.35, 0.1); mark.paint(0xd9b64a); line(-w / 2 + 0.35, 0.1);
+    const bike = w / 2 - 2.15, lane = (w - 2.15 - 0.3) / p.n;                                                     // the bike lane by the curb (OpenStreetMap, 2025 aerial); the lanes share the rest
+    mark.paint(0xe9e7e0); if (p.n === e.n) for (let k = 1; k < p.n; k++) if (i % 2 === 0 || k === 1 && p.n > 2) line(-w / 2 + 0.3 + k * lane, 0.12, 0, k === 1 && p.n > 2 ? 1 : 0.75);   // dashed between lanes, solid beside a turn lane
+    line(bike, 0.15); if (p.z < BUFFERED) { line(bike + 0.65, 0.12); if (i % 2) { const a = beside(p, bike), b = beside(e, bike + 0.65); ribbon(mark, [a, b], 0.07, 0.07, 0.078); } }   // north of 87th St, a striped buffer
+    if (i % 12 === 6) { const c = beside(p, bike + (p.z < BUFFERED ? 1.35 : 1.05)), at = (f, s) => [c[0] + p.ux * f - p.uz * s, c[1] + p.uz * f + p.ux * s]; ribbon(mark, [at(0, 0), at(1.5, 0)], 0.09, 0.09, 0.084); ribbon(mark, [at(1.4, -0.4), at(2, 0), at(1.4, 0.4)], 0.09, 0.09, 0.084); ribbon(mark, [at(-1.6, -0.35), at(-1.6, 0.35)], 0.5, 0.5, 0.084); }   // its arrow, and a block for the bike symbol mark.paint(0xd9b64a); line(-w / 2 + 0.35, 0.1);
     if (i % 3 === 0) { const h = hash(p.x * 1.3 + p.z), [x, z] = beside(p, w / 2 + 5.4 + 1.2 * h); if (!swNear(x, z)) trees.push({ x, z, h: 6.5 + 3 * h, r: 2.1 + 0.9 * hash(h * 71), c: hash(x + z * 1.7) }); }
   }
   function swNear(x, z) { return sites.some((s) => inRing(x, z, s)); }
