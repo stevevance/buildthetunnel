@@ -48,7 +48,7 @@ const SPEC = {
   211317864: { h: 5.2, f: 1, w: 0xb7b3a8, s: 0xcfcabd, top: "plain", shop: 1, plain: 1, seen: 1 },
   211317881: { h: 7.8, f: 2, w: BROWN, s: STONE, top: "gable", shop: 1 },
   211317891: { h: 7.4, f: 2, w: RED, s: STONE, top: "step", shop: 1 },
-  1483658535: { h: 7.4, f: 1, w: 0xb9b2a4, s: 0x7f8588, top: "plain", shop: 1 },
+  1483658535: { h: 7.7, f: 2, w: 0x7d4a3a, s: 0xcfc6b2, top: "plain", shop: 1, round: 1 },      // 7101 S Yates: brick, two stories, stone bands (Mapillary 2023, LiDAR); its shopfronts are assumed
   211318794: { h: 14, f: 4, w: BUFF, s: STONE, top: "step", shop: 1 },
 };
 const hash1 = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
@@ -63,8 +63,8 @@ export const recorded = (b) => {
 };
 // a garage under a tree got the tree's height from the LiDAR: small buildings stand no taller than their size and recorded stories allow
 export const settle = (b) => { const st = Math.max(ALONG[b.id]?.[0] || 0, b.lv || 0); if (b.a < 75) b.h = Math.min(b.h, st > 1 && b.a > 45 ? st * 3.4 + 1 : 3.6); else if (b.a < 300) b.h = Math.min(b.h, st ? st * 3.6 + 4.5 : 12.5); };
-// drawn by the model library: Apostolic Church of God, Thrive Exchange, South Shore Cultural Center and its gate house
-export const MODELED = new Set([1547802233, 183374137, 1382315509, 1447224121, 1447224120, 1447224089, 1285252658, 1285252660, 211320029,
+// drawn by the model library: the Starbucks at 71st and Stony Island, Apostolic Church of God, Thrive Exchange, South Shore Cultural Center and its gate house
+export const MODELED = new Set([211175584, 1547802233, 183374137, 1382315509, 1447224121, 1447224120, 1447224089, 1285252658, 1285252660, 211320029,
   822860365, 822860368, 1422758636, 1422758639, 1422758641, 1481235124, 1481235125]);      // (the second row: 93rd St station, terminal.js)
 export const stretchTakes = (b) => { if (MODELED.has(b.id)) return false; const test = b.s > D0 - 40 && b.s < D1 + 20; if (SPEC[b.id]) return true; if (b.d >= REACH || b.n?.includes("Metra") || b.k === "roof" || b.k === "train_station") return false; return test ? b.a > 90 : b.a > 62 && b.d >= 4 && !(b.y > 3) && !(b.s < 300 && b.d < 30) && !/substation/.test(b.k); };
 
@@ -233,7 +233,7 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
     }
     q.forEach((a, i) => {
       const c = q[(i + 1) % n], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 0.05) return; const out = [(c[1] - a[1]) / L * sg, -(c[0] - a[0]) / L * sg], m = SB.near((a[0] + c[0]) / 2, (a[1] + c[1]) / 2), t = SB.dir(m.d), toward = (-t[2] * out[0] + t[0] * out[1]) * -Math.sign(m.side);
-      const front = !sp.back && toward > 0.68 && (Math.abs(m.side) < near + (b.id === 132058356 ? 130 : 6)) && L > 3; wall(a, c, out, sp, front ? "front" : "side", (b.id % 997) + i * 3.7);
+      const front = sp.round && L > 2.5 && Math.abs(out[1]) < 0.9 || !sp.back && toward > 0.68 && (Math.abs(m.side) < near + (b.id === 132058356 ? 130 : 6)) && L > 3; wall(a, c, out, sp, front ? "front" : "side", (b.id % 997) + i * 3.7);
     });
     if (sp.gable) continue; roof.paint([0xd4d2cb, 0xc4c1b9, 0x6a6865, 0xe0ded8][Math.floor(h0 * 23) % 4]);
     const y = sp.h - 0.75; for (const T of THREE.ShapeUtils.triangulateShape(q.map(([x, z]) => new THREE.Vector2(x, z)), [])) { const [A, C, E] = T.map((k) => [q[k][0], y, q[k][1]]); ((C[0] - A[0]) * (E[2] - A[2]) - (C[2] - A[2]) * (E[0] - A[0])) < 0 ? roof.tri(A, C, E, [0, 1, 0]) : roof.tri(A, E, C, [0, 1, 0]); }

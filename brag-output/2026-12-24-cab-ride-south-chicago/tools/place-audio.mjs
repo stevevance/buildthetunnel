@@ -18,9 +18,10 @@ const clips = [["rumble", "rumble-ride", 0, info.ride + 2, 0.4]], put = (id, f, 
 const S = info.stations, last = S.length - 1;
 put("welcome", "welcome-x2", 1.0, speak("welcome-x2", "This is an X two train, to Ninety-third, South Chicago."), 1);
 S.forEach(([name, , arrive, leave], i) => {
-  put("closechime" + i, "closechime", leave - 1.4, len(path.join(A, "closechime.m4a")), 0.6); if (i === last) clips.pop();
-  if (!i) return; const from = S[i - 1][3], n = SAY[name] || name, d = speak("stop" + i, i === last ? n + ". This is the last stop." : "Next stop: " + n + ".");
-  put("stop" + i, "stop" + i, Math.max(from + 0.5, arrive - d - 2.6), d, 1); put("chime" + i, "chime", arrive + 0.15, len(path.join(A, "chime.m4a")), 0.7);
+  put("closechime" + i, "closechime", leave - 1.2, len(path.join(A, "closechime.m4a")), 0.6); if (i === last) clips.pop();
+  if (!i) return; const from = S[i - 1][3], n = SAY[name] || name, d = speak("stop" + i, "Next stop: " + n + (i === last ? ", the last stop." : "."));
+  put("stop" + i, "stop" + i, from + 1, d, 1);                       // as the train pulls out, well before the platform it names (Steven, 2026-12-26)
+  put("chime" + i, "chime", arrive + 0.15, len(path.join(A, "chime.m4a")), 0.7);
 });
 // The music: "Warm Vacuum Tube" by Admiral Bob, featuring starfrosch (ccmixter.org/files/admiralbob77/59533, CC BY 3.0). It fades in from
 // 0:00 like the Rogers Park film's. A 16 s phrase (2:09.5 to 2:25.5; it runs at exactly 120 BPM) plays twice, so the song's own ending

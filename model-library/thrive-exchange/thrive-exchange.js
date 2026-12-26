@@ -139,7 +139,7 @@ export function buildThriveExchange({ THREE, origin = THRIVE_EXCHANGE_CENTRE } =
     coping: look("#3a404b", 0.6, null, 0.15),
     frame: look("#2b2d32", 0.65, null, 0.1),
     glass: look("#8492a0", 0.5, null, 0.1),
-    store: look("#6f7c84", 0.5, null, 0.1),
+    store: look("#a3b4bb", 0.28, null, 0.1),
     spandrel: look("#66737f", 0.55, null, 0.1),
     door: look("#a39a91", 0.8),
     rail: look("#2a2b2d", 0.7, null, 0.1),
@@ -405,6 +405,7 @@ export function buildThriveExchange({ THREE, origin = THRIVE_EXCHANGE_CENTRE } =
     for (let i = 0; i <= n; i++) { const v = Math.min(Math.max(a + (b - a) * i / n, a + 0.04), b - 0.04); bar("frame", G, v - 0.03, v + 0.03, h.y0, h.y1 - (i === 0 && rl || i === n && rr ? r * 0.9 : 0), -GD, o1); }
     bar("frame", G, a, b, 7.9 * FT, 7.9 * FT + 0.06, -GD, o1 - 0.02); bar("frame", G, a, b, h.y0, 0.3, -GD, o1 - 0.02);
     for (const d of doors) for (const v of [d, d + 0.96]) bar("frame", G, v - 0.05, v + 0.05, h.y0, 7.9 * FT, -GD, o1 + 0.03);
+    for (const d of doors) { bar("frame", G, d, d + 0.96, 0, 0.28, -GD, o1 + 0.03); bar("frame", G, d, d + 0.96, 7.9 * FT - 0.1, 7.9 * FT + 0.05, -GD, o1 + 0.03); bar("unit", G, d + 0.74, d + 0.79, 0.85, 1.5, o1 + 0.03, o1 + 0.08); }   // each door's rails and pull
   }
   const w = (px) => west(G, px, 0, gm.s0), e = (px) => east(G, px, gm.ne0 - 0.2, gm.n0);
   storefront(0.1, w(296), 0, 1);

@@ -340,8 +340,10 @@ export function peopleKit({ THREE, fine = false }) {
       const r = (v) => v * b * (D.top === "quilted" || D.top === "raincoat" || D.top === "coat" ? 1.1 : 1), cover = long ? sleeve : D.skin;
       const a = S.toArray(), e = E.toArray(), w = W.toArray();
       if (fine) blob(g, S.clone().addScaledVector(E.clone().sub(S).normalize(), 0.03).toArray(), E.clone().sub(S).normalize(), r(0.054), r(0.085), r(0.056), sleeve);   // the deltoid
-      joint(g, a, r(0.05), sleeve); taper(g, a, e, r(fine ? 0.052 : 0.048), r(0.042), cover);
-      if (!long) taper(g, a, S.clone().lerp(E, 0.5).toArray(), r(0.056), r(0.052), sleeve);   // a short sleeve
+      joint(g, a, r(0.05), sleeve);
+      // (fine, a short sleeve: the bare arm starts just inside its hem, so the two never share a place and show through each other)
+      if (fine && !long) taper(g, S.clone().lerp(E, 0.44).toArray(), e, r(0.0465), r(0.042), cover); else taper(g, a, e, r(fine ? 0.052 : 0.048), r(0.042), cover);
+      if (!long) taper(g, a, S.clone().lerp(E, 0.5).toArray(), r(0.056), r(fine ? 0.054 : 0.052), sleeve);   // a short sleeve
       joint(g, e, r(0.042), cover); taper(g, e, w, r(0.041), r(0.032), cover);
       if (long) joint(g, w, r(0.036), cover);
       if (fine) {                                          // a cuff; the palm, the fingers curling a little past it, and the thumb in front

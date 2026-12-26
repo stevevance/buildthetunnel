@@ -41,3 +41,5 @@ Cars (`refs/cars/`, small copies from Wikimedia Commons, used to draw the shapes
 | journey-rear.jpg | File:2016 Dodge Journey Canada Value Package in Billet Metallic, Rear Right, 05-21-2022.jpg | Elise240SX | CC BY-SA 4.0 |
 | civic-front.jpg | File:Honda Civic Limousine 1.5 VTEC Turbo Executive CVT (X) – f 26122020.jpg | © M 93 | CC BY-SA 3.0 de |
 | civic-rear.jpg | File:Honda Civic Limousine 1.5 VTEC Turbo Executive CVT (X) – h 26122020.jpg | © M 93 | CC BY-SA 3.0 de |
+
+7101 S Yates Blvd (looked up 2026-12-25): Mapillary, image by hmhtb for Chicago_TEE, 2023-07-20 (CC BY-SA 4.0), looked at for facts only, no image kept; ISGS 2022 LiDAR; Cook County 2025 orthophoto.

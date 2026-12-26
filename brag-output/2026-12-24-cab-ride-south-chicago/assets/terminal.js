@@ -5,6 +5,7 @@
  * Outlines: OpenStreetMap. Looks: photos of June 2024 (CC BY 4.0, refs/SOURCES.md). Heights are judged from the photos.
  */
 import { METRA_LOT } from "./lots.js";
+import { sitting } from "./stations.js";
 export function buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, hash, peopleKit, TERMINAL, PLAT }) {
   const K = 0.01781, cx = (z) => 5990.5 + (z - 15090) * K, P = (z, s, y) => [cx(z) + s, y, z - s * K], Z0 = 15089, Z1 = 15253.4, HS = 15237.2, HN = 15105.3, E = 2.98;
   const con = batch(), steel = batch(), roof = batch(), brick = batch(), glass = batch(), blue = batch();
@@ -43,6 +44,12 @@ export function buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, h
   for (let i = 0; i < 5; i++) { con.paint(0xc2bdb2); box(con, 15253.4 - i * 0.42 - 0.21, (w0 + w1) / 2 - 0.4, (0.4 + (i + 1) * 0.164) / 2, 0.21, (w1 - w0) / 2 + 0.4, (0.4 + (i + 1) * 0.164) / 2, true); }
   const rail = (a, b, s, y0, y1) => { blue.paint(0x2f5fa8); const n = Math.max(2, Math.round(Math.abs(b - a) / 0.14)); for (const h of [0.12, 0.92, 1.06]) rod(blue, a, s, y0 + h, b, s, y1 + h, h > 1 ? 0.028 : 0.02); for (let i = 0; i <= n; i++) { const z = a + (b - a) * i / n, y = y0 + (y1 - y0) * i / n, post = i % 12 === 0 || i === n; rod(blue, z, s, y + (post ? 0 : 0.12), z, s, y + (post ? 1.06 : 0.92), post ? 0.03 : 0.009); } };
   rail(S0, 15253.6, w0, 0.06, 0.4); rail(15253.8, 15258.6, w1, 0.4, 0.8); rail(15258.6, 15253.6, m1, 0.8, PLAT); rail(15259.5, 15253.5, e1, 0.8, PLAT);
+  /* the north end: a stair, and a ramp up north and back, inside a railing (outlines: OpenStreetMap; heights assumed) */
+  { const n0 = 15083.1, a = -2.05, b = -0.62, m = 0.58, e = 1.72; for (let i = 1; i < 7; i++) { con.paint(0xc2bdb2); const h = PLAT * (1 - i / 7) / 2; box(con, Z0 - i * 0.32 + 0.16, (a + b) / 2, h, 0.16, (b - a) / 2, h, true); }
+    ramp(15088.7, 15084.4, b, m, 0.05, 0.6); ramp(15084.4, Z0, m, e, 0.64, PLAT); con.paint(0xb9b4aa); box(con, (n0 + 15084.4) / 2, (b + e) / 2, 0.31, (15084.4 - n0) / 2, (e - b) / 2, 0.31, true); con.paint(0xb9b4aa); box(con, 15086, -1.75, 0.03, 3, 1.15, 0.03, true);
+    const over = (z, s0, s1, y) => { blue.paint(0x2f5fa8); for (const h of [0.12, 0.92, 1.06]) rod(blue, z, s0, y + h, z, s1, y + h, h > 1 ? 0.028 : 0.02); const n = Math.max(1, Math.round((s1 - s0) / 0.14)); for (let i = 0; i <= n; i++) { const s = s0 + (s1 - s0) * i / n, end = i % n === 0; rod(blue, z, s, y + (end ? 0 : 0.12), z, s, y + (end ? 1.06 : 0.92), end ? 0.03 : 0.009); } };
+    over(Z0 + 0.12, -E + 0.3, a, PLAT); over(Z0 + 0.12, b, m, PLAT); over(Z0 + 0.12, e, E - 0.3, PLAT); over(n0 + 0.05, b, e, 0.62);
+    rail(15084.4, Z0, e, 0.64, PLAT); rail(n0, 15084.4, e, 0.62, 0.62); rail(15084.4, Z0, m, 0.64, PLAT); rail(15088.7, 15084.4, b, 0.05, 0.6); rail(n0, 15084.4, b, 0.62, 0.62); for (const s of [a, b]) rail(Z0 - 2.1, Z0, s, 0.06, PLAT); }
   /* the ends of the tracks: orange bumpers, and the portal the wires end on */
   for (const o of [4.62, -4.62]) { const z = 15251.6; blue.paint(0xc9552a); for (const s of [-0.75, 0.75]) { rod(blue, z - 1.9, o + s, 0.3, z, o + s * 0.45, 1.25, 0.085); rod(blue, z + 1.5, o + s, 0.3, z, o + s * 0.45, 1.25, 0.085); rod(blue, z - 1.9, o + s, 0.3, z + 1.5, o + s, 0.3, 0.06); } box(blue, z - 0.12, o, 1.2, 0.14, 0.62, 0.17); rod(blue, z - 1.2, o - 0.6, 0.55, z - 1.2, o + 0.6, 0.55, 0.05); con.paint(0xada89d); box(con, 15258.6, o + Math.sign(o) * 1.7, 0.2, 0.9, 0.55, 0.3); }
   steel.paint(0xb3b6b4); for (const s of [-1, 1]) { rod(steel, 15258.7, s * 6.3, 0.4, 15258.7, s * 7.3, 8.6, 0.17); rod(steel, 15258.7, s * 7.1, 7, 15258.7, s * 5, 8.4, 0.09); } rod(steel, 15258.7, -7.5, 8.45, 15258.7, 7.5, 8.45, 0.16); rod(steel, 15258.7, -7.2, 7.7, 15258.7, 7.2, 7.7, 0.08); for (let s = -7; s < 7; s += 2) rod(steel, 15258.7, s, 7.7, 15258.7, s + 1, 8.45, 0.05);
@@ -62,6 +69,7 @@ export function buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, h
   /* riders waiting, and a few on the walk outside */
   const kit = peopleKit({ THREE, fine: true }), kinds = ["commuter", "nurse", "student", "trades", "elder", "dress", "commuter", "student"], people = [];
   for (let i = 0; i < 26; i++) { const out = i > 20, z = out ? 15261 + 1.2 * hash(i) : 15112 + 134 * hash(i * 3.1), s = out ? -9 + 18 * hash(i * 7.7) : (hash(i * 5.3) < 0.5 ? -1 : 1) * (0.75 + 1.1 * hash(i * 2.3)); if (!out && z > 15235) continue; if (!out && [15144.5, 15188.5].some((c) => Math.abs(z - c) < 7.2) && Math.abs(s) < 1.6) continue; const g = kit.person(kinds[i % 8], 300 + i), p = P(z, s, out ? 0.06 : PLAT); g.position.set(...p); g.rotation.y = out ? (hash(i) < 0.5 ? 1 : -1) * Math.PI / 2 : Math.sign(s) * Math.PI / 2 + (hash(i * 4.1) - 0.5); people.push(g); }
+  { const plain = peopleKit({ THREE, fine: false }); let n = 0; for (let z = HN + 3; z < HS - 1 && n < 2; z += 6) { const q = n ? -1 : 1, p = P(z + 2.75, q * 0.12, PLAT + 0.03); if (hash(z * 1.7) >= 0.55 || people.some((g) => Math.hypot(g.position.x - p[0], g.position.z - p[2]) < 1.3)) continue; const g = sitting(THREE, plain, 430 + n++ * 13); g.position.set(...p); g.rotation.y = q * Math.PI / 2; people.push(g); z += 30; } }
   const crowd = kit.bake(people); crowd.userData.people = people.map((g) => g.position.toArray());   // (for lint.html)
   crowd.castShadow = true; scene.add(crowd);
   add(con.meshes(lit({}, "concrete")), true); add(steel.meshes(lit({ roughness: 0.55, metalness: 0.15, side: THREE.DoubleSide })), true); add(roof.meshes(lit({ roughness: 0.6, side: THREE.DoubleSide })), true); add(brick.meshes(lit({}, "concrete")), true); add(blue.meshes(lit({ roughness: 0.55 })), true); add(glass.meshes(lit({ roughness: 0.12, metalness: 0.25 })));
