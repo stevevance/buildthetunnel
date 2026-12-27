@@ -14,6 +14,12 @@ A split model has a row per job. "Peak context" is what a tier's token cap means
 | 2026-12-21 | Ore walls split: facade, and its fixes | claude-opus-5-6, medium | 4.7 | 18 | 171k | $1.66 | passes |
 | 2026-12-21 | Ore walls split: grounds, and its fixes | claude-opus-5-6, medium | 6.9 | 26 | 203k | $2.31 | passes |
 | 2026-12-21 | Ore walls split: checker | claude-opus-5-6, medium | 1.8 | 17 | 175k | $1.14 | 10 fixes found |
+| 2026-12-26 | RPM kit (guideway, stations' shared parts, corridor table) (tier L) | claude-opus-5-6, medium | 15.9 | 204 | 298k | $4.28 | passes |
+| 2026-12-26 | RPM Lawrence (tier L) | claude-opus-5-6, medium | 9.1 | 155 | 277k | $3.03 | passes |
+| 2026-12-26 | RPM Argyle (tier L) | claude-opus-5-6, medium | 7.0 | 88 | 212k | $2.22 | passes |
+| 2026-12-26 | RPM Berwyn (tier L) | claude-opus-5-6, medium | 7.4 | 117 | 222k | $2.34 | passes; bike rack raised after |
+| 2026-12-26 | RPM Bryn Mawr (tier L) | claude-opus-5-6, medium | 11.4 | 157 | 237k | $2.77 | passes; lifted 0.12 m after |
+| 2026-12-26 | RPM under-L trail and plazas (tier L) | claude-opus-5-6, medium | 31.7 | 186 | 306k | $5.90 | passes; over the time and call caps |
 
 **The trial:** one agent $3.18; split $9.20. Steven, shown both without labels, liked the split one slightly better and decided
 it isn't worth three times the cost. The two agreed closely on the walls' length, height and thickness. Not a pure test of
