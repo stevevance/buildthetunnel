@@ -583,42 +583,56 @@
       "film": "hp",
       "status": "Proposed",
       "where": "63rd St and Dorchester Ave (6320 S Dorchester), Woodlawn",
-      "line": "The Apostolic Church of God's planned development round its church, about 8 acres on both sides of 63rd St (Gensler).",
+      "line": "The Apostolic Church of God's planned development round its church, about 8 acres on both sides of 63rd St (Gensler). Phase one in detail: a hotel and 104 homes over shops and parking. The later phases follow the plan's sizes; their fronts are assumed.",
       "stills": [
         {
-          "src": "img/woodlawn-central/01-aerial-three-quarter.jpg",
-          "thumb": "img/woodlawn-central/01-aerial-three-quarter-t.jpg",
-          "caption": "Aerial three quarter",
+          "src": "img/woodlawn-central/05-phase-one-from-above.jpg",
+          "thumb": "img/woodlawn-central/05-phase-one-from-above-t.jpg",
+          "caption": "Phase one from above, beside the church",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/woodlawn-central/02-street-dorchester.jpg",
-          "thumb": "img/woodlawn-central/02-street-dorchester-t.jpg",
-          "caption": "Street dorchester",
+          "src": "img/woodlawn-central/06-63rd-and-dorchester.jpg",
+          "thumb": "img/woodlawn-central/06-63rd-and-dorchester-t.jpg",
+          "caption": "The hotel at 63rd St and Dorchester Ave",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/woodlawn-central/03-street-63rd-kenwood.jpg",
-          "thumb": "img/woodlawn-central/03-street-63rd-kenwood-t.jpg",
-          "caption": "Street 63rd kenwood",
+          "src": "img/woodlawn-central/07-from-the-south.jpg",
+          "thumb": "img/woodlawn-central/07-from-the-south-t.jpg",
+          "caption": "From 64th St: the homes and the plaza",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/woodlawn-central/04-detail-podium-corner.jpg",
-          "thumb": "img/woodlawn-central/04-detail-podium-corner-t.jpg",
-          "caption": "Detail podium corner",
+          "src": "img/woodlawn-central/08-from-the-tracks.jpg",
+          "thumb": "img/woodlawn-central/08-from-the-tracks-t.jpg",
+          "caption": "From the Metra Electric tracks",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/woodlawn-central/09-later-phases.jpg",
+          "thumb": "img/woodlawn-central/09-later-phases-t.jpg",
+          "caption": "The later phases, with assumed fronts, round the church",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/woodlawn-central/10-whole-plan.jpg",
+          "thumb": "img/woodlawn-central/10-whole-plan-t.jpg",
+          "caption": "The whole plan",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "woodlawn-central.glb",
-      "glbBytes": 154436,
-      "triangles": 6136,
-      "materials": 20,
-      "sources": "OSM; PD site plans and elevations (Gensler, Sherwood Design Engineers) via Chicago YIMBY (2026)"
+      "glb": "woodlawn-central-v3.glb",
+      "glbBytes": 6266748,
+      "triangles": 64519,
+      "materials": 31,
+      "sources": "OSM; elevations, plans and renderings (Gensler, Sherwood Design Engineers) via Chicago YIMBY (2026); 2022 Cook County LiDAR"
     },
     {
       "slug": "project-1901",
