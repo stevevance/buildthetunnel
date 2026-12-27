@@ -2,7 +2,7 @@
 # stations, in local metres (x east, z south) from the same origin as the Woodlawn to Rogers Park film, so the two can be
 # joined later.
 #
-#   uv run --no-project --with numpy python tools/build-data.py
+#   uv run --no-project --with numpy --with scipy python tools/build-data.py
 #
 # Reads cache/rail-buildings.json and cache/streets.json (OpenStreetMap through the Chicago Cityscape CLI's Overpass
 # client; the queries are in cache/*.ql) and, when it's there, cache/lidar.npz (Cook County's 2022 LiDAR, tools/fetch-lidar.py).
@@ -284,8 +284,15 @@ if seg:
         s=seg.pop(b[1]);s=s if b[3]==0 else s[::-1]
         shore=shore+s if b[2]==-1 else s[::-1]+shore
     if shore[0][1]>shore[-1][1]:shore=shore[::-1]
-line=lambda a,y:[[round(float(p[0]),2),round(float(v),2),round(float(p[1]),2)] for p,v in zip(a,y)]
-D=dict(bank=BANK,origin=O,y0=Y0,lidar=L is not None,sb=line(sb,sby),nb=line(nb,nby),stops=stn,buildings=B,roads=R,areas=PK,trees=TR,signals=SIG,crossings=X,tracks=OT,platforms=PF,bridges=BR,shore=[round(v,1) for q in shore for v in q])
+def faired(p,wave=170):                     # the smoothest line near p (as in the Evanston ride's build-data.py): OpenStreetMap's is straight pieces with small corners, which jerked the cab to one side and back
+    from scipy.sparse import diags,identity
+    from scipy.sparse.linalg import spsolve
+    n=len(p);D_=identity(n,format='csc')
+    for _ in range(3):m=D_.shape[0];D_=diags([-np.ones(m-1),np.ones(m-1)],[0,1],shape=(m-1,m))@D_
+    w=np.ones(n);w[:8]=w[-8:]=50;A_=diags(w)+(wave/(4*math.pi))**6*(D_.T@D_);q=np.stack([spsolve(A_.tocsc(),w*p[:,i]) for i in(0,1)],1)
+    e=np.hypot(*(q-p).T);c=lambda v:np.concatenate([[0],np.cumsum(np.hypot(*np.diff(v,axis=0).T))]);print('faired: moved median %.2f, most %.2f m at %d; positions along it shift by at most %.2f m'%(np.median(e),e.max(),2*int(e.argmax()),abs(c(q)-c(p)).max()));return q
+line=lambda a,y:[[round(float(p[0]),4),round(float(v),4),round(float(p[1]),4)] for p,v in zip(a,y)]      # (rounding to the centimeter shook the camera too)
+D=dict(bank=BANK,origin=O,y0=Y0,lidar=L is not None,sb=line(faired(sb),smooth(sby[:,None],8,2)[:,0]),nb=line(nb,nby),stops=stn,buildings=B,roads=R,areas=PK,trees=TR,signals=SIG,crossings=X,tracks=OT,platforms=PF,bridges=BR,shore=[round(v,1) for q in shore for v in q])
 open(ROOT+'/assets/data.js','w').write('// Made by tools/build-data.py. (c) OpenStreetMap contributors; heights: Cook County LiDAR 2022.\nexport default '+json.dumps(D,separators=(',',':'))+';\n')
 print('track',round(float(cum[-1])),'m; stops',[(s['name'],s['d']) for s in stn])
 print(len(B),'buildings',n_l,'with LiDAR heights;',len(R),'streets;',len(PK),'areas;',len(TR),'trees;',len(X),'crossings',X,';',len(PF),'platforms',[(k['id'],k['s']) for k in PF],len(OT),'other tracks')

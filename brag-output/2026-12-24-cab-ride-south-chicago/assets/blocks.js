@@ -38,7 +38,7 @@ export function buildBlocks({ THREE, scene, D, SB, gap, lit, batch, add, pairs, 
   /* weeds and small bushes along the edge of the railroad's land, 79th St to 93rd, where the line has its own strip */
   for (let d = 5600, i = 0; d < 8140; d += 1.7, i++) for (const s of [-1, 1]) {
     const r = hash(i * 2.3 + s * 11), e = hash(i * 4.9 + s * 7), g = gap(d).side, side = s > 0 ? Math.max(0, g) + 5 + 5.5 * e * e : Math.min(0, g) - 5 - 5.5 * e * e; if (hash(Math.floor(d / 14) * 1.9 + s) < 0.35 || r < 0.3) continue;
-    const p = SB.at(d, side), x = p[0], z = p[2], w = road(x, z); if (!clearOf(x, z) || built(x, z, 0.8) || w && w.m < w.w / 2 + 0.9 || stations.some((q) => Math.abs(q.stop - 58 - d) < 85) && Math.abs(side) < 7) continue;
+    const p = SB.at(d, side), x = p[0], z = p[2], w = road(x, z); if (!clearOf(x, z) || built(x, z, 0.8) || w && w.m < w.w / 2 + 0.9 || stations.some((q) => Math.abs(q.south - 58 - d) < 85) && Math.abs(side) < 7) continue;
     const H = 0.25 + 0.75 * r * r; leaf.paint([0x7d8a4a, 0x8f8f55, 0x5f7a3a, 0x9a8f5c, 0x6d7f42][Math.floor(e * 53) % 5], 0.85 + 0.25 * r);
     for (let k = 0; k < 9; k++) { const a = k * 2.4 + r * 9, q = 0.12 + 0.3 * hash(k + i * 0.7), cx = x + Math.cos(a) * q, cz = z + Math.sin(a) * q, t = [cx + Math.cos(a) * H * 0.35, H * (0.7 + 0.5 * hash(k * 3 + i)), cz + Math.sin(a) * H * 0.35], A = [cx - Math.sin(a) * 0.09, 0, cz + Math.cos(a) * 0.09], B = [cx + Math.sin(a) * 0.09, 0, cz - Math.cos(a) * 0.09]; leaf.tri(A, B, t); leaf.tri(B, A, t); }
   }

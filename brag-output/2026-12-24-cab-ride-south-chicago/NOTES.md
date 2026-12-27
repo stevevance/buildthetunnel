@@ -1,6 +1,20 @@
-# Cab ride: 63rd St to South Chicago (93rd)
+# Cab ride: South Chicago (93rd) to 63rd St
 
-An operator's-eye ride on the X2 down the Metra Electric's South Chicago branch, by 71st St and Exchange Ave. Independent of
+**Turned round 2026-12-26 (Steven):** the ride now runs north, as the X1 to Highland Park, so it can join the Woodlawn to Rogers Park film (also
+an X1) at 63rd St and go on to Davis St, Evanston, as one trip. A rough version, not yet reviewed. Videos up to v10 are the southbound X2.
+
+- **Southbound version:** v10's scene is commit fe76f87. The left-hand southbound one is on the branch
+  `south-chicago-southbound-left-hand`; it was never rendered.
+- **Track:** ours is SB (the west one, on the left going north); oncoming trains take EAST. Every d is still metres along SB from its north end,
+  so ours falls. `run` is the stops in the order we make them; `stations` stays north to south. A stop's `stop` is where our nose rests, `south` the other end.
+- **Doors:** left at 93rd and 67th, right at the island stops; 63rd from the station's own platforms.
+- **Timetable:** the X1 that leaves 93rd at 7:52. It meets the X2 that left 63rd at 7:44 by 83rd St, and an X1 on 71st St near Bryn Mawr.
+- **Shots:** in from the lake over the quantum campus and the river to 93rd; from Exchange Ave to the Cultural Center and back to South Shore; up over 63rd St.
+- **Cards:** South Works, The X1, No transfer and Under the main line are reworded; the rest only moved.
+- **Known gaps:** nobody boards at 93rd; the music ends about 5 s before the credits do; only the campus's first building is drawn.
+- The sections below were written for the southbound ride.
+
+An operator's-eye ride on the Metra Electric's South Chicago branch, by 71st St and Exchange Ave. Independent of
 the Woodlawn to Rogers Park film for now, but in the same map coordinates, so the two could be joined later.
 
 Decided with Steven (2026-12-24): southbound; today's street with CrossTowner trains; South Works as planned, labeled as planned;
@@ -74,6 +88,8 @@ Oncoming trains (Steven asked, 2026-12-25): X1 and X2 both run to 93rd, each eve
 The list:
 
 - Stations: riders on the platforms, and each stop closer to the real one instead of one repeated design.
+- Track (2026-12-26, not yet rendered): OpenStreetMap's small corners jerked the cab to one side and back, so `faired()` in `tools/build-data.py` smooths our track as it is written out (4 cm away on average, at
+  most 1.1 m). Everything else is still measured from the old line; the northbound track is unchanged.
 - Cab: the Rogers Park film's dashboard (street map, door status, clock, speed-up label).
 - 83rd to 93rd: empty lawns, blank garages, rows of identical trees.
 - 71st St and Exchange Ave: more people, more variety in the plain buildings.
@@ -87,6 +103,7 @@ The list:
 - South Works in the closing aerial, 3:26 on (Steven, 2026-12-25: "needs more detail because I'm pretty sure it's not grass"; this replaces "leave the ending as it is" for the ground only, so keep the camera move and no card). The 2025 County aerial shows: scrub and gravel with scattered bushes, dirt tracks and old foundations; two big cleared pale pads south of 87th St; the North Slip (a long water inlet) with the ore walls beside it; Steelworkers Park's lawn along the lake; a riprap shore. **The Calumet River is missing from the film**: `assets/scene.js` skips water areas that are OSM relations (`a.rel`). The river, its turning basin and slips, the 92nd St and 95th St bridges and the old railroad lift bridge belong just past the big parking lot. West bank: a pale industrial yard with the two round storage domes. East bank: steel yards, rail tracks, large white sheds and rows of trailers. The aerial predates much of the Quantum Park work, so check for newer pictures of the site.
   - Steven (2026-12-25), with a map of the area: "more water should be visible in the final camera view." Water to draw: the North Slip at 85th St at its full width and length (now a thin sliver); the Calumet River from its mouth to 95th St; the slip running north off the river to 89th St; the turning basin and the slip west of it near 94th St; the pond on the east bank; the lakefront's true line on both sides of the river mouth; the breakwater off 85th St. Take the shapes from OpenStreetMap (including relations) and check them against the 2025 aerial. The ground must be cut out where the water is, not just painted, with dock walls down to the water. Then compare a still at 3:36 with the map before anything is rendered.
 - South Lake Shore Drive (US 41) past South Works, in the same closing aerial (Steven, 2026-12-25: "should also be modeled better"): the film has a plain gray road. The 2025 County aerial shows a divided boulevard: a planted median with trees, two roadways, turn lanes and crosswalks at the cross streets, rows of street trees and paths on the sides. Get lanes, median and path widths from the aerial and OpenStreetMap; add lane lines, lamps and some moving cars.
+- **Left-hand running** (Steven, 2026-12-26: "consistent with the cab ride to Rogers Park"), done, not yet reviewed or rendered; v10 and earlier run on the right. The X2 now takes the east track (`OUR` in scene.js: the main line's inner east track to past 67th St, then NB, then the end of SB at 93rd) and the oncoming trains the west one (SB). Every d is still metres along SB; `on(d)` converts. Doors open on the left at 63rd and 67th and on the right from Stony Island to 93rd (the dashboard said left at 93rd before, which was wrong); at 67th the riders on the east platform board. Timing, cards and sound are unchanged. The track linter flags the same kinds of spots on the new track as on SB and NB (platform edges, poles, about 207 m in the 67th St tunnel, the end of the track at 93rd); the stills show the way clear. Those flags were not looked into one by one.
 - 63rd St's colors (found by the linter's `surfaces` check), done 2026-12-26, not yet reviewed: the station model takes the film's own gravel, ties, rails, grass and pavement (`looks` in `buildStation63rd`; without it the model is unchanged). The shots from outside the cab now average 8 pictures a fraction of a pixel apart, or the far ties shimmer in dark swirls; the ending's camera and timing are unchanged.
 - The opening (Steven, 2026-12-26: "the same station that we show in the cab ride with the better platform or better shelters and also the Woodlawn Central proposed development next to the church"), done, not yet reviewed: 63rd St drawn as the Rogers Park film's CrossTowner stops (`style: "crosstowner"` in the station model: concrete decks, long teal-edged canopies, hanging signs, riders who board; assumed, there's no design for 63rd St), `buildWoodlawnCentral` with its later phases as plain blocks and the detailed church in place of its simple one, a new camera move from the north-east, and a Woodlawn Central card before the X2's. The Rogers Park film still draws 63rd St's old timber platforms.
 - After preview v8 (Steven, 2026-12-26), done, not yet reviewed: "Next stop" announcements start 1 s after each departure (they ended 2.6 s before the stop, with the train already in the station); the Starbucks at 71st and Stony Island is its own model (`model-library/starbucks-71st-stony-island`); the Cultural Center shot is one flight (`ccShot` in `assets/scene.js`): it leaves the cab on 71st St at d 2960, over the X2 to Palatine, flies to the Cultural Center, looks at it, and flies back to South Shore station as the train pulls in. He likes the water by South Works.

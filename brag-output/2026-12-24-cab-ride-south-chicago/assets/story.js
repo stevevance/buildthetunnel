@@ -5,18 +5,19 @@
  */
 const TEAL = "#15a3bb", GOLD = "#f4a300", SANS = "Helvetica, Arial, sans-serif", NOTE = "CrossTowner Trip Planner, 8 AM, station to station";
 export function createStory({ ctx, width, smooth, S }) {           // S: [{ name, arrive, leave }]
-  const at = (n) => S.find((s) => s.name.startsWith(n)), c67 = at("67th"), st = at("Stony"), ss = at("South Shore"), wp = at("Windsor"), c79 = at("79th"), c87 = at("87th");
-  const CARDS = [
-    { from: 0.8, to: 5.6, kicker: "WOODLAWN CENTRAL", color: TEAL, text: "The Apostolic Church of God plans homes, a hotel and shops around its church, beside the 63rd St station." },
-    { from: 6.2, to: 13.6, kicker: "THE X2", color: TEAL, text: "This is the X2, one of six proposed CrossTowner lines. It would run from Palatine to South Chicago, through a new downtown tunnel." },
-    { from: c67.arrive + 0.6, to: c67.leave + 4.4, kicker: "A NEW STOP", color: GOLD, text: "67th St would be a new stop. Metra's South Chicago trains don't stop here today." },
-    { from: st.arrive - 14.4, to: st.arrive - 6.6, kicker: "UNDER THE MAIN LINE", color: TEAL, text: "Here the tracks pass under the Metra Electric's main line and come up in the middle of 71st St." },
-    { from: st.leave + 1.6, to: st.leave + 8.6, kicker: "ALL-DAY SERVICE", color: TEAL, text: "X1 and X2 trains would share this line, with a train every 15 minutes from morning to night." },
-    { from: ss.arrive + 0.5, to: ss.leave + 2.6, kicker: "TIME SAVED", color: GOLD, trip: { from: "South Shore", to: "Chicago/Halsted", today: 60, with: 43 }, note: NOTE },
-    { from: ss.arrive - 10.4, to: ss.arrive - 4.9, kicker: "ON THE LAKE", color: TEAL, text: "The South Shore Cultural Center: a public park with a golf course and a beach." },
-    { from: wp.leave + 0.9, to: wp.leave + 8.1, kicker: "NO TRANSFER", color: TEAL, text: "The X2 would run straight to Union Station, the West Loop and the Northwest Side. Today those trips take a transfer." },
-    { from: c79.arrive + 0.4, to: c79.leave + 4, kicker: "NEW HOMES", color: GOLD, text: "Thrive Exchange opened beside this stop in 2026, with 43 homes over shops and offices." },
-    { from: c87.leave + 1.2, to: c87.leave + 8.4, kicker: "TIME SAVED", color: GOLD, trip: { from: "93rd St", to: "Union Station", today: 67, with: 49 }, note: NOTE },
+  const at = (n) => S.find((s) => s.name.startsWith(n)), c93 = S[0], c63 = S.at(-1), c67 = at("67th"), st = at("Stony"), ss = at("South Shore"), wp = at("Windsor"), c79 = at("79th"), c83 = at("83rd"), c87 = at("87th");
+  const CARDS = [                                                 // (turned round for the northbound ride, 2026-12-26: the wording marked * is new, not yet reviewed)
+    { from: 0.8, to: 7, kicker: "SOUTH WORKS", color: TEAL, text: "The Illinois Quantum and Microelectronics Park is going up on the old U.S. Steel site by the lake. Its first building is shown as planned." },   // *
+    { from: 7.6, to: 14.4, kicker: "THE X1", color: TEAL, text: "This is the X1, one of six proposed CrossTowner lines. It would run from South Chicago to Highland Park, through a new downtown tunnel." },   // *
+    { from: c93.leave + 2, to: c93.leave + 9.2, kicker: "TIME SAVED", color: GOLD, trip: { from: "93rd St", to: "Union Station", today: 67, with: 49 }, note: NOTE },
+    { from: c87.leave + 1.6, to: c87.leave + 8.8, kicker: "ALL-DAY SERVICE", color: TEAL, text: "X1 and X2 trains would share this line, with a train every 15 minutes from morning to night." },
+    { from: c79.arrive - 5.6, to: c79.arrive + 1.8, kicker: "NEW HOMES", color: GOLD, text: "Thrive Exchange opened beside this stop in 2026, with 43 homes over shops and offices." },
+    { from: ss.arrive - 5, to: ss.arrive + 0.8, kicker: "ON THE LAKE", color: TEAL, text: "The South Shore Cultural Center: a public park with a golf course and a beach." },
+    { from: ss.arrive + 2.6, to: ss.leave + 3.4, kicker: "TIME SAVED", color: GOLD, trip: { from: "South Shore", to: "Chicago/Halsted", today: 60, with: 43 }, note: NOTE },
+    { from: at("Bryn").leave + 1.4, to: at("Bryn").leave + 8.6, kicker: "NO TRANSFER", color: TEAL, text: "The X1 would run straight to Union Station, the West Loop and the North Side. Today those trips take a transfer." },   // *
+    { from: st.leave + 2.4, to: st.leave + 10, kicker: "UNDER THE MAIN LINE", color: TEAL, text: "Here the tracks leave the middle of 71st St and pass under the Metra Electric's main line." },   // *
+    { from: c67.arrive + 0.4, to: c67.leave + 4.4, kicker: "A NEW STOP", color: GOLD, text: "67th St would be a new stop. Metra's South Chicago trains don't stop here today." },
+    { from: c63.arrive + 1.2, to: c63.arrive + 8.4, kicker: "WOODLAWN CENTRAL", color: TEAL, text: "The Apostolic Church of God plans homes, a hotel and shops around its church, beside the 63rd St station." },
   ];
   const K = width / 1280 * 1.3, x0 = 28.7 * K, y = 104 * K, PAD = 15 * K;
   const draw = (t) => {
