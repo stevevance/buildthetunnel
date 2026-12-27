@@ -153,7 +153,7 @@ ${jsonLd(ld)}
   <p class="md-line">${esc(m.line)}</p>
   ${m.credit ? `<p class="md-sources">${esc(m.credit)}</p>` : ""}
   ${m.sources ? `<p class="md-sources">Sources: ${esc(m.sources)}</p>` : ""}${m.videos ? `<p class="md-sources">Reference videos, by their creators on YouTube: ${m.videos.map((v) => `<a href="${esc(v.url)}">${esc(v.name)}</a>`).join(", ")}</p>` : ""}
-  ${m.glb ? `<div class="viewer" id="viewer" data-glb="${esc(m.glb)}" data-name="${esc(m.name)}">
+  ${m.glb ? `<div class="viewer" id="viewer" data-glb="${esc(m.glb)}"${m.view ? ` data-view="${esc(m.view.target + "|" + m.view.orbit)}"` : ""} data-name="${esc(m.name)}">
     <img src="../${esc(m.stills[0].src)}" alt="" class="viewer-poster">
     <button type="button" class="btn btn-crcl viewer-load" id="viewer-load">View in 3D <span>(${mb(m.glbBytes)})</span></button>
   </div>
@@ -182,7 +182,8 @@ ${m.glb ? `<script type="module">
     try { await import(MODEL_VIEWER); } catch { box.innerHTML = '<p class="viewer-msg">The 3D viewer could not load. The GLB can still be downloaded below.</p>'; return; }
     const mv = document.createElement("model-viewer");
     for (const [k, v] of [["src", glbUrl(box.dataset.glb)], ["alt", "3D model: " + box.dataset.name], ["camera-controls", ""], ["touch-action", "pan-y"],
-      ["shadow-intensity", "0.6"], ["exposure", "1"], ["interaction-prompt", "none"]]) mv.setAttribute(k, v);
+      ["shadow-intensity", "0.6"], ["exposure", "1"], ["interaction-prompt", "none"],
+      ...(box.dataset.view ? [["camera-target", box.dataset.view.split("|")[0]], ["camera-orbit", box.dataset.view.split("|")[1]], ["min-camera-orbit", "auto auto 3m"]] : [])]) mv.setAttribute(k, v);
     mv.className = "mv";
     mv.addEventListener("error", () => { box.innerHTML = '<p class="viewer-msg">The GLB could not be loaded here. Try the download link below.</p>'; });
     box.replaceChildren(mv);

@@ -1,5 +1,5 @@
 {
-  "generated": "2026-12-23",
+  "generated": "2026-12-26",
   "models": [
     {
       "slug": "howard-clark",
@@ -2944,6 +2944,125 @@
       "triangles": 2092,
       "materials": 10,
       "sources": "Wikimedia Commons photos"
+    },
+    {
+      "slug": "cta-5000-train",
+      "name": "CTA 5000-series 'L' train",
+      "kind": "trains",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "A six-car Green Line train",
+      "line": "Stainless cars in pairs, with a cab at each pair's outer ends and lit destination signs. Shown signed for the Green, Purple and Red lines.",
+      "seo": "CTA's 5000-series 'L' train, as a six-car Green Line train with lit destination signs. 3D model with a free GLB download.",
+      "stills": [
+        {
+          "src": "img/cta-5000-train/01-green-line.jpg",
+          "thumb": "img/cta-5000-train/01-green-line-t.jpg",
+          "caption": "Green Line train",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-5000-train/02-cab.jpg",
+          "thumb": "img/cta-5000-train/02-cab-t.jpg",
+          "caption": "The cab end",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-5000-train/03-side.jpg",
+          "thumb": "img/cta-5000-train/03-side-t.jpg",
+          "caption": "Side",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-5000-train/04-from-above.jpg",
+          "thumb": "img/cta-5000-train/04-from-above-t.jpg",
+          "caption": "From above",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-5000-train/05-purple-line.jpg",
+          "thumb": "img/cta-5000-train/05-purple-line-t.jpg",
+          "caption": "Signed for the Purple Line Express",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-5000-train/06-red-line-rear.jpg",
+          "thumb": "img/cta-5000-train/06-red-line-rear-t.jpg",
+          "caption": "Rear of a Red Line train",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "cta-5000-train.glb",
+      "glbBytes": 564364,
+      "triangles": 14344,
+      "materials": 8,
+      "sources": "Wikimedia Commons photos (CC BY, CC BY-SA); CTA line colors; Steven Vance's video",
+      "view": {
+        "target": "37m 1.9m 0m",
+        "orbit": "58deg 80deg 19m"
+      }
+    },
+    {
+      "slug": "cta-7000-train",
+      "name": "CTA 7000-series 'L' train",
+      "kind": "trains",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "An eight-car Blue Line train",
+      "line": "CTA's newest cars, with the bright blue cab ends, oval headlight pods and big windows in black frames.",
+      "seo": "CTA's 7000-series 'L' train, as an eight-car Blue Line train with blue cab ends. 3D model with a free GLB download.",
+      "stills": [
+        {
+          "src": "img/cta-7000-train/01-blue-line.jpg",
+          "thumb": "img/cta-7000-train/01-blue-line-t.jpg",
+          "caption": "Blue Line train",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-7000-train/02-cab.jpg",
+          "thumb": "img/cta-7000-train/02-cab-t.jpg",
+          "caption": "The cab end",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-7000-train/03-side.jpg",
+          "thumb": "img/cta-7000-train/03-side-t.jpg",
+          "caption": "Side",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-7000-train/04-from-above.jpg",
+          "thumb": "img/cta-7000-train/04-from-above-t.jpg",
+          "caption": "From above",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-7000-train/05-rear.jpg",
+          "thumb": "img/cta-7000-train/05-rear-t.jpg",
+          "caption": "Rear",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "cta-7000-train.glb",
+      "glbBytes": 585220,
+      "triangles": 19352,
+      "materials": 8,
+      "sources": "Wikimedia Commons photos (CC BY, CC BY-SA); CTA budget book (2025)",
+      "view": {
+        "target": "51.5m 1.9m 0m",
+        "orbit": "58deg 80deg 19m"
+      }
     },
     {
       "slug": "state-lake-station",

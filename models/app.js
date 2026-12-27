@@ -144,6 +144,7 @@ async function showViewer(m, box) {
   mv.setAttribute("shadow-intensity", "0.6");
   mv.setAttribute("exposure", "1");
   mv.setAttribute("interaction-prompt", "none");
+  if (m.view) for (const [k, v] of Object.entries({ "camera-target": m.view.target, "camera-orbit": m.view.orbit, "min-camera-orbit": "auto auto 3m" })) mv.setAttribute(k, v);   // where a long model opens, up close
   mv.className = "mv";
   const bar = document.createElement("div");
   bar.className = "mv-progress";

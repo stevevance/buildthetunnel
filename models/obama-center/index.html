@@ -92,7 +92,7 @@
       <a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license">CC0 1.0</a>.</p>
     <p class="mb-1">Map data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>.</p>
     <p class="mb-0">Proposed buildings and stations are interpretations of public drawings and renderings, not official designs.
-      <a href="../">See all 68 models</a>.</p>
+      <a href="../">See all 70 models</a>.</p>
   </footer>
 </main>
 <script type="module">
@@ -104,7 +104,8 @@
     try { await import(MODEL_VIEWER); } catch { box.innerHTML = '<p class="viewer-msg">The 3D viewer could not load. The GLB can still be downloaded below.</p>'; return; }
     const mv = document.createElement("model-viewer");
     for (const [k, v] of [["src", glbUrl(box.dataset.glb)], ["alt", "3D model: " + box.dataset.name], ["camera-controls", ""], ["touch-action", "pan-y"],
-      ["shadow-intensity", "0.6"], ["exposure", "1"], ["interaction-prompt", "none"]]) mv.setAttribute(k, v);
+      ["shadow-intensity", "0.6"], ["exposure", "1"], ["interaction-prompt", "none"],
+      ...(box.dataset.view ? [["camera-target", box.dataset.view.split("|")[0]], ["camera-orbit", box.dataset.view.split("|")[1]], ["min-camera-orbit", "auto auto 3m"]] : [])]) mv.setAttribute(k, v);
     mv.className = "mv";
     mv.addEventListener("error", () => { box.innerHTML = '<p class="viewer-msg">The GLB could not be loaded here. Try the download link below.</p>'; });
     box.replaceChildren(mv);
