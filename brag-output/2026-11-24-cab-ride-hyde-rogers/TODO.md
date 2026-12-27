@@ -295,3 +295,15 @@ buildings there), so v21 replaces it once Steven approves it. In order:
    train position and route, update `config.js` and `UPLOAD_DATE`, then `node cabride/build.mjs`, and remake the poster and share image.
 4. **Vimeo** (1250156972) has v20 in 4K, which stays up until v21 is ready (Steven, 2026-12-25). Then replace it with v21, and update the changelog. Ask Steven first.
 5. **Test the page** locally with the new video and 360s before pushing. The page goes live with the push.
+
+## Joined ride: South Chicago to Davis St, Evanston (Steven, 2026-12-26)
+
+One northbound X1 trip: the South Chicago film (turned round; rough v1 waiting for Steven's review), this film from 63rd St, then on to Davis St.
+
+1. Rough extension from Howard/Clark to Main St and Davis St, with a new ending: from Davis St station the camera pans to Northwestern's campus. **Rough v1 made 2026-12-26** (`../2026-12-26-cab-ride-evanston/`, its own scene), waiting for Steven's review.
+2. The campus, roughly: `northwestern-campus`, #30 in `model-library/TODO.md`.
+3. More of the quantum campus at South Works, later phases as plain blocks labeled as planned.
+4. Detail along the Evanston stretch, once the rough ride's pace is approved.
+   - The trip card "59th St (U. of Chicago) to Davis St", 73 min today, 54 with CrossTowner, moves from the Evanston part to this film's Hyde Park stretch (Steven, 2026-12-26).
+5. Join at 63rd St and at Howard/Clark (this film's ending cards and credits move to the end of the Evanston part): this film still draws the old platforms there; signs, sound, music and cards to match.
+6. One full render at the end.
