@@ -172,7 +172,9 @@ const RAMP = [[17.4, -100, 11.7], [19, -109, 11.5], [21, -126, 11.15], [24, -146
 const FLY = [bEnd(18.1, -BACK, LOW), bEnd(18.1, -BACK - 2, LOW - 0.05), [21.2, -61, 5.45], [23, -66, 5.35], [26.4, -76, 5.3],
   [30, -86, 5.2], [34, -97, 5.1], [35, -104, 5.05], [37, -110, 5.0], [37, -130, 4.8], [37, -150, 4.7], [37, -170, 4.6],
   [37, -190, 4.5], [37, -205, 4.5], [33, -223, 4.9], [31, -235, 5.6], [30, -245, 6.2], [29.6, -255, 6.7], [29.3, -265, 7.2]];
-const BRANCH = [[39.6, -209.2, 4.52], [42, -216, 4.6], [46, -225, 4.6], [53, -232, 4.5], [62, -241, 4.25], [69, -246, 4.0],
+// The branch's first four stations are drawn, not OSM's: it starts on the flyover's own centreline and curves away, so the
+// two decks merge into a fork (cut square at the flyover's edge, its corner stuck out and left a notch; 2026-12-26)
+const BRANCH = [[37, -194, 4.5], [37, -200, 4.5], [37.9, -206, 4.52], [39.9, -212, 4.62], [42, -216, 4.6], [46, -225, 4.6], [53, -232, 4.5], [62, -241, 4.25], [69, -246, 4.0],
   [75, -249, 3.8], [83, -252, 3.5], [93, -255, 3.2], [101, -256.2, 3.0]];
 const EDGE_400 = [[-17.2, -74.2], [-19.0, -90.9], [-20.0, -189.7], [-20.4, -201]];   // 400 Lake Shore's site, east edge (REF m;
 // the last point carries the clearance past its NE corner)
@@ -230,7 +232,7 @@ const SITE_REF = [[48.2, -223.5], [63.8, -239.0], [70.4, -243.7], [76.1, -246.5]
   [17.9, 231.1], [35.1, 229.4], [33.2, 209.1], [23.7, 129.1], [20.7, 94.2], [18.5, 78.4], [27.0, 78.2],
   [24.1, -61.1], [36.6, -96.3], [37.6, -103.4], [32.4, -104.6], [31.4, -97.7], [18.7, -62.1], [15.6, -62.1],
   [15.5, -63.6], [18.9, -80.0], [23.5, -108.4], [28.5, -145.4], [32.5, -181.4], [34.3, -192.2], [34.3, -110.2],
-  [32.4, -104.6], [37.6, -103.4], [39.7, -109.8], [39.7, -205.3], [38.8, -209.2], [42.1, -208.1], [44.5, -215.0]];
+  [32.4, -104.6], [37.6, -103.4], [39.7, -109.8], [39.7, -199.5], [40.5, -205.4], [42.4, -211.0], [44.5, -215.0]];
 
 const r6 = (v) => Math.round(v * 1e6) / 1e6;
 const SITE_LL = () => (SITE_REF ? SITE_REF.map(([x, z]) => toLL(x, z)) : OUTLINE.map(([a, s]) => toLL(...fromBridge(a, s))));
@@ -594,26 +596,50 @@ export function buildLakeShoreDriveBridge({ THREE, origin = LAKE_SHORE_DRIVE_BRI
 
   // the Navy Pier Flyover and its branch: concrete deck on two steel girders, single columns with caps, light steel
   // railings (posts every 2 m, a top rail and a mesh panel), a yellow centre line
-  for (const [S, gapZ] of [[FS, [-218, -200]], [BS, null]]) {
+  // whether (x, z) is within r metres of a run's centreline
+  const near = (run, x, z, r) => run.some((a, i) => {
+    const b = run[i + 1];
+    if (!b) return false;
+    const dx = b.x - a.x, dz = b.z - a.z, t = Math.max(0, Math.min(1, ((x - a.x) * dx + (z - a.z) * dz) / (dx * dx + dz * dz)));
+    return Math.hypot(a.x + dx * t - x, a.z + dz * t - z) < r;
+  });
+  /*
+   * Where the branch leaves, each run's railing stops at the other's deck. The branch's gives way a little sooner, so
+   * where the two decks lie together only the flyover's is drawn.
+   */
+  for (const [S, other, reach] of [[FS, BS, FLY_HW - 0.2], [BS, FS, FLY_HW - 0.05]]) {
     const n = S.length - 1;
     band("concrete", "concrete", S, (s) => [s.l, s.r, s.y - 0.3, s.y], 0, n, true);
     for (let i = 0; i < n; i++) {
       for (const o of [-1.4, 1.4]) edgeBeam("girder", S, i, () => o, -1.4, -0.3, 0.45);
       edgeBeam("fender", S, i, () => 0, 0.0, 0.02, 0.12);
       for (const side of [-1, 1]) {
-        const mid = (S[i].z + S[i + 1].z) / 2;
-        if (side > 0 && gapZ && mid > gapZ[0] && mid < gapZ[1]) continue;   // the branch leaves here
-        edgeBeam("flyrail", S, i, (s) => side * (s.r - 0.12), 1.05, 1.15, 0.1);
-        edgeBeam("flyrail", S, i, (s) => side * (s.r - 0.12), 0.12, 1.0, 0.03);
+        // the railing's line along this segment, checked every 0.2 m; one top rail and one panel per stretch that's clear
+        const a = S[i], b = S[i + 1], [, , ax, az] = dirAt(S, i), [, , bx, bz] = dirAt(S, i + 1);
+        const p = [a.x + side * (a.r - 0.12) * ax, a.y, a.z + side * (a.r - 0.12) * az];
+        const r = [b.x + side * (b.r - 0.12) * bx, b.y, b.z + side * (b.r - 0.12) * bz];
+        const pt = (t) => p.map((c, k) => c + (r[k] - c) * t), steps = Math.max(1, Math.ceil(Math.hypot(r[0] - p[0], r[2] - p[2]) / 0.2));
+        let from = null;
+        for (let k = 0; k <= steps; k++) {
+          const [x, , z] = pt((k + 0.5) / steps), clear = k < steps && !near(other, x, z, reach);
+          if (clear && from === null) from = k / steps;
+          if (!clear && from !== null) {
+            const [x0, y0, z0] = pt(from), [x1, y1, z1] = pt(k / steps);
+            obox("flyrail", x0, y0 + 1.1, z0, x1, y1 + 1.1, z1, 0.1, 0.1);
+            obox("flyrail", x0, y0 + 0.56, z0, x1, y1 + 0.56, z1, 0.03, 0.88);
+            from = null;
+          }
+        }
       }
     }
     along(S, 2, 0.6, (x, z, y, dx, dz) => {
       for (const side of [-1, 1]) {
-        if (side > 0 && gapZ && z > gapZ[0] && z < gapZ[1] && S === FS) continue;
-        vbox("flyrail", x - dz * side * (FLY_HW - 0.12), z + dx * side * (FLY_HW - 0.12), y, y + 1.15, 0.08, 0.08, Math.atan2(dx, dz));
+        const px = x - dz * side * (FLY_HW - 0.12), pz = z + dx * side * (FLY_HW - 0.12);
+        if (near(other, px, pz, reach)) continue;
+        vbox("flyrail", px, pz, y, y + 1.15, 0.08, 0.08, Math.atan2(dx, dz));
       }
     });
-    along(S, 26, S === FS ? 16 : 12, (x, z, y, dx, dz) => {
+    along(S, 26, S === FS ? 16 : 27.7, (x, z, y, dx, dz) => {   // (the branch's first is clear of the fork)
       const nx = -dz, nz = dx, yc = y - 1.4 - 0.4;
       obox("concrete", x - nx * 2.0, yc, z - nz * 2.0, x + nx * 2.0, yc, z + nz * 2.0, 1.0, 0.8);
       vbox("concrete", x, z, 0, yc - 0.4, 0.9, 0.9, Math.atan2(dx, dz));
