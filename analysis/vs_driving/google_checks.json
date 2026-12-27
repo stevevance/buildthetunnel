@@ -1,0 +1,61 @@
+{
+  "checked_on": "2026-12-27",
+  "depart": "2027-01-12T08:00",
+  "note": "Google Maps website, driving, 'Depart at' 8:00 AM Tue Jan 12, 2027, first route listed. Google shows a range ('typically 45 min to 1 hr 25 min'), in minutes here, without parking. Trips were chosen before looking up their Google times.",
+  "trips": [
+    {
+      "origin": "Gladstone Park",
+      "destination": "Chicago/Halsted (Bally's)",
+      "google_low": 45,
+      "google_high": 85
+    },
+    {
+      "origin": "Wilmette",
+      "destination": "Chicago/Halsted (Bally's)",
+      "google_low": 55,
+      "google_high": 100
+    },
+    {
+      "origin": "Norwood Park",
+      "destination": "Washington",
+      "google_low": 50,
+      "google_high": 100
+    },
+    {
+      "origin": "Irving Park",
+      "destination": "Lake (Subway)",
+      "google_low": 35,
+      "google_high": 75
+    },
+    {
+      "origin": "Ravenswood",
+      "destination": "Chicago Union Station",
+      "google_low": 28,
+      "google_high": 65
+    },
+    {
+      "origin": "Arlington Heights",
+      "destination": "Chicago Union Station",
+      "google_low": 65,
+      "google_high": 100
+    },
+    {
+      "origin": "Melrose Park",
+      "destination": "Chicago Union Station",
+      "google_low": 45,
+      "google_high": 80
+    },
+    {
+      "origin": "Howard/Clark",
+      "destination": "Bryn Mawr (ME)",
+      "google_low": 40,
+      "google_high": 75
+    },
+    {
+      "origin": "59th St. (U. of Chicago)",
+      "destination": "Ravinia",
+      "google_low": 55,
+      "google_high": 100
+    }
+  ]
+}

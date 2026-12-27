@@ -20,7 +20,7 @@ Do **not** use `buildthetunnel.com` — that domain is not configured for this s
 
 Pushes to `main` deploy automatically via the GitHub Actions workflow
 `.github/workflows/pages.yml`. It publishes **only** the files it lists (the
-pages, `flythrough/`, `planner/`, `maps/`, `img/`, `cabride/`, and a few root files); the
+pages, `flythrough/`, `planner/`, `maps/`, `img/`, `data/`, `cabride/`, and a few root files); the
 rest of the repo (`CLAUDE.md`, `README.md`, `analysis/`, `docs/`, `newsletter/`,
 `worker/`) is not served. A new top-level file or folder must be added to that
 list to go live. Check the latest deploy with:
@@ -96,7 +96,8 @@ For a new or renamed model (or a new first still), run `node models/og-cards.mjs
 
 https://explore.buildthetunnelchicago.org/driving.html ranks the CrossTowner trips that beat driving + 3 minutes
 of parking at 8 AM, with LODES commuters for each. It is generated: rerun the pipeline in `analysis/vs_driving/`
-(steps in its `README.md`; Mapbox token in `.env`), then `node analysis/build_vs_driving.js`. Don't edit the HTML by hand.
+(steps in its `README.md`; Mapbox token in `.env`), then `node analysis/build_vs_driving.js`. Don't edit the HTML by hand. The script also writes the full table's data,
+`data/driving-trips.json` (loaded by DataTables when a reader scrolls to it) and `data/crosstowner-vs-driving-trips.csv` (the download button).
 
 ## South Shore Line (planner graft)
 
@@ -138,7 +139,7 @@ the aerial shot, the cab through Union Station, and the Foundry Park → Soldier
 | Task | Command (run in the film's folder) |
 |------|-------------------------------------|
 | Still frames (fast, GPU Chrome) | `node tools/stills.mjs <out-dir> 86.5 89 p6@3` (seconds, or preview view `p<i>@<stop>`; stops are 0 = 18th … 3 = Union Station, 4 = Randolph/Clinton) |
-| Render | `node tools/direct-render.mjs --size 4k --output cab-ride-full-route-v<N>.mp4` (`--size` 720 (default), 1080, 2k, 4k; `--start`/`--end` for a clip). `tools/droplet-render.sh` renders 4K on a GPU droplet (`FRAME=1080` to change) |
+| Render | `node tools/direct-render.mjs --size 4k --output cab-ride-full-route-v<N>.mp4` (`--size` 720 (default), 1080, 2k, 4k; `--start`/`--end` for a clip). **On the Mac, always render in pieces of 90 s or less, one at a time** (`--parts N`, N = the film's seconds / 90, rounded up): longer ones run it out of memory and lose everything. `tools/droplet-render.sh` renders 4K on a GPU droplet (`FRAME=1080` to change) |
 | HyperFrames check | `npm run check` |
 
 **Modeling a place for a film** (a building, station, bridge, yard): follow
@@ -169,12 +170,15 @@ The planner can be tested over a trusted-cert HTTPS URL via ngrok. The
 `ALLOWED_ORIGINS`, and a `planner` tunnel (→ port 8890) lives in
 `~/.ngrok2/ngrok.yml`.
 
-Start the backend static server (from the repo root) so the tunnel has
-something to serve:
+Start the backend static server so the tunnel has something to serve:
 
 ```
-python3 -m http.server 8890 --bind 127.0.0.1
+python3 tools/preview.py
 ```
+
+**Never run `python3 -m http.server` (or any other plain file server) from the repo root:** the tunnel has no password,
+and that would put `.env`, `.git/` and `private/` on the internet. `tools/preview.py` serves only what `pages.yml`
+publishes, and never a hidden file. After changing it, check that `https://buildthetunnel.ngrok.io/.env` is a 404.
 
 Then the site is live at <https://buildthetunnel.ngrok.io/planner/> (ngrok must
 be running — `ngrok start --all`; the account allows only one agent session).
