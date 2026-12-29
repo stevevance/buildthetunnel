@@ -11,7 +11,7 @@ Steven: "I approve the light mass, but the pines need to be refined." The 44 lig
 - **Leafy trees** (Steven, the same day, with a picture of the faceted balls circled: "Refine or replace this tree type"): the 757
   summer crowns are now 28 leaf clumps each round a solid middle, in two forms, about 60% broad and 40% upright (`leafTexture`,
   512 px). Crowns start about 0.3 of the way up. The forms, colors and shares are assumed: no source for the species. Trunks now
-  reach the crowns; some crowns floated just above them. In winter these trees are still the simple Norway spruces.
+  reach the crowns; some crowns floated just above them. In winter these trees are Norway spruces (below).
 - **Shading:** clumps show only their outward faces, except near the top, where both sides show.
 - **Species are inferred.** The photos show a green, soft pine and a bluer, tufted one, which fit the two species in the 2014
   report. Which tree stands where is still assumed. Counts and positions are unchanged.
@@ -19,6 +19,11 @@ Steven: "I approve the light mass, but the pines need to be refined." The 44 lig
 - **Seen in the photos, not drawn:** the ribbon's white railing and concrete curb; the many tall, dark, narrow arborvitae-like
   evergreens beside it (the model's are fewer and blunter); low bushy pines; bare red-brown shrubs.
 
+- **Spruces and arborvitae** (Steven, the same day, both circled in the winter picture: "These two tree types also need to be
+  refined"): rebuilt as clumps round a solid cone, like the pines, after the tall, dark, narrow evergreens beside the ribbon in
+  Steven's photos of December 2026. Norway spruce (winter only): 31 drooping clumps of the pines' needles, dark blue-green, lightly
+  dusted with snow. Arborvitae: 40 clumps of upswept sprays (`arborvitaeTexture`), dark green, bronzed in winter. Both species
+  are still assumed. Now summer 148,499 triangles and winter 146,985, close to tier L's 150,000. Approved by Steven 2026-12-29.
 - **Gallery cameras** (`tools/model-views.mjs`, `--centre MAGGIE_DALEY_PARK_CENTRE`): 01-aerial=300,190,260@50,0,-30@40;
   02-climbing-wall=-3,4.4,-102@-28,7,-88@55; 03-coffee-stand=24,3.9,-80@13,3,-64@60; in winter, 04-winter-aerial as 01;
   05-winter-lights=-6,4.4,-97@-33,8.5,-103@65; 06-winter-evergreens=-41,7.3,-153@-42.5,10,-168@55.

@@ -18,21 +18,21 @@
   "groundElevationNAVD88_m": 185.95,
   "axes": "x east, y up, z south; metres; y = 0 is street grade",
   "counts": {
-    "triangles": 142883,
+    "triangles": 148499,
     "materials": 26,
     "instances": 3204
   },
   "ownCounts": {
-    "triangles": 142883,
+    "triangles": 148499,
     "materials": 26,
     "instances": 3204
   },
   "loadedBack": {
-    "triangles": 142883,
+    "triangles": 148499,
     "materials": 26,
     "instances": 3204
   },
-  "buildMs": 397,
+  "buildMs": 399,
   "box": {
     "min": [
       -95.8,
@@ -46,5 +46,5 @@
     ]
   },
   "note": "Exported in Chrome, with the ground's plan, the arborvitae's sprays, the pines' needles and (summer) the leafy trees' leaves embedded.",
-  "bytes": 2408092
+  "bytes": 2306328
 }

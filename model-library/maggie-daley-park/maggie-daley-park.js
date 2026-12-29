@@ -78,9 +78,9 @@
  *     garage below. Winter paths and the rest pads are plowed: cool gray with a darker kerb line.
  *
  * Sources: maggie-daley-park.md (model-library/maggie-daley-park/). Counts are on the group as userData.counts (and in the
- * maggie-daley-park.json sidecar). Summer: 142,883 triangles, 26 materials, 3,204 instances (1,123 trunks; 176 Himalayan
+ * maggie-daley-park.json sidecar). Summer: 148,499 triangles, 26 materials, 3,204 instances (1,123 trunks; 176 Himalayan
  * pines, 190 blue Japanese white pines, 117 arborvitae, 757 leafy crowns (two forms); 68 play-tower posts, 360 holds, 3 domes, 14
- * benches, 44 light masts, 88 flood heads, 44 lamps). Winter (maggie-daley-park-winter.json): 108,061 triangles, 26
+ * benches, 44 light masts, 88 flood heads, 44 lamps). Winter (maggie-daley-park-winter.json): 146,985 triangles, 25
  * materials, 2,447 instances (366 trunks; the same evergreens, 757 Norway spruces). Four canvas textures (browser builds): the ground's plan (1024 px),
  * the arborvitae's sprays, the pines' needles and the leafy trees' leaves (512 px each).
  */
@@ -235,41 +235,33 @@ function planTexture(THREE, COL, winter) {
 
 // season: "summer" (the default) or "winter" (fresh snow, as on 2026-12-14). Only materials, colours, the ground's
 // texture and the trees' crowns change; every position is the same in both.
-// The arborvitae's foliage: 512 px of dense, overlapping, flattened fan-shaped sprays (light yellow-green tips over
-// darker olive, dark gaps, fine speckle), painted near-neutral so the trees' vertex colours tint it; seamless (each
-// spray is also drawn wrapped), seeded. Browser only: in Node (no canvas) the trees build untextured
+// The arborvitae's foliage: 512 px, laid out as pineTexture: a clump of upswept, flattened, fan-shaped sprays with a ragged
+// edge, and a strip of solid sprays. Near-neutral, so the trees' vertex colours tint it; seeded. Browser only
 function arborvitaeTexture(THREE) {
   if (typeof document === "undefined") return null;
-  const S = 512, cv = document.createElement("canvas"); cv.width = cv.height = S;
-  const c = cv.getContext("2d");
-  c.fillStyle = "#5e6149"; c.fillRect(0, 0, S, S);
-  const tone = ["#878b6e", "#a1a684", "#bdc29c", "#d7dbb6", "#eff1d6"];
+  const S = 512, W = 384, cv = document.createElement("canvas"); cv.width = cv.height = S;
+  const c = cv.getContext("2d"), tone = ["#7f866a", "#9aa181", "#b8bf9b", "#d5dbb8", "#eef1d6"];
   c.lineCap = "round";
-  for (let i = 0; i < 1100; i++) {
-    const x = hash(i * 3.1 + 1) * S, y = hash(i * 7.7 + 2) * S, a = -Math.PI / 2 + (hash(i + 3.3) - 0.5) * 1.5;
-    const len = 12 + hash(i + 4.4) * 18, blades = 5 + Math.floor(hash(i + 5.5) * 4), spread = 0.13 + hash(i + 6.6) * 0.08;
-    const t = Math.min(tone.length - 2, Math.floor(hash(i + 7.7) * (tone.length - 1)));
-    for (const dx of [-S, 0, S]) for (const dy of [-S, 0, S]) {
-      const X = x + dx, Y = y + dy;
-      if (X < -40 || X > S + 40 || Y < -40 || Y > S + 40) continue;
-      // the dark gap under each spray, then the blades, darker at the base and lighter at the tips
-      c.strokeStyle = "rgba(30,38,20,0.55)"; c.lineWidth = 6;
-      c.beginPath(); c.moveTo(X, Y + 2); c.lineTo(X + Math.cos(a) * len * 0.8, Y + 2 + Math.sin(a) * len * 0.8); c.stroke();
-      for (let b = 0; b < blades; b++) {
-        const ab = a + (b - (blades - 1) / 2) * spread, l = len * (0.75 + 0.25 * hash(i * 13 + b));
-        c.strokeStyle = tone[t]; c.lineWidth = 2.6;
-        c.beginPath(); c.moveTo(X, Y); c.lineTo(X + Math.cos(ab) * l, Y + Math.sin(ab) * l); c.stroke();
-        c.strokeStyle = tone[t + 1]; c.lineWidth = 1.6;
-        c.beginPath(); c.moveTo(X + Math.cos(ab) * l * 0.55, Y + Math.sin(ab) * l * 0.55); c.lineTo(X + Math.cos(ab) * l, Y + Math.sin(ab) * l); c.stroke();
-      }
+  const spray = (x, y, a, len, seed, lit) => {
+    const n = 7, t = Math.min(3, Math.floor(hash(seed + 7.7) * 2 + lit * 2));
+    c.strokeStyle = "rgba(34,40,22,0.5)"; c.lineWidth = 8; c.beginPath(); c.moveTo(x, y + 3); c.lineTo(x + Math.cos(a) * len * 0.8, y + 3 + Math.sin(a) * len * 0.8); c.stroke();
+    for (let b = 0; b < n; b++) {
+      const ab = a + (b - (n - 1) / 2) * 0.17, l = len * (0.72 + 0.28 * hash(seed + b * 1.9));
+      c.strokeStyle = tone[t]; c.lineWidth = 3.4; c.beginPath(); c.moveTo(x, y); c.lineTo(x + Math.cos(ab) * l, y + Math.sin(ab) * l); c.stroke();
+      c.strokeStyle = tone[t + 1]; c.lineWidth = 2; c.beginPath(); c.moveTo(x + Math.cos(ab) * l * 0.5, y + Math.sin(ab) * l * 0.5); c.lineTo(x + Math.cos(ab) * l, y + Math.sin(ab) * l); c.stroke();
     }
+  };
+  const mx = W / 2, my = S - W / 2;
+  for (let i = 0; i < 230; i++) {              // from the top down, so each spray overlaps the one above
+    const v = i / 230, y = my - 105 + v * 285, half = 150 * Math.pow(Math.sin(Math.PI * Math.min(1, 0.06 + v * 0.8)), 0.8), u = hash(i * 3.3 + 7) * 2 - 1;
+    spray(mx + u * half, y, -Math.PI / 2 + u * 0.95 + (hash(i + 0.7) - 0.5) * 0.5, 42 + 34 * hash(i + 1.9), i * 13.7, 0.6 - v * 0.55);
   }
-  for (let i = 0; i < 4000; i++) {   // fine speckle
-    c.fillStyle = hash(i * 1.3 + 9) > 0.5 ? "rgba(240,248,210,0.5)" : "rgba(25,32,16,0.5)";
-    c.fillRect(Math.floor(hash(i * 2.9 + 4) * S), Math.floor(hash(i * 4.3 + 8) * S), 1, 1);
-  }
+  c.fillStyle = "#7e8566"; c.fillRect(W + 8, 0, S - W - 8, S);
+  c.save(); c.beginPath(); c.rect(W + 8, 0, S - W - 8, S); c.clip();
+  for (let i = 0; i < 420; i++) spray(W + hash(i * 3.7) * (S - W), i / 420 * (S + 40), -Math.PI / 2 + (hash(i + 0.4) - 0.5) * 0.8, 36, i * 11 + 700, 0.4);
+  c.restore();
   const t = new THREE.CanvasTexture(cv);
-  t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
+  t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
   return t;
 }
 
@@ -964,19 +956,19 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
     // needle clumps round a solid middle. Each clump is a flat square facing outward and a little up, wearing the ragged
     // clump of the needle texture, shaded as part of the round crown. Snow lies on the clumps' upper halves in winter
     const ptex = pineTexture(THREE), pmat = mat("mdp-tree-pine-needles", 0xffffff, { roughness: 0.95, vertexColors: true, map: ptex, alphaTest: ptex ? 0.45 : 0 });
-    const pine = (clumps, [cy0, cy1, cr], base, tip) => {
+    const pine = (clumps, [cy0, cy1, cr], base, tip, snowy = 1, coreSnow = 0) => {
       const sp = [], sn = [], sc = [], su = [], cb = new THREE.Color(base), ct = new THREE.Color(tip), sw = new THREE.Color(0xf2f6f8), lift = ptex ? 1.4 : 1;
       const put = (p, n, u, k, s) => { const c = cb.clone().lerp(ct, k).multiplyScalar(lift), l = Math.hypot(...n) || 1; if (winter && s) c.lerp(sw, s); sp.push(...p); sn.push(...n.map((q) => q / l)); su.push(...u); sc.push(...[c.r, c.g, c.b].map((q) => Math.max(0, Math.min(1, q)))); };
       clumps.forEach(([x, y, z, size, yaw, pitch, cx, cyy, cz, both], i) => {       // centre, half size, the way it faces, and the centre of the mass it belongs to
         const f = [Math.cos(yaw) * Math.cos(pitch), Math.sin(pitch), Math.sin(yaw) * Math.cos(pitch)], r = [-Math.sin(yaw), 0, Math.cos(yaw)], up = [-Math.cos(yaw) * Math.sin(pitch), Math.cos(pitch), -Math.sin(yaw) * Math.sin(pitch)], roll = (hash(i + 71) - 0.5) * 0.9, co = Math.cos(roll), si = Math.sin(roll), k = 0.25 + 0.5 * hash(i + 73);
-        const V = (a, b) => { const q = a * co - b * si, w = a * si + b * co, p = [0, 1, 2].map((d) => [x, y, z][d] + size * (r[d] * q + up[d] * w)); return [p, [p[0] - cx + f[0] * 0.1, p[1] - cyy + 0.12, p[2] - cz + f[2] * 0.1], [0.375 * (0.5 - a / 2), 0.75 * (0.5 + b / 2)].map((t, j) => (j ? t : t * 2)), k + 0.3 * b, b > 0 ? 0.8 : 0.12]; };
+        const V = (a, b) => { const q = a * co - b * si, w = a * si + b * co, p = [0, 1, 2].map((d) => [x, y, z][d] + size * (r[d] * q + up[d] * w)); return [p, [p[0] - cx + f[0] * 0.1, p[1] - cyy + 0.12, p[2] - cz + f[2] * 0.1], [0.375 * (0.5 - a / 2), 0.75 * (0.5 + b / 2)].map((t, j) => (j ? t : t * 2)), k + 0.3 * b, (b > 0 ? 0.8 : 0.12) * snowy]; };
         const A = V(-1, -1), B = V(1, -1), C = V(1, 1), D = V(-1, 1);
         for (const v of [A, C, B, A, D, C]) put(...v);
         if (both) for (const v of [A, B, C, A, C, D]) put(...v);       // near the top, where the far side's clumps show: a second face, lit as the first
       });
       for (let k = 0; k < 6; k++) {           // the middle: a solid cone behind the clumps, in the same foliage
         const a = k * Math.PI / 3, b = a + Math.PI / 3, n = [Math.cos(a + 0.5), 0.35, Math.sin(a + 0.5)];
-        put([0, cy1, 0], n, [0.88, 0.98], winter ? 0.1 : 0.75, 0.3); put([Math.cos(b) * cr, cy0, Math.sin(b) * cr], n, [0.98, 0.02], winter ? -0.45 : 0.3, 0); put([Math.cos(a) * cr, cy0, Math.sin(a) * cr], n, [0.8, 0.02], winter ? -0.45 : 0.3, 0);
+        put([0, cy1, 0], n, [0.88, 0.98], winter ? 0.1 : 0.75, 0.3 + coreSnow); put([Math.cos(b) * cr, cy0, Math.sin(b) * cr], n, [0.98, 0.02], winter ? -0.45 : 0.3, coreSnow); put([Math.cos(a) * cr, cy0, Math.sin(a) * cr], n, [0.8, 0.02], winter ? -0.45 : 0.3, coreSnow);
       }
       const g = new THREE.BufferGeometry();
       g.setAttribute("position", new THREE.Float32BufferAttribute(sp, 3)); g.setAttribute("normal", new THREE.Float32BufferAttribute(sn, 3));
@@ -1008,48 +1000,21 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
       const h = HW(i), [lx, lz] = tilt(i), k = 0.9 + 0.3 * hash(i + 5);
       ob.position.set(x, ground(x, z) - 0.3, z); ob.rotation.set(lx, hash(i + 1) * 2, lz); ob.scale.set(h * k, h, h * k);
     });
-    // American arborvitae (Thuja occidentalis; ASSUMED, not in the 2014 report): a dense, soft, narrow pyramid to
-    // column, broadest near the base and rounding to a blunt top, its foliage to the ground (no trunk). Six-sided with
-    // four rings (42 triangles), indexed for smooth normals (the seam column duplicated for the texture, its normals
-    // averaged), its sides made lumpy and irregular by seeded radial and angular noise. Its foliage is the shared
-    // spray texture (two repeats round, three up; browser only), tinted by vertex colours: yellowish to olive green;
-    // olive with a bronze tinge in winter, with snow caught on its upward-facing bulges
+    // American arborvitae (Thuja occidentalis; ASSUMED, not in the 2014 report; redrawn 2026-12-29 after the tall, dark,
+    // narrow evergreens beside the ribbon in Steven Vance's photos): a dense, tapering spire of upswept sprays to the
+    // ground, uneven at the sides; dark green, bronzed in winter with a light dusting of snow. No trunk
+    const spire = (n, R, s0, s1, lift, seed, top) => {       // n clumps on a cone of base radius R, half sizes s0 (foot) to s1 (tip)
+      const out = [];
+      for (let i = 0; i < n; i++) {
+        const q = Math.pow((i + 0.5) / n, 1.25), a = i * 2.39996 + seed + (hash(i + seed) - 0.5) * 0.5, r = R * (Math.pow(1 - q, 0.9) + 0.03) * (0.72 + 0.38 * hash(i + seed + 2)), y = s0 * 0.75 + (0.985 - s1 - s0 * 0.75) * q;
+        out.push([Math.cos(a) * r, y, Math.sin(a) * r, s0 + (s1 - s0) * q, a + (hash(i + seed + 4) - 0.5) * 0.9, lift + (hash(i + seed + 6) - 0.5) * 0.35, 0, y - 0.05, 0, q > top]);
+      }
+      return out;
+    };
     {
-      // built at its true proportions (half-width 0.19 of the height), so its normals, and the snow they place, are right
-      const N = 6, RW = 0.19, rings = [[0, 1.0], [0.26, 1.0], [0.56, 0.74], [0.83, 0.44]], pos = [], uv = [], idx = [];
-      rings.forEach(([y, r], j) => {
-        const off = [];
-        for (let k = 0; k < N; k++) off.push([1 + (hash(j * 7 + k * 3 + 0.5) - 0.5) * 0.5, (hash(j * 5 + k * 9 + 0.25) - 0.5) * 0.35]);
-        for (let k = 0; k <= N; k++) {
-          const [f, da] = off[k % N], a = (k + (j % 2) * 0.5 + da) * 2 * Math.PI / N;
-          pos.push(Math.cos(a) * r * f * RW, y + (j ? (hash(j * 11 + (k % N)) - 0.5) * 0.06 : 0), Math.sin(a) * r * f * RW);
-          uv.push(k / N * 2, y * 3);
-        }
-      });
-      pos.push(0, 1, 0); uv.push(1, 3);
-      const C = N + 1, top = rings.length * C;
-      for (let j = 0; j + 1 < rings.length; j++) for (let k = 0; k < N; k++) {
-        const a0 = j * C + k, a1 = j * C + k + 1, b0 = (j + 1) * C + k, b1 = (j + 1) * C + k + 1;
-        idx.push(a0, b0, b1, a0, b1, a1);
-      }
-      for (let k = 0; k < N; k++) idx.push((rings.length - 1) * C + k, top, (rings.length - 1) * C + k + 1);
-      const ag = new THREE.BufferGeometry();
-      ag.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); ag.setAttribute("uv", new THREE.Float32BufferAttribute(uv, 2));
-      ag.setIndex(idx); ag.computeVertexNormals();
-      const nm = ag.attributes.normal;
-      for (let j = 0; j < rings.length; j++) {   // the seam: one smooth normal for the duplicated pair
-        const p0 = j * C, p1 = j * C + N, nx = nm.getX(p0) + nm.getX(p1), ny = nm.getY(p0) + nm.getY(p1), nz = nm.getZ(p0) + nm.getZ(p1), l = Math.hypot(nx, ny, nz) || 1;
-        nm.setXYZ(p0, nx / l, ny / l, nz / l); nm.setXYZ(p1, nx / l, ny / l, nz / l);
-      }
-      const col = [], lo = new THREE.Color(winter ? 0x4b5a2b : 0x53682a), hi = new THREE.Color(winter ? 0x707a3f : 0x7a8c3c), sw = new THREE.Color(0xeef2f3);
-      const tex = arborvitaeTexture(THREE), lift = tex ? 1.45 : 1;   // the texture averages darker than white: lift the tint to match
-      for (let v = 0; v < pos.length / 3; v++) {
-        const c = lo.clone().lerp(hi, pos[v * 3 + 1]).multiplyScalar(lift);
-        if (winter && nm.getY(v) > 0.4) c.lerp(sw, Math.min(1, (nm.getY(v) - 0.4) * 2.5) * 0.7);
-        col.push(Math.min(1, c.r), Math.min(1, c.g), Math.min(1, c.b));
-      }
-      ag.setAttribute("color", new THREE.Float32BufferAttribute(col, 3));
-      inst(ag, mat("mdp-tree-arborvitae", 0xffffff, { roughness: 0.95, vertexColors: true, map: tex }), av, "maggie-daley-park-tree-arborvitae", (ob, [x, z, , i]) => {
+      const RW = 0.19, atex = arborvitaeTexture(THREE);
+      const ag = pine(spire(40, RW * 0.8, 0.145, 0.06, 0.18, 21, 0.93), [0, 0.95, RW * 0.66], winter ? 0x2c3a22 : 0x2f4722, winter ? 0x55633a : 0x64803c, 0.3, winter ? 0.05 : 0);
+      inst(ag, mat("mdp-tree-arborvitae", 0xffffff, { roughness: 0.95, vertexColors: true, map: atex, alphaTest: atex ? 0.45 : 0 }), av, "maggie-daley-park-tree-arborvitae", (ob, [x, z, , i]) => {
         const h = H[i], hw = h / (2 * (2.4 + 0.8 * hash(i + 5))) / RW; ob.position.set(x, ground(x, z) - 0.1, z); ob.rotation.set(0, hash(i + 3) * 6, 0); ob.scale.set(hw, h, hw);
       });
     }
@@ -1073,16 +1038,12 @@ export function buildMaggieDaleyPark({ THREE, origin = MAGGIE_DALEY_PARK_CENTRE,
       leafy(pine(form(0.36, 0.8, 11), [0.17, 0.88, 0.27], 0x44642e, 0x8fb05a), broad, "maggie-daley-park-tree-crowns-broad", 1);
       leafy(pine(form(0.26, 0.7, 57), [0.13, 0.9, 0.2], 0x54702f, 0xa6c065), upright, "maggie-daley-park-tree-crowns-upright", 0.95);
     } else {
-      // Norway spruce (Picea abies; ASSUMED, not in the 2014 report): a tall, narrow, dense cone with a sharp leader,
-      // its branches to nearly the ground (no trunk). Six shallow, overlapping, drooping whorls (open four-sided cones,
-      // each turned 45 degrees from the one below, so the outline is jagged and scalloped), smooth-shaded and
-      // double-sided, plus the leader: 28 triangles. Dark, slightly blue green; in winter snow on each whorl's upper
-      // side, its underside dark. Height to width 2.5-3.5 and a slight lean, from the seed
-      const Q = Math.PI / 4;
-      const sg = species([[0.02, 0.3, 1.0, 0, 0, 0], [0.17, 0.44, 0.86, 0.04, 0, Q], [0.32, 0.58, 0.71, 0, 0.04, 0],
-        [0.47, 0.71, 0.55, -0.04, 0, Q], [0.61, 0.83, 0.39, 0, -0.03, 0], [0.74, 0.93, 0.24, 0.02, 0, Q], [0.86, 1.0, 0.08, 0, 0, 0]], 4, 0x1b3330, 0x2b4a44, 0.8);
-      inst(sg, vmat("mdp-tree-spruce", { flatShading: false, side: THREE.DoubleSide }), dec, "maggie-daley-park-tree-spruces", (ob, [x, z, , i]) => {
-        const h = H[i], hw = h / (2 * (2.5 + hash(i + 5))), lx = (hash(i + 61) - 0.5) * 0.1, lz = (hash(i + 67) - 0.5) * 0.1;
+      // Norway spruce (Picea abies; ASSUMED, not in the 2014 report; redrawn 2026-12-29): a tall, narrow cone with a sharp
+      // tip, its drooping boughs to nearly the ground (no trunk), wearing the pines' needles; dark blue-green, snow on the
+      // boughs. Height to width 2.5-3.5 and a slight lean, from the seed
+      const SW = 0.18, sg = pine(spire(31, SW * 0.8, 0.15, 0.06, 0.45, 63, 0.92), [0.02, 0.98, SW * 0.55], 0x22362b, 0x4c6853, 0.4, 0.08);
+      inst(sg, pmat, dec, "maggie-daley-park-tree-spruces", (ob, [x, z, , i]) => {
+        const h = H[i], hw = h / (2 * (2.5 + hash(i + 5))) / SW, lx = (hash(i + 61) - 0.5) * 0.1, lz = (hash(i + 67) - 0.5) * 0.1;
         ob.position.set(x, ground(x, z) - 0.15, z); ob.rotation.set(lx, hash(i + 3) * 3, lz); ob.scale.set(hw, h, hw);
       });
     }
