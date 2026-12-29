@@ -170,8 +170,20 @@ that source out and names it in its report.
   through its link; layout and import rules in `model-library/README.md`). Save references in its `refs/`:
   - open images at about 1600 px on the long side, plus the agent's own LiDAR and OSM plots;
   - everything else in its `private/` (gitignored; the repo is public).
-- The Sources section of `<slug>.md` lists every image: file, URL, author or publisher, license, date, what it shows, and what the
-  model took from it.
+- **Sources and dates are required: a model isn't finished without them** (Steven, 2026-12-28). Chicago Cityscape prints both on the model's page.
+  - **Write each source down when you open it**, not at the end. The Sources section of `<slug>.md` has one row per image, drawing or
+    dataset: file, link to its page, author or publisher, license, date, what it shows, and what the model took from it. Copy the author
+    and license from the photo's own page. Say "not used" for one that was looked at and not used.
+  - **Say whether they're all open**, on a line of its own under that table: `Open sources only: yes` or `no`, with what makes it no. Yes means nothing but
+    public data, public records, openly licensed or public domain photos, and Steven's own photos. A rendering, a designer's drawing, someone else's
+    private photo, a noncommercial photo, Nearmap, Mapillary or Look Around makes it no.
+  - **The LiDAR is from spring 2022:** for anything built later, say it gave only the ground, or only what was already there.
+  - **Dates**, on one line under the title of `<slug>.md`: `Made: 2026-12-28. Last changed: 2026-12-28.` "Made" never changes. Move "Last changed" whenever the
+    shape or colors change, not for comments.
+- **Elevation: check whether the street is above grade** (Steven, 2026-12-28). Before setting y = 0, sample the 2022 LiDAR's bare earth (NAVD88) at the front street, the back
+  street and one block away. When they differ by 1 m or more, give each one's elevation and the height above grade in `<slug>.md` and the sidecar (`groundElevationNAVD88_m` for y = 0,
+  `gradeElevationNAVD88_m` for the ground around), and say in the report how the model must be lifted. A flat map or film otherwise puts it too low beside its neighbors.
+  Canal St from Van Buren St to Taylor St, and Harrison St from Canal St to the river, are raised streets: 183.3 to 184.2 m, against 180.6 to 180.9 m on Clinton St.
 
 ## Deliverables
 
@@ -198,7 +210,7 @@ Every model, with `<slug>` in kebab case (e.g. `howard-clark`):
    - The import (`../model-library/<slug>/<slug>.js` from `assets/cab-ride.js`), plus `scene.add(build<Name>({ THREE, origin: city.origin }))` beside the other model hooks.
    - A `MODEL_SITES` entry.
    - A model that isn't in view stays standalone.
-4. **References:** the model's `refs/` and the Sources section of its `<slug>.md`.
+4. **References and dates:** the model's `refs/`, and in its `<slug>.md` the Sources section, the `Open sources only` line and the `Made / Last changed` line ("Sources", above).
 5. **Notes:** a Notes section in `<slug>.md`, and, for a model in the film, a `NOTES.md` entry of at most about 10 lines.
 6. **Stills**, about 1400 px wide, numbered in viewing order:
 
@@ -218,7 +230,7 @@ Every model, with `<slug>` in kebab case (e.g. `howard-clark`):
    - Copy both to the same Desktop folder.
 8. **The report, under these headings:**
    - Measured
-   - Sources: each one used, and a statement that nothing outside the allowed list was used
+   - Sources: each one used, a statement that nothing outside the allowed list was used, whether they're all open, and the model's two dates
    - Built, and every assumption
    - The check's result, and the reason for each warning left (it gives the triangles, materials and build time)
    - Film hook (file:line)

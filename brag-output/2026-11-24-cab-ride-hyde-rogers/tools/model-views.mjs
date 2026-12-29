@@ -227,6 +227,12 @@ try {
         fs.writeFileSync(`${base}.json`, JSON.stringify(side, null, 2) + "\n");
         if (x.counts.triangles !== x.loadedBack.triangles) r.fails.push(`the GLB loads back with ${x.loadedBack.triangles} triangles, not ${x.counts.triangles}`);
         if (side.groundElevationNAVD88_m == null) r.warns.push(`${path.basename(base)}.json has no groundElevationNAVD88_m: add it`);
+        if (slug) {   // its sources and dates (MODELING.md, "Sources")
+          let md = ""; try { md = fs.readFileSync(`${base}.md`, "utf8"); } catch { /* none yet */ }
+          if (!/^#+ Sources/m.test(md)) r.warns.push(`${slug}.md has no Sources section: add it`);
+          if (!/^Open sources only: (yes|no)/m.test(md)) r.warns.push(`${slug}.md doesn't say "Open sources only: yes" or "no"`);
+          if (!/^Made: 20\d\d-\d\d-\d\d\. Last changed: 20\d\d-\d\d-\d\d\./m.test(md)) r.warns.push(`${slug}.md has no dates: "Made: YYYY-MM-DD. Last changed: YYYY-MM-DD."`);
+        }
         if (!asJson) console.log(`${base}.glb (${(bytes.length / 1e6).toFixed(1)} MB)`);
       }
       if (r.info.triangles) {
