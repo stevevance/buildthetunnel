@@ -170,6 +170,8 @@ import { buildSeven10West, seven10WestSite, seven10WestBuildingFootprints } from
 import { buildWrigleyLodge, wrigleyLodgeSite, wrigleyLodgeBuildingFootprints } from "../model-library/wrigley-lodge/wrigley-lodge.js";
 import { buildNorthwestTowerErie, northwestTowerErieSite, northwestTowerErieBuildingFootprints } from "../model-library/northwest-tower-erie/northwest-tower-erie.js";
 import { buildInspireWestTown, inspireWestTownSite, inspireWestTownBuildingFootprints } from "../model-library/inspire-west-town/inspire-west-town.js";
+import { buildRiverTourBoats } from "../model-library/river-tour-boats/river-tour-boats.js";
+import { buildHarrisonStreetBridge } from "../model-library/harrison-street-bridge/harrison-street-bridge.js";
 import { buildStationWalls, buildStationBenches, benchSpots, KIT_ACCENTS } from "../model-library/underground-station-kit/underground-station-kit.js";
 import { verge } from "./verge.js";
 /*
@@ -1192,8 +1194,26 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // opts.water (index.html, unless ?nowater): rippled water that mirrors the sky and takes shadows (assets/surfaces.js;
   // Steven approved it 2026-12-22). It needs LOOK and LIGHT; without either the water is flat blue.
   const waterMat = opts.water && LOOK && LIGHT ? LOOK.water({ color: 0x477085, sun: new THREE.Vector3(0.42, 0.78, 0.46).normalize(),
-    sky: { haze: HAZE.clone(), mid: new THREE.Color(SKY_MID), top: new THREE.Color(SKY_TOP) } }) : null;
-  flatPolys(city.water, -RIVER_DOWN, 0x5d8fc0, waterMat, offRailway);
+    sky: { haze: HAZE.clone(), mid: new THREE.Color(SKY_MID), top: new THREE.Color(SKY_TOP) },
+    // the river is olive, the lake blue (Steven's photos of both); the line between runs just inside the lakefront, about 23 degrees west of north
+    river: { color: 0x4c5a3a, edge: [(-87.6165 - city.origin[0]) * 82900, (city.origin[1] - 41.888) * 111070, 0.42] } }) : null;
+  const waterMesh = flatPolys(city.water, -RIVER_DOWN, 0x5d8fc0, waterMat, offRailway);
+  // In the river shot the water mirrors its banks, bridges and boats: the scene is drawn once more, from the camera's mirror
+  // image below the water, with everything under the water cut off (as three.js's Reflector does it)
+  const riverMirror = waterMat ? { on: false, busy: false, target: null, cam: new THREE.PerspectiveCamera() } : null;
+  if (riverMirror) waterMesh.onBeforeRender = (r, sc, cam) => {
+    const R = riverMirror, M = waterMat.userData.mirror; if (R.busy) return; M.on.value = 0; if (!R.on || !cam.isPerspectiveCamera) return;
+    const size = r.getDrawingBufferSize(new THREE.Vector2()); R.target ||= new THREE.WebGLRenderTarget(Math.round(size.x / 2), Math.round(size.y / 2), { type: THREE.HalfFloatType, stencilBuffer: true, samples: 4 });
+    const flip = new THREE.Matrix4().set(1, 0, 0, 0, 0, -1, 0, -2 * RIVER_DOWN, 0, 0, 1, 0, 0, 0, 0, 1), v = R.cam, at = new THREE.Vector3().setFromMatrixPosition(cam.matrixWorld);
+    const ahead = new THREE.Vector3(0, 0, -1).transformDirection(cam.matrixWorld).add(at), up = new THREE.Vector3(0, 1, 0).transformDirection(cam.matrixWorld);
+    v.position.copy(at).applyMatrix4(flip); v.up.set(up.x, -up.y, up.z); v.lookAt(ahead.applyMatrix4(flip)); v.near = cam.near; v.far = cam.far; v.updateMatrixWorld(); v.matrixWorldInverse.copy(v.matrixWorld).invert(); v.projectionMatrix.copy(cam.projectionMatrix);
+    M.matrix.value.set(0.5, 0, 0, 0.5, 0, 0.5, 0, 0.5, 0, 0, 0.5, 0.5, 0, 0, 0, 1).multiply(v.projectionMatrix).multiply(v.matrixWorldInverse);
+    const cut = new THREE.Plane(new THREE.Vector3(0, 1, 0), RIVER_DOWN - 0.03).applyMatrix4(v.matrixWorldInverse), c = new THREE.Vector4(cut.normal.x, cut.normal.y, cut.normal.z, cut.constant), P = v.projectionMatrix.elements;   // (the near plane, laid on the water)
+    const q = new THREE.Vector4((Math.sign(c.x) + P[8]) / P[0], (Math.sign(c.y) + P[9]) / P[5], -1, (1 + P[10]) / P[14]); c.multiplyScalar(2 / c.dot(q)); P[2] = c.x; P[6] = c.y; P[10] = c.z + 1; P[14] = c.w; v.projectionMatrixInverse.copy(v.projectionMatrix).invert();
+    const was = r.getRenderTarget(), shadows = r.shadowMap.autoUpdate, clear = r.autoClear; R.busy = true; waterMesh.visible = false; r.shadowMap.autoUpdate = false; r.autoClear = true;
+    r.setRenderTarget(R.target); r.state.buffers.depth.setMask(true); r.clear(); r.render(sc, v);
+    r.setRenderTarget(was); r.autoClear = clear; r.shadowMap.autoUpdate = shadows; waterMesh.visible = true; R.busy = false; M.map.value = R.target.texture; M.on.value = 1;
+  };
   flatPolys(city.water, 0, 0, new THREE.MeshBasicMaterial({ side: THREE.DoubleSide, colorWrite: false, depthWrite: false,
     stencilWrite: true, stencilRef: 1, stencilFunc: THREE.AlwaysStencilFunc, stencilZPass: THREE.ReplaceStencilOp }), offRailway).renderOrder = -1;
   {
@@ -1841,6 +1861,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     scene.add(buildUnionStationPowerPlant({ THREE, origin: city.origin }));   // (assets/union-station-power-plant.js)
     scene.add(buildRooseveltYards({ THREE, origin: city.origin }));         // (assets/roosevelt-yards.js: tracks, shops and standing trains, Polk St to 16th St)
     scene.add(buildRooseveltRoadBridge({ THREE, origin: city.origin, waterY: -RIVER_DOWN }));   // (assets/roosevelt-road-bridge.js: Canal St to State St)
+    scene.add(buildHarrisonStreetBridge({ THREE, origin: city.origin, waterY: -RIVER_DOWN, westGround: 0 }));   // (its street is flat here until Canal St's viaducts are in the film)
     scene.add(buildRockIslandLine({ THREE, origin: city.origin }));         // (assets/rock-island-line.js: Metra's Rock Island tracks, under the viaduct)
     scene.add(buildOldPostOffice({ THREE, origin: city.origin }));          // (assets/old-post-office.js: the Old Main Post Office, over Congress Pkwy)
     scene.add(buildMccormickPlace({ THREE, origin: city.origin, base: false }));   // (assets/mccormick-place.js: the halls over the Metra Electric from 7.1 m up)
@@ -5049,6 +5070,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const riAt = (s) => { const k = Math.min(Math.max(s / 5, 0), RI_TRACK.length - 1.001), i = Math.floor(k); return RI_TRACK[i].clone().lerp(RI_TRACK[i + 1], k - i); };
   const metra = buildMetraTrain({ THREE, cars: 6 });
   metra.visible = false; scene.add(metra);
+  // Three tour boats on the South Branch (Steven, 2026-12-29: "Model a couple tour boats, too, which we can show when the camera is above the river along
+  // Roosevelt"), underway at their own speed times the film's
+  const boats = buildRiverTourBoats({ THREE, origin: city.origin, waterY: -RIVER_DOWN }); scene.add(boats);
   const METRA_FROM = 480, METRA_MPH = 30;
   const placeMetra = (t) => {
     const nose = METRA_FROM + (METRA_MPH / 2.23694) * RIVER_K * (t - RIVER.from);
@@ -5230,6 +5254,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     camera.visible = !air; train.visible = air && !dark && !river;   // the cab interior and the train's outside never share a frame (in the river shot the ghost stands in)
     ghost.visible = river; for (const m of ghostBore) m.visible = river;
     metra.visible = river; if (river) placeMetra(t);
+    if (riverMirror) riverMirror.on = river;
+    boats.visible = air; if (air) boats.userData.sail(river ? RIVER_K * (t - RIVER.from) : 0);
     const sbFront = southboundAt(t);
     southbound.visible = shot === 2 && sbFront + KISS_LENGTH < LENGTH - 5;
     if (southbound.visible) placeTrain(southbound, sbFront, otherAt, -1);

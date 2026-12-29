@@ -88,8 +88,10 @@ export function createSurfaces({ THREE, moreTrees = false, anisotropy = 8 }) {
 
   /* ---- water: ripples that lean the surface about, so it mirrors one part of the sky or another, over its own colour ----
      sky: { haze, mid, top } the dome's colours, sun: the direction to it. The reflection is of the painted sky's gradient
-     (not its clouds, nor what stands on the bank). material.userData.time.value, in film seconds, moves the ripples. */
-  const water = ({ color, sky, sun, extra = {} }) => {
+     (not its clouds, nor what stands on the bank). material.userData.time.value, in film seconds, moves the ripples.
+     river: { color, edge: [x, z, slope] } makes the water west of a line (x at z, moving slope metres east per metre south) a river: its own
+     colour, a chop that shows from the air, and patches of wind on it (Steven, 2026-12-29: "the water should look realistic"). */
+  const water = ({ color, sky, sun, river = null, extra = {} }) => {
     const a = noise(91, 7, 5), b = noise(97, 11, 5), at = (n, x, y) => n[((y + N) % N) * N + ((x + N) % N)];
     const data = new Uint8Array(N * N * 4);                       // each ripple's lean, along x and z
     for (let y = 0; y < N; y++) for (let x = 0; x < N; x++) {
@@ -102,21 +104,34 @@ export function createSurfaces({ THREE, moreTrees = false, anisotropy = 8 }) {
     tex.generateMipmaps = true; tex.anisotropy = anisotropy; tex.needsUpdate = true;
     const material = new THREE.MeshStandardMaterial({ color, roughness: 1, side: THREE.DoubleSide, ...extra });
     material.userData.time = { value: 0 };
+    const mirror = material.userData.mirror = { map: { value: null }, matrix: { value: new THREE.Matrix4() }, on: { value: 0 } };   // (what the river mirrors: riverMirror in cab-ride.js)
     material.onBeforeCompile = (s) => {
-      Object.assign(s.uniforms, { ripples: { value: tex }, waterTime: material.userData.time, skyHaze: { value: sky.haze }, skyMid: { value: sky.mid }, skyTop: { value: sky.top }, toSun: { value: sun } });
+      Object.assign(s.uniforms, { mirrorMap: mirror.map, mirrorMatrix: mirror.matrix, mirrorOn: mirror.on, ripples: { value: tex }, waterTime: material.userData.time, skyHaze: { value: sky.haze }, skyMid: { value: sky.mid }, skyTop: { value: sky.top }, toSun: { value: sun }, riverColor: { value: new THREE.Color(river ? river.color : color) }, riverEdge: { value: new THREE.Vector3(...(river ? river.edge : [-1e9, 0, 0])) } });
       s.vertexShader = s.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 waterAt;").replace("#include <project_vertex>", "#include <project_vertex>\nwaterAt = (modelMatrix * vec4(transformed, 1.0)).xyz;");
       s.fragmentShader = s.fragmentShader.replace("#include <common>", `#include <common>
-        varying vec3 waterAt; uniform sampler2D ripples; uniform float waterTime; uniform vec3 skyHaze, skyMid, skyTop, toSun;`).replace("#include <opaque_fragment>", `{
-          vec2 p = waterAt.xz; float T = waterTime;
+        varying vec3 waterAt; uniform sampler2D ripples; uniform float waterTime; uniform vec3 skyHaze, skyMid, skyTop, toSun, riverColor, riverEdge; uniform sampler2D mirrorMap; uniform mat4 mirrorMatrix; uniform float mirrorOn;
+        float riverAt() { return 1.0 - smoothstep(-150.0, 150.0, waterAt.x - riverEdge.x - (waterAt.z - riverEdge.y) * riverEdge.z); }`).replace("#include <color_fragment>", "#include <color_fragment>\ndiffuseColor.rgb = mix(diffuseColor.rgb, riverColor, riverAt());").replace("#include <opaque_fragment>", `{
+          vec2 p = waterAt.xz; float T = waterTime, river = riverAt();
           vec2 lean = (texture2D(ripples, p / 9.0 + vec2(0.021, 0.013) * T).rg - 0.5) * 0.30
             + (texture2D(ripples, p.yx / 31.0 + vec2(-0.008, 0.006) * T).rg - 0.5) * 0.22
             + (texture2D(ripples, p / 173.0 + vec2(0.001, -0.002) * T).rg - 0.5) * 0.16;
+          if (river > 0.0) {   // a small chop, running in two directions; from the air it only frets the reflections
+            vec2 q = mat2(0.94, 0.34, -0.34, 0.94) * p;
+            lean = mix(lean, lean * 0.55 + (texture2D(ripples, q / vec2(24.0, 15.0) + vec2(0.016, 0.026) * T).rg - 0.5) * 0.16
+              + (texture2D(ripples, q.yx / vec2(47.0, 66.0) + vec2(-0.010, 0.008) * T).rg - 0.5) * 0.09, river);
+          }
           vec3 n = normalize(vec3(lean.x, 1.0, lean.y)), eye = normalize(cameraPosition - waterAt), r = reflect(-eye, n); r.y = abs(r.y); vec3 glint = r;
           // (seen low across the water, the waves too fine to draw lean toward the eye: they mirror less, and higher sky)
           float mirror = 0.03 + 0.5 * pow(1.0 - clamp(dot(n, eye), 0.0, 1.0), 5.0); r.y = r.y * 0.75 + 0.25;
           vec3 above = mix(mix(skyHaze, skyMid, smoothstep(0.0, 1.0, r.y * 6.0)), skyTop, smoothstep(0.0, 1.0, r.y * 1.4));
           float broad = texture2D(grainPatches, p / 410.0).r + texture2D(grainPatches, p.yx / 97.0).r;   // (wind, in patches)
           outgoingLight *= 1.0 + 0.35 * (broad - 1.0) + 1.1 * (lean.x * toSun.x + lean.y * toSun.z);
+          // the river: its sky a little greyer, what stands on the banks mirrored in it (mirrorMap, where the film draws one), more so where wind has roughened it
+          if (river > 0.0) {
+            above = mix(above, vec3(dot(above, vec3(0.3, 0.5, 0.2))), 0.45 * river);
+            if (mirrorOn > 0.0) { vec4 m = mirrorMatrix * vec4(waterAt, 1.0); vec2 at = clamp(m.xy / m.w + vec2(lean.x, lean.y * 1.6) * 0.055, 0.001, 0.999); above = mix(above, texture2D(mirrorMap, at).rgb, mirrorOn * river); }
+            mirror = mix(mirror, 0.75 * (mirror + 0.13 + 0.07 * smoothstep(0.8, 1.3, broad)), river);   // (0.75: Steven, 2026-12-29, "25% less reflective")
+          }
           outgoingLight = mix(outgoingLight, above, mirror) + vec3(1.0, 0.95, 0.85) * 1.2 * pow(max(dot(glint, toSun), 0.0), 260.0);
         }
         #include <opaque_fragment>`).replace("uniform sampler2D ripples;", "uniform sampler2D ripples, grainPatches;");
