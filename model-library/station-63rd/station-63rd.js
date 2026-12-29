@@ -146,7 +146,7 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
   const poles = inst(new THREE.CylinderGeometry(0.07, 0.09, 1, 6), M.steel);
   const heads = inst(new THREE.BoxGeometry(0.35, 0.14, 0.9), M.lamp);
   const NEW = style === "crosstowner", grainy = looks?.concrete ?? ((c) => std(c));
-  const N = NEW && { deck: grainy(0x9da19c), face: std(0x3a3d3f), teal: new THREE.MeshBasicMaterial({ color: 0x15a3bb, side: THREE.DoubleSide }), roof: std(0xc3c9cb, { roughness: 0.8, emissive: 0xc3c9cb, emissiveIntensity: 0.12 }), steel: std(0x2b2f31, { roughness: 0.6 }), wood: std(0x8a6a47), light: std(0xffffff, { emissive: 0xfff6e2, emissiveIntensity: 0.9 }) };
+  const N = NEW && { deck: grainy(0x9da19c), face: std(0x3a3d3f), teal: new THREE.MeshBasicMaterial({ color: 0x15a3bb, side: THREE.DoubleSide }), roof: std(0xc3c9cb, { roughness: 0.8, emissive: 0xc3c9cb, emissiveIntensity: 0.12 }), steel: std(0x2b2f31, { roughness: 0.6 }), rail: std(0x2f5fa8, { roughness: 0.55 }), wood: std(0x8a6a47), light: std(0xffffff, { emissive: 0xfff6e2, emissiveIntensity: 0.9 }) };
   for (const I of ISL) {
     const lo = (z) => xAt(I.a, z) + E, hi = (z) => xAt(I.b, z) - E, mid = (z) => (lo(z) + hi(z)) / 2;
     const { z0, z1 } = I;
@@ -177,7 +177,11 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
         }
       }
       for (const z of [z0 + 4, z1 - 14, z1 - 4]) { poles.push([mid(z), PLAT + 2.2, z, ROT, 4.4]); heads.push([mid(z), PLAT + 4.4, z, ROT, 1]); }
-      for (const z of [z1 - 0.12]) { box(N.steel, mid(z), PLAT + 1.05, z, hi(z) - lo(z) - 1.7, 0.05, 0.05); for (let k = 0; k <= 6; k++) { const [x, w] = xz(z, (k / 6 - 0.5) * (hi(z) - lo(z) - 1.7) * Math.cos(ROT)); box(N.steel, x, PLAT + 0.52, w, 0.05, 1.05, 0.05); } }   // a railing across the south end
+      /* metal picket fences across the ends (Steven, 2026-12-27): all of the south one, and either side of the steps at the north one */
+      const across = (z, u0, u1) => { const at = (u, y, sx, sy) => { const [x, w] = xz(z, u); box(N.rail, x, PLAT + y, w, sx, sy, 0.045); }, w = u1 - u0, n = Math.max(1, Math.round(w / 1.4)), k = Math.round(w / 0.15);
+        for (let i = 0; i <= n; i++) at(u0 + w * i / n, 0.56, 0.06, 1.12); for (const [y, h] of [[0.14, 0.035], [0.98, 0.035], [1.12, 0.055]]) at((u0 + u1) / 2, y, w, h); for (let i = 1; i < k; i++) at(u0 + w * i / k, 0.56, 0.018, 0.84); };
+      const halfW = (z) => (hi(z) - lo(z)) / 2 * Math.cos(ROT) - 0.85;   // (8 ft from each track's middle)
+      across(z1 - 0.12, -halfW(z1), halfW(z1)); for (const [a, b] of [[-halfW(z0), -0.98], [0.98, halfW(z0)]]) if (b - a > 0.2) across(z0 + 0.12, a, b);
     }
     const H = PLAT - 0.4 - BED;                                    // the posts under the deck, in bents every 3 m
     if (!NEW) for (let z = z0 + 0.5; z < z1; z += 3) for (const f of [0.08, 0.5, 0.92]) posts.push([lo(z) + (hi(z) - lo(z)) * f, BED + H / 2, z, ROT, H]);
@@ -207,6 +211,12 @@ export function buildStation63rd({ THREE, origin = FILM_ORIGIN, film = false, ra
     }
     for (const s of [-0.95, 0.95]) {
       const xa = mid(z0) + s, xb = mid(z0 - 2.6) + s;
+      if (NEW) {                                                   // blue, with pickets, as at 93rd St (Steven, 2026-12-27)
+        const L = (u, h) => [xa + (xb - xa) * u, (PLAT + (BED - PLAT) * u) + h, z0 + 0.12 - 2.72 * u];
+        for (const [h, w] of [[0.14, 0.035], [0.98, 0.035], [1.12, 0.055]]) beam(N.rail, L(0, h), L(1, h), 0.045, w);
+        for (let i = 0; i <= 18; i++) { const post = i % 9 === 0, [x, y, z] = L(i / 18, post ? 0.56 : 0.56); box(N.rail, x, y, z, post ? 0.06 : 0.018, post ? 1.12 : 0.84, post ? 0.06 : 0.018); }
+        continue;
+      }
       beam(M.steel, [xa, PLAT + 0.95, z0 + 0.3], [xb, BED + 0.95, z0 - 2.6], 0.05, 0.05);
       box(M.steel, xb, BED + 0.48, z0 - 2.6, 0.05, 0.95, 0.05);
     }

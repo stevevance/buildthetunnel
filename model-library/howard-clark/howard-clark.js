@@ -103,7 +103,7 @@ export function buildHowardClark({ THREE, origin = FILM_ORIGIN, film = false, ra
   const M = {
     conc: std("concrete", 0xb4b7b0), paving: std("paving", 0x9da19c), face: std("platform-face", 0x3a3d3f),
     yellow: std("tactile", 0xf4c400, { roughness: 0.7 }), teal: std("teal", 0x15a3bb, { roughness: 0.6 }),
-    steel: std("steel", 0x3a3e42, { roughness: 0.5, metalness: 0.4 }), rail: std("handrail", 0x9ea3a6, { roughness: 0.35, metalness: 0.6 }),
+    steel: std("steel", 0x3a3e42, { roughness: 0.5, metalness: 0.4 }), rail: std("handrail", 0x59636a, { roughness: 0.5, metalness: 0.3 }),
     roof: std("canopy", 0xc3c9cb, { roughness: 0.8, emissive: 0xc3c9cb, emissiveIntensity: 0.2, side: THREE.DoubleSide }),
     light: std("light", 0xfffaf0, { emissive: 0xfffaf0, emissiveIntensity: 1.2 }),
     glass: std("glass", 0xbfe3ea, { roughness: 0.08, metalness: 0.2, transparent: true, opacity: 0.35, depthWrite: false, side: THREE.DoubleSide }),

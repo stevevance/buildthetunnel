@@ -260,7 +260,7 @@ const looks = (THREE) => {                                           // a small 
   const w = 64, d = new Uint8Array(w * 32 * 4), px = (i, r, g, b) => d.set([r, g, b, 255], i * 4);
   for (let y = 0; y < 32; y++) for (let x = 0; x < w; x++) { const e = (y - 15.5) / 16; e < -0.04 ? px(y * w + x, 88, 88, 84) : e < 0.1 ? px(y * w + x, 128 + 18 * Math.sin(x * 2.1), 128 + 14 * Math.sin(x * 1.3), 126) : px(y * w + x, 206 - 110 * e, 222 - 80 * e, 240 - 30 * e); }
   const sky = new THREE.DataTexture(d, w, 32); sky.mapping = THREE.EquirectangularReflectionMapping; sky.colorSpace = THREE.SRGBColorSpace; sky.magFilter = sky.minFilter = THREE.LinearFilter; sky.needsUpdate = true;
-  return { paint: new THREE.MeshStandardMaterial({ name: "car-paint", roughness: 0.28, metalness: 0.1, envMap: sky, envMapIntensity: 0.6 }), glass: new THREE.MeshStandardMaterial({ name: "car-glass", vertexColors: true, roughness: 0.08, metalness: 0.1, envMap: sky, envMapIntensity: 0.8 }), trim: new THREE.MeshStandardMaterial({ name: "car-trim", vertexColors: true, roughness: 0.55 }) };
+  return { paint: new THREE.MeshStandardMaterial({ name: "car-paint", roughness: 0.28, metalness: 0.1, envMap: sky, envMapIntensity: 0.6 }), glass: new THREE.MeshStandardMaterial({ name: "car-glass", vertexColors: true, polygonOffset: true, polygonOffsetFactor: -2, polygonOffsetUnits: -2, roughness: 0.08, metalness: 0.1, envMap: sky, envMapIntensity: 0.8 }), trim: new THREE.MeshStandardMaterial({ name: "car-trim", vertexColors: true, polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -1, roughness: 0.55 }) };
 };
 
 // many cars, instanced by kind, detail and 400 m square: cars = [{ x, z, y = 0, heading (radians, 0 faces +x), kind, color, near }]
