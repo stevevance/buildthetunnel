@@ -54,7 +54,7 @@ const SPEC = {
 const hash1 = (n) => { const v = Math.sin(n * 127.1 + 11.7) * 43758.5453; return v - Math.floor(v); };
 // what the City's and County's records say of a building (assets/along.js), and a front of that kind
 export const recorded = (b) => {
-  const [st, yr, cl, wall, pitched] = ALONG[b.id] || [b.lv || 0, 0, "", "", 0], name = b.n || (b.k === "yes" ? "" : b.k), r = hash1(b.id % 991), r2 = hash1(b.id % 787), c = parseInt(cl) || 0, of = (a) => a[Math.floor(r * a.length)];
+  const [st, yr, cl, wall, pitched] = b.rec || ALONG[b.id] || [b.lv || 0, 0, "", "", 0], name = b.n || (b.k === "yes" ? "" : b.k), r = hash1(b.id % 991), r2 = hash1(b.id % 787), c = parseInt(cl) || 0, of = (a) => a[Math.floor(r * a.length)];
   let f = st; if (!f || b.h / f < 2.3 || b.h / f > 6) f = Math.max(1, Math.round((b.h - 0.9) / 3.3));
   const frame = wall === "F", old = yr ? yr < 1937 : r2 < 0.6, small = b.a < 260 && f < 4, shed = b.a < 62 || /garage|shed|substation|carport|parking/.test(b.k), shop = !shed && (c >= 500 && c < 600 && f < 4 || c === 318 || c === 212 && b.d < 24 || /retail|Shop|Dollar|Citgo|Plumbing|Starbucks|Chicken/.test(name)), inst = !shop && (cl === "EX" || !!b.n) && f < 3;
   const w = b.h > 24 ? of([0xd5cfc2, 0xc4b79f, 0xb9b4aa, 0xa8795c, 0xcfc6b0]) : frame ? of([0xdad7cc, 0xb4bfc3, 0xcbc4a4, 0x9fae9b, 0xcdb99c, 0x8b98a6, 0xe3e0d6]) : wall === "S" ? of([0xd9cfb8, 0xcfc8ba]) : old ? of([RED, BROWN, BUFF, DARK, 0x8c4437, 0x9a6a50, 0xc3a77c, 0x7a4c3b]) : of([0xc8b48a, 0xa8694f, 0x8f5a48, 0x9c5a45, 0xb57f62, 0xa99a86, 0x7d4b3c, TAN]);
@@ -68,7 +68,8 @@ export const MODELED = new Set([211175584, 1547802233, 183374137, 1382315509, 14
   822860365, 822860368, 1422758636, 1422758639, 1422758641, 1481235124, 1481235125]);      // (the second row: 93rd St station, terminal.js)
 export const stretchTakes = (b) => { if (MODELED.has(b.id)) return false; const test = b.s > D0 - 40 && b.s < D1 + 20; if (SPEC[b.id]) return true; if (b.d >= REACH || b.n?.includes("Metra") || b.k === "roof" || b.k === "train_station") return false; return test ? b.a > 90 : b.a > 62 && b.d >= 4 && !(b.y > 3) && !(b.s < 300 && b.d < 30) && !/substation/.test(b.k); };
 
-export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, onX, hash, mix }) {
+// only: just these buildings [{ id, q, h, a, d, k, rec, roof, sp }] and no street, for the Rogers Park and Evanston films' buildings beside the line (SB needs near and dir)
+export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, onX, hash, mix, only }) {
   const B = () => new Batch(THREE, 200);
   const brickB = B(), siding = B(); let brick = brickB; const stone = B(), glass = B(), metal = B(), roof = B(), pave = B(), tar = B();
 
@@ -197,9 +198,9 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
   const smoothstep = (x) => { x = Math.min(Math.max(x, 0), 1); return x * x * (3 - 2 * x); };
 
   /* ---- the buildings ---- */
-  const list = D.buildings.filter(stretchTakes).map((b) => ({ ...b, q: pairs(b.p) }));
+  const list = only ? only.map((b) => ({ ...b })) : D.buildings.filter(stretchTakes).map((b) => ({ ...b, q: pairs(b.p) }));
   // photo 35, and the 2025 aerial: a one-storey white store with a red band (seen) on the south side that OpenStreetMap doesn't have
-  { const c = (d, s) => { const p = SB.at(d, s); return [p[0], p[2]]; }; list.push({ id: 35, q: [c(3194, 17), c(3232, 17), c(3232, 40), c(3194, 40)], sp: { h: 5.2, f: 1, w: 0xe4dfd3, s: 0xb23a2e, top: "plain", shop: 1, dark: 1, band: 0xb23a2e } }); }
+  if (!only) { const c = (d, s) => { const p = SB.at(d, s); return [p[0], p[2]]; }; list.push({ id: 35, q: [c(3194, 17), c(3232, 17), c(3232, 40), c(3194, 40)], sp: { h: 5.2, f: 1, w: 0xe4dfd3, s: 0xb23a2e, top: "plain", shop: 1, dark: 1, band: 0xb23a2e } }); }
   const upQuad = (m, ...v) => { const [A, C, E] = v; (C[2] - A[2]) * (E[0] - A[0]) - (C[0] - A[0]) * (E[2] - A[2]) > 0 ? m.quad(...v) : m.quad(...v.reverse()); };
   const tiles = (r, y, rise = 1.7, over = 0.7) => {               // a hipped roof of clay tile over the box r, with its ribs
     const [d0, d1, s0, s1] = [r[0] - over, r[1] + over, Math.min(r[2], r[3]) - over, Math.max(r[2], r[3]) + over], w = Math.min(d1 - d0, s1 - s0) / 2, m = (s0 + s1) / 2, c = (d0 + d1) / 2, a = Math.min(d0 + w, c), b = Math.max(d1 - w, c), p0 = Math.min(s0 + w, m), p1 = Math.max(s1 - w, m), P = (d, s, h) => SB.at(d, s, h);
@@ -208,7 +209,7 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
     stone.paint(0xcfc5ae); for (const s of [s0, s1]) { const v = SB.at(c, s, y - 0.14), t = SB.dir(c); stone.box(v[0], v[1], v[2], (d1 - d0) / 2, 0.12, 0.06, t[0], t[2], true); }
   };
   for (const b of [...list]) {
-    const sp = SPEC[b.id]; if (!sp?.parts) continue; const sg = SB.near(...b.q[0]).side < 0 ? -1 : 1; list.splice(list.indexOf(b), 1);
+    const sp = only ? null : SPEC[b.id]; if (!sp?.parts) continue; const sg = SB.near(...b.q[0]).side < 0 ? -1 : 1; list.splice(list.indexOf(b), 1);
     sp.parts.forEach(([d0, d1, s0, s1, o, cut], i) => {
       const at = (d, s) => { const p = SB.at(d, s * sg); return [p[0], p[2]]; }, c = 2.5, q = [at(d0, s0), ...(cut ? [at(d1 - c, s0), at(d1, s0 + c)] : [at(d1, s0)]), at(d1, s1), at(d0, s1)], z = { ...sp, ...o }; list.push({ ...b, id: b.id + i * 13, q, sp: z });
       if (z.top === "tile") tiles([d0, d1, s0 * sg, s1 * sg], z.h, z.f > 1 ? 2.1 : 1.6);
@@ -219,14 +220,14 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
       for (let i = 0; i < k; i++) { const f = (m, a, b, lo, hi, q) => { const v = [R_(a, lo, q), R_(b, lo, q), R_(b, hi, q), R_(a, hi, q)], n = [(v[1][2] - v[0][2]), -(v[1][0] - v[0][0])], o = [v[0][0] - c[0], v[0][2] - c[2]]; n[0] * o[0] + n[1] * o[1] < 0 ? m.quad(...v) : m.quad(...v.reverse()); }; brick.paint(BUFF); f(brick, i, i + 1, y0, y1); glass.paint(0x39434a); f(glass, i + 0.2, i + 0.8, 5.3, 7.4, r + 0.03); stone.paint(0xd8cfba); f(stone, i, i + 1, y1 - 0.5, y1 - 0.2, r + 0.08); f(stone, i, i + 1, y0, y0 + 0.35, r + 0.08); roof.paint(TILE, i % 2 ? 0.9 : 1); const A = R_(i, y1, r + 0.5), C = R_(i + 1, y1, r + 0.5); ((C[0] - A[0]) * (c[2] - A[2]) - (C[2] - A[2]) * (c[0] - A[0])) < 0 ? roof.tri(A, C, c) : roof.tri(A, c, C); }
     } }
   for (const b of list) {
-    const h0 = hash(b.id % 9973), sp = b.sp || SPEC[b.id] || (b.p && recorded(b)) || { h: Math.max(b.h, 4), f: Math.max(1, Math.round((b.h - 1.2) / 3.3)), w: [BROWN, RED, BUFF, DARK][Math.floor(h0 * 4)], s: STONE, top: "plain", shop: 0 };
+    const h0 = hash(b.id % 9973), sp = b.sp || !only && SPEC[b.id] || ((only || b.p) && recorded(b)) || { h: Math.max(b.h, 4), f: Math.max(1, Math.round((b.h - 1.2) / 3.3)), w: [BROWN, RED, BUFF, DARK][Math.floor(h0 * 4)], s: STONE, top: "plain", shop: 0 };
     const q = b.q, n = q.length, area = q.reduce((a, p, i) => { const r = q[(i + 1) % n]; return a + p[0] * r[1] - r[0] * p[1]; }, 0), sg = area > 0 ? 1 : -1;
     const near = Math.min(...q.map(([x, z]) => Math.abs(SB.near(x, z).side))); brick = sp.frame ? siding : brickB;
     if (sp.gable) {                                               // a pitched roof along the longer way of the outline; the LiDAR height is about its middle
       const e = q.map((p, i) => { const r = q[(i + 1) % n]; return [r[0] - p[0], r[1] - p[1]]; }).sort((a, c) => Math.hypot(...c) - Math.hypot(...a))[0], l = Math.hypot(...e), u = [e[0] / l, e[1] / l], A = q.map((p) => p[0] * u[0] + p[1] * u[1]), C = q.map((p) => p[1] * u[0] - p[0] * u[1]);
       let [a0, a1, c0, c1] = [Math.min(...A), Math.max(...A), Math.min(...C), Math.max(...C)], fit = Math.abs(area / 2) / ((a1 - a0) * (c1 - c0)), turn = c1 - c0 > a1 - a0; const wd = Math.min(a1 - a0, c1 - c0);
       if (fit < 0.72 || wd > 13) { sp.gable = 0; sp.top = "plain"; } else {
-        const rise = Math.min(3.4, wd * (ALONG[b.id]?.[1] > 1945 ? 0.2 : 0.38)), G = (a, c, y) => { const [i, j] = turn ? [c, a] : [a, c]; return [i * u[0] - j * u[1], y, i * u[1] + j * u[0]]; }; if (turn) [a0, a1, c0, c1] = [c0, c1, a0, a1]; sp.h = Math.max(b.h - rise / 2, 2.9 * sp.f); const y = sp.h, m = (c0 + c1) / 2, o = 0.35, k = rise / ((c1 - c0) / 2);
+        const rise = Math.min(3.4, wd * ((b.rec || ALONG[b.id])?.[1] > 1945 ? 0.2 : 0.38)), G = (a, c, y) => { const [i, j] = turn ? [c, a] : [a, c]; return [i * u[0] - j * u[1], y, i * u[1] + j * u[0]]; }; if (turn) [a0, a1, c0, c1] = [c0, c1, a0, a1]; sp.h = Math.max(b.h - rise / 2, 2.9 * sp.f); const y = sp.h, m = (c0 + c1) / 2, o = 0.35, k = rise / ((c1 - c0) / 2);
         roof.paint([0x5b5550, 0x6e6259, 0x4c4a4b, 0x74685a][Math.floor(h0 * 37) % 4]); for (const s of [-1, 1]) { const c = s < 0 ? c0 : c1; const v = [G(a0 - o, c + s * o, y - o * k + 0.05), G(a1 + o, c + s * o, y - o * k + 0.05), G(a1 + o, m, y + rise + 0.05), G(a0 - o, m, y + rise + 0.05)]; roof.quad(...v); roof.quad(v[3], v[2], v[1], v[0]); }
         brick.paint(sp.w); for (const a of [a0, a1]) { const t = [G(a, c0, y), G(a, c1, y), G(a, m, y + rise)]; brick.tri(...t); brick.tri(t[0], t[2], t[1]); const s = a === a0 ? -1 : 1; metal.paint(0xe6e3d8); for (const c of [c0, c1]) metal.rod(G(a + s * 0.3, c + Math.sign(c - m) * o, y - o * k), G(a + s * 0.3, m, y + rise), 0.08); if (rise > 1.7) { const g0 = G(a + s * 0.03, m, y + rise * 0.36); metal.box(g0[0], g0[1], g0[2], turn ? 0.05 : 0.05, 0.5, 0.42, turn ? -u[1] : u[0], turn ? u[0] : u[1]); const g1 = G(a + s * 0.06, m, y + rise * 0.36); glass.paint(0x39434a); glass.box(g1[0], g1[1], g1[2], 0.05, 0.42, 0.34, turn ? -u[1] : u[0], turn ? u[0] : u[1]); } }
         const ch = G(mix(a0, a1, 0.6 + 0.2 * h0), m + (c1 - c0) * 0.14, y + rise * 0.9); brickB.paint(RED, 0.85); brickB.box(ch[0], ch[1], ch[2], 0.35, 0.95, 0.35); }
@@ -235,12 +236,17 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
       const c = q[(i + 1) % n], L = Math.hypot(c[0] - a[0], c[1] - a[1]); if (L < 0.05) return; const out = [(c[1] - a[1]) / L * sg, -(c[0] - a[0]) / L * sg], m = SB.near((a[0] + c[0]) / 2, (a[1] + c[1]) / 2), t = SB.dir(m.d), toward = (-t[2] * out[0] + t[0] * out[1]) * -Math.sign(m.side);
       const front = sp.round && L > 2.5 && Math.abs(out[1]) < 0.9 || !sp.back && toward > 0.68 && (Math.abs(m.side) < near + (b.id === 132058356 ? 130 : 6)) && L > 3; wall(a, c, out, sp, front ? "front" : "side", (b.id % 997) + i * 3.7);
     });
-    if (sp.gable) continue; roof.paint([0xd4d2cb, 0xc4c1b9, 0x6a6865, 0xe0ded8][Math.floor(h0 * 23) % 4]);
+    if (sp.gable) continue; roof.paint(b.roof ?? [0xd4d2cb, 0xc4c1b9, 0x6a6865, 0xe0ded8][Math.floor(h0 * 23) % 4]);
     const y = sp.h - 0.75; for (const T of THREE.ShapeUtils.triangulateShape(q.map(([x, z]) => new THREE.Vector2(x, z)), [])) { const [A, C, E] = T.map((k) => [q[k][0], y, q[k][1]]); ((C[0] - A[0]) * (E[2] - A[2]) - (C[2] - A[2]) * (E[0] - A[0])) < 0 ? roof.tri(A, C, E, [0, 1, 0]) : roof.tri(A, E, C, [0, 1, 0]); }
     const cx = q.reduce((s, p) => s + p[0], 0) / n, cz = q.reduce((s, p) => s + p[1], 0) / n; metal.paint(0xa9adaf); for (let i = 0; i < Math.min(4, Math.abs(area) / 500); i++) metal.box(cx + (hash(h0 + i) - 0.5) * 9, y + 0.6, cz + (hash(h0 * 3 + i) - 0.5) * 9, 1.1, 0.6, 0.8);
     { const w = Math.min(7, Math.sqrt(Math.abs(area)) / 2 - 2); if (w > 1.5) { for (let i = 0; i < 3; i++) { const x = cx + (hash(h0 * 7 + i) - 0.5) * 2 * w, z = cz + (hash(h0 * 9 + i) - 0.5) * 2 * w; metal.rod([x, y, z], [x, y + 0.9, z], 0.11); metal.rod([x, y + 0.9, z], [x, y + 1.02, z], 0.2); }      // vents, a chimney, a stair head
       const x = cx + (h0 > 0.5 ? w : -w) * 0.8, z = cz + (hash(h0 * 5) - 0.5) * w; if (sp.top !== "tile") { brick.paint(sp.w, 0.85); brick.box(x, y + 1, z, 0.45, 1, 0.45); stone.paint(sp.s); stone.box(x, y + 2.05, z, 0.55, 0.07, 0.55); } if (sp.f > 1 && !sp.parts) { brick.paint(sp.w, 0.9); brick.box(cx - w * 0.4, y + 1.3, cz + w * 0.5, 1.3, 1.3, 1.7); stone.paint(sp.s); stone.box(cx - w * 0.4, y + 2.65, cz + w * 0.5, 1.4, 0.06, 1.8); } } }
   }
+
+  const put = (m, mat, cast = true) => { for (const x of m.meshes(mat)) { x.castShadow = cast; x.receiveShadow = true; scene.add(x); } };
+  const over = (k, m) => { m.polygonOffset = true; m.polygonOffsetFactor = m.polygonOffsetUnits = -k; return m; };   // (trim before brick, glass before trim, fittings before both: they share planes, and would flicker)
+  const walls = () => { put(brickB, wallMat()); put(siding, wallMat(true)); put(stone, over(1, lit({ roughness: 0.9 }, "concrete"))); put(glass, over(2, lit({ roughness: 0.12, metalness: 0.25 }))); put(metal, over(3, lit({ roughness: 0.6 }))); put(roof, over(-1, lit({}, "concrete"))); };
+  if (only) { walls(); return; }
 
   /* ---- the street: sidewalks to the fronts, a brick strip by the curb, brick crosswalks, lamps, trees, people ---- */
   const N = (d) => gap(d).side - 2.75, roadN = 10.6, roadS = 10.4;   // the curbs by the ballast, and each roadway's width (2025 aerial)
@@ -287,6 +293,5 @@ export function buildStretch({ THREE, scene, D, SB, gap, S, lit, Batch, pairs, o
   const crowd = K.bake(people); crowd.userData.people = people.map((g) => g.position.toArray());   // (for lint.html)
   crowd.castShadow = true; scene.add(crowd);
 
-  const put = (m, mat, cast = true) => { for (const x of m.meshes(mat)) { x.castShadow = cast; x.receiveShadow = true; scene.add(x); } };
-  put(brickB, wallMat()); put(siding, wallMat(true)); put(stone, lit({ roughness: 0.9 }, "concrete")); put(glass, lit({ roughness: 0.12, metalness: 0.25 })); put(metal, lit({ roughness: 0.6 })); put(roof, lit({}, "concrete")); put(pave, lit({}, "concrete"), false); put(tar, lit({}, "asphalt"), false);
+  walls(); put(pave, lit({}, "concrete"), false); put(tar, lit({}, "asphalt"), false);
 }

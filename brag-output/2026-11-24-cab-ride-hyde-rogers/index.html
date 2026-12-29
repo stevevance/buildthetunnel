@@ -201,8 +201,21 @@
       // ?noplatform: without the views from the platform, riders getting off and on at 59th and Union Station (assets/platform-view.js)
       // ?nokit: without the textured walls, seats and bins in the underground stations (model-library/underground-station-kit)
       const platform = !params.has("noplatform") ? await import("./assets/platform-view.js") : null;
-      const ride = createCabRide(THREE, city, document.getElementById("cab"), W, H, { img, geo }, logos, captions, USE_HUMANS ? humans : null, artwork,
-        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), draft: params.has("draft"), blur, look: !params.has("nolook"), light: !params.has("nolight"), water: !params.has("nowater"), motion: !params.has("nomotion"), hq, platform, kit: !params.has("nokit") });
+      // joined: ordinary buildings with the South Chicago film's walls, and its own list of buildings round 63rd St (south-chicago links to that film)
+      let facades = null;
+      if (params.has("joined") && !params.has("nofacades")) {
+        const [F, R, T, D, X] = await Promise.all(["facades", "scene", "stretch", "data", "backdrop"].map((f) => import("./south-chicago/assets/" + f + ".js")));
+        const near63 = params.has("notrees") ? {} : (await import("./south-chicago/assets/joined-trees.js")).default;   // (and its trees there)
+        const twins = [...D.default.buildings, ...X.default.buildings]; twins.forEach((b) => { T.settle(b); b.refined = T.stretchTakes(b); });
+        const { buildCars } = await import("./model-library/chicago-cars/chicago-cars.js");
+        const { REFINED } = params.has("norefined") ? {} : await import("./assets/refined.js");   // (what public records say of the buildings beside the line)
+        const lineTrees = params.has("notrees") || params.has("nolinetrees") ? [] : (await import("./assets/line-trees.js")).default;   // (beside the UP North, from the LiDAR)
+        const bank = params.has("nobank") ? null : (await import("./assets/bank-north.js")).default;   // (the shape of the UP North's embankment, from the LiDAR)
+        const E = (await import("./evanston/assets/data.js")).default, north2 = { roads: E.roads, areas: E.areas };   // (the Evanston film's streets, for the dashboard's map at Howard/Clark)
+        facades = { ...near63, lineTrees, bank, north2, buildCars, refined: REFINED, recorded: T.recorded, detail: T.buildStretch, build: F.buildFacades, Batch: R.Batch, twins, hash: (n) => { const x = Math.sin(n * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); } };
+      }
+      const ride = createCabRide(THREE, city, document.getElementById("cab"), W, H, { img, geo }, logos, params.has("joined") ? (await import("./assets/captions-joined.js")).default : captions, USE_HUMANS ? humans : null, artwork,
+        { web: params.has("web"), cards: off("cards"), minimap: off("minimap"), captions: off("captions"), battery: !params.has("nobattery"), clouds: !params.has("noclouds"), draft: params.has("draft"), blur, look: !params.has("nolook"), light: !params.has("nolight"), water: !params.has("nowater"), motion: !params.has("nomotion"), hq, platform, kit: !params.has("nokit"), joined: params.has("joined"), facades });   // ?joined: the middle of the joined ride (JOINED in assets/cab-ride.js)
       for (const { slug, m } of devmapMods) {
         const build = Object.keys(m).find((k) => k.startsWith("build"));
         if (!build) { devmapFailed.push(`${slug}: no build* export`); continue; }

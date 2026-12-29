@@ -51,7 +51,9 @@
       const q = new URLSearchParams(location.search), [W, H] = (q.get("size") || "1280x720").split("x").map(Number);
       const logo = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
       const logos = { crosstowner: await logo("assets/logos/crosstowner.png"), starline: await logo("assets/logos/starline-chicago.png") };   // for the final graphic
-      const ride = createRide(THREE, data, document.getElementById("cab"), W, H, { logos, blur: q.has("noblur") ? 0 : 2, passes: q.has("draft") ? 1 : +q.get("blur") || 3, stretch: !q.has("plain") });
+      const backdrop = q.has("joined") ? (await import("./assets/backdrop.js")).default : null;   // the city beyond this film's own, for the shot that rises at 63rd St
+      if (backdrop) { data.buildings.push(...backdrop.buildings); data.roads.push(...backdrop.roads); data.areas.push(...backdrop.areas); }
+      const ride = createRide(THREE, data, document.getElementById("cab"), W, H, { logos, blur: q.has("noblur") ? 0 : 2, passes: q.has("draft") ? 1 : +q.get("blur") || 3, stretch: !q.has("plain"), joined: q.has("joined"), farTrees: backdrop?.trees, main63: backdrop && (await import("./assets/main63.js")).default });   // ?joined: the first part of the joined ride
       window.__cabRide = ride;
       ride.render(0);
     </script>

@@ -46,7 +46,9 @@ export function buildStations({ THREE, scene, lit, batch, add, SB, OUR, gap, PLA
   const span = (b, d0, d1, s, y0, y1, hw, under) => box(b, (d0 + d1) / 2, s, (y0 + y1) / 2, Math.abs(d1 - d0) / 2, (y1 - y0) / 2, hw, under);
 
   /* a railing through points [d, s, y]: posts, three rails, and pickets or a panel of thin bars */
-  const railing = (pts, color, bars, bay = 1.5) => {
+  /* (Steven, 2026-12-27: stops with stairs at the platform's end have 93rd St's railing, blue with pickets; all of these do, for one look along the line) */
+  const railing = (pts, was, looked, bay = 1.5) => {
+    const color = 0x2f5fa8, bars = "picket";
     for (let i = 0; i + 1 < pts.length; i++) {
       const [a, b] = [pts[i], pts[i + 1]], at = (u, h) => P(a[0] + (b[0] - a[0]) * u, a[1] + (b[1] - a[1]) * u, a[2] + (b[2] - a[2]) * u + h), l = Math.hypot(b[0] - a[0], b[1] - a[1]), n = Math.max(1, Math.round(l / bay));
       steel.paint(color); for (let k = i ? 1 : 0; k <= n; k++) steel.rod(at(k / n, -0.12), at(k / n, 1.07), 0.032);

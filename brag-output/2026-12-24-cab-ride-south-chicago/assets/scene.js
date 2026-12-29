@@ -10,6 +10,7 @@ import { createSurfaces } from "./surfaces.js";
 import { createMotionBlur } from "./motion-blur.js";
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
 import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB } from "../model-library/crosstowner-train/crosstowner-train.js";
+import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.js";      // the battery train, as in the Rogers Park film
 import { buildStation63rd, station63rdPlaces, STATION_63RD_CENTRE } from "../model-library/station-63rd/station-63rd.js";
 import { buildWoodlawnCentral, woodlawnCentralSite } from "../model-library/woodlawn-central/woodlawn-central.js";
 import { buildQuantumParkSouthWorks } from "../model-library/quantum-park-south-works/quantum-park-south-works.js";
@@ -27,6 +28,9 @@ import { buildFacades } from "./facades.js";
 import { buildCars, PAINT } from "../model-library/chicago-cars/chicago-cars.js";
 import { buildStreet } from "./street.js";
 import { createStory } from "./story.js";
+import { createHud, crossings } from "./hud.js";
+import CAPTIONS from "./captions-joined.js";
+import OPENING from "./opening-path.js";
 import { PARK, TERMINAL, TREES } from "./grounds.js";
 import { buildPark, lotCars } from "./park.js";
 import { buildTerminal } from "./terminal.js";
@@ -117,8 +121,18 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const near = (x, z) => { let b = Infinity, k = 0; for (let i = 0; i < pts.length; i++) { const e = (pts[i][0] - x) ** 2 + (pts[i][2] - z) ** 2; if (e < b) { b = e; k = i; } } const t = dir(cum[k]); return { d: cum[k] + (x - pts[k][0]) * t[0] + (z - pts[k][2]) * t[2], side: -(x - pts[k][0]) * t[2] + (z - pts[k][2]) * t[0] }; };
     return { pts, len, p, dir, at, near };
   };
-  const SB = track(D.sb), NB = track(D.nb);
-  const gap = (d) => { const a = SB.at(d), n = NB.near(a[0], a[2]); return { d: n.d, side: -n.side }; };   // the northbound track beside it: side < 0, to its left
+  const SB = track(D.sb), NB0 = track(D.nb);
+  /* North of 93rd St, D.nb strings two tracks and the crossover between them into one line, which doubles back along SB (Steven saw the
+     tangled rails, 2026-12-27). Here they are apart: NB runs into SB from the east, and WEST leaves SB for the track past the station's west side. */
+  const joined2 = (P, u, Q, v) => {                              // from P to Q every 2 m, leaving along u and arriving along v
+    const l = Math.hypot(Q[0] - P[0], Q[2] - P[2]), n = Math.round(l / 2);
+    return Array.from({ length: n + 1 }, (_, i) => { const t = i / n, a = 2 * t ** 3 - 3 * t * t + 1, b = t ** 3 - 2 * t * t + t, c = 3 * t * t - 2 * t ** 3, e = t ** 3 - t * t; return [0, 1, 2].map((k) => a * P[k] + b * l * u[k] + c * Q[k] + e * l * v[k]); });
+  };
+  const along2 = (i) => { const a = NB0.pts[i - 1], b = NB0.pts[i + 1], l = Math.hypot(b[0] - a[0], b[2] - a[2]); return [(b[0] - a[0]) / l, 0, (b[2] - a[2]) / l]; }, level = (t) => [t[0], 0, t[2]];
+  const NBE = 3702, WSB = NB0.pts.length - 154;                  // the last point of D.nb's own track before the switch, and the first of the west one after it (by point: its d runs uneven past the hairpins)
+  const NB = track(NB0.pts.slice(0, NBE).concat(joined2(NB0.pts[NBE], along2(NBE), SB.p(8304), level(SB.dir(8304)))));
+  const WEST = track(joined2(SB.p(8124), level(SB.dir(8124)), NB0.pts[WSB], along2(WSB)).concat(NB0.pts.slice(WSB + 1)));
+  const gap = (d) => { const a = SB.at(d), n = NB0.near(a[0], a[2]); return { d: n.d, side: -n.side }; };   // the northbound track beside it: side < 0, to its left
   /* Trains keep to the left-hand track, as in the Rogers Park film (Steven, 2026-12-26). Going north that is the west one, SB. The trains the other way run on the east one, EAST: from 63rd to
      past 67th St the main line's inner east track (D.tracks has it 4 m east of SB), then NB, and at 93rd St the end of SB, which NB runs into
      and which leads to the platform's east side. "southbound" and "northbound" in the names SB and NB are the railroad's own. Every d in this
@@ -127,7 +141,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const pts = [], best = new Map(), near4 = (d, s, y) => { const k = Math.round(d / 6), e = Math.abs(s + 4); if (e < 0.9 && (!best.has(k) || e < best.get(k)[0])) best.set(k, [e, d, s, y]); };
     for (const o of D.tracks) { if (!o.e) continue; const q = []; for (let i = 0; i < o.p.length; i += 2) q.push([o.p[i], o.p[i + 1]]); for (let i = 0; i + 1 < q.length; i++) for (let u = 0; u < 1; u += 0.2) { const x = mix(q[i][0], q[i + 1][0], u), z = mix(q[i][1], q[i + 1][1], u); if (z < SB.p(0)[2] - 10 || z > SB.p(860)[2]) continue; const m = SB.near(x, z); if (m.d > -2 && m.d < 844) near4(m.d, m.side, o.h ? mix(o.h[i], o.h[i + 1], u) : SB.p(m.d)[1]); } }
     for (const [, d, s, y] of [...best.values()].sort((a, b) => a[1] - b[1])) { const p = SB.at(d, s); pts.push([p[0], y, p[2]]); }
-    for (let d = 4; d < 7372; d += 2) pts.push(NB.p(d)); for (let d = 8276; d < SB.len; d += 2) pts.push(SB.p(d)); pts.push(SB.p(SB.len));
+    for (let d = 4; d < NB.len; d += 2) pts.push(NB.p(d)); for (let d = 8306; d < SB.len; d += 2) pts.push(SB.p(d)); pts.push(SB.p(SB.len));
     const cum = [0]; for (let i = 1; i < pts.length; i++) cum.push(cum[i - 1] + Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][2] - pts[i - 1][2]));      // every 2 m, with the joins smoothed over
     const n = Math.round(cum.at(-1) / 2); let q = Array.from({ length: n + 1 }, (_, i) => { const v = cum.at(-1) * i / n; let a = 0, b = cum.length - 1; while (b - a > 1) { const m = (a + b) >> 1; cum[m] <= v ? a = m : b = m; } const f = (v - cum[a]) / (cum[b] - cum[a] || 1); return [0, 1, 2].map((k) => mix(pts[a][k], pts[b][k], f)); });
     for (let r = 0; r < 3; r++) q = q.map((p, i) => { const w = Math.min(5, i, q.length - 1 - i); if (!w) return p; const o = [0, 0, 0]; for (let j = i - w; j <= i + w; j++) for (let k = 0; k < 3; k++) o[k] += q[j][k] / (2 * w + 1); return o; });
@@ -143,7 +157,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   const WC = woodlawnCentralSite(D.origin).slice(0, -1).map((r) => pairs(r)), inWC = (x, z) => z < 9600 && WC.some((q) => { let c = false; for (let i = 0, j = q.length - 1; i < q.length; j = i++) { const [a, d] = q[i], [e, f] = q[j]; if ((d > z) !== (f > z) && x < (e - a) * (z - d) / (f - d) + a) c = !c; } return c; });
 
   /* ---- light and sky ---- */
-  const SUN = new THREE.Vector3(-0.62, 0.62, 0.55).normalize();   // mid-afternoon, from the southwest: on the storefronts north of 71st St
+  const SUN = (opts.joined ? new THREE.Vector3(0.42, 0.78, 0.46) : new THREE.Vector3(-0.62, 0.62, 0.55)).normalize();   // (joined: the Rogers Park film's morning sun)
+    // mid-afternoon, from the southwest: on the storefronts north of 71st St
   const sun = new THREE.DirectionalLight(0xfff1dc, 2.75); sun.castShadow = true; sun.shadow.mapSize.set(4096, 4096); sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.06;
   Object.assign(sun.shadow.camera, { left: -130, right: 130, top: 130, bottom: -130, near: 10, far: 900 }); scene.add(sun, sun.target);
   scene.add(new THREE.HemisphereLight(0xcfe0f6, 0x9a9383, 1.25));
@@ -176,7 +191,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   {
     const M = { park: S.grain(new THREE.MeshStandardMaterial({ color: 0x74905a, roughness: 1 }), "grass"), pitch: new THREE.MeshStandardMaterial({ color: 0x8b8a6c, roughness: 1 }), parking: S.grain(new THREE.MeshStandardMaterial({ color: 0x83827f, roughness: 1 }), "asphalt"),
       beach: S.grain(new THREE.MeshStandardMaterial({ color: 0xd9cba6, roughness: 1 }), "ground"), water: new THREE.MeshStandardMaterial({ color: 0x3d7089, roughness: 0.35 }) }, Y = { park: 0.006, beach: 0.007, pitch: 0.013, parking: 0.013, water: 0.026 };
-    for (const a of D.areas) if (!(a.k === "water" && a.rel || swArea(a) || inWC(a.p[0], a.p[1]) && a.k === "parking")) { const q = pairs(a.p); if (!q.some(([x, z]) => in63(x, z))) flat(q, Y[a.k], M[a.k]); }
+    for (const a of D.areas) if (!(a.k === "water" && a.rel || swArea(a) || inWC(a.p[0], a.p[1]) && a.k === "parking")) { const q = pairs(a.p); if (a.far || !q.some(([x, z]) => in63(x, z))) flat(q, Y[a.k], M[a.k]); }   // (far: from backdrop.js)
   }
 
   /* ---- streets ---- */
@@ -211,7 +226,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const BK = D.bank, TR0 = 884, TU0 = 1040, TU1 = 1204, inBank = (z) => BK && z > SB.p(236)[2] && z < BK.south[BK.south.length - 1].z;   // the trench from TR0, the tunnel from TU0 to TU1 (2025 aerial)
     /* the switches past 67th St, where a main track parts from each of ours: how far off it is at each metre of ours, so that they
        share long ties and one bed until there's room between them, and the mains' height eased from ours to their own */
-    const SW = new Map([[SB, []], [NB, []]]), SPLIT = 2.6, turn = (T, d) => (BK && SW.get(T)[Math.round(d)]) || 0;
+    const SW = new Map([[SB, []], [NB, []], [WEST, []]]), SPLIT = 2.6, turn = (T, d) => (BK && SW.get(T)[Math.round(d)]) || 0;
     if (BK) for (const o of D.tracks) {
       const q = pairs(o.p); if (!o.h) continue; const h0 = [...o.h];
       q.forEach(([x, z], i) => {                                  // no lower than the bank it lies on
@@ -223,7 +238,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       for (let i = 0; i + 1 < q.length; i++) for (let k = 0; k < 8; k++) { const x = mix(q[i][0], q[i + 1][0], k / 8), z = mix(q[i][1], q[i + 1][1], k / 8); for (const T of [SB, NB]) { const m = T.near(x, z), c = Math.round(m.d), s = m.side; if (m.d < 836 || m.d > 960 || Math.abs(s) > 6 || (T === SB ? s < 0.1 : s > -0.1)) continue; const w = SW.get(T); if (!w[c] || Math.abs(s) < Math.abs(w[c])) w[c] = s; } }
     }
     // a bridge's girders stand up beside its track, but not where another track is too close for a train to pass them (at the switches)
-    const LINES = [SB, NB].map((T) => T.pts.map((p) => [p[0], p[2]])).concat(D.tracks.map((o) => pairs(o.p)));
+    const LINES = [SB, NB, WEST].map((T) => T.pts.map((p) => [p[0], p[2]])).concat(D.tracks.map((o) => pairs(o.p)));
     const X65 = [374, 401], deck65 = (d, s) => d > X65[0] - 6 && d < X65[1] + 6 && s > -25.5 && s < 9.8;   // 65th St's bridge is one deck of ballast from side to side (2025 aerial)
     const in65 = (p) => { const m = SB.near(p[0], p[2]); return deck65(m.d, m.side); }, crowded = (p, self) => in65(p) || LINES.some((q, k) => { if (k === self) return false; for (let i = 0; i + 1 < q.length; i++) { const [ax, az] = q[i], ex = q[i + 1][0] - ax, ez = q[i + 1][1] - az, u = Math.min(1, Math.max(0, ((p[0] - ax) * ex + (p[2] - az) * ez) / (ex * ex + ez * ez || 1))); if (Math.hypot(p[0] - ax - ex * u, p[2] - az - ez * u) < 2.6) return true; } return false; });
     const girder = (P0, P1, y0, y1, up, self) => {                 // from P0 to P1 along the track, y0 and y1 the bed's height there
@@ -252,10 +267,14 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
         rail.paint(0xb9bcbf); rail.quad(T.at(d, s + 0.037), T.at(d + 2, s + 0.037), T.at(d + 2, s - 0.037), T.at(d, s - 0.037));
         rail.paint(0x6d4f3d); for (const k of [1, -1]) { const A = T.at(d, s + k * 0.045), B = T.at(d + 2, s + k * 0.045), c = T.at(d + 2, s + k * 0.045, -0.17), f = T.at(d, s + k * 0.045, -0.17); k > 0 ? rail.quad(f, c, B, A) : rail.quad(A, B, c, f); }
       }
-      for (let d = d0; d < d1; d += 0.61) { const a = T.at(d); if (!in63(a[0], a[2]) && !onX(SB.near(a[0], a[2]).d)) { if (T === SB && d > 200 && d < 560) { const t = T.dir(d), [s, l] = tie65(a, t, true); TIE.push([a[0] - t[2] * s, a[1] - 0.14, a[2] + t[0] * s, t, l / 2.55]); continue; } const w = turn(T, d), v = Math.abs(w) < SPLIT && w ? T.at(d, w / 2) : a; TIE.push([v[0], a[1] - 0.14, v[2], T.dir(d), v === a ? 1 : (2.55 + Math.abs(w)) / 2.55]); } }
+      for (let d = d0; d < d1; d += 0.61) { const a = T.at(d); if (!in63(a[0], a[2]) && !onX(SB.near(a[0], a[2]).d)) { if (T === SB && d > 200 && d < 560) { const t = T.dir(d), [s, l] = tie65(a, t, true); TIE.push([a[0] - t[2] * s, a[1] - 0.14, a[2] + t[0] * s, t, l / 2.55]); continue; } if (T !== SB && a[2] > SB.p(8000)[2] - 400) { const m = SB.near(a[0], a[2]); if (m.d > 8100 && m.d < 8320 && Math.abs(m.side) < SPLIT) continue; }   // SB's long ties carry it
+        const w = turn(T, d), v = Math.abs(w) < SPLIT && w ? T.at(d, w / 2) : a; TIE.push([v[0], a[1] - 0.14, v[2], T.dir(d), v === a ? 1 : (2.55 + Math.abs(w)) / 2.55]); } }
     };
     const room = (T) => { for (let d = 884; d < 960; d += 4) if (Math.min(...[0, 4, 8, 12].map((k) => Math.abs(turn(T, T.near(...SB.at(d + k).filter((_, i) => i !== 1)).d)) || 9)) >= 3.98) return d; return 940; }, TRR = BK ? room(SB) : 0, TRL = BK ? room(NB) : 0;   // each wall starts where its main track leaves room for it
-    lay(SB, 0, SB.len); lay(NB, 0, NB.len);
+    // the two switches north of 93rd St: long ties under both tracks until they are apart
+    const shared = (T) => (p) => { const m = SB.near(p[0], p[2]); return m.d > 8100 && m.d < 8320 && Math.abs(m.side) < SPLIT ? m : null; };
+    for (const T of [NB, WEST]) for (const p of T.pts) { const m = shared(T)(p); if (m) for (const c of [Math.floor(m.d), Math.floor(m.d) + 1]) SW.get(SB)[c] = m.side; }
+    lay(SB, 0, SB.len); lay(NB, 0, NB.len); lay(WEST, 0, WEST.len);
     if (BK) { bal.paint(0xa39c90); for (let d = X65[0] - 8; d < X65[1] + 8; d += 4) for (let s = -25.5; s < 9.8; s += 5.05) bal.quad(SB.at(d, s + 5.05, -0.185), SB.at(d + 4, s + 5.05, -0.185), SB.at(d + 4, s, -0.185), SB.at(d, s, -0.185)); }
     /* the railroad's bank from 63rd St south, from the 2022 LiDAR (tools/build-data.py), and our tracks' way down through it:
        a walled trench between the main tracks, a tunnel under the southbound ones, and a mouth on the bank's east side at street
@@ -283,7 +302,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       }
       for (let i = 0; i + 1 < BK.south.length; i++) {
         const [a, b] = [BK.south[i], BK.south[i + 1]], P = (r, k) => [r.x - r.t[1] * (-52 + 4 * k), H(r.h[k]), r.z + r.t[0] * (-52 + 4 * k)];
-        for (let k = 0; k + 1 < a.h.length; k++) { const q = [P(a, k), P(b, k), P(a, k + 1), P(b, k + 1)]; for (const v of q) { const s = SB.near(v[0], v[2]).side; if (s < 3.4) v[1] = -0.3; } cell(...q, Math.max(...a.h) / 10 - 1.3); }   // (it stops short of our own tracks)
+        for (let k = 0; k + 1 < a.h.length; k++) for (let j = 0; j < 4; j++) {   // (in strips a metre wide, each no higher than a slope up from our track's edge allows: the grass lay over the rails by the tunnel's mouth, 2026-12-27)
+          const Z = (r, u) => P(r, k).map((v, n) => mix(v, P(r, k + 1)[n], u)), q = [Z(a, j / 4), Z(b, j / 4), Z(a, (j + 1) / 4), Z(b, (j + 1) / 4)]; for (const v of q) { const s = SB.near(v[0], v[2]).side; v[1] = Math.min(v[1], Math.max(-0.3, (s - 2.9) * 0.85 - 0.3)); } cell(...q, Math.max(...a.h) / 10 - 1.3); }
       }
       // the trench's walls, bed and coping; the tunnel's walls and roof
       const WALL = 0xa8a294, IN = 0x8d887d, G = (d) => -gap(d).side, edge = (d) => row(Math.min(Math.max(Math.round((d - BK.d0) / 4), 0), BK.rows.length - 1));
@@ -361,14 +381,14 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   }
   /* the overhead: black poles between the tracks with two crossarms (Commons, 2014), a contact and a messenger wire per
      track, and feeders along the arms; portals over the main line's fill */
-  const poles = [];
+  const poles = [], M63 = opts.main63, overhead = [];                 // (overhead: our two tracks' wires, for the linter: [from, to, d0, d1, which track, contact 0 or messenger 1])
   {
     const b = batch(), w = batch(400), GREY = 0x34383a;
     let last = null;
     const REAL = new Set([1857, 1920, 2704, 4658, 4752, 5395, 5486, 6229, 6317, 7122, 7189]);   // poles at the island stops, read by eye from the 2025 aerial; the others are spaced evenly, clear of ramps, stairs and station houses
     const GANTRY = [[769, -16.6, 11.4], [847, -16.6, 11.4], [929, -20.4, 11.6], [997, -21.7, 10.7], [1092, -14, 13.4], [1180, 10.6, 38.5]];   // over all the electrified tracks, from the 2025 aerial and the LiDAR
     /* a post near s that stands clear of every track, as near to s as there's room (found by the linter's track check, 2026-12-25) */
-    const NEARBY = [SB, NB].map((T) => T.pts.map((p) => [p[0], p[2]])).concat(D.tracks.map((o) => pairs(o.p)));
+    const NEARBY = [SB, NB, WEST].map((T) => T.pts.map((p) => [p[0], p[2]])).concat(D.tracks.map((o) => pairs(o.p)));
     const clear = (d, s) => { const p = SB.at(d, 0), t = SB.dir(d), at = []; for (const q of NEARBY) for (let i = 0; i + 1 < q.length; i++) { const f = (v) => (v[0] - p[0]) * t[0] + (v[1] - p[2]) * t[2], a = f(q[i]), b = f(q[i + 1]); if (a * b > 0 || a === b) continue; const u = a / (a - b), v = -t[2] * (mix(q[i][0], q[i + 1][0], u) - p[0]) + t[0] * (mix(q[i][1], q[i + 1][1], u) - p[2]); if (Math.abs(v) < 60) at.push(v); }
       let best = s, room = 0; for (let k = 0; k <= 60; k++) for (const v of [s - k * 0.1, s + k * 0.1]) { const m = Math.min(...at.map((x) => Math.abs(x - v))); if (m >= 2.5) return v; if (m > room + 0.35) { room = m; best = v; } } return best; };
     if (D.bank) for (const [d, l0, r0] of GANTRY) { const l = clear(d, l0), r = clear(d, r0);
@@ -381,6 +401,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       if (onX(d, 2.5) || (D.bank && d > 688 && d < 769)) continue;    // no poles on 67th St's platforms
       if (D.bank && d > 740 && d < 1212) { const q = GANTRY.find((v) => v[0] === d) || (d > 1040 && d < 1204 && d % 14 === 0); if (q) { poles.push({ d, k: "roof" }); last = d; } continue; }
       const g = gap(d), a = SB.at(d); if (in63(a[0], a[2])) continue;
+      if (M63 && d < 740) { poles.push({ d, k: "far" }); last = d; continue; }      // (joined: the Rogers Park film's frames and wires stand there, below)
       const mid = g.side / 2, wide = -g.side;
       if (wide > 3.2 && wide < 14 && d > (D.bank ? 1212 : STREET0 - 100)) {
         const t = SB.dir(d), P = (s, y) => SB.at(d, mid + s, y);
@@ -401,14 +422,39 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const WH = (d) => 5.75 - (D.bank ? 1.35 * smooth((d - 985) / 50) * smooth((1262 - d) / 50) : 0), low = (d) => D.bank && d > 1036 && d < 1208;   // the contact wire's height, lower through the tunnel
     w.paint(0x2b2d2f);
     for (let i = 0; i + 1 < poles.length; i++) {
+      if (M63 && poles[i + 1].k === "far") continue;
       const p = poles[i], q = poles[i + 1], hung = p.k === "mid" && q.k === "mid", n = hung ? 10 : 4;
       for (let k = 0; k < n; k++) {
         const u = k / n, v = (k + 1) / n, d0 = mix(p.d, q.d, u), d1 = mix(p.d, q.d, v), top = (z) => (z.k === "mid" ? 3.5 : 1.25), sag = (x) => mix(top(p), top(q), x) - ((top(p) + top(q)) / 2 - 0.5) * 4 * x * (1 - x), g0 = gap(d0).side, g1 = gap(d1).side;
-        for (const [s0, s1] of [[0, 0], [g0, g1]]) { if (Math.abs(s0) > 30) continue; w.rod(SB.at(d0, s0, WH(d0)), SB.at(d1, s1, WH(d1)), 0.012); if (!low(d0) && !low(d1)) w.rod(SB.at(d0, s0, WH(d0) + sag(u)), SB.at(d1, s1, WH(d1) + sag(v)), 0.012); if (hung && k) w.rod(SB.at(d0, s0, WH(d0)), SB.at(d0, s0, WH(d0) + sag(u)), 0.006); }
+        for (const [s0, s1] of [[0, 0], [g0, g1]]) { if (Math.abs(s0) > 30) continue; [[WH(d0), WH(d1)], !low(d0) && !low(d1) && [WH(d0) + sag(u), WH(d1) + sag(v)]].forEach((h, m) => { if (!h) return; const A = SB.at(d0, s0, h[0]), B = SB.at(d1, s1, h[1]); w.rod(A, B, 0.012); overhead.push([A, B, d0, d1, s0 === 0 && s1 === 0 ? 0 : 1, m]); }); if (hung && k) w.rod(SB.at(d0, s0, WH(d0)), SB.at(d0, s0, WH(d0) + sag(u)), 0.006); }
         if (p.k === "mid" && q.k === "mid") for (const [s, y] of [[-1.25, 11.92], [-0.6, 11.92], [0.6, 11.92], [1.25, 11.92], [-0.9, 10.4], [0.9, 10.4]]) w.rod(SB.at(d0, g0 / 2 + s, y - 3.2 * u * (1 - u)), SB.at(d1, g1 / 2 + s, y - 3.2 * v * (1 - v)), 0.013);
       }
     }
     add(b.meshes(lit({ roughness: 0.8 })), true); add(w.meshes(lit()));
+    if (M63) {                                                    // joined: the main line's frames, wires and one wide bed, as the Rogers Park film has them (tools/make-main63.mjs), on this film's rails
+      const railY = (x, z) => SB.p(SB.near(x, z).d)[1], here = ([x, z], to) => { const m = SB.near(x, z); return m.d < to && Math.abs(m.side) < 60; }, steel = new THREE.MeshStandardMaterial({ color: 0x59605f, roughness: 0.8, metalness: 0.3 }), o = new THREE.Object3D();
+      const F = M63.frames.filter((f) => here(f[0], 740)), posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 8.2, 0.28), steel, F.length * 2), beams = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 0.3, 0.3), steel, F.length);
+      F.forEach(([l, r], i) => {
+        const y = railY((l[0] + r[0]) / 2, (l[1] + r[1]) / 2), a = -Math.atan2(r[1] - l[1], r[0] - l[0]); o.rotation.set(0, a, 0); o.scale.set(1, 1, 1);
+        [l, r].forEach((p, k) => { o.position.set(p[0], y + 4, p[1]); o.updateMatrix(); posts.setMatrixAt(i * 2 + k, o.matrix); });
+        o.scale.set(Math.hypot(r[0] - l[0], r[1] - l[1]) + 0.4, 1, 1); o.position.set((l[0] + r[0]) / 2, y + 7.9, (l[1] + r[1]) / 2); o.updateMatrix(); beams.setMatrixAt(i, o.matrix);
+      });
+      for (const m of [posts, beams]) { m.name = "main63"; m.frustumCulled = false; m.castShadow = true; scene.add(m); }
+      /* the wires, cut into short lengths (whole ones ran past 67th St and were dropped: "a gap in the overhead wires", Steven, 2026-12-28): over our two tracks as far as
+         this film's own, which start at the last frame before 67th St's platforms; over the main line's other tracks on past them, to where our tracks drop away */
+      const meet = poles.reduce((v, p) => (p.k === "far" ? Math.max(v, p.d) : v), 0), wire = [];
+      const toOurs = (c, d, way, s) => { const t = d + Math.sign(way) * 22; for (const m of [0, 1]) { const o = overhead.find((q) => q[4] === (s === 0 ? 0 : 1) && q[5] === m && t >= q[2] && t <= q[3]); if (o) { const f = (t - o[2]) / (o[3] - o[2]); wire.push(c[0], c[m ? 3 : 1], c[2], ...[0, 1, 2].map((v) => mix(o[0][v], o[1][v], f))); } } };
+      for (const [p, q] of M63.wires) { const n = Math.max(1, Math.ceil(Math.hypot(q[0] - p[0], q[1] - p[1]) / 8)); let a = null, b = null;
+        for (let k = 0; k <= n; k++) { const x = mix(p[0], q[0], k / n), z = mix(p[1], q[1], k / n), m = SB.near(x, z), g = gap(m.d).side, s = Math.abs(m.side) < 2 ? 0 : Math.abs(m.side - g) < 1 ? g : null, own = s !== null && m.d < 1050, y = Math.max(5.2, SB.p(m.d)[1]);
+          let c = null; if (Math.abs(m.side) < 60 && z < 10440 && (own ? m.d < meet + 9 : m.d < 1200)) { const f = own ? smooth((m.d - meet + 45) / 45) : 0, d = own ? Math.min(m.d, meet) : 0, e = own ? SB.at(d, s) : [x, y, z]; c = [mix(x, e[0], f), mix(y + 5.7, e[1] + 5.75, f), mix(z, e[2], f), mix(y + 6.9, e[1] + 7, f)]; }   // (ours: led onto this film's over the last 45 m)
+          if (a && c) for (const h of [1, 3]) wire.push(a[0], a[h], a[2], c[0], c[h], c[2]);
+          // a side track's wire, where it comes in over one of ours: on to that one, meeting it a little farther along (it stopped 2 m short of it: Steven, 2026-12-28)
+          if (own && m.d > meet + 9 && !c && a) toOurs(a, m.d, m.d - b.d, s); else if (b && b.own && b.d > meet + 9 && !a && c) toOurs(c, b.d, b.d - m.d, b.s);
+          a = c; b = { d: m.d, own, s }; } }
+      const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(wire, 3)); const over63 = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2c3030 })); over63.userData.wire = "main line wires"; scene.add(over63);
+      const bed = batch(400); bed.paint(0xa39c90); for (const q of M63.bed) if (q.every((p) => here(p, 366))) { const v = q.map((p) => [p[0], railY(...p) - 0.24, p[1]]); bed.quad(v[0], v[1], v[2], v[3]); }
+      const BM = lit({}, "ballast"); BM.side = THREE.DoubleSide; add(bed.meshes(BM));
+    }
   }
 
   /* ---- buildings: plain, but for the test stretch ---- */
@@ -434,6 +480,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
 
   const PC = [(-87.56 - D.origin[0]) * 111320 * Math.cos(D.origin[1] * Math.PI / 180), (D.origin[1] - 41.7695) * 111070], last93 = D.stops.at(-1);
   buildPark({ THREE, scene, S, lit, batch, add, flat, ribbon, hash, pairs, PARK, shore, centre: PC });
+  const ownTrees = [];
   /* ---- trees: OpenStreetMap's, and a row on each side of the residential streets (assumed) ---- */
   {
     const near = [], farT = [], real = (x, z) => Math.abs(SB.near(x, z).side) < 168 || Math.hypot(x - PC[0], z - PC[1]) < 636 || Math.hypot(x - last93.x, z - last93.z) < 326, put = (x, z, h, r) => { if (real(x, z)) return; if (built(x, z, 2) || in63(x, z)) return; const k = SB.near(x, z), s = Math.abs(k.side), g = k.side < 0 ? 12.5 : onX(k.d, 16) ? 14 : 8; if (s < g || s > 460) return; if (k.d > STREET0 && k.d < STREET1 && s < 24 && hash(x) < 0.4) return; (s < 80 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) }); };
@@ -449,6 +496,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     }
     // SACRED Apartments: the lot was cleared in 2025 (the LiDAR is of 2022), so its trees are the planting plan's, at young sizes
     for (const [x, z] of sacredApartmentsTrees(D.origin)) farT.push({ x, z, h: 5.5 + 1.5 * hash(x), r: 1.7 + 0.5 * hash(z), c: hash(x * 1.7 + z) });
+    ownTrees.push(...near, ...farT);                                // (tools/make-backdrop.mjs gives the Rogers Park film these, for the joined ride)
+    for (const [x, z, h, r, c] of opts.farTrees || []) farT.push({ x, z, h, r, c });
     farT.push(...buildLots({ THREE, lit, batch, add, flat, S, hash }));                             // weeds and trees on the open land round 93rd St
     for (const m of [...(near.length ? S.leafyTrees(near) : []), ...(farT.length ? S.leafyTrees(farT, true) : [])]) for (const q of sections(THREE, m)) { q.castShadow = true; scene.add(q); }
   }
@@ -469,7 +518,8 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   for (const [l, fill] of [[PARK.areas.filter((a) => a[0] === "parking").map((a) => a[1]), 0.5], [TERMINAL.filter((a) => a[0] === "parking" && a[3].length < 60).map((a) => a[3]), 0.42]]) for (const p of l) lotCars({ q: pairs(p), fill, hash, put: car });
   metraLotCars({ hash, put: car });
   starbucks71stCars(D.origin).forEach(([x, z, u, v], i) => { const m = Math.hypot(u, v); car(x, z, u / m, v / m, 0.137 + i * 0.619 % 1); });
-  scene.add(buildCars({ THREE, cars: cars.map(([x, z, heading, n]) => ({ x, z, y: 0.06, heading, kind: Math.floor(hash(n * 3.31 + 0.7) * 4), color: PAINT[Math.floor(hash(n * 7.7) * PAINT.length)], near: Math.abs(SB.near(x, z).side) < 24 })) }).group);
+  const carList = cars.map(([x, z, heading, n]) => ({ x, z, y: 0.06, heading, kind: Math.floor(hash(n * 3.31 + 0.7) * 4), color: PAINT[Math.floor(hash(n * 7.7) * PAINT.length)], near: Math.abs(SB.near(x, z).side) < 24 }));
+  scene.add(buildCars({ THREE, cars: carList }).group);
   buildStreet({ THREE, scene, D, SB, gap, lit, batch, add, pairs, hash, onX, line71, built, peopleKit, from: STREET0 + 10, to: STREET1 - 6, skip: [2834, 3742] });
 
   /* ---- crossing gates (Steven's 2014 photos): a white post with a crossbuck, two flashers and a striped arm ---- */
@@ -495,13 +545,14 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   };
 
   /* ---- stations: an island platform, a brick head house and a long gabled canopy, as Metra rebuilt them (Commons photos) ---- */
+  const CLEAR93 = 5;   // our train starts this much farther north at 93rd St, clear of the bumper (2026-12-28); it pulls out that much later (T0), so nothing after moves
   const PLAT = 1.22, stations = D.stops.map((s, i) => ({ ...s, i }));
   let riders;
   {
     const b = batch(), signs = [];
     stations.forEach((s) => {
       if (s.i === 0) { s.south = 139; s.stop = s.south - TRAIN_LENGTH; return; }
-      if (s.i === D.stops.length - 1) { s.p0 = SB.near(5995, 15092).d; s.p1 = SB.near(5998, 15253).d; s.south = s.p1 - 9; s.stop = s.south - TRAIN_LENGTH; s.side = [1.64, 7.6]; buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, hash, peopleKit, TERMINAL, PLAT }); return; }
+      if (s.i === D.stops.length - 1) { s.p0 = SB.near(5995, 15092).d; s.p1 = SB.near(5998, 15253).d; s.south = s.p1 - 9 - CLEAR93; s.stop = s.south - TRAIN_LENGTH; s.side = [1.64, 7.6]; buildTerminal({ THREE, scene, lit, batch, add, flat, S, pairs, hash, peopleKit, TERMINAL, PLAT }); return; }
       const own = D.platforms.filter((p) => Math.abs(p.s - s.d) < 170), f = own.map((p) => pairs(p.p).map(([x, z]) => SB.near(x, z))).sort((p, q) => Math.min(...p.map((v) => Math.abs(v.side))) - Math.min(...q.map((v) => Math.abs(v.side))))[0];
       const g0 = f ? Math.min(...f.map((v) => v.d)) : s.d - 118, g1 = f ? Math.max(...f.map((v) => v.d)) : s.d - 22; s.p0 = g0; s.p1 = g1; s.south = g1 - 3; s.stop = g0 + 3;   // (stop: where our nose, d, comes to rest; south: the platform's other end)
       const edge = (d) => { const o = gap(d).side; return o < -4.6 && o > -16 ? [o + 1.62, -1.62] : [-5.6, -1.62]; };
@@ -544,23 +595,23 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
 
   /* ---- trains ---- */
   const placeTrain = (cars2, T, front, dir) => cars2.children.forEach((c) => { const f = front - dir * c.userData.from, a = T.at(f), b = T.at(f - dir * c.userData.len); c.position.set((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, (a[2] + b[2]) / 2); c.lookAt(...a); });
-  const makeTrain = (sign) => { const t = buildCrossTowner({ THREE, sill: PLAT, sign }); t.traverse((o) => { if (o.isMesh) o.castShadow = true; }); t.userData.train = true; scene.add(t); return t; };
+  const makeTrain = (sign) => { const t = buildCrossTowner({ THREE, sill: PLAT, sign, consist: BEMU_CONSIST }); t.traverse((o) => { if (o.isMesh) o.castShadow = true; }); t.userData.train = true; scene.add(t); return t; };
   const train = makeTrain("Highland Park"), others = [makeTrain("93rd/South Chicago"), makeTrain("93rd/South Chicago")];
 
   /* ---- timing: film seconds. The train runs at SPEEDUP times real speed ---- */
-  const SPEEDUP = 4, VMAX = 17 * SPEEDUP, ACC = 0.85 * SPEEDUP * SPEEDUP, OPEN = 15, END = 11, run = [...stations].reverse();   // run: the stops in the order we make them
-  const phases = []; let T0 = OPEN;
+  const JOINED = !!opts.joined, SPEEDUP = JOINED ? 6 : 4, VMAX = 17 * SPEEDUP, ACC = 0.85 * SPEEDUP * SPEEDUP, OPEN = 15, END = JOINED ? 3.5 : 11, run = [...stations].reverse();   // run: the stops in the order we make them
+  const phases = []; let T0 = OPEN + CLEAR93 / VMAX;
   run.forEach((s, i) => {
     if (!i) return; const a = run[i - 1].stop, L = a - s.stop, vm = Math.min(VMAX, Math.sqrt(L * ACC)), ta = vm / ACC, tc = (L - vm * ta) / vm, dt = 2 * ta + tc;
-    phases.push({ t0: T0, t1: T0 + dt, a, L, vm, ta, tc, i }); s.arrive = T0 + dt; T0 += dt; s.leave = T0 + (i === run.length - 1 ? END : s.name === "South Shore" ? 8 : 3); T0 = s.leave;
+    phases.push({ t0: T0, t1: T0 + dt, a, L, vm, ta, tc, i }); s.arrive = T0 + dt; T0 += dt; s.leave = T0 + (i === run.length - 1 ? END : s.name === "South Shore" ? (JOINED ? 9.5 : 8) : 3); T0 = s.leave;
   });
   run[0].arrive = 0; run[0].leave = OPEN;
-  const rideEnd = Math.round(T0 * FPS) / FPS, credits = createCredits({ ctx, width, height, smooth, logos: opts.logos, from: rideEnd }), duration = Math.round(credits.duration * FPS) / FPS;   // the ride, then the final graphic
+  const rideEnd = Math.round(T0 * FPS) / FPS, credits = createCredits({ ctx, width, height, smooth, logos: opts.logos, from: rideEnd }), duration = JOINED ? rideEnd : Math.round(credits.duration * FPS) / FPS;   // the ride, then the final graphic
   const where = (t) => {
     for (const p of phases) { if (t < p.t0) return { d: p.a, stop: p.i - 1 }; if (t < p.t1) { const x = t - p.t0, { vm, ta, tc, L } = p; const s = x < ta ? 0.5 * ACC * x * x : x < ta + tc ? 0.5 * vm * ta + vm * (x - ta) : L - 0.5 * ACC * (p.t1 - t) ** 2, v = x < ta ? ACC * x : x < ta + tc ? vm : ACC * (p.t1 - t); return { d: p.a - s, v, next: p.i }; } }
     return { d: run.at(-1).stop, stop: run.length - 1 };
   };
-  const ss = stations.find((s) => s.name === "South Shore");
+  const at = (n) => stations.find((s) => s.name === n), ss = at("South Shore");
   /* the other way: the two trains the proposed timetable has the 7:52 X1 meet (crosstowner-xroutes-gtfs): the X2 that left 63rd at 7:44, by
      83rd St (here just after the stop, so both are moving), and an X1 from Highland Park, on 71st St nearing Bryn Mawr */
   const tAt = (d) => { let a = 0, b = T0; for (let k = 0; k < 40; k++) { const m = (a + b) / 2; where(m).d > d ? a = m : b = m; } return b; };   // when our nose passes a place
@@ -586,9 +637,9 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
      Cultural Center, looks at it for a moment, then flies back from it to South Shore station as the train pulls in. One move, no cut:
      a Hermite curve from the train's own place and speed to the first point of the way back. */
   const ccShot = () => {
-    const d0 = 4430, t0 = tAt(d0), tC = ss.arrive - 5.2, t1 = ss.arrive + 3.3, T = tC - t0, dir = SB.dir(d0).map((v) => -v), A = SB.at(d0 - 3.2, 0, 3.7), CC = SB.at(3650, -300, 9), eye = (d, s, y) => SB.at(d, s, y);
+    const t0 = JOINED ? at("Windsor Park").leave + 1.6 : tAt(4430), d0 = JOINED ? where(t0).d : 4430, v0 = JOINED ? where(t0).v : VMAX, tC = ss.arrive - (JOINED ? 2.8 : 5.2), t1 = ss.arrive + (JOINED ? 5.7 : 3.3), T = tC - t0, dir = SB.dir(d0).map((v) => -v), A = SB.at(d0 - 3.2, 0, 3.7), CC = SB.at(3650, -300, 9), eye = (d, s, y) => SB.at(d, s, y);
     const back = (r) => { const v = (r - 0.2) / 0.74, e = smooth(v), k = smooth(v * 1.12), h = Math.min(r / 0.4, 1), hh = h * (2 - h); return [eye(mix(3706 - 8 * hh, 3832, e), mix(-128 - 14 * hh, 34, e), mix(34, 46, e)), SB.at(mix(3650, 3764, k), mix(-300, -22, k), mix(9, 0, k))]; };
-    const B = back(0)[0], B2 = back(0.01)[0], V0 = [0, 1, 2].map((i) => (i === 1 ? 2 : dir[i] * VMAX * 1.04) * T), V1 = [0, 1, 2].map((i) => (B2[i] - B[i]) / (0.01 * (t1 - tC)) * T);
+    const B = back(0)[0], B2 = back(0.01)[0], V0 = [0, 1, 2].map((i) => (i === 1 ? 2 : dir[i] * v0 * 1.04) * T), V1 = [0, 1, 2].map((i) => (B2[i] - B[i]) / (0.01 * (t1 - tC)) * T);
     const fly = (s) => { const s2 = s * s, s3 = s2 * s, h = [2 * s3 - 3 * s2 + 1, s3 - 2 * s2 + s, -2 * s3 + 3 * s2, s3 - s2], p = [0, 1, 2].map((i) => h[0] * A[i] + h[1] * V0[i] + h[2] * B[i] + h[3] * V1[i]); p[1] += 30 * Math.sin(Math.PI * s) ** 2; return p; };
     return { t0, t1, smear: tC, cam: (u, w, t) => {
       if (t >= tC) return back((t - tC) / (t1 - tC));
@@ -609,17 +660,32 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     ccShot(),
     { t0: last.arrive - 1.6, t1: 1e9, cam: (u, w, t) => { const e = smooth((t - last.arrive + 1.6) / (END + 1)); return [SB.at(mix(178, 36, e), mix(-16, -106, Math.min(e * 1.25, 1)), mix(12, 42, e)), SB.at(mix(70, 72, e), mix(0, 32, e), mix(6, 8, e))]; } },   // 63rd St: up from the train to Woodlawn Central's two towers and the church
   ];
+  /* joined: near 63rd St the camera leaves the cab and rises, turning, to where the Rogers Park film's opening shot begins, and then moves as that shot does (Steven,
+     2026-12-27). OPENING: that shot's eye and the point it looks at, every 0.1 s from its start (its info.opening; tools/joined-sounds.sh copies them) */
+  const riseShot = () => {
+    const t0 = last.arrive - 5.0, tE = rideEnd - 1.2, T = tE - t0, w0 = where(t0), dir = SB.dir(w0.d).map((v) => -v), A = SB.at(w0.d - 3.2, 0, 3.7);
+    const pose = (t) => { const s = Math.min(Math.max(t * 10, 0), OPENING.length - 1.001), i = Math.floor(s); return OPENING[i].map((v, k) => mix(v, OPENING[i + 1][k], s - i)); };
+    const B = pose(0), B1 = pose(0.1), V0 = [dir[0] * w0.v * T, 26 * T, dir[2] * w0.v * T], V1 = [0, 1, 2].map((i) => (B1[i] - B[i]) * 10 * T), unit = (a, b) => { const v = [0, 1, 2].map((i) => b[i] - a[i]), l = Math.hypot(...v); return v.map((x) => x / l); };
+    return { t0, t1: 1e9, smear: tE, cam: (u, w, t) => {
+      if (t >= tE) { const p = pose(t - tE); return [p.slice(0, 3), p.slice(3), 40]; }
+      const s = (t - t0) / T, s2 = s * s, s3 = s2 * s, h = [2 * s3 - 3 * s2 + 1, s3 - 2 * s2 + s, -2 * s3 + 3 * s2, s3 - s2], p = [0, 1, 2].map((i) => h[0] * A[i] + h[1] * V0[i] + h[2] * B[i] + h[3] * V1[i]);
+      const k = smooth((s - 0.05) / 0.95), a = unit(p, [p[0] + dir[0] * 260, p[1] - 4 - 110 * smooth(s / 0.6), p[2] + dir[2] * 260]), b = unit(p, B.slice(3));
+      return [p, [0, 1, 2].map((i) => p[i] + 100 * mix(a[i], b[i], k)), mix(62, 40, smooth(s / 0.8))];
+    } };
+  };
+  let RISE = null; const NOSE63 = last.stop - (SB.near((-87.590475 - D.origin[0]) * 111320 * Math.cos(D.origin[1] * Math.PI / 180), (D.origin[1] - 41.780241) * 111070).d + 6.6);   // (that train's nose: 6.6 m south of the GTFS stop)
+  if (JOINED) { shots.pop(); if (OPENING.length) shots.push(RISE = riseShot()); }                                         // (joined, brag-output/2026-12-26-cab-ride-joined: it ends standing at 63rd, and the Rogers Park film's opening shot follows)
   const X_FADE = 0.7;
   const trains = [train, ...others], blur = opts.blur === 0 ? null : createMotionBlur({ THREE, renderer, scene, camera, movers: trains });
   const tmp = document.createElement("canvas"); tmp.width = width; tmp.height = height; const tctx = tmp.getContext("2d");
   const ship = buildGreatRepublic({ THREE }); ship.rotation.y = -Math.atan2(0.96, -0.279); scene.add(ship);   // coming in from the lake to load coal, past the bridge at 92nd St; the river lies 1.6 m down
   const setCamera = (cam, eye, look) => { cam.position.copy(eye); cam.up.set(0, 1, 0); cam.lookAt(look); cam.updateMatrixWorld(true); };
   const draw = (t, shot, override) => {
-    const w = where(t); placeTrain(train, SB, w.d, -1);
+    const w = where(t); placeTrain(train, SB, w.d - (RISE && shot === RISE ? NOSE63 * smooth((t - RISE.t0) / (RISE.smear - RISE.t0)) : 0), -1);   // (joined: seen from the air it draws up where the Rogers Park film's train stands)
     others.forEach((o, i) => { const od = otherAt(t, i); o.visible = od > 80 && od < SB.len && Math.abs(t - MEET[i][1]) < 22; if (o.visible) placeTrain(o, EAST, on(od), 1); });
     setGates(w.d, t); southWorks.at(t); ship.visible = t < 30; { const s = (t - 4) * 2.5; ship.position.set(6446.5 - 0.279 * s, -1.6, 15332 + 0.96 * s); }
     let cam; if (override) { cam = aerial; setCamera(aerial, V3(override[0]), V3(override[1])); aerial.fov = override[2] ?? 46; aerial.updateProjectionMatrix(); }
-    else if (shot) { cam = aerial; aerial.fov = 46; aerial.updateProjectionMatrix(); const u = (t - shot.t0) / (shot.t1 - shot.t0), [a, b] = shot.cam(Math.min(Math.max(u, 0), 1), w, t); aerial.near = Math.min(Math.max((a[1] - 10) * 0.06, 0.5), 12); aerial.updateProjectionMatrix(); setCamera(aerial, V3(a), V3(b)); }   // (higher up, a farther near plane: lines and paths lie centimeters over the ground, and flickered through each other from far off)
+    else if (shot) { cam = aerial; aerial.fov = 46; aerial.updateProjectionMatrix(); const u = (t - shot.t0) / (shot.t1 - shot.t0), [a, b, fov = 46] = shot.cam(Math.min(Math.max(u, 0), 1), w, t); aerial.fov = fov; aerial.near = Math.min(Math.max((a[1] - 10) * 0.06, 0.5), 12); aerial.updateProjectionMatrix(); setCamera(aerial, V3(a), V3(b)); }   // (higher up, a farther near plane: lines and paths lie centimeters over the ground, and flickered through each other from far off)
     else { cam = camera; const e = SB.at(w.d + 1.2, 0, 2.75), k = SB.at(w.d - 22, 0, 2.35); setCamera(camera, V3(e), V3(k)); }
     train.visible = cam !== camera; cab.visible = cam === camera;
     sky.position.set(cam.position.x, -20, cam.position.z); riders.move(t, cam.position, boarded);
@@ -634,15 +700,17 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       const n = 8, fast = shot.smear > t; for (let i = 0; i < n; i++) { aerial.setViewOffset(width, height, ((i + 0.5) / n - 0.5) * 1.5, ((i * 3 % n + 0.5) / n - 0.5) * 1.5, width, height); draw(fast ? t + (i / n - 0.5) * SHUTTER / FPS : t, shot); c.globalAlpha = 1 / (i + 1); c.drawImage(gl, 0, 0); } aerial.clearViewOffset(); c.globalAlpha = 1; }
     else { draw(t, shot); c.globalAlpha = 1; c.drawImage(gl, 0, 0); } };
   let boarded = null, cabPanel = -1, sunSet = false;                              // (sunSet: this picture's shadows have their place)
-  const story = createStory({ ctx, width, smooth, S: run });
+  const story = createStory({ ctx, width, smooth, S: run, joined: JOINED });
   /* the film's speed and the timetable's clock, at the upper right: the X1 that leaves 93rd at 7:52 AM (crosstowner-xroutes-gtfs, X1_NB_2_0700);
      4 times real speed on the move, half a minute at each stop */
-  const clockAt = (t) => { let c = 7 * 3600 + 52 * 60, at = OPEN; if (t < OPEN) return c - (OPEN - t) * SPEEDUP; for (const s of run.slice(1)) { if (t <= s.arrive) return c + (t - at) * SPEEDUP; c += (s.arrive - at) * SPEEDUP; if (s === run.at(-1)) return c + (t - s.arrive) * SPEEDUP; if (t < s.leave) return c + 30 * (t - s.arrive) / (s.leave - s.arrive); c += 30; at = s.leave; } return c; };
-  const badge = (t) => { const a = smooth((t - 0.8) / 0.6) * (1 - smooth((t - rideEnd + 1.2) / 0.8)); if (a <= 0.01) return; const K = width / 1280 * 0.95, h = 34 * K, c = clockAt(t), hh = Math.floor(c / 3600), p2 = (v) => String(Math.floor(v) % 60).padStart(2, "0"), clock = ((hh + 11) % 12 + 1) + ":" + p2(c / 60) + ":" + p2(c) + " AM", label = SPEEDUP + "× speed";
+  const clockAt = (t) => { let c = 7 * 3600 + 52 * 60, at = OPEN; if (t < OPEN) return c - (OPEN - t) * SPEEDUP; for (const s of run.slice(1)) { if (t <= s.arrive) return c + (t - at) * SPEEDUP; c += (s.arrive - at) * SPEEDUP; if (s === run.at(-1)) { const a = c + (t - s.arrive) * SPEEDUP; return JOINED ? mix(a, 29399.75 + (t - rideEnd + 1.2) * 6, smooth((t - s.arrive - 0.3) / (END - 1.5))) : a; } if (t < s.leave) return c + 30 * (t - s.arrive) / (s.leave - s.arrive); c += 30; at = s.leave; } return c; };
+  const badge = (t) => { const a = smooth((t - 0.8) / 0.6) * (JOINED ? 1 : 1 - smooth((t - rideEnd + 1.2) / 0.8)); if (a <= 0.01) return; const K = width / 1280 * 0.95, h = 34 * K, c = clockAt(t), hh = Math.floor(c / 3600), p2 = (v) => String(Math.floor(v) % 60).padStart(2, "0"), clock = ((hh + 11) % 12 + 1) + ":" + p2(c / 60) + ":" + p2(c) + " AM", label = SPEEDUP + "× speed";
     ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = "middle"; ctx.textAlign = "left"; ctx.font = "700 " + 16 * K + "px " + F; const wa = ctx.measureText(label).width; ctx.font = "500 " + 15 * K + "px " + F; const w = 64 * K + wa + ctx.measureText("0:00:00 AM").width, x = width - w - 32 * width / 1280, y = 32 * width / 1280;
     ctx.fillStyle = "rgba(8,14,18,0.78)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill(); ctx.fillStyle = "#35d07f"; for (const dx of [0, 9 * K]) { ctx.beginPath(); ctx.moveTo(x + 13 * K + dx, y + 10 * K); ctx.lineTo(x + 22 * K + dx, y + h / 2); ctx.lineTo(x + 13 * K + dx, y + h - 10 * K); ctx.fill(); }
     ctx.fillStyle = "#fff"; ctx.font = "700 " + 16 * K + "px " + F; ctx.fillText(label, x + 38 * K, y + h / 2 + K); ctx.fillStyle = "rgba(255,255,255,0.8)"; ctx.font = "500 " + 15 * K + "px " + F; ctx.fillText(clock, x + 52 * K + wa, y + h / 2 + K); ctx.restore(); };
-  const overlay = (t) => { story.draw(t); badge(t);                                        // the stop's name, at the upper left
+  let STREETS_X = [];
+  const hud = JOINED ? createHud({ ctx, width, captions: CAPTIONS, hide: (t) => shots.some((q) => t >= q.t0 - 0.2 && t < q.t1), streets: STREETS_X = crossings({ roads: D.roads, T: SB, len: run[0].stop, stops: stations.map((s) => [s.p0 ?? s.stop - 10, s.p1 ?? s.south]), at: tAt }) }) : null;
+  const overlay = (t) => { story.draw(t); badge(t); hud?.(t);                                        // the stop's name, at the upper left
     const k = height / 1080, w = where(t), s = run[w.stop ?? w.next], a = w.stop !== undefined ? Math.min(smooth((t - s.arrive + 0.2) / 0.4), smooth((s.leave + 0.9 - t) / 0.6)) : Math.max(smooth((t - s.arrive + 1.6) / 0.5), run[w.next - 1] ? 1 - smooth((t - run[w.next - 1].leave) / 0.8) : 0);
     const show = w.stop !== undefined ? s : t > s.arrive - 1.8 ? s : run[w.next - 1]; if (a <= 0.01) return;
     ctx.save(); ctx.globalAlpha = a; ctx.font = "700 " + 46 * k + "px " + F; const tw = ctx.measureText(show.name).width; ctx.font = "500 " + 27 * k + "px " + F; const bw = Math.max(tw, ctx.measureText(show.exit).width) + 150 * k;
@@ -652,7 +720,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   };
   const render = (t) => {
     t = Math.min(Math.max(t, 0), duration); if (t >= rideEnd + FADE) { ctx.globalAlpha = 1; credits.draw(t); return; } const s = shots.find((q) => t >= q.t0 && t < q.t1), into = s && s.t0 > 0 ? (t - s.t0) / X_FADE : 1, outOf = s && s.t1 < 1e8 ? (s.t1 - t) / X_FADE : 1, k = s ? smooth(Math.min(into, outOf, 1)) : 0;
-    const b = s && !((s === shots[0] || s === shots.at(-1)) && k >= 1) ? null : riders.boarding(t);                       // at a stop: from the platform with those waiting to the platform once they've boarded
+    const b = s && !((s === shots[0] || s.t1 > 1e8) && k >= 1) ? null : riders.boarding(t);                       // at a stop: from the platform with those waiting to the platform once they've boarded
     if (b !== null) { boarded = false; picture(ctx, t, s || null); boarded = true; picture(tctx, t, s || null); boarded = null; ctx.globalAlpha = smooth(b); ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1; }
     else if (!s) picture(ctx, t, null); else if (k >= 1) picture(ctx, t, s); else { picture(ctx, t, null); picture(tctx, t, s); ctx.globalAlpha = k; ctx.drawImage(tmp, 0, 0); ctx.globalAlpha = 1; }
     overlay(t); credits.draw(t);
@@ -660,5 +728,5 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   const view = (x, y, z, lx, ly, lz, fov = 46, t = 60) => { draw(t, null, [[x, y, z], [lx, ly, lz], fov]); ctx.drawImage(gl, 0, 0); };
   // a view from a point along the line: d metres, side to the right, up, looking at another, with the train at t seconds
   const beside = (d, side, up, d2, side2, up2, fov = 46, t = 0) => { draw(t, null, [SB.at(d, side, up), SB.at(d2, side2, up2), fov]); ctx.drawImage(gl, 0, 0); };
-  return { render, duration, view: beside, spot: view, info: { duration, ride: rideEnd, stations: run.map((s) => [s.name, +s.stop.toFixed(0), +s.arrive.toFixed(1), +s.leave.toFixed(1)]), counts: () => ({ ...renderer.info.render, geometries: renderer.info.memory.geometries }) }, debug: { renderer, scene, origin: D.origin, SB, NB, EAST, on, stations, PLAT, canvas: out } };
+  return { render, duration, view: beside, spot: view, info: { get cars() { return carList.map((q) => [+q.x.toFixed(2), +q.z.toFixed(2), +q.heading.toFixed(3), q.kind, q.color]); }, get trees() { return ownTrees.map((q) => [q.x, q.z, q.h, q.r, q.c].map((v) => +v.toFixed(2))); }, streets: STREETS_X.map((x) => [x.n, +x.from.toFixed(1), +x.to.toFixed(1)]), duration, ride: rideEnd, cards: story.cards.map((c) => [+c.from.toFixed(1), +c.to.toFixed(1), c.kicker]), shots: shots.map((q) => [q.t0, q.t1]), clock: [clockAt(0), clockAt(rideEnd)], stations: run.map((s) => [s.name, +s.stop.toFixed(0), +s.arrive.toFixed(1), +s.leave.toFixed(1)]), counts: () => ({ ...renderer.info.render, geometries: renderer.info.memory.geometries }) }, debug: { overhead, renderer, scene, origin: D.origin, SB, NB, EAST, on, stations, PLAT, canvas: out } };
 }

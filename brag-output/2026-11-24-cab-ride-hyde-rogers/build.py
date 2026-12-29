@@ -89,6 +89,8 @@ for i, (name, transfer, doors) in enumerate(STOPS, 1):
     ANNOUNCEMENTS[f"next{i}"] = " ".join(x for x in [f"Next stop, {name}.", transfer, f"Doors open on the {doors}."] if x)
     ANNOUNCEMENTS[f"this{i}"] = f"This is {name}."
 ANNOUNCEMENTS.update({
+    # The joined ride (brag-output/2026-12-26-cab-ride-joined) runs at 6x, where the run to Union Station is too short for next11.
+    "next11-joined": "Next stop, Union Station. Transfer to Blue Line, X5, and X6 trains, Metra, and Amtrak. Doors open on the left.",
     "closing": "Doors closing.",
     # Played once each, between stations, wherever there is room (tools/place-audio.mjs).
     "notice1": "This is a walkthrough train. Please make use of all available space.",

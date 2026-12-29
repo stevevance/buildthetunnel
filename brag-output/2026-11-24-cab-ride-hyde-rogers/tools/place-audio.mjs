@@ -26,7 +26,8 @@ const ctx = new Proxy({}, { get: (t, k) => (k === "measureText" ? () => ({ width
 const canvas = () => ({ width: 0, height: 0, getContext: () => ctx, style: {}, addEventListener: fn });
 globalThis.document = { createElement: canvas, createElementNS: canvas };
 class NoRenderer { shadowMap = {}; setPixelRatio() {} setSize() {} render() {} }
-const { info } = createCabRide({ ...THREE, WebGLRenderer: NoRenderer }, city, canvas(), 1280, 720, null);
+const { info } = createCabRide({ ...THREE, WebGLRenderer: NoRenderer }, city, canvas(), 1280, 720, null, null, null, null, null, { joined: process.argv.includes("--joined") });
+const JOINED = process.argv.includes("--joined");                 // the joined ride's sounds: written to assets/audio-joined.json and assets/captions-joined.js, for brag-output/2026-12-26-cab-ride-joined/tools/join.mjs; index.html is left alone
 
 // `--ride` just prints the ride's timing (for build.py, which makes the sound of the train from it)
 if (process.argv.includes("--ride")) {
@@ -35,7 +36,7 @@ if (process.argv.includes("--ride")) {
 }
 
 const dur = (f) => +execFileSync("ffprobe", ["-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", path.join(ROOT, "assets/audio", f)]).toString();
-const clips = [];
+const clips = [], joined = [];
 // open captions: what each announcement says (assets/audio/announcements.json, written by build.py), a
 // sentence at a time, each sentence given its share of the clip by its length
 const said = JSON.parse(fs.readFileSync(path.join(ROOT, "assets/audio/announcements.json"), "utf8"));
@@ -49,6 +50,8 @@ const caption = (file, start) => {
 };
 const voice = [];                                                 // [start, end] of every spoken clip, for ducking the music
 const add = (id, file, start, track, volume) => {
+  if (JOINED && file === "next11.m4a" && fs.existsSync(path.join(ROOT, "assets/audio/next11-joined.m4a"))) file = "next11-joined.m4a";   // (at 6x the run to Union Station is too short for the long one)
+  joined.push([file.replace(".m4a", ""), +start.toFixed(3), volume, track === 1]);
   if (track === 1) voice.push([start, start + dur(file)]);
   clips.push(`      <audio id="${id}" class="clip" src="assets/audio/${file}" data-start="${start.toFixed(2)}" data-duration="${dur(file).toFixed(2)}" data-track-index="${track}" data-volume="${volume}"></audio>`);
   caption(file, start);
@@ -68,7 +71,7 @@ info.arrivals.slice(1).forEach(({ t, name, dwell, final }, k) => {
   // "Next stop…" ends just before the train stops, after the doors have closed at the stop before. Where the run is too
   // short for the chime before it as well, it goes without.
   // (free: once the stop before's doors-closing chime has finished: at a short stop it runs to just after the doors close)
-  const i = k + 1, prev = info.arrivals[k], free = prev.t + prev.dwell + (prev.dwell >= 6 ? -0.3 : 0.15), len = dur(`next${i}.m4a`);
+  const i = k + 1, prev = info.arrivals[k], free = prev.t + prev.dwell + (prev.dwell >= 6 ? -0.3 : 0.15), len = dur(JOINED && i === 11 ? "next11-joined.m4a" : `next${i}.m4a`);
   let chimed = true, gap = Math.max(0.2, Math.min(1.2, t - free - 1.7 - len)), next = t - gap - len;
   if (next - 1.7 < free - 0.05) { chimed = false; next = Math.max(free, t - 0.2 - len); }
   if (next < free - 0.05) console.warn(`  note: the announcement before ${name} overlaps the doors closing by ${(free - next).toFixed(1)} s`);
@@ -76,6 +79,7 @@ info.arrivals.slice(1).forEach(({ t, name, dwell, final }, k) => {
   if (chimed) add(`prechime${i}`, "prechime.m4a", next - 1.7, 2, 0.8);
   add(`next${i}`, `next${i}.m4a`, next, 1, 1);
   add(`chime${i}`, "chime.m4a", t + 0.1, 2, 0.7);                 // doors open
+  if (final && JOINED) return;                                     // (joined, the train goes on from here)
   if (final) add(`this${i}`, `this${i}.m4a`, t + 0.9, 1, 1);     // the film's last stop (Howard/Clark): "This is…", and the doors stay open
   else if (dwell >= 6) {                                          // a stop shown in full: "This is…", then "Doors closing"
     add(`this${i}`, `this${i}.m4a`, t + 0.9, 1, 1);
@@ -100,7 +104,7 @@ info.arrivals.slice(1).forEach(({ t, name, dwell, final }, k) => {
 // Played twice over with a crossfade to cover the film, low under the train, dipping under every announcement, fading
 // in at the start and out into the credits. Copy it from ~/Music/CCmixter to assets/music/ (the repo ignores audio).
 const MUSIC = path.join(ROOT, "assets/music/laerlooper_-_This_Time_With_Soul_.mp3");
-if (fs.existsSync(MUSIC)) {
+if (JOINED) {} else if (fs.existsSync(MUSIC)) {
   const RATE = 48000, BED = 0.30, DUCK = 0.11, RAMP = 0.35, FADE_IN = 2.5, OUT_FROM = info.duration - 11, OUT_TO = info.duration - 1;
   const pcm = execFileSync("ffmpeg", ["-v", "error", "-i", MUSIC, "-i", MUSIC, "-filter_complex", "[0][1]acrossfade=d=4:c1=tri:c2=tri",
     "-t", String(info.duration), "-ar", String(RATE), "-ac", "2", "-f", "f32le", "-"], { maxBuffer: 1 << 30 });
@@ -124,7 +128,9 @@ captions.forEach((c, i) => {
   const next = captions[i + 1] ? captions[i + 1].start - 0.05 : Infinity;
   c.end = +Math.min(next, Math.max(c.end + 0.7, c.start + 2.0)).toFixed(2);
 });
-fs.writeFileSync(path.join(ROOT, "assets/captions.js"), "// Written by tools/place-audio.mjs: the announcements' open captions, in film seconds.\nexport default " + JSON.stringify(captions.sort((a, b) => a.start - b.start), null, 1) + ";\n");
+if (JOINED) fs.writeFileSync(path.join(ROOT, "assets/audio-joined.json"), JSON.stringify({ clips: joined, info: { duration: info.duration, clock: info.clock, cards: info.cards, opening: info.opening, arrivals: info.arrivals } }));
+fs.writeFileSync(path.join(ROOT, JOINED ? "assets/captions-joined.js" : "assets/captions.js"), "// Written by tools/place-audio.mjs: the announcements' open captions, in film seconds.\nexport default " + JSON.stringify(captions.sort((a, b) => a.start - b.start), null, 1) + ";\n");
+if (JOINED) process.exit(0);
 const file = path.join(ROOT, "index.html");
 const html = fs.readFileSync(file, "utf8");
 const a0 = html.indexOf("<!-- audio:start"), b0 = html.indexOf("<!-- audio:end -->");

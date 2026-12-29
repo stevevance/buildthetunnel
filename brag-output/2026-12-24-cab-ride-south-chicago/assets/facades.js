@@ -10,7 +10,7 @@ export function buildFacades({ THREE, scene, list, pairs, lit, Batch, hash, mix 
   const cell = (x, z) => { const k = Math.floor(x / 400) + "," + Math.floor(z / 400); if (!cells.has(k)) cells.set(k, { p: [], n: [], c: [], a: [], b: [] }); return cells.get(k); };
   const up = (A, B, C) => ((B[0] - A[0]) * (C[2] - A[2]) - (B[2] - A[2]) * (C[0] - A[0])) < 0 ? roof.tri(A, B, C) : roof.tri(A, C, B);
   for (const b of list) {
-    const q = pairs(b.p), n = q.length, sp = recorded(b), h0 = hash(b.id % 997), area = q.reduce((a, p, i) => { const r = q[(i + 1) % n]; return a + p[0] * r[1] - r[0] * p[1]; }, 0), sg = area > 0 ? 1 : -1, deck = b.y > 3 ? b.y : 0, O = cell(q[0][0], q[0][1]);
+    const q = pairs(b.p), n = q.length, sp = Object.assign(recorded(b), b.wall && { w: b.wall[0], f: b.wall[1], frame: 0, gable: 0, shed: 0 }), h0 = hash(b.id % 997), area = q.reduce((a, p, i) => { const r = q[(i + 1) % n]; return a + p[0] * r[1] - r[0] * p[1]; }, 0), sg = area > 0 ? 1 : -1, deck = b.y > 3 ? b.y : 0, O = cell(q[0][0], q[0][1]);
     let H = b.h, G = null;
     if (sp.gable) {                                               // a pitched roof along the longer way of the outline
       const e = q.map((p, i) => { const r = q[(i + 1) % n]; return [r[0] - p[0], r[1] - p[1]]; }).sort((a, c) => Math.hypot(...c) - Math.hypot(...a))[0], l = Math.hypot(...e), u = [e[0] / l, e[1] / l], A = q.map((p) => p[0] * u[0] + p[1] * u[1]), C = q.map((p) => p[1] * u[0] - p[0] * u[1]);
@@ -28,7 +28,7 @@ export function buildFacades({ THREE, scene, list, pairs, lit, Batch, hash, mix 
       for (const s of [-1, 1]) { const c = s < 0 ? c0 : c1, v = [at(a0 - o, c + s * o, H - o * k), at(a1 + o, c + s * o, H - o * k), at(a1 + o, m, H + rise), at(a0 - o, m, H + rise)]; up(v[0], v[1], v[2]); up(v[0], v[2], v[3]); }
       for (const a of [a0, a1]) { const v = [at(a, c0, H), at(a, c1, H), at(a, m, H + rise)], w = at(a === a0 ? a0 - 1 : a1 + 1, m, H), z = at(a, m, H), nx = w[0] - z[0], nz = w[2] - z[2], X = (v[1][0] - v[0][0]) * nz - (v[1][2] - v[0][2]) * nx, L = 0.5; const t = X > 0 ? [v[1], v[0], v[2]] : v; face(t, nx, nz, t.map((p) => [0, p[1] - deck, L, H])); }
     } else {
-      const y = H + deck; roof.paint([0xc9c7c0, 0xb7b4ad, 0x74716d, 0xd6d4ce, 0x5f5d5b][Math.floor(h0 * 23) % 5]);
+      const y = H + deck; roof.paint(b.roof ?? (b.refined ? [0xd4d2cb, 0xc4c1b9, 0x6a6865, 0xe0ded8][Math.floor(h0 * 23) % 4] : [0xc9c7c0, 0xb7b4ad, 0x74716d, 0xd6d4ce, 0x5f5d5b][Math.floor(h0 * 23) % 5]));   // (roof: its real color, where it's known; refined: drawn in detail by stretch.js in its own film, with these roofs)
       for (const t of THREE.ShapeUtils.triangulateShape(q.map(([x, z]) => new THREE.Vector2(x, z)), [])) up(...t.map((i) => [q[i][0], y, q[i][1]]));
       if (!sp.shed && b.d < 420) { const x = q.reduce((s, p) => s + p[0], 0) / n, z = q.reduce((s, p) => s + p[1], 0) / n; roof.paint(sp.w, 0.85); roof.box(x + 2 * (h0 - 0.5), y + 0.7, z + 2 * hash(h0), 0.5, 0.7, 0.5); if (b.a > 350) { roof.paint(0xa9adaf); for (let i = 0; i < Math.min(5, b.a / 450); i++) roof.box(x + (hash(h0 + i) - 0.5) * 10, y + 0.55, z + (hash(h0 * 3 + i) - 0.5) * 10, 1.1, 0.55, 0.8); } }
     }

@@ -51,6 +51,9 @@
  *           a place against the 10 m after it, 12 or more apart (--surface-diff, CIE Lab), but not if it changes back within 35 m
  *           (--surface-patch: a crossing). Where a bed's materials change, pictures from a low angle are compared too.
  *           (Steven, 2026-12-26: 63rd St's flat painted bed against the real ties beyond it.)
+ *   wires   window.__cabRide.debug.wires, and every Line with userData.wire. wire-gap: an overhead wire stops, and starts again
+ *           within 150 m, in line; wire-end: one ends in mid-air, more than 30 cm from anything solid. Ends that are meant to be there
+ *           are in debug.wireEnds. (Steven, 2026-12-28: two gaps in the wires at 67th St.)
  *   --probe "d,lat0,lat1;..." lists the surfaces found along those rows (y; * walkable, ~ sloped, ^ under 1.9 m clear).
  *
  * Areas off the line: any object in the scene with userData.lintArea = { name, min: [x, y, z], max: [x, y, z], seeds?:
@@ -74,7 +77,7 @@ const CHROME = process.env.CHROME || "/Applications/Google Chrome.app/Contents/M
 const EXTRA_ARGS = (process.env.CHROME_ARGS || "").split(" ").filter(Boolean);
 const arg = (name, fallback) => { const i = process.argv.indexOf("--" + name); return i > 0 ? process.argv[i + 1] : fallback; };
 const JSON_OUT = process.argv.includes("--json"), SHOTS = arg("shots", null), QUERY = arg("query", null);
-const ONLY = (arg("only", "signs,people,floors,sky,flicker,tracks,surfaces")).split(",");
+const ONLY = (arg("only", "signs,people,floors,sky,flicker,tracks,surfaces,wires")).split(",");
 const opts = { only: ONLY, station: arg("station", null), step: +arg("step", 0.25), minCut: +arg("min-cut", 0.03), minStep: +arg("min-step", 0.01), flickerGap: +arg("flicker-gap", 0.005), flickerMinArea: +arg("flicker-min-area", 0.0025), confirmFlicker: process.argv.includes("--confirm-flicker"), confirmMix: +arg("confirm-mix", 0.05), confirmDistances: [3, 15, 60], surfaceDiff: +arg("surface-diff", 12), surfacePatch: +arg("surface-patch", 35), probe: arg("probe", null) };
 const T0 = Date.now(), log = (...a) => console.error(...a);
 
@@ -938,6 +941,70 @@ function lint(opts) {
       issues.push({ type: f.type, station: place, at: where(p), amount: f.amount, what: f.what, objects: f.objects.slice(0, 8), cam: cam(new THREE.Vector3(...f.from), p) });
     }
     stats.tracks = R.debug.paths.length; stats.tracksSeconds = +((performance.now() - t1) / 1000).toFixed(1);
+  }
+  /* ======== wires: an overhead wire (or any cable) that stops in mid-air, or stops and starts again farther on ======== */
+  // Takes every wire apart into straight pieces, and looks at both ends of each: an end is joined when another piece goes on from
+  // it, or passes it, within wireJoin. (A second copy of the same piece doesn't count.) A loose end facing another one, within
+  // wireGap and roughly in line, is a gap between the two, even when both hang from something. Any other loose end is reported
+  // unless something solid is within wireAnchor of it (the pole or wall it's fixed to) or it's one of the ends given as right.
+  const checkWires = (wires, ends, skipObject, opt) => {
+    const PT = (p) => (Array.isArray(p) ? p : [p.x, p.y, p.z]), segs = [], CELL = 8, grid = new Map();
+    const sub = (a, b) => [a[0] - b[0], a[1] - b[1], a[2] - b[2]], dot = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2], len = (a) => Math.sqrt(dot(a, a));
+    const add = (a, b, w) => { const L = len(sub(b, a)); if (!(L > 1e-4)) return; const s = { a, b, L, w, u: sub(b, a).map((v) => v / L) }, i = segs.push(s) - 1;
+      for (let k = 0, n = Math.ceil(L / (CELL / 2)), last = null; k <= n; k++) { const q = Math.floor((a[0] + (b[0] - a[0]) * k / n) / CELL) + "," + Math.floor((a[2] + (b[2] - a[2]) * k / n) / CELL); if (q !== last) { if (!grid.has(q)) grid.set(q, []); grid.get(q).push(i); last = q; } } };
+    const v = new THREE.Vector3();
+    wires.forEach((W, i) => {
+      const w = W.name || (W.object && W.object.name) || "wire " + (i + 1), o = W.object;
+      if (W.points) W.points.map(PT).forEach((p, k, l) => { if (k) add(l[k - 1], p, w); });
+      for (const [a, b] of W.segments || []) add(PT(a), PT(b), w);
+      if (o && o.geometry && o.geometry.attributes.position) {
+        const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count, at = (k) => v.fromBufferAttribute(P, I ? I.getX(k) : k).applyMatrix4(o.matrixWorld).toArray();
+        if (o.isLineSegments) for (let k = 0; k + 1 < n; k += 2) add(at(k), at(k + 1), w); else for (let k = 0; k + 1 < n + (o.isLineLoop ? 1 : 0); k++) add(at(k), at((k + 1) % n), w);
+      }
+    });
+    const loose = [];
+    segs.forEach((s, i) => { for (const [p, out] of [[s.a, s.u.map((q) => -q)], [s.b, s.u]]) {
+      let joined = false; const cx = Math.floor(p[0] / CELL), cz = Math.floor(p[2] / CELL);
+      for (let x = cx - 1; x <= cx + 1 && !joined; x++) for (let z = cz - 1; z <= cz + 1 && !joined; z++) for (const j of grid.get(x + "," + z) || []) {
+        if (j === i) continue; const t = segs[j], k = Math.min(Math.max(dot(sub(p, t.a), t.u), 0), t.L), near = t.a.map((q, c) => q + t.u[c] * k);
+        if (len(sub(p, near)) > opt.join) continue;
+        // it goes on when some of it lies ahead of this end, or off to a side of it
+        if ([t.a, t.b].some((q) => { const r = sub(q, p), f = dot(r, out), L = len(r); return L > opt.join && (f > opt.join || f > -0.9 * L); })) { joined = true; break; }
+      }
+      if (!joined && !loose.some((q) => len(sub(q.p, p)) < opt.join && dot(q.out, out) > 0.9)) loose.push({ p, out, w: s.w });
+    } });
+    // (the ones meant to end there are fine)
+    const ok = (ends || []).map((e) => (typeof e === "function" ? (p) => e(new THREE.Vector3(...p)) : ((q, r) => (p) => len(sub(p, q)) <= r)(PT(e), (Array.isArray(e) ? e[3] : e.radius) ?? 3)));
+    for (let i = loose.length - 1; i >= 0; i--) if (ok.some((f) => f(loose[i].p))) loose.splice(i, 1);
+    // each loose end's nearest partner straight ahead, facing back at it
+    const pairs = []; loose.forEach((A, i) => loose.forEach((B, j) => { if (j <= i) return; const r = sub(B.p, A.p), L = len(r); if (L > opt.gap || L < 1e-6) return; if (dot(A.out, r) / L > 0.97 && dot(B.out, r) / L < -0.97) pairs.push([L, A, B]); }));
+    const used = new Set(), found = []; for (const [L, A, B] of pairs.sort((a, b) => a[0] - b[0])) { if (used.has(A) || used.has(B)) continue; used.add(A); used.add(B); found.push({ type: "wire-gap", p: A.p.map((q, c) => (q + B.p[c]) / 2), amount: L, w: A.w, dir: A.out }); }
+    // of the others, those fixed to something are fine
+    const rest = loose.filter((q) => !used.has(q)), tri = new THREE.Triangle(), near = new THREE.Vector3(), bx = new THREE.Box3(), im = new THREE.Matrix4(), mw = new THREE.Matrix4();
+    const scan = (o, mat) => {
+      bx.copy(o.geometry.boundingBox).applyMatrix4(mat).expandByScalar(opt.anchor); const L = rest.filter((q) => !q.held && bx.containsPoint(v.fromArray(q.p))); if (!L.length) return;
+      const P = o.geometry.attributes.position, I = o.geometry.index, n = I ? I.count : P.count;
+      for (let k = 0; k + 2 < n; k += 3) { [tri.a, tri.b, tri.c].forEach((c, m) => c.fromBufferAttribute(P, I ? I.getX(k + m) : k + m).applyMatrix4(mat)); for (const q of L) if (!q.held && tri.closestPointToPoint(v.fromArray(q.p), near).distanceTo(v) <= opt.anchor) q.held = true; }
+    };
+    const own = new Set(wires.flatMap((W) => [W.object, W.mesh]).filter(Boolean));   // (a wire drawn as a mesh isn't what holds itself up)
+    if (rest.length) scene.traverseVisible((o) => {
+      if (!o.isMesh || own.has(o) || !o.layers.isEnabled(0) || !o.geometry?.attributes?.position || skipObject(o)) return; if (!o.geometry.boundingBox) o.geometry.computeBoundingBox();
+      if (o.isInstancedMesh) for (let i = 0; i < o.count; i++) { o.getMatrixAt(i, im); scan(o, mw.multiplyMatrices(o.matrixWorld, im)); } else scan(o, o.matrixWorld);
+    });
+    for (const q of rest) if (!q.held) found.push({ type: "wire-end", p: q.p, amount: 0, w: q.w, dir: q.out });
+    // wires that stop side by side (a contact wire and the messenger above it) are one issue
+    const out = []; for (const f of found) { const g = out.find((q) => q.type === f.type && len(sub(q.p, f.p)) < 3); if (g) g.n++; else out.push({ ...f, n: 1 }); }
+    return out.map((f) => ({ type: f.type, p: f.p, amount: +f.amount.toFixed(2), objects: [f.w], from: [f.p[0] - f.dir[0] * 22 - f.dir[2] * 5, f.p[1] + 1, f.p[2] - f.dir[2] * 22 + f.dir[0] * 5],
+      what: (f.n > 1 ? f.n + " wires" : "a wire") + (f.type === "wire-gap" ? (f.n > 1 ? " stop and start" : " stops and starts") + " again " + f.amount.toFixed(2) + " m farther on" : (f.n > 1 ? " end" : " ends") + " in mid-air") }));
+  };
+  if (want("wires")) {
+    const t1 = performance.now(), list = [...(R.debug.wires || [])];
+    scene.traverseVisible((o) => { if (o.isLine && o.userData.wire) list.push({ name: typeof o.userData.wire === "string" ? o.userData.wire : o.name || "wire", object: o }); });
+    for (const f of list.length ? checkWires(list, R.debug.wireEnds, (o) => isPerson(o) || skipMat(Array.isArray(o.material) ? o.material[0] : o.material), { join: 0.25, gap: 150, anchor: 0.3 }) : []) {
+      const p = new THREE.Vector3(...f.p), place = placeOf(p); if (opts.station && !match({ name: place || "" })) continue;
+      issues.push({ type: f.type, station: place, at: where(p), amount: f.amount, what: f.what, objects: f.objects, cam: cam(new THREE.Vector3(...f.from), p) });
+    }
+    stats.wires = list.length; stats.wiresSeconds = +((performance.now() - t1) / 1000).toFixed(1);
   }
   /* ======== surfaces: the color of a track's bed, or of a road, that changes all at once along the way ======== */
   // Looks straight down on each way at points across it every half metre and takes the color of the highest surface near the

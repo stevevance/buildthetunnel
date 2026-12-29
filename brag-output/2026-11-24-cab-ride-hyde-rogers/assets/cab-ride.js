@@ -34,6 +34,7 @@
 // is where planStart would be along the plan, so a point s metres along the straight is D0 + s.
 import { ME_LINE, JOIN_SIGMA, ME_SIDES, UPN_LINE, BROWN_LINE, BROWN_ADDISON } from "./tracks.js";
 import { buildRiverBridge } from "./webster-bridge.js";
+import { ELSTON_DIP, ELSTON_WALLS, buildElstonStreets, elstonRaised, lerpAt } from "./elston-area.js";
 import { buildCrossTowner, TRAIN_LENGTH, FLIRT_CAB, CONSIST } from "../model-library/crosstowner-train/crosstowner-train.js";
 import { BEMU_CONSIST } from "../model-library/flirt-powerpack/flirt-powerpack.js";
 import { cloudAt, CLOUD_LIT, CLOUD_SHADE } from "./clouds.js";
@@ -67,6 +68,7 @@ import { buildNewCity, newCitySite } from "../model-library/new-city/new-city.js
 import { buildChicagoBlueEntrance, chicagoBlueEntranceSite, buildBlueLineKiosks, blueLineKiosksSite } from "../model-library/chicago-blue-entrance/chicago-blue-entrance.js";
 import { buildHowardClark, howardClarkSite, HOWARD_CLARK_CENTRE } from "../model-library/howard-clark/howard-clark.js";
 import { buildStation63rd, station63rdSite } from "../model-library/station-63rd/station-63rd.js";
+import { buildApostolicChurchOfGod } from "../model-library/apostolic-church-of-god/apostolic-church-of-god.js";
 import { buildWoodlawnCentral, woodlawnCentralSite, WOODLAWN_CENTRAL_CENTRE } from "../model-library/woodlawn-central/woodlawn-central.js";
 import { LOW_LINE_FREIGHT, LOW_LINE_ROUTE } from "./low-line-route.js";
 import { buildLowLine, lowLineSite } from "../model-library/low-line/low-line.js";
@@ -84,6 +86,7 @@ import { buildTargetClark, targetClarkSite } from "../model-library/target-clark
 import { buildUnionStationPowerPlant, unionStationPowerPlantSite } from "../model-library/union-station-power-plant/union-station-power-plant.js";
 import { buildRooseveltYards, rooseveltYardsSite } from "../model-library/roosevelt-yards/roosevelt-yards.js";
 import { buildRooseveltRoadBridge, rooseveltRoadBridgeSite } from "../model-library/roosevelt-road-bridge/roosevelt-road-bridge.js";
+import { buildMetraUpTrain, placeMetraTrain } from "../model-library/metra-up-train/metra-up-train.js";
 import { buildRockIslandLine, rockIslandLineSite, rockIslandTrack, buildMetraTrain } from "../model-library/rock-island-line/rock-island-line.js";
 import { buildOldPostOffice, oldPostOfficeSite } from "../model-library/old-post-office/old-post-office.js";
 import { buildMccormickPlace, mccormickPlaceSite } from "../model-library/mccormick-place/mccormick-place.js";
@@ -153,7 +156,22 @@ import { buildUnionParkWest, unionParkWestSite, unionParkWestBuildingFootprints 
 import { buildVanBurenJacksonEast, vanBurenJacksonEastSite, vanBurenJacksonEastBuildingFootprints } from "../model-library/van-buren-jackson-east/van-buren-jackson-east.js";
 import { buildBullsTrainingCenter, bullsTrainingCenterSite, bullsTrainingCenterBuildingFootprints } from "../model-library/bulls-training-center/bulls-training-center.js";
 import { buildUnionStationTransitCenter, unionStationTransitCenterSite, unionStationTransitCenterBuildingFootprints } from "../model-library/union-station-transit-center/union-station-transit-center.js";
+import { buildPresidentialTowers, presidentialTowersSite, presidentialTowersBuildingFootprints } from "../model-library/presidential-towers/presidential-towers.js";
+import { buildSHalsted111, sHalsted111Site, sHalsted111BuildingFootprints } from "../model-library/111-s-halsted/111-s-halsted.js";
+import { buildNHalsted105, nHalsted105Site, nHalsted105BuildingFootprints } from "../model-library/105-n-halsted/105-n-halsted.js";
+import { buildUnionTower, unionTowerSite, unionTowerBuildingFootprints } from "../model-library/union-tower/union-tower.js";
+import { buildRandolphLakeEast, randolphLakeEastSite, randolphLakeEastBuildingFootprints } from "../model-library/randolph-lake-east/randolph-lake-east.js";
+import { buildFulton651, fulton651Site, fulton651BuildingFootprints } from "../model-library/fulton-651-665-w/fulton-651-665-w.js";
+import { buildClintonLakeStation, clintonLakeStationBuildingFootprints } from "../model-library/clinton-lake-station/clinton-lake-station.js";
+import { buildCnwPowerHouse, cnwPowerHouseSite, cnwPowerHouseBuildingFootprints } from "../model-library/cnw-power-house/cnw-power-house.js";
+import { buildBlommerChocolate, blommerChocolateSite, blommerChocolateBuildingFootprints } from "../model-library/blommer-chocolate/blommer-chocolate.js";
+import { buildNorthDesplaines465, northDesplaines465Site, northDesplaines465BuildingFootprints } from "../model-library/465-n-desplaines/465-n-desplaines.js";
+import { buildSeven10West, seven10WestSite, seven10WestBuildingFootprints } from "../model-library/seven-10-west/seven-10-west.js";
+import { buildWrigleyLodge, wrigleyLodgeSite, wrigleyLodgeBuildingFootprints } from "../model-library/wrigley-lodge/wrigley-lodge.js";
+import { buildNorthwestTowerErie, northwestTowerErieSite, northwestTowerErieBuildingFootprints } from "../model-library/northwest-tower-erie/northwest-tower-erie.js";
+import { buildInspireWestTown, inspireWestTownSite, inspireWestTownBuildingFootprints } from "../model-library/inspire-west-town/inspire-west-town.js";
 import { buildStationWalls, buildStationBenches, benchSpots, KIT_ACCENTS } from "../model-library/underground-station-kit/underground-station-kit.js";
+import { verge } from "./verge.js";
 /*
  * Buildings from the model library that stand in the film's distance, seen only from its aerials. Each row: slug, builder,
  * its ground (no street trees there), the city layer's boxes it replaces, and options. One table, so a new one is one line.
@@ -214,6 +232,21 @@ const DISTANT = [
   ["union-park-west", buildUnionParkWest, unionParkWestSite, unionParkWestBuildingFootprints],
   ["van-buren-jackson-east", buildVanBurenJacksonEast, vanBurenJacksonEastSite, vanBurenJacksonEastBuildingFootprints],
   ["union-station-transit-center", buildUnionStationTransitCenter, unionStationTransitCenterSite, unionStationTransitCenterBuildingFootprints],   // (and The Green at 320; the BMO Tower beside it stays the city layer's)
+  // the rest of the library's buildings along the Kennedy (Steven, 2026-12-28; not the cap, a concept, nor the casino's 2024 lots)
+  ["presidential-towers", buildPresidentialTowers, presidentialTowersSite, presidentialTowersBuildingFootprints],
+  ["111-s-halsted", buildSHalsted111, sHalsted111Site, sHalsted111BuildingFootprints],
+  ["105-n-halsted", buildNHalsted105, nHalsted105Site, nHalsted105BuildingFootprints],
+  ["union-tower", buildUnionTower, unionTowerSite, unionTowerBuildingFootprints],
+  ["randolph-lake-east", buildRandolphLakeEast, randolphLakeEastSite, randolphLakeEastBuildingFootprints],
+  ["fulton-651-665-w", buildFulton651, fulton651Site, fulton651BuildingFootprints],
+  ["clinton-lake-station", buildClintonLakeStation, clintonLakeStationBuildingFootprints, clintonLakeStationBuildingFootprints],
+  ["cnw-power-house", buildCnwPowerHouse, cnwPowerHouseSite, cnwPowerHouseBuildingFootprints],
+  ["blommer-chocolate", buildBlommerChocolate, blommerChocolateSite, blommerChocolateBuildingFootprints],
+  ["465-n-desplaines", buildNorthDesplaines465, northDesplaines465Site, northDesplaines465BuildingFootprints],
+  ["seven-10-west", buildSeven10West, seven10WestSite, seven10WestBuildingFootprints],
+  ["wrigley-lodge", buildWrigleyLodge, wrigleyLodgeSite, wrigleyLodgeBuildingFootprints],
+  ["northwest-tower-erie", buildNorthwestTowerErie, northwestTowerErieSite, northwestTowerErieBuildingFootprints, { parking: false }],
+  ["inspire-west-town", buildInspireWestTown, inspireWestTownSite, inspireWestTownBuildingFootprints],
 ];
 // metres of Metra Electric before the route's own start: back to just north of McCormick Place station,
 // which the film's first frame has just left (MED_LINE, carried straight on south, passes within ~20 m of it).
@@ -443,7 +476,10 @@ export function buildPlan(THREE, city, curves = CURVES) {
 // and `captions` (the announcements'), all on by default; `web: true` turns all three off, for the cut on the web page
 // (explore.buildthetunnelchicago.org/cabride/), which shows them beside the video.
 export function createCabRide(THREE, city, out, width, height, mini = null, logos = null, captions = null, humans = null, art = null, opts = {}) {
-  const WEB = !!opts.web, CARDS = opts.cards ?? !WEB, MINIMAP = opts.minimap ?? !WEB, CAPTIONS = opts.captions ?? !WEB;
+  const WEB = !!opts.web, CARDS = opts.cards ?? !WEB, MINIMAP = opts.minimap ?? !WEB, JOINED = !!opts.joined, CAPTIONS = opts.captions ?? !WEB;
+  // JOINED (index.html?joined, 2026-12-26): this film as the middle of the joined ride, 93rd St to Davis St
+  // (brag-output/2026-12-26-cab-ride-joined): the X1 half an hour later, Howard/Clark a stop like the others, no ending or credits, and the
+  // newer films' dashboard, map, station plates, card places and colors. Without it nothing here changes: the published film.
   // The high-quality look (index.html?hq, tools/direct-render.mjs --hq): opts.hq is three's addons for it (Sky, EffectComposer,
   // RenderPass, GTAOPass, OutputPass), which index.html loads only then. With it: a sky that lights the scene and is
   // reflected (the environment map), shadows from everything near the camera, and ambient occlusion. Without it the film
@@ -515,7 +551,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
 
   // opts.look (index.html, unless ?nolook): textured ground, ballast, grass, roads and concrete, and leafy trees
   // (assets/surfaces.js; Steven approved it 2026-12-22).
-  const LOOK = opts.look ? createSurfaces({ THREE, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }) : null;
+  const LOOK = opts.look ? createSurfaces({ THREE, moreTrees: JOINED, anisotropy: Math.min(8, renderer.capabilities.getMaxAnisotropy()) }) : null;
   const grain = (material, kind) => (LOOK ? LOOK.grain(material, kind) : material);
 
   /* ---- the alignment: straight legs joined by circular arcs ---- */
@@ -560,10 +596,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const i = FILL.findIndex(([e]) => e > d), [a, ha] = FILL[i - 1], [b, hb] = FILL[i];
     return EMB_NORTH - ha - (hb - ha) * smooth((d - a) / (b - a));
   };
+  const EHC = pdLL(...HOWARD_CLARK_CENTRE);
   const EMB = (d) => d < (E47 + ECH) / 2
     ? EMB_ME * (1 - smooth((d - (E47 + 150)) / 750))
     : EMB_OGE * graded((d - (ECH + 130)) / (OGE - (ECH + 130))) + (EMB_DIV - EMB_OGE) * smooth((d - OGE) / (EDIV - 120 - OGE)) + (EMB_NORTH - EMB_DIV) * smooth((d - (EDIV + 300)) / (ECLY - 150 - (EDIV + 300)))
-      - EMB_SAG * (graded((d - ESAG0) / (ESAGM - ESAG0)) - graded((d - ESAGM) / (ESAG1 - ESAGM))) - lowered(d);
+      - EMB_SAG * (graded((d - ESAG0) / (ESAGM - ESAG0)) - graded((d - ESAGM) / (ESAG1 - ESAGM))) - lowered(d)
+      + (JOINED ? 0.8 * graded((d - EHC + 700) / 550) : 0);         // (joined: at Howard/Clark 5.80 m, the 2022 LiDAR's, as in the Evanston film)
   const profile = (d) => -DEPTH * smooth((d - RAMP1) / RAMP_LEN) * (1 - smooth((d - RAMP2) / RAMP_LEN))
     - DEEP * smooth((d - DEEP0 + DEEP_RUN) / DEEP_RUN) * (1 - smooth((d - DEEP1) / DEEP_RUN)) + EMB(d);
   const path = new THREE.CatmullRomCurve3(plan.map((p, i) => new THREE.Vector3(p.x, profile(pd[i]), p.y)), false, "centripetal");
@@ -761,7 +799,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // "wire across the bridge"; a fold before the bridge fell at the picture's edge). Its last span climbs WIRE_RISE to an
   // anchor on that frame's beam, after the pantograph is down. PAN_DOWN: where the fold starts and finishes, as metres
   // of the pantograph's own travel: over the bridge's middle, done before the wire starts to climb.
-  const WIRE_END = BATTERY ? PORTAL2 + 12 + 30 * Math.ceil((BRIDGE.d1 + 3 - (PORTAL2 + 12)) / 30 + 1e-9) : LENGTH;
+  // (joined: just past Division/Elston's platforms instead, the pantograph folding as the train pulls out; Star:Line, 2026-12-27)
+  const WIRE_END = BATTERY ? PORTAL2 + 12 + 30 * Math.ceil(((JOINED ? DIV.platTo + 30 : BRIDGE.d1 + 3) - (PORTAL2 + 12)) / 30 + 1e-9) : LENGTH;
   const WIRE_RISE = 0.7, PAN_DOWN = (() => { const b = Math.min(BRIDGE.d1 - 10, WIRE_END - 31); return [b - 28, b]; })();
   // The Metra Electric's four tracks, d metres along. The line was laid OFF metres west of the one OSM's route relation
   // follows (the eastern of the middle two), which is our right-hand track (+OFF): the trains the other way's. meSide(k, d)
@@ -962,6 +1001,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // metres further along the street crosses for each metre to the right, so that the bridge is cut square to the street.
   const EMB_GAP = 2.5;                                            // lower than this the streets are taken to cross at grade
   let casinoLot = null;                                           // its outline and its trees, planted with the city's (assets/casino-lot.js)
+  let plainNear = () => [];
   const lineAt = (x, z, m) => SOUTH.has(x, z, m) || NORTH_A.has(x, z, m) || NORTH_B.has(x, z, m);
   const GAPS = (() => {
     const g = [];
@@ -991,11 +1031,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const q = lonLat(lon, lat), u = lineAt(q.x, q.z, 40), g = u && GAPS.find(([a, b]) => u.d > a - 20 && u.d < b + 20);
     if (!g) return null;
     const d = (g[0] + g[1]) / 2, c = at(d).p;
-    return { x: c.x, z: c.z, depth: Math.max(0, under - EMB(d)) };
+    return { x: c.x, z: c.z, depth: Math.max(0, under - EMB(d)), elston: JOINED && under === 5.21 };   // (elston: its measured slopes, assets/elston-area.js)
   }).filter((o) => o && o.depth > 0.05);
   const streetDip = (x, z) => {
     let m = 0;
-    for (const o of DIPS) { const r = Math.hypot(x - o.x, z - o.z); if (r < DIP_FLAT + DIP_RUN) m = Math.max(m, o.depth * (1 - smooth((r - DIP_FLAT) / DIP_RUN))); }
+    for (const o of DIPS) { const r = Math.hypot(x - o.x, z - o.z); if (o.elston) m = Math.max(m, o.depth * lerpAt(ELSTON_DIP, r)); else if (r < DIP_FLAT + DIP_RUN) m = Math.max(m, o.depth * (1 - smooth((r - DIP_FLAT) / DIP_RUN))); }
     return m;
   };
   // Over the Metra Electric between 47th and 27th (OpenStreetMap ways, [lon, lat]): the 43rd St and 41st St footbridges,
@@ -1118,7 +1158,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // the ground: at least the main film's rectangle, and out past every point of the plan (its holes must lie inside it)
     let x0 = -12000, x1 = 9000, y0 = -9000, y1 = 12000;            // shape coordinates: x, -z
     for (const p of plan) { x0 = Math.min(x0, p.x - 3000); x1 = Math.max(x1, p.x + 3000); y0 = Math.min(y0, -p.y - 3000); y1 = Math.max(y1, -p.y + 3000); }
-    flatShape([V2(x0, y0), V2(x1, y0), V2(x1, y1), V2(x0, y1)], 0, 0x8d928c, [SOUTH.outline(), NORTH_A.outline(), NORTH_B.outline()], BELOW_RIVER, "ground");
+    flatShape([V2(x0, y0), V2(x1, y0), V2(x1, y1), V2(x0, y1)], 0, JOINED ? 0x8d9577 : 0x8d928c, [SOUTH.outline(), NORTH_A.outline(), NORTH_B.outline()], BELOW_RIVER, JOINED ? "grass" : "ground");
   }
   flatShape(SOUTH.outline(), -0.16, BALLAST, [trenchOutline(...TRENCH1)]);
   flatShape(NORTH_A.outline(), -0.16, BALLAST, [trenchOutline(...TRENCH2)], { stencilWrite: true, stencilRef: 2, stencilFunc: THREE.NotEqualStencilFunc });   // (not over a street's dip)
@@ -1146,7 +1186,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const m = asGround(new THREE.Mesh(g, material || new THREE.MeshBasicMaterial({ color, side: THREE.DoubleSide })));
     scene.add(m); return m;
   };
-  flatPolys(city.parks, 0.02, 0, grain(flatMat({ color: 0x7fa56a, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass"));
+  flatPolys(city.parks, 0.02, 0, grain(flatMat({ color: JOINED ? 0x74905a : 0x7fa56a, side: THREE.DoubleSide, ...BELOW_RIVER }), "grass"));
   // The water, 8 ft (2.44 m) below the street, with a wall down to it along every bank
   const RIVER_DOWN = 2.44;
   // opts.water (index.html, unless ?nowater): rippled water that mirrors the sky and takes shadows (assets/surfaces.js;
@@ -1197,7 +1237,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // where a street dips under the UP North (DIPS): the dip's outline at street level into the stencil (2), and its
     // sidewalks and walls; the street itself is cut into 3 m pieces there, each end at its own depth
     const hole = [], walks = [], walls = [];
-    const R_DIP = DIP_FLAT + DIP_RUN, nearDip = (x, z, m) => DIPS.some((o) => Math.hypot(x - o.x, z - o.z) < R_DIP + m);
+    const R_DIP = DIP_FLAT + DIP_RUN, nearDip = (x, z, m) => DIPS.some((o) => Math.hypot(x - o.x, z - o.z) < (o.elston ? 110 : R_DIP) + m);
     const dipRoads = (city.roads || []).filter((rd) => {                   // (the streets, as for GAPS: not the service roads)
       if (rd.w <= 5 && rd.w !== 4.8) return false;
       for (let i = 0; i < rd.p.length; i += 2) if (nearDip(rd.p[i], rd.p[i + 1], 120)) return true;
@@ -1222,6 +1262,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       for (let i = 0, j = p.length - 2; i < p.length; j = i, i += 2) if ((p[i + 1] > z) !== (p[j + 1] > z) && x < (p[j] - p[i]) * (z - p[i + 1]) / (p[j + 1] - p[i + 1]) + p[i]) hit = !hit;
       return hit;
     });
+    const raised = JOINED ? elstonRaised(city.origin) : null;
     for (const rd of city.roads || []) {
       for (let i = 0; i + 3 < rd.p.length; i += 2) {
         const x0 = rd.p[i], z0 = rd.p[i + 1], x1 = rd.p[i + 2], z1 = rd.p[i + 3], len = Math.hypot(x1 - x0, z1 - z0);
@@ -1234,6 +1275,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         if (onViaduct(mx, mz)) continue;                                     // Roosevelt Rd's viaduct and its ramps
         const nx = (z1 - z0) / len * rd.w / 2, nz = -(x1 - x0) / len * rd.w / 2, e = rd.w * 0.4 / len;   // run on a little so corners close
         const ax = x0 - (x1 - x0) * e, az = z0 - (z1 - z0) * e, bx = x1 + (x1 - x0) * e, bz = z1 + (z1 - z0) * e;
+        if (raised && raised(x0, z0, x1, z1)) continue;                      // Ashland and Webster, up on their way over the river (assets/elston-area.js)
         const y = 0.012;
         if (dipping) {
           // (each vertex at its own depth, so the pieces of streets that meet or run side by side agree wherever they overlap)
@@ -1282,7 +1324,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3));
-    scene.add(asGround(new THREE.Mesh(g, grain(flatMat({ color: 0x5c6063, side: THREE.DoubleSide }), "asphalt"))));
+    scene.add(asGround(new THREE.Mesh(g, grain(flatMat({ color: JOINED ? 0x77777a : 0x5c6063, side: THREE.DoubleSide }), "asphalt"))));
     const gs = new THREE.BufferGeometry();
     gs.setAttribute("position", new THREE.Float32BufferAttribute(sides, 3));
     scene.add(new THREE.Mesh(gs, new THREE.MeshBasicMaterial({ color: 0x3e4245, side: THREE.DoubleSide })));
@@ -1618,6 +1660,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // number (b.i), never by its place in the list, which shifts whenever the city data or ?devmap-models changes; and exact
     // copies (same number, same first corner) after the first
     const TWICE = new Set([120, 9345, 10671]), drawn = new Set();
+    const WALLS63 = JOINED && opts.facades ? { list: [], close: [], ...opts.facades } : null;
+    if (WALLS63) {
+      const grid = new Map(), mid = (b) => { let x = 0, z = 0; for (let i = 0; i < b.p.length; i += 2) { x += b.p[i]; z += b.p[i + 1]; } return [2 * x / b.p.length, 2 * z / b.p.length]; }, box = (b) => { const xs = b.p.filter((_, i) => i % 2 === 0), zs = b.p.filter((_, i) => i % 2); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...zs) + Math.max(...zs)) / 2]; };
+      for (const b of WALLS63.twins) { if (b.y > 3 || b.k === "roof") continue; const [x, z] = box(b), k = Math.floor(x / 8) + "," + Math.floor(z / 8); if (!grid.has(k)) grid.set(k, []); grid.get(k).push({ b, x, z }); }
+      WALLS63.twin = (x, z, area) => { for (let i = -1; i < 2; i++) for (let j = -1; j < 2; j++) for (const q of grid.get((Math.floor(x / 8) + i) + "," + (Math.floor(z / 8) + j)) || []) if (Math.hypot(q.x - x, q.z - z) < 5 + Math.min(area, 4000) / 500 && Math.abs(q.b.a - area) < 0.35 * area + 20) return q.b; return null; };
+    }
     [...city.buildings, MCC_NORTH].forEach((b, k) => {
       const copy = `${b.i ?? `k${k}`}:${b.p[0]},${b.p[1]}`;
       if (TWICE.has(b.i) || drawn.has(copy)) return;
@@ -1700,13 +1748,25 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         }
         b = { ...b, m: SKY_DECK, h: SKY_DECK + 4, f: "x", c: [0.86, 0.88, 0.9] };
       }
+      // joined: an ordinary building gets the South Chicago and Evanston films' walls (their facades.js: brick, windows, shop fronts by a shader),
+      // and the very building they have where they have it, so the three parts look like one (Steven, 2026-12-27)
+      if (WALLS63 && !b.c && b.h <= 70 && !b.pt && !b.rs && !b.m && !sky && !overTracks) {
+        const own = WALLS63.twin(cx, cz, area); if (own) { WALLS63.list.push(own); return; }
+        const rec = WALLS63.refined?.[Math.round(b.p[0]) + "," + Math.round(b.p[1])], it = { id: bi, p: b.p.slice(0, n * 2), h: b.h, y: 0, d: 60, s: 0, k: "yes", lv: 0, a: area, n: null };
+        if (rec) {                                                  // what the LiDAR, the orthophoto, the City and the Assessor say of it (assets/refined.js)
+          it.h = rec[0] || (rec[1] > 1 ? rec[1] * 3.4 + 1 : b.h); it.rec = rec.slice(1, 6); if (rec[6]) it.roof = parseInt(rec[6], 16);
+          const big = ELSTON_WALLS.find(([lon, lat]) => { const q = lonLat(lon, lat); return Math.hypot(q.x - cx, q.z - cz) < 15; }); if (big) it.wall = [big[2], big[3]];
+          if (rec[7] < 30 && area > 45 && !(cx < -2784 && cx > -2814 && cz < -3790 && cz > -3807)) { WALLS63.close.push(it); return; }   // within 100 ft of our track: in detail (not the three townhouses against the track beside ours at Halsted: no room for cornices)
+        }
+        WALLS63.list.push(it); return;
+      }
       // colour and facade: the building's own, or a plausible one for its size
       const hgt = b.h - b.m, tall = b.h > 70, low = hgt <= 7.5, tone = 0.92 + 0.16 * hash(bi + 0.5);
       const pal = tall ? GLASS : low ? SHED : BRICK;
       const base = b.c || pal[Math.floor(hash(bi) * pal.length)];
       // (half the low ones get punched windows rather than the warehouse's small high ones)
       const f = b.f || (tall ? (hash(bi + 0.3) < 0.5 ? "c" : "r") : low ? (hash(bi + 0.3) < 0.5 ? "w" : "p") : (area > 600 && hash(bi + 0.3) < 0.45 ? "b" : "p"));
-      const c = base.map((v) => v * (b.c ? 0.96 + 0.08 * hash(bi + 0.5) : tone));
+      const c = base.map((v, i) => (JOINED && !b.c && !tall ? [0.86, 0.81, 0.76][i] : 1) * v * (b.c ? 0.96 + 0.08 * hash(bi + 0.5) : tone));
       if (!b.c && !tall && !low && !b.pt && !b.rs) {       // an ordinary mid-rise: shopfronts, upper floors, a parapet, roof plant
         const shop = b.m === 0 && hgt > 9 && hash(bi + 0.9) < 0.7 ? 4.2 : 0;
         if (shop) extrude("g", b.p, 0, shop, c.map((v) => v * 0.86), true);
@@ -1732,6 +1792,16 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         extrude("s", q, b.h, b.h + b.a * (dx < 0 ? 1 : 0.92), [0.95, 0.95, 0.96], false);
       }
     });
+    // the ordinary buildings beside the line, for tools/refine-buildings.py: [i, metres from our track, d, side, h, outline]
+    plainNear = () => { const out = []; for (const b of [...(WALLS63?.list || []), ...(WALLS63?.close || [])]) { let m = Infinity, w = null; const n = b.p.length / 2; for (let k = 0; k < n; k++) for (let e = 0; e < 1; e += 0.125) { const j = (k + 1) % n, x = b.p[k * 2] + (b.p[j * 2] - b.p[k * 2]) * e, z = b.p[k * 2 + 1] + (b.p[j * 2 + 1] - b.p[k * 2 + 1]) * e, u = lineAt(x, z, 260); if (u && Math.abs(u.lat - railAt(0, u.d)) < m) { m = Math.abs(u.lat - railAt(0, u.d)); w = u; } } if (w && !(w.d > PORTAL && w.d < PORTAL2)) out.push([b.i ?? b.id, +m.toFixed(1), Math.round(w.d), Math.sign(w.lat), b.h, b.p.map((v) => +v.toFixed(1))]); } return out; };
+    if (WALLS63?.cars) scene.add(WALLS63.buildCars({ THREE, cars: WALLS63.cars.map(([x, z, heading, kind, color]) => ({ x, z, y: 0.06, heading, kind, color, near: false })) }).group);   // (and its parked cars)
+    if (WALLS63) {
+      const kit = { THREE, scene, Batch: WALLS63.Batch, hash: WALLS63.hash, mix: (a, b, k) => a + (b - a) * k, pairs: (a) => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; }, lit: (o = {}, kind) => { const m = new THREE.MeshStandardMaterial({ roughness: 1, vertexColors: true, side: THREE.DoubleSide, ...o }); return kind ? grain(m, kind) : m; } };
+      WALLS63.build({ ...kit, list: WALLS63.list });
+      // those beside the line, brick by brick (the South Chicago film's stretch.js); they turn their backs and sides to the railway
+      if (WALLS63.close.length) WALLS63.detail({ ...kit, D: null, only: WALLS63.close.map((b) => { const sp = { ...WALLS63.recorded(b), back: 1 }; if (b.wall) Object.assign(sp, { w: b.wall[0], f: b.wall[1], frame: 0, gable: 0 }); return { ...b, q: kit.pairs(b.p), sp }; }),
+        SB: { near: (x, z) => { const u = lineAt(x, z, 260); return u ? { d: u.d, side: u.lat } : { d: 0, side: 999 }; }, dir: (d) => { const t = at(d).tan; return [t.x, t.y, t.z]; } } });
+      scene.add(buildElstonStreets({ THREE, origin: city.origin, asphalt: grain(new THREE.MeshStandardMaterial({ color: 0x77777a, roughness: 1, side: THREE.DoubleSide }), "asphalt"), concrete: new THREE.MeshStandardMaterial({ color: 0xa9aaa3, roughness: 0.95, side: THREE.DoubleSide }) })); console.log("joined: " + WALLS63.list.length + " buildings in the newer films' walls"); }
     scene.add(RESORT);                                                       // (assets/ballys-resort/)
     scene.add(buildObamaCenter({ THREE, origin: city.origin, res: RES }));   // (assets/obama-center.js)
     scene.add(buildGriffinMsi({ THREE, origin: city.origin }));             // (the whole museum but its south portico...)
@@ -1791,10 +1861,11 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // (assets/station-63rd.js: Metra's 63rd St, in the opening's aerial; only the station, on the opening's embankment south
     // of d = 0, whose tracks are OSM's and painted at EMB_ME + 0.03: its islands, shelters, stair houses, and the doorways
     // in the 63rd St bridge's south abutment)
-    scene.add(buildStation63rd({ THREE, origin: city.origin, film: true, railY: EMB_ME + 0.03 }));
+    scene.add(buildStation63rd({ THREE, origin: city.origin, film: true, railY: EMB_ME + 0.03, style: JOINED ? "crosstowner" : "today" }));
     // (assets/woodlawn-central.js: the Apostolic Church of God's planned development round its church, west of the station:
     // phase 1's podium and two towers in detail, the later phases as massing, the church; each part's userData.phase set)
-    scene.add(buildWoodlawnCentral({ THREE, origin: city.origin }));
+    const woodlawn = buildWoodlawnCentral({ THREE, origin: city.origin }); scene.add(woodlawn);
+    if (JOINED) { const old = []; woodlawn.traverse((o) => { if (o.userData.phase === 0) old.push(o); }); old.forEach((o) => o.removeFromParent()); scene.add(buildApostolicChurchOfGod({ THREE, origin: city.origin })); }   // (joined: the church as in the South Chicago film)
     // (assets/north-ave-yard.js: the UP's yard east of our line from Division/Elston to the North Ave bridge, its top level
     // with our bed and meeting it at the corridor's east edge; without the lead and the spur that OSM has 3-5 m east of the
     // UP North's track, inside our corridor, where our overhead's posts stand 5.9 m out)
@@ -1837,7 +1908,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const bedMat = grain(new THREE.MeshStandardMaterial({ color: BALLAST, roughness: 1, side: THREE.DoubleSide }), "ballast");
   const railMat = new THREE.MeshStandardMaterial({ color: 0xcfd6da, roughness: 0.3, metalness: 0.5,
     emissive: 0x39424a, emissiveIntensity: 0.45 });
-  const tieMat = new THREE.MeshStandardMaterial({ color: 0x3a3632, roughness: 1 });
+  const tieMat = new THREE.MeshStandardMaterial({ color: JOINED ? 0x75695c : 0x3a3632, roughness: 1 });
   const ribbon = (sample, n, mat) => {                    // sample(i) -> [Vector3, Vector3]
     const pos = [], idx = [];
     for (let i = 0; i <= n; i++) {
@@ -1904,7 +1975,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   /* ---- the other tracks on the surface, and (in the south) the overhead wires ---- */
   const steel = new THREE.MeshStandardMaterial({ color: 0x59605f, roughness: 0.8, metalness: 0.3 });
   // lats: each track's offset from the corridor's line, in metres or as a function of s (metres along it)
+  const lintWires = [];                                           // and our own overhead line's, likewise (the main line's are marked userData.wire)
   const lintPaths = [];                                           // every track's middle, for tools/scene-lint.mjs (nothing solid on it or too close)
+  const main63 = {};
   const surfaceTracks = (cor, lats, wires, noTie = () => false) => {
     lats.forEach((lat) => { const la = sideFn(lat), m = Math.round(la(cor.len / 2) * 10) / 10; lintPaths.push({ lowWidth: 2.9, name: `the other track ${Math.abs(m)} m ${m < 0 ? "left" : "right"} of the line, d ${Math.round(cor.d0)}-${Math.round(cor.d0 + cor.len)}`, points: Array.from({ length: Math.floor(cor.len / 5) + 1 }, (_, i) => cor.pt(i * 5, la(i * 5), 0.1).toArray()) }); });
     const n = Math.floor(cor.len / TIE_EVERY);
@@ -1921,6 +1994,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     });
     scene.add(t);
     if (!wires) return;
+    if (JOINED && cor === SOUTH) main63.south = () => {               // what the South Chicago film draws of this line round 63rd St as its camera rises to this film's: node tools/stills.mjs <dir> info:main63 (then tools/make-main63.mjs in the joined ride's folder)
+      const r2 = (p) => [p.x, p.y, p.z].map((v) => +v.toFixed(2)), rows = [], frames = [];
+      for (let d = 0; d < Math.min(cor.len, 1800); d += 10) rows.push({ d, l: r2(cor.pt(d, Math.min(cor.latL + 0.9 * EMB(cor.d0 + d), -10.2), -0.16)), r: r2(cor.pt(d, Math.max(cor.latR - 0.9 * EMB(cor.d0 + d), 10.2), -0.16)), t: [...lats.map((q) => r2(cor.pt(d, sideFn(q)(d), 0))), ...[0, 1].map((k) => r2(cor.pt(d, railAt(k, cor.d0 + d), 0)))] });
+      spans.forEach((s) => { if (s > 1800) return; const at = lats.map((l) => sideFn(l)(s)); frames.push([r2(cor.pt(s, Math.min(PL, Math.min(...at) - 2.75), 0)), r2(cor.pt(s, Math.max(PR, Math.max(...at) + 2.75), 0))]); });
+      return { rows, frames };
+    };
     const spans = [];
     const underCover = (d, m) => d > COVER[0] - m && d < COVER[1] + m;
     for (let s = 15; s < cor.len; s += 46) if (!nearOver(cor.d0 + s, 16) && !underCover(cor.d0 + s, 8)) spans.push(s);   // (none under a bridge, or McCormick Place)
@@ -1948,7 +2027,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     });
     const g = new THREE.BufferGeometry();
     g.setAttribute("position", new THREE.Float32BufferAttribute(wire, 3));
-    scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2c3030 })));
+    { const l = new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0x2c3030 })); l.userData.wire = "main line wires"; scene.add(l); }
   };
   // (s is metres along SOUTH, which starts at S0, not d = 0, since the start at 63rd: meSide takes d)
   // (past the south portal the west one bends 9 m nearer the line, which is in the tunnel by then: the buildings beside it stand where it was)
@@ -1974,6 +2053,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // (south of where the UP's fill from Ogilvie ends, OGE, that module draws the UP's tracks)
   const UPNW_FROM = Math.max(JOIN_D, OGE);
   surfaceTracks(curvedCorridor(UPNW_FROM, UPNW_END, -15, 10), [(s) => -10.5 - upnwAway(UPNW_FROM - JOIN_D + s), (s) => -14.5 - upnwAway(UPNW_FROM - JOIN_D + s)], false);
+  // (joined: the crossovers that are there today between North Ave and Clybourn, so that CrossTowners on the UP Northwest could use the
+  // tunnel too (Star:Line, 2026-12-27; Steven, 2026-12-28: "double check if there are existing ones"). Places and the tracks each joins:
+  // OpenStreetMap's (ways 59195903, -904, -901, -902, -909, -910), checked in Cook County's 2025 aerial. A seventh (59195884), between the
+  // UP-NW's own two at Clybourn's platforms, is left out. Here the UP-NW's pair stands 4 m farther off than it really does, so they slant more)
+  const NWW = () => -14.5, NWE = () => -10.5, UNW = (d) => railAt(0, d), UNE = (d) => railAt(1, d);   // (the four tracks, west to east)
+  if (JOINED) for (const [d0, d1, from, to] of [[17931.5, 18014, NWE, UNW], [17965.8, 18048.6, NWW, NWE], [18051.7, 18132.9, UNW, UNE],
+    [18083.8, 18164.6, NWE, UNW], [18211.7, 18270.6, UNE, UNW], [18278.9, 18337.7, UNW, NWE]]) {
+    const L = d1 - d0, ease = (u) => { const a = 0.22, v = 1 / (1 - a); return u < a ? v * u * u / (2 * a) : u > 1 - a ? 1 - v * (1 - u) ** 2 / (2 * a) : v * (u - a / 2); };   // (curved at the ends, straight between)
+    const lat = (s) => { const d = d0 + s, k = ease(Math.min(Math.max(s / L, 0), 1)); return from(d) + (to(d) - from(d)) * k; };
+    surfaceTracks(curvedCorridor(d0, d1, -15, 10), [lat], false, (s) => [railAt(0, d0 + s), railAt(1, d0 + s), -10.5, -14.5].some((q) => Math.abs(q - lat(s)) < 1.3));
+  }
 
   /* ---- south of where our alignment begins (in the opening's area: city.rails), the Metra Electric runs on: its four
           tracks from OpenStreetMap, under the wires, and east of them one of CN's (OSM has two: there is one, Steven,
@@ -2072,6 +2162,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const n = len / TIE_EVERY; stripUV.push(0, 0, 0, n, 1, n, 0, 0, 1, n, 1, 0);
       if (g.e) for (const h of [5.7, 6.9]) wire.push(...pt(0, 0, TOP + h), ...pt(len, 0, TOP + h));   // contact and messenger wires
     }
+    // (joined) from where our own overhead line takes over, a contact wire alone: the messenger over each of our two tracks comes down to it, over 40 m (it stopped in
+    // mid-air: the linter's wire check, 2026-12-28)
+    if (JOINED) for (const k of [0, 1]) { const a = at(S0, railAt(k, S0), 6.9).p, b = at(S0 + 40, railAt(k, S0 + 40), 5.7).p; wire.push(a.x, a.y, a.z, b.x, b.y, b.z); }
     // the streets that pass under: each (not a service road) where it crosses a track, once
     const crossing = new Map();
     for (const g of segs) {
@@ -2150,7 +2243,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (let s = 15 - 46; s > sMin; s -= 46) {
       const ls = segs.filter((g) => g.e && g.cos > 0.9 && spans(g, s)).map((g) => latAt(g, s));
       if (!ls.length) continue;
-      const L = Math.min(...ls) - 3.5, R = Math.max(...ls) + 3.5, [x0, z0] = xzAt(s, L), [x1, z1] = xzAt(s, R);
+      const zz = xzAt(s, 0)[1], L = Math.min(...ls) - (JOINED && zz > 9430 && zz < 10010 ? 7.05 : 3.5), R = Math.max(...ls) + 3.5, [x0, z0] = xzAt(s, L), [x1, z1] = xzAt(s, R);
+      if (JOINED && Math.abs(zz - 9806) < 12) continue;            // (joined: posts clear of the side track the South Chicago film has there, and none at its crossover)
       if (!onStreet(x0, z0) && !onStreet(x1, z1)) ports.push([s, L, R]);
     }
     const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.28, 8.2, 0.28), steel, ports.length * 2);
@@ -2163,19 +2257,20 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     });
     scene.add(posts, beams);
     const wg = new THREE.BufferGeometry(); wg.setAttribute("position", new THREE.Float32BufferAttribute(wire, 3));
-    scene.add(new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x2c3030 })));
+    { const l = new THREE.LineSegments(wg, new THREE.LineBasicMaterial({ color: 0x2c3030 })); l.userData.wire = "63rd St wires"; scene.add(l); }
     // and trees along the foot of our embankment's widened side too, beside CN's track
     if (bs.length) for (let d = Math.max(0, bs[0][0]); d < bs[bs.length - 1][0]; d++) {
       const kk = Math.round(d * 7.1) + 9e5, c = beside(d);
       if (hash(kk) < 0.17) { const q = at(d, c.lat + 3 + 0.9 * EMB(d) + 1.5 + hash(kk + 0.5) * 2.5).p; trees.push([q.x, q.z, 7e6 + kk]); }
     }
+    main63.here = () => { const f = (a) => a.map((v) => +v.toFixed(2)); return { top: TOP, frames: ports.map(([s, L, R]) => [f(P3(s, L, TOP)), f(P3(s, R, TOP))]), wire: f(wire), bed: cuts.flatMap((A, i) => (cuts[i + 1]?.runs || []).flatMap((b) => A.runs.filter((a) => a.L <= b.R + 2 && b.L <= a.R + 2).map((a) => [f(P3(A.s, a.L, TOP)), f(P3(A.s, a.R, TOP)), f(P3(cuts[i + 1].s, b.R, TOP)), f(P3(cuts[i + 1].s, b.L, TOP))]))) }; };
     introEmb = { has: (x, z, m) => !!runAt(sOf(x, z), lOf(x, z), m), trees, beside };
     // in our embankment's colours (see the embankments, below)
     const mesh = (pos, color, extra = {}) => {
       const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(pos, 3)); g.computeVertexNormals();
       scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({ color, roughness: 0.95, side: THREE.DoubleSide, ...extra })));
     };
-    mesh(top, BALLAST, { roughness: 1 }); mesh(slopes, 0x76805a, { roughness: 1 }); mesh(walls, 0x9d9e97);
+    mesh(top, JOINED ? 0xa39c90 : BALLAST, { roughness: 1 }); mesh(slopes, JOINED ? 0x7f8a62 : 0x76805a, { roughness: 1 }); mesh(walls, 0x9d9e97);   // (joined: the South Chicago film's gravel and grass)
     mesh(girders, 0x6d7773, { roughness: 0.75, metalness: 0.15 });
     const sg = new THREE.BufferGeometry();
     sg.setAttribute("position", new THREE.Float32BufferAttribute(strips, 3)); sg.setAttribute("uv", new THREE.Float32BufferAttribute(stripUV, 2)); sg.computeVertexNormals();
@@ -2186,26 +2281,72 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
           the corridor is too narrow for a slope), and over each street that passes under (GAPS) a plate-girder bridge
           between concrete abutments ---- */
   {
-    const slopeMat = grain(new THREE.MeshStandardMaterial({ color: 0x76805a, roughness: 1, side: THREE.DoubleSide }), "grass");
+    const slopeMat = grain(new THREE.MeshStandardMaterial({ color: JOINED ? 0x7b8a5a : 0x76805a, roughness: 1, side: THREE.DoubleSide }), "grass");
     const wallMat = grain(new THREE.MeshStandardMaterial({ color: 0x9d9e97, roughness: 0.95, side: THREE.DoubleSide }), "concrete");
     const topMat = grain(new THREE.MeshStandardMaterial({ color: BALLAST, roughness: 1, side: THREE.DoubleSide }), "ballast");
     const girderMat = new THREE.MeshStandardMaterial({ color: 0x6d7773, roughness: 0.75, metalness: 0.15, side: THREE.DoubleSide });
     const soffitMat = new THREE.MeshStandardMaterial({ color: 0x8d8f89, emissive: 0x2a2b28, roughness: 1, side: THREE.DoubleSide });   // (in shade: lit a little)
-    const DECK = 1.3, PARAPET = 0.6, STEP = 4;
+    const DECK = 1.3, PARAPET = 0.6, STEP = 4, VERGES = [];
     const P = (d, lat, y) => at(d, lat).p.setY(y);
     // (a girder doesn't stand up over the deck where another track is too close for a train to pass it)
     const trackBy = (q, m = 2.6) => lintPaths.some(({ points: l }) => l.some((a, i) => { const b = l[i + 1]; if (!b || Math.abs(a[0] - q.x) > 12 || Math.abs(a[2] - q.z) > 12) return false; const ex = b[0] - a[0], ez = b[2] - a[2], u = Math.min(1, Math.max(0, ((q.x - a[0]) * ex + (q.z - a[2]) * ez) / (ex * ex + ez * ez || 1))); return Math.hypot(q.x - a[0] - ex * u, q.z - a[2] - ez * u) < m; }));
     // A strip of fill from d0 to d1: top edges L(d) and R(d), feet FL(d) and FR(d) at street level.
-    const fill = (d0, d1, L, R, FL, FR) => {
+    // The UP North's sides as the 2022 LiDAR has them (joined; assets/bank-north.js): upright walls, in steps in places, on the
+    // west above all, longer planted slopes on the east, and here and there a gravel shelf where a third track lay. At the stops
+    // the whole moves out to stand clear of the platforms.
+    const UPN_BANK = JOINED && opts.facades?.bank && (() => {
+      const B = opts.facades.bank, rows = { "-1": B.l, 1: B.r }, fr = [0, ...B.fr.slice(1, -1), 1];
+      const stops = ALL.filter((S) => S.stop > CLY.stop - 100), raw = (s, k, d) => { const u = Math.min(Math.max((d - B.d0) / B.step, 0), B.l.length - 1.001), i = Math.floor(u), l = rows[s]; return l[i][k] + (l[i + 1][k] - l[i][k]) * (u - i); };
+      const need = (d) => Math.max(5.05, ...stops.map((S) => { const away = Math.max(S.platFrom - 6 - d, d - (S.platTo + 6), 0); return away > 24 ? 0 : 10.2 - 5.15 * smooth(away / 24); }));
+      const bank = (s, k, d) => raw(s, k, d) + Math.max(0, need(d) - raw(s, 0, d)) + k * 0.01;
+      bank.fr = fr; return bank;
+    })();
+    const bankSides = (d0, d1, bank, runsAt, top) => {
+      const into = { grass: [], wall: [], gravel: [] }, y = (d, k) => top(d) - bank.fr[k] * (top(d) + 0.1);
+      for (const s of [-1, 1]) for (let k = 0; k + 1 < bank.fr.length; k++) {
+        const E = (d) => s * bank(s, k, d), F = (d) => s * bank(s, k + 1, d), rt = runsAt(E), rb = runsAt(F);
+        for (let j = 0; j + 1 < rt.length; j += 2) {
+          const lt = rt[j + 1] - rt[j], lb = rb[j + 1] - rb[j]; if (lt < 0.5 && lb < 0.5) continue;
+          const m = Math.max(1, Math.ceil(Math.max(lt, lb) / STEP)), row = [];
+          for (let i = 0; i <= m; i++) { const t = rt[j] + (i / m) * lt, u = rb[j] + (i / m) * lb; row.push([P(t, E(t), y(t, k)), P(u, F(u), y(u, k + 1)), t]); }
+          for (let i = 0; i < m; i++) {
+            const [a, b, t] = row[i], [c, e] = row[i + 1], mid = (t + row[i + 1][2]) / 2, run = Math.abs(F(mid)) - Math.abs(E(mid)), drop = y(mid, k) - y(mid, k + 1);
+            const kind = drop > 0.85 * run ? "wall" : bank.fr[k + 1] < 0.31 && run > 2.2 * drop ? "gravel" : "grass";
+            into[kind].push(...a.toArray(), ...b.toArray(), ...c.toArray(), ...b.toArray(), ...e.toArray(), ...c.toArray());
+            if (kind === "gravel" && run > 0.8) { const lift = (p) => [p.x, p.y + 0.03, p.z]; VERGES.push([[lift(a), lift(b), t, Math.min(run, 5.2)], [lift(c), lift(e), row[i + 1][2], Math.min(run, 5.2)]]); }
+          }
+        }
+      }
+      // grass from the foot out to where the corridor's own low bed ends (15.2 m on the west, 10 m on the east), which would show otherwise
+      for (const [s, edge] of [[-1, 15.2], [1, 9.95]]) {
+        const F = (d) => s * bank(s, bank.fr.length - 1, d), G = (d) => s * Math.max(edge, Math.abs(F(d)) - 0.3), r = runsAt((d) => s * Math.min(edge, Math.abs(F(d))));
+        for (let j = 0; j + 1 < r.length; j += 2) for (let m = Math.max(1, Math.ceil((r[j + 1] - r[j]) / STEP)), i = 0; i < m; i++) {
+          const t = r[j] + i / m * (r[j + 1] - r[j]), u = r[j] + (i + 1) / m * (r[j + 1] - r[j]); if (u - t < 0.05 || Math.abs(F(t)) > edge && Math.abs(F(u)) > edge) continue;
+          const inn = (d) => s * (Math.abs(F(d)) - 0.4), [a, b, c, e] = [P(t, inn(t), 0.004), P(t, G(t), 0.004), P(u, inn(u), 0.004), P(u, G(u), 0.004)];
+          into.grass.push(...a.toArray(), ...b.toArray(), ...c.toArray(), ...b.toArray(), ...e.toArray(), ...c.toArray());
+        }
+      }
+      for (const [kind, mat] of [["grass", slopeMat], ["wall", wallMat], ["gravel", topMat]]) if (into[kind].length) {
+        const g = new THREE.BufferGeometry(); g.setAttribute("position", new THREE.Float32BufferAttribute(into[kind], 3)); g.computeVertexNormals();
+        const o = new THREE.Mesh(g, mat); o.name = "upn-bank-" + kind; scene.add(o);
+      }
+    };
+    // bank: the measured shape of its sides, if there is one (UPN_BANK, below): bank(s, k, d) is how far out on side s (-1, 1) the k-th line down is
+    const fill = (d0, d1, L, R, FL, FR, bank = null) => {
       if (d1 - d0 < 1) return;
       const top = (d) => EMB(d) - 0.16, n = Math.max(1, Math.ceil((d1 - d0) / STEP)), dd = (i) => d0 + (i / n) * (d1 - d0);
       ribbon((i) => [P(dd(i), L(dd(i)), top(dd(i))), P(dd(i), R(dd(i)), top(dd(i)))], n, topMat);
+      if (JOINED && d1 > CLY.platTo + 600) {                      // joined: gravel to the edge, as the UP North is (Steven, 2026-12-28), with grass coming through it near the edges (assets/verge.js); not on the bridges
+        const G0 = Math.max(d0, CLY.platTo + 60), cuts = [G0, ...GAPS.filter(([a, b]) => b > G0 && a < d1).flatMap(([a, b, k]) => [a - 10.2 * Math.abs(k || 0) - 0.5, b + 10.2 * Math.abs(k || 0) + 0.5]), d1];
+        for (let j = 0; j + 1 < cuts.length; j += 2) { const a = cuts[j], b = cuts[j + 1], m = Math.ceil((b - a) / STEP); if (b - a < 1) continue;
+          for (const [E, s] of [[L, -1], [R, 1]]) VERGES.push(Array.from({ length: m + 1 }, (_, i) => { const d = a + (i / m) * (b - a), e = E(d), w = Math.min(5.2, Math.abs(e) - 3.7); return [P(d, e - s * w, top(d) + 0.03).toArray(), P(d, e, top(d) + 0.03).toArray(), d, w]; })); }
+      }
       const clamp = (d) => Math.min(Math.max(d, d0), d1);
       const gaps = GAPS.filter(([a, b]) => EMB((a + b) / 2) > 0.6 && b + 40 > d0 && a - 40 < d1);
       const cut = (e, k, E) => e + k * E(e + k * E(e));            // where a bridge's end, skewed with its street, meets the edge E
       // the sides, broken at each bridge: the fill along each edge stops and starts again where the street crosses that edge
       const runsAt = (E) => { const r = [d0]; for (const [a, b, k] of gaps) r.push(clamp(cut(a, k, E)), clamp(cut(b, k, E))); r.push(d1); return r; };
-      for (const [E, F] of [[L, FL], [R, FR]]) {
+      if (bank) bankSides(d0, d1, bank, runsAt, top); else for (const [E, F] of [[L, FL], [R, FR]]) {
         const rt = runsAt(E), rb = runsAt(F);
         for (let j = 0; j + 1 < rt.length; j += 2) {
           const lt = rt[j + 1] - rt[j], lb = rb[j + 1] - rb[j];
@@ -2217,8 +2358,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // across: the abutments facing each street (square to it), and the fill's ends where the strip stops at full height
       const face = (e, k) => {                                    // (down to the street where it dips under: DIPS)
         const lats = [FL, L, R, FR].map((E) => E(e)), ys = [-0.1, top(e), top(e), -0.1];
+        if (bank) { const K = bank.fr.length; lats.length = ys.length = 0; for (let j = K - 1; j >= 0; j--) { lats.push(-bank(-1, j, e)); ys.push(top(e) - bank.fr[j] * (top(e) + 0.1)); } for (let j = 0; j < K; j++) { lats.push(bank(1, j, e)); ys.push(top(e) - bank.fr[j] * (top(e) + 0.1)); } }
         const low = (dd, lat) => { const p = at(dd, lat).p; return -0.1 - streetDip(p.x, p.z); };
-        ribbon((i) => [P(clamp(e + k * lats[i]), lats[i], low(clamp(e + k * lats[i]), lats[i])), P(clamp(e + k * lats[i]), lats[i], ys[i])], 3, wallMat);
+        ribbon((i) => [P(clamp(e + k * lats[i]), lats[i], low(clamp(e + k * lats[i]), lats[i])), P(clamp(e + k * lats[i]), lats[i], ys[i])], lats.length - 1, wallMat);
       };
       for (const e of [d0, d1]) if (EMB(e) > 0.6 && !inGap(e)) face(e, 0);
       for (const [a, b, k] of gaps) {
@@ -2237,12 +2379,21 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       // (in the south, wider on the east where CN's track runs beside ours, to take it: introEmb.beside)
       const wide = (d, edge, out) => { const c = cor === SOUTH && introEmb?.beside(d); return c ? edge + Math.max(0, c.lat + 3 + out - edge) * c.w : edge; };
       if (cor === NORTH_A) { fill(a, b, LOW.topL, LOW.topR, (d) => cor.latLAt(s(d)), (d) => cor.latRAt(s(d))); continue; }
-      fill(a, b, (d) => Math.min(cor.latL + 0.9 * EMB(d), -10.2), (d) => wide(d, Math.max(cor.latRAt(s(d)) - 0.9 * EMB(d), Math.min(10.2, cor.latRAt(s(d)))), 0),
+      // (joined, north of Howard/Clark's platforms: only as wide as the Evanston film has it, a deck between its girders and grass slopes)
+      const N1 = JOINED && cor === NORTH_B ? HC.stop + 24.5 : Infinity;
+      if (N1 < b) {
+        fill(N1, b, () => -5.05, () => 5.05, (d) => -5.05 - 1.15 * EMB(d), (d) => 5.05 + 1.15 * EMB(d));
+        const cuts = [N1, ...GAPS.filter(([p, q]) => p > N1 && q < b).flatMap(([p, q]) => [p - 1, q + 1]), b];
+        for (let j = 0; j + 1 < cuts.length; j += 2) for (const [e, f] of [[-16, -10], [10, 13]]) ribbon((i) => { const d = cuts[j] + i / 40 * (cuts[j + 1] - cuts[j]); return [P(d, e, 0.02), P(d, f, 0.02)]; }, 40, slopeMat);
+      }
+      if (N1 < Infinity && UPN_BANK) { const K = UPN_BANK.fr.length - 1; fill(a, N1, (d) => -UPN_BANK(-1, 0, d), (d) => UPN_BANK(1, 0, d), (d) => -UPN_BANK(-1, K, d), (d) => UPN_BANK(1, K, d), UPN_BANK); continue; }
+      fill(a, Math.min(b, N1), (d) => Math.min(cor.latL + 0.9 * EMB(d), -10.2), (d) => wide(d, Math.max(cor.latRAt(s(d)) - 0.9 * EMB(d), Math.min(10.2, cor.latRAt(s(d)))), 0),
         () => cor.latL, (d) => wide(d, cor.latRAt(s(d)), 0.9 * EMB(d)));
     }
     // the UP Northwest's two tracks on their own fill beside ours, as they curve away west after Clybourn
     const nw = (d) => -12.5 - upnwAway(d - JOIN_D);
     fill(Math.max(JOIN_D, OGE, span(NORTH_A)[0]), UPNW_END, (d) => nw(d) - 3.5, (d) => Math.min(nw(d) + 3.5, -10.2), (d) => nw(d) - 3.5, (d) => Math.min(nw(d) + 3.5, -10.2));
+    if (VERGES.length) scene.add(verge({ THREE, strips: VERGES }));
   }
 
   /* ---- the bridges over the Metra Electric (OVERS): the footbridges' concrete decks rise from each end to OVER_DECK over
@@ -2391,6 +2542,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   /* ---- the opening's area, south of 59th (city.introArea: tools/build-intro-area.mjs): trees thick in its woods and
           scattered over its parks, along its residential streets, and wherever OpenStreetMap has one mapped; kept off
           streets, paths, buildings, water, the railway and the Obama Center's grounds (it has its own) ---- */
+  const ownSpots = []; let LINE_LENS = new Map();
   if (city.introArea) {
     const [AW, AN, AE, AS] = city.introArea, inArea = (x, z) => x > AW && x < AE && z > AN && z < AS;
     const hash = (n) => { const x = Math.sin(n * 63.1 + 29.9) * 43758.5453; return x - Math.floor(x); };
@@ -2492,6 +2644,25 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         }
       }
     });
+    ownSpots.push(...spots);                                       // (for the joined ride's tools/make-backdrop.mjs)
+    if (opts.facades?.trees) {                                      // joined: round 63rd St the South Chicago film's own trees, so the dissolve there doesn't move them
+      const { trees, owned } = opts.facades, has = new Set(owned), mine = (x, z) => has.has(Math.floor(x / 20) + "," + Math.floor(z / 20));
+      const keep = spots.filter((t) => !mine(t.x, t.z)); spots.length = 0; for (const t of keep) spots.push(t);
+      for (const [x, z, h, r, c] of trees) spots.push({ x, z, h, r, c });
+      // and round Howard/Clark the Evanston film's
+      const line = opts.facades.lineTrees || [], byLine = new Set(line.map((q) => Math.floor(q[0] / 20) + "," + Math.floor(q[1] / 20)));
+      for (const [x, z, h, r, c] of opts.facades.north) if (!nearRailway(x, z, 6) && !byLine.has(Math.floor(x / 20) + "," + Math.floor(z / 20))) spots.push({ x, z, h, r, c });
+      // and those beside the UP North from Clybourn up, as they stood in the 2022 LiDAR (brag-output/2026-12-26-cab-ride-joined/tools/line-trees.py):
+      // on the embankment's sides too, but clear of the tracks' bed, the platforms, the bridges and the modelled places. In lengths of 700 m, so those out of sight aren't drawn
+      const lens = LINE_LENS = new Map(), stops = ALL.filter((S) => S.stop > CLY.stop - 200), LL = []; for (let d = CLY.stop - 400; d <= LENGTH + 200; d += 10) { const q = at(Math.min(d, LENGTH), 0).p; LL.push([d, q.x, q.z]); }
+      for (const [x, z, h, r, c] of line) {
+        let b = Infinity, k = 0; for (let i = 0; i < LL.length; i++) { const e = (LL[i][1] - x) ** 2 + (LL[i][2] - z) ** 2; if (e < b) { b = e; k = i; } }
+        const d = LL[k][0], off = Math.sqrt(b), stop = stops.some((S) => d > S.platFrom - 8 && d < S.platTo + 40);
+        if (off < (stop ? 15 : 10.5) + r * 0.5 || off < 24 && nearOver(d, 10) || MODEL_SITES.some((s) => inside(x, z, s))) continue;
+        const L = Math.floor(d / 700) + (off < 45 ? "n" : "f"); if (!lens.has(L)) lens.set(L, []); lens.get(L).push({ x, z, h, r, c });
+      }
+      if (LOOK) for (const [k, list] of lens) scene.add(...LOOK.leafyTrees(list, k.endsWith("f")));
+    }
     if (LOOK) {                                                    // (in full beside the railway, where the camera passes; a lighter kind beyond)
       const beside = (t) => nearRailway(t.x, t.z, 45);
       scene.add(...LOOK.leafyTrees(spots.filter(beside)), ...LOOK.leafyTrees(spots.filter((t) => !beside(t)), true));
@@ -2507,6 +2678,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
   }
 
+  // (joined: what changes with the train's speed underground; see the bore)
+  const SMEAR = { value: 0 }, SLOW = 54, fading = [];
+  const fades = (mat) => { mat.transparent = true; fading.push(mat); return mat; };
+  const faint = (mat) => { mat.transparent = true; staying.push(mat); return mat; }, staying = [];   // (the few that stay go half as strong, so that one passing isn't a blink)
+  const streakMat = new THREE.MeshBasicMaterial({ color: 0xfff1d6, transparent: true, opacity: 0, depthWrite: false });
+  const setSmear = (t) => {
+    const perFrame = speedAt(t) / FPS, s = smooth((perFrame - 0.7) / 1.5);   // (metres a frame: from 8 mph, whole by 25)
+    SMEAR.value = s; streakMat.opacity = 0.6 * s; streakMat.visible = s > 0.004;
+    for (const m of staying) m.opacity = 1 - 0.55 * s;
+    for (const m of fading) { m.opacity = 1 - s; m.visible = s < 0.996; m.depthWrite = s < 0.5; }
+  };
   /* ---- our own overhead line, the whole way: a contact wire in the open,
           following the track down the ramps, and a rigid conductor rail hung
           from the roof underground (assumed, like the tunnel itself) ---- */
@@ -2519,6 +2701,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const pts = [], sd = sideFn(c);
       for (let d = d0; d < d1; d += 3) pts.push(at(d, sd(d), wireAt(d)).p);
       pts.push(at(d1, sd(d1), wireAt(d1)).p);
+      lintWires.push({ name: "our overhead line", points: pts });
       return new THREE.CatmullRomCurve3(pts);
     };
     const copper = new THREE.MeshBasicMaterial({ color: 0x2c3030 });
@@ -2539,9 +2722,9 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const BORE_ROOF = CY + Math.sqrt(R * R - OFF * OFF) - 0.05;
     const hang = [];
     for (let d = Math.ceil(PORTAL / LIGHT_EVERY) * LIGHT_EVERY + LIGHT_EVERY / 2; d < PORTAL2; d += LIGHT_EVERY) hang.push(d);
-    const hangers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 1, 0.09), steel, hang.length * 2);
+    const hangers = new THREE.InstancedMesh(new THREE.BoxGeometry(0.09, 1, 0.09), JOINED ? fades(steel.clone()) : steel, hang.length * 2);
     const clamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.2, 0.16, 0.34),
-      new THREE.MeshStandardMaterial({ color: 0x7a3b2a, roughness: 0.7 }), hang.length * 2);   // insulators
+      JOINED ? fades(new THREE.MeshStandardMaterial({ color: 0x7a3b2a, roughness: 0.7 })) : new THREE.MeshStandardMaterial({ color: 0x7a3b2a, roughness: 0.7 }), hang.length * 2);   // insulators
     // in the halls, from a steel beam across the tracks between the galleries' edges
     const inHall = (d) => STN.some((S) => S.hall && d > S.boxFrom + 2 && d < S.boxTo - 2 && !(d > S.bridge[0] - 1 && d < S.bridge[1] + 1));
     const hallBeams = hang.filter(inHall), xBeams = new THREE.InstancedMesh(new THREE.BoxGeometry(PLAT_OUT * 2, 0.22, 0.16), new THREE.MeshBasicMaterial({ color: 0xc9cfd0 }), hallBeams.length);   // painted light, like the hall's steel
@@ -2610,12 +2793,23 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); scene.add(m);
   };
   /* ---- the bore, in lengths between the portals and the station boxes ---- */
+  // (joined, at 6x: the train covers up to 4 m a frame and the lamps are 9 m apart, so light and dark swapped nearly every frame,
+  // a strong flicker (Star:Line, 2026-12-27). As it speeds up (SMEAR, 0 to 1, set in drawScene) the lamps run into a streak of light, their
+  // pools into an even glow, and the ribs and hangers fade but for one every SLOW m; that, and a slow swell in the glow, still show the speed)
+  const swell = (d) => 1 + 0.2 * Math.cos(2 * Math.PI * d / SLOW), POOL_MEAN = Math.sqrt(6 * Math.PI) / LIGHT_EVERY;
+  const smeared = (mat, geo, even) => {                           // the vertex colours go over to `even` with SMEAR
+    if (!JOINED) return mat;
+    geo.setAttribute("colorEven", new THREE.BufferAttribute(even, 3));
+    mat.onBeforeCompile = (sh) => { sh.uniforms.smear = SMEAR; sh.vertexShader = "attribute vec3 colorEven;\nuniform float smear;\n" + sh.vertexShader.replace("#include <color_vertex>", "#include <color_vertex>\n vColor.rgb = mix(vColor.rgb, colorEven, smear);"); };
+    mat.customProgramCacheKey = () => "smeared"; return mat;
+  };
   const bore = (d0, d1) => {
     const span = d1 - d0, TUB = Math.ceil(span / 1.3), RAD = 36;
     const curve = subCurve(d0, d1, 0, CY);
     const g = new THREE.TubeGeometry(curve, TUB, R, RAD, false);
     const colors = new Float32Array(g.attributes.position.count * 3);
     const pools = new Float32Array(g.attributes.position.count * 3);
+    const evenC = new Float32Array(colors.length), evenP = new Float32Array(colors.length);
     for (let i = 0; i <= TUB; i++) {
       const d = d0 + (i / TUB) * span;
       const near = Math.abs(((d + LIGHT_EVERY / 2) % LIGHT_EVERY) - LIGHT_EVERY / 2);
@@ -2628,25 +2822,35 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         const side = Math.pow(Math.max(0, Math.cos(ang - 2.85)), 2) + Math.pow(Math.max(0, Math.cos(ang - 0.3)), 2);
         const v = 0.2 + 0.7 * pool * side + 0.9 * spill;
         colors[k] = v; colors[k + 1] = v * 0.93; colors[k + 2] = v * 0.82;
+        const e = 0.7 * POOL_MEAN * swell(d) * side + 0.9 * spill;
+        evenC[k] = 0.2 + e; evenC[k + 1] = (0.2 + e) * 0.93; evenC[k + 2] = (0.2 + e) * 0.82; evenP[k] = e; evenP[k + 1] = e * 0.93; evenP[k + 2] = e * 0.82;
         pools[k] = v - 0.2; pools[k + 1] = (v - 0.2) * 0.93; pools[k + 2] = (v - 0.2) * 0.82;
       }
     }
     g.setAttribute("color", new THREE.BufferAttribute(colors, 3));
-    scene.add(new THREE.Mesh(g, new THREE.MeshStandardMaterial({
-      color: 0x8f9698, roughness: 0.92, metalness: 0, side: THREE.BackSide, vertexColors: true })));
+    scene.add(new THREE.Mesh(g, smeared(new THREE.MeshStandardMaterial({
+      color: 0x8f9698, roughness: 0.92, metalness: 0, side: THREE.BackSide, vertexColors: true }), g, evenC)));
     // the lamp pools glow on their own, so add them again as an unlit, additive shell
     const shell = new THREE.TubeGeometry(curve, TUB, R - 0.02, RAD, false);
     shell.setAttribute("color", new THREE.BufferAttribute(pools, 3));
-    scene.add(new THREE.Mesh(shell, new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide,
-      transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false })));
+    scene.add(new THREE.Mesh(shell, smeared(new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide,
+      transparent: true, opacity: 0.85, blending: THREE.AdditiveBlending, depthWrite: false }), shell, evenP)));
     const nRibs = Math.floor((span - 4) / RIB_EVERY);
-    const ribs = new THREE.InstancedMesh(new THREE.TorusGeometry(R - 0.06, 0.1, 6, 56),
-      new THREE.MeshStandardMaterial({ color: 0x454b4e, roughness: 0.9 }), nRibs);
-    for (let i = 0; i < nRibs; i++) place(ribs, i, d0 + 3 + i * RIB_EVERY, 0, CY);
-    scene.add(ribs);
+    const ribGeo = new THREE.TorusGeometry(R - 0.06, 0.1, 6, 56), ribMat = new THREE.MeshStandardMaterial({ color: 0x454b4e, roughness: 0.9 });
+    const stay = (i) => !JOINED || i % Math.round(SLOW / RIB_EVERY) === 0, all = Array.from({ length: Math.max(0, nRibs) }, (_, i) => i);
+    for (const [list, mat] of [[all.filter(stay), JOINED ? faint(ribMat) : ribMat], [all.filter((i) => !stay(i)), JOINED && fades(ribMat.clone())]]) {
+      if (!list.length) continue;
+      const ribs = new THREE.InstancedMesh(ribGeo, mat, list.length);
+      list.forEach((i, n) => place(ribs, n, d0 + 3 + i * RIB_EVERY, 0, CY));
+      if (JOINED) ribs.renderOrder = 1;                           // (over the glow, as when it was all opaque)
+      scene.add(ribs);
+    }
     const first = Math.ceil(d0 / LIGHT_EVERY) * LIGHT_EVERY, nL = Math.max(0, Math.floor((d1 - first) / LIGHT_EVERY));
     const lamps = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.24, 1.1),
-      new THREE.MeshBasicMaterial({ color: 0xfff1d6 }), nL * 2);
+      JOINED ? fades(new THREE.MeshBasicMaterial({ color: 0xfff1d6 })) : new THREE.MeshBasicMaterial({ color: 0xfff1d6 }), nL * 2);
+    if (JOINED) for (const s of [-1, 1]) {
+      const streak = new THREE.Mesh(new THREE.TubeGeometry(subCurve(d0 + 1, d1 - 1, s * (R - 0.42), CY + 1.55), Math.ceil(span / 3), 0.075, 5, false), streakMat); streak.renderOrder = 2; scene.add(streak);
+    }
     for (let i = 0; i < nL; i++) {
       place(lamps, i * 2, first + i * LIGHT_EVERY, -(R - 0.42), CY + 1.55);
       place(lamps, i * 2 + 1, first + i * LIGHT_EVERY, R - 0.42, CY + 1.55);
@@ -2687,6 +2891,20 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const teal = new THREE.MeshBasicMaterial({ color: 0x15a3bb, side: THREE.DoubleSide });
   const glass = new THREE.MeshBasicMaterial({ color: 0xbfe3ea, transparent: true, opacity: 0.38, side: THREE.DoubleSide, depthWrite: false });
   const handrail = new THREE.MeshBasicMaterial({ color: 0x59636a, side: THREE.DoubleSide });
+  /* a metal picket fence across each platform's end, as at the South Chicago stops (Steven, 2026-12-27: "every station platform
+     that does not have a fence at the end needs to have one"): from lateral la to lb at d. Drawn in one go by addFences() */
+  const FENCE = [], FENCE_IN = 0.85;                              // it starts this far from the platform's edge: 8 ft from the track's middle (the linter's track-too-close)
+  const endFence = (d, la, lb) => {
+    const w = Math.abs(lb - la), box = (lat, up, sx, sy, sz) => { const q = at(d, lat, up), m = new THREE.Object3D(); m.position.copy(q.p); m.lookAt(q.p.clone().add(q.tan)); m.scale.set(sx, sy, sz); m.updateMatrix(); FENCE.push(m.matrix); };
+    const n = Math.max(1, Math.round(w / 1.4)), k = Math.round(w / 0.15);
+    for (let i = 0; i <= n; i++) box(la + (lb - la) * i / n, PLAT_UP + 0.56, 0.06, 1.12, 0.06);
+    for (const [y, h] of [[0.14, 0.035], [0.98, 0.035], [1.12, 0.055]]) box((la + lb) / 2, PLAT_UP + y, w, h, 0.045);
+    for (let i = 1; i < k; i++) box(la + (lb - la) * i / k, PLAT_UP + 0.56, 0.018, 0.84, 0.018);
+  };
+  const addFences = () => {
+    const m = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), new THREE.MeshStandardMaterial({ color: 0x3c4347, roughness: 0.55, metalness: 0.35 }), FENCE.length);
+    FENCE.forEach((x, i) => m.setMatrixAt(i, x)); m.castShadow = true; m.frustumCulled = false; scene.add(m);
+  };
   const daylight = new THREE.MeshBasicMaterial({ color: 0xfdfaf0, side: THREE.DoubleSide });
   const fitting = new THREE.MeshBasicMaterial({ color: 0xfffaf0 });
 
@@ -2837,6 +3055,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // The platforms are hollow: close them at each end, or a train in the tunnel sees under them.
     for (const d of [F + 0.04, T - 0.04]) {
       for (const sg of [-1, 1]) ribbon((i) => [at(d, sg * (i ? PLAT_OUT : PLAT_IN), -0.14).p, at(d, sg * (i ? PLAT_OUT : PLAT_IN), PLAT_UP).p], 1, darkMat);
+      for (const sg of [-1, 1]) endFence(d + (d < (F + T) / 2 ? 0.2 : -0.2), sg * (PLAT_IN + FENCE_IN), sg * (PLAT_OUT - 0.06));
     }
     if (S.hall) hall(S);
     else {
@@ -3059,6 +3278,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       along(F, T, sg * (PLAT_IN + 0.08), PLAT_UP + 0.012, sg * (PLAT_IN + 0.68), PLAT_UP + 0.012, yellow);   // tactile edge
       along(F, T, sg * (OUT - 0.03), PLAT_UP + 0.85, sg * (OUT - 0.03), PLAT_UP + 1.1, teal); // CrossTowner-teal band
       for (const d of [F, T]) ribbon((i) => [at(d, sg * (i ? OUT : PLAT_IN), -0.12).p, at(d, sg * (i ? OUT : PLAT_IN), PLAT_UP).p], 1, conc);
+      for (const d of [F + 0.12, T - 0.12]) endFence(d, sg * (PLAT_IN + FENCE_IN), sg * (OUT - 0.15));
       // canopy: a roof sloping to the back, a teal fascia, and a row of posts
       // (with a mezzanine, each canopy runs on 0.5 m under it, its end parallel to the mezzanine's edge: Steven, 2026-12-08)
       const CE = (lat) => (stair.mezz ? M0f(lat) + 0.5 : CAN1), n = Math.ceil((CE(sg * 4.2) - CAN0) / 3);
@@ -3597,6 +3817,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const BACK = stair?.back || 0;
     for (const e of [lo, hi]) if (BACK !== (e === lo ? -1 : 1)) strip(F, T, e, e, -0.12, PLAT_UP, face);
     for (const d of [F, T]) ribbon((i) => { const lat = i ? hi(d) : lo(d); return [at(d, lat, -0.12).p, at(d, lat, PLAT_UP).p]; }, 1, conc);
+    for (const d of [F + 0.12, T - 0.12]) endFence(d, lo(d) + (BACK === -1 ? 0.06 : FENCE_IN), hi(d) - (BACK === 1 ? 0.06 : FENCE_IN));
     if (BACK !== -1) strip(F, T, off(lo, 0.08), off(lo, 0.68), PLAT_UP + 0.012, PLAT_UP + 0.012, yellow);
     if (BACK !== 1) strip(F, T, off(hi, -0.68), off(hi, -0.08), PLAT_UP + 0.012, PLAT_UP + 0.012, yellow);
     if (BACK) {
@@ -3649,10 +3870,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     const n8 = (d0, d1, a, ya, yb, mat) => ribbon((i) => { const d = d0 + i * (d1 - d0) / 8; return [at(d, a(d), ya(d)).p, at(d, a(d), yb(d)).p]; }, 8, mat);
     for (const e of [sL, sR]) {
-      if (mcc) {                                                   // McCormick Place's: a wall to the ceiling toward our track, a handrail on the other side
+      if (mcc) {                                                   // McCormick Place's: a wall to the ceiling toward our track, glass and a handrail on the other side
         const wallE = BACK < 0 ? sR : sL;                          // (on a side platform, toward its track)
         if (e === wallE) n8(EX0, EX0 + RUN + 0.6, off(e, BACK < 0 ? 0.04 : -0.04), () => PLAT_UP, () => stair.ceiling, std(0xd8dad5));   // (clear of the treads' ends)
-        else { n8(EX0, EX0 + RUN + 0.6, e, (d) => yAt(d) - 0.4, (d) => yAt(d) + 0.05, conc); n8(EX0, EX0 + RUN + 0.6, e, (d) => yAt(d) + 0.9, (d) => yAt(d) + 0.96, handrail); }
+        else { n8(EX0, EX0 + RUN + 0.6, e, (d) => yAt(d) - 0.4, (d) => yAt(d) + 0.05, conc); n8(EX0, EX0 + RUN + 0.6, e, (d) => yAt(d) + 0.05, (d) => yAt(d) + 1.0, glass); n8(EX0, EX0 + RUN + 0.6, e, (d) => yAt(d) + 1.0, (d) => yAt(d) + 1.08, handrail); }   // (glass, as at the other stops: Steven, 2026-12-27)
       } else if (stair.reach) {                                    // up: stringers, glass balustrades and handrails, sloping with it
         n8(EX0, EX0 + RUN + 0.6, e, (d) => yAt(d) - 0.4, (d) => yAt(d) + 0.05, conc);
         n8(EX0, EX0 + RUN + 0.6, e, (d) => yAt(d) + 0.05, (d) => yAt(d) + 1.0, glass);
@@ -3927,6 +4148,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (h < 1.5 || nearRailway(p.x, p.y, -1.5)) continue;       // none on the railway, and none where the ramp is nearly down
       const g = new THREE.BoxGeometry(0.8, h - THICK, 0.8); g.translate(p.x, (h - THICK) / 2, p.y); scene.add(new THREE.Mesh(g, pierMat));
     }
+    {                                                              // and one standing on 18th's platform, with a beam across under the deck (Steven, 2026-12-27; assumed)
+      const mid = (d) => { const [a, b] = M18.island.edges(d); return (a + b) / 2; }; let d = bridgeCross(0); for (let i = 0; i < 4; i++) d = bridgeCross(mid(d));
+      const q = at(d, mid(d)), A = P[3], B = P[5], across = Math.atan2(-(B.y - A.y), B.x - A.x), foot = q.p.y - 0.1, top = BRIDGE_DECK - THICK, CAP = 0.7;
+      const col = new THREE.Mesh(new THREE.CylinderGeometry(0.42, 0.42, top - CAP - foot, 28), pierMat); col.position.set(q.p.x, (foot + top - CAP) / 2, q.p.z);
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(1.0, CAP, BRIDGE_W - 0.3), pierMat); cap.position.set(q.p.x, top - CAP / 2, q.p.z); cap.rotation.y = across;
+      for (const m of [col, cap]) { m.castShadow = true; m.receiveShadow = true; scene.add(m); }
+      COLUMNS.push({ x: q.p.x, z: q.p.z, r: 0.42 });
+    }
+    addFences();
   }
 
   // Who is on the train's own platform before and after its doors have been open: `boarders` get on
@@ -4162,10 +4392,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   };
   // train status: the consist and its doors, and four indicators; with BATTERY, "Pantograph" turns to "Battery" (in
   // teal) once the pantograph is down (onBattery, set in drawScene)
-  let onBattery = false;
+  let onBattery = false, statusOpen = false, statusBrake = false;
   const status = screen(0.3, 0.115, (c, w, h) => {
     c.fillStyle = "#0b1a24"; c.fillRect(0, 0, w, h);
     c.fillStyle = "#8fa5b3"; c.font = "600 26px Helvetica, Arial, sans-serif"; c.fillText("X1  Highland Park", 18, 36);
+    if (JOINED) {                                          // (as the newer films' assets/dash.js draws it: the doors and brakes yellow when open and on)
+      c.save(); c.scale(1, h / 196);
+      c.fillStyle = "#0b1a24"; c.fillRect(0, 0, 512, 196); c.fillStyle = "#8fa5b3"; c.fillText("X1  Highland Park", 18, 36);
+      for (let i = 0; i < 4; i++) { c.fillStyle = "#1d3a4a"; c.fillRect(18 + i * 120, 54, 112, 46); c.fillStyle = statusOpen ? "#f4c400" : "#35d07f"; for (const x of [32, 102]) c.fillRect(x + i * 120, 84, 14, 10); }
+      ["HVAC", "Brakes", onBattery ? "Battery" : "Pantograph", "Doors"].forEach((s, i) => { c.fillStyle = "#16303d"; c.fillRect(18 + i * 122, 118, 110, 64); c.fillStyle = "#5f7887"; c.font = "500 19px Helvetica, Arial, sans-serif"; c.fillText(s, 26 + i * 122, 146); c.fillStyle = i === 3 && statusOpen || i === 1 && statusBrake ? "#f4c400" : i === 2 ? "#15a3bb" : "#35d07f"; c.fillRect(26 + i * 122, 160, 60, 8); });
+      c.restore(); return;
+    }
     for (let i = 0; i < 4; i++) {                        // the consist: four cars and their doors
       c.fillStyle = "#1d3a4a"; c.fillRect(18 + i * 120, 70, 112, 46);
       c.fillStyle = "#35d07f"; c.fillRect(32 + i * 120, 100, 14, 10); c.fillRect(102 + i * 120, 100, 14, 10);
@@ -4191,7 +4428,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     m.position.z = 0.027; g.add(m);
     if (MINIMAP) { tex.anisotropy = 8; signals = { c, tex, g, m }; }
   }
-  {
+  if (!JOINED) {
     const g = new THREE.Group();                           // left: a lit round gauge and a keypad
     g.position.set(-0.8, -0.5, -0.97); g.rotation.set(TILT, 0.45, 0, "YXZ"); camera.add(g);
     g.add(new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.2, 0.05), trim));
@@ -4204,7 +4441,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       k.position.set(-0.085 + (i % 3) * 0.028, 0.045 - Math.floor(i / 3) * 0.022, 0.027); g.add(k);
     }
   }
-  {                                                       // master controller: a black T-handle on a short stalk (left of the map screen)
+  if (!JOINED) {                                          // master controller: a black T-handle on a short stalk (left of the map screen)
     const grip = new THREE.MeshBasicMaterial({ color: 0x2c3236, fog: false }), stalk = new THREE.MeshBasicMaterial({ color: 0x3d4448, fog: false });
     const shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.011, 0.014, 0.13, 10), stalk);
     shaft.position.set(0.4, -0.5, -0.9); shaft.rotation.x = -0.3; camera.add(shaft);
@@ -4236,7 +4473,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     c.fillStyle = "#071216"; c.fillRect(0, 0, W, H);
     c.fillStyle = "#0d2229"; c.fillRect(0, 0, W, 54);
     c.textBaseline = "middle"; c.textAlign = "left";
-    c.fillStyle = "#7fd3e0"; c.font = "600 30" + FONT; c.fillText("CrossTowner", 22, 28);
+    c.fillStyle = "#7fd3e0"; c.font = "600 30" + FONT; c.fillText(JOINED ? "CrossTowner X1" : "CrossTowner", 22, 28);
     c.textAlign = "right"; c.fillStyle = doorsOpen ? "#f4c400" : "#35d07f";
     c.fillText(doorsOpen ? "DOORS OPEN" : "DOORS CLOSED", W - 22, 28);
     // speed arc
@@ -4269,20 +4506,20 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const S of CALLS) { c.fillStyle = S.stop <= dist + 0.5 ? "#15a3bb" : "#3d5a63"; c.beginPath(); c.arc(X(S.stop), y, 8, 0, Math.PI * 2); c.fill(); }
     c.fillStyle = "#fff"; c.beginPath(); c.arc(X(dist), y, 11, 0, Math.PI * 2); c.fill();
     c.fillStyle = "#5c7c86"; c.font = "500 22" + FONT;
-    c.fillText("Hyde Park", x0, y + 36); c.textAlign = "right"; c.fillText("Rogers Park", x1, y + 36);
+    c.fillText(JOINED ? "63rd" : "Hyde Park", x0, y + 36); c.textAlign = "right"; c.fillText(JOINED ? "Howard/Clark" : "Rogers Park", x1 + (JOINED ? 14 : 0), y + 36);
     dispTex.needsUpdate = true;
   }
 
   /* ---- light: daylight outside, headlights and lamps below ---- */
   // (in hq the sky's environment map lights the shade, so the hemisphere light drops to a third and the ambient light goes:
   // otherwise the shade is lit twice and the shadows wash out)
-  const HEMI = HQ ? 0.5 : 1.5;
-  const hemi = new THREE.HemisphereLight(LIGHT ? 0xdbe7f4 : 0xdfeaf5, LIGHT ? 0x55524a : 0x2a2a28, HEMI);   // (LIGHT: bluer from the sky, and some back up off the ground)
+  const HEMI = HQ ? 0.5 : JOINED ? 1.25 : 1.5;
+  const hemi = new THREE.HemisphereLight(JOINED ? 0xcfe0f6 : LIGHT ? 0xdbe7f4 : 0xdfeaf5, JOINED ? 0x9a9383 : LIGHT ? 0x55524a : 0x2a2a28, HEMI);   // (LIGHT: bluer from the sky, and some back up off the ground)
   const sun = new THREE.DirectionalLight(LIGHT ? 0xfff0dc : 0xfff3e0, SUN_LIGHT);
   sun.position.set(0.42, 0.78, 0.46);
   const ambient = new THREE.AmbientLight(0x8fa3b0, 0.16);
   scene.add(hemi, sun);
-  if (!HQ) scene.add(ambient);
+  if (!HQ && !JOINED) scene.add(ambient);
   // The sun casts soft shadows, but only the train's, and only in the shots from outside: the shadow map is drawn
   // just for those frames (drawScene), in a box that follows the train, and falls on the train itself and on
   // a strip along the track that shows nothing but shadow.
@@ -4300,7 +4537,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const th = ((r + 0.5) / H) * Math.PI, y = Math.cos(th), sn = Math.sin(th);
       for (let c = 0; c < W; c++) {
         const h = Math.max(0, y);
-        col.copy(HAZE).lerp(midc, smooth(h * 6)).lerp(top, smooth(h * 1.4));   // (the dome's own gradient, as above)
+        if (!JOINED) col.copy(HAZE).lerp(midc, smooth(h * 6)).lerp(top, smooth(h * 1.4));   // (the dome's own gradient, as above)
+        else if (h < 0.22) col.copy(HAZE).lerp(midc, smooth(h / 0.22)); else col.copy(midc).lerp(top, smooth((h - 0.22) / 0.78));   // (joined: the other two films' sky)
         const ph = ((c + 0.5) / W) * Math.PI * 2, q = cloudAt(-Math.cos(ph) * sn, y, Math.sin(ph) * sn, tx, tz);
         if (q) col.lerp(tmp.copy(lit).lerp(shade, q.dark).lerp(HAZE, q.far), q.a);
         const i = (r * W + c) * 4; tmp.copy(col).convertLinearToSRGB();
@@ -4310,7 +4548,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     cx.putImageData(img, 0, 0);
     const tex = new THREE.CanvasTexture(cvs); tex.colorSpace = THREE.SRGBColorSpace; tex.anisotropy = 8;
     sky.geometry.dispose(); sky.geometry = new THREE.SphereGeometry(7000, 128, 64);
-    sky.material.dispose(); sky.material = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false });
+    sky.material.dispose(); sky.material = new THREE.MeshBasicMaterial({ map: tex, side: THREE.BackSide, fog: false, depthWrite: false, toneMapped: !JOINED });
   }
   renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFShadowMap; renderer.shadowMap.autoUpdate = false;
   sun.castShadow = true; scene.add(sun.target);
@@ -4408,7 +4646,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
      open-air Metra Electric and UP North beyond, easing between them on the runs
      either side (McCormick Place to 18th, and out of Clybourn). The stops are
      the exception (see DWELL). */
-  const SPEEDUP = 4, SPEEDUP_ENDS = 8;
+  const SPEEDUP = JOINED ? 6 : 4, SPEEDUP_ENDS = JOINED ? 6 : 8;           // (joined: 6x from end to end, Steven, 2026-12-27)
   // Each stop is DWELL_REAL (60 s) or 30 s on the clock (realDwellOf) but DWELL on screen at the stops shown in full (FULL_STOPS) and DWELL_SHORT
   // at the rest: partway through, the film dissolves over XFADE (XFADE_SHORT) seconds to the end of the stop (the clock
   // running on through what is skipped), by when the people waiting have boarded and those getting off are on their way out.
@@ -4421,7 +4659,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // at 59th between the chase and the cab, VIEW_59 longer standing there; at Union Station from VIEW_US_IN after the train stops
   const VIEWS = opts.platform !== null,   // (tools that only want the timing pass nothing, and get them)
      VIEW_59 = VIEWS ? 7.0 : 0, VIEW_US = VIEWS ? 7.6 : 0, VIEW_US_IN = 1.5;
-  const OPEN_STAND = 2.5, HANDOFF = 2.0, FIRST_DWELL = 10.0 + VIEW_59;
+  const OPEN_STAND = JOINED ? 1.0 : 2.5, HANDOFF = 2.0, FIRST_DWELL = 10.0 + VIEW_59;
   const dwellOf = (S) => (S === S63 ? OPEN_STAND : S === FIRST ? FIRST_DWELL : S === STN[2] ? DWELL + VIEW_US : FULL_STOPS.includes(S) ? DWELL : DWELL_SHORT), xfadeOf = (S) => (FULL_STOPS.includes(S) ? XFADE : XFADE_SHORT);
   // what a stop takes on the clock: 30 s north of Clybourn (Steven, 2026-11-27), Howard/Clark too, and on the Metra
   // Electric, 63rd through 18th (Steven, 2026-12-09: "some South Side stations still dwell 60 s; tighten them to 30 s");
@@ -4432,10 +4670,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // top: 79 mph, the most Metra's lines allow (the FLIRT itself could do 160 km/h)
   const TRAIN = { mass: 145e3 * 1.06, effort: 200e3, power: 2.6e6, accel: 1.2, brake: 1.0, top: 79 / 2.23694, length: 75 };
   const CANT_IN = 6, DEFICIENCY_IN = 3;                           // each curve's elevation (assumed) and the cant deficiency any vehicle may use, inches
-  const DEPART_59 = 7 * 3600 + 42 * 60;                           // leaving 59th at 7:42 AM (trip X1_NB_1_0700, one of every 30 minutes; the main film's 7:53 from McCormick Place). Since the start at 63rd (the GTFS: 7:40 there) the clock is set back from this (CLOCK0, below), so from 59th on it reads as it did
-  const END_CREDITS = 9;                                          // seconds of black, with the credits, after the ride
+  const DEPART_59 = 7 * 3600 + 42 * 60 + (JOINED ? 1800 : 0);                           // leaving 59th at 7:42 AM (trip X1_NB_1_0700, one of every 30 minutes; the main film's 7:53 from McCormick Place). Since the start at 63rd (the GTFS: 7:40 there) the clock is set back from this (CLOCK0, below), so from 59th on it reads as it did
+  const END_CREDITS = JOINED ? 0 : 9;                                          // seconds of black, with the credits, after the ride
   const END_CARD = 1.6;                                           // seconds after the train stops at Howard/Clark that its trip card (and the dimming under it) comes up
-  const FINAL_DWELL = 14;                                         // seconds the train stands at Howard/Clark, doors open, the film's last stop, before the credits (long enough for a clear look at it, its trip card, then "Plan your own trip")
+  const FINAL_DWELL = JOINED ? 2 : 14;                                         // seconds the train stands at Howard/Clark, doors open, the film's last stop, before the credits (long enough for a clear look at it, its trip card, then "Plan your own trip")
   const McC = SOUTH_STOPS[SOUTH_STOPS.length - 1];
   // the speed-up at d metres along: SPEEDUP_ENDS, easing to SPEEDUP after McCormick Place and back once the train has
   // left Chicago/Halsted (its aerial shot is played at SPEEDUP)
@@ -4446,7 +4684,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // ...and slowed to RIVER_K where the line passes under the South Branch, between Roosevelt and Taylor/Clinton, for the
   // shot from above (Steven, 2026-12-04: "pull the camera to above ground to show the fire stadium, roosevelt collection,
   // 1010 S Wells St, River City, and show the train, semi-transparently, going under the river"; "use between 1.5x and 2x")
-  const BRIDGE_K = 3, OPEN_K = 6.5, RIVER_K = 1.75;
+  const BRIDGE_K = 3, OPEN_K = JOINED ? 6 : 6.5, RIVER_K = 1.75;
   // RIVER_X: the first and last metre of the centreline that lie under OpenStreetMap's water there; RIVER_SHOT: where the
   // cab is when that shot begins (clear of Roosevelt's platforms) and ends (the tail well past the river)
   const RIVER_X = (() => {
@@ -4501,7 +4739,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // the film times (s) at which the train stopped at these two before the Low Line's new route (assets/low-line-route.js, 2026-12-25)
   // moved the curves between them: the runs to them are played a few hundredths of a second faster to keep them, so that the
   // captions, cards and shots still fall where they did
-  const STOPS_AT = new Map([[CH, 233.005], [CALLS[CALLS.indexOf(CH) + 1], 251.109]]);
+  const STOPS_AT = new Map(JOINED ? [] : [[CH, 233.005], [CALLS[CALLS.indexOf(CH) + 1], 251.109]]);
   const phases = [];
   {
     // standing at 63rd as the film opens; then each run, and the stop at its end; and at the last, Howard/Clark, the
@@ -4524,7 +4762,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   for (const ph of phases) {
     ph.t0 = tAcc; tAcc += ph.T; ph.real0 = realAcc;
     if (ph.station) {
-      ph.real = ph.final ? Math.min(realDwellOf(ph.station), speedupAt(ph.station.stop) * ph.T) : realDwellOf(ph.station);   // (the last stop: no time skipped, its clock slowed to fit; the HUD's pill says it's a 30-second stop)
+      ph.real = ph.final && JOINED ? 6 * ph.T : ph.final ? Math.min(realDwellOf(ph.station), speedupAt(ph.station.stop) * ph.T) : realDwellOf(ph.station);   // (the last stop: no time skipped, its clock slowed to fit; the HUD's pill says it's a 30-second stop)
       ph.k = Math.min(speedupAt(ph.station.stop), ph.real / ph.T);   // (the clock slows, rather than runs back, at a stop shorter than its time on screen)
       ph.xf = xfadeOf(ph.station); realAcc += ph.real;
       // the middle of its dissolve: halfway, or behind the view from the platform, so the cab finds the riders already on their way
@@ -4533,7 +4771,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   }
   const P59 = phases.find((q) => q.station === FIRST), CLOCK0 = DEPART_59 - P59.real0 - P59.real;   // the clock as the film opens, at 63rd (about 7:39)
   const CHASE_END = P59.t0 + HANDOFF, INTRO = CHASE_END + VIEW_59;                                 // the opening chase hands off to the cab, the train standing at 59th
-  const RIDE = tAcc, DURATION = Math.ceil(RIDE + END_CREDITS);
+  const RIDE = tAcc, DURATION = JOINED ? Math.round(RIDE * 30) / 30 : Math.ceil(RIDE + END_CREDITS);
   const clampT = (t) => Math.min(Math.max(t, 0), RIDE - 1e-6);
   const phaseAt = (t) => { t = clampT(t); let p = phases[0]; for (const q of phases) { if (q.t0 <= t) p = q; else break; } return p; };
   // where a run has got to, `tau` film seconds into it: [metres along the alignment, real m/s, real seconds into the run]
@@ -4544,9 +4782,12 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const f = Math.min(Math.max((tt - r.tf[lo]) / (r.tf[hi] - r.tf[lo] || 1), 0), 1);
     return [r.x0 + (lo + f) * r.ds, r.v[lo] + (r.v[hi] - r.v[lo]) * f, r.ts[lo] + (r.ts[hi] - r.ts[lo]) * f];
   };
-  const realSpeedAt = (t) => { const p = phaseAt(t); return p.run ? runAt(p, clampT(t) - p.t0)[1] : 0; };   // m/s
+  const realSpeedAt = (t) => { if (JOINED && t < 0) return Math.min(17, 5.1 * Math.max(0, RISE_IN - t)); const p = phaseAt(t); return p.run ? runAt(p, clampT(t) - p.t0)[1] : 0; };   // m/s
   const speedAt = (t) => realSpeedAt(t) * speedupAt(distAt(t));   // m/s of film
+  // joined: before 0:00 the X1 from South Chicago is still on its way into 63rd (the rise, below): full brake over its last 3.3 s, stopped at -2.3
+  const RISE_T = 8.1, RISE_IN = -2.3, riseLeft = (t) => { const s = Math.max(0, RISE_IN - t), b = 102 / 30.6; return s < b ? 15.3 * s * s : 15.3 * b * b + 102 * (s - b); };
   const distAt = (t) => {
+    if (JOINED && t < 0) return S63.stop - riseLeft(t);
     const p = phaseAt(t);                                         // (past the end of the ride the train stands at Howard/Clark)
     return p.run ? runAt(p, clampT(t) - p.t0)[0] : p.station.stop;
   };
@@ -4595,7 +4836,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const sd = sideFn(side);
     cars.children.forEach((car) => {                              // each car from its front joint (or coupler) to its back one
       const f = front - dir * car.userData.from, g = f - dir * car.userData.len;
-      const a = at(f, sd(f)).p, b = at(g, sd(g)).p;
+      const a = atFar(f, sd(f)).p, b = atFar(g, sd(g)).p;
       car.position.copy(a).add(b).multiplyScalar(0.5);
       car.lookAt(a);
     });
@@ -4603,7 +4844,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // A train the other way, on the other track: it brakes into Union Station's far platform as ours pulls in (its
   // service brake, TRAIN.brake, at SPEEDUP), stands beside ours through the stop, and is still there as ours leaves.
   // It stops filling the platform (its tail just past the north end), beside and ahead of our cab, so the operator sees it there.
-  const MEET_D = STN[2].platTo + 0.5 - TRAIN_LONG, ON_BRAKE = 6.0;   // where its nose stops; seconds of braking (film)
+  const MEET_D = STN[2].platTo + 0.5 - TRAIN_LONG, ON_BRAKE = JOINED ? 4.0 : 6.0;   // where its nose stops; seconds of braking (film)
   const ON_A = TRAIN.brake * SPEEDUP * SPEEDUP, ON_V = ON_A * ON_BRAKE;   // film m/s^2, and its film speed before braking
   let MEET_T = 0;                                                 // when it stops (set once the timing below exists)
   const oncomingAt = (t) => {
@@ -4634,7 +4875,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // 3: the Webster Ave bridge from above, cut to as the train nears it and cut away once its tail is over
     { from: timeAtDist(BRIDGE.d0 - 140), to: timeAtDist(BRIDGE.d1 + TRAIN_LONG + 15), cut: true },
     // 4: the opening chase (CHASE), from over 63rd, past the Obama Center, to 59th, into the cab
-    { from: -1, to: CHASE_END, fadeOut: INTRO_FADE, intro: true, under: VIEWS ? 6 : -1 },   // (it dissolves into shot 6, or the cab)
+    { from: JOINED ? -10 : -1, to: CHASE_END, fadeOut: INTRO_FADE, intro: true, under: VIEWS ? 6 : -1 },   // (it dissolves into shot 6, or the cab)
     // 5: under the South Branch, from above: the Fire's stadium, Roosevelt Collection, 1010 S Wells and River City, with
     // the train and its tunnel drawn through the ground (the ghost, below)
     { from: timeAtDist(RIVER_SHOT[0]), to: timeAtDist(RIVER_SHOT[1]), river: true },
@@ -4703,27 +4944,37 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const McC27 = SOUTH_STOPS[5], ADD = NORTH_STOPS[0];
     const at8 = (S, mph) => { const k = speedupAt(S.stop); return { v: mph / 2.23694 * k, a: TRAIN.brake * k * k, acc: 0.6 * k * k }; };
     const shown = (S) => [arrive(S) - 12, arrive(S) + phases.find((q) => q.station === S).T + 8];
-    const list = [];
+    const list = [], UP_CARS = 5;
     const add = (kind, m) => {
+      if (kind === "metra") {                                     // a Metra train of the UP North: cab car first, the locomotive pushing
+        const train = buildMetraUpTrain({ THREE, cars: UP_CARS, lead: "cab" }); train.visible = false; scene.add(train);
+        train.traverse((o) => { const mt = o.material; if (mt?.name === "metra-car-side" && !mt.userData.lifted) { mt.color.multiplyScalar(1.6); mt.userData.lifted = true; } });   // (its shaded side faces us; without the sky's reflection stainless reads too dark there)
+        const len = train.userData.length, sd = sideFn(m.track);
+        list.push({ train, ...m, len, put: (nose) => placeMetraTrain(train, (s) => at(-s, sd(-s)).p, -(nose + len / 2)) }); return;
+      }
       const train = kind === "kiss" ? makeKiss(false, TO_SOUTH) : makeTrain(false, TO_SOUTH);
       list.push({ train, ...m, len: kind === "kiss" ? KISS_LENGTH : TRAIN_LONG });
     };
     // (each on its own left, the track to the east of ours)
     // 63rd: a southbound double-decker at the eastern pair's island, across the tracks as the film opens, pulling out
     // past us (south, towards the opening's camera, over 64th St)
-    add("kiss", { dir: -1, track: otherAt, ...at8(S63, 40), ts: -Infinity, tl: 4.6, vis: [0, 16] });
+    // (joined: never shown, or it would appear from nowhere in the dissolve; it keeps its place in the list, for stopD below)
+    add("kiss", { dir: -1, track: otherAt, ...at8(S63, 40), ts: -Infinity, tl: 4.6, vis: JOINED ? [1, 0] : [0, 16] });
     // McCormick Place: a southbound double-decker draws in on the far side of our island; those waiting there get on
-    add("kiss", { dir: -1, track: otherAt, ...at8(McC, 50), ts: arrive(McC) + 0.5, tl: Infinity, vis: shown(McC) });
+    // (joined: these two swapped, a FLIRT stopping at McCormick Place and a double-decker running through at 27th; Star:Line, 2026-12-28)
+    add(JOINED ? "flirt" : "kiss", { dir: -1, track: otherAt, ...at8(McC, 50), ts: arrive(McC) + 0.5, tl: Infinity, vis: shown(McC) });
     // 27th: a FLIRT like ours runs through southbound on the outer eastern track, beyond the island (assumed: an express
     // track, as the South Shore's trains use)
-    add("flirt", { dir: -1, track: (d) => meSide(2, d), ...at8(McC27, 50), pass: McC27.stop + 20, tp: arrive(McC27) + 1.3, vis: shown(McC27) });
+    add(JOINED ? "kiss" : "flirt", { dir: -1, track: (d) => meSide(2, d), ...at8(McC27, 50), pass: McC27.stop + 20, tp: arrive(McC27) + 1.3, vis: shown(McC27) });
     // Addison/Lincoln: a double-decker runs through southbound on the other track
     add("kiss", { dir: -1, track: otherAt, ...at8(ADD, 55), pass: ADD.stop, tp: arrive(ADD) + 1.4, vis: shown(ADD) });
     // Rogers Park: a southbound double-decker draws in at the east platform as our train stands there; its riders get on.
     // It stays, behind us, until we reach Howard/Clark
-    add("kiss", { dir: -1, track: otherAt, ...at8(LAST, 45), ts: arrive(LAST) + 0.8, tl: Infinity, vis: [arrive(LAST) - 12, arrive(HC)] });
+    // (joined: a Metra train instead, as run on the UP North today; Steven, 2026-12-27)
+    add(JOINED ? "metra" : "kiss", { dir: -1, track: otherAt, ...at8(LAST, 45), ts: arrive(LAST) + 0.8, tl: Infinity, vis: [arrive(LAST) - 12, arrive(HC)] });
     // The standing ones stop with their tail at the platform's far (north) end, so the cab sees them there
     for (const [m, S] of [[list[0], S63], [list[1], McC], [list[4], LAST]]) m.stopD = S.platTo - 3 - m.len;
+    if (JOINED) list[4].stopD = LAST.platTo - 0.5 - UP_CARS * 25.908;   // (its cars fill the platform, the locomotive just past the north end)
     return list;
   })();
   const BOARD_FAR = [McC, LAST];                                  // where those on the far platform board the train that meets ours
@@ -4764,7 +5015,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   airCam.add(airLamp);
   // The southbound train: running in at speed on the far track, then its service brake (TRAIN.brake, at SPEEDUP)
   // brings it to a stand at the south end of the platform as the camera climbs away.
-  const SB_STOP_T = PULL_FROM + 5.5, SB_BRAKE = 6.0, SB_STOP_D = CH.d - 100;   // when and where it stops (its nose); seconds of braking
+  const SB_STOP_T = PULL_FROM + 5.5, SB_BRAKE = JOINED ? 4.0 : 6.0, SB_STOP_D = CH.d - 100;   // when and where it stops (its nose); seconds of braking
   const SB_A = TRAIN.brake * SPEEDUP * SPEEDUP, SB_V = SB_A * SB_BRAKE;      // film m/s^2, and its film speed before braking
   const southboundAt = (t) => {
     const r = SB_STOP_T - t;
@@ -4931,12 +5182,27 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     return K[i].map((v, c) => h00 * v + h10 * h * m0[c] + h01 * K[i + 1][c] + h11 * h * m1[c]).slice(1);
   };
 
+  // the opening chase's eye and the point it looks at, at t (joined: the South Chicago film's camera rises to meet these, its assets/opening-path.js)
+  const chasePose = (t) => {
+    const [th, R, H, la, ls, lh] = chaseAt(t), dist = distAt(t), c = at(dist, sideAt(dist)), f = new THREE.Vector3(c.tan.x, 0, c.tan.z).normalize(), r = new THREE.Vector3().crossVectors(f, UP), a = th * Math.PI / 180;
+    return [c.p.clone().addScaledVector(f, R * Math.cos(a)).addScaledVector(r, R * Math.sin(a)).addScaledVector(UP, H), c.p.clone().addScaledVector(f, la).addScaledVector(r, ls).addScaledVector(UP, lh)].flatMap((p) => p.toArray().map((v) => +v.toFixed(3)));
+  };
+  // joined: before 0:00, the climb out of the South Chicago film's cab to where the chase begins, there at rest (Steven, 2026-12-28: the change of film at 63rd showed.
+  // Drawn wholly in this film, so that the films change at the cut from the cab, not in the middle of a view: tools/direct-render.mjs --joined --start -8.1 --end 0)
+  const riseCam = (t) => {
+    const s = Math.min(Math.max((t + RISE_T) / RISE_T, 0), 1), d0 = distAt(-RISE_T), o = atFar(d0, sideAt(Math.max(d0, 0))), dir = new THREE.Vector3(o.tan.x, 0, o.tan.z).normalize(), A = o.p.clone().addScaledVector(dir, 3.2).setY(o.p.y + 3.7);
+    const B = chasePose(0), b = new THREE.Vector3(...B.slice(0, 3)), look = new THREE.Vector3(...B.slice(3)), s2 = s * s, s3 = s2 * s;
+    const p = A.multiplyScalar(2 * s3 - 3 * s2 + 1).addScaledVector(dir, (s3 - 2 * s2 + s) * 102 * RISE_T).addScaledVector(UP, (s3 - 2 * s2 + s) * 26 * RISE_T).addScaledVector(b, -2 * s3 + 3 * s2);
+    const k = smooth((s - 0.05) / 0.95), f = dir.clone().multiplyScalar(260).setY(-4 - 110 * smooth(s / 0.6)).normalize(), g = look.clone().sub(p).normalize();
+    return { p, look: k >= 1 ? look : p.clone().addScaledVector(f.multiplyScalar(1 - k).addScaledVector(g, k), 100), fov: 62 - 22 * smooth(s / 0.8) };
+  };
   const drift = MOTION ? smooth : (u) => u;                        // a shot's slow move: from rest to rest, or at one speed
 
   function drawScene(t, shot = -1) {
     if (waterMat) waterMat.userData.time.value = t;
     if (shot >= 0 && SHOTS[shot].board !== undefined) { setPeople(t); return drawPlatform(SHOTS[shot].board, t - SHOTS[shot].begins); }
     const dist = distAt(t), air = shot >= 0, dark = air && !!SHOTS[shot].dark, river = air && !!SHOTS[shot].river;
+    if (JOINED) setSmear(t);
     setPeople(t);
     if (BATTERY) {                                                // our pantograph folds down short of the wire's end (WIRE_END)
       const front = Math.min(dist + NOSE, LENGTH - 2);
@@ -4950,7 +5216,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     for (const m of OTHERS) {
       const f = frontAt(m, t), r = f - m.dir * m.len;              // its nose and its tail
       m.train.visible = t >= m.vis[0] && t <= m.vis[1] && Math.abs(f - dist) < 1500 && Math.min(f, r) > 0 && Math.max(f, r) < LENGTH;
-      if (m.train.visible) placeTrain(m.train, f, m.track, m.dir);
+      if (m.train.visible) { if (m.put) m.put(f); else placeTrain(m.train, f, m.track, m.dir); }
     }
     if (meetTrain.visible) placeTrain(meetTrain, on, otherAt, -1);
     // 0 in daylight, 1 underground: the eyes (and the lights) adjust as the cab passes each portal
@@ -4994,6 +5260,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         airCam.fov = 40 + 18 * smooth((t - (CHASE_END - INTRO_FADE - 1.2)) / (INTRO_FADE + 1.1));   // widening toward the cab's, for the dissolve
         airCam.position.copy(c.p).addScaledVector(f, R * Math.cos(a)).addScaledVector(r, R * Math.sin(a)).addScaledVector(UP, H);
         airCam.lookAt(c.p.clone().addScaledVector(f, la).addScaledVector(r, ls).addScaledVector(UP, lh));
+        if (JOINED && t < 0) { const q = riseCam(t); airCam.fov = q.fov; airCam.position.copy(q.p); airCam.lookAt(q.look); }
         scene.fog.density = HAZE_DENSITY * (0.55 + 0.45 * u);    // a clearer day from up high
       } else if (river) {
         riverCam(t);
@@ -5035,10 +5302,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     }
     scene.background.copy(scene.fog.color);
     oncoming.visible = false;
-    const eye = at(dist, sideAt(dist) - 0.45, 2.25);
+    const eye = JOINED ? at(dist, sideAt(dist), 2.75) : at(dist, sideAt(dist) - 0.45, 2.25);   // (joined: where the newer films' cameras are)
     camera.position.copy(eye.p);
     camera.position.y += 0.006 * Math.sin(dist * 1.9) + 0.003 * Math.sin(dist * 9.7);   // a little life from the track
-    camera.lookAt(at(dist + 30, sideAt(dist + 30) - 0.2, 1.75).p);
+    camera.lookAt(JOINED ? at(dist + 23.2, sideAt(dist + 23.2), 2.35).p : at(dist + 30, sideAt(dist + 30) - 0.2, 1.75).p);
     camera.rotateOnWorldAxis(eye.tan, -bankAt(dist));             // the cab leans with the track
     sky.position.set(eye.p.x, 0, eye.p.z);
     if (SHADOWS && under < 1) aimShadow(camera, Math.round(t * FPS) * 2);   // hq: shadows round the cab's view too (before, only the shots from outside had any)
@@ -5203,7 +5470,36 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const w = SIG.w, h = SIG.h - SIG.head, sw = w * M / (250 * SIG.k), sh = h * M / (250 * SIG.k);
       return { sx: Math.min(Math.max(cx - sw / 2, 0), geo.w - sw), sy: Math.min(Math.max(cy - sh / 2, 0), geo.h - sh), sw, sh, x: 0, y: SIG.head, w, h };
     };
-    if (signals) drawSignals = (dist) => {
+    if (signals && JOINED) {                                      // the newer films' plain map (their assets/dash.js), from this film's own streets, parks and water
+      const near = (q) => { for (let i = 0; i < q.length; i += 2) for (let d = 0; d < LENGTH; d += 200) { const p = at(d).p; if (Math.abs(p.x - q[i]) < 800 && Math.abs(p.z - q[i + 1]) < 800) return true; } return false; };
+      const small = new Path2D(), big = new Path2D(), park = new Path2D(), water = new Path2D(), route = new Path2D();
+      const trace = (P, q, close) => { for (let i = 0; i + 1 < q.length; i += 2) i ? P.lineTo(q[i], q[i + 1]) : P.moveTo(q[i], q[i + 1]); if (close) P.closePath(); };
+      for (const r of city.roads) if (r.w > 5 && near(r.p)) trace(r.w >= 11 ? big : small, r.p);
+      for (const p of city.parks) if (near(p)) trace(park, p, true);
+      for (const p of city.water) trace(water, p, true);
+      const NZ = -16150, n2 = opts.facades?.north2, N = n2 && { small: new Path2D(), big: new Path2D(), park: new Path2D(), water: new Path2D() };   // (NZ: north of here, the Evanston film's own: assets/dash.js there)
+      if (N) { for (const r of n2.roads) if (!["service", "footway", "path", "pedestrian", "cycleway", "steps"].includes(r.k)) trace(["trunk", "primary", "secondary", "tertiary"].includes(r.k) ? N.big : N.small, r.p); for (const a of n2.areas) { const P = a.k === "park" || a.k === "pitch" ? N.park : a.k === "water" ? N.water : null; if (P && a.p) trace(P, a.p, true); } }
+      for (let d = 0; d <= MAP_END; d += 15) { const p = at(d).p; d ? route.lineTo(p.x, p.z) : route.moveTo(p.x, p.z); }
+      const F = "Helvetica, Arial, sans-serif";
+      drawSignals = (dist) => {
+        const { c, tex } = signals, W = SIG.w, H = SIG.h, head = SIG.head, k = 0.3, p = at(dist).p, ox = W / 2, oy = head + (H - head) / 2;
+        c.save(); c.fillStyle = "#e9ece6"; c.fillRect(0, 0, W, H); c.beginPath(); c.rect(0, head, W, H - head); c.clip(); c.save();
+        c.translate(ox, oy); c.scale(k, k); c.translate(-p.x, -p.z); c.lineJoin = c.lineCap = "round";
+        const layers = (M, z0, z1) => { c.save(); if (N) { c.beginPath(); c.rect(-1e5, z0, 2e5, z1 - z0); c.clip(); } c.fillStyle = "#bfd9b0"; c.fill(M.park); c.fillStyle = "#9cc9e6"; c.fill(M.water);
+          c.strokeStyle = "#ffffff"; c.lineWidth = 13; c.stroke(M.small); c.strokeStyle = "#c3bfb2"; c.lineWidth = 27; c.stroke(M.big); c.strokeStyle = "#fff6d8"; c.lineWidth = 21; c.stroke(M.big); c.restore(); };
+        if (!N || p.z > NZ - 1200) layers({ small, big, park, water }, NZ, 1e5); if (N && p.z < NZ + 1200) layers(N, -1e5, NZ);
+        c.strokeStyle = "#fff"; c.lineWidth = 34; c.stroke(route); c.strokeStyle = "#7a8d97"; c.lineWidth = 19; c.stroke(route);
+        c.strokeStyle = "#0b7285"; c.lineWidth = 26; c.beginPath(); for (let d = Math.max(0, dist - 1400), i = 0; d < dist; d += 15, i++) { const q = at(d).p; i ? c.lineTo(q.x, q.z) : c.moveTo(q.x, q.z); } c.lineTo(p.x, p.z); c.stroke(); c.restore();
+        c.textBaseline = "middle"; c.textAlign = "left"; c.font = "700 19px " + F;
+        for (const s of CALLS) {
+          const q = at(s.stop).p, x = ox + (q.x - p.x) * k, y = oy + (q.z - p.z) * k; if (x < -60 || x > W + 20 || y < 0 || y > H + 20) continue;
+          c.beginPath(); c.arc(x, y, 8, 0, 7); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 3.5; c.strokeStyle = "#2c3e50"; c.stroke();
+          const tw = c.measureText(s.name).width, lx = x + 15 + tw > W - 4 ? x - 15 - tw : x + 15; c.lineWidth = 5; c.strokeStyle = "rgba(255,255,255,0.95)"; c.strokeText(s.name, lx, y - 13); c.fillStyle = "#24333d"; c.fillText(s.name, lx, y - 13);
+        }
+        c.beginPath(); c.arc(ox, oy, 19, 0, 7); c.fillStyle = "rgba(214,51,108,0.28)"; c.fill(); c.beginPath(); c.arc(ox, oy, 10, 0, 7); c.fillStyle = "#fff"; c.fill(); c.lineWidth = 5; c.strokeStyle = "#d6336c"; c.stroke(); c.restore();
+        c.fillStyle = "#2b5391"; c.fillRect(0, 0, W, head); c.fillStyle = "#dbe9f8"; c.font = "600 20px " + F; c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillText("Route", 14, 22); tex.needsUpdate = true;
+      };
+    } else if (signals) drawSignals = (dist) => {
       const { c, tex } = signals;
       c.save();
       drawMap(sigView(dist), dist, { bare: 1 }, c, SIG.k);
@@ -5229,7 +5525,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       const o = geo.opening || geo, sx0 = (o.x0 - geo.x0) * geo.px_per_merc, sy0 = (geo.y1 - o.y1) * geo.px_per_merc;
       const sw0 = (o.x1 - o.x0) * geo.px_per_merc, sh0 = (o.y1 - o.y0) * geo.px_per_merc;
       const dist = distAt(t), H = 600 * K, W = H * sw0 / sh0;
-      const big = { sx: sx0, sy: sy0, sw: sw0, sh: sh0, x: width - W - 70 * K, y: 56 * K, w: W, h: H };
+      const big = { sx: sx0, sy: sy0, sw: sw0, sh: sh0, x: width - W - 70 * K, y: (JOINED ? 84 : 56) * K, w: W, h: H };
       // (with no minimap to become, it fades away where it would have shrunk onto one). Shrinking, its corners slide
       // straight from the card's to the screen's map window's as the frame sees it (sigToFrame), the map drawn in a
       // window as big as the one, then the other, transformed onto them; it fades over the last third, as the screen
@@ -5272,13 +5568,15 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       text: "The CrossTowner and its new tunnel are proposed. This ride shows how they could work." },
     // the Metra Electric: 59th, Hyde Park, and where the X1 leaves it
     // over the opening chase: the train standing at 63rd beside Woodlawn Central's towers, and pulling out
-    { from: 0.5, to: arrive(S63) + OPEN_STAND + 2.4, kicker: "WOODLAWN CENTRAL", color: TEAL,
+    { from: JOINED ? -1 : 0.5, to: arrive(S63) + OPEN_STAND + 2.4, kicker: "WOODLAWN CENTRAL", color: TEAL,
       text: "The Apostolic Church of God plans homes, a hotel and shops around its church. First: two towers beside the 63rd St station." },
     // as the chase passes the campus, on the way to 59th (Steven, 2026-11-28)
     { from: arrive(S63) + OPEN_STAND + 3.4, to: arrive(SOUTH_STOPS[0]) + 0.2, kicker: "THE OBAMA CENTER", color: TEAL,
       text: "The Obama Presidential Center, in Jackson Park. 59th St, the next stop, is the Metra stop closest to it." },
     { from: arrive(SOUTH_STOPS[2]) - 1.5, to: arrive(SOUTH_STOPS[2]) + 4.5, kicker: "TODAY'S TRACKS", color: TEAL,
       text: "From Hyde Park to 18th St, the X1 runs on the Metra Electric, as it runs today, stopping where its trains stop." },
+    ...(JOINED ? [{ from: arrive(SOUTH_STOPS[2]) + 4.8, to: arrive(SOUTH_STOPS[2]) + 11.4, kicker: "HYDE PARK TO EVANSTON", color: GOLD,
+      trip: { from: "59th St", to: "Davis St", today: 73, with: 54 }, note: "CrossTowner Trip Planner, 8 AM, station to station" }] : []),
     { from: arrive(M18) + 0.4, to: arrive(M18) + DWELL + 0.6, kicker: "INTO THE TUNNEL", color: TEAL,
       text: "Just past 18th St, the X1 leaves the Metra Electric for a new tunnel under Roosevelt Rd and Clinton St." },
     { from: SHOTS[0].from + 0.3, to: SHOTS[0].from + 6.3, kicker: "PROPOSED", color: GOLD,
@@ -5292,22 +5590,28 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       text: "Today, Metra trains here end their runs and turn back. With the tunnel, they could run through." },
     { from: SHOTS[1].from + 0.4, to: SHOTS[1].to + 1.6, kicker: "SIX ROUTES", color: TEAL,
       text: "X1 to X4 would share this new tunnel; X5 and X6 would run through Union Station. All six would use mostly existing Metra tracks." },
-    { from: arrive(STN[3]) + DWELL + 4.0, to: arrive(STN[3]) + DWELL + 12.0, kicker: "ONE TRIP, COMPARED", color: GOLD,
+    { from: arrive(STN[3]) + DWELL + (JOINED ? 3.0 : 4.0), to: JOINED ? arrive(CH) + 0.6 : arrive(STN[3]) + DWELL + 12.0, kicker: "ONE TRIP, COMPARED", color: GOLD,
       trip: { from: "Rogers Park", to: "McCormick Place", today: 63, with: 39 }, note: "CrossTowner Trip Planner" },
     // (Steven, 2026-12-23: instead of the O'Hare jobs card. Homes: Halsted Pointe alone is 2,650, 2,186 in the November 2026
     // Plan Commission deck and 464 in its first tower. Jobs: analysis/r5r_casino_access.R, within 45 minutes 993,131 today,
     // 1,003,228 with CrossTowner but not this stop, 1,236,421 with it: +233,193, without workers who live outside Illinois)
     { from: PULL_FROM + 0.6, to: PULL_FROM + 7.6, kicker: "CHICAGO/HALSTED", color: GOLD,
       text: "Over 2,500 homes are on the way here. This stop would put over 230,000 more jobs within 45 minutes of them by transit.", note: "Analysis of U.S. Census LODES 2023 jobs data" },
-    { from: HERO_END + 0.3, to: HERO_END + 7.3, kicker: "TODAY'S TRACKS", color: TEAL,
-      text: "North of Chicago/Halsted, the X1 would join Metra's Union Pacific North tracks, as they run today." },
+    { from: JOINED ? SHOTS[3].to + 0.6 : HERO_END + 0.3, to: JOINED ? SHOTS[3].to + 7.1 : HERO_END + 7.3, kicker: "TODAY'S TRACKS", color: TEAL,
+      text: JOINED ? "From Chicago/Halsted to Evanston, the X1 would run on Metra's Union Pacific North tracks, as they run today."
+        : "North of Chicago/Halsted, the X1 would join Metra's Union Pacific North tracks, as they run today." },
     // Out of Division/Elston, by the Salt Shed (Steven, 2026-11-28: "evanston to salt shed, tk minutes faster"): the Trip
     // Planner's 8 AM data, run in Node with its own walking and matrix code (planner/app.js bestTotal), from Evanston's
     // Davis St station to the Salt Shed's front on Elston Ave (41.9063, -87.6597). Today 48: UP North to Clybourn, a
     // 20-minute walk (it was 56, with the #9 bus, until the planner began to count a walk under 21 minutes as within its
     // limit, 2026-11-29). With CrossTowner 38: the X4 to Division/Elston. The planner rounds the time saved to 9 minutes;
     // the card says 10, to match its own two numbers (Steven, 2026-12-23).
-    { from: HERO_END + 7.5, to: arrive(CLY) - 1.2, kicker: "EVANSTON TO SALT SHED", color: GOLD,
+    // (joined: Star:Line's two, 2026-12-27, where the wire ends and at the crossovers; the Salt Shed's comes up as its roof does, ~246 s, and TODAY'S TRACKS moves past the Webster Ave bridge)
+    ...(JOINED ? [{ from: HERO_END + 0.3, to: HERO_END + 6.4, kicker: "THE WIRE ENDS HERE", color: TEAL,
+      text: "Trains could use overhead wire on the Metra Electric and in the tunnel, and batteries everywhere else, so service could start sooner." },
+    { from: HERO_END + 12.8, to: arrive(CLY) - 0.6, kicker: "ONE TUNNEL, MORE LINES", color: GOLD,
+      text: "CrossTowner trains on the UP Northwest line would also use the tunnel, via existing crossovers." }] : []),
+    { from: HERO_END + (JOINED ? 6.6 : 7.5), to: JOINED ? HERO_END + 12.6 : arrive(CLY) - 1.2, kicker: "EVANSTON TO SALT SHED", color: GOLD,
       trip: { from: "Evanston (Davis St)", to: "Salt Shed", today: 48, with: 38, saved: 10 },
       note: "CrossTowner Trip Planner, 8 AM" },
     { from: arrive(NORTH_STOPS[1]) - 2.0, to: arrive(NORTH_STOPS[1]) + 4.5, kicker: "ON THE LEFT", color: TEAL,
@@ -5330,7 +5634,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         trip: { from: "59th St", to: "Rogers Park", today: 79, with: 49 },
         note: "CrossTowner Trip Planner, 8 AM, station to station" },
       { from: h - 12.2, to: h - 7.4, kicker: "ONE SEAT", color: TEAL,
-        text: "No transfer needed! Today the same trip takes the Metra Electric, a 10-minute walk, and the Red Line." },
+        text: JOINED ? "No transfer needed! Today the same trip takes the Metra Electric, the Red Line, and 20 minutes of walking." : "No transfer needed! Today the same trip takes the Metra Electric, a 10-minute walk, and the Red Line." },
       { from: h - 7.2, to: h - 2.4, kicker: "CAMPUS TO CAMPUS", color: TEAL,
         text: "From the University of Chicago to Rogers Park, home of Loyola University, in one ride." },
       // Howard/Clark, once the train has stopped there: a trip from there (Steven, 2026-11-28; the Trip Planner's share link,
@@ -5339,13 +5643,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         trip: { from: "Howard/Clark", to: "Garfield Park Conservatory", today: 64, with: 49 },
         note: "CrossTowner Trip Planner, 8 AM" },
       { from: h + END_CARD + 6.2, to: DURATION - END_CREDITS - 1.0, cta: true },
-    ])(arrive(HC)),
+    ].slice(0, JOINED ? 3 : 5))(arrive(HC)),
+    ...(JOINED ? [{ from: arrive(HC) - 2.1, to: 1e9, kicker: "A NEW STOP", color: GOLD, text: "Howard/Clark would be a new stop, a short walk from the CTA's Howard station." }] : []),   // (Steven, 2026-12-27; the Evanston film goes on with it)                      // (joined, Howard/Clark has no cards: "Plan your own trip" comes at the end, in Evanston)
   ];
   // (keepOnly: just the cards marked `keep`, the opening's and the note that it's a proposal, for a film without the rest)
   const drawStory = (t, keepOnly = false) => {
     const card = STORY.find((q) => t >= q.from && t < q.to && (!keepOnly || q.keep));
     if (!card) return;
-    const K = width / 1280 * 1.3, x0 = 48 * K, y = 186 * K, PAD = 15 * K, SANS = "Helvetica, Arial, sans-serif";
+    const K = width / 1280 * 1.3, x0 = (JOINED ? 28.7 : 48) * K, y = (JOINED ? 104 : 186) * K, PAD = 15 * K, SANS = "Helvetica, Arial, sans-serif";
     const a = Math.min(1, (t - card.from) / 0.35, (card.to - t) / 0.35), slide = (1 - smooth((t - card.from) / 0.45)) * -22 * K, x = x0 + slide;
     ctx.save();
     ctx.globalAlpha = Math.max(0, a); ctx.textBaseline = "middle"; ctx.textAlign = "left";
@@ -5422,14 +5727,14 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
         || sizes.map((f) => wrap(MAXW * (2 - f))).find((l) => l.length === lines.length && !alone(l)) || lines;
     }
     const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + PAD * 2 + 8 * K;
-    const h = 30 * K + lines.length * LINE + (card.note ? 22 * K : 0) + PAD;
+    const h = 30 * K + lines.length * LINE + (card.note ? 22 * K : 0) + PAD + (JOINED ? 7 * K : 0), DY = JOINED ? 4.5 * K : 0;   // (joined: the newer films' spacing)
     ctx.fillStyle = "rgba(8,14,18,0.86)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14 * K); ctx.fill();
     ctx.fillStyle = card.color; ctx.beginPath(); ctx.roundRect(x, y, 6 * K, h, [14 * K, 0, 0, 14 * K]); ctx.fill();
     ctx.letterSpacing = `${2 * K}px`; ctx.font = `700 ${12 * K}px ${SANS}`; ctx.fillStyle = card.color;
     ctx.fillText(card.kicker, x + PAD + 8 * K, y + 22 * K); ctx.letterSpacing = "0px";
     ctx.font = `600 ${19 * K}px ${SANS}`; ctx.fillStyle = "#fff";
-    lines.forEach((l, i) => ctx.fillText(l, x + PAD + 8 * K, y + 30 * K + LINE * (i + 0.5) + 4 * K));
-    if (card.note) { ctx.font = `500 ${12 * K}px ${SANS}`; ctx.fillStyle = "rgba(255,255,255,0.6)"; ctx.fillText(card.note, x + PAD + 8 * K, y + 30 * K + LINE * lines.length + 16 * K); }
+    lines.forEach((l, i) => ctx.fillText(l, x + PAD + 8 * K, y + 30 * K + LINE * (i + 0.5) + 4 * K + DY));
+    if (card.note) { ctx.font = `500 ${12 * K}px ${SANS}`; ctx.fillStyle = "rgba(255,255,255,0.6)"; ctx.fillText(card.note, x + PAD + 8 * K, y + 30 * K + LINE * lines.length + 16 * K + DY); }
     ctx.restore();
   };
 
@@ -5439,7 +5744,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const cap = captions && captions.find((q) => t >= q.start && t < q.end);
     if (!cap) return;
     // the pills are drawn at the 1280-wide sizes (smaller than the story cards), on the cards' left margin and top inset
-    const M = width / 1280, K = M * 0.95, x = 62.4 * M, y = 44 * M + 34 * K + 10 * K + (30 * K + 8 * K) * (streetAt(t)?.a || 0), MAXW = 460 * K, LINE = 23 * K, PAD = 13 * K;   // (below a street's name, while one shows)
+    const M = width / 1280, K = M * 0.95, map = t > OPENING.in - 0.4 && t < OPENING.done, y = JOINED ? (map ? 330 * M : 32 * M + 44 * K + 38 * K * (streetAt(t)?.a || 0)) : 44 * M + 34 * K + 10 * K + (30 * K + 8 * K) * (streetAt(t)?.a || 0), MAXW = 460 * K, LINE = 23 * K, PAD = 13 * K;   // (below a street's name, while one shows)
     ctx.save();
     ctx.font = `600 ${17 * K}px Helvetica, Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
     const lines = [];
@@ -5448,7 +5753,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (lines.length && ctx.measureText(tryLine).width <= MAXW) lines[lines.length - 1] = tryLine; else lines.push(word);
     }
     const ICON = 30 * K;                                          // room for the speaker, before the words
-    const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + PAD * 2 + ICON, h = lines.length * LINE + PAD * 1.3;
+    const w = Math.max(...lines.map((l) => ctx.measureText(l).width)) + PAD * 2 + ICON, h = lines.length * LINE + PAD * 1.3, x = !JOINED ? 62.4 * M : map ? 37.3 * M : width - 32 * M - w;   // (joined: under the clock, clear of the stop's name and the cards; under the card while the opening map is up)
     ctx.globalAlpha *= Math.min(1, (t - cap.start) / 0.12, (cap.end - t) / 0.12);   // (times the caller's, which fades the HUD out at the end)
     ctx.fillStyle = "rgba(8,14,18,0.82)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 14 * K); ctx.fill();
     {                                                             // a speaker, sounding: it is the announcer talking
@@ -5544,26 +5849,35 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const drawStreet = (t) => {
     const sa = streetAt(t);
     if (!sa) return;
-    const M = width / 1280, K = M * 0.95, x = 62.4 * M, y = 44 * M + 34 * K + 10 * K, h = 30 * K;
+    const M = width / 1280, K = M * 0.95, h = 30 * K;
     ctx.save();
     ctx.globalAlpha *= sa.a;                                      // (times the caller's, which fades the HUD out at the end)
     ctx.font = `700 ${15 * K}px Helvetica, Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    const w = ctx.measureText(sa.x.n).width + 28 * K;
+    const w = ctx.measureText(sa.x.n).width + 28 * K, x = JOINED ? width - 32 * M - w : 62.4 * M, y = JOINED ? 32 * M + 34 * K + 10 * K : 44 * M + 34 * K + 10 * K;
     ctx.fillStyle = "#1c6b3c"; ctx.beginPath(); ctx.roundRect(x, y, w, h, 5 * K); ctx.fill();     // Chicago's street-sign green
     ctx.strokeStyle = "rgba(255,255,255,0.9)"; ctx.lineWidth = 1.5 * K; ctx.beginPath(); ctx.roundRect(x + 3 * K, y + 3 * K, w - 6 * K, h - 6 * K, 3 * K); ctx.stroke();
     ctx.fillStyle = "#fff"; ctx.fillText(sa.x.n, x + 14 * K, y + h / 2 + K);
     ctx.restore();
   };
+  // joined: the stop's name on a plate, at the upper left, as in the newer films
+  const drawPlate = (t, alpha) => {
+    const on = (q) => Math.min(smooth((t - (JOINED && q.t0 === 0 ? RISE_IN : q.t0) + 1.6) / 0.5), q.final ? 1 : 1 - smooth((t - q.t0 - q.T) / 0.8)), q = stopPhases.reduce((a, b) => (on(b) > on(a) ? b : a)), a = on(q) * alpha; if (a <= 0.01) return;
+    const k = height / 1080, F = "Helvetica, Arial, sans-serif", name = q.station.name, exit = q.final ? "Howard St & Clark St" : q.station.exitTo && q.station.exitTo !== name ? q.station.exitTo : "";
+    ctx.save(); ctx.globalAlpha = a; ctx.textBaseline = "alphabetic"; ctx.font = "700 " + 46 * k + "px " + F; const tw = ctx.measureText(name).width; ctx.font = "500 " + 27 * k + "px " + F; const bw = Math.max(tw, ctx.measureText(exit).width) + 150 * k;
+    ctx.fillStyle = "rgba(9,20,28,0.82)"; ctx.beginPath(); ctx.roundRect(56 * k, 56 * k, bw, 122 * k, 14 * k); ctx.fill();
+    ctx.fillStyle = "#13808a"; ctx.beginPath(); ctx.roundRect(78 * k, 80 * k, 74 * k, 74 * k, 12 * k); ctx.fill(); ctx.fillStyle = "#fff"; ctx.textAlign = "center"; ctx.font = "800 " + 38 * k + "px " + F; ctx.fillText("X1", 115 * k, 130 * k);
+    ctx.textAlign = "left"; ctx.font = "700 " + 46 * k + "px " + F; ctx.fillText(name, 174 * k, (exit ? 118 : 133) * k); ctx.fillStyle = "#b9cbd4"; ctx.font = "500 " + 27 * k + "px " + F; ctx.fillText(exit, 174 * k, 158 * k); ctx.restore();
+  };
   const drawBadge = (t) => {
-    const M = width / 1280, K = M * 0.95, x = 62.4 * M, y = 44 * M, h = 34 * K;
+    const M = width / 1280, K = M * 0.95, h = 34 * K; let x = 62.4 * M, y = 44 * M;
     const c = Math.max(0, clockAt(Math.min(t, RIDE))), hh = Math.floor(c / 3600) % 24, mm = Math.floor(c / 60) % 60, ss = Math.floor(c) % 60;
     const clock = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")}:${String(ss).padStart(2, "0")} ${hh < 12 ? "AM" : "PM"}`;
     ctx.save();
     ctx.font = `700 ${16 * K}px Helvetica, Arial, sans-serif`; ctx.textBaseline = "middle"; ctx.textAlign = "left";
-    const fin = stopPhases[stopPhases.length - 1], atEnd = t >= fin.t0;   // (standing at Howard/Clark: its own, slower clock)
+    const fin = stopPhases[stopPhases.length - 1], atEnd = !JOINED && t >= fin.t0;   // (standing at Howard/Clark: its own, slower clock)
     const a = `${Math.round(atEnd ? fin.k : speedupAt(distAt(Math.min(t, RIDE))))}\u00d7 speed`, wa = ctx.measureText(`${SPEEDUP_ENDS}\u00d7 speed`).width;
     ctx.font = `500 ${15 * K}px Helvetica, Arial, sans-serif`;
-    const wb = ctx.measureText("00:00:00 AM").width, w = 34 * K + wa + 14 * K + wb + 16 * K;
+    const wb = ctx.measureText("00:00:00 AM").width, w = 34 * K + wa + 14 * K + wb + 16 * K; if (JOINED) { x = width - w - 32 * M; y = 32 * M; }
     ctx.fillStyle = "rgba(8,14,18,0.78)"; ctx.beginPath(); ctx.roundRect(x, y, w, h, h / 2); ctx.fill();
     ctx.fillStyle = "#35d07f";                                    // a fast-forward mark
     for (const dx of [0, 9 * K]) { ctx.beginPath(); ctx.moveTo(x + 13 * K + dx, y + 10 * K); ctx.lineTo(x + 22 * K + dx, y + h / 2); ctx.lineTo(x + 13 * K + dx, y + h - 10 * K); ctx.fill(); }
@@ -5574,7 +5888,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const skipOf = (q) => { const m = q.t0 + q.mid; return q.final ? smooth((t - (q.t0 + 0.6)) / 0.4) : q.real - q.k * q.T < 1 ? 0 : smooth((t - (m - q.xf / 2 - 0.3)) / 0.3) * (1 - smooth((t - (m + q.xf / 2 + 0.5)) / 0.4)); };
     const skipStop = stopPhases.reduce((a, q) => (skipOf(q) > skipOf(a) ? q : a), stopPhases[0]), skipping = skipOf(skipStop), lit = skipStop.final ? 0 : skipping;
     ctx.fillStyle = lit > 0.5 ? "#f4c400" : "rgba(255,255,255,0.78)"; ctx.font = `${lit > 0.5 ? 700 : 500} ${15 * K}px Helvetica, Arial, sans-serif`; ctx.fillText(clock, x + 38 * K + wa + 14 * K, y + h / 2 + K);
-    if (skipping > 0) {
+    if (skipping > 0 && !JOINED) {
       const label = `${skipStop.real}-second stop`, y2 = y, x2 = x + w + 10 * K;
       const a0 = ctx.globalAlpha;                                 // (the caller's: the badge's fade in after the opening, and out at the end)
       ctx.globalAlpha = a0 * skipping; ctx.font = `700 ${15 * K}px Helvetica, Arial, sans-serif`;
@@ -5619,7 +5933,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       if (o.isInstancedMesh) { if (!o.boundingSphere) o.computeBoundingSphere(); sph.copy(o.boundingSphere); }
       else { if (!o.geometry.boundingSphere) o.geometry.computeBoundingSphere(); sph.copy(o.geometry.boundingSphere); }
       sph.applyMatrix4(o.matrixWorld);
-      if (sph.radius > 5000 || !near(sph.center, sph.radius)) return;
+      if (sph.radius > 5000) { if (JOINED && !o.userData.leaves && near(sph.center, sph.radius)) o.receiveShadow = true; return; }   // (the whole line's rails, ties and ballast: joined, they take shadows, as in the other two films, but cast none)
+      if (!near(sph.center, sph.radius)) return;
       o.castShadow = true; o.receiveShadow = !o.userData.leaves; marked++;
     });
     console.log(`[direct] ${HQ ? "hq" : "light"}: ${marked} meshes cast and take shadows`);
@@ -5638,16 +5953,17 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     const doorsOpen = !!p.station && t - p.t0 > 0.3 && (p.final || t - p.t0 < p.T - 1.0);
     drawDisplay(realSpeedAt(t) * 2.23694, distAt(t), p.station || null, doorsOpen);   // the real speed, not the film's
     drawSignals(distAt(t));
-    lampBrake.material.color.setHex(braking ? 0xf4a300 : 0x3a3f42);
-    lampPower.material.color.setHex(braking || p.station ? 0x3a3f42 : 0x35d07f);
+    lampBrake.material.color.setHex(JOINED ? (p.station ? 0xd9483b : 0x3a3f42) : braking ? 0xf4a300 : 0x3a3f42);
+    lampPower.material.color.setHex(!JOINED && (braking || p.station) ? 0x3a3f42 : 0x35d07f);
     lampDoors.material.color.setHex(doorsOpen ? 0xf4c400 : 0x35d07f);
+    if (JOINED && (statusOpen !== !!doorsOpen || statusBrake !== !!(p.station || braking))) { statusOpen = !!doorsOpen; statusBrake = !!(p.station || braking); status.userData.redraw(); }
     const air = airWeight(t), shot = shotAt(t);
     // where the film runs faster than SPEEDUP, a shorter shutter, so a frame's blur (and the gap between its samples) is
     // no longer than at SPEEDUP: otherwise the overhead line's frames show as separate ghosts
-    const shutter = SHUTTER * SPEEDUP / speedupAt(distAt(t));
+    const shutter = SHUTTER * 4 / speedupAt(distAt(t));
     // and more samples where the train still moves more than ~0.3 m between them (at 79 mph and 8x, twice as many)
     // (a draft, index.html?draft, takes DRAFT_SAMPLES and no more: about 2.5 times as fast, its blur a double image)
-    const samples = opts.draft ? DRAFT_SAMPLES : Math.max(SUBFRAMES, Math.ceil(speedAt(t) * shutter / FPS / 0.3));
+    const samples = JOINED && t < 0 ? 8 : opts.draft ? DRAFT_SAMPLES : Math.max(SUBFRAMES, Math.ceil(speedAt(t) * shutter / FPS / 0.3));
     const accumulate = (c, sh) => {
       if (blur && !(sh >= 0 && SHOTS[sh].river)) {                  // (the river shot's ghost train is drawn over the picture, so it keeps the usual blur)
         const moves = speedAt(t) * shutter / FPS;
@@ -5677,18 +5993,19 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     // once the train has stopped at Howard/Clark, the view dims under its trip card and "Plan your own trip" (the run
     // in from Rogers Park and the arrival stay clear; without the cards there's nothing over the ending to dim for)
     if (air > 0 && SHOTS[shot].river) drawTags(t, air);
-    const dim = CARDS ? 0.45 * smooth((t - (arrive(HC) + END_CARD)) / 1.5) : 0;
+    const dim = CARDS && !JOINED ? 0.45 * smooth((t - (arrive(HC) + END_CARD)) / 1.5) : 0;
     if (dim > 0) { ctx.fillStyle = `rgba(0,0,0,${dim})`; ctx.fillRect(0, 0, width, height); }
-    if (t < OPENING.done) drawOpening(t);                         // (the minimap itself is on the signals screen: drawSignals)
+    if (t >= 0 && t < OPENING.done) drawOpening(t);                         // (the minimap itself is on the signals screen: drawSignals)
     // the HUD's pills (speed and clock, the stop's length, the street, the captions) go out over the first 0.6 s of the
     // final fade, so none of them is left over the credits (Steven, 2026-11-28: "get rid of this in the credits")
-    const hud = 1 - smooth((t - (DURATION - END_CREDITS - 1.9)) / 0.6);
+    const hud = JOINED ? 1 : 1 - smooth((t - (DURATION - END_CREDITS - 1.9)) / 0.6);
     if (t > INTRO - INTRO_FADE && hud > 0) { ctx.save(); ctx.globalAlpha = smooth((t - (INTRO - INTRO_FADE)) / INTRO_FADE) * hud * (air > 0 && SHOTS[shot].board !== undefined ? 1 - air : 1); drawBadge(t); ctx.restore(); }
     if (t > INTRO && hud > 0) { ctx.save(); ctx.globalAlpha = hud; drawStreet(t); ctx.restore(); }
     if (CAPTIONS && hud > 0) { ctx.save(); ctx.globalAlpha = hud; drawCaption(t); ctx.restore(); }
+    if (JOINED) drawPlate(t, air > 0 && SHOTS[shot].board !== undefined ? 1 - air : 1);
     if (CARDS) drawStory(t); else if (!WEB) drawStory(t, true);
     // the end: fade to black over two seconds, then the credits
-    const fade = smooth((t - (DURATION - END_CREDITS - 1.9)) / 2.0);
+    const fade = JOINED ? 0 : smooth((t - (DURATION - END_CREDITS - 1.9)) / 2.0);
     if (fade > 0) {
       const K = width / 1280, credit = smooth((t - (DURATION - END_CREDITS)) / 0.6);
       ctx.fillStyle = `rgba(0,0,0,${fade})`; ctx.fillRect(0, 0, width, height);
@@ -6023,8 +6340,8 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   // (our two tracks: in the tunnel only the train's outline is checked, as its walls stand closer than a surface track's 8 ft)
   for (const k of [0, 1]) for (const [a, b, under] of [[S0, PORTAL], [PORTAL, PORTAL2, true], [PORTAL2, LENGTH]]) lintPaths.push({ name: `our ${k ? "east" : "west"} track${under ? " (tunnel)" : ""}`, lowWidth: 2.9, ...(under ? { clearance: 0 } : {}),
     points: Array.from({ length: Math.floor((b - a) / 5) + 1 }, (_, i) => [...at(a + i * 5, railAt(k, a + i * 5)).p.toArray(), bankAt(a + i * 5)]) });
-  const debug = { THREE, scene, renderer, paths: lintPaths, roads: (city?.roads || []).filter((r) => r.w > 5).map((r, i) => ({ name: r.n || `road ${i}`, width: r.w, points: Array.from({ length: r.p.length / 2 }, (_, k) => [r.p[k * 2], 0.05, r.p[k * 2 + 1]]) })), origin: city?.origin ?? null, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
-  return { scene, debug, render, preview, view, platform, cube, sceneGlb, webData, duration: DURATION, info: { LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, stopTimes: phases.filter((ph) => ph.station).map((ph) => +ph.t0.toFixed(3)), stopDs: CALLS.map((S) => +S.stop.toFixed(2)), duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
+  const debug = { THREE, scene, renderer, paths: lintPaths, wires: lintWires, wireEnds: [(p) => p.z > 10300, [-428.7, 5.7, -384, 20]], roads: (city?.roads || []).filter((r) => r.w > 5).map((r, i) => ({ name: r.n || `road ${i}`, width: r.w, points: Array.from({ length: r.p.length / 2 }, (_, k) => [r.p[k * 2], 0.05, r.p[k * 2 + 1]]) })), origin: city?.origin ?? null, peopleSpots, at, sky, previewCam, stations: ALL.map((S) => ({ name: S.name, d: S.d, stop: S.stop, mezzPlan: S.mezzPlan || null })) };
+  return { scene, debug, render, preview, view, platform, cube, sceneGlb, webData, duration: DURATION, info: { get bar() { return CALLS.map((S) => +((S.stop - START) / (END - START)).toFixed(4)); }, get nearTrees() { const p = at(HC.stop + 60).p, o = []; for (const [, l] of LINE_LENS) for (const q of l) if (Math.hypot(q.x - p.x, q.z - p.z) < 60) o.push([q.x, q.z, q.h, q.r, q.c]); return { line: o, own: ownSpots.length }; }, get lastCam() { render(DURATION - 0.5); camera.updateMatrixWorld(true); return { p: camera.getWorldPosition(new THREE.Vector3()).toArray(), q: camera.getWorldQuaternion(new THREE.Quaternion()).toArray(), fov: camera.fov, tie: at(Math.round((HC.stop + 12) / TIE_EVERY) * TIE_EVERY, sideAt(HC.stop + 12), 0).p.toArray() }; }, get upLine() { const q = []; for (let d = CLY.stop - 150; d <= LENGTH; d += 5) { const p = at(d, 0).p; q.push([d, p.x, p.z, sideAt(d), otherAt(d), p.y, EMB(d)].map((v) => +v.toFixed(2))); } return { line: q, stations: ALL.filter((S) => S.stop > CLY.stop - 200).map((S) => [S.name, S.platFrom, S.platTo]) }; }, get main63() { return { north: main63.south(), here: main63.here() }; }, get plain() { return plainNear(); }, get trees() { return ownSpots.map((q) => [q.x, q.z, q.h, q.r, q.c].map((v) => +v.toFixed(2))); }, LENGTH, PORTAL, PORTAL2, chMezz: CH.mezzLifts ? { lifts: CH.mezzLifts, ...CH.mezzPlan } : null, speedup: SPEEDUP, ride: RIDE, clock: [clockAt(0), clockAt(RIDE)], stopTimes: phases.filter((ph) => ph.station).map((ph) => +ph.t0.toFixed(3)), stopDs: CALLS.map((S) => +S.stop.toFixed(2)), cards: STORY.map((c) => [+c.from.toFixed(1), +c.to.toFixed(1), c.kicker || "end"]), opening: Array.from({ length: 21 }, (_, i) => chasePose(i / 10)), lastEye: at(HC.stop).p.toArray().map((v) => +v.toFixed(2)), duration: DURATION, peakMph: phases.filter((ph) => ph.run).map((ph) => +(ph.run.peak * 2.23694).toFixed(1)), runSeconds: phases.filter((ph) => ph.run).map((ph) => Math.round(ph.run.T)),
     curves: curveLimits.map((q) => ({ from: Math.round(q.from), to: Math.round(q.to), radius: Math.round(q.radius), mph: +q.mph.toFixed(1) })), overhead: [SHOTS[0].from, SHOTS[0].to], shots: SHOTS.map((q) => [q.from, Math.min(q.to, DURATION), !!q.dark]), meet: MEET_T, tunnel: [timeAtDist(PORTAL), timeAtDist(PORTAL2)], river: [RIVER.from, RIVER.to],   // (shots' dark: the one in the tunnel)
     mph: Array.from({ length: Math.ceil(DURATION * 10) }, (_, i) => +(realSpeedAt(i / 10) * 2.23694).toFixed(1)),   // every 0.1 s, for the sound of the train
     spots: Object.fromEntries([["lakeside", [-87.612514, 41.852671]], ["addison", BROWN_ADDISON[0][0]]].map(([k, [lon, lat]]) => {
@@ -6033,7 +6350,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
       return [k, [Math.round(d), +((x - a.x) * (r.x - a.x) + (z - a.z) * (r.z - a.z)).toFixed(1)]];
     })),
     streets: STREET_X.map((x) => [x.n, Math.round(x.d), +x.t.toFixed(2), x.over ? "over" : "under"]), pois: POIS, pullTo: +PULL_TO.toFixed(2),
-    dwell: DWELL, cover: COVER, gaps: GAPS, overs: OVERS.map((o) => [o.name, o.d]), calls: CALLS.map((S) => [S.name, S.d]), bridge: [BRIDGE.d0, BRIDGE.d1], upnwEnd: UPNW_END, rampStart: RAMP_START, rampEnd: RAMP_END, banked: (() => { const r = []; let from = null; bankTable.forEach((v, i) => { const on = Math.abs(v) > 0.004; if (on && from === null) from = i; if (!on && from !== null) { r.push([from * BANK_STEP, i * BANK_STEP, +Math.max(...bankTable.slice(from, i).map(Math.abs)).toFixed(3), Math.sign(bankTable[from + 1])]); from = null; } }); return r; })(),
+    dwell: DWELL, cover: COVER, gaps: GAPS, overs: OVERS.map((o) => [o.name, o.d]), calls: CALLS.map((S) => [S.name, S.d]), bridge: [BRIDGE.d0, BRIDGE.d1], upnwEnd: UPNW_END, junction: { join: JOIN_D, ogilvie: OGE, freightEnd: LOW.END, north: northFrom, off: OFF }, rampStart: RAMP_START, rampEnd: RAMP_END, banked: (() => { const r = []; let from = null; bankTable.forEach((v, i) => { const on = Math.abs(v) > 0.004; if (on && from === null) from = i; if (!on && from !== null) { r.push([from * BANK_STEP, i * BANK_STEP, +Math.max(...bankTable.slice(from, i).map(Math.abs)).toFixed(3), Math.sign(bankTable[from + 1])]); from = null; } }); return r; })(),
     stations: CALLS.map((S) => ({ name: S.name, d: S.d, off: S.best, platFrom: S.platFrom, platTo: S.platTo, stop: S.stop })),
     train: { nose: NOSE, length: TRAIN_LONG, cars: TRAIN_CONSIST.map((c) => c.len), battery: BATTERY, wireEnd: WIRE_END, panDown: PAN_DOWN, bridge: [BRIDGE.d0, BRIDGE.d1] },   // (the cab's eye is `stop`; tools/web-panos.sh finds the last car from these)
     arrivals: phases.filter((ph) => ph.station).map((ph) => ({ name: ph.station.name, t: ph.t0, dwell: ph.T, ...(ph.final ? { final: true } : {}) })), wholeRide: WHOLE_RIDE } };

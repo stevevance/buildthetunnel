@@ -70,7 +70,7 @@ const videoOnly = output.replace(/\.mp4$/, "") + ".video.mp4";
 if (["hq", "draft", "blur"].filter((k) => process.argv.includes("--" + k)).length > 1) { console.error("--hq, --draft and --blur don't go together"); process.exit(1); }
 if (process.argv.includes("--blur") && !/^([1-9]\d*|old)$/.test(arg("blur", ""))) { console.error("--blur takes a number of pictures, or old"); process.exit(1); }
 const count = (name, fallback) => { const v = arg(name, fallback); if (!/^[1-9]\d*$/.test(String(v))) { console.error(`--${name} must be a whole number, 1 or more`); process.exit(1); } return +v; };
-const workers = count("workers", 1), parts = Math.max(count("parts", workers), workers);
+const workers = count("workers", 1); let parts = Math.max(count("parts", workers), workers);
 const part = arg("part", null)?.split("/").map(Number) ?? null;    // (internal: [k, n], this process renders only part k of n, without sound)
 const patch = arg("patch", null) && !part ? readPatch(path.resolve(arg("patch"))) : null;
 if (parts > 1 && !part) { await renderParts(); process.exit(0); }
@@ -131,9 +131,14 @@ const page = await browser.newPage();
 await page.setViewport({ width: 1280, height: 720 });
 page.on("console", (m) => { const t = m.text(); if (t.startsWith("[direct]")) console.log(t.slice(9)); });
 page.on("pageerror", (e) => console.error("page error:", e.message));
-const overlays = (process.argv.includes("--blur") ? "&blur=" + arg("blur") : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft", "nolook", "nolight", "nowater", "nomotion", "noplatform", "nokit"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
+const overlays = (process.argv.includes("--blur") ? "&blur=" + arg("blur") : "") + ["web", "nocards", "nominimap", "nocaptions", "hq", "draft", "nolook", "nolight", "nowater", "nomotion", "noplatform", "nokit", "joined"].filter((k) => process.argv.includes("--" + k.replace(/^no/, "no-"))).map((k) => "&" + k).join("");
 await page.goto(`http://127.0.0.1:${port}/index.html?size=${frameW}x${frameH}${overlays}`, { waitUntil: "load", timeout: 180000 });
 await page.waitForFunction(() => !!window.__cabRide, { timeout: 180000 });
+// On the Mac, a film longer than 90 s goes in pieces of 90 s or less unless --parts says otherwise: in one go it runs out of memory and all is lost (Steven, 2026-12-26)
+if (process.platform === "darwin" && !part && !patch && !process.argv.includes("--parts")) {
+  const seconds = (endArg === null ? await page.evaluate(() => window.__cabRide.duration) : +endArg) - startT;
+  if (seconds > 90) { await browser.close(); server.close(); parts = Math.ceil(seconds / 90); console.log(`${seconds.toFixed(1)} s: in ${parts} pieces`); await renderParts(); process.exit(0); }
+}
 
 const t0 = Date.now();
 const forceRaw = process.env.RAW === "1";

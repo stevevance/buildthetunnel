@@ -3,7 +3,7 @@
  * line: speed, doors and next stop on the left; the consist in the middle; a street map that follows the train on the right,
  * drawn from the film's own OpenStreetMap streets, parks and water (north up).
  */
-export function buildDash({ THREE, cab, cbox, D, SB, stations, pairs, SPEEDUP, F }) {
+export function buildDash({ THREE, cab, cbox, D, SB, stations, pairs, SPEEDUP, F, before = null }) {
   const TILT = -0.42, trim = new THREE.MeshBasicMaterial({ color: 0x1b2124, fog: false }), hood = new THREE.MeshBasicMaterial({ color: 0x0c0f10, fog: false }), SCALE = 2;
   const screen = (w, h, cw, ch, parent) => {
     const cv = document.createElement("canvas"); cv.width = cw * SCALE; cv.height = ch * SCALE; const c = cv.getContext("2d"); c.scale(SCALE, SCALE);
@@ -26,7 +26,7 @@ export function buildDash({ THREE, cab, cbox, D, SB, stations, pairs, SPEEDUP, F
   for (const a of D.areas) { const P = a.k === "park" || a.k === "pitch" ? park : a.k === "water" ? water : null; if (P && a.p) trace(P, pairs(a.p), true); }
   for (let d = 0; d <= SB.len; d += 15) { const p = SB.p(d); d ? route.lineTo(p[0], p[2]) : route.moveTo(p[0], p[2]); }
 
-  const fit = (c, text, most, size, weight) => { do { c.font = weight + " " + size + "px " + F; size -= 2; } while (c.measureText(text).width > most && size > 18); };
+  const fit = (c, text, most, size, weight) => { do { c.font = weight + " " + size + "px " + F; size -= 4; } while (c.measureText(text).width > most && size > 20); };
   const START = stations[0].stop, END = stations.at(-1).stop;
   const draw = (w, t) => {
     const at = w.stop !== undefined ? stations[w.stop] : null, nx = stations[w.next ?? w.stop], open = !!at && t > at.arrive + 0.3 && t < at.leave - 0.5, mph = (w.v || 0) / SPEEDUP * 2.23694;
@@ -38,11 +38,15 @@ export function buildDash({ THREE, cab, cbox, D, SB, stations, pairs, SPEEDUP, F
       c.fillStyle = "#fff"; c.font = "700 124px " + F; c.fillText(String(Math.round(mph)), cx, cy - 4); c.fillStyle = "#9fb9c0"; c.font = "600 30px " + F; c.fillText("mph", cx, cy + 76);
       const go = nx.stop - w.d; c.textAlign = "left"; c.font = "600 26px " + F; c.fillText(at ? "NOW AT" : "NEXT STOP", 410, 104); c.fillStyle = "#fff"; fit(c, nx.name, W - 432, 62, 700); c.fillText(nx.name, 408, 160);
       c.fillStyle = "#7fd3e0"; c.font = "600 40px " + F; c.fillText(at ? "Exit on the " + at.exitSide : (go / 1609.34).toFixed(2) + " mi", 410, 224);
+      if (before && w.stop === 0 && t < at.leave - 0.5) {             // (joined, standing at Howard/Clark: the line so far, as the Rogers Park film leaves it)
+        const x0 = 412, x1 = W - 40, y = 300; c.lineWidth = 8; c.strokeStyle = "#15a3bb"; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); c.fillStyle = "#15a3bb"; for (const u of before.at) { c.beginPath(); c.arc(x0 + (x1 - x0) * u, y, 8, 0, 7); c.fill(); }
+        c.fillStyle = "#fff"; c.beginPath(); c.arc(x1, y, 11, 0, 7); c.fill(); c.fillStyle = "#5c7c86"; c.font = "500 22px " + F; c.fillText(before.from, x0, y + 36); c.textAlign = "right"; c.fillText(before.to, x1 + 14, y + 36); main.t.needsUpdate = true;
+      } else {
       const x0 = 412, x1 = W - 40, y = 300, X = (d) => x0 + (x1 - x0) * Math.min(Math.max((d - START) / (END - START), 0), 1); c.lineWidth = 8; c.strokeStyle = "#17313a"; c.beginPath(); c.moveTo(x0, y); c.lineTo(x1, y); c.stroke(); c.strokeStyle = "#15a3bb"; c.beginPath(); c.moveTo(x0, y); c.lineTo(X(w.d), y); c.stroke();
-      for (const s of stations) { c.fillStyle = s.stop <= w.d + 0.5 ? "#15a3bb" : "#3d5a63"; c.beginPath(); c.arc(X(s.stop), y, 8, 0, 7); c.fill(); } c.fillStyle = "#fff"; c.beginPath(); c.arc(X(w.d), y, 11, 0, 7); c.fill(); c.fillStyle = "#5c7c86"; c.font = "500 22px " + F; c.fillText("Howard/Clark", x0 - 8, y + 36); c.textAlign = "right"; c.fillText("Davis St", x1 + 14, y + 36); main.t.needsUpdate = true; }
+      for (const s of stations) { c.fillStyle = s.stop <= w.d + 0.5 ? "#15a3bb" : "#3d5a63"; c.beginPath(); c.arc(X(s.stop), y, 8, 0, 7); c.fill(); } c.fillStyle = "#fff"; c.beginPath(); c.arc(X(w.d), y, 11, 0, 7); c.fill(); c.fillStyle = "#5c7c86"; c.font = "500 22px " + F; c.fillText("Howard/Clark", x0 - 8, y + 36); c.textAlign = "right"; c.fillText("Davis St", x1 + 14, y + 36); main.t.needsUpdate = true; } }
     { const c = stat.c; c.fillStyle = "#0b1a24"; c.fillRect(0, 0, 512, 196); c.fillStyle = "#8fa5b3"; c.font = "600 26px " + F; c.textAlign = "left"; c.textBaseline = "alphabetic"; c.fillText("X1  Highland Park", 18, 36);
       for (let i = 0; i < 4; i++) { c.fillStyle = "#1d3a4a"; c.fillRect(18 + i * 120, 54, 112, 46); c.fillStyle = open ? "#f4c400" : "#35d07f"; for (const x of [32, 102]) c.fillRect(x + i * 120, 84, 14, 10); }
-      ["HVAC", "Brakes", "Pantograph", "Doors"].forEach((s, i) => { c.fillStyle = "#16303d"; c.fillRect(18 + i * 122, 118, 110, 64); c.fillStyle = "#5f7887"; c.font = "500 19px " + F; c.fillText(s, 26 + i * 122, 146); c.fillStyle = i === 3 && open || i === 1 && (at || w.d > nx.stop - 180) ? "#f4c400" : "#35d07f"; c.fillRect(26 + i * 122, 160, 60, 8); }); stat.t.needsUpdate = true; }
+      ["HVAC", "Brakes", "Battery", "Doors"].forEach((s, i) => { c.fillStyle = "#16303d"; c.fillRect(18 + i * 122, 118, 110, 64); c.fillStyle = "#5f7887"; c.font = "500 19px " + F; c.fillText(s, 26 + i * 122, 146); c.fillStyle = i === 3 && open || i === 1 && (at || w.d > nx.stop - 180) ? "#f4c400" : i === 2 ? "#15a3bb" : "#35d07f"; c.fillRect(26 + i * 122, 160, 60, 8); }); stat.t.needsUpdate = true; }
     lampDoors.material.color.set(open ? 0xf4c400 : 0x35d07f); lampBrake.material.color.set(at ? 0xd9483b : 0x3a3f42);
     { const c = map.c, W = 384, H = 320, head = 30, k = 0.3, p = SB.p(w.d), ox = W / 2, oy = head + (H - head) / 2; c.save(); c.fillStyle = "#e9ece6"; c.fillRect(0, 0, W, H); c.beginPath(); c.rect(0, head, W, H - head); c.clip();
       c.translate(ox, oy); c.scale(k, k); c.translate(-p[0], -p[2]); c.lineJoin = c.lineCap = "round"; c.fillStyle = "#bfd9b0"; c.fill(park); c.fillStyle = "#9cc9e6"; c.fill(water); c.strokeStyle = "#ffffff"; c.lineWidth = 13; c.stroke(small); c.strokeStyle = "#c3bfb2"; c.lineWidth = 27; c.stroke(big); c.strokeStyle = "#fff6d8"; c.lineWidth = 21; c.stroke(big);

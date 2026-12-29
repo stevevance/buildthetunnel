@@ -26,7 +26,9 @@
       import data from "./assets/data.js";
       import { createRide } from "./assets/scene.js";
       const q = new URLSearchParams(location.search), [W, H] = (q.get("size") || "1280x720").split("x").map(Number);
-      const ride = createRide(THREE, data, document.getElementById("cab"), W, H, { cards: !q.has("nocards"), blur: q.has("noblur") ? 0 : 2, passes: q.has("draft") ? 1 : +q.get("blur") || 3 });
+      const logo = async (src) => { const i = new Image(); i.src = src; await i.decode(); return i; };
+      const logos = q.has("joined") ? { crosstowner: await logo("assets/logos/crosstowner.png"), starline: await logo("assets/logos/starline-chicago.png") } : null;   // ?joined: the last part of the joined ride, with its credits
+      const ride = createRide(THREE, data, document.getElementById("cab"), W, H, { joined: q.has("joined"), logos, cards: !q.has("nocards"), blur: q.has("noblur") ? 0 : 2, passes: q.has("draft") ? 1 : +q.get("blur") || 3 });
       window.__cabRide = ride;
       ride.render(0);
     </script>

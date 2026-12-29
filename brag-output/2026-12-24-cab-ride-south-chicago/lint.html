@@ -9,7 +9,8 @@
       import * as THREE from "./assets/vendor/three.module.js";
       import data from "./assets/data.js";
       import { createRide } from "./assets/scene.js";
-      const ride = createRide(THREE, data, document.getElementById("cab"), 1280, 720, { blur: 0 }), { scene, SB, NB, EAST, stations, PLAT, canvas } = ride.debug;
+      const joined = new URLSearchParams(location.search).has("joined"), farTrees = joined ? (await import("./assets/backdrop.js")).default.trees : undefined, main63 = joined ? (await import("./assets/main63.js")).default : undefined;   // lint.html?joined: as the first part of the joined ride
+      const ride = createRide(THREE, data, document.getElementById("cab"), 1280, 720, { blur: 0, joined, farTrees, main63 }), { scene, SB, NB, EAST, stations, PLAT, canvas, overhead } = ride.debug;
       scene.traverse((o) => { if (o.userData.train) o.traverse((c) => c.layers.set(31)); });   // (the trains are left out of every check, and its pictures)
       ride.spot(0, 60, 0, 10, 0, 10); scene.updateMatrixWorld(true);
       const people = [], peopleMeshes = [];
@@ -28,7 +29,11 @@
       const isCar = (o) => /civic|accord|cx-5|journey|patriot|-trim$/i.test(o.name), roads = data.roads.filter((r) => !["footway", "path", "pedestrian", "cycleway", "service"].includes(r.k)).map((r) => ({ name: r.n || r.k, width: r.w, ignore: isCar, points: Array.from({ length: r.p.length / 2 }, (_, i) => [r.p[i * 2], r.b ? 5 : 0.05, r.p[i * 2 + 1]]) })).filter((r) => r.points.some(([x, , z]) => { const m = SB.near(x, z); return Math.abs(m.side) < 250; }));
       // the main line's tracks through 63rd St and north of it, for the color of their beds only
       for (const [i, o] of data.tracks.entries()) { const points = []; for (let k = 0; k + 1 < o.p.length; k += 2) if (o.p[k + 1] < 9700 && o.p[k + 1] > 8650) points.push([o.p[k], o.h ? o.h[k / 2] : 5.55, o.p[k + 1]]); if (points.length > 1) paths.push({ name: "main line track " + i, only: "surfaces", ignore: isTrain, points }); }
-      window.__sceneLint = { THREE, scene, paths, roads, areas: stations.map(box), people, peopleMeshes, seeds, isSign,
+      // our two tracks' own wires (drawn as thin rods; the main line's are marked userData.wire), each a contact wire and the messenger over it
+      const wires = ["northbound", "southbound"].flatMap((t, i) => ["contact wire", "messenger"].map((n, m) => ({ name: t + " track's " + n, segments: overhead.filter((q) => q[4] === i && q[5] === m) })));
+      // where they're meant to end: the messenger through the tunnel, the main line's behind the train where the scene stops, and far north of 63rd St
+      const wireEnds = [(p) => { const m = SB.near(p.x, p.z); return Math.abs(m.side) < 7 && m.d > 1000 && m.d < 1275 && p.y - SB.p(m.d)[1] > 5.9 && p.y < 10.5; }, (p) => p.z > 10425 && SB.near(p.x, p.z).d < 1210 && p.y > 10.5, (p) => p.z < 7300];
+      window.__sceneLint = { THREE, scene, paths, roads, wires, wireEnds, areas: stations.map(box), people, peopleMeshes, seeds, isSign,
         locate: (p) => { const n = SB.near(p.x, p.z); return { d: +n.d.toFixed(1), side: +n.side.toFixed(2) }; },
         camera: (a, b) => { ride.spot(...a, ...b); return canvas; }, options: { curbs: [0.13, 0.15], surfacePatch: 65 } };   // (Stony Island Ave's crossing is 57 m long, on the slant)
     </script>
