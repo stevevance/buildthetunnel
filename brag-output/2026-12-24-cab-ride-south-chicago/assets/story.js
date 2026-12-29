@@ -7,7 +7,7 @@ const TEAL = "#15a3bb", GOLD = "#f4a300", SANS = "Helvetica, Arial, sans-serif",
 export function createStory({ ctx, width, smooth, S, joined = false }) {           // S: [{ name, arrive, leave }]
   const at = (n) => S.find((s) => s.name.startsWith(n)), c93 = S[0], c63 = S.at(-1), c67 = at("67th"), st = at("Stony"), ss = at("South Shore"), wp = at("Windsor"), c79 = at("79th"), c83 = at("83rd"), c87 = at("87th");
   const CARDS = [                                                 // (turned round for the northbound ride, 2026-12-26: the wording marked * is new, not yet reviewed)
-    { from: 0.8, to: 7, kicker: "SOUTH WORKS", color: TEAL, text: "The Illinois Quantum and Microelectronics Park is going up on the old U.S. Steel site by the lake. Its first building is shown as planned." },   // *
+    { from: 0.8, to: 7, kicker: "SOUTH WORKS", color: TEAL, text: "The Illinois Quantum and Microelectronics Park is going up on the old U.S. Steel site by the lake. The first building is under construction." },   // *
     { from: 7.6, to: 14.4, kicker: "THE X1", color: TEAL, text: "This is the X1, one of six proposed CrossTowner lines. It would run from South Chicago to Highland Park, through a new downtown tunnel." },   // *
     { from: c93.leave + 2, to: c93.leave + 9.2, kicker: "TIME SAVED", color: GOLD, trip: { from: "93rd St", to: "Union Station", today: 67, with: 49 }, note: NOTE },
     { from: c87.leave + 1.6, to: c87.leave + 8.8, kicker: "ALL-DAY SERVICE", color: TEAL, text: "X1 and X2 trains would share this line, with a train every 15 minutes from morning to night." },
