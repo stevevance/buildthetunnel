@@ -16,9 +16,11 @@ institute. Module: `ryan-hall.js` (`buildRyanHall`, `ryanHallSite`, `RYAN_HALL_C
 **Assumed:** upright mullions, spandrel rows and ground-floor windows on the long sides; the pale strips read as sunshades; the glazed east
 door at the top of the steps, and the handrails; the slit on the west side's exact width; the west areaway's covers (light and dark
 patches in the 2010 orthophoto); reveal depths; the bridge's underside and mullions; small vents and the units in the open wells;
-planting species and sizes; three of the six trees; light grime; the wall color (matched by eye to the 2008 photo, taken in shade).
+planting species and sizes; three of the six trees; light grime; the wall color (matched by eye to the 2008 photo, taken in shade; made warmer and lighter 2026-12-29).
 
 ## Sources
+
+Made: 2026-12-26. Last changed: 2026-12-29.
 
 | File | Source | License | Date | Shows; what the model took |
 |---|---|---|---|---|

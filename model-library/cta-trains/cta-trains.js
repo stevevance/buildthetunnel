@@ -17,6 +17,7 @@ import { buildTrain, steel, fluting, glass, rr, geometryBag, partsMaterial } fro
 import { CTA_LINES, lineOf } from "./parts/lines.js";
 import { buildCta7000Train, chains } from "./cta-7000.js";
 export { CTA_CAR, placeCtaTrain } from "./parts/car-kit.js";
+export { geometryBag, canvasTexture, partsMaterial, rr, steel, fluting, glass, seeded } from "./parts/car-kit.js";   // (metra-up-train builds with these)
 export { CTA_LINES, buildCta7000Train };
 
 // One side, d metres back from the cab. glow draws only what gives off light
@@ -32,7 +33,7 @@ const paintSide = (x, glow, rand) => {
     for (const [a, b] of [[1.45, 3.08], [4.78, 9.86], [11.56, 14.2]]) fluting(x, a, b, 1.17, 1.92, 0.075);
     for (const y of [1.14, 1.95, 3.14]) { x.fillStyle = "rgba(40,40,38,0.4)"; x.fillRect(0, y, 14.6, 0.011); x.fillStyle = "rgba(255,255,255,0.4)"; x.fillRect(0, y - 0.008, 14.6, 0.007); }
     x.fillStyle = "rgba(40,40,38,0.35)"; for (const d of [1.32, 3.12, 4.72, 9.92, 11.5]) x.fillRect(d, 1.15, 0.011, 1.99);
-    x.fillStyle = "#e6e7e5"; x.fillRect(-0.3, 0.8, 0.52, 2.6);                                                            // the cab end's fiberglass, round the corner
+    x.fillStyle = "#dcddd8"; x.fillRect(-0.3, 0.8, 0.52, 2.6);                                                            // the cab end's fiberglass, round the corner
   }
   pane(0.42, 0.62, 2.0, 2.95); pane(1.5, 1.35, 2.05, 2.98, true);
   for (const d of [3.2, 10.02]) {                                      // two leaves, each with a tall window, and black edges
@@ -49,7 +50,7 @@ const paintSide = (x, glow, rand) => {
 };
 // The cab end: white fiberglass, two big black windows, the steel door between them with its chains, marker lamps and the sign above
 const paintFace = (x) => {
-  x.fillStyle = "#e6e7e5"; x.fillRect(-2, 0.8, 4, 3);
+  x.fillStyle = "#dcddd8"; x.fillRect(-2, 0.8, 4, 3);
   let g = x.createLinearGradient(0, 1.75, 0, 0.95); g.addColorStop(0, "rgba(120,110,95,0)"); g.addColorStop(1, "rgba(110,98,80,0.35)"); x.fillStyle = g; x.fillRect(-2, 0.8, 4, 0.95);
   for (const s of [-1, 1]) {
     const box = (a, b, y0, y1, r) => rr(x, ...(s > 0 ? [a, b] : [-b, -a]), y0, y1, r);
@@ -63,7 +64,11 @@ const paintFace = (x) => {
   x.fillStyle = "#83868a"; rr(x, -0.36, 0.36, 0.95, 3.1, 0.05); x.fill(); x.fillStyle = "#c4c7c7"; rr(x, -0.32, 0.32, 0.97, 3.07, 0.05); x.fill();
   x.fillStyle = "#16191a"; rr(x, -0.255, 0.255, 2.25, 3.0, 0.12); x.fill(); x.fillStyle = "#c9cccc"; rr(x, -0.185, 0.185, 2.54, 2.95, 0.08); x.fill(); x.fillStyle = "#1c2225"; rr(x, -0.15, 0.15, 2.575, 2.915, 0.06); x.fill();
   x.fillStyle = "#e9e9e6"; x.fillRect(-0.07, 2.28, 0.14, 0.23); x.strokeStyle = "#c02a2a"; x.lineWidth = 0.014; x.beginPath(); x.arc(0, 2.43, 0.042, 0, 7); x.stroke();
-  chains(x, "#77797a", 2.32, 0.27); x.fillStyle = "#0b0d0c"; rr(x, -0.34, 0.34, 3.19, 3.45, 0.03); x.fill();
+  { const d = x.createLinearGradient(0, 2.2, 0, 0.97); d.addColorStop(0, "rgba(96,92,84,0.12)"); d.addColorStop(0.6, "rgba(96,92,84,0.3)"); d.addColorStop(1, "rgba(70,62,52,0.6)"); x.fillStyle = d; x.fillRect(-0.32, 0.97, 0.64, 1.23);          // the steel door, dull and dirty toward the sill
+    let n = 5; const r = () => (n = (n * 16807) % 2147483647) / 2147483647;                                               // road grime: soft streaks, thick at the bottom, over all but the glass
+    for (let i = 0; i < 260; i++) { const z = -1.4 + 2.8 * r(), y = 0.95 + r() * r() * 0.6, l = 0.1 + 0.35 * r(), f = x.createLinearGradient(0, y + l, 0, y); f.addColorStop(0, "rgba(92,84,72,0)"); f.addColorStop(1, "rgba(92,84,72," + (0.03 + 0.06 * r()) + ")"); x.fillStyle = f; x.fillRect(z, y, 0.008 + 0.02 * r(), l); }
+    for (const s of [-1, 1]) { const u = x.createLinearGradient(0, 1.42, 0, 0.95); u.addColorStop(0, "rgba(132,70,32,0)"); u.addColorStop(1, "rgba(120,62,28,0.55)"); x.fillStyle = u; x.beginPath(); x.moveTo(s * 0.86 - 0.03, 1.42); x.lineTo(s * 0.86 + 0.03, 1.42); x.lineTo(s * 0.86 + 0.06, 0.95); x.lineTo(s * 0.86 - 0.06, 0.95); x.fill(); } }
+  chains(x, "#5c5f60", 2.32, 0.27); x.fillStyle = "#0b0d0c"; rr(x, -0.34, 0.34, 3.19, 3.45, 0.03); x.fill();
 };
 const MARKERS = [[0.55, "#9a9d9b"], [0.73, "#1c5a54"], [0.91, "#8a5a18"], [1.09, "#6a1a1c"]];        // from the sign outward: clear, green, amber, red
 const STYLE = {

@@ -44,7 +44,7 @@ export function buildRyanHall({ THREE, origin = RYAN_HALL_CENTRE, plaza = true }
   const TH = 28.8, TW = 8;                                        // the wall texture covers 8 m along by 28.8 m up
   const JOINTS = [1.6, 3.3, 5.15, 6.95, 8.05, 9.77, 11.25, 12.67, 13.95, 15.16, 16.95, 18.1, 20.3, 22.1, 24.6, 26.3];
   const precast = canvasTex(512, 1024, (c, w, h) => {
-    c.fillStyle = "#dccbad"; c.fillRect(0, 0, w, h);
+    c.fillStyle = "#e9d0ab"; c.fillRect(0, 0, w, h);
     const Y = (y) => h - y / TH * h, edges = [0, ...JOINTS, TH];
     for (let i = 0; i < edges.length - 1; i++) {                   // each course a slightly different batch
       const v = rnd(); c.fillStyle = v < 0.5 ? "rgba(120,96,66," + (0.09 * v) + ")" : "rgba(255,244,222," + (0.14 * (v - 0.5)) + ")";
@@ -87,7 +87,7 @@ export function buildRyanHall({ THREE, origin = RYAN_HALL_CENTRE, plaza = true }
   });
   const mat = (color, o = {}) => new THREE.MeshStandardMaterial({ color, roughness: 0.85, metalness: 0, ...o });
   const M = {
-    wall: mat(0xffffff, { map: precast }), ledge: mat(0xd6c3a2), coping: mat(0xe2d8c4), soffit: mat(0xbfae90), concrete: mat(0xc4bcab),
+    wall: mat(0xffffff, { map: precast }), ledge: mat(0xe1c8a3), coping: mat(0xe6d8bf), soffit: mat(0xc7b08c), concrete: mat(0xc4bcab),
     roof: mat(0xffffff, { map: membrane, roughness: 0.95 }), white: mat(0xe9e9e4), plinth: mat(0xd9dad6), tan: mat(0xc39a80),
     glassA: mat(0x78aaa5, { roughness: 0.25, metalness: 0.08 }), glassB: mat(0x6a9b97, { roughness: 0.25, metalness: 0.08 }), glassC: mat(0x90b9b1, { roughness: 0.3, metalness: 0.05 }),
     span: mat(0x567f80, { roughness: 0.35, metalness: 0.05 }), dark: mat(0x2f4a4a, { roughness: 0.3, metalness: 0.05 }),

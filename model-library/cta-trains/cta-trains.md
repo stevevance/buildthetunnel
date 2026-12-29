@@ -38,7 +38,7 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 |---|---|---|---|---|
 | Red | 8 | 8 | Yes (Commons photo) | No source found |
 | Blue | 8 | 8 | Rush hours only, by Wikipedia; no CTA or Commons source | Yes (CTA: 124 of its 136 cars in service were on the Blue Line, September 2024) |
-| Brown | 8 (4 off-peak) | 8 | No source found | No source found |
+| Brown | 8 (4 off-peak) | 8 | No: it runs 3200-series cars (Steven, 2026-12-29) | No: 3200-series |
 | Green | 6 | 8 | Yes (Commons photo) | One test train photographed January 2022 (Commons) |
 | Orange | 8 | 8 | No source found | No source found |
 | Pink | 4 | 8 | Yes (Commons photo, cited in the bike ride's README; not viewed again) | No source found |
@@ -47,8 +47,8 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 
 - **Car counts are assumed.** They are from Wikipedia's page on each line. The CTA pages searched don't give them. For Purple, Wikipedia
   says 6 is also the longest, so the default is 6; `cars: 8` still builds.
-- Wikipedia says Brown and Orange run older cars (2600- and 3200-series), which this set doesn't have. A Brown or Orange train
-  from these builders is a stand-in, or a guess about the future.
+- The Brown Line runs 3200-series cars (Steven, 2026-12-29), which this set doesn't have yet (TODO.md #36). Wikipedia says Orange runs
+  older cars too. A Brown or Orange train from these builders is a stand-in, or a guess about the future.
 - CTA tested the 7000-series on all eight lines in 2021-22.
 
 ## Notes
@@ -61,6 +61,9 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 - The marker lamps' order now runs clear, green, amber, red from the sign outward.
 - The roof's arch is fuller, and the door window, chains, lamps and ribs match the photos' sizes.
 - Cars no longer touch: each body is 14.33 m, with 0.30 m to the next.
+
+- 2026-12-29: grime, rust and a duller steel door on the cab end, after the photo of no. 5096; brackets now hold the third-rail shoes
+  (both series), which looked as if they floated.
 
 **Fixed from the 7000-series original**
 
@@ -79,7 +82,7 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 
 - A train has 8 materials. All cars share shapes and pictures; only the car numbers differ. Trains of the same series also share.
 - The near pictures go over MODELING.md's 1024 px because films pass close to the train.
-- The GLBs are 0.6 MB each (Green Line, 6 cars; Blue Line, 8 cars), pictures as JPEG, as in the models gallery.
+- The GLBs exported here (Green Line, 6 cars; Blue Line, 8 cars) are 1.3 and 1.1 MB, pictures as PNG. The gallery's, from 2026-12-26, are 0.6 MB each, pictures as JPEG.
 - A train isn't a place, so there is no `_CENTRE`, `Site` or ground elevation.
 
 **Assumed**
@@ -92,6 +95,8 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 - Car numbers and most run numbers are examples, not a real train's.
 
 ## Sources
+
+Made: 2026-12-26. Last changed: 2026-12-29.
 
 | File in refs/ | Commons title | URL | Author | License | Date | Used for |
 |---|---|---|---|---|---|---|

@@ -18,32 +18,33 @@
   "groundElevationNAVD88_m": 185.95,
   "axes": "x east, y up, z south; metres; y = 0 is street grade",
   "counts": {
-    "triangles": 57629,
-    "materials": 27,
+    "triangles": 108061,
+    "materials": 26,
     "instances": 2447
   },
   "ownCounts": {
-    "triangles": 57629,
-    "materials": 27,
+    "triangles": 108061,
+    "materials": 26,
     "instances": 2447
   },
   "loadedBack": {
-    "triangles": 57629,
-    "materials": 27,
+    "triangles": 108061,
+    "materials": 26,
     "instances": 2447
   },
-  "buildMs": 566,
+  "buildMs": 393,
   "box": {
     "min": [
       -95.8,
-      -1.5,
+      -2.36,
       -206.9
     ],
     "max": [
-      294.54,
+      296.96,
       19.86,
       180.3
     ]
   },
-  "note": "Exported in Node (no canvas): the ground's painted plan texture is absent from this GLB; the map's browser build has it."
+  "note": "Exported in Chrome, with the ground's plan, the arborvitae's sprays, the pines' needles and (summer) the leafy trees' leaves embedded.",
+  "bytes": 2137648
 }

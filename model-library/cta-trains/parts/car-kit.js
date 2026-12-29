@@ -148,7 +148,7 @@ function bodyGeometry(THREE, style, far, px) {
     for (const s of [-1, 1]) for (const t of [-T, T]) {
       const z = (a, b) => (s > 0 ? [a, b] : [-b, -a]);
       B.box(t - 1.35, t + 1.35, 0.42, 0.62, ...z(0.89, 1.07), 0x34302d);
-      if (!far) { B.box(t - 0.4, t + 0.4, 0.3, 0.75, ...z(0.88, 1.12), 0x3a3531); B.box(t - 0.3, t + 0.3, 0.16, 0.24, ...z(1.14, 1.34), IRON); for (const e of [-1, 1]) B.box(t + e - 0.14, t + e + 0.14, 0.24, 0.5, ...z(1.07, 1.12), 0x443b34); }
+      if (!far) { B.box(t - 0.4, t + 0.4, 0.3, 0.75, ...z(0.88, 1.12), 0x3a3531); B.box(t - 0.3, t + 0.3, 0.16, 0.24, ...z(1.14, 1.34), IRON); B.box(t - 0.09, t + 0.09, 0.2, 0.56, ...z(1.05, 1.2), 0x3a3531); for (const e of [-1, 1]) B.box(t + e - 0.14, t + e + 0.14, 0.24, 0.5, ...z(1.07, 1.12), 0x443b34); }
       for (const e of [-1, 1]) {
         const x = t + e * CTA_CAR.wheelbase / 2, R = CTA_CAR.wheelRadius;
         if (far) B.fan([[x, R, s * 0.82], ...Array.from({ length: 9 }, (_, i) => [x + R * Math.cos(i * Math.PI / 4), R + R * Math.sin(i * Math.PI / 4), s * 0.82])], IRON);

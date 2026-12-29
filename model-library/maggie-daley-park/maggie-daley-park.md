@@ -1,5 +1,33 @@
 # Maggie Daley Park
 
+## Fourteenth pass (2026-12-29): the two pines, from Steven's photos
+
+Steven: "I approve the light mass, but the pines need to be refined." The 44 light masts, 8 m apart, are approved as they are.
+
+- **Himalayan pine:** a dense, soft, broad pyramid nearly to the ground, olive green: 82 needle clumps round a solid middle.
+- **Blue Japanese white pine:** upright, uneven, billowing masses round a leaning trunk, grayish blue-green: 60 clumps. Its height is unchanged (0.7 of the LiDAR height, at most 7 m).
+- **Each clump** is a flat square with the ragged edge cut out of a shared 512 px needle texture (`pineTexture`, browser builds
+  only). In Node builds, without the texture, the clumps show as plain squares, so use the Chrome export for pictures and GLBs.
+- **Leafy trees** (Steven, the same day, with a picture of the faceted balls circled: "Refine or replace this tree type"): the 757
+  summer crowns are now 28 leaf clumps each round a solid middle, in two forms, about 60% broad and 40% upright (`leafTexture`,
+  512 px). Crowns start about 0.3 of the way up. The forms, colors and shares are assumed: no source for the species. Trunks now
+  reach the crowns; some crowns floated just above them. In winter these trees are still the simple Norway spruces.
+- **Shading:** clumps show only their outward faces, except near the top, where both sides show.
+- **Species are inferred.** The photos show a green, soft pine and a bluer, tufted one, which fit the two species in the 2014
+  report. Which tree stands where is still assumed. Counts and positions are unchanged.
+- **Counts:** summer 142,883 triangles, winter 108,061, both 26 materials; now tier L (150,000), before M. About 7,000 are left in summer.
+- **Seen in the photos, not drawn:** the ribbon's white railing and concrete curb; the many tall, dark, narrow arborvitae-like
+  evergreens beside it (the model's are fewer and blunter); low bushy pines; bare red-brown shrubs.
+
+- **Gallery cameras** (`tools/model-views.mjs`, `--centre MAGGIE_DALEY_PARK_CENTRE`): 01-aerial=300,190,260@50,0,-30@40;
+  02-climbing-wall=-3,4.4,-102@-28,7,-88@55; 03-coffee-stand=24,3.9,-80@13,3,-64@60; in winter, 04-winter-aerial as 01;
+  05-winter-lights=-6,4.4,-97@-33,8.5,-103@65; 06-winter-evergreens=-41,7.3,-153@-42.5,10,-168@55.
+- **Steven approved** the masts, both pines and the leafy trees on 2026-12-29, and asked for nothing more in the park.
+
+| Source | URL | Publisher | License | Date | Shows | What the model took from it |
+|---|---|---|---|---|---|---|
+| Steven Vance's photos and videos from the ribbon (`private/ribbon-2026-12/`) | not published | Steven Vance | private | 2026-12-14, 2026-12-18 and 2026-12-22 | The evergreens beside the ribbon | Both pines' form, density and color |
+
 ## Thirteenth pass (2026-12-15): the arborvitae's foliage
 
 Steven: the arborvitae read as a smooth green obelisk. A real one is soft and feathery: dense, flattened fans of
