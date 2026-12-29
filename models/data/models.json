@@ -3384,10 +3384,10 @@
           "h": 788
         }
       ],
-      "glb": "maggie-daley-park.glb",
-      "glbBytes": 1312464,
-      "triangles": 55296,
-      "materials": 27,
+      "glb": "maggie-daley-park-v2.glb",
+      "glbBytes": 2306328,
+      "triangles": 148499,
+      "materials": 26,
       "sources": "OSM; Cook County LiDAR (2022); Steven Vance's photos and video; DNAinfo (2014) on the planting"
     }
   ]
