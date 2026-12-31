@@ -417,11 +417,13 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = 
   const ZF = 12.5;                                                  // the plaza's back edge, at the red fence (v9; was 9)
   const PLAZA_W = [[-70, ZF], [-70, -8], ...roadUs(uAtX(-66), UC).map((u) => roadPt(u, RHW + WK)), ...corner(1, CR - WK).slice(1), [mX(-MROW, ZF), ZF]];
   flat("plaza", PLAZA_W, 0.07);
-  // the brick walk from the corner to the stair and the towers (VIS01: the crosswalk's brick carried on across the plaza)
-  // v11: it stops at the plaza's edge, behind the walk that wraps round the corner; each side is carried out to that edge
-  { const a = roadPt(UC + (CR - WK) * Math.SQRT1_2, RHW + CR - (CR - WK) * Math.SQRT1_2), c = [-0.6, AZ0 - 1.2], l = Math.hypot(a[0] - c[0], a[1] - c[1]), t = [(a[0] - c[0]) / l, (a[1] - c[1]) / l];
-    const at = (o, d) => [c[0] + t[0] * d - t[1] * o, c[1] + t[1] * d + t[0] * o], out = (o) => { let d = l - 4; while (d < l + 4 && inside(PLAZA_W, ...at(o, d))) d += 0.02; return at(o, d - 0.02); };
-    flat("brickPave", [at(-1.75, 0), ...Array.from({ length: 15 }, (_, i) => out(-1.75 + i * 0.25)), at(1.75, 0)], 0.092); }
+  // the brick walk from the corner to the seats at the near tower's foot (VIS01: it ends there, at three benches in front of a planting
+  // bed along the tower and the brick wall; it leads to no door). v11: its corner end stops at the plaza's edge, behind the walk that wraps
+  // round the corner, and its other end at that bed; each side is carried out to both
+  const FOOT = [10.6, AZ0 - 2.95];                                  // its end at the bed: half across the tower, half across the wall beside it
+  { const a = [-11.8, -44.7], c = FOOT, l = Math.hypot(a[0] - c[0], a[1] - c[1]), t = [(a[0] - c[0]) / l, (a[1] - c[1]) / l];
+    const at = (o, d) => [c[0] + t[0] * d - t[1] * o, c[1] + t[1] * d + t[0] * o], out = (o) => { let d = l - 6; while (d < l + 6 && inside(PLAZA_W, ...at(o, d))) d += 0.02; return at(o, d - 0.02); }, foot = (o) => at(o, -t[0] * o / t[1]);
+    flat("brickPave", [foot(-1.75), ...Array.from({ length: 15 }, (_, i) => out(-1.75 + i * 0.25)), foot(1.75)], 0.092); }
   // the red zigzag fence behind the station, toward the railroad (VIS01, VIS02: its peaks under the deck)
   { const x1 = mX(-MROW, ZF - 0.2) - 0.8; put(K.fence({ length: x1 + 69.5, pitch: 8, lo: 2.4, hi: 4.0 }), -69.5, 0.05, ZF - 0.25, 0).rotation.y = 0; }
   // v7: the walk from Michigan Avenue's sidewalk to the doors, square to the door wall (VIS01's light walk)
@@ -472,12 +474,16 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = 
 
   // ======== the plaza's furniture (kit) and the Roseland sign (own) ========
   const PY = 0.07;                                                  // the paving's surface
-  for (const [X, Z, w, d, sd] of [[-24, -20, 9, 4, 2], [-12, -24, 10, 4, 3], [5, -18.5, 8, 4, 5], [-40, -24, 8, 4, 7], [-30, -14, 6, 2.6, 11], [12.5, -14.9, 4, 2.6, 13]])
+  // v11: the bed along the tower and the wall beside it (VIS01) takes the place of two that stood off them, one of them on the walk's line
+  const BEDS = [[-24, -20, 9, 4, 2], [-12, -24, 10, 4, 3], [-40, -24, 8, 4, 7], [-30, -14, 6, 2.6, 11], [8.6, AZ0 - 1.65, 10, 2.6, 5]];
+  const SEATS = [[-24, -17.3, 0], [-12, -21.3, 0], [-36, -21.3, 0], [-30, -27, Math.PI], ...[5.4, 9.4, 12].map((X) => [X, FOOT[1] - 0.35, Math.PI])];
+  for (const [X, Z, w, d, sd] of BEDS)
     { flat("bed", [[X - w / 2, Z - d / 2], [X + w / 2, Z - d / 2], [X + w / 2, Z + d / 2], [X - w / 2, Z + d / 2]], 0.115); put(K.planter({ width: w - 0.7, depth: d - 0.7, curb: 0.1, seed: sd, density: 0.8 }), X, 0.1, Z); }
-  for (const [X, Z, r] of [[-24, -17.3, 0], [-12, -21.3, 0], [5, -15.8, 0], [-36, -21.3, 0], [-30, -27, Math.PI]]) put(K.bench(), X, PY, Z, r);
+  for (const [X, Z, r] of SEATS) put(K.bench(), X, X === 5.4 || X < 0 ? PY : 0.092, Z, r);
   // v11 (VIS01): the bollards stand along the plaza's edge, from the shelters round the corner and on down Michigan Avenue
+  const POSTS = [];
   { const e = 0.35, path = [...roadUs(uAtX(-37), UC).map((u) => roadPt(u, RHW + WK + e)), ...corner(1, CR - WK - e).slice(1)]; for (let Z = roadPt(U_ROW, RHW + CR)[1]; Z < 8; Z += 0.5) path.push([mX(-MROW, Z) - e / DM[1], Z]);
-    let d = 0, last = path[0]; for (const q of path) { const l = Math.hypot(q[0] - last[0], q[1] - last[1]); let k = 2.2 - d; for (; k <= l; k += 2.2) { const X = last[0] + (q[0] - last[0]) * k / l, Z = last[1] + (q[1] - last[1]) * k / l; if (PIERS.every((p) => Math.hypot(X - p, Z) > 2.2)) put(K.bollard(), X, PY, Z); } d = l - (k - 2.2); last = q; } }
+    let d = 0, last = path[0]; for (const q of path) { const l = Math.hypot(q[0] - last[0], q[1] - last[1]); let k = 2.2 - d; for (; k <= l; k += 2.2) { const X = last[0] + (q[0] - last[0]) * k / l, Z = last[1] + (q[1] - last[1]) * k / l; if (PIERS.every((p) => Math.hypot(X - p, Z) > 2.2)) { put(K.bollard(), X, PY, Z); POSTS.push([X, Z]); } } d = l - (k - 2.2); last = q; } }
   for (const dz of [-0.9, 1.0]) put(K.bikeRack({ n: 7 }), STAIR_FOOT - 9, PY, -SZ + dz);               // under the main stair's low end, 6-12 m up the flight (VIS01)
   // v9: VIS01's shelters: two standing-seam wings folded up from a valley beam, on a row of paired posts; a bench under each
   const shelter = K.builder("bus canopy");
@@ -511,11 +517,20 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = 
   { const gg = new THREE.BoxGeometry(1.5, 0.1, 1.5), gm = K.M.darkSteel;
     for (const t of TT) if ((t.z > -18 && t.z < 12 && t.x > mX(MROW, t.z) && t.x < 86) || inside(PLAZA_W, t.x, t.z)) put(new THREE.Mesh(gg, gm), t.x, 0.05, t.z); }
   put(K.trees(TT), 0, 0, 0);   // detail 1: a lighter glTF
-  put(K.crowd({ n: 26, width: 60, depth: 12, seed: 4, walkers: 0.6 }), -22, PY, -22);
-  put(K.crowd({ n: 8, width: 18, depth: 5, seed: 8, walkers: 0.6 }), 60, PY, -14.8);
-  put(K.crowd({ n: 6, width: 7, depth: 3, seed: 9, walkers: 0.6 }), BW[0] + 5.5 * DM[0] + 3.2 * NM[0], 0.095, BW[1] + 5.5 * DM[1] + 3.2 * NM[1], Math.atan2(NM[0], NM[1]));   // v7: at the doors
-  put(K.crowd({ n: 9, width: 90, depth: 1.6, seed: 5 }), -8, PLAT + 0.01, -EDGE - 2.4);
-  put(K.crowd({ n: 6, width: 70, depth: 1.6, seed: 6 }), -8, PLAT + 0.01, EDGE + 2.4);
+  // v11 (Steven): nobody stands in a bed, a bench, a bollard or somebody else: whoever would is moved to the nearest clear spot
+  { const stood = [], near = (X, Z, [x, z, w, d], m) => Math.abs(X - x) < w / 2 + m && Math.abs(Z - z) < d / 2 + m;
+    const clear = (X, Z, y) => stood.every(([x, z, h]) => Math.abs(h - y) > 1 || Math.hypot(X - x, Z - z) > 0.95) && (y > 1 || (BEDS.every((b) => !near(X, Z, b, 0.65))
+      && SEATS.every(([x, z]) => !near(X, Z, [x, z, 1.8, 0.5], 0.4)) && POSTS.every(([x, z]) => Math.hypot(X - x, Z - z) > 0.5)));
+    const people = (o, X, y, Z, ry = 0) => { const c = K.crowd({ ...o, merge: false }), cs = Math.cos(ry), sn = Math.sin(ry);
+      for (const f of c.children) { const { x, z } = f.position, w = (dx, dz) => [X + (x + dx) * cs + (z + dz) * sn, Z - (x + dx) * sn + (z + dz) * cs];
+        let dx = 0, dz = 0; for (let i = 1; !clear(...w(dx, dz), y) && i < 900; i++) { const a = i * 2.4, r = 0.12 * Math.sqrt(i); dx = y > 1 ? r : r * Math.cos(a); dz = y > 1 ? 0 : r * Math.sin(a); }
+        f.position.x += dx; f.position.z += dz; stood.push([...w(dx, dz), y]); }
+      put(c, X, y, Z, ry); };
+    people({ n: 26, width: 60, depth: 12, seed: 4, walkers: 0.6 }, -22, PY, -22);
+    people({ n: 8, width: 18, depth: 5, seed: 8, walkers: 0.6 }, 60, PY, -14.8);
+    people({ n: 6, width: 7, depth: 3, seed: 9, walkers: 0.6 }, BW[0] + 5.5 * DM[0] + 3.2 * NM[0], 0.095, BW[1] + 5.5 * DM[1] + 3.2 * NM[1], Math.atan2(NM[0], NM[1]));   // v7: at the doors
+    people({ n: 9, width: 90, depth: 1.6, seed: 5 }, -8, PLAT + 0.01, -EDGE - 2.4);
+    people({ n: 6, width: 70, depth: 1.6, seed: 6 }, -8, PLAT + 0.01, EDGE + 2.4); }
   // v4: the bus road is one-way toward Michigan Avenue, so both buses face that way: one at the shelters, one on the leg
   put(K.bus({ route: "119", dest: "119 Michigan", number: "1844" }), -51, 0, RZ + 1.2, 0);
   { const u = U_END - 24, [X, Z] = road(u); put(K.bus({ route: "115", dest: "115 Pullman", number: "1902" }), X, 0, Z, roadDir(u)); }

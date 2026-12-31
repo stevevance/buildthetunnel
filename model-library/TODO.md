@@ -3,9 +3,9 @@
 The models and the public gallery (explore.buildthetunnelchicago.org/models/). The cab-ride films keep their own lists
 in `brag-output/<film>/TODO.md`.
 
-**29 open, 21 done** (2026-12-31). When an item is finished, move its row to Done with the date and commit, and update this count. Some models are made in the
+**30 open, 21 done** (2026-12-31). When an item is finished, move its row to Done with the date and commit, and update this count. Some models are made in the
 Chicago Cityscape repo and never land here, so check its `js/models/` before calling a Development Map item open. Numbers never
-change, because other notes refer to them; a new item takes the next one (51).
+change, because other notes refer to them; a new item takes the next one (52).
 
 ## Next, in this order (proposed 2026-12-26, for Steven to confirm)
 
@@ -38,6 +38,7 @@ Steven's buildings and streets around Harrison St, proposed order 2026-12-29: 32
 | 48 | **`method-south-side-soapbox`: the Method soap factory** (Steven, 2026-12-31), for Chicago Cityscape's Development Map. 720 E 111th St, near #44. William McDonough + Partners with Heitman Architects, 2015: about 150,000 sq ft, a 75,000 sq ft rooftop greenhouse (Gotham Greens), a 230 ft wind turbine and "solar trees" that turn with the sun. The greenhouse and the turbine are what people know it by. A one-story guardhouse and parking changes were permitted 2026-11-24 (https://www.chicagocityscape.com/permit/101080212); see whether they are built. Not checked yet: OpenStreetMap ids and outlines, heights (2022 Cook County LiDAR), and photos. Export `methodSouthSideSoapboxBuildingFootprints(origin)` for the map's `replaces`. | Open |
 | 49 | **`pullman-artspace-lofts`** (Steven, 2026-12-31), for Chicago Cityscape's Development Map. 11137 S Langley Ave. Stantec, 2021, 38 homes: two 1880s Pullman tenement buildings, restored, and one new building. Check which is which before drawing, and the number of floors. Not checked yet: OpenStreetMap ids and outlines, heights (2022 Cook County LiDAR), and photos. Export `pullmanArtspaceLoftsBuildingFootprints(origin)` for the map's `replaces`. | Open |
 | 50 | **`imani-village-senior`: the Imani Village senior homes, near Chicago State University (#45)** (Steven, 2026-12-31), for Chicago Cityscape's Development Map. 9621 S Cottage Grove Ave. Johnson & Lee, finished 2025: five stories, 70 homes, light gray metal panels with black and yellow panels at the windows. A parking lot was permitted 2026-12-15 (https://www.chicagocityscape.com/permit/101089200), and a second senior building is planned behind this one; leave that out until it is built. Not checked yet: OpenStreetMap ids and outlines, heights (2022 Cook County LiDAR), and photos. Export `imaniVillageSeniorBuildingFootprints(origin)` for the map's `replaces`. | Open |
+| 51 | **Scene linter: report people who stand or sit inside something** (Steven, 2026-12-31: "people should probably not be sitting inside of stuff. Although they could be sitting on benches, that would be allowed"). For the public scene linter (`ChicagoCityscape/scene-linter`, `src/lint.js`), as a new check beside #40's. Report a person whose body, from the ankles up, passes through a planter or its plants, a bench, a bollard, a wall, a column, a vehicle or another person. Allow someone seated on a bench, a chair or a wheelchair, and someone holding or pushing a thing, like a bike, a stroller or a suitcase. It needs to know which meshes are people, and `K.crowd` merges each crowd into one mesh, so check before the merge or pass in where each one stands. Add a test and a README entry. A good first case is `rle-michigan`: before 2026-12-31's fix, six people stood in its flower beds or their plants, one in a bench, one in a bollard and two in each other. | Open |
 
 ## Later, or waiting for a decision
 

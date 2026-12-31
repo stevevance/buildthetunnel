@@ -129,4 +129,8 @@ canopy, towers, stairs and stationhouse stand where version 8 had them. Side by 
 - The bus road's corner follows VIS01, after Steven circled the old one: both curbs curve into Michigan Avenue's (6 m radius, by eye), the walk wraps round the corner with a brick panel in it, the brick walk stops at the plaza's edge behind a row of bollards, and both crosswalks stand past the curve. VIS01 shows only part of the north side, so its curve mirrors the south one.
 - A walk now runs between the plaza and the bus road's curb, under the shelters, as in VIS01. The plaza ran to the curb before.
 - The curbs run on through the crosswalks, let down to 4.5 cm. They stopped short before, and the ground under the model showed through a slot 10 to 16 cm wide.
-- The planter that stood on the brick walk moved 1.4 m northwest; the walk's new end does the rest. They are now 1.1 m apart.
+- The brick walk now runs from the corner to the near elevator tower's foot, where VIS01 ends it, at three benches in front of a planting bed. It stopped by the main stair's foot before, where VIS01 has none. It leads to no door in VIS01 either; the doors are round the corner, facing Michigan Avenue.
+  - From VIS01: both ends, the brick, the bed along the tower and the wall beside it, the benches, the bollards across the corner end.
+  - Ours: its line between the two ends and its width (3.5 m), since the model's tower stands nearer Michigan Avenue than VIS01's (version 7 follows Steven's sketch).
+  - That bed takes the place of two that stood off the tower and the wall, one of them on the walk's new line.
+- Nobody stands inside anything: ten people stood in beds, a bench, a bollard or each other, and whoever would is moved to the nearest clear spot.
