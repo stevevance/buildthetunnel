@@ -122,7 +122,11 @@ canopy, towers, stairs and stationhouse stand where version 8 had them. Side by 
 - Both now stand where those show them, with their tops at the canopy's southeast end (about 22 m nearer the street than before), feet away from the street, and an enclosed bottom landing 13.4 m long (it was 5 m). The landing is scaled from the flight, whose 20 m run is assumed.
 - The paving east of the street runs 4.5 m past both feet.
 
-## Version 11 (December 31, 2026): one lane each way
+## Version 11 (December 31, 2026): one lane each way, and the corner
 
 - Steven: "it should just be 1 lane each direction, total of 2 lanes." The dashed white lane lines on Michigan Avenue are gone, leaving the double yellow line.
 - The curbs stay 13.1 m apart, from the March 2026 Nearmap vertical. No parking lane is marked.
+- The bus road's corner follows VIS01, after Steven circled the old one: both curbs curve into Michigan Avenue's (6 m radius, by eye), the walk wraps round the corner with a brick panel in it, the brick walk stops at the plaza's edge behind a row of bollards, and both crosswalks stand past the curve. VIS01 shows only part of the north side, so its curve mirrors the south one.
+- A walk now runs between the plaza and the bus road's curb, under the shelters, as in VIS01. The plaza ran to the curb before.
+- The curbs run on through the crosswalks, let down to 4.5 cm. They stopped short before, and the ground under the model showed through a slot 10 to 16 cm wide.
+- The planter that stood on the brick walk moved 1.4 m northwest; the walk's new end does the rest. They are now 1.1 m apart.
