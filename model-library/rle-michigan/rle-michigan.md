@@ -121,3 +121,8 @@ canopy, towers, stairs and stationhouse stand where version 8 had them. Side by 
 - CTA's April 2025 aerial and January 2026 plan show two auxiliary stairs east of Michigan Avenue, one per platform. The model had only the near one.
 - Both now stand where those show them, with their tops at the canopy's southeast end (about 22 m nearer the street than before), feet away from the street, and an enclosed bottom landing 13.4 m long (it was 5 m). The landing is scaled from the flight, whose 20 m run is assumed.
 - The paving east of the street runs 4.5 m past both feet.
+
+## Version 11 (December 31, 2026): one lane each way
+
+- Steven: "it should just be 1 lane each direction, total of 2 lanes." The dashed white lane lines on Michigan Avenue are gone, leaving the double yellow line.
+- The curbs stay 13.1 m apart, from the March 2026 Nearmap vertical. No parking lane is marked.

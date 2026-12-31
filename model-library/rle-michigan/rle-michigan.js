@@ -109,6 +109,9 @@
 // plan's boxes scale to about 14 m. Both sources put the feet's outer ends 46 m southeast of Michigan Avenue's centre line and
 // the top landings at the canopy's southeast end, so the near stair moved 22 m toward the street with its landing. The paving
 // runs 4.5 m past both feet. Mirrored about the tracks: the plan's spacing between the two is a little less (about 16 m, not 19.4). 196,704 triangles, 54 materials.
+//
+// Version 11 (December 31, 2026; Steven: "it should just be 1 lane each direction, total of 2 lanes"): Michigan Avenue has one
+// lane each way. The dashed white lines that split it into four 3.3 m lanes are gone; the curbs stay 13.1 m apart.
 
 import { rleKit } from "../rle-kit/rle-kit.js";
 
@@ -431,10 +434,9 @@ export function buildRleMichigan({ THREE, origin = RLE_MICHIGAN_CENTRE, train = 
     { const kb = K.builder("kerbs"); for (const [a, b, z0, z1] of [[-C - 0.16, -C, zN, ja], [-C - 0.16, -C, jb + 5.4, zS], [C, C + 0.16, zN, jb + 0.6], [C, C + 0.16, jb + 5.4, zS]]) K.ibox(kb, "formed", a, b, -0.03, 0.12, z0, z1); MG.add(kb.done()); }
     // brick panels in the walks beside the kerb, with gaps between (VIS01, VIS02)
     for (let z = zN + 2; z < zS - 9; z += 11) { if (z + 8 < ja - 1 || z > jb + 6) strip("brickPave", -C - 1.7, -C - 0.4, z, z + 8, 0.092); if (z + 8 < jb || z > jb + 6) strip("brickPave", C + 0.4, C + 1.7, z, z + 8, 0.092); }
-    // lane markings: double yellow, dashed white
+    // lane markings: a double yellow line only (v11: one lane each way, no lane lines)
     for (const x of [-0.12, 0.12]) { strip("yellow", x - 0.06, x + 0.06, zN, jb + 0.3, 0.045); strip("yellow", x - 0.06, x + 0.06, jb + 5.7, zS, 0.045); }
-    // (v9: no red bus lanes: the 2025 aerial had them, the newer VIS01 shows plain asphalt)   // v8: four 3.3 m lanes
-    for (let z = zN; z < zS; z += 9) for (const x of [-3.27, 3.27]) if (z + 3 < jb + 0.4 || z > jb + 5.6) strip("white", x - 0.06, x + 0.06, z, z + 3, 0.045);
+    // (v9: no red bus lanes: the 2025 aerial had them, the newer VIS01 shows plain asphalt)
     strip("brickPave", -C, C, jb + 1, jb + 5, 0.024); for (const z of [jb + 0.6, jb + 5]) strip("white", -C, C, z, z + 0.4, 0.045);   // v4: the crosswalk at the plaza's corner, south of the bus road (VIS01)
   }
 
