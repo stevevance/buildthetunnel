@@ -121,3 +121,30 @@ canopy, towers, stairs and stationhouse stand where version 8 had them. Side by 
 - CTA's April 2025 aerial and January 2026 plan show two auxiliary stairs east of Michigan Avenue, one per platform. The model had only the near one.
 - Both now stand where those show them, with their tops at the canopy's southeast end (about 22 m nearer the street than before), feet away from the street, and an enclosed bottom landing 13.4 m long (it was 5 m). The landing is scaled from the flight, whose 20 m run is assumed.
 - The paving east of the street runs 4.5 m past both feet.
+
+## Version 11 (December 31, 2026): one lane each way, and the corner
+
+- Steven: "it should just be 1 lane each direction, total of 2 lanes." The dashed white lane lines on Michigan Avenue are gone, leaving the double yellow line.
+- The curbs stay 13.1 m apart, from the March 2026 Nearmap vertical. No parking lane is marked.
+- The bus road's corner follows VIS01, after Steven circled the old one: both curbs curve into Michigan Avenue's (6 m radius, by eye), the walk wraps round the corner with a brick panel in it, the brick walk stops at the plaza's edge behind a row of bollards, and both crosswalks stand past the curve. VIS01 shows only part of the north side, so its curve mirrors the south one.
+- A walk now runs between the plaza and the bus road's curb, under the shelters, as in VIS01. The plaza ran to the curb before.
+- The curbs run on through the crosswalks, let down to 4.5 cm. They stopped short before, and the ground under the model showed through a slot 10 to 16 cm wide.
+- The brick walk now runs from the corner to the near elevator tower's foot, where VIS01 ends it, at three benches in front of a planting bed. It stopped by the main stair's foot before, where VIS01 has none. It leads to no door in VIS01 either; the doors are round the corner, facing Michigan Avenue.
+  - From VIS01: both ends, the brick, the bed along the tower and the wall beside it, the benches, the bollards across the corner end.
+  - Ours: its width (3.5 m).
+  - That bed takes the place of two that stood off the tower and the wall, one of them on the walk's new line.
+- Nobody stands inside anything: ten people stood in beds, a bench, a bollard or each other, and whoever would is moved to the nearest clear spot.
+
+## Version 12 (December 31, 2026): the station house set back, and the plaza's layout from the plan
+
+Steven, comparing the model with VIS01: "the rendering shows the brick path being diagonal relative to the intersection, and also the station house is set back further from Michigan Avenue than our model is showing. And then their rendering shows a bus shelter canopy."
+
+- **Station house, near tower and main stair:** 21.5 m further northwest along the tracks. The door wall is 30.6 m from Michigan Avenue's centre line at the tracks (it was 15.6 m, from version 7's sketch). Two sources agree: the January 2026 plan, scaled by the 201 m from State Street to Michigan Avenue, gives 31 m, and VIS01's camera, solved from the tower's corners, gives about 31 m.
+- **The door wall** runs on to the deck's far edge, 19 m long (it was 11.4 m), with a second, narrower glass front at its far end. The plan gives about 22 m; VIS01 shows the second front.
+- **The bus road** turns at X -58 (it was -36), so its curb runs 17 m from the tracks' centre line along the station, not 33 m. The plan and VIS01 agree; the plaza was about twice as deep as theirs. Its junction with Michigan Avenue is where it was.
+- **The brick walk** now runs diagonally from the corner to the tower, about 55 degrees off Michigan Avenue.
+- **Bus shelters:** one on the corner's walk beside the crosswalk, one on the straight leg, as VIS01 places them.
+- **Beds and benches** follow VIS01's places: along Michigan Avenue, along the bus road's walk, at the tower's foot and by the stair. Their sizes are by eye.
+- **Piers** west of Michigan Avenue stand 8.2 m further west, where the plan puts the one in front of the doors; one is inside the station house, as in VIS01.
+- **Not from the CTA:** the exact setback is good to about 2 m, and the plan is a small, blurry image.
+- 176,387 triangles, 54 materials. The film's own copy (`site-michigan.js` in the cab ride's assets) is unchanged.
