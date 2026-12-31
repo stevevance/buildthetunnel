@@ -131,6 +131,20 @@ canopy, towers, stairs and stationhouse stand where version 8 had them. Side by 
 - The curbs run on through the crosswalks, let down to 4.5 cm. They stopped short before, and the ground under the model showed through a slot 10 to 16 cm wide.
 - The brick walk now runs from the corner to the near elevator tower's foot, where VIS01 ends it, at three benches in front of a planting bed. It stopped by the main stair's foot before, where VIS01 has none. It leads to no door in VIS01 either; the doors are round the corner, facing Michigan Avenue.
   - From VIS01: both ends, the brick, the bed along the tower and the wall beside it, the benches, the bollards across the corner end.
-  - Ours: its line between the two ends and its width (3.5 m), since the model's tower stands nearer Michigan Avenue than VIS01's (version 7 follows Steven's sketch).
+  - Ours: its width (3.5 m).
   - That bed takes the place of two that stood off the tower and the wall, one of them on the walk's new line.
 - Nobody stands inside anything: ten people stood in beds, a bench, a bollard or each other, and whoever would is moved to the nearest clear spot.
+
+## Version 12 (December 31, 2026): the station house set back, and the plaza's layout from the plan
+
+Steven, comparing the model with VIS01: "the rendering shows the brick path being diagonal relative to the intersection, and also the station house is set back further from Michigan Avenue than our model is showing. And then their rendering shows a bus shelter canopy."
+
+- **Station house, near tower and main stair:** 21.5 m further northwest along the tracks. The door wall is 30.6 m from Michigan Avenue's centre line at the tracks (it was 15.6 m, from version 7's sketch). Two sources agree: the January 2026 plan, scaled by the 201 m from State Street to Michigan Avenue, gives 31 m, and VIS01's camera, solved from the tower's corners, gives about 31 m.
+- **The door wall** runs on to the deck's far edge, 19 m long (it was 11.4 m), with a second, narrower glass front at its far end. The plan gives about 22 m; VIS01 shows the second front.
+- **The bus road** turns at X -58 (it was -36), so its curb runs 17 m from the tracks' centre line along the station, not 33 m. The plan and VIS01 agree; the plaza was about twice as deep as theirs. Its junction with Michigan Avenue is where it was.
+- **The brick walk** now runs diagonally from the corner to the tower, about 55 degrees off Michigan Avenue.
+- **Bus shelters:** one on the corner's walk beside the crosswalk, one on the straight leg, as VIS01 places them.
+- **Beds and benches** follow VIS01's places: along Michigan Avenue, along the bus road's walk, at the tower's foot and by the stair. Their sizes are by eye.
+- **Piers** west of Michigan Avenue stand 8.2 m further west, where the plan puts the one in front of the doors; one is inside the station house, as in VIS01.
+- **Not from the CTA:** the exact setback is good to about 2 m, and the plan is a small, blurry image.
+- 176,387 triangles, 54 materials. The film's own copy (`site-michigan.js` in the cab ride's assets) is unchanged.
