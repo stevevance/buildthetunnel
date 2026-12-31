@@ -6,7 +6,8 @@
  * Chicago cab ride film. Drawn: the computing hall (a precast box, two rows of windows and two big doors in its west end), the
  * one-storey office pavilion along its north side with a wing running north from the north-east corner (glass between Corten
  * piers, a flared Corten roof edge, a planted roof, three clerestories), the walled cryoplant and tank yard on its west side,
- * rooftop units, and the entry court, drop-off loop, truck apron, access drive to E. 87th St, prairie meadow and trees.
+ * rooftop units, the entry court, drop-off loop, truck apron and access drive to E. 87th St, and the ground: it carries on what
+ * south-works-ground draws round the site, with prairie by the buildings, the park's lawn and path, dirt tracks, bushes and trees.
  *
  * NOT DRAWN: the rest of the 128-acre master plan (later PsiQuantum halls, IBM, Infleqtion, Diraq and others: not started),
  * the Advocate hospital (its own model, advocate-south-works-hospital), Steelworkers Park, the Army Corps of Engineers dock
@@ -22,6 +23,9 @@
  *   - Outline: OSM way 1567192087, traced from 2026 imagery: the hall, u -47.4 to 46.0 by v -4.6 to 58.7 (93.4 x 63.3 m), and
  *     the pavilion's roof edge north of it, whose wing runs due north, 14 m wide.
  *   - Ground: 181.7 m NAVD88, flat to 0.1 m round the building; a 1 m swale 150 m north is assumed regraded.
+ *   - Ground cover, bushes and the lakefront path: south-works-ground's own 4 m cells and the South Chicago film's bushes, from
+ *     the 2025 Cook County orthophoto (COVER, written by refs/build-cover.mjs). The aerial is from before the building, so away
+ *     from it the land is as it stood then.
  *   - Roads: OSM ways 1567192092, 1567192091, 1545608574 (the drive to E. 87th St), 1567192093 and 1567192094 (the drop-off
  *     loop) and 1567192096 (the spur to the truck apron).
  * MEASURED ON A PHOTO (LJC's drone photo of the shell, undated, about spring 2026: a camera fitted to OSM's outline, good to about 0.3 m;
@@ -41,11 +45,12 @@
  *   - The hall's north and east walls: 10.7 m, like the west; two doors in the east wall. Frames, doors and colors.
  *   - The cryoplant: a metal-clad building, 7.4 m, on the separate slab, and tanks on the rest (three of liquid nitrogen, two
  *     of helium); walls the same height on all sides, with two gates. Only the north wall stood in the photo.
- *   - Everything on the roofs. Curbs, walks, plants and trees (seeded).
+ *   - Everything on the roofs. Curbs, walks, how far the prairie reaches, its plants, and the trees (seeded; drawn like the
+ *     Drive's young street trees). The drives' gray, close to the neighboring streets'.
  *
  * Sources: model-library/quantum-park-south-works/quantum-park-south-works.md. Counts are on the group as userData.counts:
- * 50,510 triangles, 19 materials, 2,029 instances, seven canvas textures of at most 512 px. Canvas textures are left out in Node. Options:
- * `landscape` (meadow, roads, walks, plants, trees) and `rooftop` (both on). Check: `node tools/model-views.mjs --model
+ * 44,006 triangles, 21 materials, 1,963 instances, seven canvas textures of at most 512 px. Canvas textures are left out in Node. Options:
+ * `landscape` (ground, roads, walks, plants, trees) and `rooftop` (both on). Check: `node tools/model-views.mjs --model
  * quantum-park-south-works --check --tier M --devmap`.
  */
 export const QUANTUM_PARK_SOUTH_WORKS_CENTRE = [-87.5308, 41.7344];
@@ -90,6 +95,15 @@ const ROADS = [
 ];
 // the landscaped site (meadow), x, z: kept off the Army Corps dock (south-east) and the river wall (south)
 const SITE = [[-150, -175], [85, -175], [85, 12], [60, 40], [10, 82], [-30, 118], [-150, 118]];
+// The ground there, from south-works-ground's own data (written by refs/build-cover.mjs): its 4 m cells, the lakefront path, bushes
+const COVER = {"box":[-162.57,-189.14,97.92,130.86],"rows":["e9fe2cjde4dac2d2j6cj3c2dj3d2c4ail8e2l6","e9d2j2d2e4djd2cj11c2d2c2d2c2j3l9el7","e4dedajcjade7d2c2j3cj4c2j2cd3cd2cj3cl9el7","e2a3j3d2cje9djcj7c2j4d3c2d2jajcl8del7","cjaj4d2e2d3e6d2cj2a2j4c2j5cdcd4j2cjl7edl7","jc2j4de3djbcde2d3c2j2a2j11c2jd4cj3il6el8","d2cjcjaj2d4j2d6c3j7aj4cjcjcd4j4l7el8","d3c2j3acd2ecad2c2d4cj6ibj2c3j3ajd2c2j4l6el8","cd2j2c3j2d2ecj2dc2d3cj5c2jaja2j3bij2cd3c3alil4el8","jc2j2dcj4c2adjcdcd2cjaj3ad2cjc2b2j3ijd2e2d2c2jil5d2l7","cj2cd3j2d3cjcd2c2dcjc2jcajd2c4jaj4acded3c3l7el7","cj2cd2jaj3cdj2d2cd3jc2jcjac2jcjcja2jcjajcdjd3c2ji2l4el7","dcjajc2j3ajc2jcdcajcbiabc2jc2jc3ja2jcj2ajdj2e2dc2lil4el7","c3bjdj2cjajc2d2edj2ibajaj2c2j3cj4cj4ac2jded2cl6del6","a2j2cdjc3j4d2edc2jac2j3d2jcjc2jc4j2cajcdcd2cjl7el6","ajc2j2c2dcaj3cd3edc2djc2jd2jc2dcjc2jc3jcjc3ijdcal6del5","c4j11cd2ed2c2jc4d3cdcj5cj2cj2c2jidcjil6edl4","c4j10c4ed3j2c2d5cdcdcj2c2j2cjidc2jc3l7del4","jc2jc2j8c4ed3c4d3jcdc2dcjcdj3c3dcjc4l8el4","j4c2j9c3d4c4jac4j2c3d2j2c3d2cj3cdjl7del3","j5cj5cj12cj4d2jaj4cd2jc2d2c5dcjl8el3","j4c2j22badjaj3cdcjcd2cdc3j3cjl8el3","j4c2j16a3j3aic2j3aj6c4j2cjc2jl8edl2","j13dcj3aj4aj7cj3aj2c2j2cj2c8jl7del2","j13c2j3a3j8c3j6cd2c2j2dc7jl7del2","j15a4ja2j2aj3aj2c2j4cde2c2dj6c2jcl8el2","j6cj6a4j4aj2aj4a2j5cdedc2d2j2c2j2cj3al7el2","j4ac2j2a8j3a2j4cj9d3j2dc3j10l7el2","jajcjc2jaba7j7c2jaj3aj4cd2cjdjc3j7cjl7el2","ja4j2a4ja6j2a2j6aja2jc2j2d2cd2c4jcj4c2jl7el2","j5cja2bja7ja3j2abaj2c2a2cd2jdjad3cjc3j3c3jail5el2","a2j3c2a2ba12b2j2cd2c2j3c2j3c2jcdaj7c2jal6d2l","jaj4cjaba2j2a6j3cde2cjcdc2a2cajcdj2cdc4j4c2j2l7el","a4j4a10d3e6ce3dj2aj2cdj4cdc3j3c3jal7el","a6j3a2g2bajde15j2aj2aj3cjcdc3j3cjcj3l6de","ja4baiab3acde17jaj6c4d7j2cj3l7e","j2ag4bj2cde20dcdcj4c8d3cj3a2l8","jcagbajce25j7cjc10j2cj2l8","bdc2de28j7c2d5j4dj6l7","defe30dj3c3d7j4dcj2cjal7","e3fe8d3e5d2e12j2c2d8j5c2j2c2jl7","e12d6e2d2e12j2cd9c7j2c2jl7","e7d13e2de11jcjd16j2cja2l6","e9d11ed2e11cd19ca2jal6","e8d7cd2eded3e11d10j8dcjajal6","e8d5c3d9e10d10c9j4al6","e5d2e2d4c4d4ed2e9f5d7c9ja4bl4d","e5d3e2d4c3d4e19d5b10gaga2l4f","e7d7c4d4e21d2b12ga2l3ef","e7d6cd3cd4e3de18a12bab2l2dfe","e6d12c2d2edede18b13gba2lf2d","e7d11c2d4e19a3g12ajef2e2","e7d12c4de18a6d2g8jef2ef2","e7d8c2dc3d3e17a7d2e2c6efeldfe","e7d4c4d9e16a8d2e5f4edjle2","e8d2c5d8e17a8d2e5f3edcale2","e8d3c2d10e17a8d2e5f2edcablde","e9d14e16a9d2e2f2edcj2dedlde","e9d14e16a9d2e3ja4ce2cjle","e9d15e15a9d2feb2aj3a4cf2","e9d14e16a9e2j2a7bajef2","e9d14e16a8e2a2j2ab4ajdef3","e10d14e15a5jcedb3a2b4ade2f4","e11d4e2d7e15a5cfcba2b5a2ef7","e11d3e2d5ede16a4jfdbj3ab3aj2f8","e11de4de22da2jfdbaj3abe4f9","e38fed2fea3j2a2df13","e37f6ja4j2cf14","e39f3ja3jce2f14e","e35cjcef2jb2aje2f15e2","e31dj3cef2eja2je2f19","e28dcj3ce4cja3def7ef12","e13f3e10j3cd6c4j2acef20","e9fe11c2de2de2d2c4dc4j3acef19","e17d2c2def2edcj3c3d2c5hjajdf18j","e15d3e2f2e2dj2aj4c7dchj3cef15dj2","e10d2e4fe2dc2j5baj3c3d2c2dc2hj2hdf13dj4","e7d2e3fe2djaj3cj8c4dedcd3ch3jcef10ej6","e2d4e5dj2a5j2cj3c9d4e2hjch4e2f7ej8","d3e4dcdcja7j2c2jcdedc6ded2eca2hj2h4ef5dj9"],"path":[67.1,-179,64.4,-167.1,64.3,-159.1,65.9,-151.1,67.9,-143.1,70.3,-135.1,74.3,-127.1,78.3,-119.1,80.9,-111.1,85.4,-99.2],"bush":[-147.5,-136.1,9,-143.5,-156.1,9,-99.4,-150.1,9,-85.4,-136.1,9,-79.4,-92.1,5,-77.4,-136.1,9,-71.4,-120.1,9,-69.4,-152.1,9,-65.3,-136.1,9,-63.3,-98.1,9,-63.3,-158.1,8,-55.3,-148.1,9,-55.3,-130.1,6,-53.3,-140.1,8,-45.3,-100.1,9,-37.3,-156.1,9,-31.3,-104.1,8,-17.2,-98.1,6,-7.2,-154.1,9,6.8,-136.1,8,-149.5,-40.1,9,-143.5,-42.1,9,-141.5,-48.1,9,-141.5,-72.1,9,-133.5,-70.1,9,-119.5,-70.1,9,-111.4,-78.1,9,-93.4,-86.1,9,-83.4,-64.1,9,-81.4,-58.1,9,-79.4,-76.1,9,-71.4,-62.1,9,-59.3,-80.1,9,-57.3,-64.1,9,-51.3,-66.1,7,-33.3,-52.1,9,-33.3,-66.1,8,-27.3,-48.1,9,-25.3,-58.1,9,-15.2,-56.1,9,-15.2,-30.1,8,-3.2,-52.1,9,-3.2,-82.1,9,28.8,-4.1,9,-15.2,11.9,9,-9.2,17.9,7,-7.2,43.9,9,-7.2,11.9,9,4.8,35.9,9,32.9,21.9,9]};
+// south-works-ground's colours for those cells, for its tracks and paths, and for leaves
+const LAND = { a: 0x8a8a63, b: 0x71804f, c: 0xa89f7c, d: 0xa9a396, e: 0xbbb09b, f: 0xcfc8ba, g: 0x5d6d42, h: 0xac917c, i: 0x8b8781, j: 0x98966e, l: 0x6f9250 }, TRACK = 0xbdb29c, PATH = 0xd8d2c2;
+const LEAF = [0x64813f, 0x587539, 0x758f4b, 0x6b7c45];
+// two dirt tracks and a third that south-works-ground stops at the site's edge, carried on to the drive they meet
+const TRACKS = [[[-152, -76], [-140.9, -55.5]], [[-153, -50], [-140.9, -55.5]], [[-90, 119], [-75, 114], [-53.2, 102.4]]];
+const hash = (n) => { const v = Math.sin(n * 12.9898 + 4.1414) * 43758.5453; return v - Math.floor(v); };      // 0 to 1, always the same for the same number
+const ease = (a, b, v) => { const t = Math.max(0, Math.min(1, (v - a) / (b - a))); return t * t * (3 - 2 * t); };
 
 // seeded variation (mulberry32)
 function rng(seed) {
@@ -217,17 +231,6 @@ export function buildQuantumParkSouthWorks({ THREE, origin = QUANTUM_PARK_SOUTH_
       g.fillStyle = "#c1bcb2"; g.fillRect(0, 0, s, s); speckle(g, s, 1500, rng(31), ["rgba(255,255,255,.08)", "rgba(90,84,76,.07)"], 5);
       g.fillStyle = "#a39e94"; for (const k of [0, s / 2]) { g.fillRect(k, 0, 1.6, s); g.fillRect(0, k, s, 1.6); }
     }),
-    meadow: canvasTexture(THREE, 512, 36, (g, s) => {
-      g.fillStyle = "#97975f"; g.fillRect(0, 0, s, s);
-      const r = rng(87);
-      // broad drifts of grasses, wrapped round the edges so the tile doesn't show, then blades
-      for (let i = 0; i < 60; i++) {
-        const x = r() * s, y = r() * s, k = 24 + r() * 60; g.fillStyle = ["rgba(176,160,98,.16)", "rgba(112,130,70,.18)", "rgba(150,128,82,.14)", "rgba(126,146,84,.16)"][Math.floor(r() * 4)];
-        for (const dx of [-s, 0, s]) for (const dy of [-s, 0, s]) { g.beginPath(); g.ellipse(x + dx, y + dy, k, k * 0.6, 0.5, 0, 7); g.fill(); }
-      }
-      const cols = ["#b3a466", "#7f8a4c", "#c2b27a", "#6d7a43", "#a99256", "#8f9a5a"];
-      for (let i = 0; i < 5200; i++) { const x = r() * s, y = r() * s, l = 2 + r() * 5; g.strokeStyle = cols[Math.floor(r() * cols.length)]; g.lineWidth = 0.8 + r(); g.beginPath(); g.moveTo(x, y); g.lineTo(x + (r() - 0.5) * 3, y - l); g.stroke(); }
-    }),
   };
   const tex = (k, plain) => (T[k] ? [0xffffff, { map: T[k] }] : [plain, {}]);
   const TM = (name, k, plain, rough, metal = 0) => { const [c, e] = tex(k, plain); return M(name, c, rough, metal, e); };
@@ -237,7 +240,9 @@ export function buildQuantumParkSouthWorks({ THREE, origin = QUANTUM_PARK_SOUTH_
     glass: TM("glass", "glass", 0x6c8592, 0.5, 0.1),
     sedum: TM("planted-roof", "sedum", 0x73814a, 1),
     paver: TM("pavers", "paver", 0xb5b2aa, 0.95),
-    meadow: TM("meadow", "meadow", 0x97975f, 1),
+    cover: M("cover", 0xffffff, 1),
+    track: M("track", TRACK, 1),
+    path: M("path", PATH, 1),
     corten: M("corten", 0xa45a30, 0.85, 0.15, { side: THREE.DoubleSide }),
     frame: M("frame", 0x3a3836, 0.6, 0.2),
     door: M("door", 0x8b9196, 0.65, 0.15),
@@ -246,10 +251,10 @@ export function buildQuantumParkSouthWorks({ THREE, origin = QUANTUM_PARK_SOUTH_
     cladding: M("cryoplant-cladding", 0xb9c1c6, 0.6, 0.15),
     tank: M("tank", 0xeceeee, 0.55, 0.1),
     unit: M("rooftop-unit", 0xa3a9ac, 0.7, 0.15),
-    asphalt: M("asphalt", 0x55565a, 1),
+    asphalt: M("asphalt", 0x7d8082, 1),
     concrete: TM("concrete", "concrete", 0xc1bcb2, 0.95),
-    trunk: M("tree-trunk", 0x5d4f42, 1),
-    crown: M("tree-crown", 0xffffff, 1),
+    trunk: M("tree-trunk", 0x6b5e4e, 1),
+    leaf: M("leaves", 0xffffff, 1, 0, { flatShading: true }),
     plant: M("plants", 0xffffff, 1),
   };
 
@@ -513,15 +518,55 @@ export function buildQuantumParkSouthWorks({ THREE, origin = QUANTUM_PARK_SOUTH_
   }
 
   // ---- landscape ----
-  const roadLines = ROADS.map((R) => R.p.map(ll)), plants = [], tufts = [], trees = [];
-  const green = (r, dry = 0.4) => (r() < dry ? [0xb39c55, 0xa88b48, 0xc0ab68, 0x9a8a4e] : [0x7b9048, 0x5f7a3c, 0x8b9c54, 0x6d8344])[Math.floor(r() * 4)];
+  /*
+   * The site's ground, one picture painted the way south-works-ground paints its own, from the same cells, so the two run
+   * together with no edge. Round the buildings, the court, the loop and the drives it turns to prairie, in the same colours.
+   */
+  const pairs = (a) => { const o = []; for (let i = 0; i < a.length; i += 2) o.push([a[i], a[i + 1]]); return o; };
+  const cells = COVER.rows.map((row) => [...row.matchAll(/([a-z])(\d*)/g)].map(([, c, n]) => c.repeat(+(n || 1))).join("")), [X0, Z0, X1, Z1] = COVER.box, GW = cells[0].length, GH = cells.length, CW = (X1 - X0) / GW, CH = (Z1 - Z0) / GH;
+  const cellAt = (x, z) => cells[Math.max(0, Math.min(GH - 1, Math.floor((z - Z0) / CH)))][Math.max(0, Math.min(GW - 1, Math.floor((x - X0) / CW)))];
+  const ground = (roadLines) => {
+    const V = SITE.map(([x, z]) => new THREE.Vector2(x, -z)), g = new THREE.ShapeGeometry(new THREE.Shape(V)); g.rotateX(-Math.PI / 2); g.translate(0, 0.05, 0);
+    const P = g.attributes.position, uv = g.attributes.uv; for (let i = 0; i < P.count; i++) uv.setXY(i, (P.getX(i) - X0) / (X1 - X0), 1 - (P.getZ(i) - Z0) / (Z1 - Z0));
+    const mesh = new THREE.Mesh(g, mats.cover); mesh.name = "cover"; root.add(mesh);
+    if (typeof document === "undefined") { mats.cover.color.set(LAND.j); return; }
+    const rnd = (x, y) => { let n = Math.imul(x, 374761393) + Math.imul(y, 668265263); n = Math.imul(n ^ (n >>> 13), 1274126177); return ((n ^ (n >>> 16)) >>> 0) / 4294967296; };
+    const drift = (x, z, k, s) => { const u = x / k + 500, v = z / k + 500, i = Math.floor(u), j = Math.floor(v), a = ease(0, 1, u - i), b = ease(0, 1, v - j), q = (m, n) => rnd(i + m + s, j + n - s); return (q(0, 0) * (1 - a) + q(1, 0) * a) * (1 - b) + (q(0, 1) * (1 - a) + q(1, 1) * a) * b; };
+    // how far each cell is from the buildings and paving, from the drives, and from the site's edge
+    const ringDist = (p, r) => { let d = Infinity; for (let i = 0; i < r.length; i++) d = Math.min(d, segDist(p, r[i], r[(i + 1) % r.length])); return d; }, lineDist = (p, L) => { let d = Infinity; for (let i = 1; i < L.length; i++) d = Math.min(d, segDist(p, L[i - 1], L[i])); return d; };
+    const built = [edge, COURT, APRON, rect(H.u0, H.u1, H.v0, H.v1), rect(YARD.u0, YARD.u1, YARD.v0, YARD.v1)], near = [];
+    for (let j = 0; j < GH; j++) for (let i = 0; i < GW; i++) {
+      const p = [X0 + (i + 0.5) * CW, Z0 + (j + 0.5) * CH], b = Math.min(...built.map((r) => inRing(p, r) ? 0 : ringDist(p, r)), lineDist(p, roadLines[4]));
+      near.push([b, Math.min(...roadLines.slice(0, 4).map((L) => lineDist(p, L))), inRing(p, SITE) ? ringDist(p, SITE) : 0, cells[j][i] === "l" ? 0 : 1]);
+    }
+    const N = 6, w = GW * N, h = GH * N, canvas = document.createElement("canvas"); canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext("2d"), image = ctx.createImageData(w, h), px = image.data, rgb = (c) => [c >> 16, (c >> 8) & 255, c & 255], kind = cells.map((r) => [...r].map((c) => rgb(LAND[c]))), PRAIRIE = [LAND.g, LAND.b, LAND.a, LAND.j, LAND.c].map(rgb);
+    for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
+      // the same jitter as south-works-ground's, at its 1.33 m a pixel
+      const X = x >> 1, Y = y >> 1, fx = Math.min(Math.max((x + 0.5) / N - 0.5 + (rnd(X, Y) - 0.5) * 0.7, 0), GW - 1.001), fy = Math.min(Math.max((y + 0.5) / N - 0.5 + (rnd(Y, X + 9173) - 0.5) * 0.7, 0), GH - 1.001);
+      const i = Math.floor(fx), j = Math.floor(fy), u = fx - i, v = fy - j, at = j * GW + i, o = (y * w + x) * 4, blend = (k, f) => (f(k[0]) * (1 - u) + f(k[1]) * u) * (1 - v) + (f(k[2]) * (1 - u) + f(k[3]) * u) * v;
+      const four = [near[at], near[at + 1], near[at + GW], near[at + GW + 1]], D = (n) => blend(four, (q) => q[n]), mx = X0 + (x + 0.5) / N * CW, mz = Z0 + (y + 0.5) / N * CH;
+      const n = drift(mx, mz, 17, 3) - 0.5, plant = Math.max(1 - ease(20, 60, D(0) + n * 44), 0.9 * (1 - ease(5, 17, D(1) + n * 12))) * ease(2, 16, D(2) + n * 10) * D(3);
+      const t = Math.min(3.999, Math.max(0, (0.62 * drift(mx, mz, 13, 40) + 0.38 * drift(mx, mz, 4.2, 90)) * 5.4 - 0.4)), T = Math.floor(t), l = 0.95 + 0.1 * rnd(X + 77, Y + 31), m = 0.9 + 0.2 * rnd(x + 5, y + 811);
+      const c = [kind[j][i], kind[j][i + 1], kind[j + 1][i], kind[j + 1][i + 1]];
+      for (let k = 0; k < 3; k++) px[o + k] = Math.min(255, blend(c, (q) => q[k]) * l * (1 - plant) + (PRAIRIE[T][k] * (1 - t + T) + PRAIRIE[T + 1][k] * (t - T)) * m * plant);
+      px[o + 3] = 255;
+    }
+    ctx.putImageData(image, 0, 0);
+    const map = new THREE.CanvasTexture(canvas); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 8; mats.cover.map = map; T.cover = map;
+  };
+  const roadLines = ROADS.map((R) => R.p.map(ll)), plants = [], tufts = [], trees = [], bushes = [];
+  const green = (r, dry = 0.4) => (r() < dry ? [0xa89f6c, 0x98966e, 0xb3a878, 0x8a8a63] : LEAF)[Math.floor(r() * 4)];
   const plantAt = (x, y, z, w, h, c) => plants.push([x, y, z, w, h, c]), tuft = (x, y, z, w, h, c) => tufts.push([x, y, z, w, h, c]);
   {
     const r = rng(55), roof = inset(1.9);
     for (let i = 0; i < 420; i++) { const p = [-24 + r() * 62, -67 + r() * 75]; if (inRing(p, roof) && p[0] * ST + p[1] * CT < H.v0 - 0.8 && !PEAKS.some((k) => inRing(p, [[k.a[0] - 1, k.a[1] - 1], [k.b[0] + 1, k.b[1] - 1], [k.b[0] + 1, k.b[1] + 1], [k.d[0], k.d[1] + 1.5], [k.d[0] - 1, k.d[1] + 1]]))) plantAt(p[0], PY.roof + 0.05, p[1], 0.35 + r() * 0.45, 0.2 + r() * 0.25, green(r, 0.35)); }
   }
   if (landscape) {
-    prism(SITE, 0, 0.05, null, "meadow");
+    ground(roadLines);
+    const strip = (k, q, w, y) => { for (let i = 0; i + 1 < q.length; i++) { const at = (j) => { const a = q[Math.max(0, j - 1)], b = q[Math.min(q.length - 1, j + 1)], d = norm([b[0] - a[0], b[1] - a[1]]), p = q[j]; return [[p[0] - d[1] * w / 2, y, p[1] + d[0] * w / 2], [p[0] + d[1] * w / 2, y, p[1] - d[0] * w / 2]]; }, [a, b] = at(i), [c, d] = at(i + 1); quad(k, a, b, d, c, [0, 1, 0]); } };
+    for (const q of TRACKS) strip("track", q, 3.6, 0.07);
+    strip("path", pairs(COVER.path), 2.4, 0.07);
     for (const [i, R] of ROADS.entries()) {
       const pts = roadLines[i], h = R.w / 2;
       const side = pts.map((p, k) => {
@@ -570,17 +615,20 @@ export function buildQuantumParkSouthWorks({ THREE, origin = QUANTUM_PARK_SOUTH_
     for (const L of [roadLines[0], roadLines[1], roadLines[2]]) for (let k = 1; k < L.length; k++) {
       const a = L[k - 1], b = L[k], len = Math.hypot(b[0] - a[0], b[1] - a[1]), d = norm([b[0] - a[0], b[1] - a[1]]);
       for (let s = 6; s < len; s += 15) for (const sd of [-9, 9]) {
-        const p = [a[0] + d[0] * s + d[1] * sd, a[1] + d[1] * s - d[0] * sd];
-        if (clear(p, 7) || (p[1] < -175 && roadLines.every((Ln) => Ln.every((c, j) => j === 0 || segDist(p, Ln[j - 1], c) > 7)))) trees.push(p);
+        if (r() < 0.38) continue;                          // few and uneven, like the young trees on the Drive
+        const f = s + (r() - 0.5) * 7, o = sd + (r() - 0.5) * 3, p = [a[0] + d[0] * f + d[1] * o, a[1] + d[1] * f - d[0] * o];
+        if (clear(p, 6) || (p[1] < -175 && roadLines.every((Ln) => Ln.every((c, j) => j === 0 || segDist(p, Ln[j - 1], c) > 6)))) trees.push(p);
       }
     }
-    for (let g = 0; g < 16; g++) {
+    for (let g = 0; g < 22; g++) {
       const c = [-140 + r() * 220, -165 + r() * 270];
       for (let t = 0; t < 4; t++) {
         const p = [c[0] + (r() - 0.5) * 18, c[1] + (r() - 0.5) * 18];
-        if (clear(p, 8) && trees.every((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) > 6)) trees.push(p);
+        if (clear(p, 7) && !"def".includes(cellAt(...p)) && trees.every((q) => Math.hypot(q[0] - p[0], q[1] - p[1]) > 6)) trees.push(p);
       }
     }
+    // the bushes south-works-ground leaves out here, where they still have room
+    for (let i = 0; i < COVER.bush.length; i += 3) { const [x, z, k] = COVER.bush.slice(i, i + 3); if (clear([x, z], 6)) bushes.push([x, z, k]); }
   }
 
   // ---- emit: the merged meshes, then the instanced ones ----
@@ -619,16 +667,16 @@ export function buildQuantumParkSouthWorks({ THREE, origin = QUANTUM_PARK_SOUTH_
     many("grasses", g, mats.plant, tufts, (im, [x, y, z, w, h, c], i) => { im.setMatrixAt(i, m4.compose(p3.set(x, y, z), q.setFromAxisAngle(Y, x * 7 + z), s3.set(w, h, w))); im.setColorAt(i, tint.set(c)); });
   }
   many("plants", new THREE.IcosahedronGeometry(1, 0), mats.plant, plants, (im, [x, y, z, w, h, c], i) => { im.setMatrixAt(i, m4.compose(p3.set(x, y + h * 0.35, z), q.setFromAxisAngle(Y, x * 7 + z), s3.set(w, h, w))); im.setColorAt(i, tint.set(c)); });
+  // trees and bushes drawn as south-lake-shore-drive and south-works-ground draw theirs: the same shapes, sizes and greens
   if (trees.length) {
-    // crowns: a dented ball and a smaller one low on its side; four greens
-    const r = rng(17), ball = new THREE.IcosahedronGeometry(1, 1), P = ball.attributes.position, dent = new Map();
-    for (let i = 0; i < P.count; i++) { const k = [P.getX(i), P.getY(i), P.getZ(i)].map((v) => v.toFixed(2)).join(); if (!dent.has(k)) dent.set(k, 0.86 + r() * 0.26); const f = dent.get(k); P.setXYZ(i, P.getX(i) * f, P.getY(i) * f, P.getZ(i) * f); }
-    // (round normals, so the dents shade softly)
-    for (let i = 0, N = ball.attributes.normal; i < P.count; i++) { const l = Math.hypot(P.getX(i), P.getY(i), P.getZ(i)); N.setXYZ(i, P.getX(i) / l, P.getY(i) / l, P.getZ(i) / l); }
-    const T2 = trees.map(([x, z, k = 1]) => { const h = (8.5 + r() * 4) * k, w = (2.2 + r() * 1.2) * (k < 1 ? 0.75 : 1); return { x, z, h, w, a: r() * 6, c: [0x6f9446, 0x628a40, 0x7f9c4e, 0x5b7f3e][Math.floor(r() * 4)] }; });
-    many("trees-crowns", ball, mats.crown, T2.flatMap((t) => [[t.x, t.h - t.w * 1.15, t.z, t.w, t.w * 1.15, t], [t.x + Math.cos(t.a) * t.w * 0.5, t.h - t.w * 1.75, t.z + Math.sin(t.a) * t.w * 0.5, t.w * 0.72, t.w * 0.68, t]]), (im, [x, y, z, w, h, t], i) => { im.setMatrixAt(i, m4.compose(p3.set(x, y, z), q.setFromAxisAngle(Y, t.a), s3.set(w, h, w))); im.setColorAt(i, tint.set(t.c)); });
-    many("trees-trunks", new THREE.CylinderGeometry(0.16, 0.24, 1, 6, 1), mats.trunk, T2, (im, t, i) => im.setMatrixAt(i, m4.compose(p3.set(t.x, (t.h - 1.6 * t.w) / 2 - 0.05, t.z), q.identity(), s3.set(1, t.h - 1.6 * t.w + 0.1, 1))));
+    const ball = new THREE.IcosahedronGeometry(1, 1), trunk = new THREE.CylinderGeometry(0.07, 0.12, 1, 5, 1, true); trunk.translate(0, 0.5, 0);
+    const T2 = trees.map(([x, z, k = 1]) => { const h = hash(x * 1.3 + z); return { x, z, h: (4.6 + 2.6 * hash(h * 91)) * (k < 1 ? 0.8 : 1), r: (1.6 + 0.9 * hash(h * 71)) * (k < 1 ? 0.75 : 1), c: h }; });
+    many("trees-trunks", trunk, mats.trunk, T2, (im, t, i) => im.setMatrixAt(i, m4.compose(p3.set(t.x, 0, t.z), q.identity(), s3.set(1, t.h * 0.6, 1))));
+    many("trees-crowns", ball, mats.leaf, T2.flatMap((t) => [[t.x, t.h * 0.62, t.z, t.r, t.h * 0.34, t.c], [t.x + t.r * 0.35, t.h * 0.76, t.z - t.r * 0.3, t.r * 0.68, t.h * 0.24, t.c]]), (im, [x, y, z, w, h, c], i) => { im.setMatrixAt(i, m4.compose(p3.set(x, y, z), q.setFromAxisAngle(Y, c * 40), s3.set(w, h, w))); im.setColorAt(i, tint.set(LEAF[Math.floor(hash(c * 17) * 4)])); });
   }
+  many("bushes", new THREE.IcosahedronGeometry(1, 0), mats.leaf, bushes, (im, [x, z, k], i) => {
+    const h = hash(x * 1.9 + z), w = 1.1 + 0.13 * k + 0.6 * h; im.setMatrixAt(i, m4.compose(p3.set(x, w * 0.45, z), q.setFromEuler(new THREE.Euler(h * 3, h * 50, 0)), s3.set(w * (1 + 0.4 * hash(h * 9)), w * (0.75 + 0.4 * hash(h * 17)), w))); im.setColorAt(i, tint.set(LEAF[Math.floor(hash(h * 29) * 4)]));
+  });
 
   // counts
   let triangles = 0, instances = 0;

@@ -10,6 +10,12 @@ first version had read the site plan wrongly: the hall was too shallow and too t
 the office pavilion's wing. What changed is in `refs/DETAILS-2026-12-31.md`. The site's outline (`quantumParkSouthWorksSite`) is unchanged, so the
 film and `south-works-ground` need no change.
 
+**The landscaping, 2026-12-31** (Steven: "We also need to update the model's landscaping to fit in and match the area around it that was refined a
+few days ago for the latest cab ride video"): the site was one flat olive meadow with a hard edge. Now its ground is painted from the same cells
+and colors as `south-works-ground`, so there's no edge between them; the lakefront path and three dirt tracks that stopped at the site's edge go
+on; the trees and bushes are the shapes, sizes and greens of the Drive's and the ground's. Run `node refs/build-cover.mjs` again if
+`south-works-ground`'s data or the site's outline changes.
+
 ## Notes
 
 The module's header comment:
@@ -22,7 +28,8 @@ contractor Clayco; developers Related Midwest and CRG. For Chicago Cityscape's D
 Chicago cab ride film. Drawn: the computing hall (a precast box, two rows of windows and two big doors in its west end), the
 one-storey office pavilion along its north side with a wing running north from the north-east corner (glass between Corten
 piers, a flared Corten roof edge, a planted roof, three clerestories), the walled cryoplant and tank yard on its west side,
-rooftop units, and the entry court, drop-off loop, truck apron, access drive to E. 87th St, prairie meadow and trees.
+rooftop units, the entry court, drop-off loop, truck apron and access drive to E. 87th St, and the ground: it carries on what
+south-works-ground draws round the site, with prairie by the buildings, the park's lawn and path, dirt tracks, bushes and trees.
 
 NOT DRAWN: the rest of the 128-acre master plan (later PsiQuantum halls, IBM, Infleqtion, Diraq and others: not started),
 the Advocate hospital (its own model, advocate-south-works-hospital), Steelworkers Park, the Army Corps of Engineers dock
@@ -38,6 +45,9 @@ MEASURED
   - Outline: OSM way 1567192087, traced from 2026 imagery: the hall, u -47.4 to 46.0 by v -4.6 to 58.7 (93.4 x 63.3 m), and
     the pavilion's roof edge north of it, whose wing runs due north, 14 m wide.
   - Ground: 181.7 m NAVD88, flat to 0.1 m round the building; a 1 m swale 150 m north is assumed regraded.
+  - Ground cover, bushes and the lakefront path: south-works-ground's own 4 m cells and the South Chicago film's bushes, from
+    the 2025 Cook County orthophoto (COVER, written by refs/build-cover.mjs). The aerial is from before the building, so away
+    from it the land is as it stood then.
   - Roads: OSM ways 1567192092, 1567192091, 1545608574 (the drive to E. 87th St), 1567192093 and 1567192094 (the drop-off
     loop) and 1567192096 (the spur to the truck apron).
 MEASURED ON A PHOTO (LJC's drone photo of the shell, undated, about spring 2026: a camera fitted to OSM's outline, good to about 0.3 m;
@@ -57,11 +67,12 @@ ASSUMED
   - The hall's north and east walls: 10.7 m, like the west; two doors in the east wall. Frames, doors and colors.
   - The cryoplant: a metal-clad building, 7.4 m, on the separate slab, and tanks on the rest (three of liquid nitrogen, two
     of helium); walls the same height on all sides, with two gates. Only the north wall stood in the photo.
-  - Everything on the roofs. Curbs, walks, plants and trees (seeded).
+  - Everything on the roofs. Curbs, walks, how far the prairie reaches, its plants, and the trees (seeded; drawn like the
+    Drive's young street trees). The drives' gray, close to the neighboring streets'.
 
 Sources: model-library/quantum-park-south-works/quantum-park-south-works.md. Counts are on the group as userData.counts:
-50,510 triangles, 19 materials, 2,029 instances, seven canvas textures of at most 512 px. Canvas textures are left out in Node. Options:
-`landscape` (meadow, roads, walks, plants, trees) and `rooftop` (both on). Check: `node tools/model-views.mjs --model
+44,006 triangles, 21 materials, 1,963 instances, seven canvas textures of at most 512 px. Canvas textures are left out in Node. Options:
+`landscape` (ground, roads, walks, plants, trees) and `rooftop` (both on). Check: `node tools/model-views.mjs --model
 quantum-park-south-works --check --tier M --devmap`.
 ```
 
@@ -74,6 +85,7 @@ quantum-park-south-works --check --tier M --devmap`.
 | Two campus aerials, same page | Lamar Johnson Collaborative | All rights reserved; not committed | Undated | Which side the pavilion's wing, cryoplant and truck yard are on |
 | The same page's text | Lamar Johnson Collaborative | Facts only | Read 2026-12-31 | 80,700 sq ft; single-story; hall, adjacent stand-alone cryoplant, offices, equipment pads |
 | Way 1567192087 and the roads named in the header | OpenStreetMap contributors | ODbL | December 2026 | The outline, the drive and the loop |
+| Orthophoto, 2025, by way of `south-works-ground`'s cells and the South Chicago film's `southworks-data.js` | Cook County | Public data | 2025 | Ground cover, bushes and the lakefront path inside the site |
 | Bare earth, `refs/lidar-ew.csv`, `refs/lidar-ns.csv` | Cook County, spring 2022 | Public data | 2022 | The ground only: it was flown before the building |
 | [Steel is rising again in South Chicago](https://iqmp.org/news/steel-is-rising-again-in-south-chicago/) | IQMP | Facts only | April 21, 2026 | Steel going up |
 | [Chicago's quantum bet starts taking shape](https://iqmp.org/news/chicagos-quantum-bet-starts-taking-shape-on-the-lakefront/) | IQMP, quoting Crain's | Facts only | June 29, 2026 | The shell is complete, a year of fit-out to come. Its news photo shows the pavilion framed on the north side; not used for any shape |
