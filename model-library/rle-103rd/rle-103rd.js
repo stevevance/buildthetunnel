@@ -90,7 +90,7 @@
 // two service buildings' height and use. Not changed, though the plan differs: the plan's piers stand 70 and 21.5 m north
 // and 10.5, 31.4 and 54.5 m south of 103rd St (the model's: 86, 54 and 22 north; 13, 35 and 57 south), and its outline of
 // the structure overhead is 21 m wide (the model's deck: 15.9 m).
-// Version 5 (December 22, 2026): the kit's "fine" finish and new streets; see rle-103rd.md. Counts: about 198,000 triangles, 59 materials.
+// Version 5 (December 22, 2026): the kit's "fine" finish and new streets; see rle-103rd.md. Counts: about 184,000 triangles (198,000 before the kit's 2026-12-31 cut), 59 materials.
 //
 // Coordinates are local metres, x east, z south, y up, from `origin` ([lon, lat]). Pass { origin: RLE_103RD_CENTRE } to put
 // the guideway's centre line over the middle of 103rd St at (0, 0, 0). It needs a browser (or another DOM with <canvas>):

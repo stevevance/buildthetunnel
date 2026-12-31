@@ -727,7 +727,7 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low", finish = "standa
       for (const sg of [-1, 1]) {
         const z = zc + sg * (gauge / 2 + 0.035);
         for (let x = x0; x < x1 - 0.01; x += plinthGap) b.box("plinth", x + 0.06, Math.min(x1, x + plinthGap) - 0.06, -0.02, tor - 0.195, z - 0.32, z + 0.32, 1, "y-");
-        if (fasteners) for (let x = x0 + 0.38; x < x1; x += 0.76) b.box("darkSteel", x - 0.08, x + 0.08, tor - 0.19, tor - 0.15, z - 0.17, z + 0.17, 1, "y-z+z-");
+        if (fasteners) for (let x = x0 + 0.38; x < x1; x += 0.76) b.box("darkSteel", x - 0.08, x + 0.08, tor - 0.19, tor - 0.15, z - 0.17, z + 0.17, 1, "y-z+z-x+x-");   // their tops only (2026-12-31): the sides are 4 cm high
       }
       railPair(b, x0, x1, zc, gauge, tor);
       if (thirdRail !== "none") {
@@ -1188,9 +1188,23 @@ export function rleKit({ THREE, seed = 1, peopleDetail = "low", finish = "standa
   let PK = null;
   const pk = () => PK || (PK = peopleKit({ THREE: peopleDetail === "full" ? THREE : lowTHREE }));
   function person({ kind, seed: sd = 1, walking = false } = {}) {
-    const p = pk();
-    if (walking) return p.walker(sd);
-    return kind ? p.person(kind, sd) : p.crowd(sd);
+    const p = pk(), g = walking ? p.walker(sd) : kind ? p.person(kind, sd) : p.crowd(sd);
+    return peopleDetail === "full" ? g : simplerBits(g);
+  }
+  // 2026-12-31 (Steven: about 10% fewer triangles in rle-michigan): a person's parts under 6 cm (eyes, brows, ears, buttons, wrists) keep
+  // their place, size and colour with fewer faces: a small ball is an octahedron shaded round (8 triangles, was 30), a small
+  // rounded box a plain one (12, was 60)
+  let BITS = null;
+  function simplerBits(g) {
+    if (!BITS) { const o = new THREE.BufferGeometry(), v = [1, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1, 0, 0, 0, 1, 0, 0, -1];
+      o.setAttribute("position", new THREE.BufferAttribute(new Float32Array(v.map((n) => n * 1.12)), 3)); o.setAttribute("normal", new THREE.BufferAttribute(new Float32Array(v), 3));   // 1.12: a ball's area, seen from any side
+      o.setIndex([0, 2, 4, 2, 1, 4, 1, 3, 4, 3, 0, 4, 2, 0, 5, 1, 2, 5, 3, 1, 5, 0, 3, 5]); BITS = { ball: o, box: new THREE.BoxGeometry(1, 1, 1) }; }
+    g.updateMatrixWorld(true); const sc = new THREE.Vector3(), sz = new THREE.Vector3();
+    g.traverse((m) => { if (!m.isMesh) return;
+      const q = m.geometry, bit = q.type === "SphereGeometry" ? BITS.ball : q.type === "ExtrudeGeometry" ? BITS.box : null; if (!bit) return;
+      if (!q.boundingBox) q.computeBoundingBox(); q.boundingBox.getSize(sz).multiply(m.getWorldScale(sc));
+      if (Math.max(sz.x, sz.y, sz.z) < 0.06) m.geometry = bit; });
+    return g;
   }
   function crowd({ n = 12, width = 10, depth = 4, seed: sd = 1, walkers = 0.4, merge = true } = {}) {
     const g = new THREE.Group(); g.name = "crowd";
