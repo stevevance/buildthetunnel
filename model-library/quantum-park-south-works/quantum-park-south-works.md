@@ -40,10 +40,10 @@ MEASURED
   - Ground: 181.7 m NAVD88, flat to 0.1 m round the building; a 1 m swale 150 m north is assumed regraded.
   - Roads: OSM ways 1567192092, 1567192091, 1545608574 (the drive to E. 87th St), 1567192093 and 1567192094 (the drop-off
     loop) and 1567192096 (the spur to the truck apron).
-MEASURED ON A PHOTO (LJC's drone photo of the shell, spring 2026: a camera fitted to OSM's outline, good to about 0.3 m;
+MEASURED ON A PHOTO (LJC's drone photo of the shell, undated, about spring 2026: a camera fitted to OSM's outline, good to about 0.3 m;
 refs/photo-fit.py)
   - The hall's walls: 10.7 m to the parapet on the west, 8.9 m on the river side, where the last 9 m of roof slopes down.
-  - The west end: windows 2.1 m wide every 3.32 m (the precast panels' width), 5.4 to 8.25 m and 1.15 to 4.1 m up; doors
+  - The west end: windows 2.1 m wide every 3.35 m (the precast panels' width), 5.4 to 8.25 m and 1.15 to 4.1 m up; doors
     6.6 x 4.3 m and 6.0 x 6.3 m; the smaller doors. The river side: four pairs of small openings, three doors.
   - The cryoplant's yard: u -90 to -47.4, v -4.6 to 16.6; its north wall 5.6 m high, with pilasters and two openings; the
     footings of its other walls; a separate slab under its east 27 m.
@@ -69,7 +69,7 @@ quantum-park-south-works --check --tier M --devmap`.
 
 | What | Author or publisher | License | Date | Taken from it |
 |---|---|---|---|---|
-| Drone photo of the shell, [PsiQuantum Phase 1](https://theljc.com/projects/psiquantum-phase-1), first picture | Lamar Johnson Collaborative | All rights reserved; not committed | Undated; spring 2026 (the steel photo beside it is named 2.25.26, and the shell was complete by June) | The hall's heights, windows, doors and roof; the cryoplant's yard (`refs/photo-fit.py`) |
+| Drone photo of the shell, [PsiQuantum Phase 1](https://theljc.com/projects/psiquantum-phase-1), first picture | Lamar Johnson Collaborative | All rights reserved; not committed. Steven approved using it, 2026-12-31 | Undated. Estimate: spring 2026, because the steel photo beside it is named 2.25.26 and the shell was complete by June | The hall's heights, windows, doors and roof; the cryoplant's yard (`refs/photo-fit.py`) |
 | Renderings of the pavilion from the meadow and of the entrance, same page | Lamar Johnson Collaborative | All rights reserved; not committed | File names say March 3, 2025 | The pavilion, entry court, ribbed north wall |
 | Two campus aerials, same page | Lamar Johnson Collaborative | All rights reserved; not committed | Undated | Which side the pavilion's wing, cryoplant and truck yard are on |
 | The same page's text | Lamar Johnson Collaborative | Facts only | Read 2026-12-31 | 80,700 sq ft; single-story; hall, adjacent stand-alone cryoplant, offices, equipment pads |
@@ -80,6 +80,10 @@ quantum-park-south-works --check --tier M --devmap`.
 | [PsiQuantum at Quantum Shore Chicago](https://goingup.city/chicago/psiquantum-quantum-shore/) | Going Up | Facts only | April 30, 2026 | Permits 101063081 and 101075599. Its height, 44 ft, has no source and the photo gives about 35 ft, so it's not used |
 
 Open sources only: no (the architect's renderings and photo).
+
+**The architect's photo.** `MODELING.md` allows a designer's renderings and drawings, but doesn't name a designer's photos of the building, so they
+fall under "ask the user first". Steven, 2026-12-31, about this one: "I think it's fine to use their photo. Just make sure it gets documented."
+It was measured from and looked at, never used as a texture, and there's no copy of it in this repo. `refs/photo-fit.py` holds only pixel positions read off it.
 
 Elevation: y = 0 is 181.7 m NAVD88, and the ground around it is level, so the model needs no lift.
 

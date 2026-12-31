@@ -24,10 +24,10 @@
  *   - Ground: 181.7 m NAVD88, flat to 0.1 m round the building; a 1 m swale 150 m north is assumed regraded.
  *   - Roads: OSM ways 1567192092, 1567192091, 1545608574 (the drive to E. 87th St), 1567192093 and 1567192094 (the drop-off
  *     loop) and 1567192096 (the spur to the truck apron).
- * MEASURED ON A PHOTO (LJC's drone photo of the shell, spring 2026: a camera fitted to OSM's outline, good to about 0.3 m;
+ * MEASURED ON A PHOTO (LJC's drone photo of the shell, undated, about spring 2026: a camera fitted to OSM's outline, good to about 0.3 m;
  * refs/photo-fit.py)
  *   - The hall's walls: 10.7 m to the parapet on the west, 8.9 m on the river side, where the last 9 m of roof slopes down.
- *   - The west end: windows 2.1 m wide every 3.32 m (the precast panels' width), 5.4 to 8.25 m and 1.15 to 4.1 m up; doors
+ *   - The west end: windows 2.1 m wide every 3.35 m (the precast panels' width), 5.4 to 8.25 m and 1.15 to 4.1 m up; doors
  *     6.6 x 4.3 m and 6.0 x 6.3 m; the smaller doors. The river side: four pairs of small openings, three doors.
  *   - The cryoplant's yard: u -90 to -47.4, v -4.6 to 16.6; its north wall 5.6 m high, with pilasters and two openings; the
  *     footings of its other walls; a separate slab under its east 27 m.

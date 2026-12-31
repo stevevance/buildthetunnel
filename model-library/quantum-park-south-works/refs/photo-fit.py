@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-Measure the shell from LJC's drone photo (spring 2026, not committed: see quantum-park-south-works.md). Fits a camera to the hall's corners as
+Measure the shell from LJC's drone photo (undated, about spring 2026; not committed: see quantum-park-south-works.md). Fits a camera to the hall's corners as
 OSM way 1567192087 gives them, plus the lake's horizon, then turns pixels into metres on the ground or on a wall.
 Pixels are of the photo shown 1510 wide. Needs numpy and scipy: python3 photo-fit.py
 Result on 2026-12-31: every corner within 6 px; parapet 10.6 m on the west end; windows every 3.35 m (11 ft), which confirms the scale.
