@@ -20,18 +20,18 @@ Six small buildings at Canal St and Roosevelt Rd, Chicago, with their lots, as t
 ## Notes
 
 - **Measured** (2022 LiDAR, 2025 aerial): outlines, roof and parapet heights, White Palace's round corner bay and rounded corner, the bank's roof, BMO's fin and canopy, Staples' raised front, awnings, roof units, lots, stalls, islands, trees, pole sign. About 0.2 m in height, 0.5 m in plan. OpenStreetMap's outlines stand 1-1.5 m too far north, so they were moved.
-- **No usable photo was found.** Flickr blocked this session (429), and the photo pages that opened were either all rights reserved or of the interior. Every wall is therefore assumed except as below.
+- **The only usable photo is of White Palace Grill's corner, from 2006.** Every other wall is assumed except as below.
 
 | Building | Wall by wall |
 |---|---|
-| White Palace Grill | All walls: white with red bands, after an article's "red and white exterior"; the bands' places, the ribbon windows, doors and steel trim are assumed. Round bay and rounded corner measured; their windows assumed. Yellow awning seen in the aerial, its shape assumed |
+| White Palace Grill | The corner of Canal St and Roosevelt Rd follows a photo of 2006-11-13: brick to the sills, stone sill, silver windows, brown band, corner door, the curved sign, and the Coca-Cola and "Breakfast Lunch Dinners" panels. Whether the signs have changed since isn't checked. The drum the curved sign stands on is the circle the 2022 LiDAR and 2025 aerial show. The same brick and windows are carried round the other walls, and the plain white panels, red line, doors and the canopy away from the corner are assumed. Yellow awning seen in the aerial, its shape assumed |
 | Bank of America | Stone, windows and doors assumed on all four walls. The entrance is put under the canopy the aerial shows on the slanted wall. Signs on the south, northeast, north and west walls: permits |
 | BMO | Brick, windows, doors and blue bands assumed. Signs on Clinton St (two), Roosevelt Rd and the east side (two), with their sizes: permits. Heights assumed |
 | Midas | All assumed, service doors on the east included |
 | 500 W Roosevelt Rd | Brick, storefronts and doors assumed. Awnings: aerial. Signs: permits, for the west wing's east wall, the south end, the north wing's south, Canal St and north walls |
 | 1130 S Canal St | The front's shape is measured; its block, windows, doors and entrance canopy are assumed. South, west and north walls: plain, assumed |
 
-- **Signs left out**, because no source says what is on which wall: White Palace Grill's (the one most missed), Midas's, Staples', Chase's, and Wings Over Canal's. The pole sign's faces are blank.
+- **Signs left out**, because no source says what is on which wall: Midas's, Staples', Chase's, and Wings Over Canal's. The pole sign's faces are blank.
 - **Staples is still there:** its City license runs to 2027-09-15. Chase has the north end of the front (OpenStreetMap, checked 2024-09-17).
 - **500 W Roosevelt Rd's tenants** (City licenses): Mattress Firm, Dunkin' and Baskin-Robbins, and Wings Over Canal, where OpenStreetMap still has Wingstop.
 - **Assumed small things:** hedges, tree species, lamps, dumpsters, fences, cars, wear.
@@ -50,6 +50,8 @@ Six small buildings at Canal St and Roosevelt Rd, Chicago, with their lots, as t
 | (read only) | [Business licenses](https://data.cityofchicago.org/Community-Economic-Development/Business-Licenses/r5kz-chrr) | City of Chicago | Public data | Read 2027-01-01 | Tenants today |
 | (facts only, from a search summary; the page itself wasn't opened, and which of its articles says it isn't certain) | Family Destinations Guide, likely [this article](https://familydestinationsguide.com/hidden-good-illinois-diner/) | Family Destinations Guide | Facts only, no image used | Searched 2027-01-01 | "Red and white exterior" |
 | (not used) | [Flickr 88089356](https://www.flickr.com/photos/kim_scarborough/88089356/) | Kim Scarborough | CC BY-SA 2.0 | 2005-08-14 | By its title, a person inside the diner; not opened |
-| (not used) | Flickr [9074984932](https://www.flickr.com/photos/buba69/9074984932/) (buba69, CC BY 2.0, 2010) and [5190501652](https://www.flickr.com/photos/senor_codo/5190501652/) (Señor Codo, CC BY-SA 2.0) | as named | as named | as named | Couldn't be opened; the first is worth another try |
+| `refs/senor-codo-296432326-white-palace-2006.jpg` | [Flickr 296432326](https://www.flickr.com/photos/senor_codo/296432326/) | Señor Codo | CC BY-SA 2.0 | 2006-11-13 | White Palace's corner: brick, windows, door, signs |
+| (not used) | [Flickr 241375171](https://www.flickr.com/photos/senor_codo/241375171/) | Señor Codo | CC BY-SA 2.0 | Posted 2006, looks older | The corner before it was rebuilt in brick |
+| (not used) | [Flickr 5190501652](https://www.flickr.com/photos/buba69/5190501652/) | buba69 | CC BY 2.0 | 2010-11-07 | The diner's interior |
 
 Open sources only: yes

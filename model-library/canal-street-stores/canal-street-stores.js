@@ -8,7 +8,8 @@
 // MEASURED (2022 LiDAR, 2025 county aerial): every outline (OpenStreetMap's stand 1-1.5 m too far north and are moved here), roof and parapet
 //   height, Staples' raised front, the bank's roof, BMO's canopy and fin, awnings (place, height, color), lots, stalls, islands, trees, pole sign.
 // FROM CITY RECORDS: which walls carry the BMO, Bank of America, Mattress Firm and Dunkin' signs (sign permits), BMO's sign sizes; the tenants.
-// ASSUMED: wall materials, windows, doors (no open photo was reachable), sign heights, small things. Sources and notes: canal-street-stores.md.
+// FROM A PHOTO (2006): White Palace's corner: brick base, windows, door, curved sign and panels.
+// ASSUMED: the other wall materials, windows and doors, sign heights, small things. Sources and notes: canal-street-stores.md.
 // Triangles and materials: canal-street-stores.json.
 //
 //   scene.add(buildCanalStreetStores({ THREE, origin }));
@@ -68,7 +69,7 @@ export function buildCanalStreetStores({ THREE, origin = C0, parking = true, flo
   std("stone", 0xffffff, { map: brick("#d8d0bd", "#beb5a2", 128, 64, 0.03) }, 4.8); std("conc", 0xffffff, { map: speck("#b5b1a6", 3000, 0.1, 16) }, 6);
   std("glass", 0x425761, { roughness: 0.5, metalness: 0.15 }); std("frame", 0x3b3f42, { roughness: 0.7 }); std("steel", 0xa7abac, { roughness: 0.65, metalness: 0.15 }); std("void", 0x1c1f21);
   std("red", 0xb3262b, { roughness: 0.7 }); std("redAwning", 0xb56052); std("orange", 0xdc8a47); std("teal", 0x4f8f80); std("yellow", 0xe3cc4a, { roughness: 0.7 }); std("blue", 0x1577b8, { roughness: 0.7 });
-  std("cedar", 0x8a6a49); std("tan", 0xcdb48d); std("leaf", 0xffffff, { map: speck("#56743a", 5000, 0.3) }); std("bark", 0x5d5347);
+  std("cedar", 0x8a6a49); std("brown", 0x6b4434, { roughness: 0.7 }); std("tan", 0xcdb48d); std("leaf", 0xffffff, { map: speck("#56743a", 5000, 0.3) }); std("bark", 0x5d5347);
   // one sheet for the signs, clear round the letters
   const SG = { bmo: [0, 0, 575, 200], dunkin: [0, 210, 900, 110], baskin: [0, 330, 900, 110], mattress: [0, 450, 900, 110], boa: [0, 570, 1024, 110], pink: [0, 690, 600, 300] };
   M.sign = { s: 1, mat: new THREE.MeshStandardMaterial({ roughness: 0.7, alphaTest: 0.45, map: canvas(1024, 1024, (c) => { c.clearRect(0, 0, 1024, 1024); c.textBaseline = "middle";
@@ -80,6 +81,15 @@ export function buildCanalStreetStores({ THREE, origin = C0, parking = true, flo
     for (let i = 0; i < 3; i++) { c.fillStyle = "#0b2265"; c.fillRect(880 + i * 20, 588 + i * 4, 15, 30); c.fillStyle = "#dc1431"; c.fillRect(880, 634 + i * 16, 125 - i * 12, 9); } c.fillRect(945, 592, 60, 9); c.fillRect(945, 608, 60, 9);
     c.fillStyle = "#f7f4ee"; c.fillRect(0, 690, 600, 300); txt("DUNKIN'", 50, 765, 500, 100, "#f58220", rounded); txt("DONUTS", 50, 850, 500, 90, "#e11383", rounded); txt("baskin robbins", 50, 940, 500, 62, "#e11383", rounded); }) }) };
   M.sign.mat.name = "sign";
+
+  // White Palace's signs: the curved one over the corner door (its arched top follows drumTop below), and the panels beside it
+  const drumTop = (u) => 5.0 + 0.42 * Math.sin(Math.PI * u), WP = { drum: [0, 0, 1024, 560], coke: [0, 580, 600, 380], meals: [612, 580, 400, 380] };
+  M.palace = { s: 1, mat: new THREE.MeshStandardMaterial({ roughness: 0.6, name: "palace", map: canvas(1024, 1024, (c) => { const navy = "#2b3f9e", red = "#b0202c", sans = "Arial, Helvetica, sans-serif", mid = (t, x, y, w, font, col) => { c.font = font; c.fillStyle = col; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText(t, x, y, w); };
+    c.fillStyle = "#eceae2"; c.fillRect(0, 0, 1024, 1024); const yt = (u) => 560 * (5.42 - drumTop(u)) / (5.42 - 2.95);
+    c.strokeStyle = navy; c.lineWidth = 20; c.beginPath(); c.moveTo(12, 546); for (let i = 0; i <= 40; i++) c.lineTo(12 + 25 * i, yt(i / 40) + 13); c.lineTo(1012, 546); c.closePath(); c.stroke();
+    mid("WHITE PALACE", 512, 142, 860, `900 118px ${sans}`, red); mid("GRILL", 512, 298, 880, "900 218px Georgia, 'Times New Roman', serif", red); mid("OPEN 24 HOURS", 512, 460, 800, `italic 900 98px ${sans}`, navy);
+    c.fillStyle = red; c.fillRect(0, 580, 600, 380); mid("DRINK", 180, 650, 160, `700 46px ${sans}`, "#ffffff"); mid("Coca-Cola", 300, 790, 540, "italic 700 170px 'Snell Roundhand', 'Brush Script MT', Georgia, serif", "#ffffff");
+    ["BREAKFAST", "LUNCH", "DINNERS"].forEach((t, i) => mid(t, 812, 660 + i * 112, 370, `900 88px ${sans}`, navy)); }) }) };
 
   // ---- geometry, merged by material ----
   const B = {}, buf = (m) => B[m] || (B[m] = { p: [], n: [], u: [], i: [] });
@@ -97,7 +107,7 @@ export function buildCanalStreetStores({ THREE, origin = C0, parking = true, flo
       box: (m, s0, s1, y0, y1, d0 = 0, d1 = 0.1) => { const a = at(s0, d1), b = at(s1, d1), c = at(s1, d0), e = at(s0, d0); side(m, a, b, y0, y1); side(m, b, c, y0, y1); side(m, e, a, y0, y1); flat(m, [a, b, c, e], y1); flat(m, [a, b, c, e], y0, -1); },
       // glass with a frame round it and bars between
       glass: (s0, s1, y0, y1, n1 = 1, rail = 0, fr = "frame") => { w.box("glass", s0, s1, y0, y1, 0, 0.04); const f = 0.07; w.box(fr, s0 - f, s1 + f, y1, y1 + f, 0, 0.1); w.box(fr, s0 - f, s1 + f, y0 - f, y0, 0, 0.12); for (let i = 0; i <= n1; i++) { const s = s0 + (s1 - s0) * i / n1; w.box(fr, s - f / 2, s + f / 2, y0, y1, 0, 0.1); } if (rail) w.box(fr, s0, s1, rail, rail + f, 0, 0.09); },
-      door: (s, y, wd = 1.9, h = 2.3, fr = "frame") => { w.box("glass", s, s + wd, y, y + h, 0, 0.085); for (const k of wd > 1.3 ? [0, 0.5, 1] : [0, 1]) w.box(fr, s + k * wd - 0.05, s + k * wd + 0.05, y, y + h, 0, 0.13); w.box(fr, s - 0.05, s + wd + 0.05, y + h, y + h + 0.1, 0, 0.13); w.box("steel", s + wd / 2 - 0.16, s + wd / 2 - 0.12, y + 0.9, y + 1.3, 0.06, 0.16); },
+      door: (s, y, wd = 1.9, h = 2.3, fr = "frame") => { w.box("glass", s, s + wd, y + 0.03, y + h, 0, 0.085); for (const k of wd > 1.3 ? [0, 0.5, 1] : [0, 1]) w.box(fr, s + k * wd - 0.05, s + k * wd + 0.05, y, y + h, 0, 0.13); w.box(fr, s - 0.05, s + wd + 0.05, y + h, y + h + 0.1, 0, 0.13); w.box("steel", s + wd / 2 - 0.16, s + wd / 2 - 0.12, y + 0.9, y + 1.3, 0.06, 0.16); },
       slab: (s, y, wd = 1, h = 2.15, m = "steel") => { w.box(m, s, s + wd, y, y + h, 0, 0.085); w.box("frame", s - 0.06, s + wd + 0.06, y + h, y + h + 0.07, 0, 0.11); },
       awning: (m, s0, s1, y0, y1, out) => { const a = at(s0, 0), b = at(s1, 0), c = at(s1, out), e = at(s0, out), l = Math.hypot(out, y1 - y0), q = [n[0] * (y1 - y0) / l, out / l, n[1] * (y1 - y0) / l]; face(m, [[a[0], y1, a[1]], [b[0], y1, b[1]], [c[0], y0, c[1]], [e[0], y0, e[1]]], q); side(m, e, c, y0 - 0.22, y0); flat(m, [a, b, c, e], y0 - 0.01, -1); face(m, [[a[0], y1, a[1]], [a[0], y0, a[1]], [e[0], y0, e[1]]], [-t[0], 0, -t[1]]); face(m, [[b[0], y1, b[1]], [b[0], y0, b[1]], [c[0], y0, c[1]]], [t[0], 0, t[1]]); },
       sign: (k, s0, y0, h, d = 0.16, deep = null) => { const [x, y, ww, hh] = SG[k], wd = h * ww / hh, a = at(s0, d), b = at(s0 + wd, d), u = [x / 1024, (x + ww) / 1024, 1 - (y + hh) / 1024, 1 - y / 1024]; if (deep) w.box(deep, s0, s0 + wd, y0, y0 + h, 0, d - 0.02); face("sign", [[a[0], y0, a[1]], [b[0], y0, b[1]], [b[0], y0 + h, b[1]], [a[0], y0 + h, a[1]]], [n[0], 0, n[1]], [[u[0], u[2]], [u[1], u[2]], [u[1], u[3]], [u[0], u[3]]]); return wd; } };
@@ -130,22 +140,32 @@ export function buildCanalStreetStores({ THREE, origin = C0, parking = true, flo
 
   // ---- White Palace Grill ----
   { const R = 4.07, T = 5.0, S = 4.42, mid = 19.4, f = 0.05;
-    // the north half is the older diner, its northwest corner rounded; the south half is a little lower and ends in a round corner bay
+    // the north half has a rounded northwest corner; the south half is a little lower and has the corner door under the curved sign
     const arc = []; for (let i = 0; i <= 8; i++) { const a = Math.PI * (1 + i / 16); arc.push([46.05 + 2.45 * Math.cos(a), 9.8 + 2.45 * Math.sin(a)]); }
-    const north = [[43.72, mid], [53.8, mid], [53.35, 7.35], ...arc.reverse()], south = [[47.2, 31.93], [54.28, 31.75], [53.8, mid], [43.72, mid], [43.9, 28.6], [45.7, 30.2]];
+    const north = [[43.72, mid], [53.8, mid], [53.35, 7.35], ...arc.reverse()], south = [[47.2, 31.93], [54.28, 31.75], [53.8, mid], [43.72, mid], [43.9, 28.6], [44.5, 29.85], [46, 31.35]];
     shell("white", north, -0.5, R, T, { skip: [0] }); shell("white", south, -0.5, R - 0.1, S, { skip: [2] }); side("white", [43.72, mid], [53.8, mid], R - 0.1, T);
     const wn = wall([53.35, 7.35], [46.05, 7.35]), ww = wall([43.6, 9.8], [43.72, mid]), ws = wall([43.72, mid], [43.9, 28.4]), wr = wall([47.5, 31.92], [54.28, 31.75]);
     const corner = []; for (let i = 0; i < 8; i++) corner.push(wall(arc[i], arc[i + 1]));
-    const stripes = (w, a, b, top, gap = [a, a]) => { w.box("red", a, b, top - 0.34, top - 0.2, 0, 0.05); w.box("red", a, b, top - 0.62, top - 0.52, 0, 0.05); w.box("steel", a, b, 2.72, 2.8, 0, 0.07); for (const [p, q] of [[a, gap[0]], [gap[1], b]]) if (q - p > 0.05) { w.box("red", p, q, 0.62, 0.74, 0, 0.05); w.box("conc", p, q, -0.4, 0.14, 0, 0.06); } };
-    for (const w of corner) { stripes(w, 0, w.len, T); w.box("glass", 0.02, w.len - 0.02, 0.98, 2.6, 0, 0.03); w.box("steel", 0, w.len, 0.9, 0.98, 0, 0.1); w.box("steel", 0, w.len, 2.6, 2.68, 0, 0.1); w.box("steel", -0.03, 0.03, 0.98, 2.6, 0, 0.08); }
-    stripes(wn, 0, wn.len, T, [1.1, 2.3]); stripes(ww, 0, ww.len, T, [3.8, 5.9]); stripes(ws, 0, ws.len, S); stripes(wr, 0, wr.len, S, [4.9, 6.1]);
+    // brick to the sills, a stone sill, windows, a brown band and white panels above, as at the corner in the 2006 photo
+    const base = (w, a, b, top, gap = [a, a]) => { w.box("brown", a, b, 2.68, 2.95, 0, 0.12); w.box("red", a, b, top - 0.16, top - 0.06, 0, 0.05); for (const [p, q] of [[a, gap[0]], [gap[1], b]]) if (q - p > 0.05) { w.box("redBrick", p, q, -0.45, 0.84, 0, 0.1); w.box("stone", p, q, 0.84, 0.95, 0, 0.16); } };
+    for (const w of corner) { base(w, 0, w.len, T); w.box("glass", 0.02, w.len - 0.02, 0.98, 2.6, 0, 0.03); w.box("steel", 0, w.len, 0.95, 0.98, 0, 0.1); w.box("steel", 0, w.len, 2.6, 2.68, 0, 0.1); w.box("steel", -0.03, 0.03, 0.98, 2.6, 0, 0.08); }
+    base(wn, 0, wn.len, T, [1.1, 2.3]); base(ww, 0, ww.len, T, [3.8, 5.9]); base(ws, 0, ws.len + 0.25, S); base(wr, -0.34, wr.len, S, [4.9, 6.1]);
     ww.glass(0.3, 3.3, 0.98, 2.6, 3, 0, "steel"); ww.door(3.9, f, 1.9, 2.4, "steel"); ww.glass(6.3, 9.2, 0.98, 2.6, 3, 0, "steel"); ws.glass(0.5, 8.4, 0.98, 2.6, 7, 0, "steel"); wr.glass(0.4, 4.2, 0.98, 2.6, 3, 0, "steel"); wr.slab(5, 0.35, 1, 2.1); wn.glass(4.6, 7, 0.98, 2.6, 2, 0, "steel"); wn.slab(1.2, 0.1); wn.box("steel", 2.8, 3.6, 2, 2.6, 0, 0.35);
     ww.box("steel", 3.5, 6.2, 2.9, 3.02, 0, 0.9); for (const s of [1.2, 7.8]) ww.box("steel", s, s + 0.16, 3.1, 3.4, 0, 0.3);
     { const y = wall([43.5, 7.1], [43.5, 10.6]); y.awning("yellow", 0, 3.5, 2.78, 3.35, 1.15); y.box("yellow", 0, 2.4, 2.78, 3.35, -0.9, 0); }    // the yellow bar over the walk at the northwest corner
-    // round corner bay
-    const cx = 45.6, cz = 30.25, r = 1.78, ring = (q, n = 20) => Array.from({ length: n }, (_, i) => { const a = -i / n * 2 * Math.PI; return [cx + q * Math.cos(a), cz + q * Math.sin(a)]; });
-    prism("white", ring(r), -0.5, 4.7, "tan"); prism("red", ring(r + 0.05), 3.9, 4.06); prism("red", ring(r + 0.05), 0.62, 0.74); prism("steel", ring(r + 0.1), 2.72, 2.84); prism("glass", ring(r + 0.02), 0.98, 2.6); prism("steel", ring(r + 0.14), 4.55, 4.68); for (let i = 0; i < 20; i++) { const a = i / 20 * 2 * Math.PI; box("steel", cx + (r + 0.05) * Math.cos(a), cz + (r + 0.05) * Math.sin(a), 0.07, 0.07, 0.98, 2.6, a); }
-    { const q = ring(r - 0.15), apex = [cx, 5.05, cz]; q.forEach((p, i) => { const o = q[(i + 1) % 20], a = Math.atan2((p[1] + o[1]) / 2 - cz, (p[0] + o[0]) / 2 - cx); face("tan", [[p[0], 4.7, p[1]], [o[0], 4.7, o[1]], apex], [0.2 * Math.cos(a), 0.98, 0.2 * Math.sin(a)]); }); }
+    // the corner door, and over it the curved sign on the front of a round drum (the circle the LiDAR and aerial show)
+    const cx = 45.6, cz = 30.25, r = 1.78, ring = (q, n = 24) => Array.from({ length: n }, (_, i) => { const a = -i / n * 2 * Math.PI; return [cx + q * Math.cos(a), cz + q * Math.sin(a)]; });
+    const cd = wall([44.5, 29.85], [46, 31.35]); cd.door(0.72, 0.03, 1, 2.2, "steel"); cd.glass(0.72, 1.72, 2.34, 2.6, 1, 0, "steel"); cd.glass(0.1, 0.6, 0.98, 2.6, 1, 0, "steel"); base(cd, 0, cd.len, S, [0.64, 1.8]);
+    for (const w of [wall([43.9, 28.6], [44.5, 29.85]), wall([46, 31.35], [47.2, 31.93])]) { base(w, -0.05, w.len + 0.05, S); w.glass(0.12, w.len - 0.12, 0.98, 2.6, 1, 0, "steel"); }
+    prism("brown", ring(r - 0.06), 2.72, 2.95); prism("white", ring(r - 0.1), 2.95, 4.72, "tan");
+    { const n = 16, a0 = Math.PI * 1.16, a1 = Math.PI * 0.34, [x, y, ww2, hh] = WP.drum, P = (u, q) => { const a = a0 + (a1 - a0) * u; return [cx + q * Math.cos(a), cz + q * Math.sin(a)]; };
+      for (let i = 0; i < n; i++) { const u = i / n, v = (i + 1) / n, A = P(u, r), C = P(v, r), D = P(u, r - 0.12), E = P(v, r - 0.12), m = a0 + (a1 - a0) * (u + v) / 2, o = [Math.cos(m), 0, Math.sin(m)], tv = (h) => 1 - (y + hh * (5.42 - h) / 2.47) / 1024, tu = (k) => (x + ww2 * k) / 1024;
+        face("palace", [[A[0], 2.95, A[1]], [C[0], 2.95, C[1]], [C[0], drumTop(v), C[1]], [A[0], drumTop(u), A[1]]], o, [[tu(u), tv(2.95)], [tu(v), tv(2.95)], [tu(v), tv(drumTop(v))], [tu(u), tv(drumTop(u))]]);
+        face("steel", [[D[0], 2.95, D[1]], [E[0], 2.95, E[1]], [E[0], drumTop(v), E[1]], [D[0], drumTop(u), D[1]]], [-o[0], 0, -o[2]]); face("steel", [[A[0], drumTop(u), A[1]], [C[0], drumTop(v), C[1]], [E[0], drumTop(v), E[1]], [D[0], drumTop(u), D[1]]], [0, 1, 0]); }
+      for (const u of [0, 1]) { const A = P(u, r), D = P(u, r - 0.12), a = (u ? a1 : a0) + (u ? -1 : 1) * Math.PI / 2; face("steel", [[A[0], 2.95, A[1]], [D[0], 2.95, D[1]], [D[0], 5, D[1]], [A[0], 5, A[1]]], [Math.cos(a), 0, Math.sin(a)]); } }
+    // the panels beside it: Coca-Cola on both streets, the meals on Canal St
+    const panel = (w, k, s0, wd) => { const [x, y, a, h] = WP[k], y0 = 2.98, y1 = 4.24, d = 0.14, A = w.at(s0, d), C = w.at(s0 + wd, d), u = [x / 1024, (x + a) / 1024], v = [1 - (y + h) / 1024, 1 - y / 1024]; w.box("steel", s0 - 0.04, s0 + wd + 0.04, y0 - 0.02, y1 + 0.02, 0, d - 0.02); face("palace", [[A[0], y0, A[1]], [C[0], y0, C[1]], [C[0], y1, C[1]], [A[0], y1, A[1]]], [w.n[0], 0, w.n[1]], [[u[0], v[0]], [u[1], v[0]], [u[1], v[1]], [u[0], v[1]]]); };
+    panel(ws, "coke", 6.95, 2); panel(ws, "meals", 5.5, 1.35); panel(wr, "coke", 0.2, 2);
     // roofs: the gray patched half, kitchen fans and ducts
     flat("grayRoof", [[44.9, 27.2], [53.4, 27.2], [53.2, 20], [44.7, 20]], R - 0.04); unit(50.4, 10.3, 2.3, 1.5, R, 1.25); unit(52, 12.2, 1.1, 2, R, 1.1); box("steel", 48.1, 12.6, 1.1, 3.6, R + 0.2, R + 0.75); box("steel", 49.7, 12.9, 2.6, 0.3, R + 0.3, R + 0.6); unit(51.5, 16.6, 1, 3.6, R, 1.25); unit(46, 22.8, 1.2, 2.6, R - 0.1, 1); unit(52.5, 28, 1.3, 1.8, R - 0.1, 1.1); for (const [x, z] of [[52.6, 20.7], [52.6, 24], [45.5, 18.6], [50.3, 18.6], [48, 17]]) { box("steel", x, z, 0.5, 0.5, R - 0.1, R + 0.5); box("white", x, z, 0.7, 0.7, R + 0.5, R + 0.62); }
     // the yard north of it: shed, masonry trash enclosure with a cedar gate (2007 and 2012 permits)
