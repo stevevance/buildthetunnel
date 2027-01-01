@@ -7,7 +7,7 @@
 //   From photos: the walls and forms of University Hall, Deering Library, University Library, Millar Chapel, the Kellogg Hub, Tech, the clock tower.
 //   Assumed: windows everywhere (drawn on, about one per 3.2 m), most wall materials, rooftop units, dormers, chimneys, rocks, tree crowns.
 //   Ryan Hall (OSM way 42703498) is not here: model-library/ryan-hall draws it and its plaza. No downtown Evanston.
-//   Triangles and materials: 133,842 and 24 (about 70,000 without the trees).
+//   Triangles and materials: 141,735 and 26 (about 79,000 without the trees).
 //
 //   import { buildNorthwesternCampus, NORTHWESTERN_CAMPUS_CENTRE } from "./northwestern-campus.js";
 //   scene.add(buildNorthwesternCampus({ THREE, origin: [lon, lat] }));
@@ -21,6 +21,11 @@ export const NORTHWESTERN_CAMPUS_BBOX = D.bbox;                     // west, sou
 export const NORTHWESTERN_CAMPUS_OSM_IDS = [...D.buildings.map((b) => b.i), ...D.alias];   // the OpenStreetMap ways drawn here (Ryan Hall isn't one)
 
 const KX = 111320 * Math.cos(D.origin[1] * Math.PI / 180);
+// University Hall's outline from the 2022 LiDAR and the 2025 aerial: OpenStreetMap's stands about 3.5 m too far west. [u, v], metres north and east along its own walls.
+const HALL_A = Math.atan2(21.5, -4.8) - Math.PI, hallAt = (u, v) => [-37.4 + Math.cos(HALL_A) * u - Math.sin(HALL_A) * v, 456.3 + Math.sin(HALL_A) * u + Math.cos(HALL_A) * v];
+const HALL = D.buildings.find((b) => b.hand === "hall"), HALL_OSM = HALL.mapped || HALL.o[0]; HALL.mapped = HALL_OSM;
+HALL.o = [[[-15.6, -8.3], [-5.9, -8.3], [-5.9, -5.5], [-1.8, -5.5], [-1.8, -6.1], [2.8, -6.1], [2.8, -5.5], [7.4, -5.5], [7.4, -7.3], [16.2, -7.3], [16.2, 14.4], [7.4, 14.4], [7.4, 13.3], [-5.9, 13.3], [-5.9, 15.6], [-15.6, 15.6]].flatMap((p) => hallAt(...p))];
+
 // from this model's metres to those of another origin: [scale x, move x, move z]
 const frame = (o) => { const k = 111320 * Math.cos(o[1] * Math.PI / 180); return [k / KX, (D.origin[0] - o[0]) * k, (o[1] - D.origin[1]) * 111070]; };
 const shifted = (r, [s, x, z]) => { const o = []; for (let i = 0; i < r.length; i += 2) o.push(r[i] * s + x, r[i + 1] + z); o.push(o[0], o[1]); return o; };
@@ -56,14 +61,16 @@ export function buildNorthwesternCampus({ THREE, origin = NORTHWESTERN_CAMPUS_CE
     modern: wallTex("#d9d5c9", (c, b, f) => { grime(c, 512, 512, 70, 0.03); each((i, j) => { const y = j * f + f * 0.12; glass(c, i * b + b * 0.1, y, b * 0.8, f * 0.72, [84, 112, 126]); c.fillStyle = "#c9ced0"; for (let k = 1; k < 4; k++) c.fillRect(i * b + b * (0.1 + 0.2 * k), y, 3, f * 0.72); }); }),
     house: wallTex("#f2efe8", (c, b, f) => { for (let y = 0; y < 512; y += 6) { c.fillStyle = "rgba(70,70,70,0.1)"; c.fillRect(0, y, 512, 1.5); } grime(c, 512, 512, 100, 0.04); each((i, j) => { if (hash(i * 7 + j * 3) < 0.12) return; const x = i * b + b * 0.3, y = j * f + f * 0.24; c.fillStyle = "#ffffff"; c.fillRect(x - 5, y - 5, b * 0.38 + 10, f * 0.5 + 10); glass(c, x, y, b * 0.38, f * 0.5, DARK); c.fillStyle = "#f6f6f2"; c.fillRect(x, y + f * 0.24, b * 0.38, 4); }); }),
     curtain: wallTex("#6d8fa0", (c, b, f) => { each((i, j) => { for (let k = 0; k < 2; k++) glass(c, i * b + k * b / 2 + 2, j * f + f * 0.17, b / 2 - 4, f * 0.83, [84, 128, 148]); c.fillStyle = "#dfe6e8"; c.fillRect(i * b, j * f, b, f * 0.12); c.fillStyle = "#93a9b2"; c.fillRect(i * b, j * f + f * 0.12, b, 5); }); }),
+    hub: wallTex("#5f93a6", (c, b, f) => { each((i, j) => { for (let k = 0; k < 3; k++) { const x = i * b + k * b / 3, v = 0.88 + 0.22 * hash(i * 3.3 + j * 7.1 + k * 1.9), g = c.createLinearGradient(0, j * f, 0, j * f + f); g.addColorStop(0, `rgb(${[126, 176, 194].map((q) => Math.round(q * v)).join()})`); g.addColorStop(1, `rgb(${[78, 132, 156].map((q) => Math.round(q * v)).join()})`); c.fillStyle = g; c.fillRect(x, j * f, b / 3 + 1, f); c.fillStyle = "rgba(38,66,80,0.75)"; c.fillRect(x, j * f, 2, f); } c.fillStyle = "rgba(200,222,228,0.55)"; c.fillRect(i * b, j * f + f * 0.9, b, f * 0.1); c.fillStyle = "rgba(38,66,80,0.6)"; c.fillRect(i * b, j * f + f * 0.88, b, 2); }); }),
     rib: wallTex("#cfc2a3", (c, b, f) => { grime(c, 512, 512, 120, 0.05); each((i, j) => { c.fillStyle = "#3d4549"; c.fillRect(i * b + b * 0.4, 0, b * 0.2, 512); c.fillStyle = "#b9ad90"; c.fillRect(i * b + b * 0.38, j * f + f * 0.86, b * 0.24, f * 0.14); }); }),
   };
   const mat = (o) => new THREE.MeshStandardMaterial({ roughness: 0.9, metalness: 0, vertexColors: true, ...o });
   const speck = (base, n, a) => tex(256, 256, (c, w, h) => { c.fillStyle = base; c.fillRect(0, 0, w, h); for (let i = 0; i < n; i++) { c.fillStyle = rnd() < 0.5 ? `rgba(30,34,20,${a})` : `rgba(255,255,240,${a})`; c.fillRect(rnd() * w, rnd() * h, 1 + rnd() * 5, 1 + rnd() * 5); } });
   const field = (w, h, draw) => mat({ map: tex(w, h, draw), vertexColors: false });
   const M = {
-    lime: mat({ map: T.lime }), goth: mat({ map: T.goth }), brick: mat({ map: T.brick }), conc: mat({ map: T.conc }), modern: mat({ map: T.modern, roughness: 0.6 }), house: mat({ map: T.house }), curtain: mat({ map: T.curtain, roughness: 0.5, metalness: 0.1 }), rib: mat({ map: T.rib }),
+    lime: mat({ map: T.lime }), goth: mat({ map: T.goth }), brick: mat({ map: T.brick }), conc: mat({ map: T.conc }), modern: mat({ map: T.modern, roughness: 0.6 }), house: mat({ map: T.house }), curtain: mat({ map: T.curtain, roughness: 0.5, metalness: 0.1 }), rib: mat({ map: T.rib }), hub: mat({ map: T.hub, roughness: 0.45, metalness: 0.1 }),
     plain: mat({ map: tex(256, 256, (c) => { c.fillStyle = "#fbfaf6"; c.fillRect(0, 0, 256, 256); stone(c, 8, 0.13); grime(c, 256, 256, 60, 0.05); }) }), roof: mat({ map: speck("#f2f2f0", 700, 0.05), roughness: 0.95 }), pitch: mat({ map: tex(128, 128, (c, w, h) => { c.fillStyle = "#f0f0ee"; c.fillRect(0, 0, w, h); for (let y = 0; y < h; y += 8) { c.fillStyle = "rgba(0,0,0,0.22)"; c.fillRect(0, y, w, 1.5); for (let x = 0; x < w; x += 12) { c.fillStyle = `rgba(${rnd() < 0.5 ? "0,0,0" : "255,255,255"},${0.1 * rnd()})`; c.fillRect(x, y, 12, 8); } } }), side: THREE.DoubleSide }),
+    sash: mat({ roughness: 0.7, vertexColors: false, map: tex(64, 128, (c) => { c.fillStyle = "#e9e2d2"; c.fillRect(0, 0, 64, 128); glass(c, 9, 12, 46, 108, DARK); c.fillStyle = "#c9c6ba"; c.fillRect(31, 12, 2, 108); c.fillRect(9, 64, 46, 4); c.fillStyle = "#b9b19e"; c.fillRect(4, 120, 56, 8); }) }),
     dark: mat({ color: 0x2f3a42, roughness: 0.5, vertexColors: false }), metal: mat({ roughness: 0.55, metalness: 0.15 }),
     lawn: mat({ map: speck("#7f9a5c", 1500, 0.06), roughness: 1 }), paved: mat({ map: speck("#ffffff", 900, 0.05), roughness: 0.95 }), rock: mat({ roughness: 0.95 }), water: mat({ color: 0x4f8f96, roughness: 0.5, metalness: 0.05, vertexColors: false }),
   };
@@ -136,19 +143,51 @@ export function buildNorthwesternCampus({ THREE, origin = NORTHWESTERN_CAMPUS_CE
 
   const STONE = rgb(0xece7da), PALE = rgb(0xeee8da), SLATE = rgb(0x6f767c);
   const lancet = (x, z, a, y0, w, h, m = M.dark) => { const c = Math.cos(a), s = Math.sin(a), P = (u, y) => [x + u * c, y, z + u * s], N = 4, o = [P(-w / 2, y0), P(w / 2, y0)], r = w * 0.9; for (let i = 0; i <= N; i++) { const t = i / N; o.push(P(w / 2 - w / 2 * (1 - Math.cos(t * 1.2)) / (1 - Math.cos(1.2)), y0 + h - r + r * Math.sin(t * 1.2) / Math.sin(1.2))); } for (let i = N - 1; i >= 0; i--) { const t = i / N; o.push(P(-w / 2 + w / 2 * (1 - Math.cos(t * 1.2)) / (1 - Math.cos(1.2)), y0 + h - r + r * Math.sin(t * 1.2) / Math.sin(1.2))); } poly(m, o, null, WHITE); };   // a pointed window; its face looks toward (-sin a, cos a)
-  const gable = (x, z, a, W, e, r, wall, L = 2, col = STONE) => pitched([x, z, a, L, W, e, r, 0, 0], wall, col, SLATE, e, 0.2);
 
-  /* ---- University Hall, 1869: Gothic, its clock tower at the south-west corner ---- */
+  /* ---- University Hall, 1869: Gothic, its clock tower at the south-west corner, a turret at the south-east ---- */
   {
-    const { rings } = byHand.hall, a = Math.atan2(21.5, -4.8) - Math.PI, ux = Math.cos(a), uz = Math.sin(a), at = (u, v) => [-37.4 + ux * u - uz * v, 456.3 + uz * u + ux * v], E = 18.4, R = 24;   // u along the long way (north), v across it (+ west)
-    walls(M.goth, rings[0], 0, E, STONE, { top: E, fl: 4.1 }); cap(M.roof, rings, E, rgb(0x8a8c88));
-    const roof = (u, v, turn, L, W, e, r, h0 = 0, h1 = 0) => { const p = at(u, v); return pitched([p[0], p[1], a + turn, L, W, e, r, h0, h1], M.goth, STONE, SLATE, E, 0.25); };
-    roof(0, 0, 0, 14.5, 7.4, E, R); for (const u of [-10.2, 10.2]) roof(u, 0, Math.PI / 2, 10.6, 4.2, E + 1.4, R + 2.8); roof(0, 3, Math.PI / 2, 8, 2.8, E + 0.9, R - 0.4);
-    const P = at(-10.9, 8.6), t = [P[0], P[1]];                     // the tower: square, then gablets, an open belfry and the spire
-    box(M.goth, t[0], 0, t[1], 6.4, 26, 6.4, a, STONE); for (const s of [0, 1, 2, 3]) { const g = a + s * Math.PI / 2; gable(t[0] + 2.3 * Math.cos(g), t[1] + 2.3 * Math.sin(g), g, 2.5, 26, 30, M.plain, 1.1); }
-    cone(M.pitch, t[0], 26, t[1], 4.4, 5.6, 4, a + Math.PI / 4, SLATE, 2.1); box(M.plain, t[0], 31.4, t[1], 2.9, 4.2, 2.9, a, STONE); cone(M.pitch, t[0], 35.6, t[1], 2.3, 8.2, 8, a, SLATE);
-    for (const s of [0, 1, 2, 3]) { const g = a + s * Math.PI / 2, c = Math.cos(g), d = Math.sin(g); for (const k of [-2.9, 2.9]) cone(M.plain, t[0] + c * 2.9 - d * k, 26, t[1] + d * 2.9 + c * k, 0.55, 4.4, 4, a, PALE); clock(t[0] + c * 3.43, 27.6, t[1] + d * 3.43, g, 0.95); lancet(t[0] + c * 1.5, t[1] + d * 1.5, g - Math.PI / 2, 32, 1.3, 3); }
-    for (const [u, v, h] of [[14.4, 5.4, 26.4], [14.4, -6, 26.4], [-14.4, -7, 28.5], [4.6, 5.6, 25], [-4.6, -5.6, 25]]) { const p = at(u, v); box(M.plain, p[0], u < -14 ? 0 : E - 1, p[1], 1.3, u < -14 ? h : h - E + 1, 1.3, a, STONE); box(M.plain, p[0], h, p[1], 1.6, 0.4, 1.6, a, PALE); }
+    const { rings } = byHand.hall, a = HALL_A, at = hallAt, E = 16, WALL = rgb(0xf6f1e4), TRIM = rgb(0xe4dccb), GREEN = rgb(0x7fa08c);   // at(u, v): u along the long way (north), v across it (+ east)
+    walls(M.plain, rings[0], 0, E, WALL, { plainUnder: 99 }); walls(M.plain, inset(rings[0], -0.16), 0, 1.9, TRIM, { plainUnder: 99 }); { const o = inset(rings[0], -0.16); o.forEach((p, i) => { const j = (i + 1) % o.length, r = rings[0]; poly(M.plain, [[p[0], 1.9, p[1]], [r[i][0], 1.9, r[i][1]], [r[j][0], 1.9, r[j][1]], [o[j][0], 1.9, o[j][1]]], null, TRIM); }); }
+    const bx = (m, u, v, y0, w, h, d, col, t = 0) => { const p = at(u, v); box(m, p[0], y0, p[1], w, h, d, a + t, col); };
+    const roof = (u, v, turn, L, W, e, r, base = E, over = 0.2, col = WALL) => { const p = at(u, v); pitched([p[0], p[1], a + turn, L, W, e, r, 0, 0], M.plain, col, SLATE, base, over); };
+    // a wall's own frame: c a point on it, o its outward direction, s metres to the right as seen from outside, d metres out
+    const on = (c, o, s, y, d = 0) => { const p = at(c[0] + o[1] * s + o[0] * d, c[1] - o[0] * s + o[1] * d); return [p[0], y, p[1]]; };
+    const front = (c, o, W, e, r) => { const q = [[-W, e], [W, e], [W, e + 0.9], [0.55, r + 0.8], [-0.55, r + 0.8], [-W, e + 0.9]], F = (i, d) => on(c, o, q[i][0], q[i][1], d); poly(M.plain, q.map((_, i) => F(i, 0.1)), null, WALL); poly(M.plain, q.map((_, i) => F(5 - i, -0.5)), null, WALL); for (let i = 1; i < 5; i++) { poly(M.plain, [F(i, 0.3), F(i, -0.5), F(i + 1, -0.5), F(i + 1, 0.3)], null, TRIM); poly(M.plain, [on(c, o, q[i][0], q[i][1] - 0.32, 0.3), F(i, 0.3), F(i + 1, 0.3), on(c, o, q[i + 1][0], q[i + 1][1] - 0.32, 0.3)], null, TRIM); }
+      const p = [c[0] - o[0] * 0.15, c[1] - o[1] * 0.15], t = o[0] ? Math.PI / 2 : 0; bx(M.plain, ...p, r + 0.8, 0.9, 0.9, 0.7, TRIM, t); bx(M.plain, ...p, r + 1.7, 0.5, 0.7, 0.5, TRIM, t); };
+    const sash = (c, o, s, y, w, h) => poly(M.sash, [on(c, o, s - w / 2, y, 0.07), on(c, o, s + w / 2, y, 0.07), on(c, o, s + w / 2, y + h, 0.07), on(c, o, s - w / 2, y + h, 0.07)], [[0, 0], [1, 0], [1, 1], [0, 1]]);
+    const arch = (c, o, s, y, w, h, d = 0.18, hood = 1.5) => { const n = on([0, 0], o, 0, 0, 1), z = at(0, 0), g = Math.atan2(-(n[0] - z[0]), n[2] - z[1]), p = on(c, o, s, 0, d), q = on(c, o, s, 0, d + 0.05); if (hood) { const P = [[-w * hood / 2, y - 0.2], [w * hood / 2, y - 0.2], [w * hood / 2, y + h - w * 0.55], [0, y + h + 0.45], [-w * hood / 2, y + h - w * 0.55]]; poly(M.plain, P.map(([k, l]) => on(c, o, k + s, l, d)), null, TRIM); } lancet(q[0], q[2], g, y, w, h); return p; };
+    const rows = (c, o, list, w = 1.35) => { for (const s of list) { sash(c, o, s, 3.1, w, 3.2); sash(c, o, s, 7.7, w, 2.9); sash(c, o, s, 12, w, 2.7); const p = [[s - w / 2, 0.4], [s + w / 2, 0.4], [s + w / 2, 1.5], [s - w / 2, 1.5]]; poly(M.dark, p.map(([k, y]) => on(c, o, k, y, 0.21)), null); } };
+    const WEST = [0, -1], EAST = [0, 1], NORTH = [1, 0], SOUTH = [-1, 0];
+
+    // roofs: the south wing, the north wing, the long middle; then the tower's cross gables
+    roof(-10.75, 3.65, Math.PI / 2, 11.6, 4.85, E, 24.2); roof(11.8, 3.55, Math.PI / 2, 10.5, 4.4, E, 23.4); roof(0.75, 3.9, 0, 9.5, 9.4, 17.2, 24.1); roof(-10.75, -3.55, 0, 4.5, 3.95, E + 0.4, 23.9);
+    front([-10.75, -8.3], WEST, 4.85, E, 24.2); front([-10.75, 15.6], EAST, 4.85, E, 24.2); front([11.8, -7.3], WEST, 4.4, E, 23.4); front([11.8, 14.4], EAST, 4.4, E, 23.4); front([-15.6, -3.9], SOUTH, 4.4, E, 23.9); front([-5.9, -3.9], NORTH, 4.4, E, 23.9);
+    roof(0.5, -3.2, Math.PI / 2, 2.7, 2.3, 17.4, 20.9); front([0.5, -6.1], WEST, 2.3, 16, 20.6); roof(0.5, 11.2, Math.PI / 2, 2.1, 2.3, 17.4, 20.9); front([0.5, 13.3], EAST, 2.3, 16, 20.6);
+
+    // windows (west, north and east from the photos; the south side and the middle of the back assumed)
+    rows([-10.75, -8.3], WEST, [0], 2.1); rows([11.8, -7.3], WEST, [-1.55, 1.55]); rows([0.75, -5.5], WEST, [-4.7, 4.7]); for (const s of [-0.95, 0.95]) { sash([0.5, -6.1], WEST, s, 7.9, 1.1, 2.7); sash([0.5, -6.1], WEST, s, 12, 1.1, 2.6); }
+    rows([16.2, 3.55], NORTH, [-8.6, -4.8, -1.2, 1.2, 8]); rows([-15.6, 3.65], SOUTH, [-9.3, -5.8, -2.2, 1.6, 7.6]); rows([11.8, 14.4], EAST, [-1.6, 1.6]); rows([-10.75, 15.6], EAST, [-0.6, 2.4]); rows([0.75, 13.3], EAST, [-4.8, 0.2, 4.8]);
+    for (const [c, o, k] of [[[-10.75, -8.3], WEST, [0]], [[-10.75, 15.6], EAST, [-0.95, 0.95]], [[11.8, -7.3], WEST, [-0.95, 0.95]], [[11.8, 14.4], EAST, [-0.95, 0.95]], [[-15.6, -3.9], SOUTH, [0]], [[0.5, -6.1], WEST, [0]], [[0.5, 13.3], EAST, [0]]]) for (const s of k) arch(c, o, s, 16.5, 1, 2.5);
+    for (const [c, o] of [[[-10.75, -8.3], WEST], [[11.8, -7.3], WEST], [[11.8, 14.4], EAST]]) arch(c, o, 0, 20.7, 0.7, 1.1, 0.1, 0);
+
+    // dormers: tall stone gablets just inside the eaves
+    const dormer = (u, v, o, e = 19) => { roof(u - o[0] * 1.9, v - o[1] * 1.9, o[0] ? 0 : Math.PI / 2, 1.3, 0.75, e, e + 2.1, 16.6, 0.12); arch([u - o[0] * 0.6, v - o[1] * 0.6], o, 0, 17.5, 0.75, 1.9, 0.02, 0); };
+    for (const v of [10, 6.3, 1.7, -5]) dormer(16.2, v, NORTH); for (const v of [11, 7, 3]) dormer(-15.6, v, SOUTH); for (const u of [-3.7, 4.9]) { dormer(u, -5.5, WEST, 19.6); dormer(u, 13.3, EAST, 19.6); }
+
+    // the front door and its steps
+    { const c = [0.5, -6.1], P = [[-2, 2], [2, 2], [2, 4.9], [1.5, 6.1], [0, 7.3], [-1.5, 6.1], [-2, 4.9]]; poly(M.plain, P.map(([s, y]) => on(c, WEST, s, y, 0.12)), null, TRIM); arch(c, WEST, 0, 2, 2.7, 4.6, 0.15, 0); poly(M.metal, [[-1.05, 2], [1.05, 2], [1.05, 4.3], [-1.05, 4.3]].map(([s, y]) => on(c, WEST, s, y, 0.26)), null, rgb(0xa08b66)); for (let i = 0; i < 6; i++) bx(M.plain, 0.5, -6.3 - (3.6 - i * 0.55) / 2, i / 3, 5 - i * 0.12, 1 / 3, 3.6 - i * 0.55, TRIM); }
+
+    // chimneys: one outside the north wall, two long ones astride the middle roof
+    bx(M.plain, 16.7, -1, 0, 1.3, 17, 2, WALL); bx(M.plain, 16.6, -1, 17, 1.1, 9.2, 1.4, WALL); bx(M.plain, 16.6, -1, 26.2, 1.5, 0.6, 1.8, TRIM);
+    for (const [u, h] of [[-6.2, 28.2], [7, 27.4]]) { bx(M.plain, u, 3.6, 19, 1.2, h - 19, 4, WALL); bx(M.plain, u, 3.6, h, 1.5, 0.45, 4.3, TRIM); }
+
+    // the tower's steep slate roof, its clocks, the belfry and the spire; stone pinnacles at the front corners
+    const t = at(-10.75, -3.78), Q = a + Math.PI / 4, R2 = Math.SQRT2; cone(M.pitch, t[0], 18, t[1], 4.45 * R2, 13.2, 4, Q, SLATE, 1.25 * R2); box(M.plain, t[0], 31.2, t[1], 3, 0.35, 3, a, GREEN); box(M.pitch, t[0], 31.55, t[1], 2.1, 3.4, 2.1, a, rgb(0x8b8d84)); cone(M.pitch, t[0], 34.9, t[1], 1.45, 8.9, 8, a + Math.PI / 8, SLATE); cone(M.plain, t[0], 42.9, t[1], 0.32, 2.7, 6, 0, GREEN, 0.2); box(M.plain, t[0], 44.2, t[1], 1, 0.3, 0.3, a, GREEN);
+    for (const s of [0, 1]) box(M.pitch, t[0], 28.6, t[1], 3.9, 2.6, 2.3, a + s * Math.PI / 2, SLATE);
+    for (let s = 0; s < 4; s++) { const g = a + s * Math.PI / 2, c = Math.cos(g), d = Math.sin(g), to = (k, n = 0) => [t[0] + c * k - d * n, t[1] + d * k + c * n]; { const p = to(1.97); clock(p[0], 29.9, p[1], g, 0.98); } for (const n of [-0.45, 0.45]) { const p = to(1.1, n); lancet(p[0], p[1], g - Math.PI / 2, 32, 0.55, 2.3); } { const p = to(0.72); pitched([p[0], p[1], g, 0.5, 0.95, 34.6, 36.6, 0, 0], M.plain, rgb(0xa9a691), SLATE, 34.6, 0.1); } { const p = to(2.5), q = to(3.42); pitched([p[0], p[1], g, 0.9, 0.62, 25.6, 27.4, 0, 0], M.plain, rgb(0xb9b6a4), SLATE, 23.4, 0.12); lancet(q[0], q[1], g - Math.PI / 2, 24, 0.6, 1.8); } }
+    for (const u of [-15.5, -6]) { const p = at(u, -8.2); cone(M.plain, p[0], 13.6, p[1], 0.35, 1.2, 8, a, TRIM, 0.85); cone(M.plain, p[0], 14.8, p[1], 0.8, 5, 8, a, WALL, 0.72); cone(M.plain, p[0], 19.8, p[1], 0.8, 3.4, 8, a, TRIM, 0.2); cone(M.plain, p[0], 23.1, p[1], 0.36, 0.7, 6, a, TRIM, 0.1); }
+    // the south-east turret
+    { const p = at(-14.3, 15.9); cone(M.plain, p[0], 0, p[1], 1.75, 22, 8, a + Math.PI / 8, WALL, 1.6); cone(M.plain, p[0], 22, p[1], 1.8, 0.4, 8, a + Math.PI / 8, TRIM, 1.8); cone(M.plain, p[0], 22.4, p[1], 1.5, 3.4, 8, a + Math.PI / 8, WALL, 1.5); cone(M.pitch, p[0], 25.8, p[1], 1.75, 5.4, 8, a + Math.PI / 8, rgb(0x66796f)); for (let i = 0; i < 8; i++) { const g = a + i * Math.PI / 4, r = 1.5 * Math.cos(Math.PI / 8) + 0.05; lancet(p[0] + r * Math.cos(g), p[1] + r * Math.sin(g), g - Math.PI / 2, 22.8, 0.55, 2.3, M.dark); } }
   }
   function clock(x, y, z, g, r, square = false) { const c = Math.cos(g), s = Math.sin(g), D2 = (q, m, col, e) => poly(m, Array.from({ length: square ? 4 : 16 }, (_, i) => { const t = square ? Math.PI / 4 - i * Math.PI / 2 : -i * Math.PI / 8; return [x + c * e - s * q * Math.cos(t), y + q * Math.sin(t) * 1, z + s * e + c * q * Math.cos(t)]; }), null, col); D2(r, M.plain, rgb(0x3b3a36), 0.03); D2(r * 0.88, M.plain, rgb(0xf4f2ea), 0.07); for (const [t, l] of [[0.9, 0.5], [2.4, 0.75]]) { const d = [Math.cos(t), Math.sin(t)], e = 0.11, w = r * 0.06, Q = (k, o) => [x + c * e - s * (d[0] * k - d[1] * o), y + d[1] * k + d[0] * o, z + s * e + c * (d[0] * k - d[1] * o)]; poly(M.dark, [Q(0, -w), Q(0, w), Q(r * l, w), Q(r * l, -w)], null); } }
 
@@ -184,11 +223,26 @@ export function buildNorthwesternCampus({ THREE, origin = NORTHWESTERN_CAMPUS_CE
     const p = N(15.8, 0, 0); cone(M.metal, p[0], 22.6, p[2], 1.35, 4.6, 8, 0, rgb(0x5c5d58), 0.95); cone(M.metal, p[0], 27.2, p[2], 1.25, 9.8, 8, 0, rgb(0x5c5d58)); for (let i = 0; i < 4; i++) cone(M.metal, p[0] + 1.1 * Math.cos(i * Math.PI / 2), 26, p[2] + 1.1 * Math.sin(i * Math.PI / 2), 0.25, 3, 4, 0, rgb(0x4d4e4a));
   }
 
-  /* ---- Kellogg Global Hub, 2017: curving blue glass, white roof edges, the top story set back ---- */
+  /* ---- Kellogg Global Hub, 2017: stacked curves of blue glass under one sweeping roof edge, a pale top story set back ---- */
   {
-    const q = turned(pts(D.kellogg.base[0]), true), u = turned(pts(D.kellogg.up[0]), true), G = rgb(0xffffff), W = rgb(0xf2f3f1), edge = (r, y, d, t) => { const o = inset(r, -d); walls(M.metal, o, y, y + t, W); o.forEach((p, i) => { const j = (i + 1) % o.length; poly(M.metal, [[p[0], y, p[1]], [o[j][0], y, o[j][1]], [r[j][0], y, r[j][1]], [r[i][0], y, r[i][1]]], null, rgb(0xb9bdbc)); }); cap(M.roof, [o], y + t, rgb(0xe6e7e4)); };
-    walls(M.curtain, q, 0, 23.9, G, { top: 23.9, fl: 4.6 }); edge(q, 23.9, 1.3, 0.8); walls(M.curtain, u, 24.7, 30.6, G, { top: 30.6, fl: 5 }); edge(u, 30.6, 0.9, 0.9);
-    for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) cone(M.metal, 281.2 + i * 4.7, 31.4, -169.6 + j * 2.9, 0.95, 3.2, 8, 0, rgb(0x9aa0a2), 0.8);
+    const soft = (r, n = 2) => { for (; n--;) r = r.flatMap((p, i) => { const a = r[(i + r.length - 1) % r.length], b = r[(i + 1) % r.length], cut = (e) => { const l = Math.hypot(e[0] - p[0], e[1] - p[1]), k = Math.min(0.3, 1.6 / l); return [p[0] + (e[0] - p[0]) * k, p[1] + (e[1] - p[1]) * k]; }; return [cut(a), cut(b)]; }); return r; };   // rounds the mapped corners
+    const q = soft(turned(pts(D.kellogg.base[0]), true)), u = soft(turned(pts(D.kellogg.up[0]), true)), G = rgb(0xffffff), EDGE = rgb(0x8f979b), TOP = rgb(0xe9ebe9), BAND = rgb(0xd5d8d6);
+    // roof heights from the 2022 LiDAR, [x, z, y]; between them the roof bends smoothly
+    const blend = (list) => (x, z) => { let s = 0, t = 0; for (const [a, b, y] of list) { const w = 1 / (((x - a) ** 2 + (z - b) ** 2) ** 1.5 + 30); s += w * y; t += w; } return s / t; };
+    const low = blend([[246, -212, 26], [268, -208, 26.5], [246, -188, 25], [252, -164, 24.8], [246, -132, 25], [246, -108, 24.6], [260, -99, 24.8], [272, -112, 24.4], [284, -131, 27.5], [300, -131, 29.3], [306, -112, 24.8], [326, -108, 24.6], [318, -140, 25.2], [314, -158, 24.6], [310, -174, 24.8], [332, -182, 25.6], [330, -196, 26.6], [300, -195, 29], [280, -190, 27.5]]);
+    const high = blend([[258, -206, 31], [262, -190, 31.5], [266, -168, 32], [264, -148, 31], [262, -130, 29.6], [260, -112, 28.4], [274, -160, 33], [290, -180, 33], [286, -160, 32.4], [290, -145, 32.8], [306, -182, 31.6], [320, -186, 29.4], [306, -150, 31.6], [308, -130, 32], [311, -118, 29.4]]);
+    const quad = (o, yo, r, yr, col, m = M.metal) => o.forEach((p, i) => { const j = (i + 1) % o.length; poly(m, [[p[0], yo(...p), p[1]], [r[i][0], yr(...r[i]), r[i][1]], [r[j][0], yr(...r[j]), r[j][1]], [o[j][0], yo(...o[j]), o[j][1]]], null, col); });   // a strip from the ring o in (or up) to the ring r
+    const under = (o, r, yf, col) => o.forEach((p, i) => { const j = (i + 1) % o.length; poly(M.metal, [[p[0], yf(...p), p[1]], [o[j][0], yf(...o[j]), o[j][1]], [r[j][0], yf(...r[j]), r[j][1]], [r[i][0], yf(...r[i]), r[i][1]]], null, col); });
+    const sheet = (r, yf, col) => { const b = bin(M.roof), k = b.p.length / 3; cap(M.roof, [r], 0, col); for (let i = k * 3; i < b.p.length; i += 3) b.p[i + 1] = yf(b.p[i], b.p[i + 2]); };
+    const glass2 = (r, y0, yf, fl) => { let run = 0; r.forEach((p, i) => { const s = r[(i + 1) % r.length], L = Math.hypot(s[0] - p[0], s[1] - p[1]), a = run / BW, w = (run += L) / BW, k = 3.6 / fl / FH; if (L > 0.01) poly(M.hub, [[s[0], y0, s[1]], [p[0], y0, p[1]], [p[0], yf(...p), p[1]], [s[0], yf(...s), s[1]]], [[w, 0], [a, 0], [a, (yf(...p) - y0) * k], [w, (yf(...s) - y0) * k]], G); }); };   // the panes run on round the curves
+    const at0 = (y) => () => y, I = (d) => inset(q, d), a = I(1), r1 = I(1.9), t = I(1.1), rim = I(-0.7), lowU = (x, z) => low(x, z) - 0.75;
+    cap(M.paved, [q], -0.02, rgb(0xc9c4b6)); glass2(a, 0, at0(4.7), 4.7); under(q, a, at0(4.7), BAND); quad(q, at0(4.7), q, at0(5.9), BAND); quad(q, at0(5.9), r1, at0(5.9), BAND);          // the ground floor and the pale band over it
+    glass2(r1, 5.9, at0(10.3), 4.4); under(q, r1, at0(10.3), EDGE); glass2(q, 10.3, at0(21), 3.57); quad(q, at0(21), t, at0(21), BAND);                    // a floor set back, then three that lean out over it
+    glass2(t, 21, lowU, 3.6); under(rim, t, lowU, rgb(0xb4babb)); quad(rim, lowU, rim, low, EDGE); sheet(rim, low, TOP);                                   // the top floor and the sweeping edge
+    const o = inset(u, -0.5), hi = (x, z) => high(x, z) - 0.4; quad(u, () => 23.5, u, hi, rgb(0xe3eaea), M.roof); under(o, u, hi, EDGE); quad(o, hi, o, high, rgb(0xc3c9ca)); sheet(o, high, TOP);
+    for (let i = 0; i < u.length; i++) { const p = u[i], s = u[(i + 1) % u.length], L = Math.hypot(s[0] - p[0], s[1] - p[1]), n = [(s[1] - p[1]) / L * 0.05, -(s[0] - p[0]) / L * 0.05]; for (let k = 1.5; k < L - 0.4; k += 3) { const P = (e) => [p[0] + (s[0] - p[0]) * e / L + n[0], p[1] + (s[1] - p[1]) * e / L + n[1]], A = P(k), B = P(k + 0.14); poly(M.metal, [[B[0], 24, B[1]], [A[0], 24, A[1]], [A[0], hi(...A), A[1]], [B[0], hi(...B), B[1]]], null, rgb(0xa9b4b7)); } }   // the pale story's joints (spacing assumed)
+    for (let i = 0; i < 3; i++) for (let j = 0; j < 4; j++) cone(M.metal, 281.2 + i * 4.7, 32.2, -168.4 + j * 2.9, 0.95, 3.4, 8, 0, rgb(0x9aa0a2), 0.8);
+    for (const k of [0, 1.1]) cone(M.metal, 302.6 + k, 31, -149, 0.3, 6, 6, 0, rgb(0xc4c9ca), 0.3);
   }
 
   /* ---- Dearborn Observatory, 1889: rough limestone and its silver dome ---- */
@@ -218,7 +272,8 @@ export function buildNorthwesternCampus({ THREE, origin = NORTHWESTERN_CAMPUS_CE
   /* ---- ground: pieces that never overlap ---- */
   if (ground) {
     const lay = (k, m, col, s) => { for (const r of D.ground[k]) cap(m, r.map(pts), 0, col, s); };
-    lay("lawn", M.lawn, WHITE, 22); lay("walk", M.paved, rgb(0xc9c4b6), 5); lay("asphalt", M.paved, rgb(0x85858a), 7); lay("sand", M.paved, rgb(0xdcc9a0), 9); lay("court", M.paved, rgb(0x5f8a5e), 9);
+    lay("lawn", M.lawn, WHITE, 22); cap(M.lawn, [pts(HALL_OSM)], -0.02, WHITE, 22);   // the lawn has a hole where OpenStreetMap puts University Hall
+    lay("walk", M.paved, rgb(0xc9c4b6), 5); lay("asphalt", M.paved, rgb(0x85858a), 7); lay("sand", M.paved, rgb(0xdcc9a0), 9); lay("court", M.paved, rgb(0x5f8a5e), 9);
     if (gaps) { lay("street", M.paved, rgb(0x77777b), 7); lay("ryan", M.lawn, WHITE, 22); }
     const line = (c, x, y, w, h) => { c.fillStyle = "#f4f4f0"; c.fillRect(x, y, w, h); }, F = {
       tennis: field(128, 256, (c, w, h) => { c.fillStyle = "#6c64a4"; c.fillRect(0, 0, w, h); for (const x of [14, 28, 98, 112]) line(c, x, 24, 2, 208); for (const y of [24, 74, 180, 230]) line(c, 14, y, 100, 2); line(c, 63, 74, 2, 108); c.fillStyle = "#333"; c.fillRect(8, 127, 112, 2); }),
