@@ -25,6 +25,8 @@
  *   - Tracks 10.9 m apart (5.45 m each side of the line: they spread from 4.3 m for the island), standard gauge, ties every 0.65 m, the rail line 0.15 m above the
  *     ground on its ballast (the film's is at its ground). Platforms 1.1 m above the rail (high platforms, for level
  *     boarding), one island 7.5 m wide, 176.5 m long; its canopy 4.45 m up.
+ *   - One freight track passing on the right, about 10 m from the line, on the film's layout: single, without wires, level with
+ *     our tracks (added 2027-01-01; the mezzanine's columns already cleared it).
  *   - The mezzanine's girders 1.2 m deep, about 7.2 m clear over the rail; stairs of 40 steps over 15 m; the house 12.5 m
  *     long, 17.6 m wide, its roof 5.4 m up.
  *   - Signs: the station's name along the platforms, hung for arriving trains and along the canopy's front; exit signs
@@ -33,8 +35,8 @@
  *     its cab where the film's stops.
  *
  * Sources: chicago-halsted-station.md (the Ede-Wageningen roof references). Counts (userData.counts; checked
- * by scripts/standalone-export-glb.mjs): 20,548 triangles, 35 materials, 672 instances; with the
- * train 46,640 triangles and 56 materials. No surface parking lots in the model.
+ * by scripts/standalone-export-glb.mjs): 24,966 triangles, 35 materials, 967 instances; with the
+ * train 51,058 triangles and 56 materials. No surface parking lots in the model.
  */
 import { buildCrossTowner } from "../crosstowner-train/crosstowner-train.js";
 
@@ -121,13 +123,17 @@ const SITE = (() => {
   const band = [], W = PLAT_OUT + 0.2;
   for (let d = F; ; d = Math.min(d + 10, T)) { band.push(pt(d, -W)); if (d >= T) break; }
   for (let d = T; ; d = Math.max(d - 10, F)) { band.push(pt(d, W)); if (d <= F) break; }
+  // the freight track's ballast, past the platform's ends
+  const D1 = D_START + CUM[CUM.length - 1], beside = [];
+  for (let d = D_START; ; d = Math.min(d + 10, D1)) { beside.push(pt(d, freight(d) - 2.1)); if (d >= D1) break; }
+  for (let d = D1; ; d = Math.max(d - 10, D_START)) { beside.push(pt(d, freight(d) + 2.1)); if (d <= D_START) break; }
   const L = P.RW + 0.45, end = (l) => Math.max(P.R1(l) + 0.45, reach(l) + 0.6);
   const roof = [pt(P.R0(-L) - 0.45, -L), pt(end(-L), -L), pt(end(L), L), pt(P.R0(L) - 0.45, L)];
-  return [band, roof];
+  return [band, roof, beside];
 })();
 const offset = (origin) => { const k = 111320 * Math.cos(origin[1] * Math.PI / 180); return [(C0[0] - origin[0]) * k, (origin[1] - C0[1]) * KZ]; };
 const ring = (poly, origin) => { const [ox, oz] = offset(origin); const r = poly.flatMap(([x, z]) => [x + ox, z + oz]); return [...r, r[0], r[1]]; };
-// The footprint (the platforms and tracks; the mezzanine, house and roof) as closed rings of local metres [x, z, ...]
+// The footprint (the platforms and tracks; the mezzanine, house and roof; the freight track) as closed rings of local metres [x, z, ...]
 // round origin: clear the city layer's boxes and trees inside
 export function chicagoHalstedStationSite(origin = CHICAGO_HALSTED_STATION_CENTRE) { return SITE.map((p) => ring(p, origin)); }
 export const CHICAGO_HALSTED_STATION_BBOX = (() => {             // [W, S, E, N], the model's extent
@@ -225,7 +231,7 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
   });
   const G = -RAIL;                                                // the ground, above the rail
 
-  /* the tracks, along the platforms: ballast, ties, rails */
+  /* the tracks: ballast, ties, rails. First the two along the platform */
   if (tracks) {
     const bed = std(0xb0aaa0, 1), tieMat = face, railMat = std(0xb9c0c4, 0.5, { metalness: 0.2 });
     for (const sg of [-1, 1]) {
@@ -241,6 +247,26 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
       }
     }
     ties.name = "ties"; scene.add(ties);
+
+    /*
+     * The one freight track passing the station on its right (north-east), which the trains don't use: single, on its own
+     * ballast, no wires (as the film draws it). It runs the line's whole length here, a little past both ends of the platform.
+     */
+    const FD0 = D_START, FD1 = D_START + CUM[CUM.length - 1];
+    const beside = (side0, up0, side1, up1, mat, step = 4) => {   // a strip between two edges, each so far from the freight track's middle
+      const m = Math.ceil((FD1 - FD0) / step);
+      return ribbon((i) => { const d = FD0 + (i / m) * (FD1 - FD0), c = freight(d); return [atV(d, c + side0, up0).p, atV(d, c + side1, up1).p]; }, m, mat);
+    };
+    beside(-1.8, -0.12, 1.8, -0.12, bed);
+    for (const sg of [-1, 1]) beside(sg * 1.8, -0.12, sg * 2.1, G, bed);
+    for (const d of [FD0, FD1]) ribbon((i) => { const c = freight(d) + (i ? 1.8 : -1.8); return [atV(d, c, G).p, atV(d, c, -0.12).p]; }, 1, bed);   // its ends
+    for (const s of [-0.7175, 0.7175]) {
+      beside(s - 0.035, 0.155, s + 0.035, 0.155, railMat);
+      for (const e of [-0.035, 0.035]) beside(s + e, 0.03, s + e, 0.155, railMat);
+    }
+    const nF = Math.floor((FD1 - FD0) / 0.65), freightTies = new THREE.InstancedMesh(new THREE.BoxGeometry(2.5, 0.14, 0.24), tieMat, nF);
+    for (let i = 0; i < nF; i++) { const d = FD0 + 0.3 + i * 0.65; place(freightTies, i, d, freight(d), -0.04); }
+    freightTies.name = "freight ties"; scene.add(freightTies);
   }
 
   /* the island platform, its canopy, signs and stair (the film's islandStation) */
