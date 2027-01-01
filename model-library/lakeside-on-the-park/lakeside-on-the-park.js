@@ -176,7 +176,7 @@ export function buildLakesideOnThePark({ THREE, origin = LAKESIDE_ON_THE_PARK_CE
    * A parapet's cap and inner face round a roof. ring goes southwest, southeast, northeast, northwest; base[i] is the roof beside edge i,
    * or null where a taller block stands. Corners are mitered, so no two caps overlap.
    */
-  const parapet = (ring, base, top, color = LIME, thick = 0.35, inner = "plain", innerColor = TAN) => {
+  const parapet = (ring, base, top, color = LIME, thick = 0.35, inner = "plain", innerColor = STONE) => {
     const n = ring.length, dir = ring.map((p, i) => { const q = ring[(i + 1) % n], l = Math.hypot(q[0] - p[0], q[1] - p[1]); return [(q[0] - p[0]) / l, (q[1] - p[1]) / l]; });
     const inset = ring.map((p, i) => {
       const e = dir[(i + n - 1) % n], f = dir[i], te = base[(i + n - 1) % n] === null ? 0 : thick, tf = base[i] === null ? 0 : thick;
