@@ -1,6 +1,7 @@
 /*
  * CTA 'L' trains for the films and the model library: the 5000-series here (the user's Green Line train from the Kennedy Cap
- * bike ride video, rebuilt so every line can use it), and the 7000-series in cta-7000.js.
+ * bike ride video, rebuilt so every line can use it), the 7000-series in cta-7000.js,
+ * and the 3200-series (the Brown Line's) in cta-3200.js.
  *
  *   const t = buildCta5000Train({ THREE, line: "Purple", cars: 6, number: 5405, dest: "Loop", run: "515", detail: "near" });
  *   scene.add(t);                          // or placeCtaTrain(t, at, s) every frame, on a curved track
@@ -16,9 +17,10 @@
 import { buildTrain, steel, fluting, glass, rr, geometryBag, partsMaterial } from "./parts/car-kit.js";
 import { CTA_LINES, lineOf } from "./parts/lines.js";
 import { buildCta7000Train, chains } from "./cta-7000.js";
+import { buildCta3200Train } from "./cta-3200.js";
 export { CTA_CAR, placeCtaTrain } from "./parts/car-kit.js";
 export { geometryBag, canvasTexture, partsMaterial, rr, steel, fluting, glass, seeded } from "./parts/car-kit.js";   // (metra-up-train builds with these)
-export { CTA_LINES, buildCta7000Train };
+export { CTA_LINES, buildCta7000Train, buildCta3200Train };
 
 // One side, d metres back from the cab. glow draws only what gives off light
 const paintSide = (x, glow, rand) => {
@@ -86,14 +88,14 @@ export function buildCta5000Train({ THREE, line = "Green", cars, number = 5101, 
 }
 
 /*
- * The sheet the check draws, and a way to see the set: a pair for each of four trains, side by side on short plain track.
- * Purple Line Express, Red Line and Green Line 5000-series, and a Blue Line 7000-series. Not for a film.
+ * The sheet the check draws, and a way to see the set: a pair for each of five trains, side by side on short plain track.
+ * Purple Line Express, Red Line and Green Line 5000-series, a Blue Line 7000-series and a Brown Line 3200-series. Not for a film.
  */
 export function buildCtaTrains({ THREE, detail = "near", spacing = 6 } = {}) {
   const g = new THREE.Group(), B = geometryBag(THREE); g.name = "cta-trains";
-  const trains = [buildCta5000Train({ THREE, line: "Purple", cars: 2, number: 5405, detail }), buildCta5000Train({ THREE, line: "Red", cars: 2, number: 5587, detail }), buildCta5000Train({ THREE, line: "Green", cars: 2, number: 5095, dest: "Ashland/63", detail }), buildCta7000Train({ THREE, line: "Blue", cars: 2, number: 7095, detail })];
+  const trains = [buildCta5000Train({ THREE, line: "Purple", cars: 2, number: 5405, detail }), buildCta5000Train({ THREE, line: "Red", cars: 2, number: 5587, detail }), buildCta5000Train({ THREE, line: "Green", cars: 2, number: 5095, dest: "Ashland/63", detail }), buildCta7000Train({ THREE, line: "Blue", cars: 2, number: 7095, detail }), buildCta3200Train({ THREE, line: "Brown", cars: 2, number: 3433, dest: "Kimball", detail })];
   trains.forEach((t, i) => {
-    const z = (i - 1.5) * spacing; t.position.z = z; g.add(t);
+    const z = (i - (trains.length - 1) / 2) * spacing; t.position.z = z; g.add(t);
     B.box(-16.5, 16.5, -0.6, -0.27, z - 1.9, z + 1.9, 0x8d8a84);
     for (let x = -16.2; x <= 16.3; x += 0.6) B.box(x - 0.11, x + 0.11, -0.32, -0.16, z - 1.25, z + 1.25, 0x5b4c3f);
     for (const s of [-1, 1]) B.box(-16.5, 16.5, -0.16, 0, z + s * 0.7525 - 0.035, z + s * 0.7525 + 0.035, 0x77706a);

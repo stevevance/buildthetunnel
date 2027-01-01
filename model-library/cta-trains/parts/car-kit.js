@@ -1,6 +1,6 @@
 /*
- * What CTA's 5000- and 7000-series cars share: the body's section and length, the curved skins, everything below the
- * floor, the signs, numbers and lamps, and putting cars together as a train. The two series differ in their paint (a side
+ * What CTA's 3200-, 5000- and 7000-series cars share: the body's section and length, the curved skins, everything below the
+ * floor, the signs, numbers and lamps, and putting cars together as a train. The series differ in their paint (a side
  * and a cab-end picture each) and a few numbers, which they pass in as a "style". Sources and assumptions: ../cta-trains.md.
  *
  * A car is drawn with its cab at local +x. d is metres back from the cab end along the side; y is up from the rail.
@@ -19,9 +19,11 @@ const nose = (c) => l - 0.06 * c * c - (NOSE - 0.06) * c ** 6;       // the cab 
 export const seeded = (seed) => () => (seed = (seed * 16807 + 11) % 2147483647) / 2147483647;
 
 /* ======== geometry, collected and merged ======== */
-function bag(THREE) {
+// warp(x, y, z), when given, returns a new z for every point (a body that narrows toward its ends)
+function bag(THREE, warp) {
   const P = [], N = [], U = [], C = [], I = [], col = new THREE.Color();
   const add = (g, color = 0xffffff) => {
+    if (warp) { const q = g.attributes.position; for (let i = 0; i < q.count; i++) q.setZ(i, warp(q.getX(i), q.getY(i), q.getZ(i))); g.computeVertexNormals(); }
     const o = P.length / 3, p = g.attributes.position, n = g.attributes.normal, u = g.attributes.uv; col.set(color);
     for (let i = 0; i < p.count; i++) { P.push(p.getX(i), p.getY(i), p.getZ(i)); N.push(n.getX(i), n.getY(i), n.getZ(i)); U.push(u ? u.getX(i) : 0, u ? u.getY(i) : 0); C.push(col.r, col.g, col.b); }
     if (g.index) for (let i = 0; i < g.index.count; i++) I.push(o + g.index.getX(i)); else for (let i = 0; i < p.count; i++) I.push(o + i);
@@ -127,14 +129,17 @@ const quad = (B, pts, [u0, v0, u1, v1]) => B.sheet([[[...pts[0], u0, v0], [...pt
 const faceQuad = (B, z0, z1, y0, y1, uv, e = 0.016) => quad(B, [onFace(z0, y0, e), onFace(z1, y0, e), onFace(z1, y1, e), onFace(z0, y1, e)], uv);
 const sideQuad = (B, s, d, wide, y0, y1, uv, e = 0.014) => { const [a, b] = s > 0 ? [d + wide, d] : [d, d + wide]; quad(B, [onSide(a, y0, s, e), onSide(b, y0, s, e), onSide(b, y1, s, e), onSide(a, y1, s, e)], uv); };
 
+// A style's taper { length, by } narrows the body by that fraction of its width over the last metres at both ends (the 3200-series)
+const warpOf = ({ taper }) => taper && ((x, y, z) => (y < 0.86 ? z : z * (1 - taper.by * Math.min(1, Math.max(0, (Math.abs(x) - l + taper.length) / taper.length)))));
 function bodyGeometry(THREE, style, far, px) {
   const S = far ? SIDE_FAR : SIDE, A = far ? ARCH_FAR : ARCH, uv = sideUV(px), G = {};
   const xr = l - NOSE, mask = style.mask ? l - style.mask : xr;             // the 7000's blue cab shell runs back over the roof
-  const make = (key, fn, colors) => { const B = bag(THREE); fn(B); G[key] = B.done(colors); };
-  make("side", (B) => { for (const s of [1, -1]) [[NOSE, SPLIT], [SPLIT, CTA_CAR.body]].forEach(([a, b], row) => B.sheet(S.map(([y]) => [a, b].map((d) => [...onSide(d, y, s, 0), ...uv(d, y, row)])))); });
+  const tl = style.taper?.length, sideRows = tl ? [[NOSE, tl, SPLIT], [SPLIT, CTA_CAR.body - tl, CTA_CAR.body]] : [[NOSE, SPLIT], [SPLIT, CTA_CAR.body]];
+  const make = (key, fn, colors) => { const B = bag(THREE, warpOf(style)); fn(B); G[key] = B.done(colors); };
+  make("side", (B) => { for (const s of [1, -1]) sideRows.forEach((ds, row) => B.sheet(S.map(([y]) => ds.map((d) => [...onSide(d, y, s, 0), ...uv(d, y, row)])))); });
   const arch = [...A, ...A.slice(0, -1).reverse().map(([y, z]) => [y, -z])];
   const crown = (B, x0, x1, color) => { B.sheet(A.map(([y, z]) => [z, -z].map((q) => [x1, y, q, 0.98, 0.5])), color); if (x0 < x1) B.sheet(arch.map(([y, z]) => [x0, x1].map((x) => [x, y, z])), color); };
-  make("roof", (B) => { B.sheet(arch.map(([y, z], i) => [-l, mask].map((x) => [x, y, z, (x + l) / CTA_CAR.body, i / (arch.length - 1)]))); if (!style.mask) crown(B, xr, xr); });
+  make("roof", (B) => { B.sheet(arch.map(([y, z], i) => (tl ? [-l, tl - l, l - tl, mask] : [-l, mask]).map((x) => [x, y, z, (x + l) / CTA_CAR.body, i / (arch.length - 1)]))); if (!style.mask) crown(B, xr, xr); });
   const rows = [...S, ...A.slice(1)].map((p) => p[0]), n = far ? 6 : 24, across = Array.from({ length: n + 1 }, (_, i) => Math.sin((i / n * 2 - 1) * Math.PI / 2));
   make("face", (B) => B.sheet(rows.map((y) => across.map((c) => { const z = c * half(y); return [nose(c), y, z, (1 - z / W) / 2, (y - Y0) / (TOP - Y0)]; }))));
   make("blind", (B) => B.sheet(rows.map((y) => [-1, 1].map((c) => { const z = c * half(y); return [-l, y, z, (1 + z / W) / 2, (y - Y0) / (TOP - Y0)]; }))));
@@ -161,6 +166,7 @@ function bodyGeometry(THREE, style, far, px) {
     }
     for (const e of [-1, 1]) { const x = e * (l - 0.95); B.box(x - 0.38, x + 0.38, 3.6, 3.7, -0.5, 0.5, 0xc9c5ba); if (!far) B.box(x + e * 0.38 - 0.012, x + e * 0.38 + 0.012, 3.665, 3.692, -0.44, 0.44, DARK); }
     if (style.mask) crown(B, mask, xr, style.maskColor);
+    style.extras?.(B, { l, half, far, end, add: (g, c) => B.add(g, c) });                                         // parts only this series has
     if (end) { for (const s of [-1, 1]) B.box(l - 0.12, l - 0.021, 0.22, 0.9, s * 0.6 - 0.06, s * 0.6 + 0.06, DARK); B.box(l - 0.02, l + 0.04, 0.2, 0.42, -0.95, 0.95, style.plow); B.box(l + 0.05, l + 0.17, 0.5, 0.72, -0.2, 0.2, style.cover); }
   };
   make("parts", (B) => under(B, false), true); make("partsEnd", (B) => under(B, true), true);
@@ -190,9 +196,9 @@ export function buildTrain(THREE, style, { line, color, ink = "#ffffff", cars, n
   const signs = new THREE.MeshStandardMaterial({ name: "cta-signs-" + line, color: 0x3a3a3a, map, emissiveMap: map, emissive: 0xffffff, emissiveIntensity: 0.85, roughness: 0.4, side: THREE.DoubleSide });
   const decals = new THREE.MeshStandardMaterial({ name: "cta-lettering-" + line, map, transparent: true, depthWrite: false, roughness: 0.5, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -2 });
 
-  const signGeo = (end) => { const B = bag(THREE); for (const s of [1, -1]) sideQuad(B, s, ...style.sideSign, at(...R.side)); if (end) { faceQuad(B, ...style.frontSign, at(...R.front)); faceQuad(B, ...style.runSign, at(...R.run)); } return B.done(); };
+  const warp = warpOf(style), signGeo = (end) => { const B = bag(THREE, warp); for (const s of [1, -1]) sideQuad(B, s, ...style.sideSign, at(...R.side)); if (end) { faceQuad(B, ...style.frontSign, at(...R.front)); faceQuad(B, ...style.runSign, at(...R.run)); } return B.done(); };
   const lampGeo = (tail) => {
-    const B = bag(THREE), n = far ? 8 : 16, disc = (z, y, r, c) => B.fan([onFace(z, y, 0.022), ...Array.from({ length: n + 1 }, (_, i) => onFace(z + r * Math.cos(i / n * 2 * Math.PI), y + r * Math.sin(i / n * 2 * Math.PI), 0.018))], c);
+    const B = bag(THREE, warp), n = far ? 8 : 16, disc = (z, y, r, c) => B.fan([onFace(z, y, 0.022), ...Array.from({ length: n + 1 }, (_, i) => onFace(z + r * Math.cos(i / n * 2 * Math.PI), y + r * Math.sin(i / n * 2 * Math.PI), 0.018))], c);
     for (const s of [-1, 1]) style.lamps(B, disc, s, tail, marker, (pts, c) => B.sheet(pts.map((r) => r.map(([z, y]) => onFace(z, y, 0.018))), c), far);
     return B.done(true);
   };
@@ -204,8 +210,8 @@ export function buildTrain(THREE, style, { line, color, ink = "#ffffff", cars, n
     const add = (geo, mat, name, shadow = true) => { const m = new THREE.Mesh(geo, mat); m.name = "cta-car-" + name; m.castShadow = shadow; m.receiveShadow = true; if (!shadow) m.userData.noShadow = true; body.add(m); };
     add(GEO.side, MAT.side, "side"); add(GEO.roof, MAT.roof, "roof"); add(GEO.face, MAT.face, "cab"); add(GEO.blind, MAT.blind, "blind-end"); add(end ? GEO.partsEnd : GEO.parts, MAT.parts, "parts");
     add(end ? G.signsEnd : G.signs, signs, "signs", false); if (end) add(i === 0 ? G.head : G.tail, MAT.lamps, "lamps", false);
-    const B = bag(THREE), no = at(...plate(i)); faceQuad(B, -0.23, 0.23, style.numberY - 0.085, style.numberY + 0.085, no);
-    for (const s of [1, -1]) { sideQuad(B, s, ...style.sideNumber, no); sideQuad(B, s, ...style.roundel, at(...R.roundel)); }
+    const B = bag(THREE, warp), no = at(...plate(i)); faceQuad(B, -0.23, 0.23, style.numberY - 0.085, style.numberY + 0.085, no);
+    for (const s of [1, -1]) { for (const q of [style.sideNumber, style.sideNumber2]) if (q) sideQuad(B, s, ...q, no); sideQuad(B, s, ...style.roundel, at(...R.roundel)); }
     add(B.done(), decals, "lettering", false);
     body.rotation.y = i % 2 ? Math.PI : 0;                             // married pairs, blind ends together, cabs outward
     const offset = ((cars - 1) / 2 - i) * CTA_CAR.pitch;
