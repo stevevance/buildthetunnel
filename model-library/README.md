@@ -5,7 +5,8 @@ The source of truth for every 3D model of a place: one folder per model, named b
 Not deployed: `.github/workflows/pages.yml` doesn't publish this folder. The public gallery is `models/`.
 
 How a model is scoped, built and reported is still the cab-ride film's
-`brag-output/2026-11-24-cab-ride-hyde-rogers/MODELING.md` (called FILM below).
+`brag-output/2026-11-24-cab-ride-hyde-rogers/MODELING.md` (called FILM below). Two of its rules are easy to miss: a model of a place
+that isn't finished can use the renderings but must not be an exact rendition of them, and every source is named exactly, with a link.
 
 ## A model's folder
 
