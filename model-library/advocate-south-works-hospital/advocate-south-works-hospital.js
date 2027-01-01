@@ -47,7 +47,8 @@
  *   - Footprint, from the level 1 floor plan: west wing u 0-35.7, w 9.7-50.4; lobby and diagnostic block u 35.7-105.8,
  *     w 0-64; receiving wing u 25.5-42, w 50-85.9. The site plan agrees within 0.5 m. The bed tower from the level 3 plan: u 0-87,
  *     w 9-33.4 (the lighter roof east of it is the podium's).
- *   - Five storeys, 97 ft (29.6 m) at the most (Chicago YIMBY, Urbanize): the penthouse top.
+ *   - Five storeys, 97 ft (29.6 m) at the most (Chicago YIMBY, Urbanize): the penthouse top. The full-building permit
+ *     (101082647, issued 7 December 2026) also says five storeys plus an elevator penthouse; it gives no height or floor area.
  *   - Materials and pattern from the renderings and the massing views: grey panel podium with tall glazed bays and
  *     dark fins, a dark recessed band under the light metal bar, the framed north ribbon with vertical fins, a long
  *     thin entry canopy, the emergency canopy on the north-east corner, the ambulance canopy (u to 117.4, w 50-63.5, as on the
@@ -399,8 +400,8 @@ export function buildAdvocateSouthWorksHospital({ THREE, origin = ADVOCATE_SOUTH
   box(B.metal, BAR.u0, BAR.u1, BAR.y0, BAR.roof, BAR.w0, BAR.w1, B.roof);
   parapet(B.metal, { u0: BAR.u0, u1: BAR.u1, w0: BAR.w0, w1: BAR.w1 }, BAR.roof, BAR.par);
   // north: one framed ribbon of glass, floor bands, irregular vertical fins; the frame rim proud of it
-  glass(B.glass, "N", BAR.w0, 1.0, 85.4, 13.4, 24.4);
-  for (const y of [FLOOR3[1], FLOOR3[2]]) box(B.metal, 1.0, 85.4, y - 0.35, y + 0.35, BAR.w0 - 0.25, BAR.w0 + 0.05);
+  glass(B.glass, "N", BAR.w0, 0.9, 85.5, 13.3, 24.5); // its edges sunk 10 cm into the frame, so no two faces share a plane
+  for (const y of [FLOOR3[1], FLOOR3[2]]) box(B.metal, 0.8, 85.6, y - 0.35, y + 0.35, BAR.w0 - 0.25, BAR.w0 + 0.05);
   box(B.metal, -0.45, 1.0, BAR.y0 + 0.2, BAR.roof - 0.2, BAR.w0 - 0.7, BAR.w0 + 0.05);
   box(B.metal, 85.4, 86.85, BAR.y0 + 0.2, BAR.roof - 0.2, BAR.w0 - 0.7, BAR.w0 + 0.05);
   box(B.metal, -0.45, 86.85, 24.4, BAR.roof - 0.2, BAR.w0 - 0.7, BAR.w0 + 0.05);
@@ -410,7 +411,7 @@ export function buildAdvocateSouthWorksHospital({ THREE, origin = ADVOCATE_SOUTH
   // south: patient-room ribbons with mullions every 2 m
   for (const y of FLOOR3) {
     glass(B.glass, "S", BAR.w1, 2.0, 85.0, y + 0.9, y + 3.3);
-    for (let u = 4; u < 85; u += 4.1) mull.push([u, y + 2.1, BAR.w1 + 0.11, 0.12, 2.4, 0.22]);
+    for (let u = 4; u < 85; u += 4.1) mull.push([u, y + 2.1, BAR.w1 + 0.11, 0.12, 2.5, 0.22]);
   }
   // ends: punched windows
   for (const y of FLOOR3) for (const w of [13.5, 18.5, 24, 29]) {
@@ -444,19 +445,25 @@ export function buildAdvocateSouthWorksHospital({ THREE, origin = ADVOCATE_SOUTH
   let plants = { trees: [], woods: [], shrubs: [] };
   const posts = [], stalls = {};
   if (landscape) {
+    // false for a corner where a traced line doubles straight back on itself: a sliver with no width, whose two walls would flicker
+    const turns = (p, i, r) => {
+      const a = r[(i + r.length - 1) % r.length], b = r[(i + 1) % r.length], ax = a.x - p.x, ay = a.y - p.y, bx = b.x - p.x, by = b.y - p.y;
+      return Math.abs(ax * by - ay * bx) > 1e-6 || ax * bx + ay * by <= 0;
+    };
     // one piece of ground: outline and holes in centimetres, its top at y1 and a wall down to the ground
-    const slab = (s, rings, y1) => {
-      const [out, ...holes] = rings.map((r) => Array.from({ length: r.length / 2 }, (_, i) => new THREE.Vector2(r[2 * i] / 100, r[2 * i + 1] / 100)));
+    const slab = (s, rings, y1, inset = 0) => {
+      const [out, ...holes] = rings.map((r) => Array.from({ length: r.length / 2 }, (_, i) => new THREE.Vector2(r[2 * i] / 100, r[2 * i + 1] / 100)).filter(turns));
       const all = [out, ...holes].flat();
       for (const [a, b, c] of THREE.ShapeUtils.triangulateShape(out, holes)) tri(s, [all[a].x, y1, all[a].y], [all[b].x, y1, all[b].y], [all[c].x, y1, all[c].y], true);
       for (const r of [out, ...holes]) {
         const turn = (THREE.ShapeUtils.isClockWise(r) ? 1 : -1) * (r === out ? 1 : -1);
-        r.forEach((p, i) => { const q = r[(i + 1) % r.length], l = p.distanceTo(q) || 1; quad(s, [p.x, 0, p.y], [q.x, 0, q.y], [q.x, y1, q.y], [p.x, y1, p.y], [(-(q.y - p.y) / l) * turn, 0, ((q.x - p.x) / l) * turn]); });
+        r.forEach((p, i) => { const q = r[(i + 1) % r.length], l = p.distanceTo(q) || 1; const nx = (-(q.y - p.y) / l) * turn, nz = ((q.x - p.x) / l) * turn, ix = nx * inset, iz = nz * inset; quad(s, [p.x - ix, 0, p.y - iz], [q.x - ix, 0, q.y - iz], [q.x - ix, y1, q.y - iz], [p.x - ix, y1, p.y - iz], [nx, 0, nz]); });
       }
     };
     for (const k of ["asphalt", "court", "curb", "walk", "bed", "lawn", "terrace", "water"]) {
-      for (const r of SITE[k]) slab(B[k], r, Y[k]);
-      if (parking) for (const r of SITE[`${k}Lot`] ?? []) slab(B[k], r, Y[k]);
+      const inset = k === "lawn" ? 0.02 : 0; // a lawn's walls stand 2 cm in, off the curb walls some of them share a line with
+      for (const r of SITE[k]) slab(B[k], r, Y[k], inset);
+      if (parking) for (const r of SITE[`${k}Lot`] ?? []) slab(B[k], r, Y[k], inset);
     }
     for (const r of SITE.bikes) slab(B.walk, r, Y.bikes);
     if (!parking) for (const r of SITE.lotLawn) slab(B.lawn, r, Y.lawn);
