@@ -11,10 +11,11 @@ Canal St from Van Buren St to Roosevelt Rd, Harrison St from Clinton St to its b
 | Serverfarm CH1, 840 S Canal St | 3.4 | 184.2 |
 | Canal Station | 3.4 | 184.2 |
 | U.S. Customs House | 3.05 | 183.85 |
+| Southgate Market (`taylor: false`: this model draws Taylor St) | 1.8 | 182.6 |
 | USPS Chicago P&DC, 433 W Harrison St | 2.76 | 183.56 |
 | Old Main Post Office | 2.7 | 183.5 |
 
-They are `LIFTS` in the module. `scripts/canal-street-scene.js` draws all five on the streets.
+They are `LIFTS` in the module. `scripts/canal-street-scene.js` draws all six on the streets, with the Harrison St bridge.
 
 ## Measured and assumed
 

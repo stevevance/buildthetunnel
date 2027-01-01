@@ -17,7 +17,7 @@ export const CANAL_STREET_VIADUCTS_GROUND_NAVD88 = 180.8;
 const C0 = CANAL_STREET_VIADUCTS_CENTRE, KY = 111070, kx = (lat) => 111320 * Math.cos(lat * Math.PI / 180), KX = kx(C0[1]);
 export const CANAL_STREET_VIADUCTS_BBOX = [C0[0] - 132 / KX, C0[1] - 456 / KY, C0[0] + 236 / KX, C0[1] + 602 / KY].map((v) => +v.toFixed(6));
 /** How far to lift each building's model, whose y = 0 is its street, so it stands on these decks (metres). */
-export const LIFTS = { "serverfarm-ch1": 3.4, "canal-station": 3.4, "us-customs-house": 3.05, "usps-chicago-pdc": 2.76, "old-post-office": 2.7 };
+export const LIFTS = { "serverfarm-ch1": 3.4, "canal-station": 3.4, "us-customs-house": 3.05, "usps-chicago-pdc": 2.76, "old-post-office": 2.7, "southgate-market": 1.8 };
 export function canalStreetViaductsBuildingFootprints() { return []; }
 export const canalStreetViaductsSite = canalStreetViaductsBuildingFootprints;                                                       // streets: they replace no building
 
@@ -29,7 +29,7 @@ const NORTHBOUND = elev([[-598, 182.95], [-574, 183.0], [-539, 182.4], [-515, 18
 const SOUTHBOUND = elev([[-598, 182.7], [-574, 182.7], [-528, 182.8], [-482, 183.2], [-412, 183.4], [-346, 183.1], [-312, 183.3]]);
 const HARRISON = elev([[-127, 180.82], [-113, 181.3], [-99, 181.7], [-67, 182.5], [-36, 183.3], [-18, 183.7], [19, 183.9], [92, 184.2], [153, 183.9], [201, 183.7], [232, 184.0]]);
 const POLK = elev([[-122, 180.84], [-108, 181.2], [-83, 182.0], [-58, 182.8], [-34, 183.5], [-5, 184.1]]);
-const TAYLOR = elev([[-116, 180.84], [-101, 181.2], [-76, 182.1], [-52, 182.8], [-28, 183.4], [0, 184.0], [16, 184.2], [39, 184.6], [62, 185.3], [96, 186.0]]);
+const TAYLOR = elev([[-116, 180.84], [-101, 181.2], [-76, 182.1], [-52, 182.8], [-28, 183.4], [0, 184.0], [16, 184.2], [39, 184.6], [62, 185.3], [98, 186.28], [107, 186.32]]);
 const VANBUREN = elev([[-128, 180.86], [-111, 181.3], [-88, 181.7], [-66, 182.2], [-43, 182.7], [-26, 183.0], [24, 183.25], [62, 183.4], [99, 183.7], [127, 184.2]]);
 // Canal St's cross-section by z: outer edge and curb on the west, curb and outer edge on the east
 const WO = table([[-312, -27.2], [-245, -27], [-160, -23.8], [-70, -21.7], [0, -20], [100, -16.8], [180, -13.8], [300, -8.8], [400, -5.8], [455, -5.6]]), WC = table([[-312, -19.5], [-245, -18.2], [-160, -16.8], [-70, -13.8], [0, -10.8], [100, -8], [180, -7.5], [300, -3.8], [400, -1.2], [455, -1]]);
@@ -78,7 +78,7 @@ export function buildCanalStreetViaducts({ THREE, origin = C0, plinths = true })
   for (const [a, b, rail] of [[-186, -126, true], [-126, -60, false], [-33, 25.6, true], [120.4, 193, true], [220, 455, true]]) { S.walk(a, b, WC, WO, -1); S.wall(a, b, WO, -1, { rail: rail && b < 330 }); }
   for (const [a, b] of [[-186, -126], [-33, 25.6], [126, 193], [220, 320]]) S.lamps(a + 8, b, 30, (z) => WC(z) - 0.8, -1);
   for (const [a, b, rail] of [[126, 191, true], [213, 260, true], [260, 455, false]]) { S.walk(a, b, EC, EO, 1); S.wall(a, b, EO, 1, { rail, bays: rail }); }
-  for (const [a, b] of [[140, 185], [230, 440]]) S.lamps(a, b, 30, (z) => EC(z) + 0.8, 1);                     // none in the mouth of Taylor St
+  S.lamps(140, 185, 30, (z) => EC(z) + 0.8, 1);                                            // southgate-market has its own, south of Taylor St
   S.wall(-63, -37, EO, 1, { rail: false });                                                                                // under the post office's truck gate
   for (const [a, b] of [[-296, -65], [-29, 188], [225, 446]]) { for (const d of [-0.16, 0.16]) S.line("yellow", a, b, (z) => xc(z) + d, 0.12); for (const k of [0.27, 0.73]) S.line("white", a, b, mid(WC, EC, k), 0.12, 3); }
   for (const z of [-299, -62.5, -31, 190.5, 222.5]) S.zebra(z, WC(z), EC(z));
@@ -106,7 +106,8 @@ export function buildCanalStreetViaducts({ THREE, origin = C0, plinths = true })
     Y.wall(4, 197, sO, 1, { rail: false }); Y.wall(197, 232, sO, 1); X.end(232, -325.9, -305.1, 1); Y.lamps(20, 230, 34, (x) => nC(x) - 0.8, -1); }
   { const X = cross(POLK, -122, -20.5, -59.8, -55.5, -37.2, -33.2, { rail: false }); X.lamps(-108, -30, 32, C(-36.4), 1); X.zebra(-23, -55.5, -37.2); }
   { const X = cross(TAYLOR, -116, -13.2, 193, 197, 215.4, 219.6, { rail: false }); X.lamps(-100, -20, 32, C(196.2), -1); X.zebra(-16, 197, 215.4); }
-  { const X = cross(TAYLOR, 15.9, 96, 191, 193.6, 210.4, 213, { bays: true }); X.end(96, 191, 213, 1); X.lamps(30, 90, 30, C(192.8), -1); X.zebra(18.5, 193.6, 210.4); }
+  { const X = cross(TAYLOR, 15.9, 98.4, 191, 193.6, 210.4, 213, { bays: true }); X.road(98.4, 107, C(193.6), C(213)); X.walk(98.4, 107, C(193.6), C(191), -1); X.wall(98.4, 107, C(191), -1, { bays: true }); X.end(107, 191, 213, 1);   // past 98.4 it opens south, onto southgate-market's garage ramp
+    X.lamps(30, 90, 30, C(192.8), -1); X.zebra(18.5, 193.6, 210.4); }
   { const X = cross(VANBUREN, -128, -51.5, -584.6, -580.8, -565.4, -561.8, { rail: false }); X.lamps(-110, -56, 27, C(-581.6), -1); X.zebra(-54, -580.8, -565.4); }
   { const X = cross(VANBUREN, -16, 127, -592, -588, -567.6, -563.6); X.end(127, -592, -563.6, 1); X.lamps(0, 120, 30, C(-588.8), -1); X.zebra(-13.5, -588, -567.6); }
 
