@@ -43,7 +43,7 @@ Made: 2027-01-01. Last changed: 2027-01-01.
 | Alley | Only the brick at its Clinton St corner | Plain brick, doors, and two blank signs, which permits put at each end of this wall |
 
 - **Unfinished in 2014, so their finish is assumed:** the Clinton St towers and the south stair (drawn like Canal St's north tower), and four waterproofed wall parts on Clinton St (drawn as dark gray panels with a service door).
-- **Signs:** only Verizon has lettering, in plain type: its blade sign is in the 2016 photo and its license at 1004 S Canal St is current. The other signs in that photo keep their colors without lettering, because the City licenses there for T.J. Maxx (October 2025) and Pier 1 (2021) have expired and the farther ones can't be read. Dark blank signs elsewhere are assumed.
+- **Signs:** only Verizon has lettering, in plain type: its blade sign is in the 2016 photo and its license at 1004 S Canal St is current. The other signs in that photo keep their colors without lettering, because T.J. Maxx's City license there was canceled (its other Chicago stores renewed theirs in October 2025), Pier 1's ended in 2021, and the farther ones can't be read. Dark blank signs elsewhere are assumed.
 - Also assumed: furniture, plants, wear.
 - **Left out:** Staples and Chase, the tenants' interiors, and cars.
 
