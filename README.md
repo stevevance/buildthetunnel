@@ -199,3 +199,8 @@ OpenStreetMap."**
 
 Rendered video files (`*.mp4`, `*.mov`) are gitignored — they exceed GitHub's
 file-size limits and the live viewer reproduces the flythrough.
+
+## Lint
+
+`npm --prefix tools/lint ci` once, then `npm --prefix tools/lint run lint`: ESLint over the website's scripts, the Workers,
+the models and the analysis scripts (rules in `tools/lint/eslint.config.mjs`).

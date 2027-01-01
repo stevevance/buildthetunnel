@@ -98,3 +98,6 @@ model-library/*/stills/
 model-library/*/*.json
 model-library/**/__pycache__/
 model-library/**/*.log
+
+# ESLint (tools/lint/)
+tools/lint/node_modules/

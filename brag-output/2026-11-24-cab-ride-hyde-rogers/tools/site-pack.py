@@ -26,7 +26,7 @@ def sp(lon,lat):
     y=k*(M(p)-M(p0)+n*math.tan(p)*(A*A/2+(5-t+9*c+4*c*c)*A**4/24+(61-58*t+t*t)*A**6/720))
     return x*3937/1200,y*3937/1200
 UA={'User-Agent':'site-research/1.0'}
-CTX=ssl.create_default_context(cafile='/opt/homebrew/etc/ca-certificates/cert.pem')   # (the county's DigiCert root is missing from older lists; checking stays on)
+MAC='/opt/homebrew/etc/ca-certificates/cert.pem'; CTX=ssl.create_default_context(cafile=MAC if os.path.exists(MAC) else None)   # (the county's DigiCert root is missing from older lists; checking stays on)
 def get(u,p=None,tries=3):
     for i in range(tries):
         try: return urllib.request.urlopen(urllib.request.Request(u,urllib.parse.urlencode(p).encode() if p else None,UA),timeout=60,context=CTX).read()
@@ -40,8 +40,10 @@ def timed(name,fn):
 def osm():
     d=half/kz; e=half/kx; b=f'{lat0-d:.6f},{lon0-e:.6f},{lat0+d:.6f},{lon0+e:.6f}'
     q=f'[out:json][timeout:60];(way["building"]({b});way["building:part"]({b});relation["building"]({b});way["highway"]({b});way["railway"~"rail|light_rail"]({b});way["leisure"]({b}););out tags geom;'
-    r=subprocess.run(['php',os.path.expanduser('~/Sites/Chicago Cityscape/cli/overpass.php'),'--json'],input=q,capture_output=True,text=True,timeout=120)
-    j=json.loads(r.stdout); json.dump(j,open(out+'/osm.json','w')); return j
+    php=os.path.expanduser('~/Sites/Chicago Cityscape/cli/overpass.php')
+    if os.path.exists(php): j=json.loads(subprocess.run(['php',php,'--json'],input=q,capture_output=True,text=True,timeout=120).stdout)
+    else: j=json.loads(get('https://api.overspan.dev/api/interpreter',dict(data=q)))   # a cloud session: its proxy adds the key
+    json.dump(j,open(out+'/osm.json','w')); return j
 def tile(base,extra,box,n):
     p=dict(bbox=','.join(map(str,box)),bboxSR=3435,imageSR=3435,size=f'{n},{n}',f='json',**extra); j=json.loads(get(base+'/exportImage',p)); e=j['extent']
     assert abs(e['xmin']-box[0])<3 and abs(e['ymax']-box[3])<3,('extent moved',e,box)

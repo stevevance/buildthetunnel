@@ -272,18 +272,20 @@ export function buildUspsChicagoPdc({ THREE, origin = C0, parking = true, depth 
 
   // ======== the ground: only what's outside the walls. Nothing under the plant or over the open tracks ========
   const pad = (m, pts, y, y0 = 0) => { const sg = Math.sign(area(pts)); flat(m, pts, y); pts.forEach((a, i) => { const f = frame(a, pts[(i + 1) % pts.length], sg); plane(m, f, 0, f.L, y0, y); }); };
-  const nz = (u) => Q(750, 264)[1] + (u - Q(750, 264)[0]) * -0.012, tE = Q(1056, 300)[0], tv = (u) => nz(u) + 5;                                         // Harrison St's south walk; the terrace's edge
-  pad("walk", [[W - 5.6, nz(W - 5.6)], [tE, nz(tE)], [tE, tv(tE)], [W - 0.05, tv(W)], [W - 0.05, S], [W - 5.6, S]], 0.16);
+  const tE = Q(1056, 300)[0], tv = (u) => -123.3 + (u + 102.8) * 0.0044, nz = (u) => tv(u) - 3.1;   // the terrace's edge on Harrison St, and the walk's curb (2025 aerial, +-0.3 m)
+  const own = depth > 3;                                                                            // on the raised streets, canal-street-viaducts draws Harrison St's walk
+  pad("walk", own ? [[W - 5.6, nz(W - 5.6)], [tE, nz(tE)], [tE, tv(tE)], [W - 0.05, tv(W)], [W - 0.05, S], [W - 5.6, S]] : [[W - 5.6, tv(W - 5.6)], [W - 0.05, tv(W)], [W - 0.05, S], [W - 5.6, S]], 0.16);
   // south of the walls the truck court is a deck over the tracks: its edge, and dark openings between piers down to the ground
   if (depth > 1) { const f = frame(Q(330, 1322), Q(880, 1302), -1); slab("concrete", f, 0, f.L, -1.1, 0.06, -0.5, 0, true); plane("dark", f, 0, f.L, cl(-5.8), -1.1, -3); for (let s = 0.6; s < f.L; s += 9) slab("concrete", f, s - 0.5, s + 0.5, cl(-5.8), -1.1, -1.2, -0.2, true); const e = frame(Q(880, 1302), [126, 140], -1); plane("concrete", e, 0, e.L, cl(-5.8), 0.08); }
   // the raised terrace: striped pavers, walls and planters along both streets, steps through them
-  flat("pave", [[W, tv(W)], [tE, tv(tE)], [tE, Q(1019, 352)[1]], [Q(1019, 0)[0], Q(1019, 352)[1]], [Q(1019, 352)[0], N], [W, N]], H.terr);
-  const plants = [], trunks = [], gaps = [[-83, 7], [-14, 8], [36, 7]];
+  const gaps = [[-99.8, 6], [-44.3, 6.5], [38.2, 7]], IN = 1.6;                                      // the breaks in the planters on the aerial; the steps are set back in them
+  flat("pave", [[W, tv(W)], ...gaps.flatMap(([c, w]) => [[c - w / 2, 0], [c - w / 2, IN], [c + w / 2, IN], [c + w / 2, 0]].map(([u, d]) => [u, tv(u) + d])), [tE, tv(tE)], [tE, Q(1019, 352)[1]], [Q(1019, 0)[0], Q(1019, 352)[1]], [Q(1019, 352)[0], N], [W, N]], H.terr);
+  const plants = [], trunks = [];
   { let u = W; const wall = (u0, u1) => { const f = frame([u0, tv(u0)], [u1, tv(u1)]); slab("concrete", f, 0, f.L, 0, 1.75, -0.35, 0, true); slab("concrete", f, 0.6, f.L - 0.6, H.terr, 1.55, -3.1, -2.75, true); for (const s of [0.45, f.L - 0.45]) slab("concrete", f, s - 0.45, s + 0.45, 0, 2.1, -3.1, 0.06, true);
       for (let s = 1.9, i = 0; s < f.L - 1.6; s += 1.75, i++) { const p = at(f, s, 0, -1.55), t = (i * 7 + Math.round(u0)) % 5; plants.push([p[0], 1.75, p[2], 0.95, 0.6 + 0.2 * rnd(), 1.05, rnd() * 6, t === 1 ? "#c9d0a0" : t === 3 ? "#8b5a48" : t % 2 ? "#5f7a40" : "#4f6b37"]);
         if (i % 6 === 3) { trunks.push([p[0], 2.0, p[2], 0.6, 2, 0.6]); for (let j = 0; j < 4; j++) plants.push([p[0] + Math.cos(j * 2.1 + s) * 0.9 * (j ? 1 : 0), j ? 3.2 : 4.0, p[2] + Math.sin(j * 2.1 + s) * 0.9 * (j ? 1 : 0), 1.25, 1.0, 1.25, rnd() * 6, ["#6b7f4b", "#7a8c55"][j % 2]]); } } };
-    for (const [c, w] of [...gaps, [tE + 50, 100]]) { wall(u, c - w / 2); u = c + w / 2; if (u > tE) break; for (let i = 0; i < 6; i++) { const a = c - w / 2, f = frame([a, tv(a)], [u, tv(u)]); slab("walk", f, 0, f.L, 0, H.terr + (i ? 0 : 0.02) - i * 0.183, i ? 0.32 * (i - 1) : -0.3, 0.32 * i); }
-      for (const x of [c - w / 2 + 0.3, c + w / 2 - 0.3]) { bar("dark", [x, 1.05, tv(x) - 1.7], [x, 2.05, tv(x) - 0.1], 0.03); bar("dark", [x, 0.16, tv(x) - 1.7], [x, 1.05, tv(x) - 1.7], 0.03); } } }
+    for (const [c, w] of [...gaps, [tE + 50, 100]]) { wall(u, c - w / 2); u = c + w / 2; if (u > tE) break; for (let i = 0; i < 6; i++) { const a = c - w / 2, f = frame([a, tv(a) + IN], [u, tv(u) + IN]); slab("walk", f, 0, f.L, 0, H.terr + (i ? 0 : 0.02) - i * 0.183, i ? 0.32 * (i - 1) : -0.3, 0.32 * i); }
+      for (const x of [c - w / 2 + 0.3, c + w / 2 - 0.3]) { bar("dark", [x, 1.05, tv(x) - 1.7 + IN], [x, 2.05, tv(x) - 0.1 + IN], 0.03); bar("dark", [x, 0.16, tv(x) - 1.7 + IN], [x, 1.05, tv(x) - 1.7 + IN], 0.03); } } }
   { const vg = Q(300, 377)[1]; for (const [a, b] of [[vg - 4.4, tv(W)], [N, vg + 4.4]]) { const f = frame([W, a], [W, b], 1); slab("concrete", f, 0, f.L, 0, 1.75, -0.35, 0, true); for (const y of [2.05, 2.35, 2.65]) bar("dark", at(f, 0.2, y, -0.2), at(f, f.L - 0.2, y, -0.2), 0.03); for (let s = 0.2; s < f.L; s += (f.L - 0.4) / 6) bar("dark", at(f, s, 1.75, -0.2), at(f, s, 2.68, -0.2), 0.035); }
     const f = frame([W, vg + 4.4], [W, vg - 4.4], 1); for (let i = 0; i < 6; i++) slab("walk", f, 0, f.L, 0, H.terr + (i ? 0 : 0.02) - i * 0.183, i ? 0.32 * (i - 1) : -0.3, 0.32 * i); }
   { const f = frame([tE, N], [tE, tv(tE)], -1); slab("concrete", f, N - Q(1019, 352)[1], f.L, 0, 1.75, -0.35, 0, true); }

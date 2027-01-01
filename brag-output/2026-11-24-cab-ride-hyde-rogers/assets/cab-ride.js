@@ -173,6 +173,7 @@ import { buildInspireWestTown, inspireWestTownSite, inspireWestTownBuildingFootp
 import { buildRiverTourBoats } from "../model-library/river-tour-boats/river-tour-boats.js";
 import { buildHarrisonStreetBridge } from "../model-library/harrison-street-bridge/harrison-street-bridge.js";
 import { buildStationWalls, buildStationBenches, benchSpots, KIT_ACCENTS } from "../model-library/underground-station-kit/underground-station-kit.js";
+import { buildCta3200Train, placeCtaTrain } from "../model-library/cta-trains/cta-trains.js";
 import { verge } from "./verge.js";
 /*
  * Buildings from the model library that stand in the film's distance, seen only from its aerials. Each row: slug, builder,
@@ -5001,7 +5002,7 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
   const BOARD_FAR = [McC, LAST];                                  // where those on the far platform board the train that meets ours
   // A Brown Line train inbound overhead before Addison/Lincoln (CTA-style: eight stainless cars), crossing above the line
   // a little ahead of our cab, at 35 mph (and the speed-up there), along OSM's track.
-  const brownTrain = makeConsist("cta");
+  const brownTrain = buildCta3200Train({ THREE, line: "Brown", cars: 8, number: 3433, dest: "Loop", run: "414", detail: "near" }); brownTrain.visible = false; scene.add(brownTrain);
   const BROWN_RUN = (() => {
     const { pts, cum } = BROWN_IN;
     let k = 0, best = Infinity, dc = 0;                             // where it crosses our line: its nearest point to it
@@ -5020,15 +5021,10 @@ export function createCabRide(THREE, city, out, width, height, mini = null, logo
     return pts[i - 1].clone().lerp(pts[i], f);
   };
   const placeBrown = (t) => {
-    const len = brownTrain.userData.len, head = BROWN_RUN.sCross + len / 2 + (t - BROWN_RUN.tCross) * BROWN_RUN.v;
+    const len = brownTrain.userData.length, head = BROWN_RUN.sCross + len / 2 + (t - BROWN_RUN.tCross) * BROWN_RUN.v;
     brownTrain.visible = head - len > 0 && head < BROWN_IN.len && Math.abs(t - BROWN_RUN.tCross) < 8;
     if (!brownTrain.visible) return;
-    let off = 0;
-    for (const c of brownTrain.children) {
-      const a = brownAlong(head - off), b = brownAlong(head - off - c.userData.len);
-      c.position.copy(a).add(b).multiplyScalar(0.5); c.lookAt(a);
-      off += c.userData.len + 0.9;
-    }
+    placeCtaTrain(brownTrain, (s) => { const p = brownAlong(s); p.y += 0.05; return p; }, head - len / 2);      // 0.05: the rail's radius
   };
   const airCam = new THREE.PerspectiveCamera(40, width / height, 1, 10000);
   scene.add(airCam);

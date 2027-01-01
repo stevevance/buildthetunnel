@@ -1,0 +1,20 @@
+[out:json][timeout:50];
+way["amenity"="university"]["name"~"Northwestern"](42.040,-87.700,42.072,-87.660)->.w;
+relation["amenity"="university"]["name"~"Northwestern"](42.040,-87.700,42.072,-87.660)->.r;
+(.w;.r;);out geom;
+(
+way["natural"~"^(water|beach|wood|coastline|shingle|bare_rock)$"](42.044,-87.690,42.068,-87.660);
+relation["natural"="water"](42.044,-87.690,42.068,-87.660);
+way["leisure"~"^(pitch|track|park|garden|beach_resort|stadium)$"](42.044,-87.690,42.068,-87.660);
+way["landuse"~"^(grass|construction|recreation_ground)$"](42.044,-87.690,42.068,-87.660);
+way["man_made"~"^(breakwater|pier|groyne|bridge)$"](42.044,-87.690,42.068,-87.660);
+way["amenity"="parking"](42.044,-87.690,42.068,-87.660);
+way["highway"](42.046,-87.686,42.066,-87.664);
+node["natural"="tree"](42.046,-87.686,42.066,-87.664);
+);
+out tags geom;
+[out:json][timeout:50];
+way["natural"="coastline"](42.044,-87.690,42.068,-87.660);out tags geom;
+rel(1205149);way(r)(42.046,-87.682,42.066,-87.660);out tags geom;
+[out:json][timeout:50];
+relation["building"](42.0488,-87.6840,42.0630,-87.6690);out geom;

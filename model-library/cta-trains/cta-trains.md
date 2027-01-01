@@ -1,21 +1,22 @@
 # CTA trains
 
-CTA 'L' trains, 5000- and 7000-series, for any of the eight lines. The 5000-series starts from the user's own Green Line train
+CTA 'L' trains, 3200-, 5000- and 7000-series, for any of the eight lines. The 3200-series is the Brown Line's, built from open photos. The 5000-series starts from the user's own Green Line train
 (`filmTrain()` in Chicago Cityscape's Kennedy Cap bike ride video) and the 7000-series from the user's own model for the 111th Street
 360 view. Neither original was changed.
 
 ## Use
 
 ```js
-import { buildCta5000Train, buildCta7000Train, placeCtaTrain, CTA_LINES } from "../model-library/cta-trains/cta-trains.js";
+import { buildCta3200Train, buildCta5000Train, buildCta7000Train, placeCtaTrain, CTA_LINES } from "../model-library/cta-trains/cta-trains.js";
 const train = buildCta5000Train({ THREE, line: "Purple", number: 5405, dest: "Loop", run: "515", detail: "near" });
+const brown = buildCta3200Train({ THREE, line: "Brown", number: 3433, dest: "Kimball", run: "414", detail: "near" });
 ```
 
 - `line` is a key of `CTA_LINES`. Leave out `cars`, `dest` or `run` to get the line's usual ones. `cars` must be even.
 - Metres, y up, y = 0 at the top of rail, centred on x = 0, facing +x. `userData.length` is 14.63 m a car.
 - `userData.cars` lists the car groups, front first. Each has `userData.offset`, its centre's place along the train.
 - `detail: "far"` is for trains in the distance; `"near"` for any train the camera passes.
-- `buildCtaTrains` is only the sheet of four pairs that the check draws.
+- `buildCtaTrains` is only the sheet of five pairs that the check draws.
 
 ## On a curved track
 
@@ -38,7 +39,7 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 |---|---|---|---|---|
 | Red | 8 | 8 | Yes (Commons photo) | No source found |
 | Blue | 8 | 8 | Rush hours only, by Wikipedia; no CTA or Commons source | Yes (CTA: 124 of its 136 cars in service were on the Blue Line, September 2024) |
-| Brown | 8 (4 off-peak) | 8 | No: it runs 3200-series cars (Steven, 2026-12-29) | No: 3200-series |
+| Brown | 8 (4 off-peak) | 8 | No: use `buildCta3200Train` (Steven, 2026-12-29; Commons photos of 2009, 2024 and 2026) | No: 3200-series |
 | Green | 6 | 8 | Yes (Commons photo) | One test train photographed January 2022 (Commons) |
 | Orange | 8 | 8 | No source found | No source found |
 | Pink | 4 | 8 | Yes (Commons photo, cited in the bike ride's README; not viewed again) | No source found |
@@ -47,8 +48,8 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 
 - **Car counts are assumed.** They are from Wikipedia's page on each line. The CTA pages searched don't give them. For Purple, Wikipedia
   says 6 is also the longest, so the default is 6; `cars: 8` still builds.
-- The Brown Line runs 3200-series cars (Steven, 2026-12-29), which this set doesn't have yet (TODO.md #36). Wikipedia says Orange runs
-  older cars too. A Brown or Orange train from these builders is a stand-in, or a guess about the future.
+- The Brown Line runs 3200-series cars: `buildCta3200Train`. Commons photos of 2006 and 2007 show them on the Orange Line too; whether they
+  still run there wasn't checked. A Brown Line train from the 5000 or 7000 builders is a guess about the future.
 - CTA tested the 7000-series on all eight lines in 2021-22.
 
 ## Notes
@@ -72,17 +73,33 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 - The marker lamps sit inside the black surrounds, the lamp pods have their lit ring, and the coupler cover is yellow-green.
 - The roof is pale metal with low hoods, without the two air-conditioning boxes.
 
+**The 3200-series** (2027-01-01)
+
+- Not a repaint: its own side picture, cab end, lamps, speakers, steps and under-floor boxes, and a body that narrows over its last metre.
+- From the cab back: the cab's narrow window in two halves, a window, a grille, door lamps, a pair of sliding doors, a speaker, three windows
+  (the middle one holds the sign), a grille, a speaker, doors, lamps, a grille, a window, and a tall fixed pane at the blind end.
+- The passenger windows flip open at the top, except the one with the sign. Eleven bold ribs run under the windows only.
+- The cab end is plain gray fiberglass with black window gaskets. No photo shows a dark mask across it.
+- The kit gained three style options: `taper`, `extras` and `sideNumber2`. The 5000 and 7000 don't use them, and their triangle counts and
+  pictures (and `metra-up-train`'s pictures) are the same as before, pixel for pixel, in the eleven views compared.
+- **Keep to numbers under 3441.** Photos of 3452 and 3455 show walkways along the roof, which aren't modeled; 3433, 3263 and 3230 have none.
+  The cutoff at 3441 is from general knowledge, not a source opened here.
+- Assumed: how much the body narrows (9 cm a side), the sign's brown, the blind end's pale edge, the positions under the floor, the roof hoods.
+
 **Weight**
 
 | | Near | Far |
 |---|---|---|
-| Triangles, a two-car 5000-series | 4,936 | 888 |
-| Triangles, a two-car 7000-series | 5,096 | 960 |
+| Triangles, a two-car 5000-series | 5,032 | 888 |
+| Triangles, a two-car 7000-series | 5,192 | 960 |
+| Triangles, a two-car 3200-series | 6,472 | 1,208 |
 | Widest picture | 2048 px | 1024 px |
 
 - A train has 8 materials. All cars share shapes and pictures; only the car numbers differ. Trains of the same series also share.
 - The near pictures go over MODELING.md's 1024 px because films pass close to the train.
 - The GLBs exported here (Green Line, 6 cars; Blue Line, 8 cars) are 1.3 and 1.1 MB, pictures as PNG. The gallery's, from 2026-12-26, are 0.6 MB each, pictures as JPEG.
+- `cta-3200-train.glb` (Brown Line, 8 cars) is 1.5 MB. To remake it, run the check with `--builder buildCta3200Train --opts '{"cars":8,"dest":"Kimball"}' --glb`
+  and rename the `cta-trains.glb` and `.json` it writes.
 - A train isn't a place, so there is no `_CENTRE`, `Site` or ground elevation.
 
 **Assumed**
@@ -96,7 +113,7 @@ placeCtaTrain(train, (s) => track.pointAt(s), speed * t);      // the front poin
 
 ## Sources
 
-Made: 2026-12-26. Last changed: 2026-12-29.
+Made: 2026-12-26. Last changed: 2027-01-01.
 
 | File in refs/ | Commons title | URL | Author | License | Date | Used for |
 |---|---|---|---|---|---|---|
@@ -105,8 +122,17 @@ Made: 2026-12-26. Last changed: 2026-12-29.
 | 5000-red-grand-tail.jpg | CTA Red Line 5000-Series Departing Grand (July 2026).jpg | https://commons.wikimedia.org/wiki/File:CTA_Red_Line_5000-Series_Departing_Grand_(July_2026).jpg | RailTypes | CC BY 4.0 | 2026-07-28 09:50:59 | Red sign, tail lamps |
 | 7000-blue-ohare-tail.jpg | CTA 7000-Series at O'Hare (July 2026).jpg | https://commons.wikimedia.org/wiki/File:CTA_7000-Series_at_O%27Hare_(July_2026).jpg | RailTypes | CC BY 4.0 | 2026-07-26 12:04:51 | The 7000-series cab end |
 | 7000-side-ohare.jpg | Chicago Transit Authority 7000-Series at O'Hare.jpg | https://commons.wikimedia.org/wiki/File:Chicago_Transit_Authority_7000-Series_at_O%27Hare.jpg | AAPRM | CC BY-SA 4.0 | 2024-07-21 | The 7000-series side |
+| 3200-brown-3433.jpg | Chicago subway 3200 series (n°3433).jpg | https://commons.wikimedia.org/wiki/File:Chicago_subway_3200_series_(n%C2%B03433).jpg | Kyah117 | CC BY 4.0 | 2024-07-06 | The 3200-series cab end, colors, side windows, roof (cropped from 180-n-wabash/refs/cta-3200-series.jpg) |
+| 3200-brown-washington-wabash.jpg | CTA 2600, 3200-Series at Washington-Wabash (July 2026).jpg | https://commons.wikimedia.org/wiki/File:CTA_2600,_3200-Series_at_Washington-Wabash_(July_2026).jpg | RailTypes | CC BY-SA 4.0 | 2026-07-28 12:51:37 | Measuring the cab end: windows, lamps, latches, chains, number |
+| 3200-orange-side.jpg | CTA Orange Line Train Chicago (19386339015).jpg | https://commons.wikimedia.org/wiki/File:CTA_Orange_Line_Train_Chicago_(19386339015).jpg | Tony Webster | CC BY 2.0 | 2006-11-18 07:44 | The side: ribs, flip windows, doors, grilles, speakers, number, sign, steps |
+| 3200-brown-kimball.jpg | CTA MM Kimball brown.jpg | https://commons.wikimedia.org/wiki/File:CTA_MM_Kimball_brown.jpg | Daniel Schwen | CC BY-SA 4.0 | 2009-04-18 | The order of windows and doors, the blind end's tall pane, roof walkways |
+| 3200-orange-tail.jpg | CTA orange line midway.jpg | https://commons.wikimedia.org/wiki/File:CTA_orange_line_midway.jpg | Daniel Schwen | CC BY-SA 4.0 | 2007-11-10 | Tail lamps, ribs, narrowing ends |
+| 3200-brown-ravenswood.jpg | CTA Brown Line Train in Ravenswood.jpg | https://commons.wikimedia.org/wiki/File:CTA_Brown_Line_Train_in_Ravenswood.jpg | vxla | CC BY 2.0 | 2010-10-02 17:25 | Lit head lamps, roundel, under the floor |
+| 3200-sedgwick-side.jpg | 20130305 10 CTA North Side L @ Sedgwick (8579272568).jpg | https://commons.wikimedia.org/wiki/File:20130305_10_CTA_North_Side_L_@_Sedgwick_(8579272568).jpg | David Wilson | CC BY 2.0 | 2013-03-05 | Speakers, door lamps and car ends up close |
 
-The photos were made smaller, to 1600 px. Seen but not saved here:
+Open sources only: yes. Every photo is openly licensed, and the 5000- and 7000-series started from the user's own models and video.
+
+The photos were made smaller, to 1600 px or less. Seen but not saved here:
 
 - 20220113 03a CTA Green Line L near Congress St.jpg, David Wilson, CC BY 2.0: https://commons.wikimedia.org/wiki/File:20220113_03a_CTA_Green_Line_L_near_Congress_St.jpg
 - CTA Blue Line train at Addison station - August 2025.jpg, AlphaBeta135, CC BY 4.0: https://commons.wikimedia.org/wiki/File:CTA_Blue_Line_train_at_Addison_station_-_August_2025.jpg
@@ -117,6 +143,8 @@ Facts:
 
 - CTA, FY2025 budget book (7000-series on the Blue Line, tests on all lines): https://www.transitchicago.com/assets/1/6/FY2025_Budget_Book_ADA_Accesible_Text.pdf
 - CTA, branding page for developers (line colors): https://www.transitchicago.com/developers/branding/
+- 3200-series sizes, makers and years: search summaries of Wikipedia's 3200-series (CTA) page and https://www.chicago-l.org/trains/roster/3200.html;
+  neither page could be opened here
 - Wikipedia, 5000-series (CTA), 7000-series (CTA), and the page on each line (sizes, car counts, terminals)
 
 The user's own video was the basis for the original model. Neither it nor any frame of it is in this repo.

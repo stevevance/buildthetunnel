@@ -1,6 +1,6 @@
 # USPS Chicago Central Processing & Distribution, 433 W Harrison St
 
-Made: 2026-12-28. Last changed: 2026-12-28.
+Made: 2026-12-28. Last changed: 2027-01-01.
 
 **Above grade:** Canal St in front is 183.6 to 184.1 m and Harrison St about 184 m, while the ground one block west, on Clinton St, is about 180.8 m (2022 LiDAR, NAVD88). So y = 0 here is 2.8 m above the surrounding ground: on a flat map, or in the film, lift the model by that much and draw the raised street with it.
 
@@ -17,7 +17,8 @@ The mail plant between Canal St and the river, on a deck over Union Station's so
 - **Tracks:** about 5.8 m below the street under the building and south of the truck court (LiDAR, OpenStreetMap). No ground is drawn under the plant or south of the court.
 - **River side,** from Steven's photos from the water and from above (2022-26): the yard is at its real level, 5.8 m below Canal St, with its road climbing to the gate, the dock's set-back lower level, the truck court's wall with openings, the planted bank, and the river wall. Ground heights are the LiDAR's, sampled every 3 x 5 m.
 - **South wall:** a ribbon window over two trussed decks, as on Canal St, from the same photos.
-- **Assumed:** the southwest block's Canal St windows; the piers and openings under the south truck court; the arcade's set-back glass line; where the terrace steps are; penthouse doors and louvers; the two open wells' sides; planting; light poles; grime.
+- **Harrison St's terrace wall, planters and the gaps for its steps** (moved 2027-01-01): read off the 2025 aerial, ±0.3 m. The wall had stood about 5 m too far south. With `depth` 3 or less, `canal-street-viaducts` draws the walk in front of it.
+- **Assumed:** the southwest block's Canal St windows; the piers and openings under the south truck court; the arcade's set-back glass line; penthouse doors and louvers; the two open wells' sides; planting; light poles; grime.
 - **Left out:** the signposts' lettering and logo, the flag, vans' markings, the undercroft.
 
 ## Sources
