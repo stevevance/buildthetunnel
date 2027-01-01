@@ -29,6 +29,7 @@ import { buildHowardClark, HOWARD_CLARK_CENTRE, howardClarkSite } from "../model
 import { buildHowardClarkArea, howardClarkAreaSite } from "../model-library/howard-clark-area/howard-clark-area.js";
 import { buildMainStHouse } from "../model-library/main-st-evanston/main-st-evanston.js";
 import { buildRyanHall } from "../model-library/ryan-hall/ryan-hall.js";
+import { buildNorthwesternCampus, NORTHWESTERN_CAMPUS_OSM_IDS, northwesternCampusArea, northwesternCampusTrees } from "../model-library/northwestern-campus/northwestern-campus.js";
 import BANK from "./embankment-data.js";
 import LINE_TREES from "./line-trees.js";                          // the trees within 100 m of the line, from the LiDAR (../2026-12-26-cab-ride-joined/tools/line-trees.py)
 import { buildCta5000Train, placeCtaTrain } from "../model-library/cta-trains/cta-trains.js";
@@ -201,11 +202,12 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
   /* (no wires: north of the Webster Ave bridge the train runs on its battery, as in the Rogers Park film. Steven, 2026-12-26) */
 
   /* ---- buildings ---- */
+  const NU = new Set(NORTHWESTERN_CAMPUS_OSM_IDS), NU_AREA = northwesternCampusArea(D.origin).map((q) => pairs(q));      // the campus is its own model
   const HCA = howardClarkAreaSite(D.origin).map((r) => pairs(r)), boxes = new Map(), key = (x, z) => Math.floor(x / 40) + "," + Math.floor(z / 40), list = [];
   for (const b of D.buildings) {
     const q = pairs(b.p), xs = q.map((p) => p[0]), zs = q.map((p) => p[1]), x0 = Math.min(...xs), x1 = Math.max(...xs), z0 = Math.min(...zs), z1 = Math.max(...zs), cx = xs.reduce((a, v) => a + v, 0) / q.length, cz = zs.reduce((a, v) => a + v, 0) / q.length;
     if (["roof", "train_station", "carport"].includes(b.k) && b.d < 40 || b.d < 4.5 || HCA.some((r) => inRing(cx, cz, r))) continue;
-    for (let x = Math.floor(x0 / 40); x <= Math.floor(x1 / 40); x++) for (let z = Math.floor(z0 / 40); z <= Math.floor(z1 / 40); z++) { const k = x + "," + z; if (!boxes.has(k)) boxes.set(k, []); boxes.get(k).push([x0, z0, x1, z1]); } if (b.id !== 42703498) list.push(b);   // (Ryan Hall has its own model)
+    for (let x = Math.floor(x0 / 40); x <= Math.floor(x1 / 40); x++) for (let z = Math.floor(z0 / 40); z <= Math.floor(z1 / 40); z++) { const k = x + "," + z; if (!boxes.has(k)) boxes.set(k, []); boxes.get(k).push([x0, z0, x1, z1]); } if (b.id !== 42703498 && !NU.has(b.id)) list.push(b);   // (Ryan Hall has its own model)
   }
   // those within 100 ft of our track in detail, their backs and sides to the railway (Steven, 2026-12-27); the rest by the walls' shader
   const closeBy = (b) => b.d < 30 && b.a > 45 && b.k !== "roof" && !(b.y > 3);
@@ -217,6 +219,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
 
   { const g = buildMainStHouse({ THREE, railY: W.p(2725)[1] }); scene.add(g); }   // the station house at Main St (Steven, 2026-12-27)
   { const g = buildRyanHall({ THREE, origin: D.origin }); g.position.y += 0.07; g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); scene.add(g); }      // (its plaza just over the mapped paths)
+  { const g = buildNorthwesternCampus({ THREE, origin: D.origin, water: false, trees: false, gaps: false }); g.position.y += 0.07; g.traverse((o) => { if (o.isMesh) o.castShadow = o.receiveShadow = true; }); scene.add(g); }
 
   const HERE = [...howardClarkSite(D.origin), ...howardClarkAreaSite(D.origin)].map((r) => Array.isArray(r[0]) ? r : pairs(r));   // (none on the station or its neighbors, as in the Rogers Park film)
   const ownTrees = [];                                            // (brag-output/2026-12-26-cab-ride-joined/tools/make-backdrop.mjs gives the Rogers Park film those round Howard/Clark)
@@ -227,7 +230,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
     const near = [], farT = [], roads = new Map(), pave = (x, z) => (roads.get(Math.floor(x / 12) + "," + Math.floor(z / 12)) || []).some(([a, b, c, d, w]) => { const l = (c - a) ** 2 + (d - b) ** 2 || 1, u = Math.min(1, Math.max(0, ((x - a) * (c - a) + (z - b) * (d - b)) / l)); return Math.hypot(x - a - (c - a) * u, z - b - (d - b) * u) < w; });
     for (const r of D.roads) { const q = pairs(r.p); for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]], n = Math.ceil(Math.hypot(b[0] - a[0], b[1] - a[1]) / 8), seen = new Set(); for (let k = 0; k <= n; k++) for (const ox of [-6, 6]) for (const oz of [-6, 6]) { const c = Math.floor((mix(a[0], b[0], k / n) + ox) / 12) + "," + Math.floor((mix(a[1], b[1], k / n) + oz) / 12); if (seen.has(c)) continue; seen.add(c); if (!roads.has(c)) roads.set(c, []); roads.get(c).push([...a, ...b, r.w / 2 + 0.9]); } } }
     const wet = D.areas.filter((a) => ["water", "pitch", "beach"].includes(a.k)).map((a) => pairs(a.p)), ashore = [...shore, [-9000, -33000], [-9000, -5000]], land = (x, z) => inRing(x, z, ashore) && !shore.some((p) => (p[0] - x) ** 2 + (p[1] - z) ** 2 < 49);
-    const put = (x, z, h, r) => { if (built(x, z, 1.8) || pave(x, z) || nearBusRoute(x, z, 12) || Math.abs(x + 4513) < 32 && z > -21490 && z < -21385) return; const k = railSide(x, z); if (k.m < 13 || opts.joined && k.d > -400 && k.d < 5200 && Math.abs(k.side - 2) < 100) return; (Math.abs(k.side) < 70 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) }); };
+    const put = (x, z, h, r) => { if (NU_AREA.some((a) => inRing(x, z, a)) || built(x, z, 1.8) || pave(x, z) || nearBusRoute(x, z, 12) || Math.abs(x + 4513) < 32 && z > -21490 && z < -21385) return; const k = railSide(x, z); if (k.m < 13 || opts.joined && k.d > -400 && k.d < 5200 && Math.abs(k.side - 2) < 100) return; (Math.abs(k.side) < 70 ? near : farT).push({ x, z, h, r, c: hash(x * 1.7 + z) }); };
     if (opts.joined) for (const [x, z, h, r, c] of LINE_TREES) {
       const k = railSide(x, z), off = Math.abs(k.side - 2.1), stop = stations.some((s) => s.i && k.d > s.p0 - 8 && k.d < s.p1 + 8); if (k.d < -400 || k.d > 5200 || off < (stop ? 15 : 10.5) + r * 0.5 || k.m < 6 + r * 0.5 || HERE.some((s) => inRing(x, z, s))) continue;
       (off < 45 ? near : farT).push({ x, z, h, r, c });
@@ -237,6 +240,7 @@ export function createRide(THREE, D, out, width, height, opts = {}) {
       for (let i = 0; i + 1 < q.length; i++) { const [a, b] = [q[i], q[i + 1]], l = Math.hypot(b[0] - a[0], b[1] - a[1]); for (; left < l; left += 12) { const u = left / l, nx = -(b[1] - a[1]) / l, nz = (b[0] - a[0]) / l; for (const s of [-1, 1]) { const x = mix(a[0], b[0], u) + nx * s * (r.w / 2 + 1.8), z = mix(a[1], b[1], u) + nz * s * (r.w / 2 + 1.8); if (hash(x * 3.1 + z) < 0.72) put(x, z, 8 + 6 * hash(z), 3 + 1.8 * hash(x)); } } left -= l; } });
     const scatter = (q, step, much) => { const xs = q.map((p) => p[0]), zs = q.map((p) => p[1]); for (let x = Math.min(...xs); x < Math.max(...xs); x += step) for (let z = Math.min(...zs); z < Math.max(...zs); z += step) { if (hash(x * 0.37 + z * 1.91) > much) continue; const a = x + step * hash(x + z * 3), c = z + step * hash(z - x * 2); if (inRing(a, c, q) && !wet.some((w) => inRing(a, c, w)) && land(a, c)) put(a, c, 8 + 7 * hash(a), 3 + 2.2 * hash(c)); } };
     for (const a of D.areas) if (a.k === "park") scatter(pairs(a.p), 17, 0.5); scatter(campus[0], 14, 0.55);
+    for (const q of northwesternCampusTrees(D.origin)) if (!nearBusRoute(q.x, q.z, 5)) farT.push(q);                       // the campus's own, from the LiDAR
     ownTrees.push(...near, ...farT);
     for (const m of [...(near.length ? S.leafyTrees(near) : []), ...S.leafyTrees(farT, true)]) for (const q of sections(THREE, m)) { q.castShadow = true; scene.add(q); }
   }
