@@ -37,8 +37,8 @@
  *     its cab where the film's stops.
  *
  * Sources: chicago-halsted-station.md (the Ede-Wageningen roof references). Counts (userData.counts; checked
- * by scripts/standalone-export-glb.mjs): 41,331 triangles, 40 materials, 1,997 instances; with the
- * train 67,423 triangles and 61 materials. No surface parking lots in the model.
+ * by scripts/standalone-export-glb.mjs): 41,291 triangles, 39 materials, 1,997 instances; with the
+ * train 67,383 triangles and 60 materials. No surface parking lots in the model.
  */
 import { buildCrossTowner } from "../crosstowner-train/crosstowner-train.js";
 import { VERGE_STATION, buildRailVerge, railVergeOutline } from "./rail-verge.js";
@@ -324,17 +324,6 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
     for (const up of [0.15, H - 0.1]) bar(-GW + 0.06, GW - 0.06, PLAT_UP + up, gateMat);
     pickets(Array.from({ length: 11 }, (_, k) => -GW + 0.09 + k * (2 * GW - 0.18) / 10), gateMat, "gate pickets");
     block(D + 0.03, D + 0.11, 0, 2 * GW - 0.3, PLAT_UP + 0.92, PLAT_UP + 1.02, steel);
-    // its sign, on a frame over it, read from the platform and (the same words) from the tracks
-    if (signs) {
-      const words = textTexture(1024, 256, (c) => {
-        c.fillStyle = "#0a7d3b"; c.fillRect(0, 0, 1024, 256); c.fillStyle = "#fff"; c.textAlign = "center"; c.textBaseline = "middle";
-        c.font = "700 120px Helvetica, Arial, sans-serif"; c.fillText("Emergency exit", 512, 92);
-        c.font = "500 62px Helvetica, Arial, sans-serif"; c.fillText("Alarm sounds when opened", 512, 196);
-      });
-      for (const l of [-GW, GW]) post(D, l, PLAT_UP, PLAT_UP + 2.4, 0.08, iron);
-      bar(-0.9, 0.9, PLAT_UP + 2.38, iron);
-      sign(words, 1.8, 0.45, D, 0, PLAT_UP + 2.62, "train", words);
-    }
     // the steps down, solid to the ground, and the landing
     for (let k = 1; k < NR; k++) block(F - k * TREAD, F - (k - 1) * TREAD, 0, 2 * GW, G, PLAT_UP - k * drop, stepConc);
     for (let k = 0; k < NR - 1; k++) block(F - k * TREAD - 0.055, F - k * TREAD, 0, 2 * GW - 0.02, PLAT_UP - (k + 1) * drop, PLAT_UP - (k + 1) * drop + 0.012, yellow);
