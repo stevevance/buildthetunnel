@@ -17,7 +17,7 @@ export const CANAL_STREET_VIADUCTS_GROUND_NAVD88 = 180.8;
 const C0 = CANAL_STREET_VIADUCTS_CENTRE, KY = 111070, kx = (lat) => 111320 * Math.cos(lat * Math.PI / 180), KX = kx(C0[1]);
 export const CANAL_STREET_VIADUCTS_BBOX = [C0[0] - 132 / KX, C0[1] - 456 / KY, C0[0] + 236 / KX, C0[1] + 602 / KY].map((v) => +v.toFixed(6));
 /** How far to lift each building's model, whose y = 0 is its street, so it stands on these decks (metres). */
-export const LIFTS = { "serverfarm-ch1": 3.4, "canal-station": 3.4, "us-customs-house": 3.05, "usps-chicago-pdc": 2.76, "old-post-office": 2.7, "southgate-market": 1.8 };
+export const LIFTS = { "serverfarm-ch1": 3.4, "canal-station": 3.4, "us-customs-house": 3.05, "usps-chicago-pdc": 2.76, "old-post-office": 2.7, "southgate-market": 1.8, "the-maxwell": 1.6, "canal-street-stores": 0.55, "portillos-taylor-street": 0.8 };
 export function canalStreetViaductsBuildingFootprints() { return []; }
 export const canalStreetViaductsSite = canalStreetViaductsBuildingFootprints;                                                       // streets: they replace no building
 
