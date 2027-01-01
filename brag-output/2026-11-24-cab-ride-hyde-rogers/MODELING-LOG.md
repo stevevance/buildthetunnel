@@ -20,6 +20,10 @@ A split model has a row per job. "Peak context" is what a tier's token cap means
 | 2026-12-26 | RPM Berwyn (tier L) | claude-opus-5-6, medium | 7.4 | 117 | 222k | $2.34 | passes; bike rack raised after |
 | 2026-12-26 | RPM Bryn Mawr (tier L) | claude-opus-5-6, medium | 11.4 | 157 | 237k | $2.77 | passes; lifted 0.12 m after |
 | 2026-12-26 | RPM under-L trail and plazas (tier L) | claude-opus-5-6, medium | 31.7 | 186 | 306k | $5.90 | passes; over the time and call caps |
+| 2027-01-01 | Fifth Third Arena's grounds (tier M) | medium | 11.7 | 46 | 272k | $3.48 | passes; over tokens, cloud session |
+| 2027-01-01 | Southgate Market (tier M) | medium | 21.3 | 45 | 251k | $4.08 | passes; over time, tokens, cloud session |
+| 2027-01-01 | CTA 3200-series (tier M) | medium | 33.0 | 51 | 238k | $3.51 | passes; over time (Commons rate limits), tokens, cloud session |
+| 2027-01-01 | Northwestern campus (tier L) | medium | 21.3 | 48 | 318k | $4.62 | passes; over tokens, cloud session |
 
 **The trial:** one agent $3.18; split $9.20. Steven, shown both without labels, liked the split one slightly better and decided
 it isn't worth three times the cost. The two agreed closely on the walls' length, height and thickness. Not a pure test of
