@@ -1,6 +1,6 @@
 # Canal Street and Harrison Street, raised roadways
 
-Made: 2026-12-28. Last changed: 2026-12-28.
+Made: 2026-12-28. Last changed: 2027-01-01.
 
 Canal St from Van Buren St to Roosevelt Rd, Harrison St from Clinton St to its bridge, and the ramps down Van Buren, Polk and Taylor Sts to Clinton St. Canal St runs about 3 m above the ground around it, so the buildings along it must be lifted onto it on a flat map. `y = 0` is that ground, 180.8 m NAVD88.
 
@@ -19,6 +19,7 @@ They are `LIFTS` in the module. `scripts/canal-street-scene.js` draws all five o
 ## Measured and assumed
 
 - **Measured:** every street's elevation, on the 2022 LiDAR's bare earth along its center line, each 12 m or less (±0.1 m); center lines (OpenStreetMap); curbs and edges, read off the 2025 aerial (±0.7 m).
+- **Harrison St from Canal St to the bridge** (redrawn 2027-01-01): both sidewalks are this model's, whole, between the curbs and the building lines read off the 2025 aerial laid out in EPSG:3435 (±0.3 m). The street was being rebuilt then, so the curbs west of x = 60 and the sidewalks are the best evidence. Over the last 27 m the walks rise 0.44 m and the road 0.14 m, to the bridge's own. `usps-chicago-pdc` leaves its strip of this walk out when it is given `depth` 3 or less.
 - **Assumed:** what the walls look like, their openings, railings, lamps and lane lines. No photo was used for them.
 - **Simplified:** the last 25 m at Roosevelt Rd is eased down 0.6 m to meet the ground.
 - **Finished state:** the 2025 aerial shows Canal St north of Harrison St torn up for rebuilding; it's drawn as if finished.

@@ -6,6 +6,7 @@ import { buildCanalStation } from "../../canal-station/canal-station.js";
 import { buildUsCustomsHouse } from "../../us-customs-house/us-customs-house.js";
 import { buildUspsChicagoPdc } from "../../usps-chicago-pdc/usps-chicago-pdc.js";
 import { buildOldPostOffice } from "../../old-post-office/old-post-office.js";
+import { buildHarrisonStreetBridge } from "../../harrison-street-bridge/harrison-street-bridge.js";
 export { CANAL_STREET_VIADUCTS_CENTRE };
 export function buildCanalStreetScene({ THREE, origin = CANAL_STREET_VIADUCTS_CENTRE }) {
   const g = new THREE.Group(), up = (o, id) => { o.position.y += LIFTS[id]; g.add(o); };
@@ -15,5 +16,6 @@ export function buildCanalStreetScene({ THREE, origin = CANAL_STREET_VIADUCTS_CE
   up(buildUsCustomsHouse({ THREE, origin, parking: false }), "us-customs-house");
   up(buildUspsChicagoPdc({ THREE, origin, depth: LIFTS["usps-chicago-pdc"] }), "usps-chicago-pdc");
   up(buildOldPostOffice({ THREE, origin }), "old-post-office");
+  g.add(buildHarrisonStreetBridge({ THREE, origin }));
   return g;
 }

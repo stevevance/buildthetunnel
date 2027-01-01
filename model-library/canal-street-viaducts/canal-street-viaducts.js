@@ -4,7 +4,7 @@
 //
 // Coordinates: local metres from CANAL_STREET_VIADUCTS_CENTRE, x east, z south, y up. y = 0 is the ground around, 180.8 m NAVD88 (Clinton St).
 // Measured: every elevation, the 2022 Cook County LiDAR's bare earth along each street's center line, every 12 m or less (+-0.1 m); center lines,
-//   OpenStreetMap; curbs and walls, the 2025 county aerial (+-0.7 m).
+//   OpenStreetMap; curbs and walls, the 2025 county aerial (+-0.7 m; Harrison St east of Canal St +-0.3 m).
 // Assumed: walls, openings, railings and lamps, which no photo was used for; lane lines (the aerial shows Canal St north of Harrison St torn up for
 //   rebuilding, so this is its finished state); the last 25 m at Roosevelt Rd, eased down 0.6 m to meet the ground.
 // Left out: the Congress Pkwy ramps that cross Canal St, the Harrison St bridge, the rail yards, and Canal St north of Van Buren St (it stays up there).
@@ -78,7 +78,7 @@ export function buildCanalStreetViaducts({ THREE, origin = C0, plinths = true })
   for (const [a, b, rail] of [[-186, -126, true], [-126, -60, false], [-33, 25.6, true], [120.4, 193, true], [220, 455, true]]) { S.walk(a, b, WC, WO, -1); S.wall(a, b, WO, -1, { rail: rail && b < 330 }); }
   for (const [a, b] of [[-186, -126], [-33, 25.6], [126, 193], [220, 320]]) S.lamps(a + 8, b, 30, (z) => WC(z) - 0.8, -1);
   for (const [a, b, rail] of [[126, 191, true], [213, 260, true], [260, 455, false]]) { S.walk(a, b, EC, EO, 1); S.wall(a, b, EO, 1, { rail, bays: rail }); }
-  S.lamps(140, 440, 30, (z) => EC(z) + 0.8, 1);
+  for (const [a, b] of [[140, 185], [230, 440]]) S.lamps(a, b, 30, (z) => EC(z) + 0.8, 1);                     // none in the mouth of Taylor St
   S.wall(-63, -37, EO, 1, { rail: false });                                                                                // under the post office's truck gate
   for (const [a, b] of [[-296, -65], [-29, 188], [225, 446]]) { for (const d of [-0.16, 0.16]) S.line("yellow", a, b, (z) => xc(z) + d, 0.12); for (const k of [0.27, 0.73]) S.line("white", a, b, mid(WC, EC, k), 0.12, 3); }
   for (const z of [-299, -62.5, -31, 190.5, 222.5]) S.zebra(z, WC(z), EC(z));
@@ -95,12 +95,20 @@ export function buildCanalStreetViaducts({ THREE, origin = C0, plinths = true })
     const m = (nC + sC) / 2; for (const d of [-0.16, 0.16]) X.line("yellow", x0 + 6, x1 - 6, C(m + d), 0.12); return X; };
   { const X = cross(HARRISON, -127, -27, -322.2, -318.6, -306, -302.6, { noS: true, rail: false }); X.lamps(-110, -40, 32, C(-319.4), -1); X.zebra(-30, -318.6, -306);
     X.face("wall", -127, -27, C(-304.6), C(0), (x) => HARRISON(x) - 0.14, 1); X.top("road", -127, -27, C(-306), C(-304.6), -0.14); }
-  { const X = cross(HARRISON, 4, 232, -325.6, -321.8, -308, -304, { noS: true }); X.top("road", 4, 197, C(-308), C(-303), -0.14); X.walk(197, 232, C(-308), C(-304), 1); X.wall(197, 232, C(-304), 1); X.end(232, -325.6, -304, 1); X.lamps(20, 230, 34, C(-321), -1); X.zebra(6.5, -321.8, -308); }
-  { const X = cross(POLK, -122, -20.5, -59.8, -55.5, -37.2, -33.2, { rail: false }); X.lamps(-108, -30, 32, C(-37.9), 1); X.zebra(-23, -55.5, -37.2); }
+  // Harrison St from Canal St to the bridge. It isn't square to Canal: every edge drifts north going east (2025 aerial, +-0.3 m). This model draws both
+  // sidewalks whole, out to the post office's wall on the north and the mail plant's terrace wall on the south, and lifts them onto the bridge's
+  { const nO = table([[4, -322.1], [107, -324.3], [117, -324.9], [190, -325.4], [232, -325.9]]), nC = table([[4, -319.8], [25, -320], [90, -320.6], [150, -321.1], [200, -321.8], [232, -322.2]]);
+    const sC = table([[4, -305], [50, -305.4], [90, -306.3], [130, -307.2], [170, -308.1], [200, -308.6], [232, -308.75]]), sO = table([[4, -301.9], [197, -305.5], [232, -305.1]]);
+    const on = table([[205, 0], [232, 1]]), hR = (x) => HARRISON(x) + 0.14 * on(x), hW = (x) => hR(x) + 0.3 * on(x), X = street("x", hR), Y = street("x", hW), m = mid(nC, sC);   // on: up to the bridge's road and walks
+    X.road(4, 232, nC, sC); for (const d of [-0.16, 0.16]) X.line("yellow", 10, 231, (x) => m(x) + d, 0.12); X.zebra(6.5, nC(6.5), sC(6.5));
+    for (const [c, w, k] of [[nC, nO, -1], [sC, sO, 1]]) { Y.top("walk", 4, 232, c, w, 0); Y.face("walk", 4, 232, c, (x) => hR(x) - 0.15, hW, -k); }
+    for (const [a, b, rail] of [[4, 107, false], [107, 117, true], [117, 190, false], [190, 232, true]]) Y.wall(a, b, nO, -1, { rail });                     // buildings stand against the rest
+    Y.wall(4, 197, sO, 1, { rail: false }); Y.wall(197, 232, sO, 1); X.end(232, -325.9, -305.1, 1); Y.lamps(20, 230, 34, (x) => nC(x) - 0.8, -1); }
+  { const X = cross(POLK, -122, -20.5, -59.8, -55.5, -37.2, -33.2, { rail: false }); X.lamps(-108, -30, 32, C(-36.4), 1); X.zebra(-23, -55.5, -37.2); }
   { const X = cross(TAYLOR, -116, -13.2, 193, 197, 215.4, 219.6, { rail: false }); X.lamps(-100, -20, 32, C(196.2), -1); X.zebra(-16, 197, 215.4); }
   { const X = cross(TAYLOR, 15.9, 96, 191, 193.6, 210.4, 213, { bays: true }); X.end(96, 191, 213, 1); X.lamps(30, 90, 30, C(192.8), -1); X.zebra(18.5, 193.6, 210.4); }
-  { const X = cross(VANBUREN, -128, -51.5, -584.6, -580.8, -565.4, -561.8, { rail: false }); X.lamps(-110, -56, 27, C(-580), -1); X.zebra(-54, -580.8, -565.4); }
-  { const X = cross(VANBUREN, -16, 127, -592, -588, -567.6, -563.6); X.end(127, -592, -563.6, 1); X.lamps(0, 120, 30, C(-587.2), -1); X.zebra(-13.5, -588, -567.6); }
+  { const X = cross(VANBUREN, -128, -51.5, -584.6, -580.8, -565.4, -561.8, { rail: false }); X.lamps(-110, -56, 27, C(-581.6), -1); X.zebra(-54, -580.8, -565.4); }
+  { const X = cross(VANBUREN, -16, 127, -592, -588, -567.6, -563.6); X.end(127, -592, -563.6, 1); X.lamps(0, 120, 30, C(-588.8), -1); X.zebra(-13.5, -588, -567.6); }
 
   // ---- the lower walls of two buildings whose models start at the street ----
   if (plinths) { const ring = (pts, y1) => { const A = pts.reduce((s, p, i) => { const q = pts[(i + 1) % pts.length]; return s + p[0] * q[1] - q[0] * p[1]; }, 0) > 0 ? 1 : -1; pts.forEach((p, i) => { const q = pts[(i + 1) % pts.length], L = Math.hypot(q[0] - p[0], q[1] - p[1]), n = [(q[1] - p[1]) / L * A, 0, -(q[0] - p[0]) / L * A];
