@@ -2,10 +2,6 @@
 
 For `model-library/chicago-blue-entrance/chicago-blue-entrance.js`.
 
-| File | What | Source | License |
-|------|------|--------|---------|
-| `cta-ynb-grand-rendering.jpg` | CTA's rendering of a "Your New Blue" entry kiosk at Grand (the same program and kiosk type as Chicago's, 2019-20) | CTA, Your New Blue improvements page, https://www.transitchicago.com/ynb-improvements/ (`/assets/1/6/ynb_grand.jpg`) | CTA public page |
-
 Private (in `private/`, gitignored; Nearmap, used with Steven's OK, November 27-28, 2026):
 
 | File | What |
@@ -16,6 +12,9 @@ Private (in `private/`, gitignored; Nearmap, used with Steven's OK, November 27-
 
 Not saved as images:
 
+- CTA's rendering of a "Your New Blue" entry kiosk at Grand (the same program and kiosk type as Chicago's, 2019-20), on
+  CTA's improvements page, https://www.transitchicago.com/ynb-improvements/ (`/assets/1/6/ynb_grand.jpg`). No open license
+  found, so the copy that was in `refs/` was removed on January 1, 2027, at Steven's request.
 - Chicago-L.org, Chicago (Milwaukee-Dearborn) station page, https://www.chicago-l.org/stations/chicago-milwaukee.html: the
   three stairways (west, island, north), the island stairway closed February 6-24, 2020 for its kiosk, the enclosures
   prefabricated in steel and set on new foundations.

@@ -18,7 +18,7 @@
 //   - Which entrance and when: Chicago-L.org's station page (the island stairway closed for the kiosk February 6-24, 2020;
 //     the other two stairways got theirs the same winter) and CTA's "Your New Blue" improvements page ("new entry kiosks at
 //     each stair opening", granite treads and risers, glazed tile, lighting), with its rendering of a kiosk at Grand
-//     (model-library/chicago-blue-entrance/refs/cta-ynb-grand-rendering.jpg: a steel-framed glass kiosk, steel panels low on the sides,
+//     (transitchicago.com/ynb-improvements, not kept here: a steel-framed glass kiosk, steel panels low on the sides,
 //     the station's sign high on the end).
 //   - Where: OpenStreetMap (November 2026): the railway=subway_entrance node 2162253293 (-87.6550095, 41.8961233) on the
 //     island, and its building, city-wide.js i = 9491. The station node is 736035818.
