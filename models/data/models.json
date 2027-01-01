@@ -1418,50 +1418,154 @@
       "film": "hp",
       "status": "Exists",
       "where": "1801 W Jackson Blvd, Near West Side",
-      "line": "The Blackhawks' practice and community ice arena (renamed the Blackhawks Ice Center in 2026), as it stands at the end of 2026.",
+      "line": "The Blackhawks' practice and community ice arena (renamed the Blackhawks Ice Center in 2026), with its expansion, entrance and grounds as they stand at the end of 2026.",
       "seo": "The Blackhawks' practice and community ice arena, renamed the Blackhawks Ice Center in 2026. 3D model with a free GLB download.",
       "stills": [
         {
-          "src": "img/fifth-third-arena/01-aerial-northwest.jpg",
-          "thumb": "img/fifth-third-arena/01-aerial-northwest-t.jpg",
-          "caption": "Aerial northwest",
+          "src": "img/fifth-third-arena/01-jackson-blvd-entrance.jpg",
+          "thumb": "img/fifth-third-arena/01-jackson-blvd-entrance-t.jpg",
+          "caption": "The entrance on Jackson Blvd",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/fifth-third-arena/02-street-jackson-looking-east.jpg",
-          "thumb": "img/fifth-third-arena/02-street-jackson-looking-east-t.jpg",
-          "caption": "Street jackson looking east",
+          "src": "img/fifth-third-arena/02-aerial-from-the-northwest.jpg",
+          "thumb": "img/fifth-third-arena/02-aerial-from-the-northwest-t.jpg",
+          "caption": "From the northwest",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/fifth-third-arena/03-street-wood-looking-southwest.jpg",
-          "thumb": "img/fifth-third-arena/03-street-wood-looking-southwest-t.jpg",
-          "caption": "Street wood looking southwest",
+          "src": "img/fifth-third-arena/03-aerial-from-the-southeast.jpg",
+          "thumb": "img/fifth-third-arena/03-aerial-from-the-southeast-t.jpg",
+          "caption": "From the southeast",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/fifth-third-arena/04-detail-entrance-pavilion.jpg",
-          "thumb": "img/fifth-third-arena/04-detail-entrance-pavilion-t.jpg",
-          "caption": "Detail entrance pavilion",
+          "src": "img/fifth-third-arena/04-jackson-blvd-garden.jpg",
+          "thumb": "img/fifth-third-arena/04-jackson-blvd-garden-t.jpg",
+          "caption": "The garden on Jackson Blvd",
           "w": 1400,
           "h": 788
         },
         {
-          "src": "img/fifth-third-arena/05-from-jackson-blvd-north.jpg",
-          "thumb": "img/fifth-third-arena/05-from-jackson-blvd-north-t.jpg",
-          "caption": "From jackson blvd north",
+          "src": "img/fifth-third-arena/05-southwest-corner.jpg",
+          "thumb": "img/fifth-third-arena/05-southwest-corner-t.jpg",
+          "caption": "The southwest corner",
           "w": 1400,
           "h": 788
         }
       ],
-      "glb": "fifth-third-arena.glb",
-      "glbBytes": 181748,
-      "triangles": 4383,
-      "materials": 16,
-      "sources": "OSM; Cook County LiDAR (2022); NAIP aerial; Chicago YIMBY photos (2025); Generator Studio rendering (2023)"
+      "glb": "fifth-third-arena-v2.glb",
+      "glbBytes": 989768,
+      "triangles": 59781,
+      "materials": 39,
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); the City's planned development drawings; Steven Vance's photos (2026)"
+    },
+    {
+      "slug": "southgate-market",
+      "name": "Southgate Market",
+      "kind": "existing",
+      "film": "standalone",
+      "status": "Exists",
+      "where": "1101 S Canal St, South Loop",
+      "line": "A five-level shopping center with parking on its roof, between Taylor St and Roosevelt Rd. Its north wall and parts of the south wall are assumed.",
+      "seo": "Southgate Market, a five-level South Loop shopping center with parking on its roof. 3D model with a free GLB download.",
+      "stills": [
+        {
+          "src": "img/southgate-market/01-from-the-northwest.jpg",
+          "thumb": "img/southgate-market/01-from-the-northwest-t.jpg",
+          "caption": "From Canal and Taylor Sts",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/southgate-market/02-canal-st-front.jpg",
+          "thumb": "img/southgate-market/02-canal-st-front-t.jpg",
+          "caption": "Canal St front",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/southgate-market/03-entrance.jpg",
+          "thumb": "img/southgate-market/03-entrance-t.jpg",
+          "caption": "The entrance on Canal St",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/southgate-market/04-from-the-southwest.jpg",
+          "thumb": "img/southgate-market/04-from-the-southwest-t.jpg",
+          "caption": "From the southwest",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/southgate-market/05-garage-ramp.jpg",
+          "thumb": "img/southgate-market/05-garage-ramp-t.jpg",
+          "caption": "The garage ramp on the east side",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "southgate-market.glb",
+      "glbBytes": 4012904,
+      "triangles": 58037,
+      "materials": 39,
+      "sources": "Cook County LiDAR (2022) and orthophoto (2025); OSM; Warren LeMay's photos (2024); Steven Vance's photos (2011, 2016)"
+    },
+    {
+      "slug": "northwestern-campus",
+      "name": "Northwestern University, Evanston campus",
+      "kind": "existing",
+      "film": "hp",
+      "status": "Exists",
+      "where": "Evanston, on Lake Michigan",
+      "line": "The lakefront campus and its lagoon, with University Hall, Deering Library, the Kellogg Global Hub and Millar Chapel in detail and the other buildings simpler.",
+      "seo": "Northwestern University's lakefront campus in Evanston, with University Hall, Deering Library and the Kellogg Global Hub. 3D model with a free GLB download.",
+      "stills": [
+        {
+          "src": "img/northwestern-campus/01-from-the-lake.jpg",
+          "thumb": "img/northwestern-campus/01-from-the-lake-t.jpg",
+          "caption": "From the lake",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/northwestern-campus/02-kellogg-global-hub.jpg",
+          "thumb": "img/northwestern-campus/02-kellogg-global-hub-t.jpg",
+          "caption": "Kellogg Global Hub",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/northwestern-campus/03-deering-library.jpg",
+          "thumb": "img/northwestern-campus/03-deering-library-t.jpg",
+          "caption": "Deering Library",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/northwestern-campus/04-millar-chapel.jpg",
+          "thumb": "img/northwestern-campus/04-millar-chapel-t.jpg",
+          "caption": "Millar Chapel",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/northwestern-campus/05-aerial-from-the-southwest.jpg",
+          "thumb": "img/northwestern-campus/05-aerial-from-the-southwest-t.jpg",
+          "caption": "From the southwest",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "northwestern-campus.glb",
+      "glbBytes": 5754272,
+      "triangles": 141735,
+      "materials": 26,
+      "sources": "OSM; Cook County LiDAR (2022) and orthophoto (2025); openly licensed photos"
     },
     {
       "slug": "prairie-material",
@@ -2958,6 +3062,62 @@
       "triangles": 2092,
       "materials": 10,
       "sources": "Wikimedia Commons photos"
+    },
+    {
+      "slug": "cta-3200-train",
+      "name": "CTA 3200-series 'L' train",
+      "kind": "trains",
+      "film": "hp",
+      "status": "Exists",
+      "where": "An eight-car Brown Line train",
+      "line": "Fluted stainless cars, signed for Kimball, with the run number in the cab window.",
+      "seo": "CTA's 3200-series 'L' train, as an eight-car Brown Line train to Kimball. 3D model with a free GLB download.",
+      "stills": [
+        {
+          "src": "img/cta-3200-train/01-brown-line.jpg",
+          "thumb": "img/cta-3200-train/01-brown-line-t.jpg",
+          "caption": "Brown Line train",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-3200-train/02-cab.jpg",
+          "thumb": "img/cta-3200-train/02-cab-t.jpg",
+          "caption": "The cab end",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-3200-train/03-side.jpg",
+          "thumb": "img/cta-3200-train/03-side-t.jpg",
+          "caption": "Side",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-3200-train/04-from-above.jpg",
+          "thumb": "img/cta-3200-train/04-from-above-t.jpg",
+          "caption": "From above",
+          "w": 1400,
+          "h": 788
+        },
+        {
+          "src": "img/cta-3200-train/05-rear.jpg",
+          "thumb": "img/cta-3200-train/05-rear-t.jpg",
+          "caption": "Rear",
+          "w": 1400,
+          "h": 788
+        }
+      ],
+      "glb": "cta-3200-train.glb",
+      "glbBytes": 1409584,
+      "triangles": 25192,
+      "materials": 8,
+      "sources": "Openly licensed photos (CC BY, CC BY-SA)",
+      "view": {
+        "target": "51.5m 1.9m 0m",
+        "orbit": "58deg 80deg 19m"
+      }
     },
     {
       "slug": "cta-5000-train",
