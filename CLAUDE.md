@@ -144,7 +144,7 @@ the aerial shot, the cab through Union Station, and the Foundry Park → Soldier
 
 **Modeling a place for a film** (a building, station, bridge, yard): follow
 `brag-output/2026-11-24-cab-ride-hyde-rogers/MODELING.md`, which covers the tiers and budgets (time, tokens,
-triangles, materials), sources, deliverables, stills, the GLB export, the report and a brief template for subagents.
+triangles, materials), sources, not copying the renderings of an unfinished building, deliverables, stills, the GLB export, the report and a brief template for subagents.
 
 Scene notes:
 - Underground stations are boxes (`PLAT_*`, `CEIL`), except **Union Station and

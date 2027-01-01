@@ -15,8 +15,8 @@ The coordinator picks a tier before launching. Budgets are caps, not targets.
 |---|---|---|---|---|---|---|
 | XS | One part of one model: its trees, its roof units, one wrong color | 10 min | 80,000 | 20 | 5,000 | 10 |
 | S | One object or a fix: a subway entrance, a sign, a bridge correction, a polish pass on one model | 10 min | 120,000 | 35 | 15,000 | 15 |
-| M | One building or a station without renderings to match; the default | 20 min | 200,000 | 55 | 60,000 | 40 |
-| L | A station matched view by view to renderings, a complex (stadium, shopping center), a shared parts kit | 30 min | 300,000 | 80 | 150,000 | 60 |
+| M | One building or a station without photos to match view by view; the default | 20 min | 200,000 | 55 | 60,000 | 40 |
+| L | A station matched view by view to photos, a complex (stadium, shopping center), a shared parts kit | 30 min | 300,000 | 80 | 150,000 | 60 |
 
 - **Aim for 80% of every cap.** Past runs often landed 15–30% over the cap they were given (`MODELING-LOG.md`), so plan to
   finish early.
@@ -50,7 +50,8 @@ before had been approved in full, so waiting for that approval changed nothing).
 1. Research and measure (phase 1), starting from the site pack ("Building faster").
 2. **Write down 8-12 specific details**, most telling first. For each: what it is, its material and condition, where it goes, and
    the photo or drawing that shows it, or "assumed". "Rusted steel channels on the north wall's end block (ssw-1.jpg)", not
-   "metal details". Give the measured dimensions with it.
+   "metal details". Give the measured dimensions with it. For a place that isn't finished, list only what "Places that aren't finished"
+   lets the model take, and what it leaves out.
 3. Save the list as `refs/DETAILS-<date>.md`, 40 lines at most, and **build it straight away**. No separate build plan.
 4. **Stop and ask only about a real choice**: which state or date to show, going over the tier's triangles, a source that needs
    permission, or evidence that contradicts itself on something large. Otherwise take the best-supported option and report it.
@@ -109,21 +110,57 @@ node tools/model-views.mjs --model <slug> --check --tier <tier> [--devmap] [--ex
 - **Add `film:<seconds>`** for a model in the film: the contact sheet then shows it from the film's own camera at that second, and warns when
   it's out of the picture. It draws the model alone, with no neighbors, haze or blur, so one real film frame is still needed at the end.
   If it says no cameras are saved, run `node tools/stills.mjs --cameras` once.
-- **Use `--ref`** to put a photo or rendering beside the model from the same viewpoint, and fix what differs.
+- **Use `--ref`** to put a photo beside the model from the same viewpoint, and fix what differs. Never match a model to a rendering of a place that isn't
+  finished: put them side by side only to check that the model isn't a copy ("Places that aren't finished").
 - **Don't write your own** views, count, check or GLB script. If the tool lacks something, say so in the report.
 
 ## Look and invention
 
-- **Make visuals look better.** Aim for a polished model, not the simplest one that fits the brief.
+- **Make visuals look better.** Aim for a polished model, not the simplest one that fits the brief. A place that isn't finished still gets clean
+  edges and good colors, but a plain design (next section).
 - **From above and from the street, equally.** Roofs and top floors get as much detail as entrances, storefronts and sidewalks.
   Look at both on the contact sheet. If the tier can't hold both, tell the coordinator, who moves the model up a tier rather
   than dropping one.
 - **Light aging on every existing building:** slight color variation and grime, listed as assumed where no photo shows it.
   Stronger wear (rust, stains, patched brick) only where a photo shows it. Proposed and brand-new buildings look new.
 - **Match colors to photos in daylight.** Compare with `--ref` before settling a wall's base color.
-- **The building needs a source:** its shape, height, facade and entrances come from a photo, drawing or measurement.
+- **The building needs a source:** its shape, height, facade and entrances come from a photo, drawing or measurement. For a place that isn't finished,
+  the facade is a plain one of our own.
 - **Small things may be invented** where they're plausible and no source shows them: planting, street furniture, rooftop
   units. List each one under "assumed" in `<slug>.md`. Never invent signs, names or artwork. (2026-12-21)
+
+## Places that aren't finished: don't copy the renderings
+
+Steven, 2027-01-01. This covers every model of someone else's project that is proposed or under construction, and the "finished" version of one still
+going up. The model should be recognizable as the project, but not an exact or nearly exact copy of its rendering: the design, drawings and renderings are
+other people's work. Chicago Cityscape's `docs/models.md` has the same rule.
+
+1. **Take the facts:** location, footprint, height, number of floors, setbacks, the overall shape, where the entrances, balconies and open space are, and
+   the general materials and colors ("dark metal frame, blue glass"). Get them from the ordinance's text and exhibits, permits and our own photos first.
+   Use a rendering only to answer a question those leave open.
+2. **Simplify the design:** a plain, regular facade with the right number of floors and roughly the right rhythm. Don't measure or trace panel layouts,
+   ornament, screens, lighting, landscaping or furniture from a rendering or an elevation, and never use either as a texture.
+3. **Leave out the artwork:** no sculpture, mural, patterned screen, sign or logo in its own design. Draw a plain block or base where a sculpture goes, and
+   one flat color where a mural or patterned screen goes. An artist can own the artwork separately from the building, so this one still applies after the
+   building is finished, unless Steven says otherwise.
+4. **Don't recreate a rendering's picture:** choose our own views, not the rendering's angle, lighting or staging.
+5. **Say so** in `<slug>.md` and the report: the model is simplified, and what was left out.
+6. **Check before it's published:** put the model beside each rendering that was opened. If someone could take it for a copy, simplify it more.
+7. **When the place is finished,** add the detail from our own photos or openly licensed ones, not from the renderings.
+
+Chicago Cityscape's simplified 410 N Elizabeth (`js/models/elizabeth-410-simple.js` and `elizabeth-410-finished-simple.js`, website pull request 2517) is the
+example to follow. Models made before this rule haven't been changed; simplify one the next time it's edited.
+
+## Replacing a model with a simplified or open-source one
+
+Steven, 2027-01-01, for `elizabeth-410` (simplified) and `prairie-material` (remade from open sources only).
+
+- **Write a new file** rather than edit the old one, and keep the model's slug, so its page keeps its address. To remake one from open sources, write new
+  code from the open sources, not from the old model.
+- **Don't lose the old one.** Chicago Cityscape moves it to `docs/archive/3d-models/`, which never ships to its website. Here it stays in git's history: write
+  the last commit that has it in `<slug>.md`.
+- **Two models here are older than Cityscape's:** `elizabeth-410` and `prairie-material` were replaced there (website pull requests 2517 and 2526), not here yet. Don't copy
+  these old ones to Cityscape's `js/models/`.
 
 ## Using fewer tokens
 
@@ -157,7 +194,7 @@ that source out and names it in its report.
 
 | | Sources |
 |---|---|
-| Allowed | OpenStreetMap; the 2022 Cook County LiDAR (`cook-county-lidar` skill); Cook County orthophotos (e.g. `CookOrtho2025`); USDA NAIP; openly licensed Wikimedia Commons photos; Flickr photos under generous licenses (CC0, Public Domain Mark, CC BY, CC BY-SA; prefer these over news photos); Daniel Schell's photos; Chicago Park District photos (kept in `private/`); public documents from the City, Cook County, CTA, Metra and Plan Commission (decks, PD ordinances, landmark reports, drawings); renderings and drawings of a project by its designer or developer, wherever they were published, news sites included (they belong to the designer, who released them to promote the project; credit the designer and keep them in `private/`) |
+| Allowed | OpenStreetMap; the 2022 Cook County LiDAR (`cook-county-lidar` skill); Cook County orthophotos (e.g. `CookOrtho2025`); USDA NAIP; openly licensed Wikimedia Commons photos; Flickr photos under generous licenses (CC0, Public Domain Mark, CC BY, CC BY-SA; prefer these over news photos); Daniel Schell's photos; Chicago Park District photos (kept in `private/`); public documents from the City, Cook County, CTA, Metra and Plan Commission (decks, PD ordinances, landmark reports, drawings); renderings and drawings of a project by its designer or developer, wherever they were published, news sites included (they belong to the designer, who released them to promote the project; credit the designer, keep them in `private/`, and for a place that isn't finished use them only as "Places that aren't finished" allows) |
 | Ask the user first | Local news sites' own photos (WTTW, Block Club, Chicago YIMBY and the like; reading an article for facts is fine), Nearmap, Mapillary (license notes: `refs/MAPILLARY.md`), anything else not listed. An approval covers that one task only |
 | Never | Google Maps in any form (Street View, satellite, 3D), YoChicago |
 
@@ -174,6 +211,12 @@ that source out and names it in its report.
   - **Write each source down when you open it**, not at the end. The Sources section of `<slug>.md` has one row per image, drawing or
     dataset: file, link to its page, author or publisher, license, date, what it shows, and what the model took from it. Copy the author
     and license from the photo's own page. Say "not used" for one that was looked at and not used.
+  - **Name each document exactly, with a link** (Steven, 2027-01-01): its title, who published it, its date, what the model took from it, and the address where you opened
+    it. "CDOT's plans" or "drawings of the project" isn't enough. When the agency's own site doesn't have it, link the article that published it. Say so when
+    it isn't online. The same goes for data: which year's aerial, and what was measured on it.
+  - **Credit the designer** when a public document names the architect or another designer: the role that document gives, and a link to it.
+  - **Prefer open sources** when either would do. Steven's Flickr (`jamesbondsv`) is a good place to look. Check each photo's own license: many are
+    CC BY-NC-SA 2.0, not 4.0.
   - **Say whether they're all open**, on a line of its own under that table: `Open sources only: yes` or `no`, with what makes it no. Yes means nothing but
     public data, public records, openly licensed or public domain photos, and Steven's own photos. A rendering, a designer's drawing, someone else's
     private photo, a noncommercial photo, Nearmap, Mapillary or Look Around makes it no.
@@ -220,7 +263,7 @@ Every model, with `<slug>` in kebab case (e.g. `howard-clark`):
    | 2–3 | Street level |
    | 4 | A detail or platform-level view |
    | 5 | The film frame where the place shows (if in view) |
-   | 6+ | Side by side against each rendering, when there are renderings |
+   | 6+ | Side by side against each photo matched with `--ref`; for a place that isn't finished, against each rendering that was opened, to show the model isn't a copy. Keep those out of `refs/` and the public gallery |
 
    - Save them in the session scratchpad under `<slug>/`.
    - Copy them to `~/Desktop/model-previews-2026-11-26/<slug>/`. Never overwrite a file there.
@@ -231,7 +274,7 @@ Every model, with `<slug>` in kebab case (e.g. `howard-clark`):
 8. **The report, under these headings:**
    - Measured
    - Sources: each one used, a statement that nothing outside the allowed list was used, whether they're all open, and the model's two dates
-   - Built, and every assumption
+   - Built, and every assumption; for a place that isn't finished, what was simplified and left out
    - The check's result, and the reason for each warning left (it gives the triangles, materials and build time)
    - Film hook (file:line)
    - Stills
@@ -268,6 +311,8 @@ different from the Mac:
   - Ground below its surroundings shows on the map: its flat ground doesn't hide what's under y = 0 (tested with the ore walls,
     3 m down, 2026-12-21). Draw it at its real depth, with level ground round it.
   - Plants drawn as crossed cards read as crosses from above. Give them a top, or enough blades to look full from there.
+  - Ground beside railroad tracks looks natural (gravel, weeds, grass, brush), not the map's white base (Steven, 2027-01-01). Cityscape's
+    `js/models/rail-verge.js` (website pull request 2525) shows one way.
   - No surface parking lots: a builder option that's on by default, which the map turns off. Baked meshes can't be
     hidden by name.
   - Export the centre, a bbox, and a footprints function for `replaces`.
@@ -300,6 +345,7 @@ This run: research and build in one go
 Film seconds to check: <e.g. film:108 film:114, or "not in view">
 Make visuals look better, from above and from the street. Plausible planting, furniture and rooftop units are fine without a
 source, listed as assumed. Light aging if the building exists; new if it's proposed.
+Finished? <yes | no: follow "Places that aren't finished": plain facade, no artwork, don't copy the renderings>
 Sources known so far: <renderings, drawings, refs/ folders>
 Slug: <slug>
 Running at the same time: <other agents or sessions, and the files they edit>
