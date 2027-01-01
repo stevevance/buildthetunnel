@@ -74,6 +74,8 @@ What's above describes the two-platform design. The gallery's stills and GLB (v2
 
 - The model only left room for the freight track; now it draws it: one track on its own ballast, no wires, on the film's route
   (`FREIGHT`, from `assets/low-line-route.js`), a little past both ends of the platform.
-- 24,966 triangles, 35 materials; with the train 51,058 and 56.
+- The ground on both sides is `rail-verge.js`: gravel, weeds, grass and brush instead of a bare base, after Cook County's 2022 and
+  2025 aerial photos of the railroad's land (looked at, not traced; each plant is made up). `verge: false` leaves it out.
+- 39,967 triangles, 37 materials; with the train 66,059 and 58.
 - Chicago Cityscape's copy is the same. Its track model (`js/models/crosstowner-track-halsted.js`, not in this library) carries
   the freight track on south to the north portal. The stills and the GLB here are still the old ones.

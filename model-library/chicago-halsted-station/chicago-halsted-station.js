@@ -27,6 +27,7 @@
  *     boarding), one island 7.5 m wide, 176.5 m long; its canopy 4.45 m up.
  *   - One freight track passing on the right, about 10 m from the line, on the film's layout: single, without wires, level with
  *     our tracks (added 2027-01-01; the mezzanine's columns already cleared it).
+ *   - The rough ground on both sides of the tracks (rail-verge.js, 2027-01-01): gravel, weeds, grass and brush, after the county's aerial photos.
  *   - The mezzanine's girders 1.2 m deep, about 7.2 m clear over the rail; stairs of 40 steps over 15 m; the house 12.5 m
  *     long, 17.6 m wide, its roof 5.4 m up.
  *   - Signs: the station's name along the platforms, hung for arriving trains and along the canopy's front; exit signs
@@ -35,10 +36,11 @@
  *     its cab where the film's stops.
  *
  * Sources: chicago-halsted-station.md (the Ede-Wageningen roof references). Counts (userData.counts; checked
- * by scripts/standalone-export-glb.mjs): 24,966 triangles, 35 materials, 967 instances; with the
- * train 51,058 triangles and 56 materials. No surface parking lots in the model.
+ * by scripts/standalone-export-glb.mjs): 39,967 triangles, 37 materials, 1,944 instances; with the
+ * train 66,059 triangles and 58 materials. No surface parking lots in the model.
  */
 import { buildCrossTowner } from "../crosstowner-train/crosstowner-train.js";
+import { VERGE_STATION, buildRailVerge, railVergeOutline } from "./rail-verge.js";
 
 export const CHICAGO_HALSTED_STATION_CENTRE = [-87.64730, 41.89551];
 export const CHICAGO_HALSTED_STATION_GROUND_NAVD88 = 180.5;
@@ -129,11 +131,11 @@ const SITE = (() => {
   for (let d = D1; ; d = Math.max(d - 10, D_START)) { beside.push(pt(d, freight(d) + 2.1)); if (d <= D_START) break; }
   const L = P.RW + 0.45, end = (l) => Math.max(P.R1(l) + 0.45, reach(l) + 0.6);
   const roof = [pt(P.R0(-L) - 0.45, -L), pt(end(-L), -L), pt(end(L), L), pt(P.R0(L) - 0.45, L)];
-  return [band, roof, beside];
+  return [band, roof, beside, railVergeOutline(VERGE_STATION).map(loc)];
 })();
 const offset = (origin) => { const k = 111320 * Math.cos(origin[1] * Math.PI / 180); return [(C0[0] - origin[0]) * k, (origin[1] - C0[1]) * KZ]; };
 const ring = (poly, origin) => { const [ox, oz] = offset(origin); const r = poly.flatMap(([x, z]) => [x + ox, z + oz]); return [...r, r[0], r[1]]; };
-// The footprint (the platforms and tracks; the mezzanine, house and roof; the freight track) as closed rings of local metres [x, z, ...]
+// The footprint (the platforms and tracks; the mezzanine, house and roof; the freight track; the rough ground beside them) as closed rings of local metres [x, z, ...]
 // round origin: clear the city layer's boxes and trees inside
 export function chicagoHalstedStationSite(origin = CHICAGO_HALSTED_STATION_CENTRE) { return SITE.map((p) => ring(p, origin)); }
 export const CHICAGO_HALSTED_STATION_BBOX = (() => {             // [W, S, E, N], the model's extent
@@ -149,9 +151,9 @@ export const CHICAGO_HALSTED_STATION_HALSTED_OPENING = (() => {
 })();
 
 // ---------- the model ----------
-// train: a CrossTowner
+// verge: the rough ground beside the tracks (rail-verge.js). train: a CrossTowner
 // X1 standing at the northbound platform (assets/crosstowner-train.js)
-export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STATION_CENTRE, tracks = true, interior = true, signs = true, train = false } = {}) {
+export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STATION_CENTRE, tracks = true, interior = true, signs = true, train = false, verge = true } = {}) {
   const scene = new THREE.Group();
   const V3 = (a) => new THREE.Vector3(a[0], a[1], a[2]);
   const atV = (d, side = 0, up = 0) => { const q = at(d, side, up); return { p: new THREE.Vector3(q.x, q.y, q.z), tan: V3(q.tan), right: V3(q.right) }; };
@@ -268,6 +270,9 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
     for (let i = 0; i < nF; i++) { const d = FD0 + 0.3 + i * 0.65; place(freightTies, i, d, freight(d), -0.04); }
     freightTies.name = "freight ties"; scene.add(freightTies);
   }
+
+  /* the rough ground on both sides of the tracks: gravel, weeds, grass, brush */
+  if (verge) scene.add(buildRailVerge({ THREE, place: (lng, lat) => loc([lng, lat]), from: VERGE_STATION }));
 
   /* the island platform, its canopy, signs and stair (the film's islandStation) */
   const nameTex = stationName();
@@ -622,12 +627,12 @@ export function buildChicagoHalstedStation({ THREE, origin = CHICAGO_HALSTED_STA
     scene.add(trainGroup);                                        // (merged with the rest, by material)
   }
 
-  /* gather every plain mesh into one per material; the instanced ones stay as they are */
+  /* gather every plain mesh into one per material; the instanced ones, and the ground, stay as they are */
   scene.updateMatrixWorld(true);
   const groups = new Map(), keep = [];
   scene.traverse((o) => {
     if (!o.isMesh) return;
-    if (o.isInstancedMesh) { keep.push(o); return; }
+    if (o.isInstancedMesh || o.material.vertexColors) { keep.push(o); return; }   // (the verge's ground has its colors in its points)
     const g = (o.geometry.index ? o.geometry.toNonIndexed() : o.geometry.clone()).applyMatrix4(o.matrixWorld);
     if (!g.attributes.normal) g.computeVertexNormals();
     if (!groups.has(o.material)) groups.set(o.material, []);
