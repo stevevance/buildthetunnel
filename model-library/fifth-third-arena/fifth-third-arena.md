@@ -19,12 +19,16 @@ of the public repo.
 | `private/yimby-2023-08-fifth-third-01.png` | same article (2023 massing diagram) | Generator Studio via Chicago YIMBY | rendering | 2023-08 | existing and proposed massing, stepped up to the west | the step between the two new blocks |
 | `private/nhl-2026-03-staircase-entry.png` | https://www.nhl.com/blackhawks/news/release-blackhawks-ice-center-officially-opens-to-public-with-completed-expansion | Chicago Blackhawks | press image | 2026-03-02 | the staircase entry inside | not used in the model (interior) |
 | `ortho-2025.jpg` | https://gis.cookcountyil.gov/imagery/rest/services/CookOrtho2025/ImageServer | Cook County | public | spring 2025, by the foliage | the whole block at 0.5 ft per pixel, the expansion roofed but still a building site to its west and south (an earlier try had failed with HTTP 500) | the east lot's islands, stalls, beds and trees; walks and curbs; Ogden Ave's fence line; the equipment, dock and garden south of the original arena; the west end's trees |
+| `private/pd1309-p4-2024.png`, `-p5-2024.png`, `-p8-2024.png` (and pages 6, 7, 47, 48 of `private/pd1309.pdf`) | https://gisapps.chicago.gov/gisimages/zoning_pds/PD1309.pdf | Generator Studio, in the City of Chicago's Planned Development 1309 (minor change, 2024-09-25; signage plan, 2023-09-14) | public record; designer's drawings | 2024-09-03, 2024-09-04; 2023-08-14 | four elevations at 1/32 in., the entry view, two views from the north-west, the signage plan | the expansion's heights, facades, windows, doors, terrace, fins and colors; where the signs go and their areas |
+| `private/pd1309-p67-68-2016-elevations.png` (and page 66, the green roof plan) | same file | the original arena's designer, in PD 1309 as adopted 2016-02-10 | public record | 2016-01 | the original arena's elevations and green roof plan, before it was built | its glass ribbon, strips and corners, small windows, wall materials |
+| (aerials of 2019, 2022, 2023, 2024, not saved) | https://gis.cookcountyil.gov/imagery/rest/services (CookOrtho2019 to CookOrtho2024) | Cook County | public | spring of each year | the original before the expansion | the three bays on Jackson Blvd, the green roofs, the rooftop units, the ridge line |
 | `pd1309-l003-landscape-plan.png`; whole file `private/pd1309.pdf` | https://gisapps.chicago.gov/gisimages/zoning_pds/PD1309.pdf (page 33; plant list p. 35, fences p. 37, minor change p. 2-8) | City of Chicago, Planned Development 1309, as amended 2023-09-14; drawings by Generator Studio for 1851 Land LLC | public record | 2023-08-17; minor change 2024-09-25 | landscape plan of the expansion's lots, 329 spaces with the original's; 2024 views of the north-west garden | the west and south lots, islands, hedges, new trees, parkway planters, fences, the equipment yard, trash enclosure and monument sign; the garden's seats and gravel |
 | (LiDAR grid, not saved as an image) | Cook County 2022 LiDAR, from `tools/site-pack.py` | Illinois State Geological Survey | public | spring 2022 | heights round the original arena, before the expansion | tree heights, equipment heights, the advertising sign's top (25.7 m) |
 | (bare-earth points) | ISGS `Elevation/IL_Cook_DTM_2022` | Illinois State Geological Survey | public | spring 2022 | Jackson 180.75, Van Buren 180.95, Wood 180.80, Damen 180.72, Adams 181.10, the lot 181.13 m NAVD88 | the block is at grade: no lift needed |
 
-Open sources only: no. The building's facade comes from Chicago YIMBY news photos and Generator Studio renderings (rows marked news photo or
-rendering). The grounds use only public records, public data and OpenStreetMap.
+Open sources only: no. The expansion's facades come from Generator Studio's drawings and views, published in the City's planned development
+file. Since 2027-01-01 nothing in the model rests on the Chicago YIMBY photos or the other news images above: they weren't opened for the redraw.
+The rest uses only public records, public data and OpenStreetMap.
 
 Facts from text (not images): heights 44 ft against the old arena and 52 ft over the west rink, 135,000 sq ft, two
 rinks, 219-space temporary west lot (Urbanize Chicago, Chicago YIMBY, Bisnow, 2023, via search summaries); the name
@@ -34,8 +38,37 @@ patio for 150 (NHL.com release, 2026-03-02); Generator Studio, McHugh Constructi
 
 ## Notes
 
-**Grounds, 2027-01-01.** Redrawn from the landscape plan and the 2025 aerial; the building is unchanged, except that the east wing's coping
-now stops at the core it ran through (it flickered). `parking: false` (or the older `parkingLots: false`) replaces the lots with lawn and a
+**Building, 2027-01-01.** Redrawn: plan from the 2025 aerial (rectified, +-0.3 m), the original's levels from the 2022 LiDAR, the expansion's
+heights and facades from the 2024 elevations. u = metres east of the south-west corner, w = metres north. What changed:
+
+| Part | Before | Now | Evidence |
+|---|---|---|---|
+| Original's low front and east side | white roof | green roof at 10.7 m: u 183 to 209.6 along the front, u 193 to 209.6 down the east side, and across to u 221.6 south of w 22.8 | 2022 to 2025 aerials; LiDAR; 2016 green roof plan |
+| East wing | 4.9 m with a "core" at w 10 to 23 | no core: the 10.7 m block fills the south-east corner, and the 4.8 m wing (w 22.8 to 70.5) has its own green roof and a paved roof terrace (u 212 to 221, w 24 to 33) | LiDAR, aerials |
+| USG Arena | full-height block to Jackson Blvd, 15.85 m | u 3.4 to 48.6, w 0 to 66.8, parapet 15.24 m (50 ft), with a brick building 5.94 m high (19.5 ft) round its west and north sides | aerial, 2024 elevations |
+| Between the rinks | none | low roof u 48.6 to 67.5 at 10.7 m, with mechanical units and a penthouse | aerial, its shadows |
+| Rink 3 | u 55 to 106.5 | u 67.5 to 108, w 0 to 66.8, parapet 13.4 m (44 ft), with a 11 m front on Jackson Blvd that runs to the original's at u 118.5 | aerial, 2024 elevations |
+| Entrance | glass pavilion with an open steel trellis out to w 84, past the curb | brick ground floor, terrace at 5.05 m under a solid roof, brick stair tower, 44 wood-look fins; stops at w 78.7 | 2024 elevations and entry view, aerial |
+| Jackson Blvd front of the original | one long window, a canopy at u 181 to 193 | three glazed bays 2 m out, 3.7 m high, at u 127 to 136, 150 to 171 and 184 to 197; the LiDAR's "canopy" was the last of them | aerials 2019 to 2025, LiDAR |
+| Walls | silver over dark; cream over brick all round | tan metal, a pale band, and precast concrete; brick only on the low building and the entrance | 2024 and 2016 elevations |
+| South doors | u 60 to 66, 84 to 88, 120 to 140 | overhead doors at u 37.5, 87 and 122; a glass entrance at u 54 to 63 | 2024 elevations; landscape plan for u 122 |
+| Main roof of the original | flat, 12.8 m | 12.2 m to a 13.0 m ridge at u 158 | LiDAR |
+| Rooftop units | rows of boxes, half of them assumed | the original's five at their real places; none on the new rinks | aerials, LiDAR |
+| Signs | 29 m wide, north and west walls | west wall (360 sq ft), south wall (500), over the entrance (70) | signage plan |
+
+`fifthThirdArenaBuildingFootprints` follows the new outline, bays included. The LiDAR sits about 1 m east of the aerial and OSM; the plan follows the aerial.
+
+Assumed in the building:
+- The expansion was finished as the September 2024 drawings show. No open photo or aerial of it finished was found: the 2025 aerial still shows
+  a building site, but its massing matches the drawings.
+- The green roof on the low brick building: the 2024 view shows it, the 2025 aerial shows the roof bare. PD 1309 asks for 12,616 sq ft of green roof on
+  the expansion, so more of its low roofs may be planted; they are left white, as in the aerial.
+- The original was built with the 2016 elevations' glass and walls. Its bays are where the aerials and LiDAR have them, not where those drawings do;
+  that they are glass is assumed, from their frames in the aerial.
+- The units between the rinks may be finished or crated equipment; their heights (1.2 to 3 m) come from shadows. The terrace's tables and the overhead door at u 203.
+- The signs' wording comes from the January 2026 name. The PD's three murals on the west wall are left out.
+
+**Grounds, 2027-01-01.** Redrawn from the landscape plan and the 2025 aerial. `parking: false` (or the older `parkingLots: false`) replaces the lots with lawn and a
 service drive, and keeps the trees, walks, beds outside the lots, fences and equipment. `fifthThirdArenaSite` now covers the block between
 its curbs; `fifthThirdArenaBuildingFootprints` is the building alone.
 
@@ -47,12 +80,3 @@ Assumed:
   the equipment yard and the pavement arrows.
 - The teal object on the patio east of the wing is a canopy. The monument sign and the advertising sign are blank.
 - No planting along the original arena's Jackson Blvd wall: it is in shadow in the aerial, and the strip drawn before had no source.
-
-Seen in the 2025 aerial, and left as it was in the building:
-- USG Arena's high roof is set back, about u 3 to 48 and w 0 to 67, with a lower roof along Jackson Blvd; a low roof valley with the
-  mechanical units runs between it and Rink 3 (u 48 to 67). The model has full-height blocks.
-- The original's east band (u 193 to 209) and the north band's east end (u 183 to 209) are green roofs; the model has them white.
-- The second-floor core on the east wing is a roof terrace at about u 211 to 221, w 23 to 34, and the green roof at w 34 to 70 is its own level.
-- Three glazed bays stand about 1.5 m out from the north wall (u 116 to 126, 150 to 170, 184 to 197). The canopy at u 181 to 193 isn't visible.
-- The model's terrace and trellis over the entrance reach w 84, past the curb at w 81.9; the aerial's roof ends at w 78.5.
-- The plan puts the ice resurfacers' doors at u 87 to 90 and 122 to 126; the model's south doors at u 60 to 66 and 128 to 140 face a bed and stalls.

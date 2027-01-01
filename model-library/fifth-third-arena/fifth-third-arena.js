@@ -8,29 +8,24 @@
 // west (Generator Studio, Kansas City; McHugh; about 135,000 sq ft; two more rinks: USG Arena, 2,000 seats at the west
 // end, and Rink 3, with Centennial Hall between; Plan Commission August 2023; open to the public March 2026).
 //
-// Plan: OpenStreetMap way 556094621, which already has the expansion: 221.6 x 76-79 m, turned 1.06 degrees off the
-// film's east (the street grid). Everything is drawn in a frame on its south-west corner: u east along the south wall,
-// w north (three.js x = u, z = -w).
+// Everything is drawn in a frame on the building's south-west corner (OpenStreetMap way 556094621), turned 1.06 degrees off the film's
+// east with the street grid: u east along the south wall, w north (three.js x = u, z = -w).
 //
-// Dimensions (measured = 2022 LiDAR, roof medians over a 6 m grid, ground 180.81 m NAVD88; OSM = the outline):
-//   original arena, u 106.5-208          main roof 12.8 m (measured; units to 16.4 m), north band 10.7 m and east
-//                                        band 10.9 m (measured); west wall at u 106.5 (measured, +-3 m)
-//   east wing, u 208-221.6               4.9 m, green roof (measured; the green is NAIP's); a core 10.8 m (measured)
-//   entrance canopy, north-east          3.95 m (measured), 12 m wide (measured, +-3 m)
-//   north-east notch, entrance recess    OSM
-//   expansion, u 0-106.5                 built after the LiDAR flight, so not measured: 52 ft (15.85 m) over the west
-//                                        rink and 44 ft (13.4 m) against the old arena, as reported by Urbanize and
-//                                        Chicago YIMBY from the 2023 application; where the step falls (u 55) assumed
-//   entrance pavilion, u 32-72           OSM's 2.5 m bump north; its heights (4.5 m, 9.0 m), the terrace and the steel
-//                                        trellis (8.6-9.2 m, 4-5 m out) assumed from Daniel Schell's February 2025
-//                                        photo and the Generator Studio rendering
-//   brick base 5.5 m, panel colors       assumed from the photos and the rendering
-//   original's facades                   assumed (no open photo): dark base, silver metal panels, a two-storey glass
-//                                        corner at the north-east entrance
-//   signs                                "BLACKHAWKS ICE CENTER / PRESENTED BY FIFTH THIRD BANK" from the January 2026
-//                                        rebrand release; where they are and how big, assumed. The Blackhawks emblem
-//                                        is left out
-//   rooftop units                        the original's line of six from the LiDAR; the rest assumed
+// The building was redrawn on 2027-01-01. Where each part comes from:
+//   plan, all of it                      the 2025 county aerial, rectified to u, w, +-0.3 m; within 1 m of OSM's outline
+//   original arena's levels              2022 LiDAR: main roof 12.2 m rising to 13.0 at u 158, parapet 13.4; low front and east side
+//                                        10.7; wing 4.8; the three bays on Jackson Blvd 3.7; rooftop units 14.6-16.2
+//   original's glass and walls           the 2016 elevations in Planned Development 1309: ribbon, strips, corners, small windows.
+//                                        Drawn before it was built, so as-built is assumed
+//   expansion's heights and facades      Generator Studio's elevations and views of September 2024 (PD 1309, minor change): parapets
+//                                        50 ft over USG Arena, 44 ft over Rink 3, 36 ft on Jackson Blvd, 19.5 ft on the brick
+//                                        base; terrace at 16 ft; brick, precast, metal panels, wood-look fins. Shadows in the
+//                                        2025 aerial agree within about 1 m. It was built after the LiDAR flight
+//   green roof on the brick base         the 2024 view; the 2025 aerial still shows it bare, so that it was planted is assumed
+//   rooftop units between the rinks      placed from the 2025 aerial, heights from their shadows; finish assumed
+//   signs                                the January 2026 name, at the places and areas of the PD's signage plan; that they
+//                                        were put up so is assumed. The Blackhawks emblem and the murals are left out
+//   colors                               the 2024 elevations; the roofs, the aerial
 //   grounds (redrawn 2027-01-01)         the west and south lots, their islands, beds, new trees, fences, equipment yard and trash
 //                                        enclosure: the landscape plan of Planned Development 1309 (L-003, August 2023), scaled
 //                                        off a scan, +-0.5 m. The east lot, the walks, Ogden Ave's edge and the west end's trees:
@@ -39,8 +34,7 @@
 //                                        so is lawn on the undeveloped west end (Subarea C), then a builder's yard
 //   advertising sign, u 187              plan from the aerial, top 25.7 m from the LiDAR; its faces left blank
 //
-// Sources: model-library/fifth-third-arena/fifth-third-arena.md. No openly licensed photo of this building was found (Wikimedia
-// Commons' "Fifth Third Arena" category is the Cincinnati one).
+// Sources: model-library/fifth-third-arena/fifth-third-arena.md. No openly licensed photo of this building was found.
 // Replaces city-wide.js i 33860, the city layer's 6 m box drawn from the same OSM outline.
 // Counts: see the sidecar fifth-third-arena.json
 //
@@ -67,7 +61,8 @@ function frame(origin) {
 // What the model replaces, as rings of [u, w]: the whole block between its curbs, Damen Ave to Wood St and Ogden Ave, Van Buren
 // St to Jackson Blvd. The OSM outline alone is the building.
 const SITE = [[[-129.5, -46], [214.3, -46], [219.8, -41.2], [267.5, 11.3], [267.5, 82], [-129.5, 82]]];
-const OUTLINE = [[0, 0], [221.8, 0], [221.3, 70.6], [209.3, 70.6], [209.3, 77.1], [72.4, 76.7], [72.2, 78.8], [32.1, 78.5], [32.1, 76.3], [0.1, 76.1]];   // OSM way 556094621
+const OUTLINE = [[0, 0], [221.6, 0], [221.6, 70.5], [209.6, 70.5], [209.6, 76.2], [197.3, 76.2], [197.3, 78.2], [184.2, 78.2], [184.2, 76.2], [170.6, 76.2], [170.6, 78.2],
+  [150.4, 78.2], [150.4, 76.2], [136.4, 76.2], [136.4, 78.2], [126.8, 78.2], [126.8, 76.2], [72.6, 76.2], [72.6, 78.4], [32.4, 78.4], [32.4, 76.1], [0, 76.1]];   // 2025 aerial; OSM way 556094621 agrees within 1 m
 const rings = (list, origin) => {                                    // closed rings of local metres [x, z, ...]
   const { toFilm } = frame(origin);
   return list.map((ring) => [...ring, ring[0]].flatMap(([u, w]) => toFilm(u, w)));
@@ -75,8 +70,9 @@ const rings = (list, origin) => {                                    // closed r
 export function fifthThirdArenaSite(origin = FILM_ORIGIN) { return rings(SITE, origin); }
 export function fifthThirdArenaBuildingFootprints(origin = FIFTH_THIRD_ARENA_CENTRE) { return rings([OUTLINE], origin); }   // the building only, for `replaces`
 
-const H = { west: 15.85, eastExp: 13.4, main: 12.8, northBand: 10.7, eastBand: 10.9, wing: 4.9, core: 10.8,
-  canopy: 3.95, brick: 5.5, base: 4.5, pav1: 4.5, pav2: 9.0, trellis: 8.6 };
+// Heights. Drawing = Generator Studio's elevations of 2024-09-03 (PD 1309, minor change); LiDAR = 2022, on the original only.
+const H = { rink4: 14.6, rink4Par: 15.24, rink3: 12.8, rink3Par: 13.4, band: 10.7, bandPar: 10.97, valleyPar: 12.8, white: 9.76, mid: 7.24, strip: 5.5, stripPar: 5.94,
+  slab: 3.62, terrace: 5.05, canopy: 9.7, bay: 3.7, wing: 4.8, wingPar: 5.4 };
 
 function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
@@ -118,15 +114,25 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
   }, 6, 4.5);
   const M = (o) => new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, ...o });
   const BRICK = M({ map: brickTex, roughness: 0.9 });                 // the expansion's dark grey brick base
-  const CREAM = M({ map: ribs, color: 0xe2dac8, roughness: 0.55, metalness: 0.15 });   // the expansion's metal panels
-  const SILVER = M({ map: ribs, color: 0xb3b8bd, roughness: 0.5, metalness: 0.25 });   // the original's metal panels
-  const DARK = M({ color: 0x34373b, roughness: 0.6, metalness: 0.2 });                // the original's base, the wing
-  const GLASS = M({ map: glassTex, roughness: 0.15, metalness: 0.4 });
+  const TAN = M({ map: ribs, color: 0xaea28c, roughness: 0.6, metalness: 0.1 });       // ribbed metal panels (the 2024 elevations)
+  const WHITE = M({ map: ribs, color: 0xefece0, roughness: 0.6, metalness: 0.1 });     // the pale band under them
+  const PRECAST = M({ map: canvasTex(512, 512, (x, w, h) => {                          // concrete panels, 3 x 2.4 m
+    for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) { const v = 236 + Math.round(rnd() * 14); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(k * w / 2, j * h / 2, w / 2, h / 2); }
+    x.fillStyle = "rgba(0,0,0,0.05)"; for (let k = 0; k < 24; k++) x.fillRect(0, k * h / 24, w, 4);
+    x.fillStyle = "rgba(0,0,0,0.3)"; for (const k of [0, 1]) { x.fillRect(k * w / 2, 0, 3, h); x.fillRect(0, k * h / 2, w, 3); }
+  }, 6, 4.8), color: 0xc6bbaa, roughness: 0.9 });
+  const DARK = M({ color: 0x34373b, roughness: 0.6, metalness: 0.2 });                // the bays' tops, fans and grilles
+  const GLASS = M({ map: glassTex, roughness: 0.5, metalness: 0.2 });
+  const RAIL = M({ color: 0xbfd0d6, roughness: 0.5, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
+  const WOOD = M({ color: 0xbd8440, roughness: 0.75 });                                // the wood-look aluminum fins (2024 entry view)
   const ROOF = M({ color: 0xdedfdc, roughness: 0.9 });                                 // white membrane (NAIP)
-  const GREEN = M({ color: 0x6f8346, roughness: 1 });                                  // the wing's green roof (NAIP)
+  const GREEN = M({ map: canvasTex(512, 512, (x, w, h) => {                            // sedum, green and rust patches (2025 aerial)
+    x.fillStyle = "#56653a"; x.fillRect(0, 0, w, h);
+    for (let k = 0; k < 2600; k++) { const t = rnd(), q = 5 + rnd() * 16; x.fillStyle = t < 0.42 ? "rgba(92,72,48,0.3)" : t < 0.8 ? "rgba(92,116,58,0.3)" : "rgba(150,150,105,0.28)"; x.fillRect(rnd() * w, rnd() * h, q, q); }
+  }, 16, 16), color: 0xf2eade, roughness: 1 });
   const RTU = M({ color: 0x9a9fa3, roughness: 0.6, metalness: 0.3 });
-  const STEEL = M({ color: 0x3b2f27, roughness: 0.5, metalness: 0.4 });               // the trellis, dark bronze
-  const COPING = M({ color: 0x8c9094, roughness: 0.5, metalness: 0.3 });
+  const STEEL = M({ color: 0x4a4038, roughness: 0.6, metalness: 0.2 });               // the terrace's slab and roof, dark bronze
+  const COPING = M({ color: 0xc9cac6, roughness: 0.5, metalness: 0.3 });
   const CONCRETE = M({ color: 0xbdb9b1, roughness: 0.95 });
   const STRIPE = M({ color: 0xe8e6df, roughness: 0.8 });
   // the grounds: specks and joints at their real size, colors from the 2025 aerial
@@ -175,11 +181,14 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
     }
     if (roof) top(roof, u0, u1, w0, w1, y1);
   };
-  const coping = (u0, u1, w0, w1, y, t = 0.35, h = 0.6) => {
-    block(u0, u1, w1 - t, w1, y, y + h, { base: COPING, roof: COPING });
-    block(u0, u1, w0, w0 + t, y, y + h, { base: COPING, roof: COPING });
-    block(u0, u0 + t, w0 + t, w1 - t, y, y + h, { base: COPING, roof: COPING, sides: "EW" });
-    block(u1 - t, u1, w0 + t, w1 - t, y, y + h, { base: COPING, roof: COPING, sides: "EW" });
+  const under = (m, u0, u1, w0, w1, y) => quad(m, [u0, y, -w1], [u1, y, -w1], [u1, y, -w0], [u0, y, -w0], [0, -1, 0], [[u0, w1], [u1, w1], [u1, w0], [u0, w0]]);
+  const wallOf = (bands, side, f, a0, a1, y0, y1) => {                 // a wall in bands: [[material, up to], ...]
+    for (const [m, t] of bands) { const e = Math.min(t, y1); if (e > y0) { face(m, side, f, a0, a1, y0, e); y0 = e; } }
+  };
+  const rim = (m, u0, u1, w0, w1, y0, y1, sides = "NSEW") => block(u0, u1, w0, w1, y0, y1, { base: m, roof: COPING, sides });   // a length of parapet
+  const rimAll = (m, u0, u1, w0, w1, y0, y1, t = 0.35) => {
+    rim(m, u0, u1, w1 - t, w1, y0, y1); rim(m, u0, u1, w0, w0 + t, y0, y1);
+    rim(m, u0, u0 + t, w0 + t, w1 - t, y0, y1, "EW"); rim(m, u1 - t, u1, w0 + t, w1 - t, y0, y1, "EW");
   };
   const pane = (m, side, f, a0, a1, y0, y1, off = 0.05) =>              // a window or door just proud of a wall
     face(m, side, side === "N" || side === "E" ? f + off : f - off, a0, a1, y0, y1);
@@ -193,46 +202,78 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
     }
   };
 
-  // ---- 1. the expansion (west): USG Arena's block to 52 ft, Rink 3's to 44 ft, the brick base below ----
-  const exp = { base: BRICK, upper: CREAM, split: H.brick, roof: ROOF };
-  block(0, 32, 0, 76.1, 0, H.west, exp);                                // USG Arena, west of the pavilion
-  block(32, 55, 0, 70, 0, H.west, exp);                                 // and behind it
-  block(55, 72, 0, 70, 0, H.eastExp, exp);                              // Rink 3, behind the pavilion
-  block(72, 106.5, 0, 76.5, 0, H.eastExp, exp);                         // and east of it, to the old arena
-  coping(0, 32, 0, 76.1, H.west); coping(32, 55, 0, 70, H.west); coping(55, 72, 0, 70, H.eastExp); coping(72, 106.5, 0, 76.5, H.eastExp);
-  pane(DOOR, "W", 0, 50, 58, 0, 5.0);                                   // the big door on Damen Ave's side
-  pane(DOOR, "S", 0, 60, 66, 0, 4.6); pane(DOOR, "S", 0, 84, 88, 0, 4.2);   // loading doors, south side
-  pane(GLASS, "N", 76.1, 2, 12, 0.4, 4.6);                              // storefront at the north-west corner
-  // the entrance pavilion (OSM's bump), its terrace and the steel trellis over the open-air patio
-  block(32, 72, 70, 78.8, 0, H.pav1, { base: GLASS, roof: CONCRETE, sides: "NEW" });
-  block(32, 72, 70, 74, H.pav1, H.pav2, { base: GLASS, roof: ROOF, sides: "NEW" });
-  block(36, 68, 78.8, 83, 4.2, H.pav1, { base: DARK, roof: CONCRETE, sides: "NEW" });   // the terrace, cantilevered
-  block(32, 72, 78.8, 78.9, 3.8, 4.2, { base: DARK, sides: "N" });     // the pavilion's head under the terrace
-  for (const [u0, u1, w0, w1] of [[36, 68, 82.9, 83], [36, 36.1, 74, 83], [67.9, 68, 74, 83]])
-    block(u0, u1, w0, w1, H.pav1, H.pav1 + 1.1, { base: GLASS });        // glass rail
-  const st = (u0, u1, w0, w1, y0, y1) => block(u0, u1, w0, w1, y0, y1, { base: STEEL, roof: STEEL });
-  st(35, 69, 83.6, 84.1, H.trellis, H.trellis + 0.6);                   // front beam
-  for (const u of [35, 68.6]) st(u, u + 0.4, 70, 84.1, H.trellis, H.trellis + 0.6);
-  for (let k = 1; k < 13; k++) { const u = 35 + k * 2.6; st(u, u + 0.22, 70, 83.6, H.trellis + 0.15, H.trellis + 0.6); }
-  for (const u of [37, 66.6]) { st(u, u + 0.4, 82.4, 82.8, H.pav1, H.trellis); st(u, u + 0.4, 82.4, 82.8, 0, 4.2); }
+  // ---- 1. the expansion (2026): plan from the 2025 aerial, heights and facades from the 2024 elevations ----
+  const HIGH = [[PRECAST, H.white], [WHITE, H.bandPar], [TAN, 99]];
+  // USG Arena (the drawings' Rink 4), set back 9 m from Jackson Blvd and 3.4 m from the west lot
+  for (const [sd, f, a0, a1, y0] of [["S", 0, 3.4, 48.6, 0], ["W", 3.4, 0, 66.8, H.strip], ["N", 66.8, 3.4, 48.6, H.terrace], ["E", 48.6, 0, 66.8, H.band]]) wallOf(HIGH, sd, f, a0, a1, y0, H.rink4);
+  top(ROOF, 3.4, 48.6, 0, 66.8, H.rink4); rimAll(TAN, 3.4, 48.6, 0, 66.8, H.rink4, H.rink4Par);
+  // the low brick building wrapped round its west and north sides, with a green roof (2024 view)
+  face(BRICK, "W", 0, 0, 76.1, 0, H.strip); face(BRICK, "S", 0, 0, 3.4, 0, H.strip); face(BRICK, "N", 76.1, 0, 32.4, 0, H.strip); face(BRICK, "E", 32.4, 66.8, 76.1, H.terrace, H.strip);
+  top(GREEN, 0, 3.4, 0, 66.8, H.strip); top(GREEN, 0, 32.4, 66.8, 76.1, H.strip);
+  rim(BRICK, 0, 32.4, 75.75, 76.1, H.strip, H.stripPar); rim(BRICK, 0, 3.4, 0, 0.35, H.strip, H.stripPar); rim(BRICK, 0, 0.35, 0.35, 75.75, H.strip, H.stripPar, "EW"); rim(BRICK, 32.05, 32.4, 66.8, 75.75, H.strip, H.stripPar, "EW");
+  for (const [u0, u1] of [[3.4, 10.7], [13, 19.4], [22.7, 29]]) pane(GLASS, "N", 76.1, u0, u1, 0.3, 2.7);
+  pane(GLASS, "W", 0, 67.1, 73.2, 0.3, 2.7); for (const w of [19.3, 57.5]) pane(DOOR, "W", 0, w, w + 1.6, 0, 2.4);
+  // the entrance: brick ground floor, a terrace over it, the brick stair tower, the roof over the terrace and its fins
+  face(BRICK, "N", 76.2, 32.4, 72.6, 0, H.slab);
+  pane(GLASS, "N", 76.2, 61.1, 71.5, 0.2, 2.7); pane(GLASS, "N", 76.2, 49.3, 59.8, 0.05, 3.35); pane(GLASS, "N", 76.2, 37, 44.3, 0.3, 2.7);
+  for (const [y0, y1, roof] of [[H.slab, H.terrace, CONCRETE], [H.canopy, H.bandPar, ROOF]]) {
+    face(STEEL, "N", 78.4, 32.4, 72.6, y0, y1); face(STEEL, "E", 72.6, 76.2, 78.4, y0, y1); face(STEEL, "W", 32.4, y0 > 5 ? 66.8 : 76.1, 78.4, y0, y1);
+    under(STEEL, 32.4, 72.6, y0 > 5 ? 66.8 : 76.2, 78.4, y0);
+    if (y0 < 5) top(roof, 32.4, 72.6, 66.8, 78.4, y1);
+    else { top(roof, 32.4, 59.8, 66.8, 78.4, y1); top(roof, 59.8, 72.6, 66.8, 70.5, y1); top(roof, 59.8, 72.6, 76.2, 78.4, y1); face(STEEL, "S", 66.8, 48.6, 67.5, H.band, y1); face(STEEL, "E", 72.6, 66.8, 70.5, H.band, y1); }
+  }
+  block(59.8, 72.6, 70.5, 76.2, H.terrace, H.rink3Par - 0.4, { base: BRICK, roof: ROOF }); rimAll(BRICK, 59.8, 72.6, 70.5, 76.2, H.rink3Par - 0.4, H.rink3Par);   // the tower
+  pane(GLASS, "N", 76.2, 61.3, 71.5, H.terrace + 0.05, 7.3);
+  face(GLASS, "N", 74.4, 48.6, 59.8, H.terrace, H.canopy); face(GLASS, "W", 48.6, 66.8, 74.4, H.terrace, H.canopy);   // the lounge; the patio is west of it
+  face(RAIL, "N", 78.25, 32.55, 72.5, H.terrace, H.terrace + 1.07); face(RAIL, "W", 32.55, 66.9, 78.25, H.terrace, H.terrace + 1.07);
+  block(44.7, 45.3, 77.2, 77.8, 0, H.slab, { base: STEEL });
+  // the low roof between the rinks, and the south entrance under it
+  wallOf(HIGH, "S", 0, 48.6, 67.5, 0, H.band); top(ROOF, 48.6, 67.5, 0, 66.8, H.band);
+  face(WHITE, "S", 0, 48.6, 67.5, H.band, H.bandPar); rim(TAN, 48.6, 67.5, 0, 0.35, H.bandPar, H.valleyPar, "NS"); face(TAN, "N", 0.35, 48.6, 67.5, H.band, H.bandPar);
+  pane(GLASS, "S", 0, 53.7, 63.2, 0.05, 9.7); block(53.7, 63.2, -1.5, -0.06, 4.45, 4.75, { base: STEEL, roof: STEEL }); under(STEEL, 53.7, 63.2, -1.5, -0.06, 4.45);
+  // Rink 3
+  wallOf(HIGH, "S", 0, 67.5, 108, 0, H.rink3); wallOf(HIGH, "W", 67.5, 0, 66.8, H.band, H.rink3); wallOf(HIGH, "N", 66.8, 67.5, 108, H.band, H.rink3);
+  top(ROOF, 67.5, 108, 0, 66.8, H.rink3); rimAll(TAN, 67.5, 108, 0, 66.8, H.rink3, H.rink3Par);
+  for (const [u0, u1] of [[37.5, 41.2], [87, 90.3]]) { pane(DOOR, "S", 0, u0, u1, 0, 3.3); pane(TAN, "S", 0, u0, u1, u0 < 50 ? 3.4 : 7.2, 9.7); }   // overhead doors, louvers over them
+  for (const u of [32.6, 51, 64, 85, 101.5]) pane(DOOR, "S", 0, u, u + 1.5, 0, 2.4);
+  // its front on Jackson Blvd, up to the original's
+  wallOf([[PRECAST, H.mid], [TAN, H.white], [WHITE, 99]], "N", 76.2, 72.6, 118.5, 0, H.band);
+  for (const [u0, u1] of [[84, 93], [100.2, 109]]) pane(GLASS, "N", 76.2, u0, u1, 0.3, 3.8);
+  top(ROOF, 72.6, 108, 66.8, 76.2, H.band); top(ROOF, 108, 183, 68, 76.2, H.band);
+  rim(WHITE, 72.6, 118.5, 75.85, 76.2, H.band, H.bandPar, "NS");
 
-  // ---- 2. the original arena (2017) ----
-  const orig = { base: DARK, upper: SILVER, split: H.base, roof: ROOF };
-  block(106.5, 190, 0, 71, 0, H.main, orig);
-  block(106.5, 208, 71, 77, 0, H.northBand, orig);
-  block(190, 208, 0, 71, 0, H.eastBand, orig);
-  coping(106.5, 190, 0, 71, H.main, 0.35, 0.4);
-  pane(GLASS, "N", 77, 112, 184, 0.6, 3.9);                             // ground-floor windows on Jackson Blvd
-  pane(GLASS, "N", 77, 185, 207.8, 0.3, 10.1);                          // the two-storey glass corner at the entrance
-  pane(GLASS, "E", 208, 71, 76.8, 0.3, 10.1);                           // and its side, in the notch
-  block(181, 193, 77, 81, H.canopy - 0.35, H.canopy, { base: DARK, roof: DARK });   // entrance canopy (LiDAR)
-  for (const u of [120, 128, 136]) pane(DOOR, "S", 0, u, u + 4, 0, 4.2);  // loading doors on the south side
-  // the east wing and its core
-  block(208, 221.6, 0, 70.5, 0, H.wing, { base: DARK, roof: GREEN, sides: "NSE" });
-  for (const [u0, u1, w0, w1] of [[208, 221.6, 70.15, 70.5], [208, 221.6, 0, 0.35], [221.25, 221.6, 0.35, 10], [221.25, 221.6, 23, 70.15]])   // its coping stops at the core
-    block(u0, u1, w0, w1, H.wing, H.wing + 0.5, { base: COPING, roof: COPING });
-  block(208, 221.6, 10, 23, H.wing, H.core, { base: SILVER, roof: ROOF, sides: "NSE" });
-  for (let k = 0; k < 7; k++) pane(GLASS, "E", 221.6, 27 + k * 6, 31.5 + k * 6, 1.0, 3.7);
+  // ---- 2. the original arena (2017): plan from the aerial, levels from the LiDAR, windows from the 2016 elevations ----
+  const ORIG = [[PRECAST, H.white], [TAN, 99]];
+  wallOf(ORIG, "S", 0, 108, 193, 0, H.rink3); wallOf(ORIG, "N", 68, 108, 193, H.band, H.rink3); wallOf(ORIG, "E", 193, 0, 68, H.band, H.rink3);
+  const rise = (u) => (u < 158 ? 12.2 + (u - 108) * 0.016 : 13 - (u - 158) * 0.0171);   // its roof falls both ways from a ridge at u 158 (LiDAR)
+  for (const [u0, u1] of [[108, 158], [158, 193]]) quad(ROOF, [u0, rise(u0), 0], [u1, rise(u1), 0], [u1, rise(u1), -68], [u0, rise(u0), -68], [u0 < 150 ? -0.016 : 0.017, 1, 0], [[u0, 0], [u1, 0], [u1, 68], [u0, 68]]);
+  rim(TAN, 108, 193, 67.65, 68, 12.2, H.rink3Par, "S"); face(TAN, "N", 68, 108, 193, H.rink3, H.rink3Par); rim(TAN, 108, 193, 0, 0.35, 12.2, H.rink3Par, "N"); face(TAN, "S", 0, 108, 193, H.rink3, H.rink3Par);
+  rim(TAN, 192.65, 193, 0.35, 67.65, 12.2, H.rink3Par, "W"); face(TAN, "E", 193, 0, 68, H.rink3, H.rink3Par); face(TAN, "E", 108, 0, 66.8, 12.2, H.rink3);
+  // the low front and east side, mostly green roof
+  const FRONT = [[PRECAST, H.mid], [TAN, 99]];
+  wallOf(FRONT, "N", 76.2, 118.5, 209.6, 0, H.band); wallOf(FRONT, "E", 209.6, 70.5, 76.2, 0, H.band); wallOf(FRONT, "E", 209.6, 22.8, 70.5, H.wing, H.band);
+  wallOf(FRONT, "S", 0, 193, 221.6, 0, H.band); wallOf(FRONT, "E", 221.6, 0, 22.8, 0, H.band); wallOf(FRONT, "N", 22.8, 209.6, 221.6, H.wing, H.band);
+  top(GREEN, 183, 209.6, 68, 76.2, H.band); top(GREEN, 193, 209.6, 0, 68, H.band); top(GREEN, 209.6, 221.6, 0, 22.8, H.band);
+  const p = H.bandPar + 0.05, t = 0.45;
+  rim(TAN, 118.5, 209.6, 76.2 - t, 76.2, H.band, p); rim(TAN, 209.6 - t, 209.6, 22.8 - t, 76.2 - t, H.band, p, "EWS"); rim(TAN, 209.6, 221.6, 22.8 - t, 22.8, H.band, p, "NSE");
+  rim(TAN, 221.6 - t, 221.6, t, 22.8 - t, H.band, p, "EW"); rim(TAN, 193, 221.6, 0, t, H.band, p, "NSE"); rim(COPING, 182.7, 183, 68, 76.2 - t, H.band, H.band + 0.15, "EW");
+  // glass: a ribbon under the parapet, full-height strips, and the corners
+  pane(GLASS, "N", 76.2, 121.6, 202.4, H.mid + 0.15, 9.8); pane(GLASS, "E", 209.6, 24, 70.2, H.mid + 0.15, 9.8);
+  for (const [u0, u1] of [[141.5, 144.7], [177, 180]]) pane(GLASS, "N", 76.2, u0, u1, 0.3, H.mid + 0.15);
+  for (const [u0, u1] of [[118.6, 121.6], [202.4, 209.5]]) pane(GLASS, "N", 76.2, u0, u1, 0.3, 9.8);
+  pane(GLASS, "E", 209.6, 70.6, 76.1, 0.3, 9.8); pane(GLASS, "S", 0, 209.8, 221.5, 0.3, 9.8); pane(GLASS, "E", 221.6, 0.1, 3.8, 0.3, 9.8);
+  for (const u of [193.3, 199.8, 206.6]) pane(GLASS, "S", 0, u - 0.9, u + 0.9, 6.2, 8.8);
+  for (let k = 0; k < 7; k++) pane(GLASS, "E", 221.6, 7.4 + k * 3.25, 9.2 + k * 3.25, 1.2, 2.4);
+  for (const u of [122.3, 203]) pane(DOOR, "S", 0, u, u + (u > 200 ? 5.4 : 3.5), 0, u > 200 ? 4 : 3.3);
+  // the three glazed bays on Jackson Blvd: dark tops in pale frames (aerial), 3.7 m high (LiDAR)
+  for (const [u0, u1] of [[126.8, 136.4], [150.4, 170.6], [184.2, 197.3]]) {
+    block(u0, u1, 76.25, 78.2, 0, H.bay - 0.4, { base: GLASS, sides: "NEW" }); top(DARK, u0, u1, 76.25, 78.2, H.bay - 0.15);
+    rim(STAINLESS, u0, u1, 77.9, 78.2, H.bay - 0.4, H.bay); rim(STAINLESS, u0, u0 + 0.3, 76.25, 77.9, H.bay - 0.4, H.bay, "EW"); rim(STAINLESS, u1 - 0.3, u1, 76.25, 77.9, H.bay - 0.4, H.bay, "EW");
+  }
+  // the east wing: a second-floor roof terrace beside its own green roof
+  face(PRECAST, "E", 221.6, 22.8, 70.5, 0, H.wing); face(PRECAST, "N", 70.5, 209.6, 221.6, 0, H.wing);
+  top(GREEN, 209.6, 221.6, 22.8, 70.5, H.wing); block(212.5, 220.7, 24.4, 33.2, H.wing, H.wing + 0.08, { base: CONCRETE, roof: CONCRETE });
+  rim(PRECAST, 221.35, 221.6, 22.8, 70.05, H.wing, H.wingPar, "EW"); rim(PRECAST, 209.6, 221.6, 70.05, 70.5, H.wing, H.wingPar); rim(COPING, 209.6, 221.35, 34, 34.3, H.wing, H.wing + 0.5, "NS");
 
   // ---- 3. the grounds (Planned Development 1309's landscape plan, L-003, and the 2025 county aerial) ----
   // Heights: pavement 0.05, lawn 0.09 (base), walks 0.14, kerbs 0.20, beds 0.25. Every slab has sides, so no edge floats.
@@ -542,15 +583,21 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
     list.forEach(([u, y, w, su, sy, sw], i) => { o.position.set(u, y + sy / 2, -w); o.scale.set(su, sy, sw); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
     im.castShadow = im.receiveShadow = true; root.add(im);
   };
-  const units = [];
-  for (let k = 0; k < 6; k++) units.push([148, H.main, 18 + k * 8, 4, 3.4, 5]);   // the LiDAR's line of units
-  for (const [u, w] of [[125, 40], [170, 25], [170, 50], [130, 15]]) units.push([u, H.main, w, 2.5, 1.8, 2.5]);
-  for (const [u, w] of [[20, 20], [20, 45], [42, 30]]) units.push([u, H.west, w, 3.5, 2.4, 4.5]);
-  for (const [u, w] of [[85, 20], [85, 45], [96, 60]]) units.push([u, H.eastExp, w, 3.5, 2.4, 4.5]);
-  inst(RTU, units);
+  const on = (y, list) => list.map(([u, w, su, sw, h]) => [u, y, w, su, h, sw]);
+  inst(RTU, [
+    ...on(12.6, [[148, 57, 6, 3.8, 2], [153.8, 47, 2.8, 9, 3.6], [147.5, 29.9, 2.3, 12, 2.4], [154, 29.9, 2.3, 12, 2.4], [148.5, 17.4, 2.8, 8.8, 3.5]]),   // the original's: aerial and LiDAR
+    ...on(H.band, [[200.9, 67.4, 1.7, 1.9, 2], [203.6, 67.4, 2, 1.7, 2.1], [195, 7, 1.7, 3, 2.5], [200.7, 7, 1.7, 3, 2.5], [207.3, 7, 1.5, 1.3, 0.8], [213.8, 7.8, 2, 1, 0.5],   // on its green roof
+      [55, 36.2, 2.6, 12.4, 2.1], [64.2, 36.8, 2.6, 11.5, 2.1], [54.3, 51, 3.6, 6, 3], [65, 49.5, 1.6, 4, 2.4],                         // between the rinks: placed from the aerial, heights from
+      [59.8, 45.3, 1, 2.2, 1.2], [59.6, 42.4, 1.4, 1.8, 1.2], [59.9, 39, 1.3, 2.4, 1.2], [59.7, 36.6, 1.3, 1.6, 1.2], [60.5, 21.5, 1, 2.4, 1.2]])]);   // their shadows
+  inst(PANEL, on(H.band, [[62.2, 62.7, 9.2, 3.4, 2.5]]));                // the penthouse over the valley's north end
+  inst(DARK, [...on(H.band, [[62.5, 23.9, 2.9, 2.3, 1.6], [62.5, 21.4, 2.9, 2.3, 1.6], [62.5, 18.9, 2.9, 2.3, 1.6]]),
+    ...on(15, [147.5, 154].flatMap((u) => [34.1, 35.3].flatMap((w) => [-0.5, 0.5].map((d) => [u + d, w, 0.8, 0.9, 0.06]))))]);
+  inst(STAINLESS, on(12.9, [[155.6, 33, 0.35, 46, 0.35]]));              // the pipe run beside the units
+  inst(TIMBER, on(H.wing + 0.08, [[214, 26.5, 1.1, 1.1, 0.75], [214, 30.5, 1.1, 1.1, 0.75], [217, 28.5, 1.1, 1.1, 0.75], [219.4, 26.5, 1, 2.4, 0.5], [219.4, 31, 1, 2.4, 0.5]]));   // the terrace's tables
+  inst(WOOD, Array.from({ length: 44 }, (_, k) => [38.35 + k * 0.79, 4.7, 78.55, 0.1, 5.95, 0.26]));   // the fins in front of the terrace
 
-  // ---- 6. signs: the January 2026 name, on the north and west walls of USG Arena's block ----
-  const signMat = (() => {
+  // ---- 6. signs: the January 2026 name, where the PD's signage plan puts letters and at its areas ----
+  const signMat = (name, by) => {
     const cv = document.createElement("canvas"); cv.width = 1024; cv.height = 148;
     const x = cv.getContext("2d"); x.textAlign = "center"; x.textBaseline = "middle";
     const fit = (text, px, y, color) => {
@@ -558,16 +605,18 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
       const s = Math.min(1, 990 / x.measureText(text).width);
       x.save(); x.translate(512, y); x.scale(s, 1); x.fillStyle = color; x.fillText(text, 0, 0); x.restore();
     };
-    fit("BLACKHAWKS ICE CENTER", 92, 52, "#141414");
-    fit("PRESENTED BY FIFTH THIRD BANK", 34, 122, "#1d6f42");
+    fit("BLACKHAWKS ICE CENTER", 92, 52, name);
+    fit("PRESENTED BY FIFTH THIRD BANK", 34, 122, by);
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.35, roughness: 0.6 });
-  })();
-  const sign = (x, z, ry) => {
-    const m = new THREE.Mesh(new THREE.PlaneGeometry(29, 4.2), signMat);
-    m.position.set(x, 12.2, z); m.rotation.y = ry; root.add(m);
   };
-  sign(16, -76.1 - 0.08, Math.PI);                                      // facing Jackson Blvd
-  sign(-0.08, -38, -Math.PI / 2);                                       // facing Damen Ave and the west lot
+  const sign = (m, x, y, z, ry, l) => {
+    const e = new THREE.Mesh(new THREE.PlaneGeometry(l, l * 148 / 1024), m);
+    e.position.set(x, y, z); e.rotation.y = ry; root.add(e);
+  };
+  const onTan = signMat("#141414", "#1d6f42");
+  sign(onTan, 3.4 - 0.08, 13.1, -56, -Math.PI / 2, 15.2);               // B2, 360 sq ft, facing the west lot
+  sign(onTan, 15, 13.1, 0.08, 0, 17.9);                                 // B4, 500 sq ft, facing the Eisenhower
+  sign(signMat("#f4f2ea", "#cfe3d4"), 54.5, 4.3, -78.72, Math.PI, 6.7); // B1, 70 sq ft, over the entrance
   return root;
 }
