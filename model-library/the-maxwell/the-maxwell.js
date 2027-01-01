@@ -7,9 +7,11 @@
 // MEASURED (2022 LiDAR, 2025 county aerial): plan 98 x 160.4 m; roof +12.65; five entrance towers, the Taylor St entrance block, stairs, elevator core and
 //   penthouse (place, size, height); garage decks at +15.5 and +12.5 with the ramp between them; roof units, green roofs, pole places; the
 //   drive-through canopy; trees, planters, curbs. OpenStreetMap's outline lies 1.1-1.6 m west of the LiDAR's, so it isn't used for the walls.
-// FROM CITY PERMITS: two stories, six garage levels, five loading spaces; the towers as entrances with signs on their north and south sides;
-//   blade signs on Canal and Taylor Sts; which stores front which street. Signs are drawn blank: no source shows one in place.
-// ASSUMED: every facade's materials, colors, windows, doors and openings (no usable photo was found), garage and dock doors on Clinton St, wear.
+// FROM STEVEN VANCE'S PHOTOS (four of 2014, during construction; one of Canal St, 2016), measured by fitting a camera to the LiDAR's corners: dark brick,
+//   window and panel levels and widths, the towers' 1.4 m overhang and raised bottoms, the whole garage front, Clinton St bay by bay, Taylor St's two west
+//   bays, Canal St's north end with its blade signs and planter rails.
+// FROM CITY PERMITS: two stories, six garage levels, five loading spaces; the towers as entrances with signs on their north and south sides.
+// ASSUMED: the rest of Canal and Taylor Sts (the same wall repeated), the alley wall, the Clinton St towers' finish, what fills the parts still bare in 2014.
 // Sources, details and notes: the-maxwell.md. The exact triangle and material counts: the-maxwell.json.
 const KY = 111070, kx = (lat) => 111320 * Math.cos(lat * Math.PI / 180), C0 = [-87.6400287, 41.8689097], KX = kx(C0[1]);
 export const THE_MAXWELL_CENTRE = C0;
@@ -46,17 +48,21 @@ export function buildTheMaxwell({ THREE, origin = C0, walks = true, alley = true
   const M = {}, std = (name, color, o = {}, s = 1) => { M[name] = { mat: new THREE.MeshStandardMaterial({ color, roughness: 0.9, metalness: 0, name: "maxwell-" + name, ...o }), s }; };
   const plain = (base, n, b, a, grid) => tex(512, 512, (c, w) => { c.fillStyle = base; c.fillRect(0, 0, w, w); blots(c, w, b, a); specks(c, w, n, 0.12); if (grid) grid(c, w); });
   const grid = (n, m, col, lw = 2) => (c, w) => { c.fillStyle = col; for (let i = 0; i < n; i++) c.fillRect(i * w / n, 0, lw, w); for (let j = 0; j < m; j++) c.fillRect(0, j * w / m, w, lw); };
-  std("precast", 0xffffff, { map: tex(512, 512, (c, w) => { c.fillStyle = "#c9c3b6"; c.fillRect(0, 0, w, w); for (let i = 0; i < 4; i++) for (let j = 0; j < 8; j++) { c.fillStyle = `rgba(${rnd() < 0.5 ? "90,80,60" : "255,250,238"},${(rnd() * 0.1).toFixed(3)})`; c.fillRect(i * 128, j * 64, 128, 64); } specks(c, w, 4000, 0.1); for (let i = 0; i < 26; i++) { c.fillStyle = "rgba(80,70,55,.05)"; c.fillRect(rnd() * w, 0, 3 + rnd() * 8, w); } grid(4, 8, "rgba(70,62,50,.5)")(c, w); }) }, 9.6);
-  std("brick", 0xffffff, { map: tex(512, 512, (c, w) => { c.fillStyle = "#4a4541"; c.fillRect(0, 0, w, w); for (let j = 0; j < 32; j++) for (let i = -1; i < 12; i++) { const k = 0.82 + rnd() * 0.36; c.fillStyle = `rgb(${[92, 83, 77].map((q) => Math.round(q * k)).join(",")})`; c.fillRect((i + (j % 2) / 2) * 42.67 + 1, j * 16 + 1, 40.6, 13.6); } }) }, 2.4);
-  std("metal", 0xffffff, { roughness: 0.6, metalness: 0.15, map: plain("#8f969a", 900, 10, 0.05, grid(4, 8, "rgba(40,44,48,.55)")) }, 7.2);
+  // dark brick, 7.5 cm courses; "stepped" has every other group of bricks standing out, as on the ground-floor piers; "soldier" stands on end
+  const bricks = (step) => tex(512, 512, (c, w) => { c.fillStyle = "#3a3b3f"; c.fillRect(0, 0, w, w); for (let j = 0; j < 32; j++) for (let i = -1; i < 12; i++) { const k = 0.84 + rnd() * 0.32, x = (i + (j % 2) / 2) * 42.67, out = step && (i * 2 + (j % 2) + Math.floor(j / 2) * 3) % 8 < 3; c.fillStyle = `rgb(${[92, 94, 101].map((q) => Math.round(q * k * (out ? 1.22 : 1))).join(",")})`; c.fillRect(x + 1, j * 16 + 1, 40.6, 13.6); if (out) { c.fillStyle = "rgba(12,12,16,.75)"; c.fillRect(x + 1, j * 16 + 12, 42, 4); c.fillRect(x + 40, j * 16 + 1, 4, 15); } } });
+  std("brick", 0xffffff, { map: bricks(false) }, 2.4); std("brickP", 0xffffff, { map: bricks(true) }, 2.4);
+  std("soldier", 0xffffff, { map: tex(512, 64, (c, w, h) => { c.fillStyle = "#3a3b3f"; c.fillRect(0, 0, w, h); for (let i = 0; i < 32; i++) { const k = 0.84 + rnd() * 0.3; c.fillStyle = `rgb(${[88, 90, 97].map((q) => Math.round(q * k)).join(",")})`; c.fillRect(i * 16 + 1, 0, 13.6, h); } }) }, 2.4);
+  std("louver", 0xffffff, { roughness: 0.6, metalness: 0.1, map: tex(64, 512, (c, w, h) => { for (let y = 0; y < h; y++) { const k = 0.5 + 0.5 * Math.sin(y * Math.PI * 2 / 32); c.fillStyle = `rgb(${[150, 153, 157].map((q) => Math.round(q + 62 * k)).join(",")})`; c.fillRect(0, y, w, 1); } }) }, 1.6);
+  std("tower", 0xffffff, { map: plain("#d4d6d7", 700, 6, 0.03, grid(1, 2, "rgba(60,64,70,.55)", 2)) }, 9); std("concG", 0xffffff, { map: plain("#85868a", 2200, 22, 0.05) }, 9);
   std("roof", 0xffffff, { map: plain("#e6e6e1", 3000, 30, 0.05, grid(4, 1, "rgba(120,120,115,.25)")) }, 24);
   std("deck", 0xffffff, { map: plain("#cfc2a2", 5000, 26, 0.07, grid(6, 2, "rgba(110,95,70,.28)")) }, 18);
   std("sedum", 0xffffff, { map: tex(512, 512, (c, w) => { c.fillStyle = "#565036"; c.fillRect(0, 0, w, w); blots(c, w, 30, 0.14, 70); for (let i = 0; i < 9000; i++) { c.fillStyle = ["#6a6a3e", "#47472b", "#6e5a3c", "#5d6b37", "#3b3a25"][Math.floor(rnd() * 5)]; c.fillRect(rnd() * w, rnd() * w, 2 + rnd() * 3, 2 + rnd() * 3); } }) }, 15);
   std("walk", 0xffffff, { map: plain("#c6bfb2", 2500, 12, 0.05, grid(4, 4, "rgba(80,72,62,.45)")) }, 6);
   std("asph", 0xffffff, { map: plain("#6c6f70", 6000, 24, 0.09) }, 14);
   std("conc", 0xffffff, { map: plain("#b3ada0", 3500, 22, 0.08) }, 8);
-  std("frame", 0x34383b, { roughness: 0.6, metalness: 0.15 }); std("glass", 0x4f6670, { roughness: 0.5, metalness: 0.1 }); std("glass2", 0x6b8089, { roughness: 0.5, metalness: 0.1 });
-  std("void", 0x1e2022); std("sign", 0x2a2f33); std("panel", 0xe4e3dc); std("coping", 0xd6d5cf); std("white", 0xeceae2); std("yellow", 0xd9b23a); std("door", 0x9ba0a0); std("steel", 0x6a7073, { roughness: 0.6, metalness: 0.15 });
+  std("frame", 0x34383b, { roughness: 0.6, metalness: 0.15 }); std("glass", 0x425963, { roughness: 0.5, metalness: 0.1 }); std("tglass", 0x9fb0bc, { roughness: 0.5, metalness: 0.1 });
+  std("gray", 0xb9bcbf); std("tan", 0x9a9782); std("red", 0xa81c2b); std("blue", 0x2450a0); std("amber", 0xdd9a2e);
+  std("void", 0x1e2022); std("sign", 0x1d1f22); std("panel", 0xe4e3dc); std("coping", 0xd6d5cf); std("yellow", 0xd9b23a); std("steel", 0x6a7073, { roughness: 0.6, metalness: 0.15 });
   std("unit", 0xc9cccb, { roughness: 0.6, metalness: 0.15 }); std("unitB", 0x9fa3a3, { roughness: 0.6, metalness: 0.15 }); std("unitR", 0xa58f86); std("fan", 0x3c4043); std("pipe", 0x4b4e50); std("rust", 0x9a6a3c); std("stain", 0xd8cbb0);
   std("mulch", 0x54452f); std("leaf", 0x66803f, { flatShading: true }); std("leaf2", 0x567235, { flatShading: true }); std("bark", 0x5d4d3e); std("shrub", 0x5a6e3a, { flatShading: true });
   // ---- geometry, one batch per material ----
@@ -78,69 +84,87 @@ export function buildTheMaxwell({ THREE, origin = C0, walks = true, alley = true
   const back = { E: "w", W: "e", N: "s", S: "n" };
   const wb = (sd, m, s0, s1, y0, y1, d1, d0 = 0, skip = "") => { const k = skip + back[sd], f = { E: [HU + d0, HU + d1, y0, y1, s0, s1], W: [-HU - d1, -HU - d0, y0, y1, s0, s1], N: [s0, s1, y0, y1, -HV - d1, -HV - d0], S: [s0, s1, y0, y1, HV + d0, HV + d1] }[sd]; box(m, ...f, k); };
   const base = { E: (s) => yC(HU + 1, s), W: () => GR, N: (s) => yT(s, -HV), S: (s) => GR + (s + HU) / 98 * 0.56 };
-  const wall = (sd, s0, s1, y1 = PAR, m = "precast", y0 = BOT) => { const P = { E: (s, y) => [HU, y, s], W: (s, y) => [-HU, y, s], N: (s, y) => [s, y, -HV], S: (s, y) => [s, y, HV] }[sd], o = { E: [1, 0, 0], W: [-1, 0, 0], N: [0, 0, -1], S: [0, 0, 1] }[sd]; face(m, [P(s0, y0), P(s1, y0), P(s1, y1), P(s0, y1)], o); };
+  const wall = (sd, s0, s1, y1 = PAR, m = "brick", y0 = BOT) => { const P = { E: (s, y) => [HU, y, s], W: (s, y) => [-HU, y, s], N: (s, y) => [s, y, -HV], S: (s, y) => [s, y, HV] }[sd], o = { E: [1, 0, 0], W: [-1, 0, 0], N: [0, 0, -1], S: [0, 0, 1] }[sd]; face(m, [P(s0, y0), P(s1, y0), P(s1, y1), P(s0, y1)], o); };
   const mullions = (sd, s0, s1, y0, y1, step, d, rows = [], sill = true) => { const n = Math.max(1, Math.round((s1 - s0) / step)); for (let i = 0; i <= n; i++) { const s = s0 + (s1 - s0) * i / n; wb(sd, "frame", s - 0.045, s + 0.045, y0, y1, d + 0.08, d, "bt"); } for (const y of [...(sill ? [y0] : []), ...rows, y1]) wb(sd, "frame", s0, s1, y - 0.05, y + 0.05, d + 0.07, d); };
-  // a glazed shop bay: a masonry base that steps with the walk, glass to one level head, doors, a canopy, and a blank sign band
-  const shop = (sd, s0, s1, head, { door = false, canopy = true, band = true, d = 0 } = {}) => {
-    const w = s1 - s0, n = 3, lo = Math.min(base[sd](s0), base[sd](s1)), mid = (s0 + s1) / 2, bm = base[sd](mid);
-    wb(sd, rnd() < 0.5 ? "glass" : "glass2", s0 - 0.06, s1 + 0.06, lo, head, d + 0.05, d, "b"); mullions(sd, s0, s1, lo, head, w / 5, d + 0.05, [bm + 3.05], false);
-    for (let i = 0; i < n; i++) { const a = s0 + w * i / n, b = a + w / n; if (!(door && i === 1)) wb(sd, "brick", a, b, lo - 0.3, Math.max(base[sd](a), base[sd](b)) + 0.45, d + 0.2, d, "b"); }
-    if (door) { const k = w / 10; wb(sd, "frame", mid - k - 0.12, mid + k + 0.12, bm - 0.15, bm + 2.75, d + 0.26, d, "b"); for (const q of [-1, 1]) { wb(sd, "glass2", mid + (q < 0 ? -k : 0.06), mid + (q < 0 ? -0.06 : k), bm + 0.22, bm + 2.35, d + 0.31, d + 0.26, "b"); wb(sd, "door", mid + q * 0.14 - 0.03, mid + q * 0.14 + 0.03, bm + 0.9, bm + 1.5, d + 0.4, d + 0.31); } }
-    if (canopy) { const y = bm + 3.35; wb(sd, "steel", s0 + 0.2, s1 - 0.2, y, y + 0.16, d + 1.5); for (const s of [s0 + 1, s1 - 1]) { const a = 0.04; wb(sd, "steel", s - a, s + a, y + 0.16, y + 1.05, d + 0.21, d + 0.05, "b"); } }
-    if (band) wb(sd, "metal", s0 - 0.06, s1 + 0.06, head + 0.05, head + 1.15, d + 0.16);
+  // ---- the wall system, read off the photos: one set of levels all round the building. Brick stands at the measured wall plane; glass and panels sit 0.2 m back.
+  const HEAD = 4.85, TR1 = 3.35, TR2 = 2.35, SILL = 6.3, UP = 9.8, IN = -0.2, ENDS = { E: "ns", W: "ns", N: "we", S: "we" };
+  const line2 = (sd, m, s0, s1, y0, y1, d, w = 0.035) => { if (s1 - s0 < 0.01) wb(sd, m, s0 - w, s0 + w, y0, y1, d + 0.07, d, "bt"); else wb(sd, m, s0, s1, y0 - w, y0 + w, d + (m === "frame" ? 0.045 : 0.06), d); };
+  // a storefront bay: gray panels along the top, dark glass below in silver mullions, a light gray base that steps with the walk.
+  // row: the panes between the two transoms, "g" glass or "p" panel, one letter a pane; door: the pane with a pair of doors; infill: metres at the south end that are solid, with a service door
+  const glaze = (sd, a, b, { row, n = Math.max(2, Math.round((b - a) / 1.63)), door = -1, baseH = 0.3, tr = TR1, infill = 0 } = {}) => {
+    const e = b - infill, w = (e - a) / n, walk = (s) => base[sd](s), lo = Math.min(walk(a), walk(b)) - 0.1, P = (i) => a + w * i, d = IN + 0.05;
+    if (infill) { const c = e + infill * 0.55, y = walk(c); wb(sd, "steel", e, b, lo, HEAD, IN + 0.08, IN, "b"); wb(sd, "frame", c - 0.6, c + 0.6, y, y + 2.3, IN + 0.13, IN + 0.08, "b"); wb(sd, "tan", c - 0.52, c + 0.52, y + 0.02, y + 2.22, IN + 0.17, IN + 0.13, "b"); }
+    if (e - a < 1) return;
+    wb(sd, "glass", a, e, lo, tr, d, IN, "bt"); wb(sd, "gray", a, e, tr, HEAD, d + 0.01, IN, "bt");
+    for (let i = 0; i < n; i++) if (row && row[i] === "p") wb(sd, "panel", P(i), P(i + 1), TR2, TR1, d + 0.025, d, "bt");
+    for (let i = 0; i <= n; i++) line2(sd, "unit", P(i) + (i ? i === n ? -0.035 : 0 : 0.035), P(i) + (i ? i === n ? -0.035 : 0 : 0.035), lo, HEAD, d);
+    for (const y of row ? [TR2, tr] : [tr]) line2(sd, "unit", a, e, y, y, d);
+    const k = Math.max(1, Math.round(n / 2)); for (let i = 0; i < k; i++) { const p = a + (e - a) * i / k, q = a + (e - a) * (i + 1) / k, c = P(door + 0.5), t = Math.max(walk(p), walk(q)) + baseH; for (const [s0, s1] of door < 0 || c + 1 < p || c - 1 > q ? [[p, q]] : [[p, c - 1], [c + 1, q]]) if (s1 - s0 > 0.05) wb(sd, "gray", s0, s1, lo, t, -0.02, IN, "b"); }
+    if (door >= 0) { const c = P(door + 0.5), y = walk(c); wb(sd, "unit", c - 1, c + 1, y - 0.2, y + 2.45, -0.06, IN, "b"); for (const q of [-1, 1]) { const s0 = c + (q < 0 ? -0.88 : 0.04), s1 = c + (q < 0 ? -0.04 : 0.88); wb(sd, "glass", s0, s1, y + 0.2, y + 2.3, -0.03, -0.06, "b"); wb(sd, "frame", c + q * 0.16 - 0.025, c + q * 0.16 + 0.025, y + 0.9, y + 1.4, 0.03, -0.03); } }
   };
-  const strip = (sd, s0, s1, y0, y1) => { wb(sd, rnd() < 0.5 ? "glass" : "glass2", s0, s1, y0, y1, 0.05); mullions(sd, s0, s1, y0, y1, 1.5, 0.05); wb(sd, "coping", s0 - 0.1, s1 + 0.1, y0 - 0.16, y0 - 0.06, 0.2); };
-  const pier = (sd, s, top = PAR - 0.55, w = 0.9) => { wb(sd, "brick", s - w / 2, s + w / 2, BOT, 6.6, 0.38, 0, "b"); wb(sd, "precast", s - w / 2, s + w / 2, 6.6, top, 0.3); wb(sd, "coping", s - w / 2 - 0.05, s + w / 2 + 0.05, 6.55, 6.7, 0.43); };
-  const blade = (sd, s, y) => { wb(sd, "sign", s - 0.13, s + 0.13, y, y + 2.7, 1.62, 0.5); wb(sd, "steel", s - 0.04, s + 0.04, y + 0.4, y + 0.5, 0.5); wb(sd, "steel", s - 0.04, s + 0.04, y + 2.2, y + 2.3, 0.5); };
-  const bays = (a, b, n, f) => { for (let i = 0; i < n; i++) f(a + (b - a) * i / n + 0.45, a + (b - a) * (i + 1) / n - 0.45, i); for (let i = 1; i < n; i++) pierAt.push(a + (b - a) * i / n); }; let pierAt = [];
-  const run = (sd, a, b, n, f, top) => { pierAt = []; bays(a, b, n, f); for (const s of [a + 0.45, ...pierAt, b - 0.45]) pier(sd, s, top); };
-
-  // ---- towers: [side, s0, s1, depth, out]; a glazed entrance front, metal sides, a sign panel on each side above the roof ----
+  // an upper opening: ribbed light metal with glass set between. seg: widths in order along the wall, "L" ribbed, "G" glass
+  const upper = (sd, a, b, seg) => { const tot = seg.reduce((q, [, w]) => q + w, 0); let s = a; for (const [kind, w] of seg) { const e = s + w * (b - a) / tot, d = IN + 0.05; if (kind === "L") wb(sd, "louver", s, e, SILL, UP, d + 0.04, IN, "bt"); else { wb(sd, "glass", s, e, SILL, UP, d, IN, "bt"); line2(sd, "unit", s + 0.04, s + 0.04, SILL, UP, d); line2(sd, "unit", e - 0.04, e - 0.04, SILL, UP, d); if (e - s > 2.2) line2(sd, "frame", (s + e) / 2, (s + e) / 2, SILL, UP, d, 0.02); line2(sd, "frame", s, e, UP - 0.55, UP - 0.55, d, 0.02); } s = e; } };
+  const LGL = [["L", 2.35], ["G", 3.25], ["L", 4.6]], WIDE = [["L", 3.75], ["G", 4.5], ["L", 2.8]], FIVE = [["L", 0.9], ["G", 1.3], ["L", 1.6], ["G", 3.3], ["L", 2.1]];
+  const pier = (sd, s0, s1, up = 0.35) => { const end = Math.abs(s0) > 48.9 && (Math.abs(s0) === HU || Math.abs(s0) === HV) ? ENDS[sd][0] : Math.abs(s1) === HU || Math.abs(s1) === HV ? ENDS[sd][1] : ""; wb(sd, "brickP", s0, s1, BOT, HEAD, 0, IN, "bt" + end); if (up) { const c = (s0 + s1) / 2; wb(sd, "brick", end === ENDS[sd][0] ? s0 : end ? s1 - 1 : c - up, end === ENDS[sd][1] ? s1 : end ? s0 + 1 : c + up, SILL, UP, 0, IN, "bt" + end); } };
+  const bands = (sd, a, b) => { const k = "t" + ENDS[sd]; wb(sd, "brick", a, b, UP, PAR, 0, IN, k); wb(sd, "brick", a, b, HEAD, SILL, 0, IN, ENDS[sd]); wb(sd, "soldier", a, b, HEAD, HEAD + 0.3, 0.015, 0, ENDS[sd]); wb(sd, "coping", a, b, SILL, SILL + 0.05, 0.03, IN, ENDS[sd]); wb(sd, "frame", a, b, BOT, UP, IN - 0.03, IN - 0.05, "bt" + ENDS[sd]); };
+  // a blade sign: a colored box on black brackets
+  const blade = (sd, s, y, m = "sign", h = 2.6, out = 1.6) => { wb(sd, "sign", s - 0.15, s + 0.15, y - 0.1, y + h + 0.1, out, 0.32); if (m !== "sign") for (const q of [-1, 1]) wb(sd, m, s + (q < 0 ? -0.19 : 0.15), s + (q < 0 ? -0.15 : 0.19), y, y + h, out - 0.02, 0.44); for (const t of [0.3, h - 0.4]) wb(sd, "sign", s - 0.05, s + 0.05, y + t, y + t + 0.1, 0.32); };
   const parapet = (u0, u1, v0, v1, y, h, m = "coping", t = 0.3) => { box(m, u0, u1, y, y + h, v0, v0 + t, ""); box(m, u0, u1, y, y + h, v1 - t, v1, ""); box(m, u0, u0 + t, y, y + h, v0 + t, v1 - t, "ns"); box(m, u1 - t, u1, y, y + h, v0 + t, v1 - t, "ns"); };
-  const tower = (sd, s0, s1, dep, { glaze = true, entry = true } = {}) => {
-    const o = 0.7, e = sd === "E", u0 = e ? HU - dep : -HU - o, u1 = e ? HU + o : -HU + dep, lo = base[sd]((s0 + s1) / 2), w = s1 - s0;
-    box("metal", u0, u1, BOT, TOW - 0.25, s0, s1, "bt"); floor("roof", u0 + 0.3, u1 - 0.3, s0 + 0.3, s1 - 0.3, TOW - 0.35); parapet(u0 - 0.05, u1 + 0.05, s0 - 0.05, s1 + 0.05, TOW - 0.25, 0.25);
-    if (glaze) { wb(sd, "glass", s0 + 0.8, s1 - 0.8, lo + 3.9, TOW - 1.3, o + 0.06, o); mullions(sd, s0 + 0.8, s1 - 0.8, lo + 3.9, TOW - 1.3, 1.5, o + 0.06, [6.6, 9.2, 11.8]); }
-    if (entry) { wb(sd, "glass2", s0 + 0.8, s1 - 0.8, lo, lo + 3.5, o + 0.06, o, "b"); const n = Math.max(2, Math.round(w / 2.6)); for (let i = 0; i < n; i++) { const c = s0 + w * (i + 0.5) / n; for (const q of [-0.95, 0, 0.95]) wb(sd, "frame", c + q - 0.05, c + q + 0.05, lo, lo + 2.5, o + 0.16, o + 0.06, "b"); wb(sd, "frame", c - 1, c + 1, lo + 2.45, lo + 2.6, o + 0.17, o + 0.06); wb(sd, "door", c - 0.13, c - 0.07, lo + 0.9, lo + 1.5, o + 0.24, o + 0.16); wb(sd, "door", c + 0.07, c + 0.13, lo + 0.9, lo + 1.5, o + 0.24, o + 0.16); } wb(sd, "steel", s0 - 0.1, s1 + 0.1, lo + 3.5, lo + 3.75, o + 2.2, o - 0.02); }
-    const uc = (u0 + u1) / 2, k = Math.min(2.75, dep / 2 - 0.7); for (const [a, b, q] of [[s0 - 0.14, s0, "s"], [s1, s1 + 0.14, "n"]]) box("panel", uc - k, uc + k, 13.5, 15.9, a, b, q);
+  const tglass = (sd, s0, s1, y0, y1, o) => { wb(sd, "tglass", s0, s1, y0, y1, o + 0.04, o); const n = Math.max(2, Math.round((s1 - s0) / 1.9)), m = Math.round((y1 - y0) / 2.7); for (let i = 1; i < n; i++) { const s = s0 + (s1 - s0) * i / n; wb(sd, "unitB", s - 0.02, s + 0.02, y0, y1, o + 0.06, o + 0.04, "bt"); } for (let j = 1; j < m; j++) { const y = y0 + (y1 - y0) * j / m; wb(sd, "unitB", s0, s1, y - 0.02, y + 0.02, o + 0.06, o + 0.04); } };
+  // ---- towers: light smooth boxes hung on the wall with their bottoms above the walk, a glass face, a framed blank sign on each side above the roof ----
+  const OUT = 1.4, tower = (sd, s0, s1, dep, yb) => {
+    const e = sd === "E", u0 = e ? HU - dep : -HU - OUT, u1 = e ? HU + OUT : -HU + dep;
+    box("tower", u0, u1, yb, TOW - 0.25, s0, s1, "t"); floor("roof", u0 + 0.3, u1 - 0.3, s0 + 0.3, s1 - 0.3, TOW - 0.35); parapet(u0 - 0.04, u1 + 0.04, s0 - 0.04, s1 + 0.04, TOW - 0.25, 0.25);
+    tglass(sd, s0 + 0.25, s1 - 0.25, yb + 0.5, TOW - 0.5, OUT); if (e) { wb(sd, "tower", s0 - 0.06, s1 + 0.06, yb - 0.04, yb + 0.42, OUT + 0.45, OUT - 0.02); wb(sd, "frame", s0 + 0.8, s1 - 0.8, yb - 0.09, yb - 0.04, OUT - 0.35, OUT - 0.55); }
+    const uc = (u0 + u1) / 2, k = Math.min(2.75, dep / 2 - 0.3); for (const [a, b, c, q] of [[s0 - 0.14, s0, s0 - 0.18, "s"], [s1, s1 + 0.14, s1 + 0.14, "n"]]) { box("sign", uc - k, uc + k, 13.5, 15.9, a, b, q); box("panel", uc - k + 0.18, uc + k - 0.18, 13.68, 15.72, c, c + 0.04, q); }
   };
   const EA = [-63.6, -57.6], EB = [-3.9, 4.7], EC = [47.5, 59.1], WA = [-69, -61], WB = [47.5, 54];
-  tower("E", ...EA, 6.9); tower("E", ...EB, 6.9); tower("E", ...EC, 7.4); tower("W", ...WA, 7); tower("W", ...WB, 7, { glaze: true });
+  tower("E", ...EA, 6.9, 5.35); tower("E", ...EB, 6.9, 5.35); tower("E", ...EC, 7.4, 5.35); tower("W", ...WA, 7, 4.1); tower("W", ...WB, 7, 4.1);
+  wb("E", "sign", EA[0] + 0.7, EA[1] - 0.7, 5.79, 6.8, OUT + 0.35, OUT + 0.15);
 
-  // ---- Canal St (east): shops, blank upper floor with some glass ----
-  wall("E", -HV, HV); const HE = 5.25;
-  const upper = (sd, a, b, on, y0 = 8.3, y1 = 11.3) => { if (on) strip(sd, a + 0.5, b - 0.5, y0, y1); };
-  run("E", -HV, EA[0], 2, (a, b, i) => { shop("E", a, b, HE, { door: i === 1 }); upper("E", a, b, true); });
-  run("E", EA[1], EB[0], 7, (a, b, i) => { shop("E", a, b, HE, { door: i !== 1 && i !== 5 }); upper("E", a, b, i % 3 !== 1); });
-  run("E", EB[1], EC[0], 6, (a, b, i) => { shop("E", a, b, HE, { door: i === 0 || i === 1 || i === 3 }); upper("E", a, b, i % 3 !== 2); });
-  run("E", EC[1], HV, 3, (a, b) => { shop("E", a, b, HE); upper("E", a, b, true); });
-  for (const s of [-79.3, -56, -34.6, -19.2, 19, 33.2, 72.8]) blade("E", s, yC(HU, s) + 4.5);
-  // ---- Taylor St (north): level heads over a walk that falls 2.7 m to Clinton St ----
-  wall("N", -HU, HU);
-  run("N", -HU, -9.8, 5, (a, b, i) => { shop("N", a, b, i < 2 ? 3.4 : HE, { door: i === 0, band: i > 1 }); if (i < 2) wb("N", "metal", a, b, 3.45, 5.6, 0.16); upper("N", a, b, i > 1); });
-  run("N", 1.4, HU, 6, (a, b, i) => { shop("N", a, b, HE, { canopy: i > 3 }); upper("N", a, b, i % 2 === 0); });
-  { const s0 = -9.8, s1 = 1.4, lo = yT(-4, -HV), d = 1; box("metal", s0, s1, BOT, 13.35, -HV - d, -77.5, "bt"); floor("roof", s0 + 0.3, s1 - 0.3, -HV - d + 0.3, -77.8, 13.3); parapet(s0 - 0.05, s1 + 0.05, -HV - d - 0.05, -77.45, 13.35, 0.25);
-    wb("N", "glass", s0 + 1, s1 - 1, lo + 0.1, 7.4, d + 0.06, d, "b"); mullions("N", s0 + 1, s1 - 1, lo + 0.1, 7.4, 1.5, d + 0.06, [lo + 2.6, 5]); wb("N", "steel", s0 + 0.4, s1 - 0.4, lo + 3.2, lo + 3.45, d + 1.8, d); wb("N", "sign", s0 + 2.8, s1 - 2.8, 8.4, 9.6, d + 0.14, d);
-    for (const c of [-6.2, -2.2]) for (const q of [-0.95, 0, 0.95]) wb("N", "frame", c + q - 0.06, c + q + 0.06, lo, lo + 2.6, d + 0.2, d + 0.06, "b"); }
-  for (const s of [-48.2, -24.6, 17.2, 41.1]) blade("N", s, yT(s, -HV) + 5);
-  // ---- Clinton St (west): a restaurant corner, docks, the garage, back wall, shop ----
-  wall("W", -HV, -26.2); wall("W", 26.2, HV);
-  run("W", -HV, WA[0], 2, (a, b) => { shop("W", a, b, 3.4, { band: false }); wb("W", "metal", a, b, 3.45, 5.6, 0.16); });
-  run("W", WA[1], -26.2, 5, (a, b) => { const c = (a + b) / 2; wb("W", "frame", c - 2, c + 2, GR, 3.1, 0.1, 0, "b"); wb("W", "door", c - 1.8, c + 1.8, GR, 2.9, 0.15, 0.1, "b"); for (let y = -0.8; y < 2.8; y += 0.7) wb("W", "steel", c - 1.8, c + 1.8, y, y + 0.04, 0.18, 0.15); wb("W", "steel", c - 2.2, c + 2.2, 3.5, 3.66, 1.3); for (const q of [-2.35, 2.35]) wb("W", "yellow", c + q - 0.09, c + q + 0.09, GR, GR + 1.1, 0.7, 0.52, "b"); });
-  run("W", 26.6, WB[0], 3, (a, b, i) => { const c = (a + b) / 2; if (i < 2) { wb("W", "frame", c - 1.05, c + 1.05, GR, 0.75, 0.1, 0, "b"); wb("W", "door", c - 0.95, c + 0.95, GR, 0.65, 0.14, 0.1, "b"); } wb("W", "unitB", a + 0.8, b - 0.8, 7.6, 9.2, 0.08); for (let y = 7.8; y < 9.1; y += 0.28) wb("W", "steel", a + 0.9, b - 0.9, y, y + 0.06, 0.14, 0.08); });
-  run("W", WB[1], HV, 4, (a, b, i) => { shop("W", a, b, 3.4, { door: i === 1, band: false }); wb("W", "metal", a, b, 3.45, 5.6, 0.16); });
-  // the garage: spandrels at each level with open bays between, a way in beside the south stair
-  { const a = -26.2, b = 26.2, X = -HU, L = [1, 3.9, 6.8, 9.7, 12.6], top = (v) => v < 8.4; wall("W", a, a + 0.5, 16.5, "conc"); wall("W", b - 0.5, b, 13.5, "conc");
-    face("void", [[X + 4, BOT, a], [X + 4, BOT, b], [X + 4, 15, b], [X + 4, 15, a]], [-1, 0, 0]); floor("conc", X, X + 4, a, b, GR); for (const [v, n] of [[a + 0.02, 1], [b - 0.02, -1]]) face("conc", [[X, BOT, v], [X + 4, BOT, v], [X + 4, 12.3, v], [X, 12.3, v]], [0, 0, n]);
-    for (const y of L) { box("conc", X - 0.12, X + 0.15, y - 0.35, y + 0.95, a, b, ""); if (y < 12) box("conc", X + 0.15, X + 4, y - 0.3, y, a, b, "we"); else box("conc", X + 0.15, X + 4, y - 0.3, y - 0.14, a, 8.4, "wet"); }
-    box("conc", X - 0.12, X + 0.15, DECK - 0.35, 16.45, a, 8.4, ""); box("conc", X - 0.12, X + 0.15, GR, GR + 0.95, a, 7.6, "b");
-    for (let i = 0; i <= 6; i++) { const v = a + 0.5 + (b - a - 1) * i / 6; box("brick", X - 0.34, X + 0.5, BOT, top(v) ? 16.5 : 13.5, v - 0.4, v + 0.4, "b"); }
-    box("sign", X - 0.5, X - 0.12, 1.15, 2.05, 9.4, 16.6, "e"); box("yellow", X - 0.4, X - 0.3, 0.75, 0.9, 9.4, 16.6, ""); for (const v of [8.9, 12.9]) box("yellow", X - 0.55, X - 0.35, GR, GR + 1.1, v, v + 0.2, "b"); }
+  // ---- Canal St (east). The north bay, the entrance and the bays just south of it are in the 2016 photo; the rest repeats them ----
+  const C = [[-HV, -79.2], [-69.4, -68.3], [-64.6, -63.5], [-59, -57.9], [-48.1, -47.1], [-37.3, -36.3], [-26.4, -25.4], [-15.5, -14.5], [-4.9, -3.8], [4.6, 5.7], [14.9, 15.9], [25.6, 26.6], [36.3, 37.3], [46.7, 47.8], [58.8, 59.9], [69.1, 70.1], [79.2, HV]];
+  bands("E", -HV, HV); C.forEach((p) => pier("E", ...p));
+  C.slice(1).forEach(([b], i) => { const a = C[i][1], under = [2, 8, 13].includes(i); glaze("E", a, b, { baseH: 0.78, tr: i < 2 ? 4.2 : TR1 + 0.35, n: i === 1 ? 3 : undefined, door: under ? Math.floor((b - a) / 3.4) : [4, 6, 10, 14].includes(i) ? 2 : -1 }); if (!under) upper("E", a - (i ? 0.2 : 0), b + (i < 15 ? 0.2 : 0), i === 1 ? [["L", 1], ["G", 2]] : [LGL, WIDE, FIVE][i % 3]); });
+  for (const [s, y, m, h, out] of [[-68.85, 3.95, "red", 3.2, 1.6], [-64.3, 3.6, "red", 2.6, 1.6], [-57.35, 3.6, "red", 3.1, 1.75], [-36.8, 3.2, "blue", 2.75, 1.6], [-25.9, 3.1, "amber", 2.6, 1.6], [-15, 3, "red", 2.6, 1.6], [-4.5, 2.9, "panel", 2.5, 1.5], [15.4, 2.7, "sign", 2.6, 1.6], [26.1, 2.5, "sign", 2.6, 1.6], [69.6, 2, "sign", 2.6, 1.6]]) blade("E", s, y, m, h, out);
+  for (const y of [3.5, 6.12]) wb("E", "sign", -47.68, -47.52, y, y + 0.12, 1.55);                                       // brackets with no sign, as photographed
+  // ---- Taylor St (north): the two bays at Clinton St are in the 2014 photo; the rest repeats them ----
+  const T1 = [[-HU, -48], [-40, -38.9], [-30.3, -29.3], [-20.6, -19.6], [-10.8, -9.7], [1.3, 2.4], [10.4, 11.4], [19.9, 20.9], [29.4, 30.4], [38.9, 39.9], [48, HU]];
+  bands("N", -HU, HU); T1.forEach((p) => pier("N", ...p));
+  T1.slice(1).forEach(([b], i) => { const a = T1[i][1]; if (i === 4) return; glaze("N", a, b, i < 4 ? { n: 5, row: i ? "ggggg" : "gpppg", door: i ? -1 : 2 } : { baseH: 0.4, door: i === 7 ? 2 : -1 }); upper("N", a - (i ? 0.2 : 0), b + (i < 9 ? 0.15 : 0), i === 0 ? FIVE : i === 1 ? [["L", 1], ["G", 3.8], ["L", 3.7]] : [LGL, WIDE, FIVE][i % 3]); });
+  { const s0 = -9.8, s1 = 1.4, lo = yT(-4, -HV), d = 1; box("tower", s0, s1, BOT, 13.35, -HV - d, -77.5, "bt"); floor("roof", s0 + 0.3, s1 - 0.3, -HV - d + 0.3, -77.8, 13.3); parapet(s0 - 0.05, s1 + 0.05, -HV - d - 0.05, -77.45, 13.35, 0.25);
+    wb("N", "glass", s0 + 1, s1 - 1, lo + 0.1, HEAD, d + 0.06, d, "b"); mullions("N", s0 + 1, s1 - 1, lo + 0.1, HEAD, 1.5, d + 0.06, [lo + 2.6]); tglass("N", s0 + 1, s1 - 1, SILL, 11.2, d); wb("N", "tower", s0 - 0.05, s1 + 0.05, HEAD + 0.2, HEAD + 0.65, d + 1.2, d); wb("N", "sign", s0 + 2.8, s1 - 2.8, HEAD + 0.66, HEAD + 1.3, d + 0.9, d + 0.7);
+    for (const c of [-6.2, -2.2]) for (const q of [-0.95, 0, 0.95]) wb("N", "unit", c + q - 0.06, c + q + 0.06, lo, lo + 2.6, d + 0.2, d + 0.06, "b"); }
+  for (const s of [-29.8, 20.4, 39.4]) blade("N", s, yT(s, -HV) + 2.9);
+  // ---- Clinton St (west), bay by bay from the four 2014 photos ----
+  bands("W", -HV, -26.2); bands("W", 26.4, HV);
+  for (const p of [[-HV, -79.2], [-69.4, -68.3], [-61.4, -60.6], [-58.1, -57.3], [-47.9, -46.3], [-36.6, -35.3], [-26.9, -26.2], [26.4, 27], [36.5, 37.7], [47.4, 48.3], [54, 54.9], [58.4, 59.5], [69.2, 70.4], [79.3, HV]]) pier("W", ...p, 0.3);
+  glaze("W", -79.2, -69.4, { n: 6, row: "gggggg" }); upper("W", -79.2, -69, [["L", 0.6], ["G", 3.1], ["L", 3.15], ["G", 0.8], ["L", 2.6]]);
+  glaze("W", -68.3, -61.4, { n: 4, row: "gggg" }); glaze("W", -60.6, -58.1, { infill: 2.5 }); upper("W", -61, -58, [["L", 1]]);
+  glaze("W", -57.3, -47.9, { n: 6, row: "pppggg", door: 1 }); upper("W", -57.4, -47.4, LGL); glaze("W", -46.3, -36.6, { n: 4, row: "gggg", infill: 2.7 }); upper("W", -46.8, -35.9, WIDE);
+  glaze("W", -35.3, -26.9, { infill: 8.4 }); upper("W", -35.3, -26.8, [["G", 1.1], ["L", 2.3], ["G", 3], ["L", 2.2]]); wb("W", "unit", -28.6, -27.2, 2.6, 4.2, 0.02, IN + 0.08); for (let y = 2.75; y < 4.1; y += 0.22) wb("W", "steel", -28.5, -27.3, y, y + 0.08, 0.06, 0.02);
+  glaze("W", 27, 36.5, { n: 6, row: "ggpppg", door: 3 }); upper("W", 27, 36.5, [["L", 1.4], ["G", 3.2], ["L", 2.2], ["G", 0.9], ["L", 1.3]]); glaze("W", 37.7, 47.4, { n: 6, row: "gggggg" }); upper("W", 37.4, 47.5, [["G", 3.6], ["L", 6.6]]);
+  glaze("W", 48.3, 54, { n: 4, row: "gggg" }); glaze("W", 54.9, 58.4, { n: 2, row: "gg" }); upper("W", 54, 58.6, [["L", 1], ["G", 2]]); glaze("W", 59.5, 69.2, { n: 6, row: "gggggg" }); upper("W", 59.3, 69.5, LGL);
+  glaze("W", 70.4, 79.3, { n: 4, row: "gppp", door: 3, infill: 2.9 }); upper("W", 70.1, 79.2, [["L", 2.2], ["G", 3.4], ["L", 3.3]]);
+  // the garage: five deep smooth spandrels with long slots, columns set back behind them, a mostly solid wall at the street
+  { const a = -21.6, b = 21.5, X = -HU, J = [-8.6, 8.4], S = [[2.1, 4.1, b], [5.7, 7.6, b], [8.65, 10.6, b], [11.55, 13.5, b], [14.45, 16.45, 8.4]];
+    face("void", [[X + 9, BOT, a], [X + 9, BOT, b], [X + 9, 15, b], [X + 9, 15, a]], [-1, 0, 0]); for (const [v, n] of [[a + 0.02, 1], [b - 0.02, -1]]) face("conc", [[X, BOT, v], [X + 9, BOT, v], [X + 9, 12.3, v], [X, 12.3, v]], [0, 0, n]);
+    for (const [y0, y1, e] of S) { box("concG", X, X + 0.2, y0, y1, a, e, ""); for (const v of J) if (v < e) box("frame", X - 0.01, X, y0, y1, v - 0.02, v + 0.02, "ebt"); const f = y1 - 0.95, k = y1 > 15 ? 0.35 : y1 > 13 ? 0.14 : 0; { box("conc", X + 0.2, X + 9, f - k - 0.16, f - k, a, e, "we" + (k ? "t" : "")); for (const v of [-17, -4, 3, 15]) if (v < e) box("panel", X + 3, X + 3.2, f - k - 0.26, f - k - 0.18, v - 0.7, v + 0.7, ""); } }
+    for (const v of J) box("concG", X + 0.35, X + 1.1, 4.1, v < 0 ? 15 : 14.5, v - 0.45, v + 0.45, "bt");
+    for (const y of [4.1, 7.6, 10.6]) box("conc", X + 0.35, X + 1, y, y + 1.7, b - 0.5, b - 0.06, "bt");
+    // street level: [from, to] of wall at the front, and two recesses with their own back walls
+    for (const [p, q] of [[-9.9, -0.2], [1.26, 12.3]]) box("concG", X + 0.05, X + 0.4, BOT, 2.1, p, q, "bt"); box("void", X + 1.4, X + 1.5, BOT, 2.1, -0.2, 1.26, "bt"); for (const [p, q] of [[-0.2, 1], [1.26, -1]]) face("concG", [[X + 0.05, BOT, p], [X + 1.4, BOT, p], [X + 1.4, 2.1, p], [X + 0.05, 2.1, p]], [0, 0, q]);
+    for (const [p, q, d0, d1, top] of [[a, -9.9, -21.2, -14.2, 1], [12.3, b, 12.9, 17.8, 1]]) { const R = X + 1.5; box("concG", R, R + 0.2, BOT, 2.1, p, d0, "bt"); box("concG", R, R + 0.2, BOT, 2.1, d1, q, "bt"); box("concG", R, R + 0.2, top, 2.1, d0, d1, "t"); face("void", [[R + 0.19, BOT, d0], [R + 0.19, BOT, d1], [R + 0.19, top, d1], [R + 0.19, top, d0]], [-1, 0, 0]); floor("conc", X, R + 0.2, p, q, GR + 0.02); face("concG", [[X, 2.1, p], [R, 2.1, p], [R, 2.1, q], [X, 2.1, q]], [0, -1, 0]); }
+    for (const [v, n] of [[-9.9, -1], [12.3, 1]]) face("concG", [[X + 0.05, BOT, v], [X + 1.5, BOT, v], [X + 1.5, 2.1, v], [X + 0.05, 2.1, v]], [0, 0, n]);
+    for (const [p, q, y] of [[-13.7, -12.8, 0.9], [-11.8, -10.1, 1.48], [18.7, 19.6, 0.65]]) { box("frame", X + 1.46, X + 1.5, GR, y + 0.06, p - 0.06, q + 0.06, "be"); box("tan", X + 1.42, X + 1.46, GR + 0.03, y, p, q, "be"); }
+    for (const [p, q, y0, y1] of [[-7.9, -5.7, -1, 1.28], [9, 9.7, 1.22, 1.67]]) { box("void", X + 0.02, X + 0.05, y0, y1, p, q, "e"); for (let y = y0 + 0.03; y < y1 - 0.08; y += 0.15) box("steel", X - 0.03, X + 0.02, y, y + 0.08, p, q, "e"); }
+    box("void", X + 0.02, X + 0.05, -0.25, 0.8, 4.5, 6.1, "e"); for (let v = 4.6; v < 6.1; v += 0.2) box("frame", X - 0.06, X - 0.03, -0.3, 0.9, v, v + 0.03, "");
+    // the foot of the south stair, pale concrete with a door, under the tower that hangs over it
+    box("gray", X, X + 0.3, BOT, 4.7, b, 26.4, "bt"); box("frame", X - 0.03, X, GR, 0.5, 21.9, 23.2, "be"); box("tan", X - 0.06, X - 0.03, GR + 0.03, 0.44, 21.96, 23.14, "be"); }
 
-  // ---- the alley (south) ----
-  wall("S", -HU, HU); run("S", -HU, HU, 10, (a, b, i) => { const c = (a + b) / 2, y = base.S(c); if ([1, 6, 8].includes(i)) { wb("S", "frame", c - 1.05, c + 1.05, y, y + 2.3, 0.1, 0, "b"); wb("S", "door", c - 0.95, c + 0.95, y + 0.05, y + 2.2, 0.14, 0.1, "b"); wb("S", "unitB", c - 0.2, c + 0.2, y + 2.7, y + 2.95, 0.3); } });
-  for (const [a, b] of [[-46.5, -41.5], [40.9, 46.9]]) wb("S", "sign", a, b, 9, 11.2, 0.5, 0.32);
-  for (const [s0, s1, sd] of [[-HV, HV, "E"], [-HU, HU, "N"], [-HU, HU, "S"], [-HV, -26.2, "W"], [26.2, HV, "W"]]) wb(sd, "metal", s0, s1, PAR - 0.5, PAR - 0.05, 0.34);   // the cornice band
+  // ---- the alley (south): dark brick as at its Clinton St corner; the rest of this wall isn't in any photo ----
+  wall("S", -HU, HU, PAR, "brick"); for (const c of [-34, 14.7, 34.3]) { const y = base.S(c); wb("S", "frame", c - 1.05, c + 1.05, y, y + 2.3, 0.1, 0, "b"); wb("S", "tan", c - 0.95, c + 0.95, y + 0.05, y + 2.2, 0.14, 0.1, "b"); wb("S", "unitB", c - 0.2, c + 0.2, y + 2.7, y + 2.95, 0.3); }
+  for (const [a, b] of [[-46.5, -41.5], [40.9, 46.9]]) wb("S", "sign", a, b, 9.9, 12.1, 0.2);
 
   // ---- roofs ----
   for (const [a, b, c, d] of [[-HU, HU, -HV, -26.2], [23.3, HU, -26.2, 26.2], [-HU, HU, 26.2, HV]]) floor("roof", a, b, c, d, ROOF);
@@ -155,17 +179,16 @@ export function buildTheMaxwell({ THREE, origin = C0, walks = true, alley = true
   const rail = (a, b, v, y) => { const n = Math.round((b - a) / 3); for (let i = 0; i <= n; i++) { const u = a + (b - a) * i / n; box("steel", u - 0.04, u + 0.04, y(u), y(u) + 1.1, v - 0.04, v + 0.04, "bt"); if (i < n) for (const h of [0.35, 0.7, 1.05]) { const w = a + (b - a) * (i + 1) / n; for (const q of [-1, 1]) face("steel", [[u, y(u) + h, v + 0.03 * q], [w, y(w) + h, v + 0.03 * q], [w, y(w) + h + 0.06, v + 0.03 * q], [u, y(u) + h + 0.06, v + 0.03 * q]], [0, 0, q]); } } };
   rail(-40, 8.8, -8.3, () => DECK); rail(W0 + 0.2, 8.8, 8.3, rampY);
   const line = (m, a, b, c, d, y) => { if (typeof y === "number") floor(m, a, b, c, d, y); else face(m, [[a, y(a) + 0.05, c], [b, y(b) + 0.05, c], [b, y(b) + 0.05, d], [a, y(a) + 0.05, d]], [0, 1, 0]); };
-  for (const [u0, u1, rows, y] of [[-40.4, 8, [[-26, -20.6], [-13.8, -8.7]], DECK + 0.05], [-34, 18, [[20.8, 26]], LOW + 0.05], [-46, 18, [[8.7, 13.8]], LOW + 0.05], [-38, 7, [[-8, -3], [3.2, 8]], rampY]]) for (const [c, d] of rows) for (let u = u0; u <= u1; u += 2.6) line("white", u, u + 0.12, c, d, y);
-  for (let i = 0; i < 9; i++) { const v = -7.4 + i * 1.7; face("white", [[10, DECK + 0.05, v], [18.6, DECK + 0.05, v + 1.2], [18.6, DECK + 0.05, v + 1.34], [10, DECK + 0.05, v + 0.14]], [0, 1, 0]); }
+  for (const [u0, u1, rows, y] of [[-40.4, 8, [[-26, -20.6], [-13.8, -8.7]], DECK + 0.05], [-34, 18, [[20.8, 26]], LOW + 0.05], [-46, 18, [[8.7, 13.8]], LOW + 0.05], [-38, 7, [[-8, -3], [3.2, 8]], rampY]]) for (const [c, d] of rows) for (let u = u0; u <= u1; u += 2.6) line("panel", u, u + 0.12, c, d, y);
+  for (let i = 0; i < 9; i++) { const v = -7.4 + i * 1.7; face("panel", [[10, DECK + 0.05, v], [18.6, DECK + 0.05, v + 1.2], [18.6, DECK + 0.05, v + 1.34], [10, DECK + 0.05, v + 0.14]], [0, 1, 0]); }
   for (const [u, v] of [[19.3, 14.2], [-36, 20]]) for (let i = 0; i < 5; i++) line("yellow", u + i * 0.75, u + i * 0.75 + 0.22, v, v + 4.6, LOW + 0.05);
   for (const [u, v, y] of [[-38, -8.6, DECK], [-12.5, -8.6, DECK], [10.5, -8.6, DECK], [-38, 8.75, LOW], [-13, 8.75, LOW]]) { box("conc", u - 0.3, u + 0.3, y, y + 0.8, v - 0.3, v + 0.3); box("frame", u - 0.07, u + 0.07, y + 0.8, y + 6, v - 0.07, v + 0.07, "b"); box("frame", u - 0.25, u + 0.25, y + 6, y + 6.14, v - 1, v + 1, ""); }
   // stairs, elevators, penthouse
-  const head = (u0, u1, v0, v1, y0, y1, m = "metal", y2 = y1) => { box(m, u0, u1, y0, y2 - 0.22, v0, v1, "bt"); floor("roof", u0, u1, v0, v1, y2 - 0.25); parapet(u0 - 0.06, u1 + 0.06, v0 - 0.06, v1 + 0.06, y2 - 0.22, 0.22, "coping", 0.25); };
-  head(-48.5, -41.2, -26, -21.4, 12, 18.8); head(-49.7, -36.2, 22.1, 26.6, BOT, 18.1); head(19.6, 24.2, -9.7, -3, LOW, 18.8); head(19.5, 25.4, -2.94, 6, LOW, 20.5); head(19.9, 24.6, 6.06, 12.7, LOW, 18.8); head(-9.9, 1.9, 58.1, 69.3, ROOF, 17.45);
-  for (const [v, y] of [[-6.5, DECK], [1.5, DECK], [9.8, LOW]]) { box("frame", 19.28, 19.9, y, y + 2.5, v - 1.5, v + 1.5, "be"); box("glass2", 19.22, 19.28, y + 0.1, y + 2.35, v - 1.35, v + 1.35, "e"); }
-  for (let y = -0.4; y < 15; y += 2.9) { box("glass", -49.76, -49.7, y, y + 1.9, 23, 25.7, "e"); for (const v of [23, 24.35, 25.7]) box("frame", -49.84, -49.76, y, y + 1.9, v - 0.05, v + 0.05, "e"); }
+  const head = (u0, u1, v0, v1, y0, y1, m = "tower", y2 = y1) => { box(m, u0, u1, y0, y2 - 0.22, v0, v1, "bt"); floor("roof", u0, u1, v0, v1, y2 - 0.25); parapet(u0 - 0.06, u1 + 0.06, v0 - 0.06, v1 + 0.06, y2 - 0.22, 0.22, "coping", 0.25); };
+  head(-HU, -41.2, -26.2, -21.6, BOT, 18.8, "gray"); box("tower", -HU - OUT, -36.2, 4.6, 17.88, 21.6, 26.4, "t"); floor("roof", -HU - OUT, -36.2, 21.6, 26.4, 17.85); parapet(-HU - OUT - 0.06, -36.14, 21.54, 26.46, 17.88, 0.22, "coping", 0.25); { const k = [21.85, 26.15]; wb("W", "tglass", ...k, 5.1, 17.4, OUT + 0.04, OUT); for (const y of [7.6, 10.9, 14.2]) wb("W", "unitB", ...k, y - 0.03, y + 0.03, OUT + 0.06, OUT + 0.04); wb("W", "unitB", 23.97, 24.03, 5.1, 17.4, OUT + 0.06, OUT + 0.04, "bt"); } head(19.6, 24.2, -9.7, -3, LOW, 18.8); head(19.5, 25.4, -2.94, 6, LOW, 20.5); head(19.9, 24.6, 6.06, 12.7, LOW, 18.8); head(-9.9, 1.9, 58.1, 69.3, ROOF, 17.45);
+  for (const [v, y] of [[-6.5, DECK], [1.5, DECK], [9.8, LOW]]) { box("frame", 19.28, 19.9, y, y + 2.5, v - 1.5, v + 1.5, "be"); box("glass", 19.22, 19.28, y + 0.1, y + 2.35, v - 1.35, v + 1.35, "e"); }
   box("unitB", -9.96, -9.9, 14, 16.4, 60, 67.5, "e"); for (let y = 14.2; y < 16.3; y += 0.35) box("steel", -10.02, -9.96, y, y + 0.08, 60.1, 67.4, "e");
-  box("door", -40, -39, LOW, LOW + 2.2, 22.02, 22.1, "s"); box("door", -44.5, -43.4, DECK, DECK + 2.2, -21.4, -21.32, "n");
+  box("tan", -40, -39, LOW, LOW + 2.2, 21.52, 21.6, "s"); box("tan", -44.5, -43.4, DECK, DECK + 2.2, -21.6, -21.52, "n");
 
   // ---- roof units, where the aerial and LiDAR show them ----
   const fan = (u, v, y, r = 0.42) => { const n = 8, P = (i) => [u + r * Math.cos(i * Math.PI * 2 / n), y, v + r * Math.sin(i * Math.PI * 2 / n)]; for (let i = 0; i < n; i++) face("fan", [[u, y, v], P(i), P(i + 1)], [0, 1, 0]); };
@@ -181,7 +204,7 @@ export function buildTheMaxwell({ THREE, origin = C0, walks = true, alley = true
   for (const [a, b, c, d] of [[-34, -25, -65.4, -65.2], [-34, -33.8, -65.4, -58], [-34, -17, -58.1, -57.9], [-28.2, -28, -57.9, -50], [21.3, 33, -30.3, -30], [21.3, 21.6, -30, -27.2], [24.5, 28.6, -27.5, -27.1], [-42.6, -42.4, 35.6, 46], [-44, -42.6, 41, 41.2]]) box("pipe", a, b, ROOF + 0.25, ROOF + 0.5, c, d, "");
   box("unit", 24.3, 28.6, ROOF + 0.3, ROOF + 1.9, -26.8, -24, ""); box("unitB", 10.4, 17.2, DECK + 0.3, DECK + 2.3, -25, -22.6, ""); for (let i = 0; i < 6; i++) fan(11.1 + i * 1.08, -23.8, DECK + 2.35, 0.48); box("unit", 18, 20.4, DECK + 0.2, DECK + 2.6, -25.3, -21.6, ""); box("unit", 21, 22.8, DECK + 0.2, DECK + 2.2, -25.2, -20.2, ""); for (const v of [-24, -21.5]) fan(21.9, v, DECK + 2.25, 0.7);
   for (let u = 9.8; u < 20.9; u += 1.5) box("steel", u - 0.04, u + 0.04, DECK, DECK + 1.8, -19.84, -19.76, "bt"); for (const h of [0.5, 1.1, 1.75]) box("steel", 9.8, 20.3, DECK + h, DECK + h + 0.06, -19.83, -19.77, "");
-  box("metal", 18.9, 23.2, LOW, 14.3, 20.6, 26.1, "b", "roof"); for (const [u, v] of [[20.2, 22], [22, 22], [20.2, 24.5], [22, 24.5]]) { box("unit", u - 0.75, u + 0.75, 14.3, 15.6, v - 0.95, v + 0.95); fan(u, v, 15.65, 0.6); }
+  box("tower", 18.9, 23.2, LOW, 14.3, 20.6, 26.1, "b", "roof"); for (const [u, v] of [[20.2, 22], [22, 22], [20.2, 24.5], [22, 24.5]]) { box("unit", u - 0.75, u + 0.75, 14.3, 15.6, v - 0.95, v + 0.95); fan(u, v, 15.65, 0.6); }
 
   // ---- ground ----
   const sheet = (m, N, P0, P1, h, skirt) => { for (let i = 0; i < N; i++) { const a = P0(i / N), b = P0((i + 1) / N), c = P1((i + 1) / N), d = P1(i / N), q = (p) => [p[0], h(p[0], p[1]), p[1]]; face(m, [q(a), q(b), q(c), q(d)], [0, 1, 0]); if (skirt) { const o = sub([c[0], 0, c[1]], [b[0], 0, b[1]]); face("conc", [q(d), q(c), [c[0], GR - 0.14, c[1]], [d[0], GR - 0.14, d[1]]], o); } } };
@@ -197,13 +220,13 @@ export function buildTheMaxwell({ THREE, origin = C0, walks = true, alley = true
     face("conc", [[-52.9, GR, HV], [-52.9, GR, 88], [-52.9, GR - 0.14, 88], [-52.9, GR - 0.14, HV]], [-1, 0, 0]); { const e = U[U.length - 1]; face("conc", [[e, h(e), HV], [e, h(e), 88], [e, GR - 0.14, 88], [e, GR - 0.14, HV]], [1, 0, 0]); }
     box("conc", -30, -16.8, -1.5, -0.75, 84, 84.3); box("panel", -8.6, 2.1, 3, 3.65, 80.9, 87.4, "", "roof"); box("steel", -8.7, 2.2, 3.1, 3.3, 80.86, 87.46, "tb");
     for (const [u, v] of [[-8, 84.4], [1.5, 84.4], [-8, 86.9], [1.5, 86.9]]) box("panel", u - 0.25, u + 0.25, BOT + 0.4, 3, v - 0.25, v + 0.25, "b"); box("conc", -9.4, 2.9, GR, -1, 83.9, 84.9); box("unit", -3.9, -2.9, -1, 0.7, 84.1, 84.7);
-    for (const [u, k] of [[13, -1], [46, -1]]) { const y = h(u) + 0.05, v = 83.2; face("white", [[u, y, v - 0.09], [u + 1.6, y + 0.01, v - 0.09], [u + 1.6, y + 0.01, v + 0.09], [u, y, v + 0.09]], [0, 1, 0]); face("white", [[u + 0.9 * k, y, v], [u, y, v - 0.35], [u, y, v + 0.35]], [0, 1, 0]); }
+    for (const [u, k] of [[13, -1], [46, -1]]) { const y = h(u) + 0.05, v = 83.2; face("panel", [[u, y, v - 0.09], [u + 1.6, y + 0.01, v - 0.09], [u + 1.6, y + 0.01, v + 0.09], [u, y, v + 0.09]], [0, 1, 0]); face("panel", [[u + 0.9 * k, y, v], [u, y, v - 0.35], [u, y, v + 0.35]], [0, 1, 0]); }
   }
   // ---- sidewalk planting and furniture: beds and trees read off the aerial, species and furniture assumed ----
   const mesh = (geo, name) => { const m = new THREE.Mesh(geo, M[name].mat); m.castShadow = m.receiveShadow = true; m.name = "maxwell-" + name; g.add(m); return m; };
   const stems = [], leaves = { leaf: [], leaf2: [], shrub: [] };
   if (planting) {
-    for (const [v0, v1] of [[-74.6, -64.9], [-60, -53.3], [-50, -38.3], [-34, -22.1], [32, 39.2], [40.2, 47.4], [52, 58.6], [66, 77.2]]) { const n = Math.ceil((v1 - v0) / 3), u0 = 52, u1 = 54.6; for (let i = 0; i < n; i++) { const a = v0 + (v1 - v0) * i / n, b = v0 + (v1 - v0) * (i + 1) / n, y = yC(53, (a + b) / 2); box("conc", u0, u1, y - 0.5, y + 0.2, a, b, "b" + (i ? "n" : "") + (i < n - 1 ? "s" : "")); floor("mulch", u0 + 0.18, u1 - 0.18, a, b, y + 0.25); box("mulch", u0 + 0.18, u1 - 0.18, y + 0.2, y + 0.25, a + 0.01, b - 0.01, "bt"); for (let k = 0; k < 4; k++) leaves.shrub.push([u0 + 0.55 + rnd() * 1.5, y + 0.4, a + 0.4 + rnd() * (b - a - 0.8), 0.32 + rnd() * 0.25]); } }
+    for (const [v0, v1] of [[-74.6, -64.9], [-60, -53.3], [-50, -38.3], [-34, -22.1], [32, 39.2], [40.2, 47.4], [52, 58.6], [66, 77.2]]) { const n = Math.ceil((v1 - v0) / 3), u0 = 52, u1 = 54.6; for (let i = 0; i < n; i++) { const a = v0 + (v1 - v0) * i / n, b = v0 + (v1 - v0) * (i + 1) / n, y = yC(53, (a + b) / 2); box("conc", u0, u1, y - 0.5, y + 0.2, a, b, "b" + (i ? "n" : "") + (i < n - 1 ? "s" : "")); for (const u of [u0 + 0.14, u1 - 0.14]) { box("frame", u - 0.02, u + 0.02, y + 0.2, y + 0.6, a + 0.1, a + 0.14, "b"); for (const h of [0.42, 0.6]) box("frame", u - 0.02, u + 0.02, y + h, y + h + 0.04, a + 0.1, i < n - 1 ? b + 0.1 : b - 0.1, ""); } if (!i || i === n - 1) for (const h of [0.42, 0.6]) { const v = i ? b - 0.12 : a + 0.12; box("frame", u0 + 0.16, u1 - 0.16, y + h, y + h + 0.04, v - 0.02, v + 0.02, "we"); } floor("mulch", u0 + 0.18, u1 - 0.18, a, b, y + 0.25); box("mulch", u0 + 0.18, u1 - 0.18, y + 0.2, y + 0.25, a + 0.01, b - 0.01, "bt"); for (let k = 0; k < 4; k++) leaves.shrub.push([u0 + 0.55 + rnd() * 1.5, y + 0.4, a + 0.4 + rnd() * (b - a - 0.8), 0.32 + rnd() * 0.25]); } }
     const T = [[32.5, -83.9, 9.1, 2.3], [18.8, -83.9, 8.7, 2.2], [25.9, -83.7, 8.6, 2.2], [-16.2, -83.9, 8.7, 2.4], [39, -83.6, 7.8, 1.9], [53.2, -72.8, 7.5, 2.2], [53.2, -66.4, 7.7, 2.2], [53.3, -54.7, 7.8, 2.3], [53.3, -47.2, 5.5, 1.9], [53.2, -39.9, 7.1, 2.1], [53.3, -32.2, 7.2, 2], [53.3, -25.1, 7.5, 2], [53.3, 37.3, 8, 2.2], [53.3, 45, 7.3, 2.2], [53.3, 58, 7.3, 2], [53.3, 68.3, 6.7, 1.8], [53.3, 75.4, 8, 1.9], [-51.9, 31.5, 4.1, 1.4]];
     for (const [u, v, h, r] of T) { const y = u < -50 ? GR : v < -80 ? yT(u, v) : yC(u, v) + 0.2, k = rnd() < 0.5 ? "leaf" : "leaf2"; stems.push([u, y - 0.1, v, h * 0.55]); if (v < -80 || u < -50) floor("mulch", u - 0.75, u + 0.75, v - 0.75, v + 0.75, y + 0.06 + (v < -80 ? 0.05 : 0)); for (let i = 0; i < 6; i++) { const a = i * 1.05 + rnd(), q = i ? r * 0.5 : 0; leaves[k].push([u + Math.cos(a) * q, y + h * (i ? 0.52 + rnd() * 0.25 : 0.74), v + Math.sin(a) * q, r * (i ? 0.52 + rnd() * 0.12 : 0.62)]); } }
     for (const v of [-19, -17.6, -16.2, 9, 10.4]) { const u = 51, y = yC(u, v); for (const q of [-0.4, 0.4]) box("steel", u + q - 0.03, u + q + 0.03, y, y + 0.85, v - 0.03, v + 0.03, "b"); box("steel", u - 0.43, u + 0.43, y + 0.82, y + 0.88, v - 0.03, v + 0.03, ""); }
@@ -211,6 +234,9 @@ export function buildTheMaxwell({ THREE, origin = C0, walks = true, alley = true
   }
   for (const [name, L] of Object.entries(leaves)) if (L.length) { const im = new THREE.InstancedMesh(new THREE.IcosahedronGeometry(1, name === "shrub" ? 0 : 1), M[name].mat, L.length), m4 = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(); L.forEach(([x, y, z, r], i) => im.setMatrixAt(i, m4.compose(new THREE.Vector3(x, y, z), q.setFromEuler(e.set(rnd() * 3, rnd() * 3, 0)), new THREE.Vector3(r, r * 0.9, r)))); im.castShadow = im.receiveShadow = true; im.name = "maxwell-" + name; g.add(im); }
   if (stems.length) { const im = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.09, 0.14, 1, 6), M.bark.mat, stems.length), m4 = new THREE.Matrix4(); stems.forEach(([x, y, z, h], i) => im.setMatrixAt(i, m4.makeScale(1, h, 1).setPosition(x, y + h / 2, z))); im.castShadow = true; im.name = "maxwell-bark"; g.add(im); }
+  // the one store sign still true: Verizon has a license at 1004 S Canal St and its blade sign is in the 2016 photo (plain lettering, no logo)
+  std("verizon", 0xffffff, { map: tex(256, 64, (c, w, h) => { c.fillStyle = "#a81c2b"; c.fillRect(0, 0, w, h); c.fillStyle = "#e4e4e6"; c.font = "bold 56px Arial, Helvetica, sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillText("verizon", w / 2, h / 2, w - 16); }) });
+  for (const q of [-1, 1]) { const m = mesh(new THREE.PlaneGeometry(1, 0.25), "verizon"); m.position.set(HU + 1.01, 4.35, -68.85 + q * 0.2); m.rotation.y = q < 0 ? Math.PI : 0; }
   for (const [name, b] of Object.entries(B)) { const geo = new THREE.BufferGeometry(); geo.setAttribute("position", new THREE.Float32BufferAttribute(b.p, 3)); geo.setAttribute("normal", new THREE.Float32BufferAttribute(b.n, 3)); geo.setAttribute("uv", new THREE.Float32BufferAttribute(b.u, 2)); geo.setIndex(b.i); mesh(geo, name); }
   return root;
 }
