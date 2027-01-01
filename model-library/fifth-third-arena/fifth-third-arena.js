@@ -15,17 +15,23 @@
 //   plan, all of it                      the 2025 county aerial, rectified to u, w, +-0.3 m; within 1 m of OSM's outline
 //   original arena's levels              2022 LiDAR: main roof 12.2 m rising to 13.0 at u 158, parapet 13.4; low front and east side
 //                                        10.7; wing 4.8; the three bays on Jackson Blvd 3.7; rooftop units 14.6-16.2
-//   original's glass and walls           the 2016 elevations in Planned Development 1309: ribbon, strips, corners, small windows.
-//                                        Drawn before it was built, so as-built is assumed
-//   expansion's heights and facades      Generator Studio's elevations and views of September 2024 (PD 1309, minor change): parapets
+//   original's Jackson Blvd front        Steven Vance's photos of 2026-12-31: corrugated precast, metal panels, ribbon, strips, the vestibule at
+//                                        u 127 and its doors. Its strips at u 140 and 177 and the two bays east of the vestibule are seen only
+//                                        far off: places from the photo, the 2016 elevations and the aerial
+//   original's other walls               the 2016 elevations in Planned Development 1309: corners, small windows; the materials of the
+//                                        Jackson front carried round, assumed
+//   entrance, terrace, fins, tower       the same photos, measured with their cameras solved against the plan (+-0.3 m): doors set back 1.4 m,
+//                                        fins 0.6 m apart, terrace at 5.05 m, its roof from 9.45 m. Fins and windows west of u 46: the 2024 drawings
+//   Rink 3's Jackson front               the photos: panels at 3.08 m, two windows, five wall lights, beds, bike racks
+//   expansion's heights, other facades   Generator Studio's elevations and views of September 2024 (PD 1309, minor change): parapets
 //                                        50 ft over USG Arena, 44 ft over Rink 3, 36 ft on Jackson Blvd, 19.5 ft on the brick
-//                                        base; terrace at 16 ft; brick, precast, metal panels, wood-look fins. Shadows in the
+//                                        base; terrace at 16 ft. South and west walls are as drawn, in the photos' materials. Shadows in the
 //                                        2025 aerial agree within about 1 m. It was built after the LiDAR flight
 //   green roof on the brick base         the 2024 view; the 2025 aerial still shows it bare, so that it was planted is assumed
 //   rooftop units between the rinks      placed from the 2025 aerial, heights from their shadows; finish assumed
-//   signs                                the January 2026 name, at the places and areas of the PD's signage plan; that they
-//                                        were put up so is assumed. The Blackhawks emblem and the murals are left out
-//   colors                               the 2024 elevations; the roofs, the aerial
+//   signs                                USG, and a plain plaque for the team's emblem, west of the doors: the photos. South and west walls: the
+//                                        January 2026 name at the places and areas of the PD's signage plan, assumed. Murals left out
+//   colors                               the photos; the roofs, the aerial
 //   grounds (redrawn 2027-01-01)         the west and south lots, their islands, beds, new trees, fences, equipment yard and trash
 //                                        enclosure: the landscape plan of Planned Development 1309 (L-003, August 2023), scaled
 //                                        off a scan, +-0.5 m. The east lot, the walks, Ogden Ave's edge and the west end's trees:
@@ -34,7 +40,7 @@
 //                                        so is lawn on the undeveloped west end (Subarea C), then a builder's yard
 //   advertising sign, u 187              plan from the aerial, top 25.7 m from the LiDAR; its faces left blank
 //
-// Sources: model-library/fifth-third-arena/fifth-third-arena.md. No openly licensed photo of this building was found.
+// Sources: model-library/fifth-third-arena/fifth-third-arena.md. Steven's photos are private: only what they show is here.
 // Replaces city-wide.js i 33860, the city layer's 6 m box drawn from the same OSM outline.
 // Counts: see the sidecar fifth-third-arena.json
 //
@@ -72,7 +78,7 @@ export function fifthThirdArenaBuildingFootprints(origin = FIFTH_THIRD_ARENA_CEN
 
 // Heights. Drawing = Generator Studio's elevations of 2024-09-03 (PD 1309, minor change); LiDAR = 2022, on the original only.
 const H = { rink4: 14.6, rink4Par: 15.24, rink3: 12.8, rink3Par: 13.4, band: 10.7, bandPar: 10.97, valleyPar: 12.8, white: 9.76, mid: 7.24, strip: 5.5, stripPar: 5.94,
-  slab: 3.62, terrace: 5.05, canopy: 9.7, bay: 3.7, wing: 4.8, wingPar: 5.4 };
+  slab: 3.5, lip: 4.3, terrace: 5.05, canopy: 9.45, canopyTop: 10.5, bay: 3.7, wing: 4.8, wingPar: 5.4 };
 
 function seeded(seed) { let s = seed >>> 0; return () => ((s = (s * 1664525 + 1013904223) >>> 0) / 4294967296); }
 
@@ -95,43 +101,60 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
     return t;
   };
   const rnd = seeded(5301);
-  const ribs = canvasTex(512, 512, (x, w, h) => {                     // 6 x 6 m: 1.2 m panels, 0.3 m ribs
-    for (let k = 0; k < 5; k++) { const v = 228 + Math.round(rnd() * 18); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, k * h / 5, w, h / 5); }
-    x.fillStyle = "rgba(0,0,0,0.16)"; for (let k = 0; k < 20; k++) x.fillRect(k * w / 20, 0, 3, h);
-    x.fillStyle = "rgba(0,0,0,0.28)"; for (let k = 0; k < 5; k++) x.fillRect(0, k * h / 5, w, 3);
-  }, 6, 6);
-  const brickTex = canvasTex(256, 256, (x, w, h) => {                 // 2 x 2 m: 0.6 x 0.2 m bricks
-    x.fillStyle = "#2f3032"; x.fillRect(0, 0, w, h);
-    for (let r = 0; r < 10; r++) for (let k = -1; k < 4; k++) {
-      const v = 70 + Math.round(rnd() * 22); x.fillStyle = `rgb(${v},${v + 1},${v + 3})`;
-      x.fillRect(k * 77 + (r % 2) * 38 + 2, r * 25.6 + 2, 73, 22);
+  const tx = seeded(1231);
+  const GRID = 3.08;                                                  // the walls' panels: 10 ft joints, seen at u 115.5 - 3.08 k
+  const metalTex = canvasTex(1024, 512, (x, w, h) => {                // 6.16 x 2.4 m: flat panels 3.08 x 0.6 m with fine dark joints
+    for (let k = 0; k < 8; k++) { const v = 236 + Math.round(tx() * 14); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect((k % 2) * 512 - 256, (k >> 1) * 128, 512, 128); if (!(k % 2)) x.fillRect(768, (k >> 1) * 128, 256, 128); }
+    x.fillStyle = "rgba(20,26,36,0.7)"; for (const k of [256, 768]) x.fillRect(k - 2, 0, 4, h);
+    x.fillStyle = "rgba(20,26,36,0.6)"; for (let k = 0; k < 4; k++) x.fillRect(0, k * 128, w, 4);
+  }, 2 * GRID, 2.4);
+  const precastTex = canvasTex(1024, 512, (x, w, h) => {              // 6.16 x 2.4 m: two panels by two 1.2 m courses
+    for (let y = 0; y < h; y++) { const v = 228 + Math.round(21 * Math.sin(y / 32 * 2 * Math.PI)); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(0, y, w, 1); }   // 0.15 m corrugation
+    for (let k = 0; k < 420; k++) { x.fillStyle = tx() < 0.5 ? "rgba(255,255,255,0.03)" : "rgba(60,55,50,0.03)"; x.fillRect(tx() * w, tx() * h, 20 + tx() * 90, 6 + tx() * 40); }
+    for (const c of [256, 768]) {
+      x.fillStyle = "rgba(40,40,44,0.75)";                              // a strip 0.65 m wide between two wavy joints
+      for (const e of [-54, 54]) for (let y = 0; y < h; y += 2) x.fillRect(c + e + 2.5 * Math.sin(y / 32 * 2 * Math.PI), y, 3, 2);
+      for (const e of [-74, 74]) for (const y of [34, 222, 290, 478]) { x.beginPath(); x.arc(c + e, y, 7, 0, 7); x.fill(); }   // tie holes
+    }
+    x.fillStyle = "rgba(40,40,44,0.8)"; for (const y of [0, 256]) x.fillRect(0, y, w, 4);
+  }, 2 * GRID, 2.4);
+  const curtainTex = canvasTex(512, 200, (x, w, h) => {               // one light, 3.08 x 1.2 m, in thin dark bars
+    x.fillStyle = "#7691a6"; x.fillRect(0, 0, w, h);
+    x.fillStyle = "#1f262d"; x.fillRect(0, 0, 9, h); x.fillRect(0, 0, w, 7);
+  }, GRID, 1.2);
+  for (const t of [metalTex, precastTex, curtainTex]) t.offset.y = -0.04 / (t === curtainTex ? 1.2 : 2.4);   // courses start at 0.04
+  curtainTex.offset.x = 109.02 / GRID - 35;                           // a bar at u 109.02, the east window's edge
+  const brickTex = canvasTex(512, 512, (x, w, h) => {                 // 2 x 2 m: 0.25 x 0.083 m bricks, pale mortar
+    x.fillStyle = "#98989a"; x.fillRect(0, 0, w, h);
+    for (let r = 0; r < 24; r++) for (let k = -1; k < 8; k++) {
+      const v = 84 + Math.round(tx() * 30); x.fillStyle = `rgb(${v},${v + 2},${v + 6})`;
+      x.fillRect(k * 64 + (r % 2) * 32 + 2, r * 21.333 + 2, 60, 17.5);
     }
   }, 2, 2);
-  const glassTex = canvasTex(512, 512, (x, w, h) => {                 // 6 x 4.5 m: 1.5 m mullions, 2.25 m transoms
-    const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#5d7486"); g.addColorStop(1, "#2c3a46");
+  const glassTex = canvasTex(512, 512, (x, w, h) => {                 // 3 x 4.5 m: 1 m lights between dark mullions
+    const g = x.createLinearGradient(0, 0, 0, h); g.addColorStop(0, "#7590a4"); g.addColorStop(1, "#4f6373");
     x.fillStyle = g; x.fillRect(0, 0, w, h);
-    x.fillStyle = "#8d949a"; for (let k = 0; k < 4; k++) x.fillRect(k * 128, 0, 6, h); for (let k = 0; k < 2; k++) x.fillRect(0, k * 256, w, 6);
-  }, 6, 4.5);
+    x.fillStyle = "#1c1f22"; for (let k = 0; k < 3; k++) x.fillRect(k * w / 3, 0, 9, h);
+  }, 3, 4.5);
+  const seamTex = canvasTex(256, 32, (x, w, h) => { x.fillStyle = "#ffffff"; x.fillRect(0, 0, w, h); x.fillStyle = "#77716b"; for (const k of [0, 128]) x.fillRect(k, 0, 4, h); }, 0.8, 0.1);
   const M = (o) => new THREE.MeshStandardMaterial({ roughness: 0.8, metalness: 0, ...o });
-  const BRICK = M({ map: brickTex, roughness: 0.9 });                 // the expansion's dark grey brick base
-  const TAN = M({ map: ribs, color: 0xaea28c, roughness: 0.6, metalness: 0.1 });       // ribbed metal panels (the 2024 elevations)
-  const WHITE = M({ map: ribs, color: 0xefece0, roughness: 0.6, metalness: 0.1 });     // the pale band under them
-  const PRECAST = M({ map: canvasTex(512, 512, (x, w, h) => {                          // concrete panels, 3 x 2.4 m
-    for (let j = 0; j < 2; j++) for (let k = 0; k < 2; k++) { const v = 236 + Math.round(rnd() * 14); x.fillStyle = `rgb(${v},${v},${v})`; x.fillRect(k * w / 2, j * h / 2, w / 2, h / 2); }
-    x.fillStyle = "rgba(0,0,0,0.05)"; for (let k = 0; k < 24; k++) x.fillRect(0, k * h / 24, w, 4);
-    x.fillStyle = "rgba(0,0,0,0.3)"; for (const k of [0, 1]) { x.fillRect(k * w / 2, 0, 3, h); x.fillRect(0, k * h / 2, w, 3); }
-  }, 6, 4.8), color: 0xc6bbaa, roughness: 0.9 });
+  const BRICK = M({ map: brickTex, roughness: 0.9 });                 // the expansion's dark grey brick (photos)
+  const METAL = M({ map: metalTex, color: 0xaebaca, roughness: 0.5 });   // smooth blue-grey panels (photos)
+  const SILVER = M({ map: metalTex, color: 0xdde3ea, roughness: 0.5 });  // the paler band along the top (photos)
+  const PRECAST = M({ map: precastTex, color: 0xe2e1df, roughness: 0.9 });                 // light grey corrugated concrete (photos)
   const DARK = M({ color: 0x34373b, roughness: 0.6, metalness: 0.2 });                // the bays' tops, fans and grilles
   const GLASS = M({ map: glassTex, roughness: 0.5, metalness: 0.2 });
+  const CURTAIN = M({ map: curtainTex, roughness: 0.35 });             // the big windows, strips and ribbon (photos)
+  const PLAIN = M({ color: 0x5a6b76, roughness: 0.4 });                // dark glass whose frames are modeled
   const RAIL = M({ color: 0xbfd0d6, roughness: 0.5, transparent: true, opacity: 0.35, side: THREE.DoubleSide });
-  const WOOD = M({ color: 0xbd8440, roughness: 0.75 });                                // the wood-look aluminum fins (2024 entry view)
+  const WOOD = M({ color: 0xd2a788, roughness: 0.75 });                                // the wood-look aluminum fins (photos)
   const ROOF = M({ color: 0xdedfdc, roughness: 0.9 });                                 // white membrane (NAIP)
   const GREEN = M({ map: canvasTex(512, 512, (x, w, h) => {                            // sedum, green and rust patches (2025 aerial)
     x.fillStyle = "#56653a"; x.fillRect(0, 0, w, h);
     for (let k = 0; k < 2600; k++) { const t = rnd(), q = 5 + rnd() * 16; x.fillStyle = t < 0.42 ? "rgba(92,72,48,0.3)" : t < 0.8 ? "rgba(92,116,58,0.3)" : "rgba(150,150,105,0.28)"; x.fillRect(rnd() * w, rnd() * h, q, q); }
   }, 16, 16), color: 0xf2eade, roughness: 1 });
   const RTU = M({ color: 0x9a9fa3, roughness: 0.6, metalness: 0.3 });
-  const STEEL = M({ color: 0x4a4038, roughness: 0.6, metalness: 0.2 });               // the terrace's slab and roof, dark bronze
+  const STEEL = M({ map: seamTex, color: 0x5a5450, roughness: 0.55 });   // the terrace's slab and roof: dark panels, seams at 0.4 m (photos)
   const COPING = M({ color: 0xc9cac6, roughness: 0.5, metalness: 0.3 });
   const CONCRETE = M({ color: 0xbdb9b1, roughness: 0.95 });
   const STRIPE = M({ color: 0xe8e6df, roughness: 0.8 });
@@ -148,6 +171,7 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
   const KERB = M({ color: 0xcbc7bd, roughness: 0.95 });
   const MULCH = M({ color: 0x5f5f3a, roughness: 1 });
   const LEAVES = [0x4f6f34, 0x5d7f3c, 0x6f8a45].map((color) => M({ color, roughness: 1 }));
+  const ARBOR = M({ color: 0x31452b, roughness: 1 });
   const GOLD = M({ color: 0xb29a3e, roughness: 1 });
   const STRAW = M({ color: 0xa9a268, roughness: 1 });
   const BARK = M({ color: 0x5b4c3e, roughness: 1 });
@@ -185,10 +209,10 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
   const wallOf = (bands, side, f, a0, a1, y0, y1) => {                 // a wall in bands: [[material, up to], ...]
     for (const [m, t] of bands) { const e = Math.min(t, y1); if (e > y0) { face(m, side, f, a0, a1, y0, e); y0 = e; } }
   };
-  const rim = (m, u0, u1, w0, w1, y0, y1, sides = "NSEW") => block(u0, u1, w0, w1, y0, y1, { base: m, roof: COPING, sides });   // a length of parapet
-  const rimAll = (m, u0, u1, w0, w1, y0, y1, t = 0.35) => {
-    rim(m, u0, u1, w1 - t, w1, y0, y1); rim(m, u0, u1, w0, w0 + t, y0, y1);
-    rim(m, u0, u0 + t, w0 + t, w1 - t, y0, y1, "EW"); rim(m, u1 - t, u1, w0 + t, w1 - t, y0, y1, "EW");
+  const rim = (m, u0, u1, w0, w1, y0, y1, sides = "NSEW", cap = COPING) => block(u0, u1, w0, w1, y0, y1, { base: m, roof: cap, sides });   // a length of parapet
+  const rimAll = (m, u0, u1, w0, w1, y0, y1, cap = COPING, t = 0.35) => {
+    rim(m, u0, u1, w1 - t, w1, y0, y1, "NSEW", cap); rim(m, u0, u1, w0, w0 + t, y0, y1, "NSEW", cap);
+    rim(m, u0, u0 + t, w0 + t, w1 - t, y0, y1, "EW", cap); rim(m, u1 - t, u1, w0 + t, w1 - t, y0, y1, "EW", cap);
   };
   const pane = (m, side, f, a0, a1, y0, y1, off = 0.05) =>              // a window or door just proud of a wall
     face(m, side, side === "N" || side === "E" ? f + off : f - off, a0, a1, y0, y1);
@@ -203,72 +227,81 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
   };
 
   // ---- 1. the expansion (2026): plan from the 2025 aerial, heights and facades from the 2024 elevations ----
-  const HIGH = [[PRECAST, H.white], [WHITE, H.bandPar], [TAN, 99]];
+  const HIGH = [[PRECAST, H.white], [SILVER, H.bandPar], [METAL, 99]];
   // USG Arena (the drawings' Rink 4), set back 9 m from Jackson Blvd and 3.4 m from the west lot
   for (const [sd, f, a0, a1, y0] of [["S", 0, 3.4, 48.6, 0], ["W", 3.4, 0, 66.8, H.strip], ["N", 66.8, 3.4, 48.6, H.terrace], ["E", 48.6, 0, 66.8, H.band]]) wallOf(HIGH, sd, f, a0, a1, y0, H.rink4);
-  top(ROOF, 3.4, 48.6, 0, 66.8, H.rink4); rimAll(TAN, 3.4, 48.6, 0, 66.8, H.rink4, H.rink4Par);
+  top(ROOF, 3.4, 48.6, 0, 66.8, H.rink4); rimAll(METAL, 3.4, 48.6, 0, 66.8, H.rink4, H.rink4Par);
   // the low brick building wrapped round its west and north sides, with a green roof (2024 view)
   face(BRICK, "W", 0, 0, 76.1, 0, H.strip); face(BRICK, "S", 0, 0, 3.4, 0, H.strip); face(BRICK, "N", 76.1, 0, 32.4, 0, H.strip); face(BRICK, "E", 32.4, 66.8, 76.1, H.terrace, H.strip);
   top(GREEN, 0, 3.4, 0, 66.8, H.strip); top(GREEN, 0, 32.4, 66.8, 76.1, H.strip);
   rim(BRICK, 0, 32.4, 75.75, 76.1, H.strip, H.stripPar); rim(BRICK, 0, 3.4, 0, 0.35, H.strip, H.stripPar); rim(BRICK, 0, 0.35, 0.35, 75.75, H.strip, H.stripPar, "EW"); rim(BRICK, 32.05, 32.4, 66.8, 75.75, H.strip, H.stripPar, "EW");
   for (const [u0, u1] of [[3.4, 10.7], [13, 19.4], [22.7, 29]]) pane(GLASS, "N", 76.1, u0, u1, 0.3, 2.7);
   pane(GLASS, "W", 0, 67.1, 73.2, 0.3, 2.7); for (const w of [19.3, 57.5]) pane(DOOR, "W", 0, w, w + 1.6, 0, 2.4);
-  // the entrance: brick ground floor, a terrace over it, the brick stair tower, the roof over the terrace and its fins
-  face(BRICK, "N", 76.2, 32.4, 72.6, 0, H.slab);
-  pane(GLASS, "N", 76.2, 61.1, 71.5, 0.2, 2.7); pane(GLASS, "N", 76.2, 49.3, 59.8, 0.05, 3.35); pane(GLASS, "N", 76.2, 37, 44.3, 0.3, 2.7);
-  for (const [y0, y1, roof] of [[H.slab, H.terrace, CONCRETE], [H.canopy, H.bandPar, ROOF]]) {
-    face(STEEL, "N", 78.4, 32.4, 72.6, y0, y1); face(STEEL, "E", 72.6, 76.2, 78.4, y0, y1); face(STEEL, "W", 32.4, y0 > 5 ? 66.8 : 76.1, 78.4, y0, y1);
-    under(STEEL, 32.4, 72.6, y0 > 5 ? 66.8 : 76.2, 78.4, y0);
-    if (y0 < 5) top(roof, 32.4, 72.6, 66.8, 78.4, y1);
-    else { top(roof, 32.4, 59.8, 66.8, 78.4, y1); top(roof, 59.8, 72.6, 66.8, 70.5, y1); top(roof, 59.8, 72.6, 76.2, 78.4, y1); face(STEEL, "S", 66.8, 48.6, 67.5, H.band, y1); face(STEEL, "E", 72.6, 66.8, 70.5, H.band, y1); }
-  }
-  block(59.8, 72.6, 70.5, 76.2, H.terrace, H.rink3Par - 0.4, { base: BRICK, roof: ROOF }); rimAll(BRICK, 59.8, 72.6, 70.5, 76.2, H.rink3Par - 0.4, H.rink3Par);   // the tower
-  pane(GLASS, "N", 76.2, 61.3, 71.5, H.terrace + 0.05, 7.3);
+  // the entrance (photos): brick ground floor with the doors set back 1.4 m between brick piers, a terrace over the sidewalk in front
+  // of it, the brick stair tower, the roof over the terrace and the fins hung between the two
+  const [D0, D1, DW] = [49.3, 59.8, 74.8], LOW_BAND = 78.1, TOP_BAND = 78.4;
+  face(BRICK, "N", 76.2, 32.4, D0, 0, H.slab); face(BRICK, "N", 76.2, D1, 72.6, 0, H.slab); face(BRICK, "E", D0, DW, 76.2, 0, H.slab); face(BRICK, "W", D1, DW, 76.2, 0, H.slab);
+  face(PLAIN, "N", DW, D0, D1, 0.14, 3.2); face(STEEL, "N", DW, D0, D1, 3.2, H.slab); under(STEEL, D0, D1, DW, 76.2, H.slab);
+  pane(GLASS, "N", 76.2, 61, 71.5, 0.3, 2.6); pane(GLASS, "N", 76.2, 37, 44.3, 0.3, 2.7);
+  face(STEEL, "N", LOW_BAND, 32.4, 72.6, H.slab, H.lip); face(STEEL, "E", 72.6, 76.2, LOW_BAND, H.slab, H.lip); face(STEEL, "W", 32.4, 76.1, LOW_BAND, H.slab, H.lip); under(STEEL, 32.4, 72.6, 76.2, LOW_BAND, H.slab);
+  face(STEEL, "N", TOP_BAND, 32.4, 72.6, H.lip, H.terrace); face(STEEL, "E", 72.6, 76.2, TOP_BAND, H.lip, H.terrace); face(STEEL, "W", 32.4, 76.1, TOP_BAND, H.lip, H.terrace); under(STEEL, 32.4, 72.6, LOW_BAND, TOP_BAND, H.lip);
+  top(CONCRETE, 32.4, 72.6, 66.8, TOP_BAND, H.terrace);
+  const BACK = 77.9;                                                    // the roof's edge steps back over its front band
+  face(STEEL, "N", TOP_BAND, 32.4, 72.6, H.canopy, H.canopyTop); face(STEEL, "E", 72.6, 76.2, TOP_BAND, H.canopy, H.canopyTop); face(STEEL, "W", 32.4, 66.8, TOP_BAND, H.canopy, H.canopyTop); top(STEEL, 32.4, 72.6, BACK, TOP_BAND, H.canopyTop);
+  face(STEEL, "N", BACK, 32.4, 72.6, H.canopyTop, H.bandPar); face(STEEL, "E", 72.6, 76.2, BACK, H.canopyTop, H.bandPar); face(STEEL, "W", 32.4, 66.8, BACK, H.canopyTop, H.bandPar);
+  under(STEEL, 32.4, 72.6, 66.8, TOP_BAND, H.canopy);
+  top(ROOF, 32.4, 59.8, 66.8, BACK, H.bandPar); top(ROOF, 59.8, 72.6, 66.8, 70.5, H.bandPar); top(ROOF, 59.8, 72.6, 76.2, BACK, H.bandPar); face(STEEL, "S", 66.8, 48.6, 67.5, H.band, H.bandPar); face(STEEL, "E", 72.6, 66.8, 70.5, H.band, H.bandPar);
+  block(59.8, 72.6, 70.5, 76.2, H.terrace, H.rink3Par - 0.4, { base: BRICK, roof: ROOF }); rimAll(BRICK, 59.8, 72.6, 70.5, 76.2, H.rink3Par - 0.4, H.rink3Par, DARK);   // the tower
+  for (const [sd, f, a0, a1] of [["N", 76.2, 59.8, 72.6], ["E", 72.6, 70.5, 76.2], ["W", 59.8, 70.5, 76.2], ["S", 70.5, 59.8, 72.6]]) pane(DARK, sd, f, a0, a1, H.rink3Par - 0.16, H.rink3Par);   // its black metal cap
+  pane(GLASS, "N", 76.2, 60.8, 71.5, H.terrace + 0.05, 7.2);
   face(GLASS, "N", 74.4, 48.6, 59.8, H.terrace, H.canopy); face(GLASS, "W", 48.6, 66.8, 74.4, H.terrace, H.canopy);   // the lounge; the patio is west of it
-  face(RAIL, "N", 78.25, 32.55, 72.5, H.terrace, H.terrace + 1.07); face(RAIL, "W", 32.55, 66.9, 78.25, H.terrace, H.terrace + 1.07);
-  block(44.7, 45.3, 77.2, 77.8, 0, H.slab, { base: STEEL });
+  face(COPING, "N", 78.27, 32.55, 72.5, H.terrace, H.terrace + 0.1); face(RAIL, "N", 78.27, 32.55, 72.5, H.terrace + 0.1, 6.05); face(RAIL, "W", 32.55, 66.9, 78.27, H.terrace, 6.05); face(RAIL, "E", 72.5, 76.25, 78.27, H.terrace, 6.05);
+  pane(PANEL, "N", 76.2, 46.8, 48.1, 1.75, 2.6);                         // where the team's emblem is: a plain plaque
   // the low roof between the rinks, and the south entrance under it
   wallOf(HIGH, "S", 0, 48.6, 67.5, 0, H.band); top(ROOF, 48.6, 67.5, 0, 66.8, H.band);
-  face(WHITE, "S", 0, 48.6, 67.5, H.band, H.bandPar); rim(TAN, 48.6, 67.5, 0, 0.35, H.bandPar, H.valleyPar, "NS"); face(TAN, "N", 0.35, 48.6, 67.5, H.band, H.bandPar);
-  pane(GLASS, "S", 0, 53.7, 63.2, 0.05, 9.7); block(53.7, 63.2, -1.5, -0.06, 4.45, 4.75, { base: STEEL, roof: STEEL }); under(STEEL, 53.7, 63.2, -1.5, -0.06, 4.45);
+  face(SILVER, "S", 0, 48.6, 67.5, H.band, H.bandPar); rim(METAL, 48.6, 67.5, 0, 0.35, H.bandPar, H.valleyPar, "NS"); face(METAL, "N", 0.35, 48.6, 67.5, H.band, H.bandPar);
+  pane(CURTAIN, "S", 0, 53.7, 63.2, 0.05, 9.7); block(53.7, 63.2, -1.5, -0.06, 4.45, 4.75, { base: STEEL, roof: STEEL }); under(STEEL, 53.7, 63.2, -1.5, -0.06, 4.45);
   // Rink 3
   wallOf(HIGH, "S", 0, 67.5, 108, 0, H.rink3); wallOf(HIGH, "W", 67.5, 0, 66.8, H.band, H.rink3); wallOf(HIGH, "N", 66.8, 67.5, 108, H.band, H.rink3);
-  top(ROOF, 67.5, 108, 0, 66.8, H.rink3); rimAll(TAN, 67.5, 108, 0, 66.8, H.rink3, H.rink3Par);
-  for (const [u0, u1] of [[37.5, 41.2], [87, 90.3]]) { pane(DOOR, "S", 0, u0, u1, 0, 3.3); pane(TAN, "S", 0, u0, u1, u0 < 50 ? 3.4 : 7.2, 9.7); }   // overhead doors, louvers over them
+  top(ROOF, 67.5, 108, 0, 66.8, H.rink3); rimAll(METAL, 67.5, 108, 0, 66.8, H.rink3, H.rink3Par);
+  for (const [u0, u1] of [[37.5, 41.2], [87, 90.3]]) { pane(DOOR, "S", 0, u0, u1, 0, 3.3); pane(METAL, "S", 0, u0, u1, u0 < 50 ? 3.4 : 7.2, 9.7); }   // overhead doors, louvers over them
   for (const u of [32.6, 51, 64, 85, 101.5]) pane(DOOR, "S", 0, u, u + 1.5, 0, 2.4);
   // its front on Jackson Blvd, up to the original's
-  wallOf([[PRECAST, H.mid], [TAN, H.white], [WHITE, 99]], "N", 76.2, 72.6, 118.5, 0, H.band);
-  for (const [u0, u1] of [[84, 93], [100.2, 109]]) pane(GLASS, "N", 76.2, u0, u1, 0.3, 3.8);
+  wallOf([[PRECAST, H.mid], [METAL, H.white], [SILVER, 99]], "N", 76.2, 72.6, 118.5, 0, H.band);
+  for (const [u0, u1] of [[84.38, 93.62], [99.78, 109.02]]) { pane(COPING, "N", 76.2, u0 - 0.09, u1 + 0.09, 0.1, 3.75, 0.03); pane(CURTAIN, "N", 76.2, u0, u1, 0.2, 3.64, 0.08); }   // three lights by three (photos)
   top(ROOF, 72.6, 108, 66.8, 76.2, H.band); top(ROOF, 108, 183, 68, 76.2, H.band);
-  rim(WHITE, 72.6, 118.5, 75.85, 76.2, H.band, H.bandPar, "NS");
+  rim(SILVER, 72.6, 118.5, 75.85, 76.2, H.band, H.bandPar, "NS");
 
   // ---- 2. the original arena (2017): plan from the aerial, levels from the LiDAR, windows from the 2016 elevations ----
-  const ORIG = [[PRECAST, H.white], [TAN, 99]];
+  const ORIG = [[PRECAST, H.white], [METAL, 99]];
   wallOf(ORIG, "S", 0, 108, 193, 0, H.rink3); wallOf(ORIG, "N", 68, 108, 193, H.band, H.rink3); wallOf(ORIG, "E", 193, 0, 68, H.band, H.rink3);
   const rise = (u) => (u < 158 ? 12.2 + (u - 108) * 0.016 : 13 - (u - 158) * 0.0171);   // its roof falls both ways from a ridge at u 158 (LiDAR)
   for (const [u0, u1] of [[108, 158], [158, 193]]) quad(ROOF, [u0, rise(u0), 0], [u1, rise(u1), 0], [u1, rise(u1), -68], [u0, rise(u0), -68], [u0 < 150 ? -0.016 : 0.017, 1, 0], [[u0, 0], [u1, 0], [u1, 68], [u0, 68]]);
-  rim(TAN, 108, 193, 67.65, 68, 12.2, H.rink3Par, "S"); face(TAN, "N", 68, 108, 193, H.rink3, H.rink3Par); rim(TAN, 108, 193, 0, 0.35, 12.2, H.rink3Par, "N"); face(TAN, "S", 0, 108, 193, H.rink3, H.rink3Par);
-  rim(TAN, 192.65, 193, 0.35, 67.65, 12.2, H.rink3Par, "W"); face(TAN, "E", 193, 0, 68, H.rink3, H.rink3Par); face(TAN, "E", 108, 0, 66.8, 12.2, H.rink3);
+  rim(METAL, 108, 193, 67.65, 68, 12.2, H.rink3Par, "S"); face(METAL, "N", 68, 108, 193, H.rink3, H.rink3Par); rim(METAL, 108, 193, 0, 0.35, 12.2, H.rink3Par, "N"); face(METAL, "S", 0, 108, 193, H.rink3, H.rink3Par);
+  rim(METAL, 192.65, 193, 0.35, 67.65, 12.2, H.rink3Par, "W"); face(METAL, "E", 193, 0, 68, H.rink3, H.rink3Par); face(METAL, "E", 108, 0, 66.8, 12.2, H.rink3);
   // the low front and east side, mostly green roof
-  const FRONT = [[PRECAST, H.mid], [TAN, 99]];
+  const FRONT = [[PRECAST, H.mid], [METAL, H.white], [SILVER, 99]];
   wallOf(FRONT, "N", 76.2, 118.5, 209.6, 0, H.band); wallOf(FRONT, "E", 209.6, 70.5, 76.2, 0, H.band); wallOf(FRONT, "E", 209.6, 22.8, 70.5, H.wing, H.band);
   wallOf(FRONT, "S", 0, 193, 221.6, 0, H.band); wallOf(FRONT, "E", 221.6, 0, 22.8, 0, H.band); wallOf(FRONT, "N", 22.8, 209.6, 221.6, H.wing, H.band);
   top(GREEN, 183, 209.6, 68, 76.2, H.band); top(GREEN, 193, 209.6, 0, 68, H.band); top(GREEN, 209.6, 221.6, 0, 22.8, H.band);
   const p = H.bandPar + 0.05, t = 0.45;
-  rim(TAN, 118.5, 209.6, 76.2 - t, 76.2, H.band, p); rim(TAN, 209.6 - t, 209.6, 22.8 - t, 76.2 - t, H.band, p, "EWS"); rim(TAN, 209.6, 221.6, 22.8 - t, 22.8, H.band, p, "NSE");
-  rim(TAN, 221.6 - t, 221.6, t, 22.8 - t, H.band, p, "EW"); rim(TAN, 193, 221.6, 0, t, H.band, p, "NSE"); rim(COPING, 182.7, 183, 68, 76.2 - t, H.band, H.band + 0.15, "EW");
+  rim(SILVER, 118.5, 209.6, 76.2 - t, 76.2, H.band, p); rim(SILVER, 209.6 - t, 209.6, 22.8 - t, 76.2 - t, H.band, p, "EWS"); rim(SILVER, 209.6, 221.6, 22.8 - t, 22.8, H.band, p, "NSE");
+  rim(SILVER, 221.6 - t, 221.6, t, 22.8 - t, H.band, p, "EW"); rim(SILVER, 193, 221.6, 0, t, H.band, p, "NSE"); rim(COPING, 182.7, 183, 68, 76.2 - t, H.band, H.band + 0.15, "EW");
   // glass: a ribbon under the parapet, full-height strips, and the corners
-  pane(GLASS, "N", 76.2, 121.6, 202.4, H.mid + 0.15, 9.8); pane(GLASS, "E", 209.6, 24, 70.2, H.mid + 0.15, 9.8);
-  for (const [u0, u1] of [[141.5, 144.7], [177, 180]]) pane(GLASS, "N", 76.2, u0, u1, 0.3, H.mid + 0.15);
-  for (const [u0, u1] of [[118.6, 121.6], [202.4, 209.5]]) pane(GLASS, "N", 76.2, u0, u1, 0.3, 9.8);
-  pane(GLASS, "E", 209.6, 70.6, 76.1, 0.3, 9.8); pane(GLASS, "S", 0, 209.8, 221.5, 0.3, 9.8); pane(GLASS, "E", 221.6, 0.1, 3.8, 0.3, 9.8);
+  pane(CURTAIN, "N", 76.2, 121.2, 202.4, H.mid, 9.64); pane(CURTAIN, "E", 209.6, 24, 70.2, H.mid, 9.64); pane(DARK, "N", 76.2, 118.6, 209.5, 9.64, 9.76);
+  for (const [u0, u1] of [[139.9, 142.5], [176.9, 179.6]]) pane(CURTAIN, "N", 76.2, u0, u1, 0.2, H.mid);
+  for (const [u0, u1] of [[118.6, 121.2], [202.4, 209.5]]) pane(CURTAIN, "N", 76.2, u0, u1, 0.2, 9.64);
+  pane(CURTAIN, "E", 209.6, 70.6, 76.1, 0.2, 9.64); pane(CURTAIN, "S", 0, 209.8, 221.5, 0.2, 9.64); pane(CURTAIN, "E", 221.6, 0.1, 3.8, 0.2, 9.64);
   for (const u of [193.3, 199.8, 206.6]) pane(GLASS, "S", 0, u - 0.9, u + 0.9, 6.2, 8.8);
   for (let k = 0; k < 7; k++) pane(GLASS, "E", 221.6, 7.4 + k * 3.25, 9.2 + k * 3.25, 1.2, 2.4);
   for (const u of [122.3, 203]) pane(DOOR, "S", 0, u, u + (u > 200 ? 5.4 : 3.5), 0, u > 200 ? 4 : 3.3);
-  // the three glazed bays on Jackson Blvd: dark tops in pale frames (aerial), 3.7 m high (LiDAR)
+  // the three glazed bays on Jackson Blvd, 3.7 m high (LiDAR): white metal posts and fascia round dark glass; the first is a vestibule (photo)
   for (const [u0, u1] of [[126.8, 136.4], [150.4, 170.6], [184.2, 197.3]]) {
-    block(u0, u1, 76.25, 78.2, 0, H.bay - 0.4, { base: GLASS, sides: "NEW" }); top(DARK, u0, u1, 76.25, 78.2, H.bay - 0.15);
-    rim(STAINLESS, u0, u1, 77.9, 78.2, H.bay - 0.4, H.bay); rim(STAINLESS, u0, u0 + 0.3, 76.25, 77.9, H.bay - 0.4, H.bay, "EW"); rim(STAINLESS, u1 - 0.3, u1, 76.25, 77.9, H.bay - 0.4, H.bay, "EW");
+    const f0 = 2.95, t0 = 0.35;
+    face(CURTAIN, "N", 78.2, u0 + t0, u1 - t0, 0, f0); face(PLAIN, "W", u0, 76.25, 78.2 - t0, 0, f0); face(CURTAIN, "E", u1, 76.25, 78.2 - t0, 0, f0);
+    for (const a0 of [u0, u1 - t0]) face(PANEL, "N", 78.2, a0, a0 + t0, 0, f0);
+    face(PANEL, "W", u0, 78.2 - t0, 78.2, 0, f0); face(PANEL, "E", u1, 78.2 - t0, 78.2, 0, f0); top(DARK, u0, u1, 76.25, 78.2, H.bay - 0.15);
+    rim(PANEL, u0, u1, 77.9, 78.2, f0, H.bay); rim(PANEL, u0, u0 + 0.3, 76.25, 77.9, f0, H.bay, "EW"); rim(PANEL, u1 - 0.3, u1, 76.25, 77.9, f0, H.bay, "EW");
   }
   // the east wing: a second-floor roof terrace beside its own green roof
   face(PRECAST, "E", 221.6, 22.8, 70.5, 0, H.wing); face(PRECAST, "N", 70.5, 209.6, 221.6, 0, H.wing);
@@ -305,9 +338,9 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
     }
     return c;
   };
-  const g = seeded(8817);
+  const g = seeded(8817), gg = g;
   const shrubs = { green: [], gold: [], grass: [] };
-  const scatter = (ring, per, mix) => {                                 // shrubs over a bed, `per` a square metre
+  const scatter = (ring, per, mix, g = gg, size = 1) => {               // shrubs over a bed, `per` a square metre
     const us = ring.map((p) => p[0]), ws = ring.map((p) => p[1]), u0 = Math.min(...us), u1 = Math.max(...us), w0 = Math.min(...ws), w1 = Math.max(...ws);
     const n = Math.round((u1 - u0) * (w1 - w0) * per * 0.95);
     for (let k = 0; k < n; k++) {
@@ -316,7 +349,7 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
       if (!inside(p, ring)) continue;
       const t = g(), r = 0.55 + g() * 0.38;
       const kind = t < mix[0] ? "green" : t < mix[1] ? "gold" : "grass";
-      shrubs[kind].push([...p, kind === "grass" ? 0.55 : r]);
+      shrubs[kind].push([...p, (kind === "grass" ? 0.55 : r) * size]);
     }
   };
   const PERENNIAL = [0.4, 0.75], HEDGE = [0.92, 0.97], LOW = [0.55, 0.7];
@@ -360,7 +393,14 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
   slab(WALK, box(224, 229.2, 34.2, 52.6), 0.14);                        // the patio east of the wing
   slab(WALK, [[209.3, 0], [229.8, 0], [229.8, -2.5], [221, -12.8], [219.4, -13.6], [210.6, -13], [209.3, -11.4]], 0.14);
   // Jackson Blvd's beds and the north-west garden
-  bed([[0.6, 76.6], [32, 76.6], [32, 79], [34, 79.1], [34, 79.8], [0.6, 79.8]], 0.5); bed(box(73, 104, 77.1, 79.8), 0.45);
+  bed([[0.6, 76.6], [32, 76.6], [32, 79], [34, 79.1], [34, 79.8], [0.6, 79.8]], 0.5);
+  for (let k = 0; k < 88; k++) g();                                     // (a bed that stood here used these: the other beds keep their shrubs)
+  // along the walls on Jackson Blvd (photos): mulch level with the walk, hydrangeas and grasses, drawn in leaf; bare mulch west of the vestibule
+  const gj = seeded(2026);
+  for (const [ring, per] of [[box(60.3, 94.4, 76.3, 79.1), 0.5], [box(106.5, 122.5, 76.3, 79.1), 0], [box(127.3, 150.2, 78.35, 79.7), 0.7], [box(136.6, 150.2, 76.3, 78.35), 0.5]]) {
+    slab(BARK, ring, 0.17, 0.1); if (per) scatter(inset(ring, 0.45), per, [0.55, 0.55], gj, 0.7);
+  }
+  top(WALK, D0, D1, DW, 76.1, 0.14);                                    // the floor of the doors' recess
   for (const [w0, w1] of [[62.8, 79], [55.4, 60], [47.5, 52.4], [25.3, 44.7]]) bed(box(-8.72, -3.5, w0, w1), 0.45);
   slab(PAVER, box(-8.65, -3.3, 25.36, 76.1), 0.11);
   for (const [w0, w1] of [[58.6, 76], [21.5, 49.6], [-17.4, 18]]) bed(box(-1.6, -0.06, w0, w1), 0.5, LOW);
@@ -495,6 +535,16 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
   const racks = (u, w, n, t) => { for (let k = 0; k < n; k++) { const x = u + Math.cos(t) * 0.75 * k, y = w + Math.sin(t) * 0.75 * k; put(STAINLESS, x, 0.1, y - 0, 0.05, 0.85, 0.05); put(STAINLESS, x + Math.sin(t) * 0.7, 0.1, y - Math.cos(t) * 0.7, 0.05, 0.85, 0.05); put(STAINLESS, x + Math.sin(t) * 0.35, 0.92, y - Math.cos(t) * 0.35, 0.75, 0.05, 0.05, t - Math.PI / 2); } };
   racks(-8.2, 46.4, 7, 0); racks(-8.2, 61.9, 2, 0); racks(227.2, 62, 10, Math.PI / 2); racks(197.5, 79.4, 8, 0);
   for (let k = 0; k < 6; k++) put(IRON, 230.1, 0.05, 63 + k * 3, 0.16, 1, 0.16);
+  // Jackson Blvd, from the photos: the doors' frames, the vestibule's doors, a bin, the heaters' rods and the wall lights' arms
+  for (const u of [59.75, 58.8, 57.85, 56.9, 56.1, 55.2, 54.35, 53.5, 52.7, 51.85, 51.1, 50.35, 49.35]) put(IRON, u, 0.14, DW + 0.03, [56.9, 53.5, 52.7, 49.35].includes(u) ? 0.14 : 0.07, 3.06, 0.08);
+  put(IRON, 54.55, 2.48, DW + 0.03, 10.4, 0.07, 0.1); put(IRON, 54.55, 3.13, DW + 0.03, 10.4, 0.07, 0.1);
+  for (const u of [55.2, 51.03]) { put(IRON, u, 2.36, DW + 0.03, 3.4, 0.12, 0.12); put(IRON, u, 1.2, DW + 0.03, 3.3, 0.08, 0.1); put(IRON, u, 0.14, DW + 0.03, 3.3, 0.1, 0.1); }
+  for (const w of [76.34, 77.1, 77.8]) put(PANEL, 126.78, 0.14, w, 0.08, 2.25, w === 77.1 ? 0.22 : 0.12);
+  for (const [y, h] of [[0.14, 0.26], [2.27, 0.12]]) put(PANEL, 126.77, y, 77.07, 0.08, h, 1.58);
+  put(IRON, 124.9, 0.14, 78.8, 0.55, 0.9, 0.55);
+  const heaters = [[70.6, 77.3, 0], [66.25, 77.3, 0], [61.85, 77.3, 0], [56.05, 77.3, 1], [49.9, 77.3, 1]], lamps = [76.8, 83.5, 94.2, 109.6, 116.1];
+  for (const [u, w] of heaters) put(IRON, u, 9, w, 0.04, 0.45, 0.04);
+  for (const u of lamps) put(IRON, u, 4.95, 76.3, 0.08, 0.08, 0.2);
   put(STEEL, -20, 0.2, 77.6, 0.61, 4.9, 2.44);                          // the monument sign, 2 x 8 ft (plan), left blank
   // equipment: four units in the yard (assumed), the original's transformer and chillers (aerial, LiDAR)
   for (let k = 0; k < 4; k++) put(RTU, 6.4, 0.18, -3 - k * 3.6, 8, 2.5, 2.3);
@@ -557,16 +607,40 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
       (big ? s : side[i % 3]).push([u + Math.cos(q) * d, h * (0.5 + g() * 0.16), w + Math.sin(q) * d, e, ch * 0.72, e, g() * 6]);
     }
   });
+  // Jackson Blvd's round parts: wall lights and bollards, the terrace's heaters, arborvitae, and the black bike racks (photos)
+  many(new THREE.CylinderGeometry(0.5, 0.5, 1, 8), STAINLESS, [...lamps.map((u) => [u, 76.46, 4.78, 0.18, 0.42]), ...[49.4, 53.15, 56.9].map((u) => [u, 79.2, 0.14, 0.2, 1]), [124, 77.2, 0.14, 0.18, 0.95]], (o, [u, w, y, d, h]) => { o.position.set(u, y + h / 2, -w); o.scale.set(d, h, d); });
+  many(new THREE.CylinderGeometry(0.28, 0.28, 1.3, 8).rotateZ(Math.PI / 2), PANEL, heaters, (o, [u, w, t]) => { o.position.set(u, 8.82, -w); o.scale.set(1, 1, 1); o.rotation.y = t * Math.PI / 2; });
+  many(new THREE.LatheGeometry([[0.6, 0], [1, 0.14], [0.95, 0.5], [0.6, 0.84], [0, 1]].map(([x, y]) => new THREE.Vector2(x, y)).reverse(), 6), ARBOR, [[91.9, 77.3, 3], [91.1, 77.5, 3.6], [88.9, 77.2, 3.6], [88.1, 77.4, 3.7], [87.4, 77.6, 3.2], [84.9, 77.3, 3.3], [84.1, 77.5, 3.3], [79, 77.3, 3.1], [76.6, 77.5, 3.6], [75.2, 77.3, 3.3]],
+    (o, [u, w, h]) => { o.position.set(u, 0.15, -w); o.scale.set(0.5, h, 0.5); o.rotation.y = u * 7; });
+  const rack = [], ring = [[-0.13, 0.08], [0.13, 0.08], [0.2, 0.15], [0.2, 0.8], [0.13, 0.88], [-0.13, 0.88], [-0.2, 0.8], [-0.2, 0.15]];   // a rounded loop, across the wall's line
+  const tri = (...q) => rack.push(...q.flat());
+  ring.forEach(([w0, y0], i) => {
+    const [w1, y1] = ring[(i + 1) % 8], P = (w, y, k, x) => [x, y + (0.48 - y) * k, w * (1 - k)], e = 0.026;
+    for (const [A, B, C, D] of [[P(w0, y0, 0, -e), P(w0, y0, 0, e), P(w1, y1, 0, e), P(w1, y1, 0, -e)], [P(w0, y0, 0.055, e), P(w0, y0, 0.055, -e), P(w1, y1, 0.055, -e), P(w1, y1, 0.055, e)],
+      [P(w0, y0, 0, e), P(w0, y0, 0.055, e), P(w1, y1, 0.055, e), P(w1, y1, 0, e)], [P(w0, y0, 0.055, -e), P(w0, y0, 0, -e), P(w1, y1, 0, -e), P(w1, y1, 0.055, -e)]]) { tri(A, C, B); tri(A, D, C); }
+  });
+  const loop = new THREE.BufferGeometry(); loop.setAttribute("position", new THREE.Float32BufferAttribute(rack, 3)); loop.computeVertexNormals(); loop.setAttribute("uv", new THREE.Float32BufferAttribute(new Array(rack.length / 3 * 2).fill(0), 2));
+  const loops = Array.from({ length: 13 }, (_, k) => 95.2 + k * 0.9);
+  many(loop, IRON, loops, (o, u) => { o.scale.set(1, 1, 1); o.position.set(u, 0.14, -77.72); });
+  many(new THREE.BoxGeometry(0.16, 0.04, 0.46), IRON, loops, (o, u) => o.position.set(u, 0.18, -77.72), false);
   const crown = blob(1, 41), setBlob = (o, [u, y, w, su, sy, sw, t]) => { o.position.set(u, y, -w); o.scale.set(su, sy, sw); o.rotation.y = t; };
   many(new THREE.CylinderGeometry(0.7, 1, 1, 5, 1, true), BARK, trunks, (o, [u, w, h, r]) => { o.position.set(u, h / 2, -w); o.scale.set(r, h, r); });
   const low = blob(0, 97);
   crowns.forEach((c, i) => { many(crown, LEAVES[i], c, setBlob); many(low, LEAVES[i], side[i], setBlob); });
-  for (const [k, m] of [["green", LEAVES[0]], ["gold", GOLD]]) many(low, m, shrubs[k], (o, [u, w, r]) => { o.position.set(u, 0.22 + r * 0.5, -w); o.scale.set(r, r * 0.85, r); o.rotation.y = u * 7; }, false);
-  many(low, STRAW, shrubs.grass, (o, [u, w, r]) => { o.position.set(u, 0.6, -w); o.scale.set(r * 0.7, 0.55, r * 0.7); o.rotation.y = u * 7; }, false);
+  const cut = (geo, keep) => {                                          // a geometry without the faces that are buried or against the ground
+    const src = geo.index ? geo.toNonIndexed() : geo, out = new THREE.BufferGeometry(), p = src.attributes.position, on = [];
+    for (let i = 0; i < p.count; i += 3) if (keep(Math.max(p.getY(i), p.getY(i + 1), p.getY(i + 2)))) on.push(i, i + 1, i + 2);
+    for (const [name, at] of Object.entries(src.attributes)) out.setAttribute(name, new THREE.Float32BufferAttribute(on.flatMap((i) => Array.from({ length: at.itemSize }, (_, k) => at.array[i * at.itemSize + k])), at.itemSize));
+    return out;
+  };
+  const shrub = cut(low, (y) => y > -0.4), cube = new THREE.BoxGeometry(1, 1, 1), open = cut(cube, (y) => y > -0.4);
+  for (const [k, m] of [["green", LEAVES[0]], ["gold", GOLD]]) many(shrub, m, shrubs[k], (o, [u, w, r]) => { o.position.set(u, 0.22 + r * 0.5, -w); o.scale.set(r, r * 0.85, r); o.rotation.y = u * 7; }, false);
+  many(shrub, STRAW, shrubs.grass, (o, [u, w, r]) => { o.position.set(u, 0.6, -w); o.scale.set(r * 0.7, 0.55, r * 0.7); o.rotation.y = u * 7; }, false);
   many(new THREE.CylinderGeometry(0.014, 0.014, 1, 3, 1, true), IRON, pickets, (o, [u, w, h]) => { o.position.set(u, h / 2 + 0.06, -w); o.scale.set(1, h - 0.1, 1); }, false);
   const paint = (e) => e[4] === LH;                                     // paint is flat: two triangles, not a box
   for (const [m, list] of parts) many(new THREE.PlaneGeometry(1, 1).rotateX(-Math.PI / 2), m, list.filter(paint), (o, [u, y, w, su, sy, sw, t]) => { o.position.set(u, y + sy, -w); o.scale.set(su, 1, sw); o.rotation.y = t; }, false);
-  for (const [m, list] of parts) many(new THREE.BoxGeometry(1, 1, 1), m, list.filter((e) => !paint(e)), (o, [u, y, w, su, sy, sw, t]) => { o.position.set(u, y + sy / 2, -w); o.scale.set(su, sy, sw); o.rotation.y = t; });
+  const low0 = (e) => e[1] < 0.35 || e[4] < 0.06;                       // boxes whose undersides can't be seen
+  for (const [m, list] of parts) for (const down of [true, false]) many(down ? open : cube, m, list.filter((e) => !paint(e) && low0(e) === down), (o, [u, y, w, su, sy, sw, t]) => { o.position.set(u, y + sy / 2, -w); o.scale.set(su, sy, sw); o.rotation.y = t; });
   root.userData.spaces = spaces;
 
   for (const [m, b] of bins) {
@@ -579,7 +653,7 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
 
   // ---- 5. the rooftop units (instanced) ----
   const inst = (m, list) => {
-    const im = new THREE.InstancedMesh(new THREE.BoxGeometry(1, 1, 1), m, list.length), o = new THREE.Object3D();
+    const im = new THREE.InstancedMesh(m === WOOD ? cube : open, m, list.length), o = new THREE.Object3D();
     list.forEach(([u, y, w, su, sy, sw], i) => { o.position.set(u, y + sy / 2, -w); o.scale.set(su, sy, sw); o.updateMatrix(); im.setMatrixAt(i, o.matrix); });
     im.castShadow = im.receiveShadow = true; root.add(im);
   };
@@ -594,7 +668,7 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
     ...on(15, [147.5, 154].flatMap((u) => [34.1, 35.3].flatMap((w) => [-0.5, 0.5].map((d) => [u + d, w, 0.8, 0.9, 0.06]))))]);
   inst(STAINLESS, on(12.9, [[155.6, 33, 0.35, 46, 0.35]]));              // the pipe run beside the units
   inst(TIMBER, on(H.wing + 0.08, [[214, 26.5, 1.1, 1.1, 0.75], [214, 30.5, 1.1, 1.1, 0.75], [217, 28.5, 1.1, 1.1, 0.75], [219.4, 26.5, 1, 2.4, 0.5], [219.4, 31, 1, 2.4, 0.5]]));   // the terrace's tables
-  inst(WOOD, Array.from({ length: 44 }, (_, k) => [38.35 + k * 0.79, 4.7, 78.55, 0.1, 5.95, 0.26]));   // the fins in front of the terrace
+  inst(WOOD, Array.from({ length: 58 }, (_, k) => [72.35 - k * 0.6, 4.28, 78.64, 0.075, 6.04, 0.2]));   // the fins in front of the terrace: 0.6 m apart (photo)
 
   // ---- 6. signs: the January 2026 name, where the PD's signage plan puts letters and at its areas ----
   const signMat = (name, by) => {
@@ -610,13 +684,14 @@ export function buildFifthThirdArena({ THREE, origin = FILM_ORIGIN, parking = tr
     const t = new THREE.CanvasTexture(cv); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4;
     return new THREE.MeshStandardMaterial({ map: t, transparent: true, alphaTest: 0.35, roughness: 0.6 });
   };
-  const sign = (m, x, y, z, ry, l) => {
-    const e = new THREE.Mesh(new THREE.PlaneGeometry(l, l * 148 / 1024), m);
+  const sign = (m, x, y, z, ry, l, ratio = 148 / 1024) => {
+    const e = new THREE.Mesh(new THREE.PlaneGeometry(l, l * ratio), m);
     e.position.set(x, y, z); e.rotation.y = ry; root.add(e);
   };
-  const onTan = signMat("#141414", "#1d6f42");
-  sign(onTan, 3.4 - 0.08, 13.1, -56, -Math.PI / 2, 15.2);               // B2, 360 sq ft, facing the west lot
-  sign(onTan, 15, 13.1, 0.08, 0, 17.9);                                 // B4, 500 sq ft, facing the Eisenhower
-  sign(signMat("#f4f2ea", "#cfe3d4"), 54.5, 4.3, -78.72, Math.PI, 6.7); // B1, 70 sq ft, over the entrance
+  const onMetal = signMat("#141414", "#1d6f42");
+  sign(onMetal, 3.4 - 0.08, 13.1, -56, -Math.PI / 2, 15.2);               // B2, 360 sq ft, facing the west lot
+  sign(onMetal, 15, 13.1, 0.08, 0, 17.9);                                 // B4, 500 sq ft, facing the Eisenhower
+  const usg = canvasTex(256, 96, (x) => { x.fillStyle = "#e9eaea"; x.font = "bold 110px Helvetica, Arial, sans-serif"; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText("USG", 128, 52, 250); }, 1, 1);
+  sign(M({ map: usg, transparent: true, alphaTest: 0.35, roughness: 0.6 }), 47.8, 1.5, -76.28, Math.PI, 0.56, 96 / 256);   // on the brick west of the doors (photo)
   return root;
 }
