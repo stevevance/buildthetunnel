@@ -1,0 +1,13 @@
+{
+  "name": "buildthetunnel-lint",
+  "private": true,
+  "description": "Development tools only: nothing here is deployed.",
+  "scripts": {
+    "lint": "cd ../.. && tools/lint/node_modules/.bin/eslint -c tools/lint/eslint.config.mjs --cache --cache-location tools/lint/node_modules/.cache/ ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.0.0"
+  }
+}
