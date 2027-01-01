@@ -8,7 +8,7 @@
 // MEASURED (2022 LiDAR, 2025 county aerial): the building's place and 1.15 degree turn, the floor heights up to level 26, the pool deck, terraces, roof, grounds.
 // FROM THE RENDERING (title sheet of the same drawings): colors of the glass, metal and concrete; the glass corner fins and the balcony rails.
 // ASSUMED: the frit's color, balcony depth on the long sides, glass shades, planting, furniture, the recess behind the colonnade, rooftop ducts.
-// 50,000 triangles, 31 materials (the-reed.json has the exact count).
+// 32,900 triangles, 31 materials (the-reed.json has the exact count).
 const O = [-87.63475145, 41.8723901], KY = 111070, kx = (lat) => 111320 * Math.cos(lat * Math.PI / 180), KX = kx(O[1]);
 const CX = 1.55, CZ = 1.53, TH = 0.02, CO = Math.cos(TH), SI = Math.sin(TH);          // the podium's middle, metres from O, and the turn
 const C0 = [+(O[0] + CX / KX).toFixed(7), +(O[1] - CZ / KY).toFixed(7)];
@@ -64,8 +64,8 @@ export function buildTheReed({ THREE, origin = C0 }) {
   std("pale", 0xb4bbbe, { roughness: 0.6 }); std("frit", 0xa4b1b3, GL); std("void", 0x1b1c1e); std("tube", 0x6d6259, { roughness: 0.6, metalness: 0.15 });
   tx("conc", speck("#68635f", 2500), 6); tx("dconc", speck("#4b4846", 2500), 6); tx("wallp", speck("#7d7c79", 2000, lines(4, "#55534f", false, 5)), 5.6);
   tx("pave", speck("#b9b4aa", 2500, lines(4, "#938d82", true)), 6); tx("paver", speck("#8f9293", 1500, lines(8, "#747879", true)), 4.8); tx("asph", speck("#70757a", 6000), 14);
-  tx("deck", speck("#96867a", 2000, lines(16, "#6f6057", false, 3)), 4.8); tx("roof", speck("#dedfdc", 2500), 10); tx("sedum", speck("#87894c", 9000), 7); tx("grass", speck("#5f7f3c", 9000), 7); tx("gravel", speck("#a19a83", 9000), 6);
-  std("water", 0x4b6f82, GL); std("leaf", 0x587a36, { flatShading: true }); std("white", 0xe4e5e2); std("steel", 0x7c8286, { roughness: 0.6, metalness: 0.15 }); std("navy", 0x2d3a55); std("yellow", 0xd9b92e);
+  tx("deck", speck("#96867a", 2000, lines(16, "#6f6057", false, 3)), 4.8); tx("roof", speck("#dedfdc", 2500), 10); tx("sedum", speck("#85865a", 9000), 7); tx("grass", speck("#647d45", 9000), 7); tx("gravel", speck("#a19a83", 9000), 6);
+  std("water", 0x4a6672, GL); std("leaf", 0x587a36, { flatShading: true }); std("white", 0xe4e5e2); std("steel", 0x7c8286, { roughness: 0.6, metalness: 0.15 }); std("navy", 0x2d3a55); std("yellow", 0xd9b92e);
 
   // ---- geometry, one batch per material ----
   const B = {}, bat = (m) => B[m] || (B[m] = { p: [], n: [], u: [], i: [] });
@@ -127,12 +127,12 @@ export function buildTheReed({ THREE, origin = C0 }) {
   // river side: all glass, 1.27 m panes, pale slab edges
   { const u0 = ND, u1 = TZ1 - TZ0 - ND, ms = [1.85, 3.2, 4.45, 5.73, 7, 8.28, 9.5, 10.78, 12.05, 13.3, 14.55, 15.83, 17.07, 18.35, u1];
     for (let i = 0; i < ms.length - 1; i++) { for (let f = 0; f < 33; f++) TW.pane(shade(), ms[i], ms[i + 1], LV[f], LV[f + 1], -0.06); if (i) TW.b("steel", ms[i] - 0.025, ms[i] + 0.025, LV[0], LV[33], -0.06, 0.02, "0bt"); }
-    for (let f = 1; f < 33; f++) TW.b("pale", u0, u1, LV[f] - 0.13, LV[f] + 0.13, -0.06, 0.05);
-    TW.b("spandrel", u0, u1, LV[32] + 3.1, PAR - 0.15, -0.06, 0.03); TW.b("pale", u0, u1, PAR - 0.15, PAR, -0.3, 0.06); TW.b("band", u0, u1, T0, LV[0] + 0.13, -0.06, 0.06); }
+    for (let f = 1; f < 33; f++) TW.b("pale", u0 + 0.02, u1 - 0.02, LV[f] - 0.13, LV[f] + 0.13, -0.06, 0.05);
+    TW.b("spandrel", u0 + 0.02, u1 - 0.02, LV[32] + 3.1, PAR - 0.15, -0.06, 0.03); TW.b("pale", u0 + 0.02, u1 - 0.02, PAR - 0.15, PAR, -0.3, 0.06); TW.b("band", u0 + 0.02, u1 - 0.02, T0 + 0.03, LV[0] + 0.13, -0.06, 0.06); }
   // the two corner balconies: glass on both inner sides, a pale slab and rails on both open sides
   for (const s of [-1, 1]) {
     const zo = s < 0 ? TZ0 : TZ1, zi = zo - s * ND, xi = TX0 + NB, a = Math.min(zo, zi), b = Math.max(zo, zi), long = s < 0 ? wall(xi, zo, TX0, zo) : wall(TX0, zo, xi, zo), side = s < 0 ? wall(TX0, zo, TX0, zi) : wall(TX0, zi, TX0, zo);
-    face("panel", [[xi, T0, a], [xi, T0, b], [xi, PAR, b], [xi, PAR, a]], [-1, 0, 0]);
+    face("panel", [[xi - 0.02, T0, a], [xi - 0.02, T0, b], [xi - 0.02, PAR, b], [xi - 0.02, PAR, a]], [-1, 0, 0]);
     for (let f = 0; f < 33; f++) {
       const y = LV[f]; face(f % 5 ? "glass2" : "glass", [[TX0, y, zi], [xi, y, zi], [xi, LV[f + 1], zi], [TX0, LV[f + 1], zi]], [0, 0, s]);
       box("mull", xi - 1.05, xi - 0.97, y, LV[f + 1], s < 0 ? zi - 0.05 : zi, s < 0 ? zi : zi + 0.05, "bt");
@@ -149,7 +149,7 @@ export function buildTheReed({ THREE, origin = C0 }) {
   for (const w of [wall(SX1, SZ0, SX0, SZ0), wall(SX0, SZ1, SX1, SZ1), wall(SX1, SZ1, SX1, SZ0), wall(SX0, SZ0, SX0, SZ1)]) { w.pane("panel", 0, w.len, RY, SCR, 0); const n = Math.round(w.len / 0.62); for (let i = 0; i < n; i++) { const u = (i + 0.25) * w.len / n; w.b("tube", u, u + 0.2, RY, SCR, 0, 0.12, "0bt"); } w.b("band", -0.1, w.len + 0.1, SCR - 0.02, SCR + 0.1, -0.35, 0.14); w.pane("panel", 0, w.len, PR - 4, SCR, -0.35); }
   { const inner = [wall(SX0, SZ0 + 0.35, SX1, SZ0 + 0.35), wall(SX1, SZ1 - 0.35, SX0, SZ1 - 0.35), wall(SX0 + 0.35, SZ1, SX0 + 0.35, SZ0), wall(SX1 - 0.35, SZ0, SX1 - 0.35, SZ1)]; for (const w of inner) w.pane("steel", 0, w.len, RY, SCR, 0); }
   top("roof", SX0, HX, SZ0, SZ1, PR); top("sedum", SX0 + 1.6, HX - 1.5, SZ0 + 1.4, SZ1 - 1.2, PR + 0.1); top("gravel", 1.4, HX - 1.5, SZ0 + 1.4, 1.6, PR + 0.13);
-  face("white", [[HX, RY, SZ0], [HX, RY, SZ1], [HX, PR + 0.5, SZ1], [HX, PR + 0.5, SZ0]], [1, 0, 0]); box("white", HX - 0.5, HX, PR, PR + 0.5, SZ0 + 0.35, SZ1 - 0.35);
+  face("white", [[HX, RY, SZ0 + 0.4], [HX, RY, SZ1 - 0.4], [HX, PR + 0.5, SZ1 - 0.4], [HX, PR + 0.5, SZ0 + 0.4]], [1, 0, 0]); box("white", HX - 0.5, HX, PR, PR + 0.5, SZ0 + 0.4, SZ1 - 0.4);
   box("dconc", -6.3, 1.35, PR, TOP, -1.2, 6.6); top("roof", -6, 1.05, -0.9, 6.3, TOP + 0.02); box("white", 11, 17, PR, PR + 2.4, 1.9, 6.1); box("white", 17, 21.5, PR + 1.2, PR + 1.8, 2, 2.6, "");
   for (const [x, z, r, h] of [[-13.1, -2, 0.85, 1.6], [-8.2, 2.1, 0.8, 1.5]]) { box("white", x - 1.4, x + 1.4, PR + 0.1, PR + 0.5, z - 1.1, z + 1.3); cyl("steel", x, z, r, PR + 0.5, PR + h, 12, true); }
   box("white", 1.6, 5.1, PR, PR + 1.3, 3.9, 6.6); box("white", -9.2, -6.3, PR, PR + 1, 3.9, 7.3); box("roof", -4.9, -3.8, PR, PR + 0.2, 6.6, SZ1 - 0.4);
@@ -176,7 +176,7 @@ export function buildTheReed({ THREE, origin = C0 }) {
   // the closed ends of the two tube-screened sides, as in the drawings
   PS.b("dconc", 59.4, 61.9, SOFFIT + 0.95, EDGE - 0.75, -0.5, -0.02, "0bt"); PS.b("conc", 0, 0.45, SOFFIT + 0.95, EDGE - 0.75, -0.5, 0, "0bt"); PW.b("conc", 0, 0.5, SOFFIT + 0.95, EDGE - 0.75, -0.5, 0, "0bt"); PW.b("conc", 39.75, 40.2, SOFFIT + 0.95, EDGE - 0.75, -0.5, 0, "0bt");
   const screen = (w, rows, off, u0, u1) => { const H = (EDGE - 0.75 - SOFFIT - 0.95) / 3, yb = SOFFIT + 0.95; w.pane("void", u0, u1, yb, yb + 3 * H, -0.75); for (let r = 0; r < 3; r++) { const y = yb + (2 - r) * H; w.b("dconc", u0, u1, y + 0.1, y + 1.15, -0.75, -0.45); w.b("steel", u0, u1, y - 0.05, y + 0.05, -0.2, -0.1); for (const [p, q] of pairs(rows[r])) w.b("frit", p + off, Math.min(q + off, u1), y + 0.07, y + H - 0.07, -0.12, -0.02); } };
-  screen(PN, FRIT.N, 0, 0, 53.6); PN.b("wallp", 53.6, 61.9, SOFFIT + 0.95, EDGE - 0.75, -0.8, -0.02, "0bt"); screen(PE, FRIT.E, 6.7, 6.5, 40.2); PE.b("wallp", 0, 6.5, SOFFIT + 0.95, EDGE - 0.75, -0.8, -0.01, "0bt");
+  screen(PN, FRIT.N, 0, 0, 53.6); PN.b("wallp", 53.6, 61.87, SOFFIT + 0.95, EDGE - 0.75, -0.8, -0.02, "0bt"); screen(PE, FRIT.E, 6.7, 6.5, 40.2); PE.b("wallp", 0.03, 6.5, SOFFIT + 0.95, EDGE - 0.75, -0.8, -0.01, "0bt");
 
   // ---- pool deck (north), planted terrace (south), from the aerial ----
   top("paver", PX0 + 0.5, PX1 - 0.5, PZ0 + 0.5, PZ1 - 0.5, DECK);
@@ -212,7 +212,7 @@ export function buildTheReed({ THREE, origin = C0 }) {
   jamb(0, 0.9); dz.b("conc", 0.9, 6.5, 4.6, CAN, -1.6, 0, "0t"); dz.pane("void", 0.9, 6.5, -0.1, 4.6, -1.5); dz.b("pale", 0.9, 6.5, 2.9, 4.6, -1.4, -1.3); for (let k = 0; k < 5; k++) dz.b("steel", 0.9, 6.5, 3 + k * 0.33, 3.05 + k * 0.33, -1.3, -1.26); dz.b("dconc", 0.9, 6.5, 4.75, 6.4, 0, 0.06); for (let k = 0; k < 7; k++) dz.b("void", 1, 6.4, 4.85 + k * 0.22, 4.95 + k * 0.22, 0.06, 0.1);
   jamb(6.5, 8.9); dz.b("steel", 7.1, 8.1, 0, 2.2, 0, 0.06); dz.b("dconc", 8.9, 22, 2.9, CAN, -1.6, 0, "0t"); dz.pane("void", 8.9, 15.9, 0, 2.9, -1.5); dz.b("yellow", 8.9, 15.9, 2.75, 2.88, 0, 0.08); jamb(15.9, 17.2, 0, 2.9);
   lobby(wall(25.4, 14.6, 30.2, 14.6), 0, 4.8, 0.1, 2.9, 2.3, 5); lobby(wall(30.2, 14.6, 30.2, 11.2), 0, 3.4, 0.4, 3.1, 2.4, 3);
-  face("dconc", [[8.2, -0.2, LZ], [8.2, -0.2, 14.6], [8.2, CAN, 14.6], [8.2, CAN, LZ]], [-1, 0, 0]);
+  face("dconc", [[8.17, -0.2, LZ], [8.17, -0.2, 14.6], [8.17, CAN, 14.6], [8.17, CAN, LZ]], [-1, 0, 0]);
   const ew = wall(30, 14.6, 30, -PZ1 + 1.2); ew.pane("dconc", 0, ew.len, 3.1, SOFFIT, 0); ew.pane("dconc", 3.4, ew.len, 0, 3.1, 0); ew.b("void", 3.5, 9.6, 0.6, 2.9, 0, 0.05); for (let k = 0; k < 24; k++) ew.b("steel", 3.6 + k * 0.25, 3.68 + k * 0.25, 0.65, 2.85, 0.05, 0.1, "0bt"); ew.b("void", 26.6, 29.3, 3.3, 6.5, 0, 0.06); for (let k = 0; k < 9; k++) ew.b("steel", 26.7, 29.2, 3.45 + k * 0.33, 3.55 + k * 0.33, 0.06, 0.11); ew.b("pale", 31.2, 32.2, 1.35, 3.6, 0, 0.06);
   // north: concrete box with a strip of windows, louvers over them and a small terrace at its river end
   const nx = (px) => PX1 - (px - 14) / 20.1, NZ = PZ0 - 1.05, nw = wall(nx(202), NZ, nx(1140), NZ), nu = (px) => (px - 202) / 20.1, W0 = 3.2, W1 = 6.9, XW = nx(1140), XE = nx(202), XT = nx(970);
@@ -243,7 +243,6 @@ export function buildTheReed({ THREE, origin = C0 }) {
   box("deck", -38, -21.4, RIV, -0.12, 20.45, 32, "b"); box("pave", -38.9, -38, RIV, 0.1, 20.4, 32, "b"); box("pave", -38, -21.4, -0.12, 0.05, 31.6, 32); box("conc", -21.4, -20.5, -0.2, 0.45, 20.9, 31.7); top("grass", -21.25, -20.65, 21.05, 31.55, 0.47);
   glassRail(wall(-38.3, 20.5, -38.3, 32), 0.1, 11.4, -0.1, 1.1); glassRail(wall(-38, 31.8, -21.5, 31.8), 0, 16.4, 0.05, 1.1); glassRail(wall(-33.2, 20.6, -38, 20.6), 0, 4.7, -0.1, 1.1);
   quad("asph", -20.5, 3.3, 20.4, 32.8, -0.14, -0.1, -0.12, -0.2); quad("asph", 3.3, 8.3, 25.2, 32.8, -0.1, -0.1, -0.1, -0.12); quad("asph", 6.6, 8.3, 20.4, 25.2, -0.1, -0.1, -0.1, -0.1); quad("grass", 3.3, 6.6, 20.4, 25.2, 0.05, 0.05, 0.05, 0.05);
-  for (const x of [-16, -12.9, -9.8, -6.7, -3.6, -0.5]) top("white", x, x + 0.1, 20.7, 25.2, -0.06); top("yellow", -20.3, 3, 26, 26.12, -0.05);
   for (let i = 0; i < 10; i++) cyl("steel", -19.5 + i * 2.2, 20.05, 0.09, 0, 0.95, 8, true);
   for (const [x0, x1, z] of [[-27.9, -26.6, 0], [-27.9, -26.6, 8]]) box("deck", x0 - 2, x1 - 2, -0.05, 0.45, z - 2.2, z + 2.2);              // benches between the river columns, on the plan
   for (const x of [-4.8, 3.6]) { box("dconc", x, x + 4.2, 0, 0.5, 14.1, 15); top("grass", x + 0.12, x + 4.08, 14.22, 14.88, 0.52); } for (let i = 0; i < 6; i++) box("steel", 25.6 + i * 0.75, 25.66 + i * 0.75, 0.3, 1.15, 16.4, 17.4, "b");
