@@ -28,7 +28,7 @@
  * ASSUMED: that the windows and doors are still as in 1927 (no newer open photo was found) and their exact sizes; the stone's
  *   colour (the photo is sepia); the west side, like the east; the plain back of the annex.
  *
- * Tier S: @@TRIS@@ triangles, @@MATS@@ materials. Options: `landscape` (on).
+ * Tier S: 3,387 triangles, 13 materials. Options: `landscape` (on).
  */
 export const WEST_SIDE_COMMUNITY_CHURCH_CENTRE = [-87.6756, 41.878472];
 // [west, south, east, north]

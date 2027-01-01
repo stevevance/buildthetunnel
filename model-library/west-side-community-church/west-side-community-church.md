@@ -51,7 +51,7 @@ FROM A PHOTO (postcard, about 1927, Wikimedia Commons, public domain; from the n
 ASSUMED: that the windows and doors are still as in 1927 (no newer open photo was found) and their exact sizes; the stone's
   colour (the photo is sepia); the west side, like the east; the plain back of the annex.
 
-Tier S: @@TRIS@@ triangles, @@MATS@@ materials. Options: `landscape` (on).
+Tier S: 3,387 triangles, 13 materials. Options: `landscape` (on).
 ```
 
 ## Sources
