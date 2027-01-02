@@ -18,11 +18,11 @@ Platforms are the film's (`assets/cab-ride.js`), 8.6 m out from the centreline o
 | Division/Elston | 2 | 0 | 0 | 2 |
 | Clybourn | 15 | 12 (`clybourn-station-house`) | 0 | 3 |
 | Addison/Lincoln | 16 | 16 (`addison-lincoln-area`) | 0 | 0 |
-| Ravenswood | 10 | 0 | 3 | 7 |
+| Ravenswood | 10 | 7 (`ravenswood-lawrence-area`) | 3 | 0 |
 | Peterson/Ridge | 16 | 0 | 3 | 13 |
 | Rogers Park | 23 | 0 | 3 | 20 |
 | Howard/Clark | 6 | 6 (`howard-clark-area`) | 0 | 0 |
-| **Total** | **131** | **45** | **39** | **47** |
+| **Total** | **131** | **52** | **39** | **40** |
 
 The parts of today's Metra stations are platform roofs, stair houses and entrances where the film draws CrossTowner's own platforms. Steven
 chose to skip them (2027-01-02). Two outlines of 9 and 12 m² with no address (63rd, 47th) are counted there.
@@ -53,18 +53,6 @@ chose to skip them (2027-01-02). Two outlines of 9 and 12 m² with no address (6
 | [w209867533](https://www.openstreetmap.org/way/209867533) | Public Storage, 1900-1916 North Elston Avenue | 3,048 m² | 5 m |
 | [w209865114](https://www.openstreetmap.org/way/209865114) | 1567-1571 West Homer Street | 495 m² | 6 m |
 | [w209867450](https://www.openstreetmap.org/way/209867450) | 1854 North Besly Court | 1,253 m² | 11 m |
-
-## Ravenswood
-
-| OSM | Building | Ground area | From the platform |
-|---|---|---|---|
-| [r4684493](https://www.openstreetmap.org/relation/4684493) | Ravenswood Station, 1800 West Lawrence Avenue | 8,134 m² | 0 m |
-| [w209939411](https://www.openstreetmap.org/way/209939411) | Chase, 4756 North Ravenswood Avenue | 654 m² | 23 m |
-| [w1093680417](https://www.openstreetmap.org/way/1093680417) | The Raven Too, 4736 North Ravenswood Avenue | 1,326 m² | 26 m |
-| [w209938737](https://www.openstreetmap.org/way/209938737) | Golden Nugget Pancake House, 1765 West Lawrence Avenue | 361 m² | 30 m |
-| [w209939384](https://www.openstreetmap.org/way/209939384) | 4747 North Ravenswood Avenue | 368 m² | 30 m |
-| [w209939419](https://www.openstreetmap.org/way/209939419) | 4801-4809 North Ravenswood Avenue | 3,376 m² | 30 m |
-| [w209939373](https://www.openstreetmap.org/way/209939373) | 4745 North Ravenswood Avenue | 850 m² | 30 m |
 
 ## Peterson/Ridge
 
