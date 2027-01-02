@@ -1,5 +1,7 @@
 # Advocate Trinity Hospital at South Works (`advocate-south-works-hospital`)
 
+Made: 2026-12-16. Last changed: 2026-12-31.
+
 Built on the models droplet before 2026-12-14 and committed 2026-12-16, when it went onto Chicago Cityscape's
 Real-Time Development Map (`js/models/advocate-south-works-hospital.js`). Standalone: not in the film.
 
@@ -57,7 +59,8 @@ FROM THE DESIGN (Plan Commission presentation, March 2026: the civil "Site Plan"
   - Footprint, from the level 1 floor plan: west wing u 0-35.7, w 9.7-50.4; lobby and diagnostic block u 35.7-105.8,
     w 0-64; receiving wing u 25.5-42, w 50-85.9. The site plan agrees within 0.5 m. The bed tower from the level 3 plan: u 0-87,
     w 9-33.4 (the lighter roof east of it is the podium's).
-  - Five storeys, 97 ft (29.6 m) at the most (Chicago YIMBY, Urbanize): the penthouse top.
+  - Five storeys, 97 ft (29.6 m) at the most (Chicago YIMBY, Urbanize): the penthouse top. The full-building permit
+    (101082647, issued 7 December 2026) also says five storeys plus an elevator penthouse; it gives no height or floor area.
   - Materials and pattern from the renderings and the massing views: grey panel podium with tall glazed bays and
     dark fins, a dark recessed band under the light metal bar, the framed north ribbon with vertical fins, a long
     thin entry canopy, the emergency canopy on the north-east corner, the ambulance canopy (u to 117.4, w 50-63.5, as on the
@@ -86,7 +89,31 @@ the hospital's own plans, and the building moved to where they put it. `refs/sit
 curbs, lots, walks, beds) and cuts them into the pieces in the module's `SITE` block, so to change the site edit it and run
 `python3 refs/site-plan.py advocate-south-works-hospital.js`. Stalls, markings and trees are lists in the module itself.
 
+## The permits (2026-12-31)
+
+Checked against the City's building permits data on 2026-12-31. All are at 8000 S Lake Shore Dr; "cost" is the applicant's estimate for
+that permit alone, so none of them is the project's $300 million.
+
+| Permit | Issued | What | Cost | Contractor | Status |
+|---|---|---|---|---|---|
+| B101082819 | 2026-06-26 | Wreck and remove concrete foundations in 8 places | $3,500,000 | Brandenburg Industrial Service | Active, progress inspections |
+| B200510346 | 2026-09-15 | Temporary 800 A electrical services for the construction | $150,000 | not looked up | Complete |
+| 101079464 | 2026-10-07 | Phase 1: steel piles only | $1,923,323 | Power Construction | Active, inspections |
+| 101082647 | 2026-12-07 | Phase 2 of 2: the full building, 5 storeys plus an elevator penthouse, Type 1A, I-2 with group B, sprinklered | $130,550,418 | Power Construction | Phased permitting, inspections |
+
+- **They agree with the model** on the storeys (5) and a penthouse above them, so its shape is unchanged. They give no height, footprint or floor area,
+  so the 97 ft top and the footprint still rest on the March 2026 presentation, and no later drawing was found.
+- **Architect:** both new-construction permits name Robert T. Eicken of La Grange, an individual; the permit data doesn't give a firm. The presentation and
+  the press name CannonDesign. Whether Eicken works there wasn't checked, so the header keeps CannonDesign.
+- **Structural engineer** on the piles permit: Brad V. Strandquist, Seattle.
+- **Drawn as finished**, not under construction (Steven, 2026-12-20).
+- Fixed the same day: places where two surfaces shared a plane and could flicker (the north ribbon's ends, the south
+  mullions' tops, and the lawns' edges behind some curbs). No visible change in shape.
+
 ## Sources
+
+- City of Chicago, Building Permits (public data), https://data.cityofchicago.org/Buildings/Building-Permits/ydr8-5enu: the four permits above, read
+  2026-12-31. On Chicago Cityscape: https://www.chicagocityscape.com/permit/101082647
 
 - "Site Plan" (civil, black and white, with the parking table), "Site Landscape Plan (Preferred Plan)" and the site
   traffic plan: Advocate New Trinity Hospital, Chicago Plan Commission presentation, March 2026 (CannonDesign),
@@ -98,3 +125,5 @@ curbs, lots, walks, beds) and cuts them into the pieces in the module's `SITE` b
 - OpenStreetMap (ODbL) for the streets and sidewalks the plan was fitted to; the Esri World Imagery aerial, look-only.
 
 The building's sources are in the header above. No outside image is committed. Anything not openly licensed stays in the gitignored `private/`.
+
+Open sources only: no (the designer's drawings and renderings, and the Esri aerial).
